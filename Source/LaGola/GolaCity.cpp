@@ -7,6 +7,7 @@
 //  - Si possono colpire e uccidere: un testimone chiama la Vigilanza (AddCrime), le guardie ti attaccano.
 // ============================================================================
 #include "GolaGameMode.h"
+#include "GolaMemoria.h"
 #include "GolaAnimInstance.h"
 #include "GolaCharacter.h"
 #include "GolaAudio.h"
@@ -440,7 +441,7 @@ void AGolaGameMode::BuildCrowd() {
 		if (BaseMat) { UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(BaseMat, H); D->SetVectorParameterValue("Color", FLinearColor(0.25f, 0.22f, 0.2f)); I->SetMaterial(0, D); }
 		CrowdImpostors = I; FloorActors.Add(H); } }
 	// corpi animati riciclati (livelli 0 e 1), assegnati a chi si vede di più
-	const int32 CorpiUsati = FMath::Min(CrowdPoolN, 52);   /* (13 nov) 52: col raggio adattivo servono un po piu corpi perche le piazze non sembrino vuote ai bordi */   // (12 nov) 70 corpi animati erano troppi: folla fitta e pochi fotogrammi
+	const int32 CorpiUsati = FMath::Min(CrowdPoolN, GolaMemoriaRidotta() ? 24 : 52);   /* (13 nov) 52: col raggio adattivo servono un po piu corpi perche le piazze non sembrino vuote ai bordi */   // (12 nov) 70 corpi animati erano troppi: folla fitta e pochi fotogrammi
 	static IConsoleVariable* MzCvUm = IConsoleManager::Get().RegisterConsoleVariable(TEXT("gola.FollaUmani"), 1, TEXT("1 = folla di personaggi MakeHuman (pelle e occhi veri), 0 = vecchi cittadini"), ECVF_Default);
 	TArray<FString> MzCorpiUmani;
 	if (MzCvUm->GetInt() != 0 && FPackageName::DoesPackageExist(TEXT("/Game/LaGola/NPC/Umani/Anim2/A_Umano_CivWalk")))

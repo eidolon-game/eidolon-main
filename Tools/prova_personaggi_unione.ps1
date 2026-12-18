@@ -1,5 +1,5 @@
 # Richiede i pacchetti privati in un checkout di prova su D e un solo Editor.
-param([ValidateSet("Kael","Varro","Folla")][string]$Prova = "Kael", [ValidateRange(60,3600)][int]$Timeout = 1100)
+param([ValidateSet("Kael","Varro","Folla")][string]$Prova = "Kael", [ValidateRange(60,3600)][int]$Timeout = 1100, [switch]$Ridotta)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $exe = 'D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe'
@@ -43,6 +43,12 @@ $parameters = @(
     '-AssetGatherAll=false', "-DisablePlugins=$spenti", ('-abslog="{0}"' -f $log),
     '-ExecCmds="scalability 0,r.Streaming.PoolSize 300,t.MaxFPS 30"'
 )
+if($Ridotta){
+    . "$PSScriptRoot\profilo_ram.ps1"
+    $parameters = @($parameters | Where-Object {$_ -notmatch '^-(ExecCmds|ini:Engine|DisablePlugins|CoreLimit|Async|AssetGatherAll|DisablePython|NoLiveCoding|NoPythonPipInstall)'})
+    $parameters += Get-GolaArgomentiRidotti
+    $parameters += ('-ExecCmds="{0}"' -f (Get-GolaComandiRidotti))
+}
 $start = Get-Date
 $p = Start-Process -FilePath $exe -ArgumentList $parameters -WindowStyle Hidden -PassThru -WorkingDirectory $root
 Write-Output "PID $($p.Id) $log"

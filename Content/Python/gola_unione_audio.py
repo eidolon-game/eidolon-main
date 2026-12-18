@@ -11,6 +11,14 @@ GROUPS = {
 }
 
 
+def digest_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def source_list(raw, index, group):
     count, signature = GROUPS[group]
     entries = {k: v for k, v in json.loads(index.read_bytes()).items()
@@ -23,7 +31,7 @@ def source_list(raw, index, group):
     for key, expected in sorted(entries.items()):
         rel = Path(key).relative_to("Content_Raw")
         path = (raw / rel).resolve(strict=True)
-        if not path.is_relative_to(raw) or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        if not path.is_relative_to(raw) or digest_file(path) != expected:
             raise ValueError(f"Sorgente diverso per {rel}")
         with wave.open(str(path), "rb") as wav:
             seconds = wav.getnframes() / wav.getframerate()
@@ -40,7 +48,11 @@ def import_group(raw, index, group, write=False):
     lib = unreal.EditorAssetLibrary
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     saved = 0
-    size = 2 if group == "Musica" else 24
+    if write:
+        # Dopo uno stop iniziare dai pacchetti mancanti. Il controllo finale comprende
+        # sempre anche le risorse gia' importate, senza sovrascriverle.
+        rows.sort(key=lambda row: lib.does_asset_exist(row[1]))
+    size = 1 if group == "Musica" else 24
     for start in range(0, len(rows), size):
         for path, dest, expected, seconds, loop in rows[start:start+size]:
             created = not lib.does_asset_exist(dest)

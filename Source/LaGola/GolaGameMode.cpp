@@ -1,4 +1,5 @@
 #include "GolaGameMode.h"
+#include "GolaMemoria.h"
 float GolaTerrenoAltezza(float X, float Y);   /* GolaTerreno.cpp */
 UStaticMesh* GolaMeshPH(const FString& Id);
 FVector GEidolonPrimo = FVector::ZeroVector;   /* (18 dic) primo modello di Simone posato nel piano: -fotozona=EID lo inquadra */   // GolaAssetReali.cpp: modello Poly Haven per nome (nullptr se non importato)
@@ -277,8 +278,10 @@ void AGolaGameMode::BuildDB() {
 
 // ---------------- Lifecycle ----------------
 void GolaSuoniPrepara();   /* GolaSentinella.cpp */
-void AGolaGameMode::BeginPlay() { GolaSuoniPrepara(); Super::BeginPlay();
-	if (GEngine && (FParse::Param(FCommandLine::Get(), TEXT("collaudo")) || FParse::Param(FCommandLine::Get(), TEXT("foto")) || FParse::Param(FCommandLine::Get(), TEXT("partita")))) GEngine->Exec(GetWorld(), TEXT("scalability 1"));   // (Brendon) le prove a qualità media, non in "ultra"
+void AGolaGameMode::BeginPlay() {
+    GolaMisuraMemoria(TEXT("avvio"), CurrentFloor, FloorActors.Num());
+    GolaSuoniPrepara(); Super::BeginPlay();
+	if (GEngine && (FParse::Param(FCommandLine::Get(), TEXT("collaudo")) || FParse::Param(FCommandLine::Get(), TEXT("foto")) || FParse::Param(FCommandLine::Get(), TEXT("partita")))) GEngine->Exec(GetWorld(), GolaMemoriaRidotta() ? TEXT("scalability 0") : TEXT("scalability 1"));   // (Brendon) le prove a qualità media, non in "ultra"
 	if (GEngine && FParse::Param(FCommandLine::Get(), TEXT("hitches"))) { GEngine->Exec(GetWorld(), TEXT("t.HitchFrameTimeThreshold 100")); GEngine->Exec(GetWorld(), TEXT("stat dumphitches")); UE_LOG(LogTemp, Warning, TEXT("[HITCH] registrazione degli scatti accesa")); }   /* (24 nov) -hitches: cosa gira durante gli scatti > 100 ms */
 BuildDB(); Npcs = FGolaNpcDB::Create(); EnterCity(); AreaT = 0.f; Log.Empty(); LogT.Empty(); WorldMsgT = 0.f; }   // il salvataggio si carica da "Continua" nel menù
 
@@ -337,8 +340,9 @@ UMaterialInterface* AGolaGameMode::TexMatFor(UObject* Outer, FLinearColor Col, c
 			D->SetTextureParameterValue("Tex", (*Set)[0]); D->SetTextureParameterValue("Nor", (*Set)[1]); D->SetTextureParameterValue("Arm", (*Set)[2]); D->SetScalarParameterValue("Scala", Scala * 1.2f);
 			D->SetVectorParameterValue("Color", FLinearColor(FMath::Lerp(0.5f, Col.R, 0.35f), FMath::Lerp(0.5f, Col.G, 0.35f), FMath::Lerp(0.5f, Col.B, 0.35f), 1.f)); return D; } } }
 	UTexture* X = T(N); if (!X) return nullptr;
-	static TMap<FString, UMaterialInstanceDynamic*> MzCacheT; const FString MzKt = FString::Printf(TEXT("%s|%.0f|%.2f|%.2f|%.2f"), N, Scala, Col.R, Col.G, Col.B); if (UMaterialInstanceDynamic** MzGt = MzCacheT.Find(MzKt)) return *MzGt;
-	UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(MT, GetTransientPackage()); D->AddToRoot(); MzCacheT.Add(MzKt, D); D->SetTextureParameterValue("Tex", X); D->SetScalarParameterValue("Scala", Scala);
+	static TMap<FString, TWeakObjectPtr<UMaterialInstanceDynamic>> MzCacheT; const FString MzKt = FString::Printf(TEXT("%s|%.0f|%.2f|%.2f|%.2f"), N, Scala, Col.R, Col.G, Col.B); if (auto* MzGt = MzCacheT.Find(MzKt)) if (MzGt->IsValid()) return MzGt->Get();
+    if (MzCacheT.Num() >= 1024) MzCacheT.Reset();
+	UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(MT, GetTransientPackage()); MzCacheT.Add(MzKt, D); D->SetTextureParameterValue("Tex", X); D->SetScalarParameterValue("Scala", Scala);
 	D->SetVectorParameterValue("Color", FLinearColor(FMath::Lerp(0.5f, Col.R, 0.45f), FMath::Lerp(0.5f, Col.G, 0.45f), FMath::Lerp(0.5f, Col.B, 0.45f), 1.f));   // la tinta del codice resta, ma leggera
 	return D;
 }
@@ -355,8 +359,20 @@ AActor* AGolaGameMode::Prop(UStaticMesh* M, FVector Loc, FVector Scale, FLinearC
 		if (Rg < 120.f) { C->SetCullDistance(6000.f); C->bCastDynamicShadow = Rg > 40.f; } else if (Rg < 500.f) C->SetCullDistance(15000.f); }
 	if (BaseMat && Col.A > 0.f) { /* alpha 0 = tieni i materiali importati da Blender */
 		UMaterialInterface* Tm = (M == CubeMesh || M == CylMesh || M == PlaneMesh) ? TexMatFor(A, Col, Scale) : nullptr;
-		if (Tm) C->SetMaterial(0, Tm); else { static TMap<FString, UMaterialInstanceDynamic*> MzCacheC; const FString MzKc = FString::Printf(TEXT("%.3f|%.3f|%.3f|%.2f"), Col.R, Col.G, Col.B, Col.A); UMaterialInstanceDynamic** MzGc = MzCacheC.Find(MzKc);   /* (20 nov) un materiale per colore, non uno per oggetto */
-			UMaterialInstanceDynamic* MID = MzGc ? *MzGc : UMaterialInstanceDynamic::Create(BaseMat, GetTransientPackage()); if (!MzGc) { MID->AddToRoot(); MID->SetVectorParameterValue("Color", Col); MzCacheC.Add(MzKc, MID); } C->SetMaterial(0, MID); } }
+		if (Tm) C->SetMaterial(0, Tm); else {
+            static TMap<FString, TWeakObjectPtr<UMaterialInstanceDynamic>> MzCacheC;
+            const FString MzKc = FString::Printf(TEXT("%u|%.3f|%.3f|%.3f|%.2f"), BaseMat->GetUniqueID(), Col.R, Col.G, Col.B, Col.A);
+            UMaterialInstanceDynamic* MID = MzCacheC.FindRef(MzKc).Get();
+            if (!MID)
+            {
+                MID = UMaterialInstanceDynamic::Create(BaseMat, GetTransientPackage());
+                MID->SetVectorParameterValue("Color", Col);
+                if (MzCacheC.Num() >= 1024) MzCacheC.Reset();
+                MzCacheC.Add(MzKc, MID);
+            }
+            C->SetMaterial(0, MID);
+        }
+    }
 	if (Col.A <= 0.f && BaseMat && M) for (int32 i = 0; i < C->GetNumMaterials(); i++) { const FString Mn = C->GetMaterial(i) ? C->GetMaterial(i)->GetName().ToLower() : FString();   // le fiamme dei modelli: l'emissivo di Blender in Unreal diventava bianco accecante (i "coni bianchi" del falò)
 		if (Mn.Contains(TEXT("fuoco")) || Mn.Contains(TEXT("fiamm")) || Mn.Contains(TEXT("flame"))) { UMaterialInstanceDynamic* F = UMaterialInstanceDynamic::Create(BaseMat, A); F->SetVectorParameterValue("Color", FLinearColor(1.f, 0.36f, 0.05f)); C->SetMaterial(i, F); C->SetRenderCustomDepth(true); C->SetCustomDepthStencilValue(1); } }
 	if (Col.A > 0.f && Col.R > 0.35f && Col.G < 0.15f && Col.B < 0.15f) { C->SetRenderCustomDepth(true); C->SetCustomDepthStencilValue(1); }   // il sangue (e il rosso vivo) resta a colori anche nella Soglia grigia
@@ -668,6 +684,7 @@ void AGolaGameMode::EnterCity() {
 	if (RitoVitaSalvata > 0.f) if (AGolaCharacter* Pr = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) { Pr->MaxHP = RitoVitaSalvata; RitoVitaSalvata = 0.f; }
 	StartAmbient(TEXT("Soglia"), nullptr);
 	GolaMood(GetWorld(), 0);
+	GolaMisuraMemoria(TEXT("citta"), 0, FloorActors.Num());
 }
 
 
@@ -1398,7 +1415,10 @@ void AGolaGameMode::EnterFloor(int32 F) {
 	if (InInterior()) { for (int32 i = Interactables.Num() - 1; i >= 0; i--) if (InteriorActors.Contains(Interactables[i].Actor)) Interactables.RemoveAt(i); for (AActor* A : InteriorActors) if (IsValid(A)) A->Destroy(); InteriorActors.Empty(); InteriorKind.Empty(); }
 	if (AGolaCharacter* Pr = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) Pr->bUltimoRespiroUsato = false; DaysAwayToday = true;   // l'amuleto si ricarica a ogni piano
 	if (F > DeepestFloor && DeepestFloor > 0) { FamilyDay(); ChaosStep(); }   // la famiglia cambia a ogni passo avanti nella Gola (non coi giorni: quelli servono solo alle routine)
-	ClearFloor(); bKeyOnMob = false; bMappaPiano = false; RinforziPiano = -1;
+	GolaMisuraMemoria(TEXT("prima_discesa"), CurrentFloor, FloorActors.Num());
+    ClearFloor();
+    GolaMisuraMemoria(TEXT("rilascio"), CurrentFloor, FloorActors.Num());
+    bKeyOnMob = false; bMappaPiano = false; RinforziPiano = -1;
 	if (AGolaCharacter* Pr = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) {   // il prezzo del rito: metà vita per il piano scelto, poi torna
 		if (RitoVitaSalvata > 0.f) { Pr->MaxHP = RitoVitaSalvata; RitoVitaSalvata = 0.f; }
 		if (F == RitoPianoPenale) { RitoVitaSalvata = Pr->MaxHP; Pr->MaxHP *= 0.5f; Pr->HP = FMath::Min(Pr->HP, Pr->MaxHP); RitoPianoPenale = -1; Msg(TEXT("Il prezzo del rito: su questo piano hai metà della tua vita.")); } } KeyHintT = 0.f; IntroFloor = -1; HuntHintT = FMath::FRandRange(HuntFirstMin, HuntFirstMax); bHuntNear = false; CurrentFloor = F; TimeOnFloor = 0; KillsByTier.Empty(); EcoT = 0; FungoT = 30.f; DeepestFloor = FMath::Max(DeepestFloor, F);
@@ -1408,6 +1428,7 @@ void AGolaGameMode::EnterFloor(int32 F) {
 	LastraConBuco(-45.f, 0.5f, FLinearColor(0.02f, 0.018f, 0.016f), false, true, true);   // aperta sotto il baratro (lì si vede il fondo) e sotto la scala d'uscita
 	GolaMood(GetWorld(), F, Flags.Contains(TEXT("coppia_morta")));
 	BuildFauna(F);
+	GolaMisuraMemoria(TEXT("piano"), F, FloorActors.Num());
 	GolaSfx2D(this, TEXT("Porta"), 0.8f);
 	{ const FString AmbKit = F <= 10 ? TEXT("Sale") : F <= 20 ? TEXT("Bosco") : F <= 30 ? TEXT("Lago") : F <= 40 ? TEXT("Caldera") : F <= 50 ? TEXT("Mare") : F <= 60 ? TEXT("Pietra") : F <= 70 ? TEXT("Sole") : F <= 80 ? TEXT("Tempo") : F <= 90 ? TEXT("Ventre") : TEXT("Bocca");
 	  const bool bHasBrace = BraceRoom.Area() > 0; const FVector BraceC = bHasBrace ? TileToWorld(BraceRoom.Min + (BraceRoom.Max - BraceRoom.Min) / 2, 120) : FVector::ZeroVector; StartAmbient(AmbKit, bHasBrace ? &BraceC : nullptr); }
@@ -2738,7 +2759,7 @@ uint32 AGolaGameMode::VoiceHash(const FString& T) {
 }
 void GolaCaricaDopo(const FString& Package, TFunction<void(UObject*)> Fine);   /* GolaSentinella.cpp */
 void AGolaGameMode::VoiceLine(const FString& Speaker, const FString& Text, bool bWhole) {
-	if (Text.IsEmpty() || FParse::Param(FCommandLine::Get(), TEXT("muto")) || !FGolaOpt::Get().bVoci || FGolaOpt::Get().Voci <= 0.01f) return;
+	if (GolaSenzaAudio() || Text.IsEmpty() || FParse::Param(FCommandLine::Get(), TEXT("muto")) || !FGolaOpt::Get().bVoci || FGolaOpt::Get().Voci <= 0.01f) return;
 	FString Seg; const int32 A = Text.Find(TEXT("«")); if (A >= 0) { const int32 B = Text.Find(TEXT("»"), ESearchCase::CaseSensitive, ESearchDir::FromStart, A + 1); if (B > A) Seg = Text.Mid(A + 1, B - A - 1); }
 	if (Seg.IsEmpty() && bWhole) Seg = Text; if (Seg.IsEmpty()) return;
 	LastVoiced = Seg;
