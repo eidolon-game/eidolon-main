@@ -86,3 +86,7 @@ La disattivazione di Android File Server riguarda il progetto corrente. Una cred
 ### Strumenti di verifica aggiunti in destinazione
 
 Tools/verifica_kit.py legge gli indici e i blob di Tools. Tools/verifica_kael.py confronta localmente due modelli e le otto clip di ciascuno. tests/risorse_pilota.py esercita entrambi gli strumenti senza richiedere risorse private. Usano la libreria standard di Python e il primo richiede anche Git. Per recuperare i dati seguire le [istruzioni di ripristino](risorse-pilota.md#ripristino-della-gola).
+
+### Cronologia di migrazione fino alla PR 11
+
+Le [dieci PR unite](destinazione.tsv) collegano le teste dei rami ai merge e alla relativa ora di integrazione. [Ripristino Git](ripristino-git.md) descrive i sei archivi conservati fuori da Git e distingue le prove degli originali dagli archivi creati in questo lavoro. Tools/verifica_bundle.py usa Python e Git per confrontare i file con le tabelle di questo punto di recupero. Il revert del merge documentale rimuove il verificatore e le tabelle aggiunte lasciando le copie private e il deploy invariati.
