@@ -9,7 +9,7 @@ namespace
     using namespace EidolonCheckpoint;
     constexpr uint32 Magic = 0x45494453;
     constexpr uint32 Format = 1;
-    constexpr int32 HeaderSize = 16;
+    constexpr int32 RealitySaveHeaderSize = 16;
     constexpr int32 MaxPayload = 64 * 1024 * 1024;
     FString Key(int32 Slot, int32 CopyIndex) { return FString::Printf(TEXT("EidolonReality_%d_%d"), Slot, CopyIndex); }
     void Put(TArray<uint8>& B, uint32 V) { for (int32 I=0; I<4; ++I) B.Add(uint8(V >> (I*8))); }
@@ -29,10 +29,10 @@ namespace
         {
             if (R.Bytes.Num() < 8) return R;
             if (Get(R.Bytes,4) > Format) { R.Info.kind = Kind::Future; return R; }
-            if (Get(R.Bytes,4) != Format || R.Bytes.Num() < HeaderSize) return R;
+            if (Get(R.Bytes,4) != Format || R.Bytes.Num() < RealitySaveHeaderSize) return R;
             const uint32 Length = Get(R.Bytes,8);
-            if (Length > MaxPayload || Length != uint32(R.Bytes.Num()-HeaderSize)) return R;
-            Payload.Append(R.Bytes.GetData()+HeaderSize, int32(Length));
+            if (Length > MaxPayload || Length != uint32(R.Bytes.Num()-RealitySaveHeaderSize)) return R;
+            Payload.Append(R.Bytes.GetData()+RealitySaveHeaderSize, int32(Length));
             if (FCrc::MemCrc32(Payload.GetData(), Payload.Num()) != Get(R.Bytes,12)) return R;
         }
         else
