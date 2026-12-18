@@ -3,6 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import re
+import subprocess
+import shutil
 import sys
 import unittest
 from types import SimpleNamespace
@@ -44,13 +46,26 @@ class RouteMaps(unittest.TestCase):
             self.assertEqual(data["maps"], ["/Game/Eidolon/Maps/" + name for name in names])
             self.assertEqual(data["startup_map"], data["maps"][0])
             ps = (ROOT / "scripts/Package-Windows.ps1").read_text()
-            regex = re.search(r"\$Map -cnotmatch '([^']+)'", ps).group(1).replace(r"\z", r"\Z")
-            for package in data["maps"]:
-                self.assertRegex(package, regex)
+            self.assertIn("Test-CampaignCook.ps1", ps)
+            self.assertIn("-ManifestPath $ManifestPath -FullRoute", ps)
+            self.assertIn("LaGola.exe $StartupMap -EidolonAuthoredCampaign", ps)
+            self.assertIn("$MapArgument = '-map=/Game/LaGola/Maps/Gola'", ps)
+            engine = shutil.which("pwsh") or shutil.which("powershell")
+            if not engine:
+                self.skipTest("PowerShell required for the native cook validator")
+            plans = maps.parent / "Data/Dungeons"
+            plans.mkdir(parents=True)
+            for n in range(1, 22):
+                (plans / f"abyss_{n:03d}_authored.json").write_text("{}")
+            command = [engine, "-NoProfile", "-File", str(ROOT / "scripts/build/Test-CampaignCook.ps1"),
+                       "-ProjectRoot", folder, "-ManifestPath", str(output), "-FullRoute"]
+            subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
             for invalid in ("StairFloor000", "StairFloor101", "CampaignChapter03", "CampaignChapter27", "../Arena"):
-                self.assertNotRegex("/Game/Eidolon/Maps/" + invalid, regex)
-            self.assertIn("$MapNames.Count -ne 224", ps)
-            self.assertIn("Eidolon.exe $StartupMap -EidolonAuthoredCampaign", ps)
+                data["maps"][-1] = "/Game/Eidolon/Maps/" + invalid
+                output.write_text(json.dumps(data))
+                bad = subprocess.run(command, capture_output=True)
+                self.assertNotEqual(bad.returncode, 0)
+                self.assertIn(b"StairFloor100", bad.stderr)
 
     def test_existing_checkpoint_and_encounter_contracts(self):
         # Source regressions only. A real missing slot or spawn needs native play.
