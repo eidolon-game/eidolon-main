@@ -129,7 +129,7 @@ void AGolaCharacter::PhotoTick(float Dt) {
 			} else if (PhotoStep <= 2) {
 				extern float GolaTerrenoAltezza(float X, float Y);
 				const FVector MzCentro(-1200, 200, GolaTerrenoAltezza(-1200, 200) + 300);
-				const FVector MzDa = MzCentro + (PhotoStep == 1 ? FVector(1800, -1800, 2250) : FVector(170, -1060, -75));
+				const FVector MzDa = MzCentro + (PhotoStep == 1 ? FVector(1800, -1800, 2250) : FVector(1250, -1530, 420));
 				FreeCam(MzDa, (MzCentro - MzDa).Rotation());
 			} else if (PhotoStep == 3) {
 				GM->EnterFloor(1);

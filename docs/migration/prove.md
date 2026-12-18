@@ -47,3 +47,40 @@ Verifica locale su Windows, UE 5.9.0. Il commit di riferimento è `01b463aa3e79e
 | Packaging e avvio autonomo | NON ESEGUITO | Brendon ha escluso la build cotta. |
 
 Il confronto dei testi non certifica una partita completa di Prima Discesa.
+
+
+## Verifica delle risorse di Soglia e della partita dopo il riallineamento
+
+Su Windows con Unreal Engine 5.9.0. Candidato `b6f3d0b36406fe286a6df9cf7205cff51d8277a3`. Stesso modulo Eidolon del test del canone. Il processo di gioco è UnrealEditor con -game.
+
+| Controllo | Stato | Riscontro |
+|---|---|---|
+| Importazione senza renderer | FAIL | L'Editor richiede il rendering per compilare il materiale additivo. |
+| Importazione con rendering | PASS | Materiali della città importati con DX12 e AllowCommandletRendering. SHA-256 del log 1f05a603d0f798bfee2ddcc5f23293c493343aac78ce628dbf80ea28f531ac10. |
+| Compilazione Win64 | PASS | Nuova DLL LaGola. SHA-256 del log e2c7b071934ed7efab236854e9a404630a6cce8e3a61a2b0f2499cbdc3b745b2. |
+| Controllo della scena | PASS | Sei scatti. Selciato e terra associati alle strade, Gilda, scrigno con apertura di 98 gradi e Mimic animato. SHA-256 del log 9b31928792d9e151493b398bbf95a9432c0aaa3d7a0517f83d71e67c2b5786c2. |
+| Partita | PASS | Piano 1, 106 passi del percorso, 4 nemici uccisi, 0 morti, 0 blocchi segnalati, 9 monete. SHA-256 del log 097e14231f7b27cb6446dbd3b513dde1e11c4196496d0a18c421d955e16fe681. |
+| Ripresa | PASS | Nuovo processo, stesso slot di collaudo con verifica=1. Piano 1, 149 passi del percorso, 5 nemici uccisi, 0 morti, 0 blocchi segnalati, 26 monete. SHA-256 del log dba3a1206388b217bc4f9d7d5ce5b5ceb4d5c47a235d95c2bae8c662b7ea987a. |
+| Test del registro | PASS | Dieci checkpoint, 57 PR dei sorgenti e 1.610 percorsi integrati confrontati con le voci di Git. |
+| Conservazione | PASS | Otto casi sintetici, inclusi conflitti ed esclusione delle destinazioni Git. |
+| Packaging e avvio autonomo | NON ESEGUITO | Esclusi su richiesta di Brendon. |
+
+I 18 test automatici del modulo Eidolon hanno un rapporto distinto. Prima della loro esecuzione il log dell'Editor contiene 14 righe generiche “Condition failed” anche negli avvii precedenti. L'origine è non verificata. La mappa ha superato il controllo con zero errori e zero avvisi. Due test hanno emesso un avviso per l'assenza dello slot iniziale EidolonCampaign01. Le partite automatiche usano l'invulnerabilità e uno slot di prova. Il campione non copre tutte le combinazioni dei piani o l'intera trama.
+
+### Lettura degli scatti e dei registri
+
+Al primo piano sono stati registrati tre percorsi positivi fra le scale. La distanza minima sulla griglia era di 157 passi nella prova fotografica, 106 nella partita e 149 dopo il riavvio. La ricerca controlla le caselle percorribili nelle quattro direzioni. Collisioni del personaggio, recupero della chiave e completamento manuale del piano richiedono prove separate.
+
+La foto dalla piazza ora inquadra la facciata della Gilda e la pavimentazione è visibile. Si vedono ancora superfici uniformi e grigie a Soglia, pareti molto scure e pochi dettagli sul fronte dello scrigno. Nel registro delle foto la comparsa Umano_01_UomoAdulto risulta indisponibile. Il sorgente FBX è conservato tra gli originali privati. Il pacchetto di gioco per quella comparsa e le sue animazioni Anim2 sono da ricostruire e verificare. I venti personaggi importati in precedenza usano un'altra serie di modelli.
+
+Dopo l'inizializzazione e scartando il fotogramma zero, la ripresa precedente presentava 1347 righe FlushAsyncLoading. Nel nuovo campione della stessa durata ne risultano 11. Questa misura descrive i messaggi del registro, senza stimare gli fps. Un primo tentativo di avviare la partita subito dopo le foto si è fermato sulla protezione contro due processi Unreal contemporanei. Le due prove concluse fanno riferimento all'avvio successivo.
+
+### Correzione del materiale della scia
+
+| Prova | Stato | Riscontro |
+|---|---|---|
+| Materiale istanziato nei primi due processi | FAIL | Unreal impiegava il materiale di riserva per le istanze di M_VFX_Additivo. |
+| Aggiornamento del pacchetto locale | PASS | Abilitato used_with_instanced_static_meshes con gola_vfx_istanze.py. SHA-256 del registro 1db6c20c57e82ebea7160bd7d5c269fdf838d1d3714aff913698f4d9742b5e7b. |
+| Nuova partita breve in Unreal | PASS | Nuovo processo Windows DX12 con lo stesso codice di gioco, slot di prova e pacchetto aggiornato. Partita conclusa senza il precedente avviso di materiale di riserva per M_VFX_Additivo. SHA-256 del registro 9d25ad2f61392f7f4bbbb5130e3fd3d91282e0e2fdf3d737308c4f9a98c53fb7. |
+
+Il controllo del materiale riguarda il caricamento. La resa di tutti gli elementi della scia resta da valutare giocando.
