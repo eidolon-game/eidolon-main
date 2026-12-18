@@ -217,6 +217,7 @@ def build_map(unreal, layout, cells, gate):
 
     # A dark approach, warm side light across the attack and a cold return
     # through the gate. No light or material signifies a narrative unlock.
+    height = layout["height_cm"]
     fixtures = {
         "entry": (0,50,3650,1070,500), "checkpoint": (0,-20,3400,1020,525),
         "encounter": (-95,-225,3700,1980,725), "secret": (0,-20,3250,730,425),

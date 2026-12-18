@@ -113,3 +113,22 @@ Windows, base 334567a2113fd8d98af35a7a44a43a3e1b4e633f, progetto UE 5.9.0. [Dett
 | Archivi dei test Game | PASS | 7 ZIP, 21 voci |
 | Recupero dei quattro ZIP storici di Pages | FAIL | Contenuto non verificato, HTTP 404 in download |
 | Ricostruzione statica e confronto con la demo online | PASS | 16 file, 3.859.458 byte |
+
+### Generazione del primo piano e controlli della campagna
+
+Windows, progetto UE 5.9.0. Base [27df6f5](https://github.com/eidolon-game/eidolon-main/tree/27df6f5cde9f8be77858b7eb95bc27acf645a9eb). Le prove seguenti riguardano il codice offline della PR e i dati e i pacchetti di prova indicati. La mappa reale in Unreal richiede una verifica separata.
+
+| Prova | Stato | Riscontro |
+| --- | --- | --- |
+| Generazione di AbyssFloor001 prima della correzione | FAIL | Due errori in tre casi. Il primo PointLight usava height senza definirla, interrompendo la costruzione prima del salvataggio. La verifica della sola pianta passava. |
+| Generazione di AbyssFloor001 con altezza presa dalla pianta | PASS | tests/test_abyss_generation.py, tre casi con API Unreal simulate. Sei luci a 260 cm, rientro e ingresso invariati, riuso della mappa già salvata e gestione di un rifiuto del salvataggio. |
+| Primo test del manifesto | FAIL | Il test forniva solo il prologo e 21 mappe. Il generatore ha correttamente rifiutato il manifesto per la mancanza di AbyssFloor022. |
+| Test completi della lista delle mappe | PASS | tests/test_first_descent.py e tests/route_packages.py coprono il prologo, 100 piani dell’Abisso, 23 capitoli e 100 sale della Scala. Controllati anche i casi di file vuoto o mancante. Sono file temporanei sintetici. Nessuna cottura. |
+| Suite offline di Prima Discesa | PASS | 24 casi complessivi, inclusi i tre casi del generatore. Eseguiti test_abyss_generation, test_first_descent, test_first_descent_walk, test_crawler_rig, test_stage_references, test_campaign_route e route_packages. |
+| Valutazione delle piante | PASS | create_authored_campaign_maps.py --validate ha controllato il prologo, le piante da 1 a 21, i 79 piani provvisori, 23 capitoli, 100 sale e nove stazioni. |
+| Audio e modello di Mine Borer | PASS | import_mine_borer.py --validate ha controllato quattro parti per 97.916 triangoli e tre suoni. Confrontati anche i WAV dei bundle ripristinati. |
+| Estrazione della prova del quarto capitolo | FAIL iniziale | La copia temporanea dell’azione del prologo chiamava HasExtendedDescent senza portare con sé la funzione. |
+| Passaggio al quarto capitolo dopo la correzione | PASS | tests/test_chapter_four_handoff.py con Clang x64 e ENTRY_MUTATIONS=1. Estratta la funzione reale di verifica dell’estensione. Verificati 29 campi dopo il ripristino e rilevati i tre errori intenzionali di stato, denaro e scrittura duplicata nelle sole copie temporanee. |
+| Coerenza della prova nel registro | FAIL iniziale | Il controllo più severo ha trovato descrizioni di blob precedenti agli adattamenti, a partire da campaign.json. Verificare sempre impronta, descrizione e risultato insieme. |
+
+I tre WAV in ContentSource/MineBorer/Audio corrispondono byte per byte al checkpoint Game ac293a9, alla copia ripristinata di main e alle impronte di manifest.json. Sono file PCM16 mono a 48 kHz, con 14.400 campioni per Windup, 60.960 per Charge e 55.200 per Impact. Nel checkpoint di origine il filtro LFS copre l’estensione, anche se i blob contengono già i dati audio. Nel checkout comune i file sono binari senza filtro LFS. Gli eventuali oggetti remoti privi di riferimenti rimangono non verificati.

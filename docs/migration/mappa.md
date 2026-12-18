@@ -90,3 +90,9 @@ Tools/verifica_kit.py legge gli indici e i blob di Tools. Tools/verifica_kael.py
 ### Cronologia di migrazione fino alla PR 11
 
 Le [dieci PR unite](destinazione.tsv) collegano le teste dei rami ai merge e alla relativa ora di integrazione. [Ripristino Git](ripristino-git.md) descrive i sei archivi conservati fuori da Git e distingue le prove degli originali dagli archivi creati in questo lavoro. Tools/verifica_bundle.py usa Python e Git per confrontare i file con le tabelle di questo punto di recupero. Il revert del merge documentale rimuove il verificatore e le tabelle aggiunte lasciando le copie private e il deploy invariati.
+
+### Generatore e test di Prima Discesa
+
+Il generatore di AbyssFloor001 ricava la quota delle luci dalla pianta. La prova in tests/test_abyss_generation.py, creata nella destinazione, copre il tratto di generazione oltre la validazione della pianta. Il test del manifesto comprende tutte le 224 mappe e quello del cambio di capitolo estrae dal prologo anche HasExtendedDescent. Le tre versioni di origine sono recuperabili tramite [file.tsv](file.tsv). Le prove sono in [prove.md](prove.md#generazione-del-primo-piano-e-controlli-della-campagna). Annullare il merge su un ramo di verifica per ripristinare insieme codice e registro.
+
+Le descrizioni dei blob nella colonna prova corrispondono agli oggetti della destinazione. Il verificatore ora segnala anche descrizioni rimaste ferme a un import precedente, pur in presenza di una colonna blob_destinazione aggiornata. Le colonne del repository, dell’impronta e delle revisioni sorgenti restano immutate.
