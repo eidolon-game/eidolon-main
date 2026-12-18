@@ -122,7 +122,8 @@ static void GpVestiNudi(AGolaGameMode* GM)
 {
 	int32 N = 0; UMaterialInterface* Roccia = GcmPBR(GM, TEXT("rock_wall_10"), 300.f, FLinearColor(0.75f, 0.75f, 0.75f));
 	auto Tinta = [&](FLinearColor C) -> UMaterialInterface* { static TMap<uint32, TWeakObjectPtr<UMaterialInstanceDynamic>> Ca; const uint32 K = C.ToFColor(true).ToPackedARGB(); if (TWeakObjectPtr<UMaterialInstanceDynamic>* W = Ca.Find(K)) if (W->IsValid()) return W->Get(); if (!GM->BaseMat) return nullptr; UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(GM->BaseMat, GM); D->SetVectorParameterValue("Color", C); Ca.Add(K, D); return D; };
-	for (TActorIterator<AActor> It(GM->GetWorld()); It; ++It) { TInlineComponentArray<UStaticMeshComponent*> Cs(*It); for (UStaticMeshComponent* C : Cs) { UStaticMesh* Sm = C->GetStaticMesh(); if (!Sm) continue; const FString Nm = Sm->GetName();
+	if (!Roccia) Roccia = Tinta(FLinearColor(0.125f, 0.105f, 0.085f));
+    for (TActorIterator<AActor> It(GM->GetWorld()); It; ++It) { TInlineComponentArray<UStaticMeshComponent*> Cs(*It); for (UStaticMeshComponent* C : Cs) { UStaticMesh* Sm = C->GetStaticMesh(); if (!Sm) continue; const FString Nm = Sm->GetName();
 		for (int32 i = 0; i < C->GetNumMaterials(); i++) { UMaterialInterface* Mi = C->GetMaterial(i); if (Mi && !Mi->GetName().Contains(TEXT("WorldGrid")) && Mi->GetName() != TEXT("DefaultMaterial")) continue;
 			UMaterialInterface* Nuovo = Nm.Contains(TEXT("Cristallo")) ? Tinta(FLinearColor(0.16f, 0.3f, 0.38f)) : Nm.Contains(TEXT("Spada")) || Nm.Contains(TEXT("SM_W_")) || Nm.Contains(TEXT("Lama")) ? Tinta(FLinearColor(0.3f, 0.31f, 0.33f)) : Nm.Contains(TEXT("Cylinder")) ? Tinta(FLinearColor(0.08f, 0.075f, 0.07f)) : Roccia;
 			if (Nuovo) { C->SetMaterial(i, Nuovo); N++; } } } }

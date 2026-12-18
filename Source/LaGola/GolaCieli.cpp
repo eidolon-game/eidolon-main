@@ -4,6 +4,7 @@
 // in proiezione equirettangolare + l'effetto dello strato calcolato nello shader (Tipo 0-9). Costo: solo i pixel del cielo, niente nubi volumetriche.
 // Il sole (luce direzionale) viene girato dove il cielo dello strato ha la sua fonte di luce. Nei piani chiusi e in città la cupola sparisce.
 #include "CoreMinimal.h"
+#include "GolaMemoria.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Engine/StaticMesh.h"
@@ -57,7 +58,7 @@ void GolaCieloStrato(UWorld* W, int32 F, bool bAperto)
 	const bool bOn = F > 0 && bAperto;
 	{ /* (21 nov) NUVOLE VOLUMETRICHE su Soglia: il cielo della città era un gradiente azzurro vuoto. Materiale semplice del motore, campioni ridotti per la 1660 Ti
 	     (scheda in città a ~12 ms: c'è margine). Si accendono solo in città (F <= 0); i piani hanno la cupola fotografica. gola.Nuvole 0 le spegne. */
-	  static TAutoConsoleVariable<int32> CVNuvole(TEXT("gola.Nuvole"), 1, TEXT("Nuvole volumetriche sopra Soglia (0 spente)"));
+	  static TAutoConsoleVariable<int32> CVNuvole(TEXT("gola.Nuvole"), GolaMemoriaRidotta() ? 0 : 1, TEXT("Nuvole volumetriche sopra Soglia (0 spente)"));
 	  static TWeakObjectPtr<AActor> GcNuvole;
 	  const bool bNuv = F <= 0 && CVNuvole.GetValueOnGameThread() != 0;
 	  if (bNuv && !GcNuvole.IsValid()) {

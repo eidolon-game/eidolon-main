@@ -1647,7 +1647,14 @@ void AGolaHUD::DrawPlay(float W, float H) {
 	if (GM->bInPrison) Txt(FString::Printf(TEXT("IN CELLA — %.0f s"), GM->World.PrisonT), W * 0.5f, H * 0.42f, FM(), 1.4f, FLinearColor(0.9f, 0.5f, 0.3f), 1);
 	// registro: ultime righe, spariscono dopo pochi secondi
 	{ const float Tn = GetWorld()->GetTimeSeconds(); int32 Shown = 0; const float LX = W - 20 * S, LY = (GM->CurrentFloor > 0 ? 262 : !GM->InInterior() ? 220 : 24) * S;   /* sotto la minimappa (anche in città) */
-	  for (int i = 0; i < GM->Log.Num() && Shown < 3; i++) { const float Age = GM->LogT.IsValidIndex(i) ? Tn - GM->LogT[i] : 99.f; if (Age > 7.f) continue; const float A = FMath::Clamp(7.f - Age, 0.f, 1.f);
+	  for (int i = 0; i < GM->Log.Num() && Shown < 3; i++) { const float Age = GM->LogT.IsValidIndex(i) ? Tn - GM->LogT[i] : 99.f; if (Age > 7.f) continue;
+        // La battuta resta nel registro. Mostrala una sola volta durante il sottotitolo.
+        if (GM->WorldMsgT > 0.f && !GM->InDialogue() && GM->Log[i] == GM->WorldMsg)
+        {
+            extern int32 GolaArenaFase();
+            if (GolaArenaFase() < 2) continue;
+        }
+        const float A = FMath::Clamp(7.f - Age, 0.f, 1.f);
 		FString L = GM->Log[i]; if (L.Len() > 70) L = L.Left(68) + TEXT("…"); Txt(L, LX, LY + Shown * 18 * S, FS(), 0.95f, FLinearColor(0.85f, 0.83f, 0.78f, A), 2); Shown++; } }
 
 	// prompt d'interazione (stabile: sempre lo stesso finché resti vicino)
