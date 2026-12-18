@@ -109,13 +109,19 @@ class RouteMaps(unittest.TestCase):
                 "Campaign->BeginValdrisFirstDescent()", "chapter_3_riven_spoken", "Anchors.Find(Registration)",
                 "!QuestInteraction.CanReachTarget(*Player, *Target, Registration, InteractionRange)) return",
                 "if (!bWarningHeard)", "bWarningHeard = true", "return", "Campaign->FinishSecondDay()",
-                "QuestInteraction.CanReachTarget(*Player, *Target, Descent", "CompletedFloor + 1",
+                "QuestInteraction.CanReachTarget(*Player, *Target, Descent", "Route::Plan(Campaign->ReadRouteCheckpoint(), HasExtendedDescent())",
+                "Route::Resolve(Campaign->ReadRouteCheckpoint(), Next.TargetFloor",
                 "FPackageName::DoesPackageExist(Destination)", "UGameplayStatics::OpenLevel")
         ordered(abyss, "FEidolonCampaignRoutePort::AcceptsDescent", "CanInteractAt(*Player, ReturnExit)",
                 "/Game/Eidolon/Maps/CampaignChapter04", "AEidolonCampaignRouteGameMode::ResumeMap(*Campaign)",
                 "DoesPackageExist(Destination)", "OpenLevel")
-        ordered(surface, "route_guild_door", "AEidolonCampaignRouteGameMode::ResumeMap",
-                "DoesPackageExist(Destination)", "OpenLevel")
+        ordered((src / "World/EidolonCampaignEntry.h").read_text(),
+                "EffectiveProgress(Save.Chapter", "Progress.CompletedFloor + 1",
+                "Next.ExpectedRevision != ExpectedRevision", "!Exists(Next.TargetFloor)")
+        ordered((src / "Quest/Route/EidolonCampaignRoutePort.h").read_text(),
+                "AcceptsDescent", "route_guild_door", "bool CanResume()")
+        ordered(surface, "AEidolonCampaignRouteGameMode::ResumeMap",
+                "DoesPackageExist(ResumeDestination)", "OpenLevel(this, FName(*ResumeDestination))")
 
     def test_generator_assigns_marker_roles(self):
         # Exercise the existing build entry with an editor double. Only properties

@@ -72,6 +72,18 @@ int main()
     assert(Route::PlanExit(save, Route::LastAuthoredFloor).Result == Status::PreviewEnd);
     assert(Route::PlanExit(save, Route::LastAuthoredFloor - 1).Result == Status::Invalid);
     assert(Route::Resolve(save, 22, 21, [](int) { assert(false); return true; }).Result == Status::Invalid);
+    assert(Route::PlanExit(save, 21, true).TargetFloor == 22);
+    assert(Route::Resolve(save, 22, 21, [](int n) { return n == 22; }, true).Result == Status::Ready);
+    assert(Route::Resolve(save, 22, 21, [](int) { return false; }, true).Result == Status::MissingMap);
+    for (int n = 21; n < 100; ++n)
+    {
+        auto extended = save;
+        extended.Abyss = {n, n >= 90};
+        const auto route = Route::PlanExit(extended, n, true);
+        assert(route.Result == Status::Ready && route.TargetFloor == n + 1);
+        assert(Route::PlanExit(extended, n - 1, true).Result == Status::Invalid);
+        assert(Route::Resolve(extended, n + 1, route.ExpectedRevision - 1, [](int) { assert(false); return true; }, true).Result == Status::Invalid);
+    }
     ++save.Abyss.CompletedFloor;
     assert(Route::Plan(save).Result == Status::Invalid);
     std::cout << "PASS: Valdris, floor 2 through " << Route::LastAuthoredFloor
