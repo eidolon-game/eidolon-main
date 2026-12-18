@@ -4,6 +4,6 @@ public class LaGolaEditorTarget : TargetRules {
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.V7;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		ExtraModuleNames.Add("LaGola");
+		ExtraModuleNames.AddRange(new[] { "LaGola", "Eidolon" });
 	}
 }
