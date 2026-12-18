@@ -4,6 +4,7 @@
 	"Category": "",
 	"Description": "La Gola - action RPG dark fantasy (C++)",
 	"Modules": [
+		{"Name":"Eidolon","Type":"Runtime","LoadingPhase":"Default"},
 		{
 			"Name": "LaGola",
 			"Type": "Runtime",
