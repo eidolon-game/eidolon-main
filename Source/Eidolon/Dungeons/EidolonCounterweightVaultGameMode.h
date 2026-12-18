@@ -61,5 +61,5 @@ class EIDOLON_API AEidolonVaultCrawler : public AEidolonArenaEnemy
 public:
     void BeginPlay() override;
     float TakeDamage(float Amount, const FDamageEvent& Event,
-                     AController* Instigator, AActor* Causer) override;
+                     AController* DamageInstigator, AActor* Causer) override;
 };

@@ -1,4 +1,4 @@
-#include "Animation/EidolonAnimationPolicy.h"
+#include "EidolonAnimationPolicy.h"
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEidolonAnimationPolicyTest,"Eidolon.Animation.Policy",EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

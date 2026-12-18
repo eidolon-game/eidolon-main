@@ -17,7 +17,7 @@ public:
     void BeginPlay() override;
     void Tick(float DeltaSeconds) override;
     float TakeDamage(float Amount, const FDamageEvent& Event,
-                     AController* Instigator, AActor* Causer) override;
+                     AController* DamageInstigator, AActor* Causer) override;
 
     // Three adjacent actor-center positions at one authored arena cross-link.
     bool SetLanePositions(const TArray<FVector>& Positions);

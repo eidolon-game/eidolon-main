@@ -149,9 +149,9 @@ bool AEidolonQuarryThresholdGameMode::BindCompletionActors(UWorld& World)
 
 bool AEidolonQuarryThresholdGameMode::InteractWithControl(AEidolonCharacter& Player, const ATargetPoint& Control)
 {
-    const auto* Gate = QuarryGate.Get();
-    return Gate && Player.GetActorLocation().X < Gate->GetActorLocation().X
-        && Control.GetActorLocation().X < Gate->GetActorLocation().X && CanInteractAt(Player, &Control);
+    const auto* LocalGate = QuarryGate.Get();
+    return LocalGate && Player.GetActorLocation().X < LocalGate->GetActorLocation().X
+        && Control.GetActorLocation().X < LocalGate->GetActorLocation().X && CanInteractAt(Player, &Control);
 }
 
 void AEidolonQuarryThresholdGameMode::SpawnOptionalThreats()

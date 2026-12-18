@@ -176,17 +176,17 @@ void AEidolonRattleMillipede::Tick(float DeltaSeconds)
 void AEidolonRattleMillipede::UpdateTelegraph()
 {
     using namespace EidolonRattleMillipede;
-    const bool Windup = Attack.Current == Phase::Telegraph;
+    const bool bPreparingAttack = Attack.Current == Phase::Telegraph;
     const bool Striking = Attack.Current == Phase::Strike;
-    const double Opening = Striking ? 78.0 : Windup ? 52.0 : 0.0;
+    const double Opening = Striking ? 78.0 : bPreparingAttack ? 52.0 : 0.0;
     for (int32 Index = 0; Index < Plates.Num(); ++Index)
     {
         Plates[Index]->SetRelativeLocation(FVector(-37.0 - 37.0 * Index, (Index % 2 == 0 ? 1.0 : -1.0) * 8.0, 0.0));
         Plates[Index]->SetRelativeRotation(FRotator(0.0, 0.0, Attack.LockedSide * Opening));
     }
 
-    Telegraph->SetHiddenInGame(!Windup && !Striking);
-    if (!Windup && !Striking) return;
+    Telegraph->SetHiddenInGame(!bPreparingAttack && !Striking);
+    if (!bPreparingAttack && !Striking) return;
 
     const double Thickness = Striking ? 8.0 : 2.0;
     const FVector Center = GetActorLocation() + GetActorForwardVector() * ((NoseCm + TailCm) / 2.0)
@@ -197,14 +197,14 @@ void AEidolonRattleMillipede::UpdateTelegraph()
 }
 
 float AEidolonRattleMillipede::TakeDamage(float Amount, const FDamageEvent& Event,
-                                          AController* Instigator, AActor* Causer)
+                                          AController* DamageInstigator, AActor* Causer)
 {
     auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !Instigator
-        || Player->GetController() != Instigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
+    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !DamageInstigator
+        || Player->GetController() != DamageInstigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
     {
         return 0.0f;
     }
 
-    return Super::TakeDamage(Amount, Event, Instigator, Causer);
+    return Super::TakeDamage(Amount, Event, DamageInstigator, Causer);
 }

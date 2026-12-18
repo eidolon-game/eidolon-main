@@ -1,8 +1,8 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "Combat/EidolonCombatRules.h"
-#include "Combat/EidolonEnemyEncounter.h"
+#include "EidolonCombatRules.h"
+#include "EidolonEnemyEncounter.h"
 #include "EidolonCombatComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FEidolonCombatImpact,AActor*,Source,int32,Outcome);

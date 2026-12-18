@@ -1,5 +1,5 @@
 #pragma once
-#include "Combat/EidolonCombatProfiles.h"
+#include "EidolonCombatProfiles.h"
 namespace EidolonCombat
 {
 // Encounter-local state. Only the validated objective owner may break anchors.

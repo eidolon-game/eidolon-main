@@ -94,18 +94,18 @@ bool AEidolonVaultPincer::HasClearSweep(const AActor& Target) const
 }
 
 float AEidolonVaultPincer::TakeDamage(float Amount, const FDamageEvent& Event,
-                                     AController* Instigator, AActor* Causer)
+                                     AController* DamageInstigator, AActor* Causer)
 {
     auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !Instigator
-        || Player->GetController() != Instigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
+    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !DamageInstigator
+        || Player->GetController() != DamageInstigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
     {
         return 0.0f;
     }
 
     const FVector Direction = (Player->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
     const double Dot = FVector::DotProduct(GetActorForwardVector(), Direction);
-    return Super::TakeDamage(Amount * Attack.DamageMultiplier(Dot), Event, Instigator, Causer);
+    return Super::TakeDamage(Amount * Attack.DamageMultiplier(Dot), Event, DamageInstigator, Causer);
 }
 
 void AEidolonVaultPincer::UpdatePresentation()
