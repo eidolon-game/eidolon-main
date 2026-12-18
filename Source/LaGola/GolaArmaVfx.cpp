@@ -50,6 +50,7 @@ namespace {
 		TWeakObjectPtr<UProceduralMeshComponent> Scia;
 		TWeakObjectPtr<UMaterialInstanceDynamic> MatPart, MatScia, MatArco, MatOver;
 		TArray<FVector> SciaA, SciaB; TArray<float> SciaT;
+		bool bMaterialeAssente = false;
 		int32 Elem = -2; float Acc = 0.f, ArcoT = 0.f, Tempo = 0.f; bool bArcoOn = false; float SciaFine = -1.f;
 	};
 	FArvStato GArv;
@@ -79,9 +80,16 @@ namespace {
 	void ArvFxVia() { for (auto& C : GArvFxC) if (C.IsValid()) C->DestroyComponent(); GArvFxC.Reset(); }
 
 	UMaterialInstanceDynamic* ArvMat(AGolaCharacter* P, FLinearColor C, float Forza) {
-		static UMaterialInterface* Base = nullptr;
+		if (GArv.bMaterialeAssente) return nullptr;
+		static TWeakObjectPtr<UMaterialInterface> MatAdditivo;
+		UMaterialInterface* Base = MatAdditivo.Get();
 		if (!Base) Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/VFX/M_VFX_Additivo.M_VFX_Additivo"), nullptr, LOAD_NoWarn | LOAD_Quiet);
-		if (!Base) return nullptr;
+		if (!Base) {
+			GArv.bMaterialeAssente = true;
+			UE_LOG(LogTemp, Display, TEXT("[Gola] Materiale additivo non disponibile. Resto degli effetti attivo."));
+			return nullptr;
+		}
+		MatAdditivo = Base;
 		UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Base, P); M->SetVectorParameterValue(TEXT("Colore"), C); M->SetScalarParameterValue(TEXT("Forza"), Forza); return M;
 	}
 	UStaticMeshComponent* ArvPezzo(AGolaCharacter* P, UStaticMesh* Mesh) {
@@ -142,7 +150,7 @@ void GolaArmaVfxTick(AGolaCharacter* P, float Dt) {
 	}
 	// materiali dell'elemento (si rifanno quando cambia l'arma o l'elemento)
 	const FLinearColor Col = El >= 0 ? GArvDef[El].Col : GArvPallido;
-	if (El != GArv.Elem || !GArv.MatPart.IsValid() || !GArv.MatScia.IsValid()) {
+	if (El != GArv.Elem || (!GArv.bMaterialeAssente && (!GArv.MatPart.IsValid() || !GArv.MatScia.IsValid()))) {
 		GArv.Elem = El;
 		GArv.MatPart = ArvMat(P, Col, El >= 0 ? 1.4f : 0.6f); GArv.MatScia = ArvMat(P, Col, El >= 0 ? 0.3f : 0.12f); GArv.MatArco = ArvMat(P, FLinearColor(0.85f, 0.9f, 1.f), 2.6f);
 		GArv.MatOver = El >= 0 ? ArvMat(P, Col, GArvDef[El].Bagliore * 0.2f) : nullptr;
@@ -170,6 +178,8 @@ void GolaArmaVfxTick(AGolaCharacter* P, float Dt) {
 			L->SetWorldLocation(Base + Asse * 0.6f); L->SetLightColor(Col); L->SetIntensity(GArvDef[El].LuceI * 0.75f * Pot * FMath::Max(0.1f, Fl)); L->SetVisibility(true); }
 		else L->SetVisibility(false);
 	}
+	// Senza il materiale additivo restano la luce e gli effetti esterni. Evita geometrie opache.
+	if (GArv.bMaterialeAssente) return;
 	// ---- particelle dell'elemento
 	if (El >= 0) {
 		const FArvElem& D = GArvDef[El];

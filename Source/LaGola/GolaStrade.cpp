@@ -62,6 +62,18 @@ void GolaStradeCostruisci(UWorld* W, TArray<AActor*>& FA)
 	for (float r = GsnRG + 1500.f; r < GsnRMura - 1100.f; r += 1450.f) { TArray<FVector2D> P; GsnCerchio(P, r - 725.f); GsnNastro(r < 9850.f ? Fan : Sel, P, r < 9850.f ? 380.f : 330.f, true); }   // i vicoli tra le file
 	UMaterialInterface* MSel = GcmPBR(Host, TEXT("cobblestone_floor_08"), 260.f, FLinearColor(0.78f, 0.74f, 0.68f));
 	UMaterialInterface* MFan = GcmPBR(Host, TEXT("muddy_tracks"), 300.f, FLinearColor(0.62f, 0.56f, 0.48f));
+	// I pacchetti locali della Gola usano le UV del nastro quando il kit Poly Haven non è installato.
+	auto MaterialeStrada = [Host](const TCHAR* Percorso, const FLinearColor& Colore) -> UMaterialInterface* {
+		if (UMaterialInterface* Locale = LoadObject<UMaterialInterface>(nullptr, Percorso, nullptr, LOAD_NoWarn | LOAD_Quiet)) return Locale;
+		UMaterialInterface* Fondo = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/M_Gola.M_Gola"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!Fondo) return nullptr;
+		UMaterialInstanceDynamic* Tinta = UMaterialInstanceDynamic::Create(Fondo, Host);
+		if (Tinta) Tinta->SetVectorParameterValue(TEXT("Color"), Colore);
+		return Tinta;
+	};
+	if (!MSel) MSel = MaterialeStrada(TEXT("/Game/LaGola/Strade/M_Selciato.M_Selciato"), FLinearColor(0.27f, 0.235f, 0.19f));
+	if (!MFan) MFan = MaterialeStrada(TEXT("/Game/LaGola/Strade/M_Terra.M_Terra"), FLinearColor(0.145f, 0.092f, 0.051f));
+	UE_LOG(LogTemp, Display, TEXT("[STRADE] selciato=%s terra=%s"), *GetNameSafe(MSel), *GetNameSafe(MFan));
 	PM->CreateMeshSection_LinearColor(0, Sel.V, Sel.T, Sel.N, Sel.UV, Sel.C, Sel.Tg, false); if (MSel) PM->SetMaterial(0, MSel);
 	PM->CreateMeshSection_LinearColor(1, Fan.V, Fan.T, Fan.N, Fan.UV, Fan.C, Fan.Tg, false); if (MFan) PM->SetMaterial(1, MFan);
 	PM->RegisterComponent();
