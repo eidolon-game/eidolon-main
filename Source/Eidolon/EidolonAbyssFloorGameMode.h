@@ -79,7 +79,7 @@ public:
     float TrialReach() const { return GetEncounterReach(); }
     float StrikeTime() const;
     virtual float TakeDamage(float Amount, const FDamageEvent& Event,
-                             AController* Instigator, AActor* Causer) override;
+                             AController* DamageInstigator, AActor* Causer) override;
 
 private:
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Visual;

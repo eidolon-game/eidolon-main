@@ -472,18 +472,18 @@ void AEidolonFirstDescentCrawler::Tick(float DeltaSeconds)
 }
 
 float AEidolonFirstDescentCrawler::TakeDamage(float Amount, const FDamageEvent& Event,
-                                             AController* Instigator, AActor* Causer)
+                                             AController* DamageInstigator, AActor* Causer)
 {
     auto* Mode = GetWorld()->GetAuthGameMode<AEidolonAbyssFloorGameMode>();
     auto* Player = Cast<AEidolonCharacter>(Causer);
     if (!FMath::IsFinite(Amount) || Amount <= 0.0f || !Mode || Mode->ActiveCrawler.Get() != this || !Mode->IsActivePlayer(Player)
-        || !Instigator || Player->GetController() != Instigator)
+        || !DamageInstigator || Player->GetController() != DamageInstigator)
     {
         return 0.0f;
     }
 
     // The delegate fires once, while the defeated actor still exists.
-    return Super::TakeDamage(Amount, Event, Instigator, Causer);
+    return Super::TakeDamage(Amount, Event, DamageInstigator, Causer);
 }
 
 const AActor* AEidolonAbyssFloorGameMode::FirstDescentDestination() const

@@ -1,6 +1,6 @@
-#include "Combat/EidolonLegacyCombatAdapter.h"
-#include "Combat/EidolonCombatComponent.h"
-#include "Combat/EidolonCombatProfiles.h"
+#include "EidolonLegacyCombatAdapter.h"
+#include "EidolonCombatComponent.h"
+#include "EidolonCombatProfiles.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 UEidolonCombatComponent* UEidolonLegacyCombatAdapter::Combat() const

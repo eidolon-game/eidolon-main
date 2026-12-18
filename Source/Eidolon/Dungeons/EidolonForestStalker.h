@@ -17,7 +17,7 @@ public:
     void BeginPlay() override;
     void Tick(float DeltaSeconds) override;
     float TakeDamage(float Amount, const FDamageEvent& Event,
-                     AController* Instigator, AActor* Causer) override;
+                     AController* DamageInstigator, AActor* Causer) override;
     bool ConfigurePerch(const FVector& PerchFeet, const FVector& LandingFeet, bool bWaitForPlayer = false);
     void EnableCanalGroundFollowing();
     void SetAttackPartner(AEidolonForestStalker* Other);
@@ -33,7 +33,7 @@ private:
     bool IsAttackInProgress() const;
     bool IsPartnerAttacking() const;
     bool SweepGrounded(const FVector& Movement, FHitResult& Hit, bool bFollowGrade = false);
-    void StalkToward(const FVector& Destination, double DeltaSeconds, double Speed);
+    void StalkToward(const FVector& Destination, double DeltaSeconds, double StalkSpeed);
     void UpdatePose();
     bool TickPerch(AEidolonCharacter* Player, bool bVisible, double DeltaSeconds);
     bool IsPerchPathClear(const FVector& Lower, const AActor* PreviewTarget = nullptr) const;

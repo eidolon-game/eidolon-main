@@ -2,7 +2,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "EidolonCoreLog.h"
 
-namespace { const FString Slot = TEXT("eidolon_preferences_v1"); }
+namespace { const FString EidolonSettingsSlot = TEXT("eidolon_preferences_v1"); }
 
 void UEidolonPlayerSettings::Sanitize()
 {
@@ -17,9 +17,9 @@ void UEidolonPlayerSettings::Sanitize()
 UEidolonPlayerSettings* UEidolonPlayerSettings::LoadPreferences()
 {
     if (!IsInGameThread()) return nullptr;
-    if (!UGameplayStatics::DoesSaveGameExist(Slot, 0))
+    if (!UGameplayStatics::DoesSaveGameExist(EidolonSettingsSlot, 0))
         return Cast<UEidolonPlayerSettings>(UGameplayStatics::CreateSaveGameObject(StaticClass()));
-    auto* Settings = Cast<UEidolonPlayerSettings>(UGameplayStatics::LoadGameFromSlot(Slot, 0));
+    auto* Settings = Cast<UEidolonPlayerSettings>(UGameplayStatics::LoadGameFromSlot(EidolonSettingsSlot, 0));
     if (!Settings || Settings->SchemaVersion != 1)
     {
         UE_LOG(LogEidolonCore, Warning, TEXT("Preferences unreadable or unsupported; refusing implicit overwrite"));
@@ -32,7 +32,7 @@ bool UEidolonPlayerSettings::SavePreferences()
 {
     if (!IsInGameThread() || SchemaVersion != 1) return false;
     Sanitize();
-    const bool bSaved = UGameplayStatics::SaveGameToSlot(this, Slot, 0);
+    const bool bSaved = UGameplayStatics::SaveGameToSlot(this, EidolonSettingsSlot, 0);
     if (!bSaved) UE_LOG(LogEidolonCore, Error, TEXT("Preferences save failed"));
     return bSaved;
 }

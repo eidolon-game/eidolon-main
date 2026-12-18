@@ -63,7 +63,7 @@ void AEidolonCenserHagfish::Tick(float DeltaSeconds)
 
     using namespace EidolonCenserHagfish;
     const Phase Previous = Attack.Current;
-    auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+    auto* Player = ::Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
     const bool PlayerAvailable = Player && !Player->IsDefeated();
 
     if (Previous == Phase::Ready)
@@ -130,14 +130,14 @@ void AEidolonCenserHagfish::UpdateStrip()
 }
 
 float AEidolonCenserHagfish::TakeDamage(float Amount, const FDamageEvent& Event,
-                                       AController* Instigator, AActor* Causer)
+                                       AController* DamageInstigator, AActor* Causer)
 {
-    auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !Instigator
-        || Player->GetController() != Instigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
+    auto* Player = ::Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !DamageInstigator
+        || Player->GetController() != DamageInstigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
     {
         return 0.0f;
     }
 
-    return Super::TakeDamage(Amount, Event, Instigator, Causer);
+    return Super::TakeDamage(Amount, Event, DamageInstigator, Causer);
 }

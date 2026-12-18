@@ -44,13 +44,13 @@ bool AEidolonRootletCanalGameMode::BindCompletionActors(UWorld& World)
 
 void AEidolonRootletCanalGameMode::UpdateCompletionActors(bool bCompleted)
 {
-    if (auto* Gate = Portcullis.Get())
+    if (auto* LocalGate = Portcullis.Get())
     {
         if (const auto* Raised = RaisedGate.Get())
         {
             const FVector Pose = bCompleted ? Raised->GetActorLocation() : ClosedGatePosition;
-            if (Gate->SetActorLocation(Pose) || Gate->GetActorLocation().Equals(Pose))
-                Gate->SetActorHiddenInGame(false);
+            if (LocalGate->SetActorLocation(Pose) || LocalGate->GetActorLocation().Equals(Pose))
+                LocalGate->SetActorHiddenInGame(false);
         }
     }
     if (auto* Weight = Counterweight.Get())
@@ -62,9 +62,9 @@ void AEidolonRootletCanalGameMode::UpdateCompletionActors(bool bCompleted)
 
 bool AEidolonRootletCanalGameMode::InteractWithControl(AEidolonCharacter& Player, const ATargetPoint& Control)
 {
-    const auto* Gate = Portcullis.Get();
-    if (!Gate) return false;
-    const FVector Normal = Gate->GetActorForwardVector();
+    const auto* LocalGate = Portcullis.Get();
+    if (!LocalGate) return false;
+    const FVector Normal = LocalGate->GetActorForwardVector();
     return EidolonRootletCanal::IsOnReleaseSide(
         FVector::DotProduct(Player.GetActorLocation() - ClosedGatePosition, Normal),
         FVector::DotProduct(Control.GetActorLocation() - ClosedGatePosition, Normal))

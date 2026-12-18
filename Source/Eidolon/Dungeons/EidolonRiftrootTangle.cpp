@@ -115,10 +115,10 @@ bool AEidolonRiftrootTangle::IsFaultRouteClear() const
     const FVector Start = GetActorLocation();
     const FVector Travel = FaultDestination - Start;
     const FQuat Facing = Travel.GetSafeNormal2D().Rotation().Quaternion();
-    const FCollisionShape Body = FCollisionShape::MakeBox(FVector(205.0, 175.0, 155.0));
+    const FCollisionShape ClearanceBody = FCollisionShape::MakeBox(FVector(205.0, 175.0, 155.0));
     const FCollisionQueryParams Query(SCENE_QUERY_STAT(EidolonRiftrootTravel), false, this);
-    if (GetWorld()->OverlapBlockingTestByChannel(FaultDestination, Facing, ECC_Pawn, Body, Query)
-        || GetWorld()->SweepTestByChannel(Start, FaultDestination, Facing, ECC_Pawn, Body, Query))
+    if (GetWorld()->OverlapBlockingTestByChannel(FaultDestination, Facing, ECC_Pawn, ClearanceBody, Query)
+        || GetWorld()->SweepTestByChannel(Start, FaultDestination, Facing, ECC_Pawn, ClearanceBody, Query))
     {
         return false;
     }
@@ -307,11 +307,11 @@ void AEidolonRiftrootTangle::UpdatePose()
 }
 
 float AEidolonRiftrootTangle::TakeDamage(float Amount, const FDamageEvent& Event,
-                                         AController* Instigator, AActor* Causer)
+                                         AController* DamageInstigator, AActor* Causer)
 {
     auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !Instigator
-        || Player->GetController() != Instigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
+    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !DamageInstigator
+        || Player->GetController() != DamageInstigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
     {
         return 0.0f;
     }
@@ -320,7 +320,7 @@ float AEidolonRiftrootTangle::TakeDamage(float Amount, const FDamageEvent& Event
     const double Multiplier = Attack.DamageMultiplier(FVector::DotProduct(Offset, GetActorForwardVector()),
                                                        FVector::DotProduct(Offset, GetActorRightVector()));
     const float Capped = FMath::Min(Amount, GetHealth());
-    const float Applied = Super::TakeDamage(Capped * static_cast<float>(Multiplier), Event, Instigator, Causer);
+    const float Applied = Super::TakeDamage(Capped * static_cast<float>(Multiplier), Event, DamageInstigator, Causer);
     Attack.ObserveHealth(GetHealth(), StartingHealth);
     return Applied;
 }

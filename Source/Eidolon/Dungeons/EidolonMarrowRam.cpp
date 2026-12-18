@@ -137,16 +137,16 @@ void AEidolonMarrowRam::UpdatePose()
 }
 
 float AEidolonMarrowRam::TakeDamage(float Amount, const FDamageEvent& Event,
-                                    AController* Instigator, AActor* Causer)
+                                    AController* DamageInstigator, AActor* Causer)
 {
     auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !Instigator
-        || Player->GetController() != Instigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
+    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !DamageInstigator
+        || Player->GetController() != DamageInstigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
     {
         return 0.0f;
     }
 
     const float CappedAmount = FMath::Min(Amount, GetHealth());
     return Super::TakeDamage(CappedAmount * static_cast<float>(Attack.DamageMultiplier()),
-                             Event, Instigator, Causer);
+                             Event, DamageInstigator, Causer);
 }

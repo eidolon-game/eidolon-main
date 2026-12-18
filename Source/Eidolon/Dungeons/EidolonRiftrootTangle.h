@@ -17,7 +17,7 @@ public:
     void BeginPlay() override;
     void Tick(float DeltaSeconds) override;
     float TakeDamage(float Amount, const FDamageEvent& Event,
-                     AController* Instigator, AActor* Causer) override;
+                     AController* DamageInstigator, AActor* Causer) override;
 
     // Coordinates are the feet of the authored center anchors.
     bool ConfigureFaultAdvance(const FVector& SpawnFeet, const FVector& DestinationFeet);

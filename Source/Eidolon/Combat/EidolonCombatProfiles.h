@@ -1,5 +1,5 @@
 #pragma once
-#include "Combat/EidolonCombatRules.h"
+#include "EidolonCombatRules.h"
 namespace EidolonCombat
 {
 struct FProfileAttack { FAttack Attack; float Reach=220.f, Radius=45.f; };

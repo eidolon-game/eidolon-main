@@ -187,12 +187,12 @@ bool AEidolonForestStalker::SweepGrounded(const FVector& Movement, FHitResult& H
     return true;
 }
 
-void AEidolonForestStalker::StalkToward(const FVector& Destination, double DeltaSeconds, double Speed)
+void AEidolonForestStalker::StalkToward(const FVector& Destination, double DeltaSeconds, double StalkSpeed)
 {
     const FVector Offset = Destination - GetActorLocation();
     const FVector Direction = Offset.GetSafeNormal2D();
     if (Direction.IsNearlyZero()) return;
-    const double Distance = FMath::Min(Offset.Size2D(), FMath::Min(GroundStepCm, Speed * DeltaSeconds));
+    const double Distance = FMath::Min(Offset.Size2D(), FMath::Min(GroundStepCm, StalkSpeed * DeltaSeconds));
     SetActorRotation(Direction.Rotation());
     FHitResult Hit;
     SweepGrounded(Direction * Distance, Hit, true);
@@ -239,12 +239,12 @@ FVector AEidolonForestStalker::GetPerchRoutePoint(const FVector& Lower, double A
 bool AEidolonForestStalker::IsPerchPathClear(const FVector& Lower, const AActor* PreviewTarget) const
 {
     const FQuat Facing = (Lower - PerchCenter).GetSafeNormal2D().Rotation().Quaternion();
-    const FCollisionShape Body = FCollisionShape::MakeBox(FVector(103.0, 68.0, 85.0));
+    const FCollisionShape ClearanceBody = FCollisionShape::MakeBox(FVector(103.0, 68.0, 85.0));
     FCollisionQueryParams Query(SCENE_QUERY_STAT(ForestStalkerPerch), false, this);
     if (PreviewTarget) Query.AddIgnoredActor(PreviewTarget);
 
-    if (GetWorld()->OverlapBlockingTestByChannel(PerchCenter, Facing, ECC_Pawn, Body, Query)
-        || GetWorld()->OverlapBlockingTestByChannel(Lower, Facing, ECC_Pawn, Body, Query))
+    if (GetWorld()->OverlapBlockingTestByChannel(PerchCenter, Facing, ECC_Pawn, ClearanceBody, Query)
+        || GetWorld()->OverlapBlockingTestByChannel(Lower, Facing, ECC_Pawn, ClearanceBody, Query))
     {
         return false;
     }
@@ -254,7 +254,7 @@ bool AEidolonForestStalker::IsPerchPathClear(const FVector& Lower, const AActor*
     for (int32 Index = 1; Index <= Segments; ++Index)
     {
         const FVector Next = GetPerchRoutePoint(Lower, static_cast<double>(Index) / Segments);
-        if (GetWorld()->SweepTestByChannel(Previous, Next, Facing, ECC_Pawn, Body, Query))
+        if (GetWorld()->SweepTestByChannel(Previous, Next, Facing, ECC_Pawn, ClearanceBody, Query))
             return false;
         Previous = Next;
     }
@@ -477,7 +477,7 @@ void AEidolonForestStalker::Tick(float DeltaSeconds)
 void AEidolonForestStalker::UpdatePose()
 {
     using namespace EidolonForestStalker;
-    const bool Windup = Attack.Current == Phase::Windup;
+    const bool bPreparingAttack = Attack.Current == Phase::Windup;
     const bool Active = Attack.Current == Phase::Active;
     const bool Pounce = Attack.Action == Move::Pounce;
     const bool Exposed = Attack.Current == Phase::Recovery && !Attack.bHit;
@@ -485,15 +485,15 @@ void AEidolonForestStalker::UpdatePose()
     {
         const bool Front = Index < 2;
         const double Side = Index % 2 == 0 ? -1.0 : 1.0;
-        Hooks[Index]->SetRelativeLocation(FVector(Front ? 31.0 : -39.0, Side * 43.0, Windup ? -8.0 : -22.0));
-        Hooks[Index]->SetRelativeRotation(FRotator(Front && Active ? -65.0 : Windup ? 34.0 : 14.0, 0.0,
-            Side * (Exposed ? 68.0 : Windup && !Pounce ? 52.0 : 29.0)));
+        Hooks[Index]->SetRelativeLocation(FVector(Front ? 31.0 : -39.0, Side * 43.0, bPreparingAttack ? -8.0 : -22.0));
+        Hooks[Index]->SetRelativeRotation(FRotator(Front && Active ? -65.0 : bPreparingAttack ? 34.0 : 14.0, 0.0,
+            Side * (Exposed ? 68.0 : bPreparingAttack && !Pounce ? 52.0 : 29.0)));
     }
-    Crest->SetRelativeRotation(FRotator(Windup ? 50.0 : Exposed ? -25.0 : 12.0, 0.0, 0.0));
+    Crest->SetRelativeRotation(FRotator(bPreparingAttack ? 50.0 : Exposed ? -25.0 : 12.0, 0.0, 0.0));
 
     // After release, the pounce's marker is hidden so it doesn't track the moving body.
-    Telegraph->SetHiddenInGame(!Windup && !(Active && !Pounce));
-    if (!Windup && !(Active && !Pounce)) return;
+    Telegraph->SetHiddenInGame(!bPreparingAttack && !(Active && !Pounce));
+    if (!bPreparingAttack && !(Active && !Pounce)) return;
     const double Length = Pounce ? Attack.LockedDistanceCm : SweepRangeCm;
     Telegraph->SetWorldLocationAndRotation(GetActorLocation() + GetActorForwardVector() * (Length / 2.0)
         - FVector(0.0, 0.0, TelegraphDropCm), GetActorRotation());
@@ -501,16 +501,16 @@ void AEidolonForestStalker::UpdatePose()
 }
 
 float AEidolonForestStalker::TakeDamage(float Amount, const FDamageEvent& Event,
-                                        AController* Instigator, AActor* Causer)
+                                        AController* DamageInstigator, AActor* Causer)
 {
     auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !Instigator
-        || Player->GetController() != Instigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
+    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !DamageInstigator
+        || Player->GetController() != DamageInstigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
     {
         return 0.0f;
     }
 
     const float CappedAmount = FMath::Min(Amount, GetHealth());
     return Super::TakeDamage(CappedAmount * static_cast<float>(Attack.DamageMultiplier()),
-                             Event, Instigator, Causer);
+                             Event, DamageInstigator, Causer);
 }

@@ -49,7 +49,7 @@ if ($Campaign) {
         throw "Campaign map generation did not write a fresh manifest: $ManifestPath"
     }
 
-    $Manifest = & (Join-Path $PSScriptRoot 'build/Test-CampaignCook.ps1') -ProjectRoot $Root -ManifestPath $ManifestPath
+    $Manifest = & (Join-Path $PSScriptRoot 'build/Test-CampaignCook.ps1') -ProjectRoot $Root -ManifestPath $ManifestPath -FullRoute
     $StartupMap = $Manifest.startup_map
     $MapArgument = '-map=/Game/LaGola/Maps/Gola+' + ($Manifest.maps -join '+')
 } else {
