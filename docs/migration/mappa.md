@@ -96,3 +96,23 @@ Le [dieci PR unite](destinazione.tsv) collegano le teste dei rami ai merge e all
 Il generatore di AbyssFloor001 ricava la quota delle luci dalla pianta. La prova in tests/test_abyss_generation.py, creata nella destinazione, copre il tratto di generazione oltre la validazione della pianta. Il test del manifesto comprende tutte le 224 mappe e quello del cambio di capitolo estrae dal prologo anche HasExtendedDescent. Le tre versioni di origine sono recuperabili tramite [file.tsv](file.tsv). Le prove sono in [prove.md](prove.md#generazione-del-primo-piano-e-controlli-della-campagna). Annullare il merge su un ramo di verifica per ripristinare insieme codice e registro.
 
 Le descrizioni dei blob nella colonna prova corrispondono agli oggetti della destinazione. Il verificatore ora segnala anche descrizioni rimaste ferme a un import precedente, pur in presenza di una colonna blob_destinazione aggiornata. Le colonne del repository, dell’impronta e delle revisioni sorgenti restano immutate.
+
+### Pacchetti dei personaggi
+
+Le copie di lavoro dei personaggi sono conservate fuori da Git. Nessun originale o pacchetto di questo lotto è incluso nel repository. Le impronte dei due indici sono registrate in Tools/ripristina_consegna.py. Le dipendenze e le verifiche di origine di Kael sono nel [riscontro del pilota](risorse-pilota.md), quelle dei file locali di La Gola nel [registro locale](locali.tsv). Le nuove prove sono nel [registro tecnico](prove.md#importazione-e-ricaricamento-dei-personaggi-in-unreal).
+
+| Provenienza | Trasformazione e destinazione | Recupero |
+| --- | --- | --- |
+| GLB Kael_Guild15_Fit.glb, SHA-256 `2225dd9454c879133f364a24a4d8cc270a4782c055d372a63872a720b4f876c7` | Content/Python/eidolon_kael_import.py usa Interchange, unisce per scheletro e assegna i nomi SK_Kael e A_Kael_* in Content/Eidolon/Characters/Kael/R03Fit | Kael.json, 49 pacchetti, 221.957.019 byte |
+| Sei file Content_Raw/NPC/SK_Umano_*.fbx e Content_Raw/Creatures/SK_Cittadino_1.fbx dagli originali privati di La Gola | Tools/Blender/gola_comparse_anim.py adatta le rotazioni in Blender. Content/Python/gola_comparse_import.py importa i corpi e le sequenze in Content/LaGola/NPC/Umani e Anim2 | Comparse.json, 111 pacchetti, 167.871.527 byte |
+
+Da un checkout di collaudo già dotato delle risorse di base, eseguire i due comandi in PowerShell con Python 3 e la variabile di ambiente EIDOLON_PERSONAGGI impostata sulla radice privata del lotto. Conservare gli indici originali byte per byte.
+
+```powershell
+python Tools/ripristina_consegna.py "$env:EIDOLON_PERSONAGGI/Risorse" "$env:EIDOLON_PERSONAGGI/Comparse.json" --personaggi
+python Tools/ripristina_consegna.py "$env:EIDOLON_PERSONAGGI/Risorse" "$env:EIDOLON_PERSONAGGI/Kael.json" --personaggi
+```
+
+Per rigenerare da zero, usare una copia separata con i percorsi di destinazione vuoti. In Blender in background eseguire gola_comparse_anim.py passando dopo `--` la cartella Content_Raw e il percorso di un nuovo Animazioni.fbx. Per il comando Python di Unreal impostare GOLA_ORIGINALI su Content_Raw e GOLA_ANIMAZIONI_COMPARSE sul file generato. Per Kael impostare EIDOLON_KAEL sulla cartella del GLB verificato. Lanciare gli importatori separatamente con UnrealEditor-Cmd, il progetto LaGola.uproject, PythonScriptPlugin ed EditorScriptingUtilities attivi, `-run=pythonscript -script=<percorso> -nullrhi -unattended`. Ripetere in un secondo processo con GOLA_VERIFICA_COMPARSE=1 o EIDOLON_KAEL_VERIFY=1 per la sola lettura. EIDOLON_KAEL_VERIFY=2 è riservato alla normalizzazione del lotto Fit già importato nella copia di lavoro. Una nuova generazione può produrre impronte diverse e richiede una nuova convalida.
+
+Per tornare alla situazione precedente usare la revisione b4cdafcb749b9a01cee072609dc77dd7639a7f1b in una nuova cartella con il solo ripristino di base. Gli script originali di prova rimangono nel progetto. Non modificare la cartella degli originali.
