@@ -13,12 +13,32 @@ def digest(path):
             h.update(chunk)
     return h.hexdigest()
 
-def restore(source, index, dati_gola=False):
+# Impronte degli indici privati della consegna. L'indice fa parte del lotto,
+# insieme ai materiali e alle texture effettivamente prodotti da Unreal.
+PERSONAGGI = {
+    '5cc36d0e610187ef9733ed80770e60777f20f453b0e442659f0a404530988482':
+        ('Content/LaGola/NPC/Umani/', 111),
+    '7f325f152175d5bf2d4687e74e1e282f04c51250c8807d66242e18a8029143d1':
+        ('Content/Eidolon/Characters/Kael/R03Fit/', 49),
+}
+
+
+def restore(source, index, dati_gola=False, personaggi=False):
     source = source.resolve(strict=True)
-    records = json.loads(index.read_text(encoding='utf-8'))
+    data = index.read_bytes()
+    records = json.loads(data)
     allowed = {'Content/LaGola/Maps/Gola.umap'}
     raw = {'Content_Raw/Dati/' + name for name in ('armi.json', 'stanze.txt', 'ultime_parole.txt')}
-    if dati_gola:
+    if personaggi:
+        if dati_gola:
+            raise ValueError("Scegliere un solo tipo di consegna")
+        group = PERSONAGGI.get(hashlib.sha256(data).hexdigest())
+        if not group:
+            raise ValueError("Indice dei personaggi non riconosciuto")
+        folder, count = group
+        if len(records) != count or any(not k.startswith(folder) or not k.endswith('.uasset') for k in records):
+            raise ValueError("Indice dei personaggi incompleto")
+    elif dati_gola:
         if set(records) != raw:
             raise ValueError("Indice incompleto o non valido per i dati della Gola")
     elif not allowed.issubset(records):
@@ -51,6 +71,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
     parser.add_argument('index',type=Path,help="File JSON privato con percorsi e SHA-256")
-    parser.add_argument('--dati-gola', action='store_true', help="Ripristina solo catalogo, stanze e frasi dei padroni")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--personaggi', action='store_true', help="Ripristina un lotto di comparse o Kael")
+    mode.add_argument('--dati-gola', action='store_true', help="Ripristina solo catalogo, stanze e frasi dei padroni")
     args = parser.parse_args()
-    restore(args.source,args.index,args.dati_gola)
+    restore(args.source, args.index, args.dati_gola, args.personaggi)

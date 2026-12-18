@@ -132,3 +132,44 @@ Windows, progetto UE 5.9.0. Base [27df6f5](https://github.com/eidolon-game/eidol
 | Coerenza della prova nel registro | FAIL iniziale | Il controllo più severo ha trovato descrizioni di blob precedenti agli adattamenti, a partire da campaign.json. Verificare sempre impronta, descrizione e risultato insieme. |
 
 I tre WAV in ContentSource/MineBorer/Audio corrispondono byte per byte al checkpoint Game ac293a9, alla copia ripristinata di main e alle impronte di manifest.json. Sono file PCM16 mono a 48 kHz, con 14.400 campioni per Windup, 60.960 per Charge e 55.200 per Impact. Nel checkpoint di origine il filtro LFS copre l’estensione, anche se i blob contengono già i dati audio. Nel checkout comune i file sono binari senza filtro LFS. Gli eventuali oggetti remoti privi di riferimenti rimangono non verificati.
+
+### Controllo dei personaggi e del braciere
+
+Il 18 dicembre 2026 ho ripetuto i controlli in Blender 5.3.1 su Windows, a partire dai dati della [consegna](risorse-pilota.md) associata a [334567a](https://github.com/eidolon-game/eidolon-main/tree/334567a2113fd8d98af35a7a44a43a3e1b4e633f). Sono prove esterne a Unreal Engine 5.9.0.
+
+| Verifica | Stato | Risultato |
+| --- | --- | --- |
+| Primo import di Kael Fit | FAIL | Il contatore includeva la sfera di controllo aggiunta da Blender. L’oggetto non è legato allo scheletro e serve a rappresentare un osso. |
+| Nuova prova su entrambe le versioni | PASS | Esclusi gli oggetti di controllo. Una sola armatura, 17 parti legate e 17 ossa. Valutate le trasformazioni su ogni fotogramma delle otto azioni a 48 fps. Ogni azione cambia la posa e produce solo valori finiti. |
+| Movimento della radice | PASS | Idle e Walk sul posto, Guild15 di 5,39999 m in 15 secondi. Start 0,18 m, Stride 0,72 m, TurnLeft90 2,15999 m, Approach 1,8 m e Brake 0,54 m. |
+| Confronto dei bracieri | PASS | Modelli e quattro texture delle braci diversi. Le tre texture del ferro hanno le stesse impronte. |
+| Braciere centrato sul punto di rientro | FAIL | Per entrambe le varianti il punto a 100 cm dal suolo, interno alla capsula del personaggio, ricade nel convesso di collisione. |
+| Braciere laterale a (480, 635, 0) cm | PASS geometrico | Mantenendo il rientro a (500, 500) cm, la distanza libera calcolata è di almeno 52,49 cm. Nella fascia di passaggio da Y 480 a Y 520 cm è di almeno 31,02 cm. |
+
+Per il confronto ho importato separatamente i due FBX a scala originale e misurato i vertici della geometria e del volume UCX in coordinate mondo. Entrambi hanno altezza 112 cm, raggio massimo 41,976 cm e 34 vertici nel volume di collisione. I modelli provengono dal [lotto originale](https://github.com/eidolon-game/eidolon-tools/tree/ca91bf3157a60269257b1b6ff4427877197b3923/previews/first-descent/props) e da [R12](https://github.com/eidolon-game/eidolon-tools/tree/d9d1237f2f1f16bcac4c658a4134f08762f03a9d/previews/review_visual/R12). La prova usa il raggio di 42 cm della capsula del personaggio di Prima Discesa. I valori riguardano il solo ingombro rispetto al braciere. In Unreal restano da controllare il rientro dopo una sconfitta e quello da salvataggio nella scena effettiva.
+
+Impronte SHA-256 dei riscontri conservati fuori da Git
+
+| Documento | SHA-256 |
+| --- | --- |
+| Registro Blender per Kael | `e08d00511d8d612c705ef712a20be1493bfef7b6225188d8c61b5cb29575659d` |
+| Registro Blender per Kael Fit | `a506bcec63f6f77d94ef348e35e4c3025fd7a30fbe4260181bc72148f53bc69f` |
+| Confronto di origine dei bracieri | `651ac55aed06a3fb957c80f866db4351ba90bd0ee0c96999bf67389a5a389c3a` |
+| Misure di ingombro | `95998eccdf0bd04bfa7e2fc017c45a7404da1987af807ab532a31750ccde38c2` |
+
+### Importazione e ricaricamento dei personaggi in Unreal
+
+Windows, Unreal Engine 5.9.0. Il progetto isolato usa la revisione c9c0f411686c8f8e4931cb9db8f4378897ef9cd6 e i moduli dell'Editor già compilati. Il codice degli importatori è quello aggiunto in questo blocco, successivo a b4cdafcb749b9a01cee072609dc77dd7639a7f1b. Le prove usano UnrealEditor-Cmd con Python, senza rendering. I registri completi e i pacchetti sono privati.
+
+| Controllo | Esito | Riscontro |
+| --- | --- | --- |
+| Trasferimento delle animazioni delle comparse | PASS | Blender 5.3.1, 53 ossa sul rig di arrivo. Riletti 901 fotogrammi nelle 15 sequenze. I quattro ruoli CivIdle usano la stessa azione di riposo. |
+| Primo import delle comparse | FAIL | La proprietà FBX dei morph non era accessibile come attributo. Corretto l'accesso con set_editor_property. Per entrambi gli import aggiunte alla copia 23 dipendenze iniziali del progetto. |
+| Import delle comparse | PASS | Sei corpi sul medesimo scheletro, 105 morph per corpo. Altezze da 143,25 a 178,18 cm. Zero errori, 71 avvisi inclusi avvisi sulla posa di riferimento FBX e messaggi dello script. |
+| Riapertura delle comparse | PASS | Nuovo processo. Sei mesh e 15 animazioni caricate nei percorsi di gioco. Zero errori, 25 avvisi. SHA-256 del registro `79283444278f1d0e013b3f5cf4a81aa1d232ad3015821d95a484dcda742a1e2b`. |
+| Primo import di Kael Fit | FAIL | Otto clip prodotte con prefisso Fit. Il controllo dei nomi le ha respinte. Corretta la corrispondenza dei ruoli senza sovrascrivere il GLB. |
+| Normalizzazione e riapertura di Kael Fit | PASS | Due processi, ciascuno con zero errori e 14 avvisi. Mesh alta 178,82 cm, 17 slot materiali, otto sequenze e un solo scheletro. Idle e Walk durano 3,0417 e 1,0417 secondi in Unreal. SHA-256 del registro di riapertura `b1f56fcf8eecf7ccfb90787b7ab6c896ca0f220f3c19f095ffb09479031775a4`. |
+| Ripristino su disco | PASS | Cinque prove sintetiche in tests/consegna_personaggi.py e verifica delle impronte per tutti i 111 e 49 pacchetti ricopiati. Il collaudo di base usa 2.710 risorse e tre dati di gioco controllati separatamente. |
+| Generatori di Prima Discesa | PASS strutturale | scripts/create_authored_campaign_maps.py --validate ha verificato il prologo, 21 piani, 79 piani provvisori, 23 scenari di capitolo e 100 stanze delle scale. |
+
+Queste prove non certificano la resa delle pose in partita, l'interazione con le comparse o la creazione delle 224 mappe nell'Editor. Per gli asset privati e la procedura di recupero consultare la [mappa](mappa.md#pacchetti-dei-personaggi).
