@@ -116,3 +116,18 @@ python Tools/ripristina_consegna.py "$env:EIDOLON_PERSONAGGI/Risorse" "$env:EIDO
 Per rigenerare da zero, usare una copia separata con i percorsi di destinazione vuoti. In Blender in background eseguire gola_comparse_anim.py passando dopo `--` la cartella Content_Raw e il percorso di un nuovo Animazioni.fbx. Per il comando Python di Unreal impostare GOLA_ORIGINALI su Content_Raw e GOLA_ANIMAZIONI_COMPARSE sul file generato. Per Kael impostare EIDOLON_KAEL sulla cartella del GLB verificato. Lanciare gli importatori separatamente con UnrealEditor-Cmd, il progetto LaGola.uproject, PythonScriptPlugin ed EditorScriptingUtilities attivi, `-run=pythonscript -script=<percorso> -nullrhi -unattended`. Ripetere in un secondo processo con GOLA_VERIFICA_COMPARSE=1 o EIDOLON_KAEL_VERIFY=1 per la sola lettura. EIDOLON_KAEL_VERIFY=2 è riservato alla normalizzazione del lotto Fit già importato nella copia di lavoro. Una nuova generazione può produrre impronte diverse e richiede una nuova convalida.
 
 Per tornare alla situazione precedente usare la revisione b4cdafcb749b9a01cee072609dc77dd7639a7f1b in una nuova cartella con il solo ripristino di base. Gli script originali di prova rimangono nel progetto. Non modificare la cartella degli originali.
+
+### Recupero di 27 file di Tools
+
+La verifica ha riclassificato 25 strumenti e due test di eidolon-tools. Nei 25 script l'albero sintattico Python conferma che ciascuna occorrenza segnalata dal filtro per indirizzi appartiene a un prodotto matriciale. Negli altri due file l'indirizzo di esempio con dominio riservato .invalid è usato esclusivamente per creare commit nei repository temporanei dei test.
+
+Il [registro dei file](file.tsv) riporta i percorsi originali, gli SHA sorgenti e i blob di arrivo. La destinazione conserva i percorsi relativi in Studio/Tools. Sono inclusi i controlli del pilota di Kael, le misure del braciere e dei ferri, la revisione del Root Stalker, sei strumenti di recupero e i test di Crawler e Campagna. Ventisei file sono identici ai blob di origine. Nel test di Campagna ho adattato la generazione della prova su Windows. Il programma di controllo check_route_08.py mantiene invariati i controlli sui sei innesti, sull'albero di produzione e sui conflitti.
+
+Per il test completo di Crawler occorre il file previews/art-fidelity/crawler/CatacombCrawler.glb di eidolon-tools, blob 5953d833774f5976470927c3963bad016e994b20. Nella copia di prova va collocato allo stesso percorso relativo sotto Studio/Tools, conservandolo fuori da Git. Eseguire i due test da Studio/Tools.
+
+```powershell
+python -B -m unittest discover -s tests -p test_crawler_r1.py -v
+python -B -m unittest discover -s tests -p test_route_08_rehearsal.py -v
+```
+
+Per ripristinare insieme gli strumenti e il registro usare il genitore 349fccb79e70faa7d9000ebd0b58eea01300c3bf in una copia separata o annullare il merge su un ramo di verifica. Lo script di pubblicazione web e i workflow dei repository di origine rimangono esclusi. La demo conserva gli indirizzi esistenti.
