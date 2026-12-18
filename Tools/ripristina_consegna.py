@@ -13,17 +13,21 @@ def digest(path):
             h.update(chunk)
     return h.hexdigest()
 
-def restore(source, index):
+def restore(source, index, dati_gola=False):
     source = source.resolve(strict=True)
     records = json.loads(index.read_text(encoding='utf-8'))
     allowed = {'Content/LaGola/Maps/Gola.umap'}
-    if not allowed.issubset(records):
+    raw = {'Content_Raw/Dati/' + name for name in ('armi.json', 'stanze.txt', 'ultime_parole.txt')}
+    if dati_gola:
+        if set(records) != raw:
+            raise ValueError("Indice incompleto o non valido per i dati della Gola")
+    elif not allowed.issubset(records):
         raise ValueError("Manca il riferimento alla mappa Gola")
     for rel, expected in records.items():
         path = Path(rel)
         if path.is_absolute() or '..' in path.parts or ':' in rel or path.as_posix()!=rel:
             raise ValueError("Percorso non valido")
-        if not (rel.startswith(('Content/LaGola/', 'Content/Eidolon/')) and path.suffix in ('.umap','.uasset') or
+        if not dati_gola and not (rel.startswith(('Content/LaGola/', 'Content/Eidolon/')) and path.suffix in ('.umap','.uasset') or
                 rel.startswith('Content_Raw/UI/') and path.suffix in ('.png','.txt')):
             raise ValueError(rel)
         src = (source / rel).resolve(strict=True)
@@ -47,5 +51,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
     parser.add_argument('index',type=Path,help="File JSON privato con percorsi e SHA-256")
+    parser.add_argument('--dati-gola', action='store_true', help="Ripristina solo catalogo, stanze e frasi dei padroni")
     args = parser.parse_args()
-    restore(args.source,args.index)
+    restore(args.source,args.index,args.dati_gola)
