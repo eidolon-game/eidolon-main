@@ -81,3 +81,11 @@ Durante il controllo della scia il materiale additivo è stato aggiornato per co
 ## Copie Git e stato della destinazione
 
 Il [registro delle copie](bundle.tsv) copre i sei repository fino al merge della PR 11. Le 201 righe della fotografia iniziale, l’aggiornamento della comunicazione e le [21 righe di eidolon-main](destinazione.tsv) sono recuperabili da copie private provate in depositi vuoti. Le istruzioni e le eccezioni sono nella [guida al ripristino](ripristino-git.md). Rimangono non verificati i bundle originali esterni a queste copie.
+
+## Personaggi in gioco e provenienza dei lotti
+
+Il lotto Comparse mantiene 111 pacchetti. Per Kael usare il lotto privato Kael-materiali-b58ff28. L'indice Kael.json ha SHA-256 `8a1320813e6c874d6a79fb1384fe274b176d18a2bdb0978fa060ff1be2ad32b1`. I 49 pacchetti pesano 221.957.954 byte. Sostituiscono le stesse 49 destinazioni della prima importazione. Il totale dei due lotti resta 160. Entrambe le revisioni sono conservate fuori da Git. In caso di ripristino scegliere una sola revisione di Kael in una copia senza i suoi pacchetti. La versione precedente permette di riprodurre il difetto dei materiali.
+
+Il filtro della città è rigenerabile dal sorgente con Tools/prepara_soglia.ps1. Il suo pacchetto è locale e aggiuntivo rispetto alle 2.713 risorse di base. [Procedura di prova](mappa.md#personaggi-campagna-e-prove-visive) e [risultati](prove.md#prove-dei-personaggi-e-delle-mappe-su-windows).
+
+Il censimento dei 2.339 originali comprende 1.134 file audio PCM a 16 bit per 10.693 secondi complessivi. Si tratta di 1.051 battute in Audio/Voci, 19 effetti, 12 suoni ambientali e 52 brani musicali. I pacchetti di destinazione sono in Content/LaGola/Audio e Content/LaGola/Musica. Gli originali e i pacchetti generati sono conservati fuori dal repository. [Procedura audio](mappa.md#voci-suoni-ambientali-e-musica-della-gola).

@@ -16,6 +16,8 @@ def digest(path):
 # Impronte degli indici privati della consegna. L'indice fa parte del lotto,
 # insieme ai materiali e alle texture effettivamente prodotti da Unreal.
 PERSONAGGI = {
+    '8a1320813e6c874d6a79fb1384fe274b176d18a2bdb0978fa060ff1be2ad32b1':
+        ('Content/Eidolon/Characters/Kael/R03Fit/', 49),
     '5cc36d0e610187ef9733ed80770e60777f20f453b0e442659f0a404530988482':
         ('Content/LaGola/NPC/Umani/', 111),
     '7f325f152175d5bf2d4687e74e1e282f04c51250c8807d66242e18a8029143d1':

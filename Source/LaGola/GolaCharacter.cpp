@@ -1,4 +1,5 @@
 #include "GolaCharacter.h"
+#include "GolaBodyScale.h"
 #include "Engine/OverlapResult.h"
 #include "GolaAnimInstance.h"
 #include "Misc/PackageName.h"
@@ -624,7 +625,7 @@ void AGolaCharacter::SetClass(EGolaClass C) {
 	  if (UStaticMesh* SM = GolaMesh(WN)) { WeaponMesh->SetStaticMesh(SM); WeaponMesh->SetRelativeLocation(FVector::ZeroVector); { extern void GolaSpadaVera(UStaticMeshComponent*); GolaSpadaVera(WeaponMesh); } }
 	  if (UStaticMesh* SS = GolaMesh(TEXT("Scudo"))) { ShieldMesh->SetStaticMesh(SS); }
 	  // arma e scudo in scala "del mondo" come il corpo: le ossa delle mani del corpo di Blender hanno scala 100
-	  WeaponMesh->SetWorldScale3D(GetMesh()->GetComponentScale()); ShieldMesh->SetWorldScale3D(GetMesh()->GetComponentScale() * 0.55f); }
+	  WeaponMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh())); ShieldMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh()) * 0.55f); }
 	Say(FString::Printf(TEXT("Classe: %s — %s"), *UEnum::GetDisplayValueAsText(C).ToString(), *Weapon.Name));
 }
 
@@ -1238,7 +1239,7 @@ void AGolaCharacter::ApplyLook() {
 	const float H = Look.HeightCm() / 180.f; const float Wd = FGolaAppearance::Mid(Look.Corporatura) * (0.8f + Look.Muscoli * 0.3f) * (0.9f + Look.Grasso * 0.3f);
 	GetMesh()->SetRelativeScale3D(FVector(Wd, Wd, H)); GetCapsuleComponent()->SetCapsuleHalfHeight(92.f * H);
 	if (USkeletalMeshComponent* M = GetMesh()) for (int32 i = 0; i < M->GetNumBones(); i++) { const FName B = M->GetBoneName(i); const FVector S = Look.BoneScale(B); if (!S.Equals(FVector(1.f))) { /* applicato dal PoseableMesh/AnimBP quando disponibile */ } }
-	if (bGolaBody) { GetMesh()->SetRelativeScale3D(FVector(H)); if (!bMounted) GetMesh()->SetRelativeLocation(FVector(0, 0, -92.f * H)); ApplyMorphs(); ApplyHeadParts();   // i piedi restano a terra anche per nani e giganti
+	if (bGolaBody) { GetMesh()->SetRelativeScale3D(FVector(H * GolaUnitaCorpo(GetMesh()))); if (!bMounted) GetMesh()->SetRelativeLocation(FVector(0, 0, -92.f * H)); ApplyMorphs(); ApplyHeadParts();   // i piedi restano a terra anche per nani e giganti
 		{ extern bool GolaPgAttivo(); extern void GolaPgVesti(AGolaCharacter*); if (GolaPgAttivo()) { GolaPgVesti(this); ApplyMorphs(); VoltoKarma = -999.f; return; } }   /* (24 nov) protagonista nuovo: pelli, capelli e vestiti fotografici */
 		// colore della pelle e dei capelli dal creatore (i materiali di Blender erano grigi)
 		if (AGolaGameMode* GMc = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GMc->BaseMat) {
@@ -1264,8 +1265,8 @@ void AGolaCharacter::EquipWeapon(const FString& Name) {
 	Weapon.Attack = WStats.Attacco; WeaponWHP = 100;
 	// arma modellata in Blender per QUESTO nome (SM_W_<Nome>, impugnatura all'origine, lama verso +Z); altrimenti la mesh generica del tipo
 	FString Key = N->Name.Replace(TEXT(" "), TEXT("_")).Replace(TEXT("'"), TEXT("")).Replace(TEXT("’"), TEXT(""));
-	if (UStaticMesh* WM = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Weapons/SM_W_%s.SM_W_%s"), *Key, *Key))) { WeaponMesh->SetStaticMesh(WM); WeaponMesh->SetWorldScale3D(GetMesh()->GetComponentScale()); }   /* (13 nov) scala del MONDO: le ossa della mano hanno scala 100, con la scala relativa 1 l arma diventava gigante (la spirale arancione del collaudo) */
-	else if (UStaticMesh* SM = GolaMesh(*N->Mesh)) { WeaponMesh->SetStaticMesh(SM); WeaponMesh->SetWorldScale3D(GetMesh()->GetComponentScale() * (1.f + N->Tier * 0.08f)); }
+	if (UStaticMesh* WM = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Weapons/SM_W_%s.SM_W_%s"), *Key, *Key))) { WeaponMesh->SetStaticMesh(WM); WeaponMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh())); }   /* (13 nov) scala del MONDO: le ossa della mano hanno scala 100, con la scala relativa 1 l arma diventava gigante (la spirale arancione del collaudo) */
+	else if (UStaticMesh* SM = GolaMesh(*N->Mesh)) { WeaponMesh->SetStaticMesh(SM); WeaponMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh()) * (1.f + N->Tier * 0.08f)); }
 	{ extern void GolaSpadaVera(UStaticMeshComponent*); GolaSpadaVera(WeaponMesh); }
 }
 bool AGolaCharacter::TryEvolve(int32 Idx, FString& Out) {

@@ -166,11 +166,43 @@ void GsAnima(USkeletalMeshComponent* M, const TCHAR* Nm)
 #endif
 	S->AddToRoot(); GolaAnimGioca(M, S, true, 0.3f);
 }
+/* Una consegna privata incompleta non deve causare un caricamento sincrono per ogni
+   comparsa a ogni aggiornamento delle storie. Riprovare dopo 30 s o al cambio mappa. */
+USkeletalMesh* GsCorpoComparsa(UWorld* Mondo, const FString& Corpo)
+{
+    static TWeakObjectPtr<UWorld> UltimoMondo;
+    static TMap<FString, double> RiprovaDopo;
+    if (UltimoMondo.Get() != Mondo)
+    {
+        RiprovaDopo.Reset();
+        UltimoMondo = Mondo;
+    }
+    const double OraReale = FPlatformTime::Seconds();
+    const double* Attesa = RiprovaDopo.Find(Corpo);
+    if (Attesa && OraReale < *Attesa) return nullptr;
+
+    const FString Pacchetto = FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s"), *Corpo);
+    USkeletalMesh* Modello = FPackageName::DoesPackageExist(Pacchetto)
+        ? LoadObject<USkeletalMesh>(nullptr, *(Pacchetto + TEXT(".SK_") + Corpo))
+        : nullptr;
+    if (Modello)
+    {
+        if (RiprovaDopo.Remove(Corpo))
+            UE_LOG(LogTemp, Display, TEXT("[STORIE] corpo %s disponibile"), *Corpo);
+    }
+    else
+    {
+        if (!Attesa)
+            UE_LOG(LogTemp, Warning, TEXT("[STORIE] corpo %s mancante, nuovo controllo tra 30 s"), *Corpo);
+        RiprovaDopo.Add(Corpo, OraReale + 30.0);
+    }
+    return Modello;
+}
 void GsComparsa(AGolaGameMode* GM, const FGsStoria& S, const FGsComparsa& C, const FString& LuogoForzato = FString())
 {
 	for (FGsAttore& X : GsAttori) if (X.Storia == S.Id && X.Id == C.Id && X.A.IsValid()) { if (!LuogoForzato.IsEmpty()) X.Luogo = LuogoForzato; return; }
 	UWorld* W = GM->GetWorld(); if (!W) return;
-	USkeletalMesh* SK = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s.SK_%s"), *C.Corpo, *C.Corpo)); if (!SK) { UE_LOG(LogTemp, Warning, TEXT("[STORIE] corpo %s mancante"), *C.Corpo); return; }
+	USkeletalMesh* SK = GsCorpoComparsa(W, C.Corpo); if (!SK) return;
 	const FString Lg = LuogoForzato.IsEmpty() ? C.Luogo : LuogoForzato; FVector P = GsPos(GM, Lg);
 	if (Lg.StartsWith(TEXT("piano"))) { if (GM->CurrentFloor <= 0) return; if (AGolaCharacter* Pg = GsPg(GM)) { const FVector Av = Pg->GetActorForwardVector().GetSafeNormal2D(); P = Pg->GetActorLocation() + Av * 1500.f - FVector(0, 0, 90.f); } }   /* nei piani: per ora davanti al giocatore (poi: in una stanza lontana) */
 	FActorSpawnParameters Sp; Sp.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;

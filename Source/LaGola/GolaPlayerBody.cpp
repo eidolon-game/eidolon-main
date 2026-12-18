@@ -4,6 +4,7 @@
 //  (SM_Capelli_* / SM_Corna_*) si agganciano all'osso della testa; animazioni scelte dallo stato.
 // =====================================================================================
 #include "GolaCharacter.h"
+#include "GolaBodyScale.h"
 #include "GolaAppearance.h"
 #include "GolaGameMode.h"
 #include "Kismet/GameplayStatics.h"
@@ -234,7 +235,7 @@ void AGolaCharacter::ApplyHeadParts() {
 	auto Put = [&Rel, M](UStaticMeshComponent* C, const FString& Folder, const FString& Name) {
 		if (!C) return; UStaticMesh* SM = Name.IsEmpty() ? nullptr : LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/%s/%s.%s"), *Folder, *Name, *Name));
 		C->SetStaticMesh(SM); C->SetVisibility(SM != nullptr); C->SetRelativeLocation(FVector::ZeroVector); C->SetRelativeRotation(Rel);
-		C->SetWorldScale3D(M->GetComponentScale());   // l'osso della testa del corpo di Blender ha scala 100: senza questo i capelli diventavano una lastra di 60 m
+		C->SetWorldScale3D(GolaScalaAccessori(M));   // l'osso della testa del corpo di Blender ha scala 100: senza questo i capelli diventavano una lastra di 60 m
 	};
 	static const TCHAR* Hair[] = { TEXT("Corti"), TEXT("Lunghi"), TEXT("Coda"), TEXT("Cresta"), TEXT("Treccine"), TEXT("Chignon"), TEXT("Selvaggi") };
 	static const TCHAR* Horns[] = { TEXT("Montone"), TEXT("Demone"), TEXT("Diavolo_Lunghe"), TEXT("Toro"), TEXT("Cervo_Piccole"), TEXT("Corona_Ossea") };
@@ -243,7 +244,7 @@ void AGolaCharacter::ApplyHeadParts() {
 	Put(BeardMesh, TEXT("Capelli"), Look.Barba > 0 ? FString(TEXT("SM_Capelli_")) + Beards[(Look.Barba - 1) % 6] : FString());
 	const int32 Ci = Look.Corna > 0 ? Look.Corna : (Look.Specie == EGolaSpecie::Demone ? 2 : 0);
 	Put(HornMesh, TEXT("Corna"), Ci <= 0 ? FString() : FString(TEXT("SM_Corna_")) + Horns[(Ci - 1) % 6]);
-	if (HornMesh && Ci > 0) HornMesh->SetWorldScale3D(M->GetComponentScale() * (0.7f + 0.6f * Look.CornaLung));
+	if (HornMesh && Ci > 0) HornMesh->SetWorldScale3D(GolaScalaAccessori(M) * (0.7f + 0.6f * Look.CornaLung));
 	ApplyIris();
 }
 
@@ -306,7 +307,7 @@ void AGolaCharacter::UpdatePlayerAnim(float Dt) {
 		UE_LOG(LogTemp, Warning, TEXT("[MH] controllo: mesh %s visibile %d nascosto %d attore nascosto %d pos %s ingombro %s anim %s corpo-nascosto %d"), *GetNameSafe(Mm->GetSkinnedAsset()), Mm->IsVisible() ? 1 : 0, Mm->bHiddenInGame ? 1 : 0, IsHidden() ? 1 : 0, *Mm->GetComponentLocation().ToString(), *Mm->Bounds.GetBox().ToString(), *PlayerAnimCur, bBodyHidden ? 1 : 0); } }
 	if (!bGolaBody) return;
 	PlayerAnimLock = FMath::Max(0.f, PlayerAnimLock - Dt);
-	if (WeaponMesh) { const FRotator WR(GArmaP, GArmaY, GArmaR); if (!WeaponMesh->GetRelativeRotation().Equals(WR, 0.01f)) WeaponMesh->SetRelativeRotation(WR); const FVector WL(GArmaX, 0.f, GArmaZ); if (!WeaponMesh->GetRelativeLocation().Equals(WL, 0.01f)) WeaponMesh->SetRelativeLocation(WL); }
+	if (WeaponMesh) { const FRotator WR(GArmaP, GArmaY, GArmaR); if (!WeaponMesh->GetRelativeRotation().Equals(WR, 0.01f)) WeaponMesh->SetRelativeRotation(WR); const FVector WL = FVector(GArmaX, 0.f, GArmaZ) / GolaUnitaCorpo(GetMesh()); if (!WeaponMesh->GetRelativeLocation().Equals(WL, 0.01f)) WeaponMesh->SetRelativeLocation(WL); }
 	if (HP <= 0.f) { if (PlayerAnimCur != TEXT("Death")) PlayerAnim(TEXT("Death"), false, 99.f); return; }
 	if (bRolling) { const float RD = GolaRollDurata(); const TCHAR* RA = RD < 0.f ? GpbAur(TEXT("Aur_Ability_RMB_Bwd"), TEXT("Walk")) : TEXT("Dodge");   /* (29 nov) la capriola vera: lo scatto di Aurora sembrava un lampo di un istante */   /* passo indietro: scatto indietro di Aurora (27 nov), altrimenti camminata all'indietro veloce */
 		const bool bMzVecchio = RD < 0.f && FCString::Strcmp(RA, TEXT("Walk")) == 0;

@@ -31,6 +31,7 @@ public:
     virtual void PawnClientRestart() override;
     virtual void UnPossessed() override;
 protected:
+    virtual void BeginPlay() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -51,6 +52,15 @@ private:
     void ChangeCaptions();
     void ChangeClearView();
     void UpdateCrawlerView();
+    void UpdateKaelBody();
+    UPROPERTY(Transient) TArray<TObjectPtr<class UAnimSequence>> KaelClips;
+    int32 KaelPlaying = INDEX_NONE;
+#if !UE_BUILD_SHIPPING
+    bool bKaelProbe = false;
+    bool bKaelPoseChanged = false;
+    bool bKaelCaptured = false;
+    TArray<FTransform> KaelFirstPose;
+#endif
     bool bReadingMenu = false;
     bool bClearView = false;
     bool bMeasureView = false;

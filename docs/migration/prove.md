@@ -187,3 +187,28 @@ Su Windows, a partire dalla revisione 349fccb79e70faa7d9000ebd0b58eea01300c3bf e
 | Campagna, byte originali e dati di prova LF | PASS | Due prove, comprese la verifica dell'impronta SHA-256, la simulazione di conflitto, il rifiuto di un albero errato e il confronto finale dell'intero albero temporaneo. |
 
 Il test simula gli innesti su un repository temporaneo. I sei innesti privati di Campagna rimangono non verificati. Non sono state applicate patch ai repository sorgente.
+
+## Prove dei personaggi e delle mappe su Windows
+
+Unreal Engine 5.9.0, editor con DX12, copia di lavoro di collaudo. Il confronto con il candidato controlla sorgenti, configurazioni e script delle prove. Le verifiche su questa copia incrementale restano distinte dal collaudo successivo su un checkout pulito. Le immagini, i log, gli indici dei lotti e gli asset generati rimangono in locale.
+
+| Revisione | Controllo | Esito | Riscontro |
+| --- | --- | --- | --- |
+| b58ff2835766b83f889309febdce4373c486d542 | Kael in Entry | FAIL visivo | personaggi_Kael_20261218_221214_150.log. Otto variazioni di posa, corpo laterale e 17 materiali grigi |
+| a9a289cc8fe3fafa9b6dc7c644a485cac09a8e86 | Materiali di Kael | PASS | materiali_personaggi_1_20261218_221732_685.log e materiali_personaggi_0_20261218_222233_781.log. Riletti 17 materiali, zero ulteriori modifiche |
+| a9a289cc8fe3fafa9b6dc7c644a485cac09a8e86 | Kael in Entry dopo riavvio | PASS | personaggi_Kael_20261218_222558_292.log. Otto clip e otto immagini. Controllati colore e orientamento |
+| a9a289cc8fe3fafa9b6dc7c644a485cac09a8e86 | Interazione Varro | PASS | personaggi_Varro_20261218_222657_592.log. Dialogo con tre scelte |
+| a9a289cc8fe3fafa9b6dc7c644a485cac09a8e86 | Folla | FAIL | personaggi_Folla_20261218_222841_549.log. Solo cinque tipi su sei |
+| a9a289cc8fe3fafa9b6dc7c644a485cac09a8e86 | Filtro di Soglia | PASS | filtro_soglia_1_20261218_223213_057.log. Generato M_PP_Soglia con rendering attivo |
+| a9a289cc8fe3fafa9b6dc7c644a485cac09a8e86 | Protagonista e ambiente | FAIL | prova_arte_20261218_223334_027.log. Prova interrotta per memoria, quattro scatti. Scheletro di 1,561 cm, misura_scheletro_0_20261218_223515_721.log conferma altezza di importazione di 1,676 cm |
+| dc60c5646a02cbf292e753e3fcaf647f1ccaa207 | Prove offline | PASS | 20 test Python di generatori e risorse, escluse le prove di test_chapter_four_handoff. Altri cinque test di consegna_personaggi riusciti |
+| dc60c5646a02cbf292e753e3fcaf647f1ccaa207 | Compilazione incrementale | PASS | compila59_20261218_224005_258.log. Sette azioni, UnrealEditor-LaGola.dll aggiornata alle 22.50.21, modulo Eidolon già aggiornato. Avvisi di deprecazione relativi a PREPROCESSOR_JOIN e GetMovementBase |
+| dc60c5646a02cbf292e753e3fcaf647f1ccaa207 | Ripresa al capitolo quattro | PASS | Clang x64, ENTRY_MUTATIONS=1, produttore cbc95d48f27605126069f561f9cc4f21567ca50d06c8ec9975973d23d70370db. Confrontati 29 campi e rilevati i tre errori intenzionali. Prova con servizi simulati |
+| dc60c5646a02cbf292e753e3fcaf647f1ccaa207 | Prima ripetizione del giro visivo | FAIL | prova_arte_20261218_225030_612.log. Protezione della RAM a 1,3 GB residui. Due scatti di Soglia, interruzione durante la generazione del primo piano. Nessuna prova sulla nuova scala in questo giro |
+| fc655a51e0e05c23013366ed6cd68ddf909c07d2 | Indice audio | PASS | Due prove di tests/audio_gola.py con gli originali disponibili. Verificate le impronte e i percorsi distinti. Rifiutato un indice alterato anche a parità di numero di elementi |
+| fc655a51e0e05c23013366ed6cd68ddf909c07d2 | Prima importazione di voci ed effetti | PASS | audio_gola_Audio_1_20261218_225925_516.log. Unreal ha salvato 1.082 pacchetti, zero errori e 15 avvisi nel riepilogo. In 84 file il controllo indica un possibile clic al confine del campione. Importatore iniziale con selezione esplicita Audio, prima dell'aggiunta dell'opzione Tutto |
+| fc655a51e0e05c23013366ed6cd68ddf909c07d2 | Primo tentativo di riapertura e importazione delle musiche | FAIL | audio_gola_Tutto_1_20261218_230629_378.log. Arresto per memoria prima dell'esecuzione dello script |
+
+La revisione b58ff28 e la successiva a9a289c sono fotografie locali intermedie dei sorgenti. I riferimenti pubblicati per ripetere le verifiche sono dc60c56 e il suo successore fc655a5. La copia di prova differiva anche per i due generatori originali delle comparse, lo script di verifica dei bundle e il verificatore della migrazione. Questi quattro file non sono richiamati dal gioco nelle prove riportate.
+
+Restano NON ESEGUITI su questa revisione il giro completo dei sei scatti, la conferma in scena di tutti i tipi di comparsa, la generazione delle mappe in Unreal, il confronto in gioco del braciere e il collaudo da un checkout pulito. Packaging e avvio autonomo rimangono NON ESEGUITI su indicazione di Brendon. Le prove precedenti restano riferite ai rispettivi commit.
