@@ -1,0 +1,58 @@
+# Musiche de La Gola (27 nov) — generate con ACE-Step 1.5 (D:\AI\musica.ps1). Una riga per brano:
+# nome | secondi | bpm | tonalità | descrizione (inglese, per il modello)
+# Il gioco le cerca in /Game/LaGola/Musica/<nome> (GolaMusica.cpp): M_<Ambiente>_Calma / _Pericolo, M_Boss_<NomeSenzaSpazi>.
+# Stile comune: dark fantasy medievale, cupo, niente voci cantate (strumentale), adatto a ripetersi.
+
+M_Soglia_Calma | 150 | 72 | D minor | dark medieval fantasy town ambience, melancholic hurdy-gurdy and lute, soft frame drum, distant church bell, low cello drone, foggy, weary but alive, instrumental, loopable
+M_Soglia_Pericolo | 110 | 112 | D minor | tense medieval street fight, pounding frame drums, nervous fiddle ostinato, low brass stabs, dark fantasy, instrumental
+M_Interno_inn_Calma | 140 | 90 | G minor | dark fantasy tavern, warm lute and recorder, gentle bodhran, crackling fireplace mood, slightly sad folk melody, instrumental, loopable
+M_Interno_guild_Calma | 140 | 76 | C minor | dark fantasy guild hall, solemn low strings, harp arpeggios, quiet timpani, determined and grave, instrumental, loopable
+M_Interno_temple_Calma | 150 | 60 | E minor | dark fantasy cathedral, slow organ pad, wordless distant choir aahs, reverberant, sacred and unsettling, instrumental, loopable
+M_Interno_Calma | 140 | 80 | A minor | dark fantasy interior ambience, soft lute, low drone, intimate and gloomy, instrumental, loopable
+M_Piani_Calma | 150 | 66 | A minor | dark fantasy dungeon exploration, low drones, sparse piano notes, dripping water textures, distant metallic hits, ominous, instrumental, loopable
+M_Piani_Pericolo | 110 | 120 | A minor | dark fantasy dungeon combat, aggressive taiko drums, staccato low strings, brass hits, tense and fast, instrumental
+M_Cripte_Calma | 150 | 60 | C# minor | ancient crypt ambience, low male choir hum, bone rattles, deep drone, cold reverb, dread, dark fantasy, instrumental, loopable
+M_Cripte_Pericolo | 110 | 124 | C# minor | undead crypt battle, pounding war drums, dissonant strings, rattling percussion, choir stabs, dark fantasy, instrumental
+M_Bosco_Calma | 150 | 70 | E minor | dark enchanted forest, wooden flutes, creaking wood percussion, low strings, whispering wind, mysterious and hostile, instrumental, loopable
+M_Bosco_Pericolo | 110 | 118 | E minor | forest beast attack, tribal drums, frantic fiddles, low horns, primal and wild, dark fantasy, instrumental
+M_Lago_Calma | 150 | 64 | F minor | dark underground lake, glassy bell tones, slow harp, deep water drone, eerie calm, dark fantasy, instrumental, loopable
+M_Lago_Pericolo | 110 | 116 | F minor | drowned horror battle, surging low strings, heavy splashing percussion, dissonant brass swells, dark fantasy, instrumental
+M_Caldera_Calma | 150 | 68 | B minor | volcanic caldera ambience, rumbling low drums, hot droning brass, metallic anvil hits, oppressive heat, dark fantasy, instrumental, loopable
+M_Caldera_Pericolo | 110 | 128 | B minor | infernal fire battle, blazing brass, relentless anvil and taiko, distorted low strings, dark fantasy, instrumental
+M_Mare_Calma | 150 | 62 | G minor | sunken sea cavern, slow waves of strings, whale-like low horns, soft chimes, vast and lonely, dark fantasy, instrumental, loopable
+M_Mare_Pericolo | 110 | 114 | G minor | sea monster battle, crashing percussion, stormy strings, heavy brass, dark fantasy, instrumental
+M_Pietra_Calma | 150 | 58 | D minor | petrified stone halls, deep stone percussion, slow cello, hollow wind, ancient and heavy, dark fantasy, instrumental, loopable
+M_Pietra_Pericolo | 110 | 112 | D minor | stone golem battle, crushing low drums, grinding cellos, massive brass, dark fantasy, instrumental
+M_Sole_Calma | 150 | 64 | F# minor | black sun temple, exotic duduk melody, slow frame drum, shimmering gold bells, sacred and sinister, dark fantasy, instrumental, loopable
+M_Sole_Pericolo | 110 | 122 | F# minor | black sun temple battle, fast darbuka and taiko, wailing duduk, brass, dark fantasy, instrumental
+M_Tempo_Calma | 150 | 60 | Bb minor | broken time ambience, ticking clock percussion, reversed piano textures, music box melody slightly out of tune, dreamlike and unsettling, instrumental, loopable
+M_Tempo_Pericolo | 110 | 126 | Bb minor | time-warping battle, stuttering clock percussion, frantic strings, glitchy staccato brass, dark fantasy, instrumental
+M_Ventre_Calma | 150 | 56 | C minor | inside a giant beast belly, heartbeat drum, wet organic drones, low groaning brass, claustrophobic horror, instrumental, loopable
+M_Ventre_Pericolo | 110 | 120 | C minor | visceral horror battle, pounding heartbeat drums, screeching strings, dark fantasy, instrumental
+M_Bocca_Calma | 150 | 54 | Eb minor | the final abyss mouth, vast dark choir drone, slow tolling bell, deep sub bass, apocalyptic calm, instrumental, loopable
+M_Bocca_Pericolo | 110 | 124 | Eb minor | abyssal battle, colossal drums, dissonant choir stabs, roaring brass, dark fantasy, instrumental
+M_Velluto_Calma | 150 | 84 | A minor | decadent velvet salon, slow sensual tango with cello and accordion, dim candlelight, mysterious and elegant, dark fantasy, instrumental, loopable
+M_Velluto_Pericolo | 110 | 118 | A minor | velvet queens battle, fast dark tango, aggressive strings and castanets, dramatic, instrumental
+M_Pericolo | 110 | 120 | A minor | dark fantasy battle, war drums, staccato strings, brass hits, tense, instrumental
+M_Boss | 130 | 132 | D minor | dark fantasy boss battle, epic orchestra, thundering taiko, wordless choir, heavy brass, intense, instrumental
+M_MezzoPadrone | 120 | 128 | E minor | dark fantasy mini-boss battle, driving drums, dark strings, horn calls, intense, instrumental
+M_Boss_AnnisFacciaBlu | 120 | 126 | G minor | witch hag mini-boss battle, eerie lullaby melody on detuned music box twisted into a violent orchestral fight, frantic violins, whispering choir, dark fairy tale horror, instrumental
+M_Boss_Gashadokuro | 130 | 118 | C# minor | giant skeleton boss battle, massive japanese taiko drums, shakuhachi screams, bone rattle percussion, deep male choir, crushing brass, dark fantasy, instrumental
+M_Boss_LeshyAntico | 120 | 122 | E minor | ancient forest spirit mini-boss, tribal drums, creaking wood, wild flutes, deep horns, primal fury, dark fantasy, instrumental
+M_Boss_Chimera | 130 | 134 | B minor | three-headed chimera boss battle, three alternating motifs on brass strings and woodwinds, roaring drums, chaotic and epic, dark fantasy, instrumental
+M_Boss_BukavacUrlante | 120 | 128 | F minor | screaming swamp beast mini-boss, howling brass glissandi, splashing percussion, frantic strings, dark fantasy, instrumental
+M_Boss_Nuckelavee | 130 | 124 | D minor | skinless horse demon boss, galloping rhythm drums, celtic war pipes distorted, dissonant strings, horror, dark fantasy, instrumental
+M_Boss_CuorediGhiaccio | 120 | 100 | F# minor | frozen heart mini-boss, slow heavy heartbeat drum, icy glass bells, cold strings crescendo, choir, dark fantasy, instrumental
+M_Boss_SurtrCapovolto | 130 | 140 | B minor | upside-down fire giant boss, infernal brass, relentless anvil hammering, blazing strings, demonic choir, epic dark fantasy, instrumental
+M_Boss_KrakenGiovane | 120 | 120 | G minor | young kraken mini-boss, surging tentacle strings, deep horns, crashing waves percussion, dark fantasy, instrumental
+M_Boss_Hafgufa | 130 | 108 | Eb minor | colossal sea leviathan boss, slow colossal drums, whale-call brass, vast choir, oceanic dread, epic dark fantasy, instrumental
+M_Boss_IlPastorePietrificato | 120 | 112 | D minor | petrified shepherd mini-boss, sorrowful shepherd flute turning into a heavy stone march, cellos, deep drums, dark fantasy, instrumental
+M_Boss_MadrediPietra | 130 | 116 | C minor | stone mother boss, grinding massive percussion, earthquake rumbles, female wordless choir lament, heavy brass, epic dark fantasy, instrumental
+M_Boss_Camazotz | 120 | 132 | F# minor | bat god mini-boss, mesoamerican drums, death whistle shrieks, fast flutes, dark fantasy horror, instrumental
+M_Boss_Bakunawa | 130 | 120 | A minor | moon-eating sea serpent boss, gongs, kulintang metallophones, surging strings, epic choir, dark fantasy, instrumental
+M_Boss_CronomanteCieco | 120 | 136 | Bb minor | blind chronomancer mini-boss, ticking clock rhythm accelerating, reversed strings, harpsichord frenzy, dark fantasy, instrumental
+M_Boss_OuroborosdiCenere | 130 | 124 | Eb minor | ash ouroboros boss, cyclic repeating ostinato that never resolves, burning brass, choir, epic dark fantasy, instrumental
+M_Boss_LaLingua | 120 | 126 | C minor | giant tongue mini-boss, wet grotesque percussion, warped low brass, unsettling strings, body horror, instrumental
+M_Boss_Falag | 130 | 112 | C minor | devouring abyss serpent boss, huge slow drums, swallowing low drones, screaming strings, epic dark fantasy, instrumental
+M_Boss_LaPrimaGola | 130 | 120 | Eb minor | the first maw, ancient god of hunger, colossal choir, organ, war drums, every previous theme distorted, apocalyptic epic, instrumental
+M_Boss_ErebolOscurita | 150 | 128 | D minor | final boss darkness god, massive orchestra and choir, tolling bells, crushing drums, tragic and epic finale, dark fantasy, instrumental
