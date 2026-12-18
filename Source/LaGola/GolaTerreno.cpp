@@ -127,7 +127,18 @@ void GolaTerrenoApplica(UWorld* W, TArray<AActor*>& FloorActors, UStaticMesh* Cu
 	UProceduralMeshComponent* PM = NewObject<UProceduralMeshComponent>(TA, TEXT("Terreno")); TA->SetRootComponent(PM); PM->bUseAsyncCooking = false; PM->SetCastShadow(true);   /* registrato DOPO le sezioni: prima il navmesh lo ignorava ("Empty bounds") */
 	PM->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics); PM->SetCollisionObjectType(ECC_WorldStatic); PM->SetCollisionResponseToAllChannels(ECR_Block);
 	{ extern UMaterialInterface* GcmPBR(UObject* Outer, const TCHAR* Id, float Scala, FLinearColor Tinta); static IConsoleVariable* MzCvPc = IConsoleManager::Get().RegisterConsoleVariable(TEXT("gola.PratoCitta"), 1, TEXT("1 = suolo della città a prato calpestato (0 = terra battuta)"), ECVF_Default);
-	  if (MzCvPc->GetInt() != 0) if (UMaterialInterface* MzPc = GcmPBR(W, TEXT("aerial_grass_rock"), 340.f, FLinearColor(0.76f, 0.84f, 0.6f))) MatDentro = MzPc; }   /* (21 nov) dentro le mura era tutta terra battuta marrone: ora prato calpestato, le strade (pezzi a parte) restano lastricate */
+	  if (MzCvPc->GetInt() != 0)
+      {
+          if (UMaterialInterface* MzPc = GcmPBR(W, TEXT("aerial_grass_rock"), 340.f, FLinearColor(0.76f, 0.84f, 0.6f))) MatDentro = MzPc;
+          else if (UMaterialInterface* MzTerra = LoadObject<UMaterialInterface>(nullptr,
+              TEXT("/Game/LaGola/Strade/M_Terra.M_Terra"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+          {
+              // Il lotto locale contiene terra battuta e selciato anche senza il prato di Poly Haven.
+              MatDentro = MzTerra;
+              MatFuori = MzTerra;
+              UE_LOG(LogTemp, Display, TEXT("[TERRENO] Soglia e campagna usano la terra battuta locale"));
+          }
+      } }   /* (21 nov) dentro le mura era tutta terra battuta marrone: ora prato calpestato, le strade (pezzi a parte) restano lastricate */
 	auto MzMacro = [](UMaterialInterface* M) { if (UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(M)) D->SetScalarParameterValue(TEXT("Macro"), 0.4f); };   /* (21 nov) seconda scala della texture solo sul terreno (sulle case faceva quadrettoni) */
 	MzMacro(MatDentro);
 	GtGriglia(PM, 0, 200.f, GtRMura + 400.f, 0.f, GtRMura, MatDentro);

@@ -441,14 +441,24 @@ void AGolaGameMode::BuildCrowd() {
 		CrowdImpostors = I; FloorActors.Add(H); } }
 	// corpi animati riciclati (livelli 0 e 1), assegnati a chi si vede di più
 	const int32 CorpiUsati = FMath::Min(CrowdPoolN, 52);   /* (13 nov) 52: col raggio adattivo servono un po piu corpi perche le piazze non sembrino vuote ai bordi */   // (12 nov) 70 corpi animati erano troppi: folla fitta e pochi fotogrammi
+	static IConsoleVariable* MzCvUm = IConsoleManager::Get().RegisterConsoleVariable(TEXT("gola.FollaUmani"), 1, TEXT("1 = folla di personaggi MakeHuman (pelle e occhi veri), 0 = vecchi cittadini"), ECVF_Default);
+	TArray<FString> MzCorpiUmani;
+	if (MzCvUm->GetInt() != 0 && FPackageName::DoesPackageExist(TEXT("/Game/LaGola/NPC/Umani/Anim2/A_Umano_CivWalk")))
+	{
+		// Se un lotto e' incompleto, continuare con i corpi installati senza interrompere la creazione della folla.
+		for (const TCHAR* MzTipoUmano : { TEXT("Umano_01_UomoAdulto"), TEXT("Umano_02_DonnaAdulta"), TEXT("Umano_03_UomoAnziano"),
+			TEXT("Umano_04_DonnaAnziana"), TEXT("Umano_05_Ragazzo"), TEXT("Umano_06_Ragazza") })
+		{
+			if (FPackageName::DoesPackageExist(FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s"), MzTipoUmano)))
+				MzCorpiUmani.Add(FString(MzTipoUmano));
+		}
+	}
 	for (int32 k = 0; k < CorpiUsati; k++) {
 		/* (21 nov) Brendon: "tutti grigi, senza occhi, senza pupille". I vecchi Cittadino_1..6 erano modelli fatti a mano (pelle grigia, facce vuote).
 		   Ora la folla usa i personaggi MakeHuman (pelle vera, occhi, abiti medievali: Tools/Blender/npc_genera.bat) con le animazioni Mixamo riadattate
 		   (gola_civ_mixamo_imp.py + gola_civ_mixamo_rt.py -> /Game/LaGola/NPC/Umani/Anim2). gola.FollaUmani 0 = vecchi cittadini. */
-		static const TCHAR* MzUmani[] = { TEXT("Umano_02_DonnaAdulta"), TEXT("Umano_03_UomoAnziano"), TEXT("Umano_04_DonnaAnziana"), TEXT("Umano_05_Ragazzo"), TEXT("Umano_06_Ragazza") };
-		static IConsoleVariable* MzCvUm = IConsoleManager::Get().RegisterConsoleVariable(TEXT("gola.FollaUmani"), 1, TEXT("1 = folla di personaggi MakeHuman (pelle e occhi veri), 0 = vecchi cittadini"), ECVF_Default);
-		const bool bUmano = MzCvUm->GetInt() != 0 && FPackageName::DoesPackageExist(TEXT("/Game/LaGola/NPC/Umani/Anim2/A_Umano_CivWalk"));
-		const FString As = bUmano ? FString(MzUmani[k % UE_ARRAY_COUNT(MzUmani)]) : FString::Printf(TEXT("Cittadino_%d"), 1 + k % 6);
+		const bool bUmano = !MzCorpiUmani.IsEmpty();
+		const FString As = bUmano ? MzCorpiUmani[k % MzCorpiUmani.Num()] : FString::Printf(TEXT("Cittadino_%d"), 1 + k % 6);
 		USkeletalMesh* SK = bUmano ? LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s.SK_%s"), *As, *As)) : LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/SK_%s.SK_%s"), *As, *As, *As)); if (!SK) break;
 		if (bUmano) if (USkeleton* MzSk = SK->GetSkeleton()) { static TSet<TWeakObjectPtr<USkeleton>> MzFatti; if (!MzFatti.Contains(MzSk)) { MzFatti.Add(MzSk);
 			/* le animazioni riadattate da Mixamo portano le traslazioni delle ossa di un altro corpo (col MetaHuman il bacino finiva decine di metri sotto terra):

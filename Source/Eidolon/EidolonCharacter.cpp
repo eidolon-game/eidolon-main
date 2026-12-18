@@ -1,4 +1,13 @@
 #include "EidolonCharacter.h"
+#include "Animation/EidolonAnimationPolicy.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimSingleNodeInstance.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Misc/PackageName.h"
+#if !UE_BUILD_SHIPPING
+#include "UnrealClient.h"
+#endif
 #include "EidolonAbyssFloorGameMode.h"
 #include "Combat/EidolonCrawlerReview.h"
 #include "UI/EidolonDescentLayout.h"
@@ -62,6 +71,138 @@ AEidolonCharacter::AEidolonCharacter()
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->bUsePawnControlRotation = false;
+}
+
+void AEidolonCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    USkeletalMeshComponent* Body = GetMesh();
+    if (!Body || Body->GetSkeletalMeshAsset() || FParse::Param(FCommandLine::Get(), TEXT("EidolonPrototypeBody"))) return;
+    const FString Folder(TEXT("/Game/Eidolon/Characters/Kael/R03Fit/"));
+    const FString Model = Folder + TEXT("SK_Kael");
+    if (!FPackageName::DoesPackageExist(Model)) return;
+    USkeletalMesh* Rig = LoadObject<USkeletalMesh>(nullptr, *(Model + TEXT(".SK_Kael")));
+    if (!Rig || !Rig->GetSkeleton()) return;
+
+    // Completare il controllo prima di modificare il corpo o nascondere il prototipo.
+    const TCHAR* Roles[] = { TEXT("Idle"), TEXT("Walk"), TEXT("Start"), TEXT("Stride"),
+        TEXT("TurnLeft90"), TEXT("Approach"), TEXT("Brake"), TEXT("Guild15") };
+    TArray<TObjectPtr<UAnimSequence>> Loaded;
+    for (const TCHAR* KaelClipRole : Roles)
+    {
+        const FString Name = FString(TEXT("A_Kael_")) + KaelClipRole;
+        const FString Package = Folder + Name;
+        UAnimSequence* Clip = FPackageName::DoesPackageExist(Package)
+            ? LoadObject<UAnimSequence>(nullptr, *(Package + TEXT(".") + Name)) : nullptr;
+        if (!Clip || Clip->GetSkeleton() != Rig->GetSkeleton() || !(Clip->GetPlayLength() > 0.f))
+        {
+            UE_LOG(LogTemp, Warning, TEXT("[KAEL] Clip non disponibile o incompatibile %s"), KaelClipRole);
+            return;
+        }
+#if WITH_EDITOR
+        Clip->WaitOnExistingCompression(true);
+        if (!Clip->IsCompressedDataValid()) return;
+#endif
+        Loaded.Add(Clip);
+    }
+    KaelClips = MoveTemp(Loaded);
+    Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Body->SetGenerateOverlapEvents(false);
+    Body->SetSkeletalMesh(Rig);
+    // Kael faces +Y after glTF import. Align the mesh with the forward axis of the capsule (+X).
+    Body->SetRelativeLocationAndRotation(FVector(0, 0, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()), FRotator(0, -90, 0));
+    Body->SetVisibility(true);
+    PrototypeBody->SetVisibility(false);
+#if !UE_BUILD_SHIPPING
+    bKaelProbe = FParse::Param(FCommandLine::Get(), TEXT("EidolonProvaKael"));
+    if (bKaelProbe) Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+#endif
+    UpdateKaelBody();
+    UE_LOG(LogTemp, Display, TEXT("[KAEL] Corpo attivo %s, %d clip"), *Rig->GetPathName(), KaelClips.Num());
+}
+
+void AEidolonCharacter::UpdateKaelBody()
+{
+    if (KaelClips.IsEmpty()) return;
+    USkeletalMeshComponent* Body = GetMesh();
+#if !UE_BUILD_SHIPPING
+    if (bKaelProbe)
+    {
+        if (KaelPlaying != INDEX_NONE)
+        {
+            UAnimSingleNodeInstance* Player = Body->GetSingleNodeInstance();
+            UAnimSequence* Clip = KaelClips[KaelPlaying].Get();
+            if (!Player || Player->GetCurrentAsset() != Clip || !Body->IsVisible() || PrototypeBody->IsVisible())
+            {
+                UE_LOG(LogTemp, Error, TEXT("[KAEL] Riproduzione interrotta o corpo errato %s"), *Clip->GetName());
+                bKaelProbe = false;
+                KaelPlaying = INDEX_NONE;
+                return;
+            }
+            // A running player can still show a bind pose. Compare evaluated bones, excluding the root.
+            const auto& Poses = Body->GetComponentSpaceTransforms();
+            if (Player->GetCurrentTime() > 0.05f && Poses.Num() > 1)
+            {
+                if (KaelFirstPose.IsEmpty()) KaelFirstPose = Poses;
+                else if (KaelFirstPose.Num() == Poses.Num() && !bKaelPoseChanged)
+                {
+                    for (int32 Bone = 1; Bone < Poses.Num(); ++Bone)
+                    {
+                        if (!Poses[Bone].Equals(KaelFirstPose[Bone], 0.001f))
+                        {
+                            bKaelPoseChanged = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!bKaelCaptured && bKaelPoseChanged && Player->GetCurrentTime() >= 0.5f * Clip->GetPlayLength()
+                && FParse::Param(FCommandLine::Get(), TEXT("EidolonFotoKael")))
+            {
+                FScreenshotRequest::RequestScreenshot(Clip->GetName(), false, true);
+                bKaelCaptured = true;
+            }
+            if (Player->GetCurrentTime() + 0.001f < Clip->GetPlayLength()) return;
+            if (!bKaelPoseChanged)
+            {
+                UE_LOG(LogTemp, Error, TEXT("[KAEL] Posa immobile %s"), *Clip->GetName());
+                bKaelProbe = false;
+                KaelPlaying = INDEX_NONE;
+                return;
+            }
+            UE_LOG(LogTemp, Display, TEXT("[KAEL] Riprodotta %s %.3f"), *Clip->GetName(), Player->GetCurrentTime());
+        }
+        KaelFirstPose.Reset();
+        bKaelCaptured = false;
+        bKaelPoseChanged = false;
+        ++KaelPlaying;
+        if (KaelPlaying < KaelClips.Num())
+        {
+            Body->PlayAnimation(KaelClips[KaelPlaying].Get(), false);
+            return;
+        }
+        UE_LOG(LogTemp, Display, TEXT("[KAEL] PASS 8 clip sul personaggio"));
+        if (FParse::Param(FCommandLine::Get(), TEXT("unattended"))
+            && FParse::Param(FCommandLine::Get(), TEXT("RenderOffscreen")))
+        {
+            FPlatformMisc::RequestExit(false);
+        }
+        KaelPlaying = INDEX_NONE;
+        bKaelProbe = false;
+    }
+#endif
+    EidolonAnimation::FSnapshot Pose;
+    Pose.SpeedCm = static_cast<float>(GetVelocity().Size2D());
+    Pose.bDead = IsDefeated();
+    const auto State = EidolonAnimation::Resolve(Pose);
+    // Idle e Walk sono le sole clip cicliche sul posto. Le altre includono lo spostamento della radice.
+    const int32 Next = (State == EidolonAnimation::EState::Walk || State == EidolonAnimation::EState::Run) ? 1 : 0;
+    if (Next != KaelPlaying)
+    {
+        Body->PlayAnimation(KaelClips[Next].Get(), true);
+        KaelPlaying = Next;
+    }
+    Body->SetPlayRate(Next ? FMath::Clamp(Pose.SpeedCm / 87.2f, 0.35f, 2.f) : 1.f);
 }
 
 void AEidolonCharacter::BuildInputMapping()
@@ -281,6 +422,7 @@ void AEidolonCharacter::Tick(float DeltaSeconds)
             UE_LOG(LogTemp, Display, TEXT("EIDOLON_QA event=move map=ValdrisPrologue cm=%d"), Distance);
     }
 #endif
+    UpdateKaelBody();
     UpdateCrawlerView();
 #if !UE_BUILD_SHIPPING
     if (bReviewHouse)
@@ -398,21 +540,23 @@ void AEidolonCharacter::UpdateCrawlerView()
 {
     const auto* Floor = GetWorld()->GetAuthGameMode<AEidolonAbyssFloorGameMode>();
     if (!Floor) return;
+    UPrimitiveComponent* VisibleBody = KaelClips.IsEmpty()
+        ? static_cast<UPrimitiveComponent*>(PrototypeBody.Get()) : static_cast<UPrimitiveComponent*>(GetMesh());
     const auto* Crawler = Cast<AEidolonFirstDescentCrawler>(Floor->FirstDescentDestination());
     auto* PC = Cast<APlayerController>(GetController());
     if (!IsValid(Crawler) || !PC || IsDefeated() || (!bClearView && !bMeasureView))
     {
-        if (!PrototypeBody->IsVisible()) PrototypeBody->SetVisibility(true);
+        if (!VisibleBody->IsVisible()) VisibleBody->SetVisibility(true);
         return;
     }
     FVector Eye;
     FRotator Look;
     PC->GetPlayerViewPoint(Eye, Look);
     const FVector Throat = Crawler->ThroatReference();
-    const auto Box = PrototypeBody->Bounds.GetBox().ExpandBy(PrototypeBody->IsVisible() ? 0.0 : 4.0);
+    const auto Box = VisibleBody->Bounds.GetBox().ExpandBy(VisibleBody->IsVisible() ? 0.0 : 4.0);
     const bool bCrosses = Box.IsInside(Eye) || FMath::LineBoxIntersection(Box, Eye, Throat, Throat-Eye);
     const bool bHide = bClearView && bCrosses && FVector::DotProduct(Look.Vector(), Throat-Eye)>0;
-    if (PrototypeBody->IsVisible() == bHide) PrototypeBody->SetVisibility(!bHide);
+    if (VisibleBody->IsVisible() == bHide) VisibleBody->SetVisibility(!bHide);
 #if !UE_BUILD_SHIPPING
     if (bMeasureView)
     {

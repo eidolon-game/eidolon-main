@@ -2,6 +2,7 @@
 
 #include "EidolonCampaignSubsystem.h"
 #include "World/EidolonCampaignProbe.h"
+#include "World/EidolonBrazierProbe.h"
 #include "EidolonCharacter.h"
 #include "Combat/EidolonCrawlerReview.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -72,6 +73,13 @@ void AEidolonAbyssFloorGameMode::StartPlay()
         return;
     }
 
+#if UE_BUILD_DEVELOPMENT
+    if (EidolonBrazierProbe::Requested())
+    {
+        EidolonBrazierProbe::Run(GetWorld(), Checkpoint->GetActorLocation());
+        return;
+    }
+#endif
     auto* Campaign = GetCampaign();
     if (!Campaign) return;
     if (auto* Sound = LoadObject<USoundWave>(nullptr,
@@ -430,6 +438,15 @@ void AEidolonFirstDescentCrawler::ConfigureModel(const AStaticMeshActor& Model)
         UE_LOG(LogTemp, Error, TEXT("EIDOLON unexpected Crawler rig or clip, discard rig test"));
         return;
     }
+#if WITH_EDITOR
+    // Keep the static crawler visible until its animation can safely be evaluated.
+    Clip->WaitOnExistingCompression(true);
+    if (!Clip->IsCompressedDataValid())
+    {
+        UE_LOG(LogTemp, Warning, TEXT("EIDOLON Crawler clip is not ready, keeping static mesh"));
+        return;
+    }
+#endif
     StrikeRig->SetSkeletalMeshAsset(Mesh);
     StrikeRig->SetRelativeTransform(Visual->GetRelativeTransform());
     const FVector Size = Mesh->GetBounds().BoxExtent * 2.0 * StrikeRig->GetRelativeScale3D().GetAbs();

@@ -1,4 +1,5 @@
 #include "GolaAudio.h"
+#include "Engine/SkeletalMesh.h"
 #include "Containers/Ticker.h"
 #include "GolaGear.h"
 #include "Sound/SoundBase.h"
@@ -114,6 +115,81 @@ void AGolaCharacter::PhotoTick(float Dt) {
 					MzS && MzS->GetStaticMesh() ? *MzS->GetStaticMesh()->GetName() : TEXT("-"), *GetNameSafe(MzM), MzM && MzM->GetMaterial() ? *MzM->GetMaterial()->GetName() : TEXT("-"), MzH.Distance / 100.f); } } };
 	auto FreeCam = [&](FVector L, FRotator R) { if (!PhotoCam) PhotoCam = GetWorld()->SpawnActor<ACameraActor>(L, R); PhotoCam->SetActorLocationAndRotation(L, R); PC->SetViewTarget(PhotoCam); };
 	auto Mine = [&]() { PC->SetViewTarget(this); };
+#if !UE_BUILD_SHIPPING
+	// -foto -fotocomparsa -storia=varro. Usa l'interazione di gioco e lo slot di collaudo.
+	if (GM && FParse::Param(FCommandLine::Get(), TEXT("fotocomparsa")))
+	{
+		auto FineComparsa = [&](const TCHAR* Esito)
+		{
+			UE_LOG(LogTemp, Display, TEXT("[COMPARSA] %s"), Esito);
+			PhotoStep = -1;
+			PC->ConsoleCommand(TEXT("quit"));
+		};
+		if (PhotoStep == 0)
+		{
+			if (UIState == 2) CloseCreator(true); else if (UIState != 3) StartPlay();
+			GM->CloseMenu();
+			if (GM->CurrentFloor > 0) GM->EnterCity();
+			GM->World.Hour = 12.f;
+			bGodMode = true;
+			PhotoStep = 1;
+			PhotoT = 0.f;
+			return;
+		}
+		if (PhotoStep == 3)
+		{
+			if (PhotoT >= 1.5f) FineComparsa(TEXT("PASS Corrado Varro visibile e dialogo aperto"));
+			return;
+		}
+		FInteractable* MzVarro = GM->Interactables.FindByPredicate([](const FInteractable& It)
+		{
+			return It.Kind == TEXT("sto_npc:varro:varro_padre") && IsValid(It.Actor) && !It.Actor->IsHidden();
+		});
+		if (!MzVarro)
+		{
+			if (PhotoT > 35.f) FineComparsa(TEXT("FAIL Corrado non visibile"));
+			return;
+		}
+		ASkeletalMeshActor* MzCorpo = Cast<ASkeletalMeshActor>(MzVarro->Actor);
+		USkeletalMeshComponent* MzMesh = MzCorpo ? MzCorpo->GetSkeletalMeshComponent() : nullptr;
+		if (!MzMesh || !MzMesh->GetSkeletalMeshAsset() || !MzMesh->GetAnimInstance() || !MzMesh->IsVisible())
+		{
+			FineComparsa(TEXT("FAIL corpo o animatore"));
+			return;
+		}
+		if (PhotoStep == 1)
+		{
+			const FVector MzCentro = MzMesh->Bounds.Origin;
+			const FVector MzDa = MzCentro + MzCorpo->GetActorRightVector() * 240.f + FVector(0,0,45);
+			SetActorHiddenInGame(true);
+			FreeCam(MzDa, (MzCentro - MzDa).Rotation());
+			PhotoStep = 2;
+			PhotoT = 0.f;
+			return;
+		}
+		if (PhotoT < 4.f) return;
+		const FVector MzPos = MzCorpo->GetActorLocation();
+		SetActorLocation(MzPos + FVector(85,0,90), false, nullptr, ETeleportType::TeleportPhysics);
+		PC->SetControlRotation(FRotator(0,180,0));
+		GM->FocusActor.Reset();
+		if (GM->FocusInteractable(this) != MzVarro || GM->DlgNode >= 0)
+		{
+			FineComparsa(TEXT("FAIL bersaglio o conversazione gia aperta"));
+			return;
+		}
+		GM->Interact(this);
+		if (GM->CurDlg.Id != TEXT("sto_varro") || GM->DlgNode != 0 || !GM->CurDlg.Nodes.IsValidIndex(0)
+			|| GM->CurDlg.Nodes[0].Line.IsEmpty() || GM->CurDlg.Nodes[0].Choices.IsEmpty())
+		{
+			FineComparsa(TEXT("FAIL dialogo senza testo o scelte"));
+			return;
+		}
+		Shot(TEXT("comparsa_varro"));
+		PhotoStep = 3;
+		PhotoT = 0.f;
+		return;
+	}
+#endif
 	// -foto -fotoarte: controllo nella citta e su una casella reale, nel salvataggio di prova.
 	if (GM && FParse::Param(FCommandLine::Get(), TEXT("fotoarte"))) {
 		static TWeakObjectPtr<AGolaChest> MzProvaCassa;
@@ -135,8 +211,9 @@ void AGolaCharacter::PhotoTick(float Dt) {
 				GM->EnterFloor(1);
 				Mine();
 			} else if (PhotoStep == 4) {
-				SetActorHiddenInGame(true);
-				const FVector MzPos = GetActorLocation() - FVector(0, 0, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+				// La lanterna e la luce di riempimento appartengono al giocatore.
+				// Inquadrare la cassa davanti a lui evita di spegnerle nascondendo l'intero attore.
+				const FVector MzPos = GetActorLocation() - FVector(143, 232, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
 				MzProvaCassa = GetWorld()->SpawnActor<AGolaChest>(MzPos + FVector(0, 0, 40), FRotator::ZeroRotator);
 				if (MzProvaCassa.IsValid()) MzProvaCassa->Setup(true, 1, false);
 				const FVector MzDa = MzPos + FVector(105, 170, 114);
@@ -166,7 +243,23 @@ void AGolaCharacter::PhotoTick(float Dt) {
 		}
 		const float MzAttesa = PhotoStep == 0 ? 8.f : PhotoStep == 6 ? 0.95f : PhotoStep == 3 ? 6.f : 3.f;
 		if (PhotoStep > 0 && PhotoT >= MzAttesa && PhotoT - Dt < MzAttesa) {
-			if (PhotoStep == 5 && MzProvaCassa.IsValid()) UE_LOG(LogTemp, Display, TEXT("[ARTE] angolo coperchio %.1f"), MzProvaCassa->Lid->GetAttachParent()->GetRelativeRotation().Roll);
+			if (PhotoStep == 3 && GetMesh())
+            {
+                const auto* MzPg = GetMesh();
+                FBox MzPoseBounds(ForceInit);
+                for (const FTransform& MzPoseBone : MzPg->GetComponentSpaceTransforms())
+                    MzPoseBounds += MzPg->GetComponentTransform().TransformPosition(MzPoseBone.GetLocation());
+                if (MzPoseBounds.IsValid)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("[ARTE] scheletro_cm=%s centro_relativo=%s anim=%s mesh_nascosta=%d rendering=%d"),
+                        *MzPoseBounds.GetSize().ToString(), *(MzPoseBounds.GetCenter() - GetActorLocation()).ToString(),
+                        *PlayerAnimCur, int32(MzPg->bHiddenInGame), int32(MzPg->WasRecentlyRendered(0.5f)));
+                }
+                UE_LOG(LogTemp, Display, TEXT("[ARTE] protagonista=%s visibile=%d nascosto=%d attore=%d posa=%d ingombro=%s"),
+                    *GetNameSafe(MzPg->GetSkeletalMeshAsset()), int32(MzPg->IsVisible()), int32(bBodyHidden),
+                    int32(IsHidden()), MzPg->GetComponentSpaceTransforms().Num(), *MzPg->Bounds.BoxExtent.ToString());
+            }
+            if (PhotoStep == 5 && MzProvaCassa.IsValid()) UE_LOG(LogTemp, Display, TEXT("[ARTE] angolo coperchio %.1f"), MzProvaCassa->Lid->GetAttachParent()->GetRelativeRotation().Roll);
 			Shot(*FString::Printf(TEXT("arte_%02d"), PhotoStep));
 		}
 		if (PhotoT >= MzAttesa + 0.6f) { PhotoStep++; PhotoT = 0.f; bPhotoPrepared = false; }
@@ -352,7 +445,7 @@ void AGolaCharacter::PhotoTick(float Dt) {
 		if (!bPhotoPrepared) { bPhotoPrepared = true;
 			if (PhotoStep == 0) { if (UIState == 2) CloseCreator(true); else if (UIState != 3) StartPlay(); GM->CloseMenu(); if (GM->CurrentFloor > 0) GM->EnterCity(); }
 			else if (PhotoStep == 1) {   /* il camerino: una copia ferma di ogni tipo di cittadino, con le sue mesh e i suoi materiali */
-				EnterCreatorStage(true); TSet<FString> MzVisti;
+				EnterCreatorStage(true); SetActorHiddenInGame(true); MzFila.Reset(); TSet<FString> MzVisti;
 				for (const FGolaCrowdBody& B : GM->CrowdPool) { AActor* Src = B.A.Get(); if (!Src) continue; USkeletalMeshComponent* K = Src->FindComponentByClass<USkeletalMeshComponent>(); if (!K || !K->GetSkeletalMeshAsset()) continue;
 					const FString Nm = K->GetSkeletalMeshAsset()->GetName(); if (MzVisti.Contains(Nm) || MzVisti.Num() >= 6) continue; MzVisti.Add(Nm);
 					const FVector L = MzSt + FVector(-400.f + MzFila.Num() * 160.f, 450.f, 0.f);
@@ -364,7 +457,7 @@ void AGolaCharacter::PhotoTick(float Dt) {
 				const FVector Cl = MzSt + FVector(0.f, -380.f, 150.f); FreeCam(Cl, (MzSt + FVector(0.f, 450.f, 100.f) - Cl).Rotation()); }
 			else if (PhotoStep == 2) { for (auto& F : MzFila) if (F.IsValid()) F->SetActorRotation(FRotator(0.f, 90.f, 0.f)); const FVector Cl = MzSt + FVector(0.f, -380.f, 150.f); FreeCam(Cl, (MzSt + FVector(0.f, 450.f, 100.f) - Cl).Rotation()); }
 			else { const int32 I = PhotoStep - 3; if (MzFila.IsValidIndex(I) && MzFila[I].IsValid()) { AActor* F = MzFila[I].Get(); F->SetActorRotation(FRotator(0.f, 180.f, 0.f));
-				FVector Mn, Ext; F->GetActorBounds(false, Mn, Ext); const FVector Hd(F->GetActorLocation().X, F->GetActorLocation().Y, Mn.Z + Ext.Z * 0.8f); const FVector Cl = Hd + FVector(0.f, -110.f, 5.f); FreeCam(Cl, (Hd - Cl).Rotation()); } } }
+				FVector Mn, Ext; F->GetActorBounds(false, Mn, Ext); const FVector Hd(F->GetActorLocation().X, F->GetActorLocation().Y, Mn.Z + Ext.Z * 0.55f); const FVector Cl = Hd + FVector(0.f, -125.f, 5.f); FreeCam(Cl, (Hd - Cl).Rotation()); } } }
 		const float Attesa = PhotoStep == 0 ? 10.f : PhotoStep == 1 ? 6.f : 2.5f;
 		if (PhotoStep > 0 && PhotoT >= Attesa && PhotoT - Dt < Attesa) Shot(*FString::Printf(TEXT("folla_%02d"), PhotoStep));
 		if (PhotoT >= Attesa + 0.6f) { PhotoStep++; PhotoT = 0.f; bPhotoPrepared = false; }

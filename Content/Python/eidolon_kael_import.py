@@ -97,6 +97,10 @@ def inspect():
         obj = assets.load_asset(target)
         if not obj or obj.get_path_name().split('.')[0] != target:
             raise ValueError('Verificare il percorso ' + target)
+    # Le sezioni glTF senza il flag per le mesh animate appaiono grigie in -game.
+    import runpy
+    check = runpy.run_path(str(Path(__file__).with_name('eidolon_materiali_personaggi.py')))
+    check['ensure_materials'](write=os.getenv('EIDOLON_KAEL_VERIFY', '0') == '0')
     note('PASS modello e 8 animazioni')
 
 
