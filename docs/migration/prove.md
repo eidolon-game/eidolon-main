@@ -84,3 +84,18 @@ Dopo l'inizializzazione e scartando il fotogramma zero, la ripresa precedente pr
 | Nuova partita breve in Unreal | PASS | Nuovo processo Windows DX12 con lo stesso codice di gioco, slot di prova e pacchetto aggiornato. Partita conclusa senza il precedente avviso di materiale di riserva per M_VFX_Additivo. SHA-256 del registro 9d25ad2f61392f7f4bbbb5130e3fd3d91282e0e2fdf3d737308c4f9a98c53fb7. |
 
 Il controllo del materiale riguarda il caricamento. La resa di tutti gli elementi della scia resta da valutare giocando.
+
+### Controlli esterni al motore su c9c0f411686c8f8e4931cb9db8f4378897ef9cd6
+
+Windows, progetto UE 5.9.0. [Dettagli e limiti delle prove](risorse-pilota.md).
+
+| Prova | Stato | Riscontro |
+| --- | --- | --- |
+| Consegna privata di ripristino | PASS | 2.713 file riletti e confrontati |
+| Due manifest Tools | PASS | 366 file dei kit e 139 del pilota |
+| Kael con dipendenze diverse | FAIL | Sei clip con impronta diversa |
+| Kael con dipendenze del pilota | PASS | Due GLB, otto clip ciascuno, verifica originale con --check |
+| Prove automatiche dei verificatori | PASS | Tre test con manifest e GLB sintetici |
+| Riproduzione delle otto clip in Unreal | NON ESEGUITO | Richiede l’importazione in un progetto di prova |
+| Packaging e avvio senza Editor | NON ESEGUITO | Brendon ha escluso la build cotta |
+| Confronto GitHub del 18 dicembre alle 19.12 UTC | PASS | 57 PR sorgente, variazione nota di comunicazione a e21c3ac, 19 ref della destinazione e 9 PR integrate prima di questa modifica |
