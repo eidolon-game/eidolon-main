@@ -1,11 +1,14 @@
 param(
     [string]$EngineRoot,
     [switch]$Launch,
-    [switch]$Campaign
+    [switch]$Campaign,
+    [switch]$Arena
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $Project = Join-Path $Root 'LaGola.uproject'
+if ($Arena -and $Campaign) { throw 'Selezionare un solo percorso aggiuntivo.' }
+if (!$EngineRoot -and (Test-Path 'D:\UE_5.9')) { $EngineRoot = 'D:\UE_5.9' }
 if (!$EngineRoot) {
     $engines = @(Get-ChildItem 'C:\Program Files\Epic Games' -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName 'Engine\Build\BatchFiles\RunUAT.bat') })
     if ($engines.Count -ne 1) { throw 'Specify -EngineRoot with the installed UE5 directory.' }
@@ -52,15 +55,18 @@ if ($Campaign) {
     $Manifest = & (Join-Path $PSScriptRoot 'build/Test-CampaignCook.ps1') -ProjectRoot $Root -ManifestPath $ManifestPath -FullRoute
     $StartupMap = $Manifest.startup_map
     $MapArgument = '-map=/Game/LaGola/Maps/Gola+' + ($Manifest.maps -join '+')
-} else {
+} elseif ($Arena) {
     $MapScript = Join-Path $PSScriptRoot 'create_arena_map.py'
     & $Cmd $Project '-run=pythonscript' "-script=$MapScript" -unattended -nop4 -nullrhi -nosplash -stdout -FullStdOutLogOutput
     if ($LASTEXITCODE -ne 0) { throw "Map generation failed: $LASTEXITCODE" }
     if (!(Test-Path (Join-Path $Root 'Content\Eidolon\Maps\Arena.umap'))) { throw 'Arena map not generated.' }
-    $MapArgument = '-map=/Game/Eidolon/Maps/Arena'
+    $MapArgument = '-map=/Game/LaGola/Maps/Gola+/Game/Eidolon/Maps/Arena'
+} else {
+    $MapArgument = '-map=/Game/LaGola/Maps/Gola'
 }
 
-& $UAT BuildCookRun "-project=$Project" -noP4 -platform=Win64 -clientconfig=Development -build -cook $MapArgument -stage -pak -package -archive "-archivedirectory=$Output" -unattended -utf8output
+if (!(Test-Path -LiteralPath (Join-Path $Root 'Content/LaGola/Maps/Gola.umap'))) { throw 'Ripristinare la mappa La Gola prima del packaging.' }
+& $UAT BuildCookRun "-project=$Project" -noP4 -platform=Win64 -clientconfig=Development -build -cook $MapArgument -stage -pak -package -archive "-archivedirectory=$Output" -unattended -utf8output "-ubtargs=-NoUBA -NoUBALocal -MaxParallelActions=2"
 if ($LASTEXITCODE -ne 0) { throw "Packaging failed: $LASTEXITCODE" }
 $Exe = Join-Path $Output 'Windows\LaGola.exe'
 if (!(Test-Path $Exe)) { throw "Expected executable missing: $Exe" }

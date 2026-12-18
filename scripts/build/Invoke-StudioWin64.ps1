@@ -77,7 +77,7 @@ if ($campaignTests.Count -ne 1 -or @($tests | Where-Object { $_.state -ne 'Succe
 $previousRig = $env:EIDOLON_CRAWLER_RIG
 try {
     $env:EIDOLON_CRAWLER_RIG = if ($CrawlerRig) { '1' } else { '0' }
-    & (Join-Path $root 'scripts/Package-Windows.ps1') -EngineRoot $engine -Campaign:$Campaign 2>&1 |
+    & (Join-Path $root 'scripts/Package-Windows.ps1') -EngineRoot $engine -Campaign:$Campaign -Arena:(!$Campaign) 2>&1 |
     Tee-Object -FilePath (Join-Path $diagnostics 'package.log')
 } finally {
     $env:EIDOLON_CRAWLER_RIG = $previousRig
