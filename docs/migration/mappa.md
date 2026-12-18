@@ -136,7 +136,7 @@ Per ripristinare insieme gli strumenti e il registro usare il genitore 349fccb79
 
 La Gola rimane l'avvio predefinito. Soglia e Abel appartengono alla Gola. Il modulo Eidolon offre Prima Discesa con Valdris e Noah. Il progetto e l'Editor sono comuni. Le mappe e i profili dei due percorsi restano distinti.
 
-Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 18 dicembre alle 21.02 UTC con la storia del ramo principale fino a bb8db45bceda0eed3c9a16558026b600a6a4819a. Comprende 14 PR, le 28 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
+Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 18 dicembre alle 22.15 UTC con la storia del ramo principale fino a f1cc9b604ed032550e8cb04d0aeb255e1076f3fb. Comprende 15 PR, le 30 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
 
 ### Verifica locale
 
@@ -196,3 +196,24 @@ L'importatore confronta l'indice con le impronte del lotto, verifica i file prim
 ### Ripristino della revisione precedente
 
 Per tornare alla situazione precedente usare una copia separata di bb8db45bceda0eed3c9a16558026b600a6a4819a con i pacchetti precedenti e ricompilare i moduli. Conservare separatamente i salvataggi e i pacchetti generati. Su un ramo di verifica è possibile annullare il merge con git revert -m 1 seguito dallo SHA del merge.
+
+## Gioco locale con memoria limitata
+
+La Gola rimane l'avvio predefinito. Il profilo ridotto si apre con `GIOCA_LEGGERO.bat` dopo la compilazione e il ripristino delle risorse private. Usa UnrealEditor con `-game`, audio attivo, finestra 1280×720, risoluzione interna al 62% e limite di 30 fps. Sono impostazioni richieste, non misure di fluidità. `GIOCA.bat` conserva la configurazione grafica abituale.
+
+Con 16 GiB di RAM fisica o meno il codice di La Gola usa 24 corpi animati riutilizzabili, conserva la simulazione degli abitanti e limita la precarica a 32 risorse e 64 MiB stimati. Con meno di 2.560 MiB liberi rilascia i riferimenti di precarica e scarta le risposte asincrone obsolete. Riprende da 3.328 MiB. Il rilascio effettivo dipende dal garbage collector e dalle altre referenze. Il bilancio di precarica non include tutte le dipendenze e non limita la memoria complessiva di Unreal. Il pool per lo streaming delle texture da 192 MB è un parametro separato.
+
+Le opzioni `-GolaLeggera` e `-GolaCompleta` forzano il comportamento del codice. La seconda prevale in caso di conflitto. Le voci e i brani non restano ancorati per l'intera partita. I due canali musicali possono ancora sovrapporsi durante una dissolvenza. I materiali dinamici vengono riutilizzati tramite riferimenti deboli. Restano protette le animazioni dei personaggi in uso.
+
+Eseguire una sessione alla volta nella copia di prova con gli asset ripristinati.
+
+```powershell
+.\Tools\prova_arte.ps1 -Ridotta
+.\Tools\prova_personaggi_unione.ps1 -Prova Varro -Ridotta
+.\Tools\prova_personaggi_unione.ps1 -Prova Folla -Ridotta
+.\Tools\prova_ripresa.ps1 -Ridotta
+```
+
+Per riprendere la preparazione della musica usare `Tools/prepara_audio.ps1` con i percorsi privati indicati sopra e `-Lotto Musica -Importa -Ridotta`. Ripetere senza `-Importa` per controllare i pacchetti dal disco. I brani vengono trattati uno alla volta, prima quelli mancanti. Gli originali rimangono fuori da Git.
+
+Per il ripristino completo del codice precedente usare un checkout separato di `f1cc9b604ed032550e8cb04d0aeb255e1076f3fb`. Confrontare i registri senza copiare DLL, cache o salvataggi da una revisione all'altra.
