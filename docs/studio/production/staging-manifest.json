@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "scope": "Prima Discesa / Ingresso • staging",
+  "as_of_utc": "2026-12-17T18:58:00Z",
+  "source_only": true,
+  "frozen": {
+    "manifest": "kit-win64/manifest.json",
+    "manifest_sha256": "808fc41062a0214d1589f846be29043b42f68df65a5195b625dab4401aa38829",
+    "zip": "Eidolon-Win64-Kit.zip",
+    "zip_sha256": "ed4399e2bd543d68c11ae0a3989646be6485aea78220d9d2cfb362f1347246ab",
+    "game": "d2def393a8f7d454c7a48b74ae0f8ed603577fb2",
+    "tools": "17c09447a56646c309cd2638013fc2a72e224a1f",
+    "docs": "89afc19ce14ee7b82293925e8e65c6200d4b0d85",
+    "qa": "c588057276dbe3b272d7fb7481229e4fce56032b"
+  },
+  "policy": {
+    "incremental_cost_limit": 0,
+    "existing_authorized_resources_only": true,
+    "win64_build": "blocked",
+    "win64_playtest": "not_run",
+    "linux_ue_headless": "engine_absent",
+    "private_runner": "availability_authorization_and_cost_unconfirmed",
+    "evidence": "cloud-win64/README.md"
+  },
+  "external_candidates_mode": "append_to_frozen_manifest_only_for_staging",
+  "external_candidates": [
+    {
+      "name": "Campagna 08 / F + authoring",
+      "included": false,
+      "tested_with_candidate": false,
+      "required_for_restore": false,
+      "patches_applied": false,
+      "verified_in_ue": false,
+      "branch": "feature/08-route-authoring",
+      "game": "91d6de0443d2784b14c1cecc28900133b0c5466c",
+      "docs": "47df20c7310dd136c2457b9194d59c3efd32c901",
+      "producer_tested_game": "49ef56598fb74b556693c3fe0753e3f85b743bfb",
+      "bases_f": {
+        "game": "3b830826a77357aa3192253e2638f831540453db",
+        "docs": "7c667d04104313aea7512f6e0a1938e35448e022"
+      },
+      "expected_trees": {
+        "game": "0c8dea7f7301aa586540b3ab3548881afc58eff4",
+        "docs": "700b5090416e8d9d92e3cc3b9ea7e9c9da65d54d"
+      },
+      "verified_locally": {
+        "handoff": "Eidolon-08-authoring.md",
+        "library_id": null,
+        "text_lines_read": 136,
+        "commits_available": false
+      },
+      "producer_report": {
+        "evidence": "Editor simulato e prove standalone",
+        "chapters": [
+          4,
+          26
+        ],
+        "distinct_actions": 100,
+        "role_links": 232,
+        "role_assignments": 165,
+        "target_points_including_spawns": 230,
+        "authoring_tests": 8,
+        "packaging_checks": 6,
+        "standalone_routes": 4,
+        "plan_linux_sha256": "5eba96ee1f78d7d69f37abbbbe8117c7ffccd93ae30744d0edf96c7e1bcc7569"
+      },
+      "prerequisites": [
+        "Verificare i delta su Game e Docs F in copie isolate. Confrontare i tree attesi e i sei innesti della patch 02 con 00 prima di adottare il percorso esteso.",
+        "Conservare EidolonRouteAnchors.inl come fonte. Il piano di authoring non sostituisce Saved/EidolonAuthoredMaps.json.",
+        "Generare le 23 mappe in UE 5.6 su copia estesa pulita. In un processo separato richiedere exit 0 e EIDOLON_ROUTE_ACTORS_VERIFIED=23 nello stesso log. Verificare stazione e ruolo sullo stesso TargetPoint.",
+        "Verificare in gioco i punti 2 e 4 nel capitolo 17 e 4, 1, 6 nel 26. L’uscita generica non deve avanzare il checkpoint."
+      ]
+    },
+    {
+      "name": "Soglia Veyr / R6",
+      "included": false,
+      "tested_with_candidate": false,
+      "required_for_restore": false,
+      "patches_applied": false,
+      "verified_in_ue": false,
+      "tools_prefix_reported": "77860a7",
+      "tools_commit": null,
+      "tools_base": null,
+      "archive_sha256": null,
+      "verified_locally": {
+        "archive_metadata": {
+          "name": "Eidolon-R6-Veyr.zip",
+          "library_id": null,
+          "bytes": 16123166
+        },
+        "archive_contents_checked": false,
+        "board_text": {
+          "name": "Eidolon-R6-Veyr.png",
+          "library_id": null
+        },
+        "candidate_game_asset": "ContentSource/FirstDescent/SM_Descent_Veyr.glb",
+        "candidate_asset_sha256": "9adfd48bc9c9d177ce3eb99344ef1c937971c0ea62a3b382fa91abfbef5a7a89",
+        "commit_available": false
+      },
+      "producer_report": {
+        "evidence": "Testo della tavola Blender, nessuna misura locale sulla geometria R6",
+        "opening_cm": [
+          120,
+          220
+        ],
+        "A": "Materiale originale",
+        "B": "UV corrette con mappe originali",
+        "C": "Calcare sperimentale in Blender"
+      },
+      "prerequisites": [
+        "Ottenere su canale autorizzato SHA completo, base Tools, digest del pacchetto e diff. Verificare provenienza, dipendenze e confronto con la facciata in produzione.",
+        "Confrontare A e B a geometria e luce costanti. Tenere C come studio separato. Verificare scala e continuità prima del saluto e al ritorno dal dormitorio con camera e materiali UE 5.6."
+      ]
+    }
+  ],
+  "local_experiments": [
+    {
+      "name": "00 / Chapter four V1",
+      "game_base": "d2def393a8f7d454c7a48b74ae0f8ed603577fb2",
+      "game": "f2190c8a54635818d9300ecf69d335cb79e87910",
+      "tree": "fc440fa9fbaa27f9f4726c291e6c016595d43f03",
+      "patch": "Eidolon-00-Chapter4-V1.patch",
+      "patch_sha256": "b85bca25cd5f25ef747ac4e1bf04a009c6ca5314d62c19581248f150b0ec129c",
+      "contract_version": 1,
+      "included_in_kit": false,
+      "wired_in_game": false,
+      "evidence": "chapter-four/standalone.log",
+      "handoff": "chapter-four/README.md",
+      "producer": "checkout method bodies, substituted UE services",
+      "consumer": "read-only surrogate",
+      "route_08_tested": false,
+      "verified_in_ue": false
+    },
+    {
+      "name": "00 / Chapter four V1 vs 08 text",
+      "game_base": "f2190c8a54635818d9300ecf69d335cb79e87910",
+      "game": "d22cbb04eada752002858621ab3ec098ff1a6f48",
+      "tree": "9ca5788b8d12b874fc16d4eaa5a7d389f1dc8d80",
+      "patch": "Eidolon-00-V1-08.patch",
+      "patch_sha256": "60b7462c6b5cbc4b79e6e9048786fdfd5797cce21eeb8c1b5e310e47c5f77896",
+      "contract_version": 1,
+      "included_in_kit": false,
+      "wired_in_game": false,
+      "evidence": "chapter-four/fixtures-v1.md",
+      "handoff": "chapter-four/fixtures-v1.md",
+      "producer": "checkout method bodies, substituted UE services",
+      "consumer": "text fixtures only",
+      "route_08_tested": false,
+      "verified_in_ue": false,
+      "consumer_game_reported": "5791c74a078f55f85f637bd80dea2802aa3802ce",
+      "fixture_matches_before": 8,
+      "fixture_matches_after": 11,
+      "fixture_count": 11
+    }
+  ]
+}

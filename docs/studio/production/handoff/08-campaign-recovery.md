@@ -1,0 +1,9 @@
+# 08 · Protezione della ripresa fra capitoli e piani
+
+18 dicembre 2026. Ramo `feature/08-campaign-recovery`. Game `5791c74` → `d43ffb7cc88dcdde3766e06d661cd8a63d921808` → `4b839920f1537d6a4c130487bc99d84e1145a94b` con handoff. Docs da `0a20a44`, prenotazione `9bed3ff`. Tools `fbe3975` invariato.
+
+Il controllo del pacchetto ora precede la scrittura che sposterebbe la ripresa in un livello mancante. Riprodotto prima della correzione su 4 → 5. Riuscite sei transizioni e le ripetizioni dopo errore, sia normali sia con ASan e UBSan, oltre ai controlli degli obiettivi opzionali e del packaging. Nessun cambio a salvataggio, produttore di 00 o file comuni. Prove e comandi in `docs/handoff/08-campaign-recovery.md` del Game. Il prossimo controllo spetta a 00, 19 e 20 nella build UE 5.6 con slot isolato e pacchetto omesso. Presenza di un file e caricamento effettivo restano due verifiche distinte. Nessuna partita osservata.
+
+Secondo intervento da Game `4b83992`, Docs `398c3c6`. Codice e prova `32ae18945164d5abb6cd47a49cb9dcaf2774f47a`, Game con handoff `b4093d1d823d393dce3aba61736f07d47162a063`. Dopo una conferma della Scala, l'uscita senza tag non può più avviare il viaggio. Se il punto è indisponibile, R / Y riprende dalla destinazione già salvata. Prova estesa riuscita, anche con ASan e UBSan. Eseguito il solo scenario preesistente fino a Libertà, con 499 salvataggi ritentati e riletti in memoria. 140 record di orientamento invariati. In UE verificare l'uscita indisponibile dopo il boss del piano 100.
+
+Per 00, entrambe le correzioni sono isolate in `Source/Eidolon/Quest/Route/EidolonCampaignRouteGameMode.cpp`. Nessuna variazione al percorso del produttore V1, ai sei innesti storici proposti a integrazione o al manifest. Gli innesti della copia combinata richiedono ancora confronto e coordinamento sul checkout comune. Non assumere l'integrazione di PR o una migrazione del motore.

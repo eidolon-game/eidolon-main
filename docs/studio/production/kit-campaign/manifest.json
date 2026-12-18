@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kit": "Eidolon Prima Discesa / Campaign Win64",
+  "source_only": true,
+  "external_git_bases": [],
+  "build_target": {
+    "engine": "5.6",
+    "platform": "Win64",
+    "configuration": "Development",
+    "mode": "Campaign",
+    "map": "/Game/Eidolon/Maps/ValdrisPrologue",
+    "launcher": "Launch-Campaign-Prototype.bat",
+    "launcher_lf_sha256": "909356b05c85e0d152dcafe0d8c2f61a81c3f8cc7b44638bd2b0b5ffbb52f396"
+  },
+  "assembled_with": {
+    "git": "git version 2.56.1",
+    "python": "3.12.14"
+  },
+  "restoration": {
+    "python_min": "3.10",
+    "git_min": "2.31",
+    "network": false,
+    "engine": false
+  },
+  "qa": {
+    "ref": "refs/heads/qa/00-first-descent",
+    "commit": "341c3e17f8f9950f7e21c850eddb9fee3167e548",
+    "source_provenance_sha256": "a1798ca261634e4a6b4a119b9f4a887b746993cf43129d1c9102eeede363853b"
+  },
+  "repositories": {
+    "eidolon-game": {
+      "commit": "c04ceac48098cd278692f2b53e49cfa4fbefa006",
+      "tree": "a7c0229920f6f3e92f4699cbe04fc322ff441d4a",
+      "cloud": "863c0e14770bf5b4361c750bc9a2bda28c209f97",
+      "staging": "38a7e27f7db29da60d574f247881af05938c8554",
+      "ref": "refs/heads/rc/00-first-descent",
+      "bundle": "bundles/eidolon-game.bundle",
+      "sha256": "a30b77614484e46b005f4fbd1e0aa99fa32e41765edb2ebdeec9ea0b69e214ed",
+      "bytes": 44069999,
+      "prerequisites": []
+    },
+    "eidolon-tools": {
+      "commit": "72bf774006288e5ac8bad9e303a76351c17d7fb5",
+      "tree": "99af58a52ca4f540479b054c48ef7efddcefd430",
+      "cloud": "fbe3975cad233f2cd7542de212f8f8d72f51c528",
+      "staging": "ccb1114f0595d1503dae31f3e56765bd00cb63b0",
+      "ref": "refs/heads/rc/00-first-descent",
+      "bundle": "bundles/eidolon-tools.bundle",
+      "sha256": "a3270a81e9f59e9e9cb053e9a4f5f06f3ef34cc98e709adc6ecef6a4f2e4e8fb",
+      "bytes": 356026100,
+      "prerequisites": []
+    },
+    "eidolon-docs": {
+      "commit": "24961c68e72d212ea56bb0470be5573670a8de39",
+      "tree": "87c66ed16de752a7582320221027f910bbd3a5e1",
+      "cloud": "bfd1fdcd97c18706aa3b871cad7301357aaf8f9a",
+      "staging": "21bcadacc2e5de19a3f2bb2b78bec9e7bee7ffeb",
+      "ref": "refs/heads/rc/00-first-descent",
+      "bundle": "bundles/eidolon-docs.bundle",
+      "sha256": "153092660926a1c95a8215bcb026dc7eb3dd23ea01e901f46d9707379b3bbf69",
+      "bytes": 324443,
+      "prerequisites": []
+    }
+  },
+  "external_candidates": [
+    {
+      "name": "Campagna 08 / E",
+      "branch": "feature/08-continuity",
+      "game": "c8daee6842826846724c1dd79b264753ad722a48",
+      "docs": "e1503e553726fa038f7b61dd820d7e71485b1a03",
+      "producer_tested_game": "0098092d98cee303b5b4c8ed3ea3d0937cbbc2a0",
+      "included": false,
+      "tested_with_candidate": false,
+      "required_for_restore": false,
+      "evidence": "Eidolon-08-continuita.md (text only)",
+      "producer_report": {
+        "standalone_routes": 4,
+        "epilogues": 4,
+        "simulated_retry_and_reload": 1981
+      },
+      "pending": "AcceptsDescent vs Prima Discesa staging, six separate hooks, UE verification"
+    },
+    {
+      "name": "Campagna 08 / F + authoring",
+      "branch": "feature/08-route-authoring",
+      "game": "91d6de0443d2784b14c1cecc28900133b0c5466c",
+      "docs": "47df20c7310dd136c2457b9194d59c3efd32c901",
+      "included": false,
+      "tested_with_candidate": false,
+      "required_for_restore": false
+    },
+    {
+      "name": "Soglia Veyr / R6",
+      "included": false,
+      "tested_with_candidate": false,
+      "required_for_restore": false
+    },
+    {
+      "name": "08 textual cases",
+      "game": "5791c74",
+      "included": false,
+      "tested_with_candidate": false,
+      "required_for_restore": false
+    },
+    {
+      "name": "R9",
+      "tools": "245a71d",
+      "docs": "1b7e22e",
+      "included": false,
+      "tested_with_candidate": false,
+      "required_for_restore": false
+    }
+  ],
+  "excluded": [
+    "Campagna 08 including E, F, authoring and hooks",
+    "R1-R4, R6, R9",
+    "Pages",
+    "UE 5.8 migration",
+    "engine, SDKs, installers and playable binaries"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "candidate": "Prima Discesa / Ingresso",
+  "source_only": true,
+  "archives": {
+    "staging": {
+      "name": "Eidolon-Prima-Discesa-Staging.zip",
+      "bytes": 57647136,
+      "sha256": "44f6880c0dd411f032161e74e76e15a9048f2a5104c41e93e0a0dc0b938ddf5a"
+    },
+    "entry": {
+      "name": "Eidolon-Prima-Discesa-Ingresso.zip",
+      "bytes": 68907,
+      "sha256": "50d7631f4982c0149856b17893d44be2dbb173ef70f9fec239c95cbb5516475b"
+    }
+  },
+  "repositories": {
+    "eidolon-game": {
+      "staging_bundle_sha256": "e111674f4ecad5232b00ff2dccec4e61b0ad3575c6fcc556790dc61a0e93a665",
+      "entry_bundle_sha256": "6a306a0652e8a496a1a03f819035d83a7895679bb29598fe523d2044ebd5a1c5",
+      "commit": "d2def393a8f7d454c7a48b74ae0f8ed603577fb2",
+      "tree": "e6690a5076dbb8f2bce93bb0953ad6d3dc4fe36f",
+      "staging": "38a7e27f7db29da60d574f247881af05938c8554",
+      "cloud": "863c0e14770bf5b4361c750bc9a2bda28c209f97"
+    },
+    "eidolon-tools": {
+      "staging_bundle_sha256": "b4559b213d686b8d65067348b9c5f298dc6d2e482860c84f8da734b2a98be850",
+      "entry_bundle_sha256": "8ba09ae46529924868c0a675c9c337a73870000955bff607fe4ea5ab527e2060",
+      "commit": "17c09447a56646c309cd2638013fc2a72e224a1f",
+      "tree": "d4efa3d2fec287ee0fb7a6dddc7f66ca7bb08b88",
+      "staging": "ccb1114f0595d1503dae31f3e56765bd00cb63b0",
+      "cloud": "fbe3975cad233f2cd7542de212f8f8d72f51c528"
+    },
+    "eidolon-docs": {
+      "staging_bundle_sha256": "0424be94811aacd9f4433e3467fdba2108e8e9b870de32c6293d7b253ebbfd47",
+      "entry_bundle_sha256": "0b54ac8593418106fcdead0ffe6cce65177d9e823fef89e6d2fd72286585ca55",
+      "commit": "89afc19ce14ee7b82293925e8e65c6200d4b0d85",
+      "tree": "f79c9baf2bc7d63cc2ab453d4313c6dd8ca4d575",
+      "staging": "21bcadacc2e5de19a3f2bb2b78bec9e7bee7ffeb",
+      "cloud": "bfd1fdcd97c18706aa3b871cad7301357aaf8f9a"
+    }
+  },
+  "build_target": {
+    "engine": "5.6",
+    "platform": "Win64",
+    "configuration": "Development",
+    "mode": "Campaign",
+    "map": "/Game/Eidolon/Maps/ValdrisPrologue",
+    "launcher": "Launch-Campaign-Prototype.bat",
+    "launcher_lf_sha256": "909356b05c85e0d152dcafe0d8c2f61a81c3f8cc7b44638bd2b0b5ffbb52f396"
+  }
+}
