@@ -116,68 +116,110 @@ def prop(src):
 
 # Stesso importatore FBX degli originali, per preservare assi, morph e nomi dei take.
 ue.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX 0")
-base = EAL.load_asset("/Game/LaGola/M_Gola")
-if isinstance(base, ue.Material) and not all(base.get_editor_property(flag) for flag in ("used_with_skeletal_mesh", "used_with_morph_targets")):
-    base.set_editor_property("used_with_morph_targets", True)
-    base.set_editor_property("used_with_skeletal_mesh", True)
-    if not EAL.save_loaded_asset(base, only_if_is_dirty=False):
-        raise RuntimeError("Salvataggio materiale del protagonista")
-prop(ROOT / "Meshes" / ("SM_" + HORSE + ".fbx"))
-sk_body = rig(BODY)
-for item in GEAR:
-    rig(item, sk_body)
-    ue.SystemLibrary.collect_garbage()
-mix = folder(BODY) + "/Mixamo"
-if not EAL.does_asset_exist(folder(BODY) + "/A_Gola_Corpo_Leggero1"):
-    task(ROOT / "Creatures/SK_Gola_Corpo_Mixamo.fbx", mix, "anim", sk_body, True)
-    rename_anims(BODY, mix, sk_body)
-for act in ("Leggero1", "Leggero2", "Leggero3"):
-    if not EAL.does_asset_exist(folder(BODY) + "/A_Gola_Corpo_" + act):
-        raise RuntimeError("Attacco mancante " + act)
-rig(HORSE)
-def abilita_materiali():
-    # Interchange può produrre direttamente UMaterial anche con un nome MI_.
-    count = 0
-    for gruppo, flag in [("Kit", "used_with_instanced_static_meshes"),
-                         ("Natura", "used_with_instanced_static_meshes"),
-                         ("Modelli", "used_with_instanced_static_meshes"),
-                         ("Vivi/Mimic", "used_with_skeletal_mesh")]:
-        # Cerca anche nelle sottocartelle, senza caricare le mesh.
-        content = Path(ue.Paths.convert_relative_path_to_full(ue.Paths.project_content_dir()))
-        for pkg in (content / "Eidolon" / gruppo).rglob("*.uasset"):
-            path = "/Game/" + pkg.relative_to(content).with_suffix("").as_posix()
-            if pkg.name.startswith(("T_", "SM_", "SK_", "A_")):
-                continue
-            mat = EAL.load_asset(path)
-            if not isinstance(mat, ue.Material):
-                continue
-            if mat.get_editor_property(flag):
-                continue
-            mat.set_editor_property(flag, True)
-            if not EAL.save_loaded_asset(mat, only_if_is_dirty=False):
-                raise RuntimeError("Salvataggio materiale " + path)
-            count += 1
-    log(f"Materiali aggiornati {count}")
-
-
-abilita_materiali()
-
-for mob in ("Ratto_Sale", "Goblin", "Scheletro_Sale", "Berretto_Rosso", "Barghest"):
-    if (ROOT / "Creatures" / ("SK_" + mob + ".fbx")).is_file():
-        rig(mob)
+def importa_soglia():
+    # Secondo ingresso del ripristino. Nessuna modifica al corpo e ai completi esistenti.
+    names = ["Cittadino_" + str(i) for i in range(1, 7)] + ["Esploratore_Smarrito"]
+    names.extend(p.stem[3:] for p in sorted((ROOT / "Creatures").glob("SK_NPC_*.fbx")))
+    static = {
+        "Meshes": ["Argano_Marcio", "Esploratore_Smarrito", "Fauna_Pipistrello",
+                   "Fauna_Scarabeo", "NPC_Brannoc", "NPC_Ghorza", "NPC_Maud", "NPC_Orwen",
+                   "NPC_Oste", "NPC_Sela", "Scudo", "Soldato_Aurenne", "Spada_Corta"],
+        "Weapons": ["W_Spada_Corta"],
+        "Env": ["Pozzo_Gola", "Scale_Uscita", "Soglia_Carro"]
+    }
+    sources = [ROOT / group / ("SM_" + n + ".fbx") for group, items in static.items() for n in items]
+    for src in sources + [ROOT / "Creatures" / ("SK_" + n + ".fbx") for n in names]:
+        if not src.is_file():
+            raise FileNotFoundError(src)
+    errors = []
+    for src in sources:
+        try:
+            prop(src)
+            log("Pronto " + src.stem)
+        except Exception as exc:
+            errors.append(str(exc))
+    for name in names:
+        try:
+            if not EAL.does_asset_exist(folder(name) + "/SK_" + name):
+                rig(name)
+            else:
+                log("Gia presente " + name)
+            if not EAL.does_asset_exist(folder(name) + "/A_" + name + "_Idle"):
+                raise RuntimeError("Idle mancante " + name)
+        except Exception as exc:
+            log("Errore " + name + " " + str(exc))
+            errors.append(str(exc))
         ue.SystemLibrary.collect_garbage()
+    if errors:
+        raise RuntimeError(str(errors))
+    log(f"FINE Soglia {len(names)} personaggi e {len(sources)} modelli statici")
 
-pieces = sorted((ROOT / "Capelli").glob("SM_Capelli_*.fbx")) + sorted((ROOT / "Corna").glob("SM_Corna_*.fbx"))
-missing = []
-for part in pieces:
-    try:
-        prop(part)
-        bounds = EAL.load_asset(DEST + "/" + part.parent.name + "/" + part.stem).get_bounding_box()
-        size = bounds.max - bounds.min
-        if not 2.0 < max(size.x, size.y, size.z) < 100.0:
-            raise RuntimeError(f"Scala non plausibile {part.stem} {size}")
-    except Exception as e:
-        missing.append(str(e))
-if missing:
-    raise RuntimeError(str(missing))
-log(f"FINE corpo, quattro completi, cavallo e {len(pieces)} accessori")
+
+if os.environ.get("GOLA_IMPORTA_SOGLIA") == "1":
+    importa_soglia()
+else:
+    base = EAL.load_asset("/Game/LaGola/M_Gola")
+    if isinstance(base, ue.Material) and not all(base.get_editor_property(flag) for flag in ("used_with_skeletal_mesh", "used_with_morph_targets")):
+        base.set_editor_property("used_with_morph_targets", True)
+        base.set_editor_property("used_with_skeletal_mesh", True)
+        if not EAL.save_loaded_asset(base, only_if_is_dirty=False):
+            raise RuntimeError("Salvataggio materiale del protagonista")
+    prop(ROOT / "Meshes" / ("SM_" + HORSE + ".fbx"))
+    sk_body = rig(BODY)
+    for item in GEAR:
+        rig(item, sk_body)
+        ue.SystemLibrary.collect_garbage()
+    mix = folder(BODY) + "/Mixamo"
+    if not EAL.does_asset_exist(folder(BODY) + "/A_Gola_Corpo_Leggero1"):
+        task(ROOT / "Creatures/SK_Gola_Corpo_Mixamo.fbx", mix, "anim", sk_body, True)
+        rename_anims(BODY, mix, sk_body)
+    for act in ("Leggero1", "Leggero2", "Leggero3"):
+        if not EAL.does_asset_exist(folder(BODY) + "/A_Gola_Corpo_" + act):
+            raise RuntimeError("Attacco mancante " + act)
+    rig(HORSE)
+    def abilita_materiali():
+        # Interchange può produrre direttamente UMaterial anche con un nome MI_.
+        count = 0
+        for gruppo, flag in [("Kit", "used_with_instanced_static_meshes"),
+                             ("Natura", "used_with_instanced_static_meshes"),
+                             ("Modelli", "used_with_instanced_static_meshes"),
+                             ("Vivi/Mimic", "used_with_skeletal_mesh")]:
+            # Cerca anche nelle sottocartelle, senza caricare le mesh.
+            content = Path(ue.Paths.convert_relative_path_to_full(ue.Paths.project_content_dir()))
+            for pkg in (content / "Eidolon" / gruppo).rglob("*.uasset"):
+                path = "/Game/" + pkg.relative_to(content).with_suffix("").as_posix()
+                if pkg.name.startswith(("T_", "SM_", "SK_", "A_")):
+                    continue
+                mat = EAL.load_asset(path)
+                if not isinstance(mat, ue.Material):
+                    continue
+                if mat.get_editor_property(flag):
+                    continue
+                mat.set_editor_property(flag, True)
+                if not EAL.save_loaded_asset(mat, only_if_is_dirty=False):
+                    raise RuntimeError("Salvataggio materiale " + path)
+                count += 1
+        log(f"Materiali aggiornati {count}")
+
+
+    abilita_materiali()
+
+    for mob in ("Ratto_Sale", "Goblin", "Scheletro_Sale", "Berretto_Rosso", "Barghest"):
+        if (ROOT / "Creatures" / ("SK_" + mob + ".fbx")).is_file():
+            rig(mob)
+            ue.SystemLibrary.collect_garbage()
+
+    pieces = sorted((ROOT / "Capelli").glob("SM_Capelli_*.fbx")) + sorted((ROOT / "Corna").glob("SM_Corna_*.fbx"))
+    missing = []
+    for part in pieces:
+        try:
+            prop(part)
+            bounds = EAL.load_asset(DEST + "/" + part.parent.name + "/" + part.stem).get_bounding_box()
+            size = bounds.max - bounds.min
+            if not 2.0 < max(size.x, size.y, size.z) < 100.0:
+                raise RuntimeError(f"Scala non plausibile {part.stem} {size}")
+        except Exception as e:
+            missing.append(str(e))
+    if missing:
+        raise RuntimeError(str(missing))
+    log(f"FINE corpo, quattro completi, cavallo e {len(pieces)} accessori")

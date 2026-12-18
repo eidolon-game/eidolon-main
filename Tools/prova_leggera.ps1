@@ -1,0 +1,53 @@
+# Avvia una prova di La Gola "leggera": priorita bassa, finestra piccola, qualita minima,
+# texture limitate; la chiude se la RAM libera scende sotto la soglia.
+param([string]$Modo = "-camminata", [int]$Timeout = 900, [double]$SogliaGB = 1.3, [string]$Log = "camminata_run.log", [string]$Qualita = "minima", [string]$RHI = "-d3d11", [string]$Extra = "", [string]$Cmds = "", [ValidateRange(1,20)][int]$FotoModello)
+if ($Qualita -eq "gioco" -and $RHI -eq "-d3d11") { $RHI = "-dx12"; $Cmds = ",sg.GlobalIlluminationQuality 1,sg.ReflectionQuality 1,r.Lumen.Reflections.Allow 0" + $Cmds }   # (14 nov) la qualita di gioco e quella di GIOCA.bat: DX12 + Lumen Lite
+$root = Split-Path $PSScriptRoot
+if (Get-Process UnrealEditor,UnrealEditor-Cmd -ErrorAction SilentlyContinue) { throw "Unreal aperto" }
+$exe = "D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"
+# Ispezione dei materiali senza luci di scena. Non modifica l'illuminazione in partita.
+if ($FotoModello) {
+  $Modo = '-foto'
+  $spenti = Get-Content "$root\Tools\plugin_spenti.txt" -First 1
+  $Extra = "-AssetGatherAll=false -DisablePlugins=$spenti -RenderOffscreen -novideo -fotozonapiano=$FotoModello -fotozona=EID,0,1000 -fotocmd=showflag.lighting_0 $Extra"
+  $Log = "modello_$FotoModello.log"
+  $foto = Join-Path $root 'Saved\Foto'
+  $backup = Join-Path $foto ("storico\{0:yyyyMMdd_HHmmss_fff}" -f (Get-Date))
+  foreach ($n in 1..3) {
+    $old = Join-Path $foto "zona_$n.png"
+    if (Test-Path $old) {
+      New-Item -ItemType Directory -Force -Path $backup | Out-Null
+      Copy-Item -LiteralPath $old -Destination $backup -ErrorAction Stop
+    }
+  }
+  $inizio = Get-Date
+}
+$a = '"' + $root + '\LaGola.uproject" /Game/LaGola/Maps/Gola -game -windowed ' + $(if ($Qualita -eq 'gioco') { '-ResX=1600 -ResY=900 ' } else { '-ResX=960 -ResY=540 ' }) + $Modo +
+     ' -nosplash -nosound -unattended ' + $RHI + ' ' + $Extra + ' -log=' + $Log + $(if ($Qualita -eq 'gioco') { ' -ExecCmds="scalability 2,r.Streaming.PoolSize 900' + $Cmds + '"' } else { ' -ExecCmds="scalability 0,r.Streaming.PoolSize 300,r.SkeletalMeshLODBias 1,t.MaxFPS 30"' })
+if (-not (Test-Path "$root\Content\LaGola\Maps\Gola.umap")) { throw "Mappa Gola assente" }
+$opzioni = @{}
+if ($Extra -match '(?i)-RenderOffscreen') { $opzioni.WindowStyle = 'Hidden' }
+$env:TEMP = $env:TMP = (New-Item -ItemType Directory -Force -Path "$root\Saved\Temp").FullName
+$p = Start-Process -FilePath $exe -ArgumentList $a -PassThru @opzioni -ErrorAction Stop
+Start-Sleep 3
+try { $p.PriorityClass = 'BelowNormal' } catch {}
+$t0 = Get-Date; $minimo = 99
+while (-not $p.HasExited) {
+  Start-Sleep 5
+  $lib = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
+  if ($lib -lt $minimo) { $minimo = $lib }
+  if ($lib -lt $SogliaGB) { "RAM BASSA ({0:N1} GB): chiuso" -f $lib; Stop-Process -Id $p.Id -Force; exit 1 }
+  if (((Get-Date) - $t0).TotalSeconds -gt $Timeout) { "TIMEOUT: chiuso"; Stop-Process -Id $p.Id -Force; exit 1 }
+}
+"Fine. RAM libera minima durante la prova: {0:N1} GB, durata {1:N0} s" -f $minimo, ((Get-Date) - $t0).TotalSeconds
+if ($FotoModello) {
+  foreach ($n in 1..3) {
+    $shot = Get-Item (Join-Path $foto "zona_$n.png") -ErrorAction Stop
+    if ($shot.LastWriteTime -lt $inizio -or !$shot.Length) { throw "Scatto $n mancante" }
+  }
+  $registro = Join-Path $root "Saved\Logs\$Log"
+  if (!(Select-String -LiteralPath $registro -SimpleMatch '[FOTO] FINE' -Quiet)) { throw "Prova incompleta" }
+  $atteso = if ($FotoModello -le 10) { 'QuarryTimberSet' } else { 'riftroot_tangle' }
+  if (!(Select-String -LiteralPath $registro -Pattern "\[ZONA\].* / SM_$atteso " -Quiet)) { throw "Modello $atteso non rilevato dai raggi" }
+}
+exit $p.ExitCode
