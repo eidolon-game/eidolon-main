@@ -25,7 +25,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Unreal automation failed' }
 $results = Get-Content (Join-Path $report 'index.json') -Raw | ConvertFrom-Json
 $tests = @($results.tests)
 if (!$tests.Count -or !($tests | Where-Object { $_.fullTestPath -eq 'Eidolon.Campaign.Rules' }) -or @($tests | Where-Object { $_.state -ne 'Success' }).Count) { throw 'Missing or unsuccessful Unreal tests' }
-& (Join-Path $root 'scripts/Package-Windows.ps1') -EngineRoot $EngineRoot 2>&1 | Tee-Object (Join-Path $evidence 'package.log')
+& (Join-Path $root 'scripts/Package-Windows.ps1') -EngineRoot $EngineRoot -Arena 2>&1 | Tee-Object (Join-Path $evidence 'package.log')
 $windows = Join-Path $output 'Windows'
 $exe = Join-Path $windows 'LaGola.exe'
 if (!(Test-Path $exe -PathType Leaf) -or (Get-Item $exe).Length -eq 0) { throw 'Executable missing' }
