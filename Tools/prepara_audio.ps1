@@ -20,7 +20,7 @@ $flags=@(('"{0}\LaGola.uproject"' -f $root),'-run=pythonscript',('-script="{0}"'
     '-nosound','-AssetGatherAll=false',"-DisablePlugins=$spenti",('-abslog="{0}"' -f $log))
 if($Ridotta){
     $flags = @($flags | Where-Object {$_ -notmatch '^-DisablePlugins='})
-    $flags += @('-NoEnginePlugins','-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities,Cascade,HairStrands,EnhancedInput,ProceduralMeshComponent,InterchangeAssets,Interchange,Niagara,ChaosSolverPlugin,ChaosCloth,AnimationData')
+    $flags += @('-NoEnginePlugins','-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities,Cascade,HairStrands,EnhancedInput,ProceduralMeshComponent,InterchangeAssets,Interchange,Niagara,ChaosSolverPlugin,ChaosCloth,AnimationData,ACLPlugin')
 }
 $p=Start-Process -FilePath 'D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe' -ArgumentList $flags -WorkingDirectory $root -WindowStyle Hidden -PassThru
 "PID $($p.Id) $log"

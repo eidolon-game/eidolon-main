@@ -1,7 +1,7 @@
 # Impostazioni condivise dai collaudi e dal gioco con poca memoria.
 # Restano attive le dipendenze runtime. L'importazione usa una sessione separata.
 function Get-GolaArgomentiRidotti {
-    $plugins = 'Cascade,HairStrands,EnhancedInput,ProceduralMeshComponent,InterchangeAssets,Interchange,Niagara,ChaosSolverPlugin,ChaosCloth,AnimationData,ControlRig,IKRig,RigLogic,FullBodyIK,Metasound,SoundFields,Synthesis,GameplayAbilities,GameplayCameras,WorldConditions'
+    $plugins = 'Cascade,HairStrands,EnhancedInput,ProceduralMeshComponent,InterchangeAssets,Interchange,Niagara,ChaosSolverPlugin,ChaosCloth,AnimationData,ACLPlugin,ControlRig,IKRig,RigLogic,FullBodyIK,Metasound,SoundFields,Synthesis,GameplayAbilities,GameplayCameras,WorldConditions'
     @(
         '-GolaLeggera','-GolaMisuraRAM','-NoEnginePlugins',"-EnablePlugins=$plugins",
         '-DisablePython','-NoPythonPipInstall','-NoLiveCoding','-CoreLimit=3',
