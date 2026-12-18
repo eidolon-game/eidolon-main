@@ -5,8 +5,8 @@
       "id": 1,
       "act": 1,
       "title": "La città senza orizzonte",
-      "region": "Soglia",
-      "objective": "Explore Soglia and meet the Veyr family",
+      "region": "Valdris",
+      "objective": "Explore Valdris and meet the Veyr family",
       "type": "home",
       "target": 0,
       "dialogue": [
@@ -30,8 +30,8 @@
         }
       ],
       "title_en": "The City Without a Horizon",
-      "region_en": "Soglia",
-      "objective_it": "Esplora Soglia e incontra la famiglia Veyr."
+      "region_en": "Valdris",
+      "objective_it": "Esplora Valdris e incontra la famiglia Veyr."
     },
     {
       "id": 2,
@@ -44,9 +44,9 @@
       "dialogue": [
         {
           "speaker": "Aldren",
-          "text": "L'Abisso custodisce ciò che non deve raggiungere Soglia.",
+          "text": "L'Abisso custodisce ciò che non deve raggiungere Valdris.",
           "speaker_en": "Aldren",
-          "text_en": "The Abisso holds what must never reach Soglia."
+          "text_en": "The Abyss holds what must never reach Valdris."
         },
         {
           "speaker": "Kael",
@@ -56,7 +56,7 @@
         }
       ],
       "title_en": "The First Descent",
-      "region_en": "Abisso",
+      "region_en": "Abyss",
       "objective_it": "Registrati alla Gilda, sconfiggi i primi mostri e torna a casa dopo la notte in dormitorio."
     },
     {
@@ -64,15 +64,15 @@
       "act": 1,
       "title": "Il peso dei ricordi",
       "region": "Abisso",
-      "objective": "Meet Riven in the Abisso and ask him about Abel",
+      "objective": "Meet Riven in the Abyss and ask him about Noah",
       "type": "home",
       "target": 0,
       "dialogue": [
         {
           "speaker": "Kael",
-          "text": "Quando sono tornato a casa, Abel mi ha chiamato fratellone. Io non l’avevo mai visto.",
+          "text": "Quando sono tornato a casa, Noah mi ha chiamato fratellone. Io non l’avevo mai visto.",
           "speaker_en": "Kael",
-          "text_en": "When I got home, Abel called me his big brother. I'd never seen him before."
+          "text_en": "When I got home, Noah called me his big brother. I'd never seen him before."
         },
         {
           "speaker": "Riven",
@@ -82,8 +82,8 @@
         }
       ],
       "title_en": "The Weight of Memories",
-      "region_en": "Abisso",
-      "objective_it": "Incontra Riven nell’Abisso e chiedigli di Abel."
+      "region_en": "Abyss",
+      "objective_it": "Incontra Riven nell’Abisso e chiedigli di Noah."
     },
     {
       "id": 4,
@@ -104,11 +104,11 @@
           "speaker": "Aldren",
           "text": "L'Abisso è una nostra creazione. Ora puoi oltrepassare le mura.",
           "speaker_en": "Aldren",
-          "text_en": "We built the Abisso. Now you may pass beyond the walls."
+          "text_en": "We built the Abyss. Now you may pass beyond the walls."
         }
       ],
       "title_en": "The Hundredth Floor",
-      "region_en": "Abisso",
+      "region_en": "Abyss",
       "objective_it": "Raggiungi il piano 100, sconfiggi il Custode e ricevi il Sigillo dell’Egida."
     },
     {
@@ -130,7 +130,7 @@
           "speaker": "Avventuriero",
           "text": "Lascia fare a noi. Li porteremo all'Abisso.",
           "speaker_en": "Adventurer",
-          "text_en": "Leave them to us. We'll take them to the Abisso."
+          "text_en": "Leave them to us. We'll take them to the Abyss."
         }
       ],
       "title_en": "The Land of Giants",
@@ -174,9 +174,9 @@
       "dialogue": [
         {
           "speaker": "Lucien",
-          "text": "Soglia non è l'unica città. Oltre questa cinta vivono i Titani.",
+          "text": "Valdris non è l'unica città. Oltre questa cinta vivono i Titani.",
           "speaker_en": "Lucien",
-          "text_en": "Soglia is not the only city. Beyond this wall live the Titans."
+          "text_en": "Valdris is not the only city. Beyond this wall live the Titans."
         },
         {
           "speaker": "Kael",
@@ -401,15 +401,15 @@
       "id": 16,
       "act": 6,
       "title": "Il fratello impossibile",
-      "region": "Soglia",
-      "objective": "Discover Abel's origin and decide to protect him",
+      "region": "Valdris",
+      "objective": "Discover Noah's origin and decide to protect him",
       "type": "home",
       "target": 0,
       "dialogue": [
         {
-          "speaker": "Abel",
+          "speaker": "Noah",
           "text": "Quando torni, mi racconti un'altra avventura?",
-          "speaker_en": "Abel",
+          "speaker_en": "Noah",
           "text_en": "Will you tell me another adventure when you get home?"
         },
         {
@@ -420,8 +420,8 @@
         }
       ],
       "title_en": "The Impossible Brother",
-      "region_en": "Soglia",
-      "objective_it": "Scopri l’origine di Abel e decidi di proteggerlo."
+      "region_en": "Valdris",
+      "objective_it": "Scopri l’origine di Noah e decidi di proteggerlo."
     },
     {
       "id": 17,
@@ -556,16 +556,16 @@
     {
       "id": 22,
       "act": 8,
-      "title": "La scomparsa di Abel",
+      "title": "La scomparsa di Noah",
       "region": "Oblio",
-      "objective": "Find Abel after the world forgets him",
+      "objective": "Find Noah after the world forgets him",
       "type": "explore",
       "target": 0,
       "dialogue": [
         {
-          "speaker": "Abel",
+          "speaker": "Noah",
           "text": "Fratellone, perché non venivi a prendermi?",
-          "speaker_en": "Abel",
+          "speaker_en": "Noah",
           "text_en": "Big brother, why didn't you come for me?"
         },
         {
@@ -575,9 +575,9 @@
           "text_en": "I won't let them separate us again."
         }
       ],
-      "title_en": "The Disappearance of Abel",
+      "title_en": "The Disappearance of Noah",
       "region_en": "Oblivion",
-      "objective_it": "Ritrova Abel dopo che il mondo lo ha dimenticato."
+      "objective_it": "Ritrova Noah dopo che il mondo lo ha dimenticato."
     },
     {
       "id": 23,
@@ -695,9 +695,9 @@
     {
       "id": "origin",
       "title": "Il ritorno all'origine",
-      "epilogue": "La realtà originaria ritorna. A casa, la sedia di Abel è vuota. Kael è il solo a ricordarlo.",
+      "epilogue": "La realtà originaria ritorna. A casa, la sedia di Noah è vuota. Kael è il solo a ricordarlo.",
       "title_en": "Return to the Origin",
-      "epilogue_en": "The original reality returns. Back home, Abel's chair is empty. Kael alone remembers him."
+      "epilogue_en": "The original reality returns. Back home, Noah's chair is empty. Kael alone remembers him."
     },
     {
       "id": "guild",
@@ -714,9 +714,9 @@
         "eidolon_aid",
         "origin_truth"
       ],
-      "epilogue": "Le realtà dimenticate sopravvivono. Le mura si aprono. Abel chiede cosa ci sia oltre: Tutto quello che vorrai scoprire.",
+      "epilogue": "Le realtà dimenticate sopravvivono. Le mura si aprono. Noah chiede cosa ci sia oltre: Tutto quello che vorrai scoprire.",
       "title_en": "A World Without Masters",
-      "epilogue_en": "Forgotten realities survive. The walls open. Abel asks what lies beyond. Everything you want to discover."
+      "epilogue_en": "Forgotten realities survive. The walls open. Noah asks what lies beyond. Everything you want to discover."
     }
   ]
 }

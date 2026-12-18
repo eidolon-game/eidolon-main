@@ -324,8 +324,8 @@ FString AEidolonAuthoredAbyssGameMode::GetPrompt() const
     const auto Encounter = GetEncounter();
     if (Encounter.Floor == EidolonCampaignEntry::LastAuthoredFloor &&
         EidolonCampaignEntry::Plan(Campaign->ReadRouteCheckpoint(), HasExtendedDescent()).Result == EidolonCampaignEntry::Status::PreviewEnd)
-        return Display(TEXT("End of preview. Use the stairs to return to Soglia."),
-                       TEXT("Fine dell'anteprima. Usa le scale per tornare a Soglia."));
+        return Display(TEXT("End of preview. Use the stairs to return to Valdris."),
+                       TEXT("Fine dell'anteprima. Usa le scale per tornare a Valdris."));
     if (Campaign->GetAuthoredAbyssCompletedFloor() >= Encounter.Floor)
         return Display(TEXT("Interact at the stairs down."), TEXT("Interagisci alla scala verso il basso."));
     if (Encounter.IsTraversal() || !Encounter.CompletionControlTag.IsNone()) return GetControlPrompt();

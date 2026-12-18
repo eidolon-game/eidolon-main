@@ -29,7 +29,7 @@ namespace EidolonRoute
         {"route_portraits", "Confronta i ritratti", "Compare the portraits"},
         {"route_heart", "Leggi il resoconto dei fondatori", "Read the founders’ account"},
         {"route_erased_names", "Ricostruisci i nomi cancellati", "Trace the erased names"},
-        {"route_market", "Porta Abel al mercato", "Take Abel to market"},
+        {"route_market", "Porta Noah al mercato", "Take Noah to market"},
         {"route_eternal_aegis", "Ascolta l'Egida Eterna", "Hear the Eternal Aegis"},
         {"route_children_of_dawn", "Ascolta i Figli dell'Alba", "Hear the Children of Dawn"},
         {"route_unbound", "Ascolta i Senza Destino", "Hear the Unbound"},
@@ -43,9 +43,9 @@ namespace EidolonRoute
         {"route_survivor", "Scopri chi è tornato", "Find out who has returned"},
         {"route_fracture", "Attraversa la frattura", "Cross the rift"},
         {"route_alternate_family", "Cerca la tua casa nell'Oblio", "Find your home in Oblivion"},
-        {"noah_disappeared", "Cerca Abel nella sua stanza", "Look for Abel in his room"},
+        {"noah_disappeared", "Cerca Noah nella sua stanza", "Look for Noah in his room"},
         {"route_noah_passage", "Segui il ricordo nell'Oblio", "Follow the memory into Oblivion"},
-        {"noah_found_in_oblivion", "Raggiungi Abel davanti alla porta", "Find Abel at the door"},
+        {"noah_found_in_oblivion", "Raggiungi Noah davanti alla porta", "Find Noah at the door"},
         {"route_key_one", "Affronta il primo fondatore", "Face the first founder"},
         {"route_key_two", "Affronta il secondo fondatore", "Face the second founder"},
         {"route_unlock_stair", "Usa le due chiavi alla Scala", "Use both keys at the Stair"},
@@ -86,8 +86,8 @@ namespace EidolonRoute
         {"route_heart", "Il sigillo dell'archivio cede. Sotto, un resoconto dei sette fondatori.",
             "The archive seal gives way. Beneath it lies a record of the seven founders."},
         {"route_erased_names", "Nomi cancellati. Eppure Kael riesce a leggerli.", "Erased names. Somehow Kael can read them."},
-        {"route_market", "Kael — La Gilda ha salvato Soglia. Nella città che ricordo, Abel non era nato.",
-            "Kael — The Guild restored Soglia. In the city I remember, Abel was never born."},
+        {"route_market", "Kael — La Gilda ha salvato Valdris. Nella città che ricordo, Noah non era nato.",
+            "Kael — The Guild restored Valdris. In the city I remember, Noah was never born."},
         {"route_eternal_aegis", "Riven — Senza il Cuore, come difenderemo le città?",
             "Riven — Without the Heart, how will we defend the cities?"},
         {"route_children_of_dawn", "Iris — Restituiamo il Cuore. Forse possiamo ancora fare pace.",
@@ -97,7 +97,7 @@ namespace EidolonRoute
         {"route_nhalor", "Nhalor — Ascoltami, Kael. Non sono qui per combattere.", "Nhalor — Hear me, Kael. I am not here to fight."},
         {"route_survivor", "Kael — Ti ho accompagnata al campo. La mattina dopo non c'eri più.",
             "Kael — I took you to camp. By morning you were gone."},
-        {"route_fracture", "Oltre la frattura, una Soglia in rovina.", "Beyond the rift, a ruined Soglia."},
+        {"route_fracture", "Oltre la frattura, una Valdris in rovina.", "Beyond the rift, a ruined Valdris."},
         {"route_alternate_family", "Elara — Ti ho perso il giorno della tua prima discesa.",
             "Elara — I lost you the day of your first descent."},
         {"route_noah_passage", "Kael — La stanza è vuota. Io però mi ricordo di te.",
@@ -129,7 +129,7 @@ namespace EidolonRoute
         if (Tag == "route_target_iris") return "Iris";
         if (Tag == "route_target_selene") return "Selene";
         if (Tag == "route_target_riven") return "Riven";
-        if (Tag == "route_target_noah") return "Abel";
+        if (Tag == "route_target_noah") return "Noah";
         if (Tag == "route_target_nhalor") return "Nhalor";
         if (Tag == "route_target_elara") return "Elara";
         if (Tag == "route_target_elyria") return "Elyria";

@@ -341,7 +341,7 @@ FString AEidolonCampaignRouteGameMode::GetDialogue() const
             if (*Scene) return UTF8_TO_TCHAR(Scene);
         }
         if (Action.Id == "noah_disappeared")
-            return Local(TEXT("Elara — Abel? Di chi parli?"), TEXT("Elara — Abel? Who do you mean?"));
+            return Local(TEXT("Elara — Noah? Di chi parli?"), TEXT("Elara — Noah? Who do you mean?"));
     }
     return {};
 }
@@ -354,7 +354,7 @@ FString AEidolonCampaignRouteGameMode::GetNarrative() const
     // Chapter 22 opens at home. Its manifest title gives away the discovery
     // and its region describes the far side of the passage, even on reload.
     if (Chapter.Id == 22 && !Subsystem->HasFlag(TEXT("route_noah_passage")))
-        return FString::Printf(TEXT("%s %d | %s %d | Soglia"), Local(TEXT("Atto"), TEXT("Act")), Chapter.Act,
+        return FString::Printf(TEXT("%s %d | %s %d | Valdris"), Local(TEXT("Atto"), TEXT("Act")), Chapter.Act,
             Local(TEXT("Capitolo"), TEXT("Chapter")), Chapter.Id);
     if (!bBound) return Super::GetNarrative();
     FString Title = Super::GetNarrative();

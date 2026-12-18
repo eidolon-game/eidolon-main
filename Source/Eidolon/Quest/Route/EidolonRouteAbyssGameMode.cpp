@@ -154,14 +154,14 @@ void AEidolonRouteAbyssGameMode::Interact(AEidolonCharacter* Player)
     // bind its objectives. Use the same read-only gate as the receiving map.
     if (AEidolonCampaignRouteGameMode::ResumeMap(*Campaign) != Destination)
     {
-        RouteNotice = Local(TEXT("Verifica il checkpoint del ritorno a Soglia."),
-                            TEXT("Check the Soglia return checkpoint."));
+        RouteNotice = Local(TEXT("Verifica il checkpoint del ritorno a Valdris."),
+                            TEXT("Check the Valdris return checkpoint."));
         return;
     }
     if (FPackageName::DoesPackageExist(Destination))
         UGameplayStatics::OpenLevel(this, FName(*Destination));
     else
-        RouteNotice = Local(TEXT("Manca la mappa del ritorno a Soglia."), TEXT("Missing Soglia return map."));
+        RouteNotice = Local(TEXT("Manca la mappa del ritorno a Valdris."), TEXT("Missing Valdris return map."));
 }
 
 FString AEidolonRouteAbyssGameMode::GetNarrative() const
@@ -211,6 +211,6 @@ FString AEidolonRouteAbyssGameMode::GetPrompt() const
     if (!RouteNotice.IsEmpty()) return RouteNotice;
     const auto* Campaign = GetCampaign();
     if (Campaign && GetEncounter().Floor == 100 && Campaign->GetAuthoredAbyssCompletedFloor() == 100)
-        return Local(TEXT("E / X all'uscita per tornare a Soglia."), TEXT("E / X at the exit to return to Soglia."));
+        return Local(TEXT("E / X all'uscita per tornare a Valdris."), TEXT("E / X at the exit to return to Valdris."));
     return Super::GetPrompt();
 }
