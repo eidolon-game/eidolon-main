@@ -46,36 +46,38 @@ namespace EidolonCampaignEntry
         return Stored;
     }
 
-    inline Route Plan(const Checkpoint& Save)
+    inline Route Plan(const Checkpoint& Save, bool FullRoute = false)
     {
+        const int Limit = FullRoute ? EidolonAbyss::GuardianFloor : LastAuthoredFloor;
         const auto Progress = EffectiveProgress(Save.Chapter, Save.Cursor, Save.Abyss);
         if (Save.Chapter != EidolonAbyss::Chapter || Save.Cursor != FinalCursor ||
             !Save.RivenSpoken || !Save.SecondDayResolved || Save.HasEnding || Save.ObjectiveCount != 0 ||
             !EidolonAbyss::IsValid(Progress) || Progress.CompletedFloor < 1 ||
-            Progress.CompletedFloor > LastAuthoredFloor)
+            Progress.CompletedFloor > Limit)
             return {Status::Invalid, 0, 0};
 
         const int Revision = EidolonAbyss::Revision(Progress);
-        if (Progress.CompletedFloor == LastAuthoredFloor)
+        if (Progress.CompletedFloor == Limit)
             return {Status::PreviewEnd, 0, Revision};
         return {Status::Ready, Progress.CompletedFloor + 1, Revision};
     }
 
-    inline Route PlanExit(const Checkpoint& Save, int AuthenticatedFloor)
+    inline Route PlanExit(const Checkpoint& Save, int AuthenticatedFloor, bool FullRoute = false)
     {
-        const Route Next = Plan(Save);
-        if (AuthenticatedFloor < 2 || AuthenticatedFloor > LastAuthoredFloor ||
+        const int Limit = FullRoute ? EidolonAbyss::GuardianFloor : LastAuthoredFloor;
+        const Route Next = Plan(Save, FullRoute);
+        if (AuthenticatedFloor < 2 || AuthenticatedFloor > Limit ||
             (Next.Result == Status::Ready && Next.TargetFloor != AuthenticatedFloor + 1) ||
-            (Next.Result == Status::PreviewEnd && AuthenticatedFloor != LastAuthoredFloor))
+            (Next.Result == Status::PreviewEnd && AuthenticatedFloor != Limit))
             return {Status::Invalid, 0, 0};
         return Next;
     }
 
     // Authenticate a proposed target again on interaction, never from a cached HUD prompt.
     template<class PackageExists>
-    inline Route Resolve(const Checkpoint& Current, int TargetFloor, int ExpectedRevision, PackageExists Exists)
+    inline Route Resolve(const Checkpoint& Current, int TargetFloor, int ExpectedRevision, PackageExists Exists, bool FullRoute = false)
     {
-        const Route Next = Plan(Current);
+        const Route Next = Plan(Current, FullRoute);
         if (Next.Result != Status::Ready || Next.TargetFloor != TargetFloor ||
             Next.ExpectedRevision != ExpectedRevision)
             return {Status::Invalid, 0, 0};

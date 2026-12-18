@@ -22,6 +22,12 @@
 
 namespace
 {
+    bool HasExtendedDescent()
+    {
+        static const bool Available = FPackageName::DoesPackageExist(TEXT("/Game/Eidolon/Maps/AbyssFloor022"));
+        return Available;
+    }
+
     constexpr double InteractionRange = 180.0;
     const TCHAR* CheckpointOption = TEXT("AbyssCheckpoint");
     const FString MapFolder = TEXT("/Game/Eidolon/Maps");
@@ -159,8 +165,7 @@ void AEidolonAuthoredAbyssGameMode::Interact(AEidolonCharacter* Player)
         if (!bCompleted && !SaveFloorCompletion(*Campaign, Producer::Traversal, Campaign->GetAuthoredAbyssRevision()))
             return;
         // At the preview boundary only allow a physical return to the prologue.
-        // No story event, chapter advance, or fabricated floor 22.
-        const auto Next = EidolonCampaignEntry::PlanExit(Campaign->ReadRouteCheckpoint(), Encounter.Floor);
+        const auto Next = EidolonCampaignEntry::PlanExit(Campaign->ReadRouteCheckpoint(), Encounter.Floor, HasExtendedDescent());
         const bool bReturn = Next.Result == EidolonCampaignEntry::Status::PreviewEnd;
         if (!bReturn && Next.Result != EidolonCampaignEntry::Status::Ready)
         {
@@ -318,7 +323,7 @@ FString AEidolonAuthoredAbyssGameMode::GetPrompt() const
 
     const auto Encounter = GetEncounter();
     if (Encounter.Floor == EidolonCampaignEntry::LastAuthoredFloor &&
-        EidolonCampaignEntry::Plan(Campaign->ReadRouteCheckpoint()).Result == EidolonCampaignEntry::Status::PreviewEnd)
+        EidolonCampaignEntry::Plan(Campaign->ReadRouteCheckpoint(), HasExtendedDescent()).Result == EidolonCampaignEntry::Status::PreviewEnd)
         return Display(TEXT("End of preview. Use the stairs to return to Valdris."),
                        TEXT("Fine dell'anteprima. Usa le scale per tornare a Valdris."));
     if (Campaign->GetAuthoredAbyssCompletedFloor() >= Encounter.Floor)

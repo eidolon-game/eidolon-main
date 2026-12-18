@@ -19,6 +19,12 @@
 
 namespace
 {
+    bool HasExtendedDescent()
+    {
+        static const bool Available = FPackageName::DoesPackageExist(TEXT("/Game/Eidolon/Maps/AbyssFloor022"));
+        return Available;
+    }
+
     using namespace EidolonFirstDescent;
     constexpr double InteractionRange = 220.0;
     constexpr int32 Registration = 0;
@@ -233,14 +239,14 @@ void AEidolonValdrisPrologueGameMode::Interact(AEidolonCharacter* Player)
         if (bAuthoredDescent)
         {
             namespace Route = EidolonCampaignEntry;
-            const auto Next = Route::Plan(Campaign->ReadRouteCheckpoint());
+            const auto Next = Route::Plan(Campaign->ReadRouteCheckpoint(), HasExtendedDescent());
             if (Next.Result != Route::Status::Ready) return;
             const auto Verified = Route::Resolve(Campaign->ReadRouteCheckpoint(), Next.TargetFloor,
                 Next.ExpectedRevision, [&Destination](int Floor)
                 {
                     Destination = FString::Printf(TEXT("/Game/Eidolon/Maps/AbyssFloor%03d"), Floor);
                     return FPackageName::DoesPackageExist(Destination);
-                });
+                }, HasExtendedDescent());
             if (Verified.Result != Route::Status::Ready)
             {
                 PromptOverride = FString::Printf(TEXT("%s %d %s"), Display(TEXT("Floor"), TEXT("Piano")),
@@ -321,7 +327,7 @@ FString AEidolonValdrisPrologueGameMode::GetPrompt() const
                       TEXT("Esamina il gioco sulla panca o raggiungi Riven al primo piano."));
     if (Chapter == EidolonAbyss::Chapter)
     {
-        const auto Next = EidolonCampaignEntry::Plan(Campaign->ReadRouteCheckpoint());
+        const auto Next = EidolonCampaignEntry::Plan(Campaign->ReadRouteCheckpoint(), HasExtendedDescent());
         if (Next.Result == EidolonCampaignEntry::Status::PreviewEnd)
             return Display(TEXT("End of preview. Your progress is saved."),
                            TEXT("Fine dell'anteprima. Progressi salvati."));
@@ -368,7 +374,7 @@ const AActor* AEidolonValdrisPrologueGameMode::FirstDescentDestination() const
         Step = Registration;
     else if (Chapter == EidolonAbyss::Chapter)
     {
-        if (EidolonCampaignEntry::Plan(Campaign->ReadRouteCheckpoint()).Result != EidolonCampaignEntry::Status::Ready)
+        if (EidolonCampaignEntry::Plan(Campaign->ReadRouteCheckpoint(), HasExtendedDescent()).Result != EidolonCampaignEntry::Status::Ready)
             return nullptr;
     }
     else if (Chapter != 3)
