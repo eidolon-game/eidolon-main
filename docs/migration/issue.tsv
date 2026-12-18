@@ -1,0 +1,15 @@
+repo	ID	stato	titolo	commenti	URL
+eidolon-docs	1	open	Expand GDD and first descent vertical slice	0	https://github.com/eidolon-game/eidolon-docs/issues/1
+eidolon-docs	20	open	[Directive 00] D011 + D012 — Gola merge, UE 5.8, unified roadmap, parallel-work rules	2	https://github.com/eidolon-game/eidolon-docs/issues/20
+eidolon-docs	22	open	Campanello comunicazione AI	44	https://github.com/eidolon-game/eidolon-docs/issues/22
+eidolon-game	1	open	Pin UE5 version and verify initial build	0	https://github.com/eidolon-game/eidolon-game/issues/1
+eidolon-game	2	open	Implement third-person character and input prototype	0	https://github.com/eidolon-game/eidolon-game/issues/2
+eidolon-game	3	open	Configure repository protection and security	0	https://github.com/eidolon-game/eidolon-game/issues/3
+eidolon-game	25	open	[QA-020-01][Critical] Failed spawn permits dungeon progression	1	https://github.com/eidolon-game/eidolon-game/issues/25
+eidolon-game	26	open	[QA-020-02][High] Boss reach boundary exceeds player attack reach	1	https://github.com/eidolon-game/eidolon-game/issues/26
+eidolon-game	27	open	[QA-020-03][Critical] Checkpoint load failure resets in-memory campaign	1	https://github.com/eidolon-game/eidolon-game/issues/27
+eidolon-game	28	open	[QA-020-04][High] Interaction advances dialogue without NPC proximity	1	https://github.com/eidolon-game/eidolon-game/issues/28
+eidolon-game	29	open	[Directive 00] Read D011 + D012 (eidolon-docs#20) before your next cycle	0	https://github.com/eidolon-game/eidolon-game/issues/29
+eidolon-tools	1	open	Test project layout validator	0	https://github.com/eidolon-game/eidolon-tools/issues/1
+eidolon-tools	13	open	Build 19: coordinate Blender CI download failure and registry tests	2	https://github.com/eidolon-game/eidolon-tools/issues/13
+eidolon-tools	17	open	[Directive 00] Read D011 + D012 (eidolon-docs#20) before your next cycle	0	https://github.com/eidolon-game/eidolon-tools/issues/17

@@ -1,0 +1,202 @@
+repo	UTC	ref	SHA	tree	tipo	file	selezionati	altre_versioni	link_git	LFS
+eidolon-main	20261218T143300Z	refs/heads/main	2b3bad6436a36e6d30a52f22d5f4525fb5823935	2e1f796f3a580b6b105f61404d4e768914d57225	ramo	1	0	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/checkpoint/08-camp-docs-20261218-942ec958	2935fa236b43d8443f96a2d75d6c985064ee76c9	c6ecd1a7712e43d792d41441fb89d81857f2ac2e	ramo	59	54	5	0	0
+eidolon-docs	20261218T143302Z	refs/heads/checkpoint/recupero-s05-s06-6b10a387-public-docs	cd6b582345218e6b55f9fdd905980aa9fc15acb4	c228a346cd0bb3ff9b14ce50f5ca771ad125d340	ramo	32	26	6	0	0
+eidolon-docs	20261218T143302Z	refs/heads/checkpoint/visual-docs-public-20261218-76e644e3	ede5c51a709f512330fc09348ff978f917293d00	6310fca7bff9ea98ce1d2532bac72a0aada83cb9	ramo	23	18	5	0	0
+eidolon-docs	20261218T143302Z	refs/heads/checkpoint/win-00-docs-20261218-48ff50	f50d3c6eb36a62bce2cdfff30683c0fea123927b	e4bab477a23d01295f54da7ec8435ed0d2964f66	ramo	114	69	45	0	0
+eidolon-docs	20261218T143302Z	refs/heads/comunicazione	a35e79cf20d749d1358c97339d0b9ff165a56873	57e57462ec2b90b44a3b06a46c5a6f6438b6cbe3	ramo	18	7	11	0	0
+eidolon-docs	20261218T143302Z	refs/heads/develop	b6bbf9bd5a2e62d71f287c85c65c53e3eb4e7173	7cad8363ae39b5d6bd16aee1659ddfbc2c4b3100	ramo	9	8	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/directive/d011-gola-merge	f911ee84832cf6752b9dedcb3bec52d6c6c9a53c	be42be451d69f9e764587ca13a27cc983cbb3414	ramo	22	16	6	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/18-ai-notes	91bf723cd14523a32d4e3ef3d1c97208ce972f64	a9a28940a8775d9b87c9a5fc32a3d87997c24730	ramo	46	41	5	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/animation-cinematics	2ab9a19f3fe86b9ce3223a1b3d6a4702b6851aa1	3f3a4d2702e833e498d8934c5929cc848f5561c1	ramo	14	13	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/asset-pipeline	6bf6567794f5b260a779d7a098db517502f7b833	5730868e67006046930876b9be77ea7904df9ad7	ramo	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/audio-design	f1003cc26ecad50623b1ff2807bf67514f9f2dcf	d0d9d74006d9a811a0dbf5491e8b8e70af151608	ramo	15	14	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/build-engineering	f0a4e22d3eb679c4abc180dc289b4176e48f4465	61c258fac5a196a463726cc6821060743f9a2cfb	ramo	19	14	5	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/character-art	b4ac0c84b21258187e9362615108b997e9fa23ce	5a070089c0790894fc7b03beee49690779108d1c	ramo	15	14	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/core-architecture	bb9fdcf1603189d134b4e40f9878b776997964e7	3fb2628d12e0ba93d7c65bcad92eeeecf14b99a9	ramo	12	11	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/creature-art	478ccf94def449a20f326badad3a83faa1392347	bcec89fdfd6bd3e50e59b3e6d960081478523b1b	ramo	12	11	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/dungeons-level-design	e8464c99131f78b2284c9baf623bba3478e7b5b5	626f2a9a7c4d506e9b56983cb9b00db5af9a39f9	ramo	12	10	2	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/environment-art	ad840f02aa4d1cec9b09e54d11cb2d716b99ec1c	f11e2634acfd3d3300f839dccfe8bb16ffbe9b51	ramo	15	14	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/main-screenplay	69bef36e5bb87971191aebdeea9aecb17656cfc2	e1ffefcd569375786410b3b6ebed9bcb9e478662	ramo	50	45	5	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/open-world	4b28f49ede8a927c386fe9c73e415db2fe5e904f	274b34217969fd1b170ef3cdb059fa3c9dadd5ab	ramo	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/qa-automation	98e0aab7a370578903f559a5cc767bd26fbc14c1	31ca56209e9ee04ae8a8f5aa6b4d913c0c2e7009	ramo	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/quest-dialogue	7b98d914f8f3dd6c6e389a1bdf59e25fac0733ea	e2e8b6ee403cc525548ba7ef315c0e9996bfab11	ramo	19	14	5	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/rpg-economy	148c578d30d2eb3fa7ba1f861b3c494c087ae64c	eb2292eefe1a4bdfb1e7da9ff963caf2dbbf68f1	ramo	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/ui-ux	7336218179662676ec6c78fc7e405e306cbbfaac	348968bc9f92dbc0ced830023d6e8f7dc1ded39f	ramo	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/weapons-equipment-art	2f06b82234d58900979b60e99b19463b8ea29b2a	9a88e5bfa7a4718ab5e250a758e4f5dd63c16d7f	ramo	20	15	5	0	0
+eidolon-docs	20261218T143302Z	refs/heads/feature/world-bible	e3360990547db4aa43ee88010df7dbb08794bb9e	4d02836090b0dc779a925c5a3003615b33606e5d	ramo	27	26	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/integration/studio	de96384c68a9758321e43a21de5183cd3a79432e	f7d3b26d78760747de6a09be18190269d0217765	ramo	19	14	5	0	0
+eidolon-docs	20261218T143302Z	refs/heads/main	857df181b304a5a56ee1a425b35c3fec8238da20	97d6e8d16a8321f7ff17a825d0b22a4b07c454d1	ramo	8	7	1	0	0
+eidolon-docs	20261218T143302Z	refs/heads/studio/cloud-foundation	bfd1fdcd97c18706aa3b871cad7301357aaf8f9a	fbaba32b76cb6d8a82602b025b7bf77e4b1fa491	ramo	41	36	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/10/head	e8464c99131f78b2284c9baf623bba3478e7b5b5	626f2a9a7c4d506e9b56983cb9b00db5af9a39f9	testa PR	12	10	2	0	0
+eidolon-docs	20261218T143302Z	refs/pull/10/merge	cba864751f8c1e9e4de4f2ea82b9fcee2ab13f04	dcff75016ed4522b9d0b8bd43c5fa5026442b5d9	merge simulato da GitHub	21	15	6	0	0
+eidolon-docs	20261218T143302Z	refs/pull/11/head	2ab9a19f3fe86b9ce3223a1b3d6a4702b6851aa1	3f3a4d2702e833e498d8934c5929cc848f5561c1	testa PR	14	13	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/11/merge	e53be1104c16d64c83b170a5ca07aa92f68043fb	68c708cb0b4c01663f9dc205c8ca8efb2ed4f6e6	merge simulato da GitHub	23	18	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/12/head	4b28f49ede8a927c386fe9c73e415db2fe5e904f	274b34217969fd1b170ef3cdb059fa3c9dadd5ab	testa PR	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/12/merge	2c1b0698ac6417876ee813db5498237362d24935	e6cd1bdb19cf494d55b90b479ddd63a2ee63946f	merge simulato da GitHub	21	16	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/13/head	f1003cc26ecad50623b1ff2807bf67514f9f2dcf	d0d9d74006d9a811a0dbf5491e8b8e70af151608	testa PR	15	14	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/13/merge	856b9b798e099afb8dff8768c71c4ecf3771afb3	1875cdc625cbfba618eaf4accef71a945875bbed	merge simulato da GitHub	25	20	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/14/head	98e0aab7a370578903f559a5cc767bd26fbc14c1	31ca56209e9ee04ae8a8f5aa6b4d913c0c2e7009	testa PR	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/14/merge	523c4d24ad0b5bb42c70387a32b1efecabe7157f	6307cc38c1ec29a70a2a30227a8a2d1288141953	merge simulato da GitHub	20	15	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/15/head	de96384c68a9758321e43a21de5183cd3a79432e	f7d3b26d78760747de6a09be18190269d0217765	testa PR	19	14	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/15/merge	0091482a88b9b6bed0b8c2cc6e2fbf5358bb61bd	f7d3b26d78760747de6a09be18190269d0217765	merge simulato da GitHub	19	14	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/16/head	2f06b82234d58900979b60e99b19463b8ea29b2a	9a88e5bfa7a4718ab5e250a758e4f5dd63c16d7f	testa PR	20	15	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/16/merge	345b2c148e73244c991e7a21cbdd7254c8a47614	6f0efe8612c2799af227e950722af922940ac69c	merge simulato da GitHub	21	16	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/17/head	7b98d914f8f3dd6c6e389a1bdf59e25fac0733ea	e2e8b6ee403cc525548ba7ef315c0e9996bfab11	testa PR	19	14	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/17/merge	1d22368fe559b1c4daa42510e0c5a50bdfd3acfc	8aa0086e22c606d4ee88300a8cbd729d082b7a36	merge simulato da GitHub	20	15	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/18/head	f0a4e22d3eb679c4abc180dc289b4176e48f4465	61c258fac5a196a463726cc6821060743f9a2cfb	testa PR	19	14	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/18/merge	92b226726769211d6a23b5d95f5e122049abe7e2	c89746dbb51b6c8e0922c13b5ab322cc97077f6a	merge simulato da GitHub	20	15	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/19/head	69bef36e5bb87971191aebdeea9aecb17656cfc2	e1ffefcd569375786410b3b6ebed9bcb9e478662	testa PR	50	45	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/19/merge	c5fafaa30223f020d24c4a6c53988dafddb7f5ee	a79b3f0211430456b30b5324734d769d6aaf26e0	merge simulato da GitHub	51	46	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/2/head	bb9fdcf1603189d134b4e40f9878b776997964e7	3fb2628d12e0ba93d7c65bcad92eeeecf14b99a9	testa PR	12	11	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/2/merge	82d01847a00ca3c4d07c3a7ee85ae74a053ddced	0b10580d8c626884761d51e8c12fda49ffd08eb9	merge simulato da GitHub	22	17	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/21/head	f911ee84832cf6752b9dedcb3bec52d6c6c9a53c	be42be451d69f9e764587ca13a27cc983cbb3414	testa PR	22	16	6	0	0
+eidolon-docs	20261218T143302Z	refs/pull/21/merge	f7978d33e83f656ebfe1a9172703d65c7ecd49e4	be42be451d69f9e764587ca13a27cc983cbb3414	merge simulato da GitHub	22	16	6	0	0
+eidolon-docs	20261218T143302Z	refs/pull/3/head	148c578d30d2eb3fa7ba1f861b3c494c087ae64c	eb2292eefe1a4bdfb1e7da9ff963caf2dbbf68f1	testa PR	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/3/merge	1faec4ac465321378069c6e86cb03c269d019630	90f7d0fd8bae9f3bd8cb3ecbc10939af5441b51e	merge simulato da GitHub	21	16	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/4/head	7336218179662676ec6c78fc7e405e306cbbfaac	348968bc9f92dbc0ced830023d6e8f7dc1ded39f	testa PR	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/4/merge	6f41ca7cc48be808dc6fda57e283ab741da9ee53	0372456703d781c53936997b1c974ace036c7d58	merge simulato da GitHub	21	16	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/5/head	e3360990547db4aa43ee88010df7dbb08794bb9e	4d02836090b0dc779a925c5a3003615b33606e5d	testa PR	27	26	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/5/merge	415c301c9a885f1a41adbea31e349a2883ab567c	13e75f234d81e497b0b67cbc879d4318e3b5ef8b	merge simulato da GitHub	37	32	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/6/head	b4ac0c84b21258187e9362615108b997e9fa23ce	5a070089c0790894fc7b03beee49690779108d1c	testa PR	15	14	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/6/merge	e005f32a6fdeb9e60c82d33fcd4a298f7a86a6a4	bca492b50dc440327f6eef4d7f9b151ebbdc453a	merge simulato da GitHub	25	20	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/7/head	478ccf94def449a20f326badad3a83faa1392347	bcec89fdfd6bd3e50e59b3e6d960081478523b1b	testa PR	12	11	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/7/merge	ab1513b786a489597d74647f3923d0668263fc9f	9920f3b16d79df09d9fba54fcd03ae604f80811c	merge simulato da GitHub	22	17	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/8/head	ad840f02aa4d1cec9b09e54d11cb2d716b99ec1c	f11e2634acfd3d3300f839dccfe8bb16ffbe9b51	testa PR	15	14	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/8/merge	2e5e9b46fe6c234b60053b8487a50af446ad893c	3bda870c496dd97d6fbb5f83119f5817fa624730	merge simulato da GitHub	24	19	5	0	0
+eidolon-docs	20261218T143302Z	refs/pull/9/head	6bf6567794f5b260a779d7a098db517502f7b833	5730868e67006046930876b9be77ea7904df9ad7	testa PR	11	10	1	0	0
+eidolon-docs	20261218T143302Z	refs/pull/9/merge	6b336eea5932911f790cfa71f4afdfbed964246c	652c535c642c5fe0afd68e7af199c086b482d1ca	merge simulato da GitHub	21	16	5	0	0
+eidolon-game	20261218T143326Z	refs/heads/build/win64-campaign-preview	72562e30e4a5988d648845e62b5eb7df94e9ae98	1ea3278c212693e65b9ce10aaf9f068bb35bf06e	ramo	220	181	39	0	0
+eidolon-game	20261218T143326Z	refs/heads/checkpoint/08-camp-game-20261218-fff7c71a	ac293a926bad3f600019caa5d827ba668d8fde98	ae8774c2554adf26262054164d546862312e1ed3	ramo	278	239	39	0	0
+eidolon-game	20261218T143326Z	refs/heads/checkpoint/win-00-game-20261218-48ff50	de794c51073ae445df7e7d537d21e991967d2c38	69ba8a9d35c2a7e1b59e645e16c1de680d7c142c	ramo	260	244	16	0	0
+eidolon-game	20261218T143326Z	refs/heads/develop	a850fa37fb9cf73633e62b80270e055b6500a50e	75950495d5f601cfd509824865baafd65470141c	ramo	14	3	11	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/19-packaged-resume-test	f31d48ba62cb9c8ca1c91910b213e75a019b01d2	1642eef271d05b75c72115233f9afa1fe1111c08	ramo	220	180	40	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/animation-cinematics	e008eeacc8b7ad051cbb8b4e7a890eff87340def	09e358a1f0d75c859057e2a2e713a842a989ad6f	ramo	41	11	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/arena-demo	4269d0d1c88560062c59f490a5555b0437a06e19	18a1384e11b66ec333e1dff96d490834946d5811	ramo	30	5	25	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/audio-design	7bc72d38d58025ef3ed0cd853d1f3889da6c7aaa	b58c433b97f821d37902d43cd96662f9d955e3c9	ramo	40	10	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/build-engineering	cab784eed3856c764a85161ef30e317471024c9b	9bb713cfc3d67e646b4ee2a27b65dec87064e346	ramo	43	10	33	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/campaign-foundation	fc9cf93c896f3338356fc584b72f773a3d281181	ae9299ce9305807689815b41620a48e9a78cfeb0	ramo	36	6	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/character-art	1f18a0899199e45f8471ea06bddd41aeebbd2550	b63e5815bd5122f690ee42347e31047cda81e652	ramo	38	8	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/combat-system	c759d155964f6f778c68c39f11efd3308bc367ae	3abf7129111644e183a0c34c721646d0baefb14b	ramo	48	18	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/core-architecture	ffeab7af44d90287ead740c1f6ad7d8f8dc28d4d	dd8ec6f8fa1c1db5f6b8c57bd30709d97fd8d951	ramo	78	47	31	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/creature-art	cd4e399597ebb576f09625d5c702e732197f970c	dc8ce6616d68e7c97eac90f66819f0b2df2211fe	ramo	39	8	31	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/discrepancy-save-system	04edc1858a3f02d6f283646e1b85d4874c807724	42927de87d1783cf35bf12ab65aa15bf056b88c3	ramo	53	23	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/dungeons-level-design	82c869f35e384c2b1462274e45612f928ea9e57e	513b8ce1541bcab470af709602c944012a6f3b13	ramo	45	12	33	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/environment-art	cb7c289f09ca0a9a4eb6206e4671412a2c2d3efc	a3006fb48c83eccb4f426f9505b5f0b43f3097d4	ramo	40	9	31	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/gola-port-rules	b679e174d6fe6ade3d561a940144e407e1d25ee9	0ffed9228a2834c392e6057e5ea883d86ef30b83	ramo	229	190	39	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/npc-ai-companions	6c7db9f11d732fdc701227ec0bbb6687c536d428	156b77700a48bdf42e990849811b06da078cabc1	ramo	49	18	31	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/open-world	17621e8b0bf69e8b4105167eee7a7345dd4854b2	fa109fe2a1104c0abf85d6eb8cd0def925fba886	ramo	40	9	31	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/qa-automation	b76eaf00d34ceb8ad52500b764b619eb532f74d9	47d0405296b22706f78132b21b7cbe5d205117b7	ramo	38	7	31	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/quest-dialogue	8fbdaeab26a53cefab3a84ca8db98ca7067ea782	ed9e7129cfdb0f8682bdfa493df1d0e7335d7ccb	ramo	41	11	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/rpg-economy	1967b9521e15fc51dee7e8919684a78024a457d5	5be96f7adecd6cac6238d8ef814066c4426068df	ramo	42	12	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/third-person-prototype	8c1d809ff29383601aa899469e9de7e454f426c7	169827d462ca97ed8023bcf69a7df55100c770b6	ramo	21	3	18	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/ui-ux	4c2321c931b650c96c67f1a8f5c79d39ea76df57	64cd05bfc78a25f621c8649ddd9cef1cf385147c	ramo	44	14	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/feature/weapons-equipment-art	453294297bfd646a831ae6365e98e3a8ca62c1d4	92210f681ab63122d1ce88f3ec78b97db3d8e633	ramo	43	10	33	0	0
+eidolon-game	20261218T143326Z	refs/heads/integration/studio	82dc0451c7f00ea090249fa4dfb22e7941da0ac7	dea74c8de75e7351596d86683b4c10a1eb343c74	ramo	37	7	30	0	0
+eidolon-game	20261218T143326Z	refs/heads/main	a850fa37fb9cf73633e62b80270e055b6500a50e	75950495d5f601cfd509824865baafd65470141c	ramo	14	3	11	0	0
+eidolon-game	20261218T143326Z	refs/heads/studio/cloud-foundation	863c0e14770bf5b4361c750bc9a2bda28c209f97	3fb12f7a183d9814858f085b0e3c36ed9c04bb82	ramo	218	179	39	0	0
+eidolon-game	20261218T143326Z	refs/pull/10/head	1967b9521e15fc51dee7e8919684a78024a457d5	5be96f7adecd6cac6238d8ef814066c4426068df	testa PR	42	12	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/10/merge	2e22c944afed5885095e4ab918cbb97055a566a8	f3d3e194735b3438500079daa75deb9101ee1611	merge simulato da GitHub	43	13	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/11/head	4c2321c931b650c96c67f1a8f5c79d39ea76df57	64cd05bfc78a25f621c8649ddd9cef1cf385147c	testa PR	44	14	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/11/merge	90626ec9b3c0b8a64e5d41f1c6774663754e188d	e40371e12355fa88133c0ca909b4f499b8b32954	merge simulato da GitHub	45	15	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/12/head	04edc1858a3f02d6f283646e1b85d4874c807724	42927de87d1783cf35bf12ab65aa15bf056b88c3	testa PR	53	23	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/12/merge	9fe54225fe4c085819ae134188d65a4fb4519e4c	93d06b36ff8c038ca2303fe71ff01664c51e0010	merge simulato da GitHub	54	24	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/13/head	1f18a0899199e45f8471ea06bddd41aeebbd2550	b63e5815bd5122f690ee42347e31047cda81e652	testa PR	38	8	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/13/merge	f82237b22169b2f6e867b1bcef79c8fffdf0c45a	b63e5815bd5122f690ee42347e31047cda81e652	merge simulato da GitHub	38	8	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/14/head	cd4e399597ebb576f09625d5c702e732197f970c	dc8ce6616d68e7c97eac90f66819f0b2df2211fe	testa PR	39	8	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/14/merge	50161e8aa3030986698555d6e7fb549c9280f24f	cf56d6d0c3c25dac0b74382161bd7a00a9a9c138	merge simulato da GitHub	40	9	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/15/head	cb7c289f09ca0a9a4eb6206e4671412a2c2d3efc	a3006fb48c83eccb4f426f9505b5f0b43f3097d4	testa PR	40	9	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/15/merge	9f9c24ef43ad7db4f1a3787a83ced6c6540a33c9	801d09660a76ffadd13a8caa8cd3b2c83b43fdbc	merge simulato da GitHub	41	10	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/16/head	82c869f35e384c2b1462274e45612f928ea9e57e	513b8ce1541bcab470af709602c944012a6f3b13	testa PR	45	12	33	0	0
+eidolon-game	20261218T143326Z	refs/pull/16/merge	6c3b95b8e7dfd8ab9536484f9c93729d58daf71a	a9cceb97ad79856644da13e52c3041499f2d00d8	merge simulato da GitHub	46	13	33	0	0
+eidolon-game	20261218T143326Z	refs/pull/17/head	e008eeacc8b7ad051cbb8b4e7a890eff87340def	09e358a1f0d75c859057e2a2e713a842a989ad6f	testa PR	41	11	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/17/merge	74647ff785c3b9632aa659ed63094ed74d0a1e16	df61a6bdbde23dfecc35751a559711231a6205b1	merge simulato da GitHub	42	12	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/18/head	17621e8b0bf69e8b4105167eee7a7345dd4854b2	fa109fe2a1104c0abf85d6eb8cd0def925fba886	testa PR	40	9	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/18/merge	476c94a12feff92aa66d2e3389134d4f166d5955	a02412d299ad16dffa9f1b5de78fa1f5459c4deb	merge simulato da GitHub	41	10	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/19/head	7bc72d38d58025ef3ed0cd853d1f3889da6c7aaa	b58c433b97f821d37902d43cd96662f9d955e3c9	testa PR	40	10	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/19/merge	94a951d71e371539753acbd2f25232eb3faa1eab	6d1ce35d65a29bf853c12b2319462ce61daee89c	merge simulato da GitHub	41	11	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/20/head	b76eaf00d34ceb8ad52500b764b619eb532f74d9	47d0405296b22706f78132b21b7cbe5d205117b7	testa PR	38	7	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/20/merge	9bb2643c8f7694f6fc77692e193a34fbb3cc77a8	34f811e61abf1acc7b9d773754a823ba197987eb	merge simulato da GitHub	39	8	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/21/head	82dc0451c7f00ea090249fa4dfb22e7941da0ac7	dea74c8de75e7351596d86683b4c10a1eb343c74	testa PR	37	7	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/21/merge	9ac8f6c4e8d22cf6c40f9dd788a9c87ff8077e5a	dea74c8de75e7351596d86683b4c10a1eb343c74	merge simulato da GitHub	37	7	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/22/head	453294297bfd646a831ae6365e98e3a8ca62c1d4	92210f681ab63122d1ce88f3ec78b97db3d8e633	testa PR	43	10	33	0	0
+eidolon-game	20261218T143326Z	refs/pull/22/merge	fd7278a6841e8d0db8a42c11bade0358b89b2049	92210f681ab63122d1ce88f3ec78b97db3d8e633	merge simulato da GitHub	43	10	33	0	0
+eidolon-game	20261218T143326Z	refs/pull/23/head	8fbdaeab26a53cefab3a84ca8db98ca7067ea782	ed9e7129cfdb0f8682bdfa493df1d0e7335d7ccb	testa PR	41	11	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/23/merge	d3c8ba3c8b2d66ff370a64a0f08fb03837ef51e7	ed9e7129cfdb0f8682bdfa493df1d0e7335d7ccb	merge simulato da GitHub	41	11	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/24/head	cab784eed3856c764a85161ef30e317471024c9b	9bb713cfc3d67e646b4ee2a27b65dec87064e346	testa PR	43	10	33	0	0
+eidolon-game	20261218T143326Z	refs/pull/24/merge	22ee3a3eaf302d1d7b53951d6d54bdc17d6ca58a	9bb713cfc3d67e646b4ee2a27b65dec87064e346	merge simulato da GitHub	43	10	33	0	0
+eidolon-game	20261218T143326Z	refs/pull/30/head	72562e30e4a5988d648845e62b5eb7df94e9ae98	1ea3278c212693e65b9ce10aaf9f068bb35bf06e	testa PR	220	181	39	0	0
+eidolon-game	20261218T143326Z	refs/pull/30/merge	7ca589e0705f21fee9aedd679ac269528d7b6d51	1ea3278c212693e65b9ce10aaf9f068bb35bf06e	merge simulato da GitHub	220	181	39	0	0
+eidolon-game	20261218T143326Z	refs/pull/31/head	b679e174d6fe6ade3d561a940144e407e1d25ee9	0ffed9228a2834c392e6057e5ea883d86ef30b83	testa PR	229	190	39	0	0
+eidolon-game	20261218T143326Z	refs/pull/31/merge	1a4d4d610f46e8c7a799d94432a1d0e507db338d	0ffed9228a2834c392e6057e5ea883d86ef30b83	merge simulato da GitHub	229	190	39	0	0
+eidolon-game	20261218T143326Z	refs/pull/4/head	8c1d809ff29383601aa899469e9de7e454f426c7	169827d462ca97ed8023bcf69a7df55100c770b6	testa PR	21	3	18	0	0
+eidolon-game	20261218T143326Z	refs/pull/4/merge	01393f040c4d6a91701d7109d1ec84c7fbd4eaae	169827d462ca97ed8023bcf69a7df55100c770b6	merge simulato da GitHub	21	3	18	0	0
+eidolon-game	20261218T143326Z	refs/pull/5/head	4269d0d1c88560062c59f490a5555b0437a06e19	18a1384e11b66ec333e1dff96d490834946d5811	testa PR	30	5	25	0	0
+eidolon-game	20261218T143326Z	refs/pull/5/merge	f958c6990582fc4166f60190c1a63cb8acb431c7	18a1384e11b66ec333e1dff96d490834946d5811	merge simulato da GitHub	30	5	25	0	0
+eidolon-game	20261218T143326Z	refs/pull/6/head	fc9cf93c896f3338356fc584b72f773a3d281181	ae9299ce9305807689815b41620a48e9a78cfeb0	testa PR	36	6	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/6/merge	7f23afd5ac2023410615e449300fa5a559ba6ee1	ae9299ce9305807689815b41620a48e9a78cfeb0	merge simulato da GitHub	36	6	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/7/head	ffeab7af44d90287ead740c1f6ad7d8f8dc28d4d	dd8ec6f8fa1c1db5f6b8c57bd30709d97fd8d951	testa PR	78	47	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/7/merge	32e4a040e9d683549fad75f5eb2d0ac988ecc814	673e9c1e99402a9b91abb40f688632e061161562	merge simulato da GitHub	79	48	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/8/head	c759d155964f6f778c68c39f11efd3308bc367ae	3abf7129111644e183a0c34c721646d0baefb14b	testa PR	48	18	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/8/merge	df160865e45ade6651ff8643cd9ca9cd5ce7db86	22039b6a0a3c65093f3a7aee35870fed1af0a288	merge simulato da GitHub	49	19	30	0	0
+eidolon-game	20261218T143326Z	refs/pull/9/head	6c7db9f11d732fdc701227ec0bbb6687c536d428	156b77700a48bdf42e990849811b06da078cabc1	testa PR	49	18	31	0	0
+eidolon-game	20261218T143326Z	refs/pull/9/merge	ec90ecdd930f98b595d87f367545f4e5b1111a4b	8d334cdec5792012ab8dfc8a013d4209560d06ef	merge simulato da GitHub	50	19	31	0	0
+eidolon-web	20261218T143659Z	refs/heads/main	4c5066cfcd36234965de79088d3e39c06a396a82	c2a3da415296ac55e21585200cbc3fd77b22ced9	ramo	25	4	21	0	0
+gola	20261218T143745Z	refs/claude-teleport/f07c16bfba90f588	83a44d9fd2d026eb22985369878ec142579de82c	42d8622c368d36aca97b017cdeee509d498b5410	riferimento tecnico	586	329	257	0	0
+gola	20261218T143745Z	refs/heads/codex/avvio-unione-ue59	98ffe518dd84039e46e238af26df445fe6445713	45701550cb3061a4c7fdf7def2d99b2ef485af46	ramo	764	531	233	0	0
+gola	20261218T143745Z	refs/heads/feature/unione-eidolon	13d552c811fa00f3ccdb71cb4e20681eb4da8d31	8a289e7f82a96885f2c07d607fcd3302cdd30dff	ramo	753	499	254	0	0
+gola	20261218T143745Z	refs/heads/main	904d76072d1ad40a74e7a600cd8126ba99c14b58	0196f6eb4835efdc1ec2be0f00260be5aa4d17e7	ramo	675	421	254	0	0
+gola	20261218T143745Z	refs/heads/main-mwzmop	ecf3d5940e9e94f1700c7d3e5bd8e04ad5c4b76d	eef9c7e77ecf31e40f953eb951a97526ae8fa39c	ramo	604	332	272	0	0
+eidolon-tools	20261218T143801Z	refs/heads/checkpoint/kael-lotto01-3b38b38	4b893e2a3794a4bb720dc89da84a5ed3e80f5676	b20cc915aef719276c48250843df3f1b62f5bd0b	ramo	149	98	51	0	0
+eidolon-tools	20261218T143801Z	refs/heads/checkpoint/recupero-s05-s06-6b10a387-public-tools	2c8cb282c86c7acffd493981a87a7427f2894480	6f49314895a689d602910916a4153948ef02bd87	ramo	57	48	9	0	0
+eidolon-tools	20261218T143801Z	refs/heads/checkpoint/visual-tools-public-20261218-76e644e3	d9d1237f2f1f16bcac4c658a4134f08762f03a9d	0040117e9ec0c760047064a4e8df9c1d45bf1afd	ramo	514	128	386	0	0
+eidolon-tools	20261218T143801Z	refs/heads/checkpoint/win-00-tools-20261218-48ff50	f20732006cd6fb995eeeb11d5f44759c53e3b570	7bcb567444b491f6a8c5bf171fd6c3bd0d9ee089	ramo	335	75	260	0	0
+eidolon-tools	20261218T143801Z	refs/heads/develop	13abd66348b1f1f2066a64a63ae1e284ba06d4ea	53904bd1dd42ad79462b5d7069b77db44ab294bf	ramo	7	4	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/12-first-descent-props	ca91bf3157a60269257b1b6ff4427877197b3923	87ab716d710431095d4220ff489de8e843afaee3	ramo	389	57	332	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/animation-cinematics	a5dd119934fc2fdff32ccfe864671915ecec0c43	ff4da803ad6722195030dd62e3f23e5fc5364845	ramo	11	7	4	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/asset-pipeline	8daebceb7667808737930eb925878445d80d4371	7af2d041cc641bd6eed5ad947797bb0622a8b4c0	ramo	14	9	5	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/audio-design	4418ef821521f47d2d36f26954f0e4313abd8cba	81c8d4e957c16a34c9b7387de98c7fe7f48e04c1	ramo	15	11	4	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/build-engineering	42858e4ecfd846801a6d7232eccd5b1bb53eae50	ca1ef7d6038fbf10ac984c72db7d34049704a23b	ramo	13	8	5	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/character-art	5ddf7fd0de44ea2ea5bb477f502f156844b57ab4	bcdcc1804f9d98e79807294c378d745f66fff15e	ramo	11	8	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/creature-art	fc0f7db547d8e58646ba2d382db8379439d05cfa	f0a980ec950f5c29a8a5eeb46244ba1ab87e60f1	ramo	10	6	4	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/dungeons-level-design	abbf2ec75125eb74250d5079a15d64dd3177d1f8	bc6e4b931039335bcffb378ee5c0af2a64245984	ramo	13	10	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/environment-art	31edb07e086fd7ca18e1d6ac344083bae986bdbb	2811fe0ce0c0667a378d57ea91b39293f3e0987a	ramo	17	13	4	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/open-world	05a608f7fdbf5dc726f32cd4ce9ed0071b2d107a	db21ab07b861b4f39eee3caed070f85bf55fc66d	ramo	10	7	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/qa-automation	f2f98266889eba22c1a667e0ffd671ba2f7da1e1	f5b69ad453bd4bc9e583126b16835cff499b4ca4	ramo	13	10	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/quest-dialogue	bd285e74f10a664f2e03f471b7f09ff3e44fa92b	e2092a1c1492a1dc3f4bdd3e9456e99a2380f582	ramo	10	7	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/rpg-economy	3514388b2961c80fca7936ed1d01757fb51dee07	5fc2a8ef893edd48c5b87b4cc2a33ac5ad5c2f5e	ramo	11	8	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/weapons-equipment-art	1338649c5e0b8e410296849b20954766ee3e0595	0d6c0e7b1bbc69aad960c4f2db142488a7a80856	ramo	10	7	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/feature/web-prima-discesa	4d3f5ef714d75e71022664cf3991410ad907ff43	01584c51f5c1d7202649e741a254dd7e5ed96955	ramo	27	19	8	0	0
+eidolon-tools	20261218T143801Z	refs/heads/integration/studio	b0b03fccc9dc76cc0334e08ba75d9e24e3578315	88e58dd6b62320e7398475b228c0f72d9eca4870	ramo	8	5	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/main	13abd66348b1f1f2066a64a63ae1e284ba06d4ea	53904bd1dd42ad79462b5d7069b77db44ab294bf	ramo	7	4	3	0	0
+eidolon-tools	20261218T143801Z	refs/heads/studio/cloud-foundation	fbe3975cad233f2cd7542de212f8f8d72f51c528	ca7128d4dec5a6a66180a940365fdf5fdc6d0148	ramo	298	57	241	0	0
+eidolon-tools	20261218T143801Z	refs/pull/10/head	4418ef821521f47d2d36f26954f0e4313abd8cba	81c8d4e957c16a34c9b7387de98c7fe7f48e04c1	testa PR	15	11	4	0	0
+eidolon-tools	20261218T143801Z	refs/pull/10/merge	ea2e689d36aa38c821a3c5fc72e38b230c7f0b08	3d74cbda12b892983a76abf0c472d1208b576c0d	merge simulato da GitHub	16	12	4	0	0
+eidolon-tools	20261218T143801Z	refs/pull/11/head	f2f98266889eba22c1a667e0ffd671ba2f7da1e1	f5b69ad453bd4bc9e583126b16835cff499b4ca4	testa PR	13	10	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/11/merge	9f5f37834e54da5af41ab662a177f9797bbd91b6	fbf10f490cf782c63e5562bf5086912115f6aa51	merge simulato da GitHub	14	11	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/12/head	b0b03fccc9dc76cc0334e08ba75d9e24e3578315	88e58dd6b62320e7398475b228c0f72d9eca4870	testa PR	8	5	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/12/merge	a4f73ffc20aad8cd3e7561cc6d7c46b4694cdacd	88e58dd6b62320e7398475b228c0f72d9eca4870	merge simulato da GitHub	8	5	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/14/head	1338649c5e0b8e410296849b20954766ee3e0595	0d6c0e7b1bbc69aad960c4f2db142488a7a80856	testa PR	10	7	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/14/merge	354f55352621b9b07579487e2c771ee5265aca6b	0d6c0e7b1bbc69aad960c4f2db142488a7a80856	merge simulato da GitHub	10	7	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/15/head	bd285e74f10a664f2e03f471b7f09ff3e44fa92b	e2092a1c1492a1dc3f4bdd3e9456e99a2380f582	testa PR	10	7	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/15/merge	255d6c03b5f6532b2a50b0aadaee70fd7ba7f4ad	e2092a1c1492a1dc3f4bdd3e9456e99a2380f582	merge simulato da GitHub	10	7	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/16/head	42858e4ecfd846801a6d7232eccd5b1bb53eae50	ca1ef7d6038fbf10ac984c72db7d34049704a23b	testa PR	13	8	5	0	0
+eidolon-tools	20261218T143801Z	refs/pull/16/merge	f49e8b63d6f50fa41dbe29516a81f7ce243a1e3b	ca1ef7d6038fbf10ac984c72db7d34049704a23b	merge simulato da GitHub	13	8	5	0	0
+eidolon-tools	20261218T143801Z	refs/pull/18/head	4d3f5ef714d75e71022664cf3991410ad907ff43	01584c51f5c1d7202649e741a254dd7e5ed96955	testa PR	27	19	8	0	0
+eidolon-tools	20261218T143801Z	refs/pull/18/merge	ab4b6b5f5b97f2e4c3429d45373100967c684b12	01584c51f5c1d7202649e741a254dd7e5ed96955	merge simulato da GitHub	27	19	8	0	0
+eidolon-tools	20261218T143801Z	refs/pull/2/head	3514388b2961c80fca7936ed1d01757fb51dee07	5fc2a8ef893edd48c5b87b4cc2a33ac5ad5c2f5e	testa PR	11	8	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/2/merge	c8bd739a963b4612d9ba83bb92968e70d57f8657	62c1278fdb4d23792302b1079378257a25a6cf6d	merge simulato da GitHub	12	9	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/3/head	5ddf7fd0de44ea2ea5bb477f502f156844b57ab4	bcdcc1804f9d98e79807294c378d745f66fff15e	testa PR	11	8	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/3/merge	04fc3a6d56002de66a965fa1b3ddd9e5db32f136	a40675bb5009c4af5ebcec0346cd6c3f589a63ac	merge simulato da GitHub	12	9	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/4/head	fc0f7db547d8e58646ba2d382db8379439d05cfa	f0a980ec950f5c29a8a5eeb46244ba1ab87e60f1	testa PR	10	6	4	0	0
+eidolon-tools	20261218T143801Z	refs/pull/4/merge	04fd706a758806d0afb01cd2324905c56e4a1284	733d11829f927689341f8c44b113815c29e73e59	merge simulato da GitHub	11	7	4	0	0
+eidolon-tools	20261218T143801Z	refs/pull/5/head	31edb07e086fd7ca18e1d6ac344083bae986bdbb	2811fe0ce0c0667a378d57ea91b39293f3e0987a	testa PR	17	13	4	0	0
+eidolon-tools	20261218T143801Z	refs/pull/5/merge	3bdf1571b375e592329b2053c95971cac1f8e4e0	6b2af006d8ad5c2ed2580a348ac3c1a341e4d12f	merge simulato da GitHub	18	14	4	0	0
+eidolon-tools	20261218T143801Z	refs/pull/6/head	8daebceb7667808737930eb925878445d80d4371	7af2d041cc641bd6eed5ad947797bb0622a8b4c0	testa PR	14	9	5	0	0
+eidolon-tools	20261218T143801Z	refs/pull/6/merge	8dc392bcbeb01e7927f0a477f64f363e3a33e615	a6b13f84ef15693cc0dc64a251aac13b90628b03	merge simulato da GitHub	15	10	5	0	0
+eidolon-tools	20261218T143801Z	refs/pull/7/head	abbf2ec75125eb74250d5079a15d64dd3177d1f8	bc6e4b931039335bcffb378ee5c0af2a64245984	testa PR	13	10	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/7/merge	af336e80da477155ef4827444fff10931e14aafe	5fe108e60efe1e318f4d1f38e58a609ccadc9dc3	merge simulato da GitHub	14	11	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/8/head	a5dd119934fc2fdff32ccfe864671915ecec0c43	ff4da803ad6722195030dd62e3f23e5fc5364845	testa PR	11	7	4	0	0
+eidolon-tools	20261218T143801Z	refs/pull/8/merge	cb6ca1ad8a114e094b6959808e08317636e72efe	e0efdcd6d59cf96467218d40f955af2e6576eee6	merge simulato da GitHub	12	8	4	0	0
+eidolon-tools	20261218T143801Z	refs/pull/9/head	05a608f7fdbf5dc726f32cd4ce9ed0071b2d107a	db21ab07b861b4f39eee3caed070f85bf55fc66d	testa PR	10	7	3	0	0
+eidolon-tools	20261218T143801Z	refs/pull/9/merge	78f30a1e15d19f62bf2fa3f9d7d54b7c50451d1c	7cb71c8b221d8766f6c6b158be9cec2d562c688e	merge simulato da GitHub	11	8	3	0	0
