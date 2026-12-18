@@ -99,3 +99,17 @@ Windows, progetto UE 5.9.0. [Dettagli e limiti delle prove](risorse-pilota.md).
 | Riproduzione delle otto clip in Unreal | NON ESEGUITO | Richiede l’importazione in un progetto di prova |
 | Packaging e avvio senza Editor | NON ESEGUITO | Brendon ha escluso la build cotta |
 | Confronto GitHub del 18 dicembre alle 19.12 UTC | PASS | 57 PR sorgente, variazione nota di comunicazione a e21c3ac, 19 ref della destinazione e 9 PR integrate prima di questa modifica |
+
+### Conservazione e pubblicazione Web
+
+Windows, base 334567a2113fd8d98af35a7a44a43a3e1b4e633f, progetto UE 5.9.0. [Dettagli della verifica](ripristino-git.md).
+
+| Prova | Stato | Riscontro |
+| --- | --- | --- |
+| Primo ripristino di main | FAIL | HEAD puntava a una ref esterna allo spazio dei rami |
+| Ripristino in sei nuovi depositi | PASS | Integrità Git e riscontro di 223 riferimenti |
+| Secondo controllo degli archivi privati | PASS | SHA-256, dimensioni e punte di tutti e sei i bundle |
+| Checkout ricavato dal bundle di main | PASS | HEAD su 334567a e git status pulito |
+| Archivi dei test Game | PASS | 7 ZIP, 21 voci |
+| Recupero dei quattro ZIP storici di Pages | FAIL | Contenuto non verificato, HTTP 404 in download |
+| Ricostruzione statica e confronto con la demo online | PASS | 16 file, 3.859.458 byte |
