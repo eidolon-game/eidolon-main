@@ -173,3 +173,17 @@ Windows, Unreal Engine 5.9.0. Il progetto isolato usa la revisione c9c0f411686c8
 | Generatori di Prima Discesa | PASS strutturale | scripts/create_authored_campaign_maps.py --validate ha verificato il prologo, 21 piani, 79 piani provvisori, 23 scenari di capitolo e 100 stanze delle scale. |
 
 Queste prove non certificano la resa delle pose in partita, l'interazione con le comparse o la creazione delle 224 mappe nell'Editor. Per gli asset privati e la procedura di recupero consultare la [mappa](mappa.md#pacchetti-dei-personaggi).
+
+### Verifica degli strumenti recuperati
+
+Su Windows, a partire dalla revisione 349fccb79e70faa7d9000ebd0b58eea01300c3bf e dai blob Tools elencati in file.tsv. Le prove sono indipendenti dall'Editor di Unreal Engine 5.9.0.
+
+| Controllo | Esito | Riscontro |
+| --- | --- | --- |
+| Sintassi e classificazione | PASS | 27 script compilati come sorgenti Python. La verifica non ha eseguito tutti gli strumenti Blender. |
+| Crawler R1 | PASS | Due prove. L'originale da 17.440.900 byte contiene 174 primitive con normal map, 93 prive di tangenti secondo il controllo. Rilevati digest errato e tangente non finita in memoria. SHA-256 prima e dopo `9b670d65475e087e5bbc87b87c915f0e68248196b945d9095fed758ff8ee8094`. |
+| Campagna, prima esecuzione | FAIL | La conversione in testo e la rimozione dei caratteri finali del diff alteravano la patch prodotta dai dati CRLF. L'albero ricostruito era diverso da quello atteso. |
+| Campagna, diff su byte | FAIL | L'albero corrispondeva, ma git diff --cached --check ha rifiutato i fine riga CRLF dei file sintetici con core.autocrlf=false. |
+| Campagna, byte originali e dati di prova LF | PASS | Due prove, comprese la verifica dell'impronta SHA-256, la simulazione di conflitto, il rifiuto di un albero errato e il confronto finale dell'intero albero temporaneo. |
+
+Il test simula gli innesti su un repository temporaneo. I sei innesti privati di Campagna rimangono non verificati. Non sono state applicate patch ai repository sorgente.

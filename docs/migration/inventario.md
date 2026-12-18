@@ -66,7 +66,7 @@ python -B tests/originali_privati.py
 python -B Tools/verifica_migrazione.py
 ```
 
-L'ultimo comando confronta le impronte Git al commit corrente con le 1.610 destinazioni della tabella, le relazioni interne delle 57 PR di origine e i 10 checkpoint. I file nati nella destinazione, compresi README, .gitattributes, verificatori e registro stesso, sono elencati a parte. Il controllo offline non interroga i remoti.
+L'ultimo comando confronta le impronte Git al commit corrente con le 1.637 destinazioni della tabella, le relazioni interne delle 57 PR di origine e i 10 checkpoint. I file nati nella destinazione, compresi README, .gitattributes, verificatori e registro stesso, sono elencati a parte. Il controllo offline non interroga i remoti.
 
 ## Risorse locali dopo il collaudo di Soglia
 
