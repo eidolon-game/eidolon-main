@@ -93,8 +93,8 @@ void AEidolonValdrisPrologueGameMode::StartPlay()
     if (!World || UGameplayStatics::GetCurrentLevelName(this) != TEXT("ValdrisPrologue") ||
         FPackageName::GetLongPackagePath(World->GetPackage()->GetName()) != TEXT("/Game/Eidolon/Maps"))
     {
-        PromptOverride = Display(TEXT("Valdris prologue layout is unavailable."),
-                                 TEXT("Il prologo di Valdris non è disponibile."));
+        PromptOverride = Display(TEXT("Soglia prologue layout is unavailable."),
+                                 TEXT("Il prologo di Soglia non è disponibile."));
         return;
     }
 
@@ -201,7 +201,7 @@ void AEidolonValdrisPrologueGameMode::Interact(AEidolonCharacter* Player)
         const TCHAR* Lines[] = {
             Display(TEXT("Kael: Who made this little horse?"), TEXT("Kael: Chi ha fatto questo cavallino?")),
             Display(TEXT("Darius: We made it together for your brother."), TEXT("Darius: L'abbiamo fatto insieme per tuo fratello.")),
-            Display(TEXT("Lyra: Noah takes it to bed every night."), TEXT("Lyra: Noah se lo porta a letto tutte le sere.")),
+            Display(TEXT("Lyra: Abel takes it to bed every night."), TEXT("Lyra: Abel se lo porta a letto tutte le sere.")),
             Display(TEXT("Kael: Yesterday there were only four of us."), TEXT("Kael: Ieri eravamo solo in quattro."))
         };
         Dialogue = Lines[EvidenceLine];
@@ -295,8 +295,8 @@ void AEidolonValdrisPrologueGameMode::Interact(AEidolonCharacter* Player)
                 UE_LOG(LogTemp, Display, TEXT("EIDOLON_QA event=completed objective=noah_reveal chapter=%d cursor=%d"),
                     Campaign->CurrentChapter().Id, Campaign->GetFirstDescentCursor());
 #endif
-            Dialogue = Display(TEXT("Noah: Big brother!   Elara: Noah waited up for you all night."),
-                               TEXT("Noah: Fratellone!   Elara: Noah ti ha aspettato tutta la notte."));
+            Dialogue = Display(TEXT("Abel: Big brother!   Elara: Abel waited up for you all night."),
+                               TEXT("Abel: Fratellone!   Elara: Abel ti ha aspettato tutta la notte."));
             if (auto* Theme = LoadObject<USoundWave>(nullptr,
                 TEXT("/Game/Eidolon/FirstDescent/Audio/music_valdris_family.music_valdris_family")))
                 UGameplayStatics::PlaySound2D(this, Theme, 0.6f);
