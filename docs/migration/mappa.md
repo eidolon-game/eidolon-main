@@ -1,8 +1,12 @@
 # Mappa dei contributi
 
-L'eseguibile richiesto da Brendon è **LaGola.exe**. Il progetto usa Unreal Engine 5.9.0, città di Soglia, Abisso e Abel. Il modulo Eidolon si avvia nello stesso processo. La classe di gioco predefinita resta GolaGameMode. Gli identificativi di motore, i nomi delle mappe e i dati salvati restano tecnici. Le stringhe dei capitoli e i primi testi dell'interfaccia recepiscono i nomi indicati. La revisione di tutti i testi rimane aperta.
+## Canone narrativo e stato tecnico
 
-Il piano condiviso del 18 dicembre alle 15:14 nel [registro di coordinamento](https://github.com/eidolon-game/eidolon-docs/blob/a35e79cf20d749d1358c97339d0b9ff165a56873/comunicazione/chat-ai-simone.md) prescrive censimento e migrazione nel nuovo deposito prima delle regole comuni. Le scelte di eseguibile e nomi sono istruzioni successive di Brendon. L'assenso distinto di Simone a queste ultime scelte è **non verificato**. La [proposta Docs 20](https://github.com/eidolon-game/eidolon-docs/issues/20) e la PR Docs 21 riguardavano UE 5.8 e un altro canone. Rimangono consultabili nello storico.
+**Decisione congiunta, confermata da Simone il 18 dicembre 2026 alle 17:12 (Europe/Rome): la storia e lo storyboard del gioco sono quelli di Eidolon. In Prima Discesa, la città è Valdris e il fratello è Noah.** La Gola rimane un progetto distinto e una sorgente di contributi tecnici e visivi compatibili; i suoi elementi narrativi non sostituiscono il canone di Eidolon.
+
+**Stato tecnico osservato, non decisione di canone:** il candidato di migrazione usa `LaGola.exe` su Unreal Engine 5.9.0, avvia il modulo Eidolon nello stesso processo e mantiene `GolaGameMode` come classe predefinita. Il codice e il manifesto di Campagna già integrati contengono ancora riferimenti a Soglia e Abel. Il riallineamento dei testi visibili e dello storyboard resta da eseguire e verificare separatamente: [ticket #4](https://github.com/eidolon-game/eidolon-main/issues/4). Non rinominare per questo gli identificativi tecnici, i percorsi delle mappe o le chiavi di salvataggio, e non attribuire al canone i risultati del collaudo di La Gola.
+
+Il piano condiviso del 18 dicembre alle 15:14 nel [registro di coordinamento](https://github.com/eidolon-game/eidolon-docs/blob/a35e79cf20d749d1358c97339d0b9ff165a56873/comunicazione/chat-ai-simone.md) prescrive censimento e migrazione prima delle regole comuni. Le indicazioni tecniche sull’eseguibile e la versione del motore non sono oggetto della decisione narrativa delle 17:12. La [proposta Docs 20](https://github.com/eidolon-game/eidolon-docs/issues/20) e la PR Docs 21 riguardavano UE 5.8 e un altro canone; rimangono consultabili nello storico.
 
 ## Come leggere la mappa
 
