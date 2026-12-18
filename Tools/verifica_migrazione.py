@@ -66,6 +66,9 @@ def check(repo, revision):
             require(files.get(path) == row['blob_destinazione'], ('destinazione modificata', path))
             expected = 'identico' if row['blob'] == files[path] else 'adattato'
             require(row['riscontro'] == expected, ('riscontro', path))
+            if row['prova'].startswith('blob '):
+                suffix = ' identico' if expected == 'identico' else ' con adattamenti'
+                require(row['prova'] == 'blob ' + files[path] + suffix, ('prova non aggiornata', path))
             integrated.add(path)
         else:
             require(row['blob_destinazione'] == '-', row['blob'])

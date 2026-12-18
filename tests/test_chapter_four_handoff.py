@@ -44,6 +44,7 @@ def generate(folder):
               "CompleteFirstDescentSurfaceReturn", "CommitRivenConversation",
               "FinishSecondDay", "CurrentChapter", "GetObjectiveCount", "GetFloor", "HasFlag"):
         producer += body(subsystem, n, prefix="UEidolonCampaignSubsystem::")
+    producer += body(prologue, "HasExtendedDescent", "    ")
     producer += prologue[prologue.index("    using namespace EidolonFirstDescent;"):
                          prologue.index("    const FName PrologueMap")]
     producer += body(prologue, "IsNoahCheckpoint", "    ")

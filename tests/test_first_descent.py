@@ -58,7 +58,11 @@ class Descent(unittest.TestCase):
             folder = Path(tmp) / "Content/Eidolon/Maps"
             folder.mkdir(parents=True)
             out = Path(tmp) / "Saved/EidolonAuthoredMaps.json"
-            expected = ["ValdrisPrologue"]+[f"AbyssFloor{i:03d}" for i in range(1,len(maps.GENERATORS))]
+            # Build the complete route independently of the generator lists.
+            expected = (["ValdrisPrologue"] + [f"AbyssFloor{i:03d}" for i in range(1, 101)]
+                        + [f"CampaignChapter{i:02d}" for i in range(4, 27)]
+                        + [f"StairFloor{i:03d}" for i in range(1, 101)])
+            self.assertEqual(len(expected), 224)
             for name in expected:
                 if name != "AbyssFloor001":
                     (folder/(name+".umap")).write_bytes(b"fixture")
