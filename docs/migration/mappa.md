@@ -103,14 +103,14 @@ Le copie di lavoro dei personaggi sono conservate fuori da Git. Nessun originale
 
 | Provenienza | Trasformazione e destinazione | Recupero |
 | --- | --- | --- |
-| GLB Kael_Guild15_Fit.glb, SHA-256 `2225dd9454c879133f364a24a4d8cc270a4782c055d372a63872a720b4f876c7` | Content/Python/eidolon_kael_import.py usa Interchange, unisce per scheletro e assegna i nomi SK_Kael e A_Kael_* in Content/Eidolon/Characters/Kael/R03Fit | Kael.json, 49 pacchetti, 221.957.019 byte |
+| GLB Kael_Guild15_Fit.glb, SHA-256 `2225dd9454c879133f364a24a4d8cc270a4782c055d372a63872a720b4f876c7` | Content/Python/eidolon_kael_import.py usa Interchange, unisce per scheletro e assegna i nomi SK_Kael e A_Kael_* in Content/Eidolon/Characters/Kael/R03Fit | Kael.json, 49 pacchetti, 221.957.954 byte dopo la correzione dei materiali |
 | Sei file Content_Raw/NPC/SK_Umano_*.fbx e Content_Raw/Creatures/SK_Cittadino_1.fbx dagli originali privati di La Gola | Tools/Blender/gola_comparse_anim.py adatta le rotazioni in Blender. Content/Python/gola_comparse_import.py importa i corpi e le sequenze in Content/LaGola/NPC/Umani e Anim2 | Comparse.json, 111 pacchetti, 167.871.527 byte |
 
-Da un checkout di collaudo già dotato delle risorse di base, eseguire i due comandi in PowerShell con Python 3 e la variabile di ambiente EIDOLON_PERSONAGGI impostata sulla radice privata del lotto. Conservare gli indici originali byte per byte.
+Da un checkout di collaudo già dotato delle risorse di base, eseguire i due comandi in PowerShell con Python 3 impostando EIDOLON_PERSONAGGI sulla radice privata del lotto Comparse e EIDOLON_LOTTO_KAEL su quella del lotto Kael-materiali-b58ff28. L'[inventario](inventario.md#personaggi-in-gioco-e-provenienza-dei-lotti) distingue le due importazioni. Conservare gli indici originali byte per byte.
 
 ```powershell
 python Tools/ripristina_consegna.py "$env:EIDOLON_PERSONAGGI/Risorse" "$env:EIDOLON_PERSONAGGI/Comparse.json" --personaggi
-python Tools/ripristina_consegna.py "$env:EIDOLON_PERSONAGGI/Risorse" "$env:EIDOLON_PERSONAGGI/Kael.json" --personaggi
+python Tools/ripristina_consegna.py "$env:EIDOLON_LOTTO_KAEL/Risorse" "$env:EIDOLON_LOTTO_KAEL/Kael.json" --personaggi
 ```
 
 Per rigenerare da zero, usare una copia separata con i percorsi di destinazione vuoti. In Blender in background eseguire gola_comparse_anim.py passando dopo `--` la cartella Content_Raw e il percorso di un nuovo Animazioni.fbx. Per il comando Python di Unreal impostare GOLA_ORIGINALI su Content_Raw e GOLA_ANIMAZIONI_COMPARSE sul file generato. Per Kael impostare EIDOLON_KAEL sulla cartella del GLB verificato. Lanciare gli importatori separatamente con UnrealEditor-Cmd, il progetto LaGola.uproject, PythonScriptPlugin ed EditorScriptingUtilities attivi, `-run=pythonscript -script=<percorso> -nullrhi -unattended`. Ripetere in un secondo processo con GOLA_VERIFICA_COMPARSE=1 o EIDOLON_KAEL_VERIFY=1 per la sola lettura. EIDOLON_KAEL_VERIFY=2 è riservato alla normalizzazione del lotto Fit già importato nella copia di lavoro. Una nuova generazione può produrre impronte diverse e richiede una nuova convalida.
@@ -131,3 +131,68 @@ python -B -m unittest discover -s tests -p test_route_08_rehearsal.py -v
 ```
 
 Per ripristinare insieme gli strumenti e il registro usare il genitore 349fccb79e70faa7d9000ebd0b58eea01300c3bf in una copia separata o annullare il merge su un ramo di verifica. Lo script di pubblicazione web e i workflow dei repository di origine rimangono esclusi. La demo conserva gli indirizzi esistenti.
+
+## Personaggi, campagna e prove visive
+
+La Gola rimane l'avvio predefinito. Soglia e Abel appartengono alla Gola. Il modulo Eidolon offre Prima Discesa con Valdris e Noah. Il progetto e l'Editor sono comuni. Le mappe e i profili dei due percorsi restano distinti.
+
+Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 18 dicembre alle 21.02 UTC con la storia del ramo principale fino a bb8db45bceda0eed3c9a16558026b600a6a4819a. Comprende 14 PR, le 28 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
+
+### Verifica locale
+
+Partire da una copia di prova Windows con i moduli compilati e ripristinare i pacchetti privati di La Gola e i lotti Comparse e Kael descritti in [prove.md](prove.md). Eseguire un solo processo Unreal alla volta. Le prove dei personaggi aprono una finestra fuori schermo con un nuovo identificativo di profilo. Le immagini e i registri restano in Saved.
+
+```powershell
+.\Tools\prepara_soglia.ps1
+.\Tools\prova_personaggi_unione.ps1 -Prova Kael
+.\Tools\prova_personaggi_unione.ps1 -Prova Varro
+.\Tools\prova_personaggi_unione.ps1 -Prova Folla
+.\Tools\prova_arte.ps1
+```
+
+Il comando prepara_soglia genera il filtro M_PP_Soglia con il generatore originale in modalità DX12, solo se il pacchetto manca. L'asset resta locale. Il profilo di prova dell'arte usa lo slot LaGola_collaudo e conserva gli scatti precedenti sotto Saved/Foto/storico. La verifica della posa controlla che il corpo sia disegnato e che lo scheletro abbia un'altezza plausibile.
+
+Il modello SK_Gola_Corpo con altezza di importazione tra 1 e 2,5 cm ha mesh e animazioni in metri. La conversione riguarda solo quella variante. La capsula, le armi e gli accessori statici conservano le dimensioni in centimetri. La folla sceglie i tipi installati fra i sei disponibili, incluse le copie con un lotto parziale.
+
+Per Kael lo script seleziona ValdrisPrologue se la mappa è presente. Se manca usa la mappa Entry con il GameMode di Eidolon e verifica soltanto il personaggio. La prova impone il passaggio per le otto sequenze, verifica che cambino le trasformazioni delle ossa e richiede uno scatto per ruolo. Durante il controllo libero il personaggio passa tra Idle e Walk, con velocità di riproduzione limitata al doppio. A velocità superiori a quella della camminata si può osservare scivolamento dei piedi. Le altre sei sequenze comprendono spostamento o rotazione e richiedono un adattamento prima dell'uso come locomozione libera. Il parametro -EidolonPrototypeBody consente di ripristinare il modello provvisorio.
+
+La prova di Corrado Varro apre il dialogo tramite l'interazione di gioco e richiede testo e scelte. La prova della folla controlla i sei modelli distinti e gli otto scatti. Gli errori di caricamento delle comparse vengono memorizzati per trenta secondi o fino al cambio del mondo.
+
+### Prima Discesa
+
+La preparazione richiede i sorgenti locali del primo piano e del Crawler. Va eseguita in una copia senza mappe di Campagna preesistenti. Il controllo del manifesto riusa lo script di verifica degli elenchi del progetto. Nessun comando avvia il packaging.
+
+```powershell
+.\Tools\prima_discesa.ps1 -Prepara -ConAnimazioneCrawler
+.\Tools\prima_discesa.ps1 -Verifica
+.\Tools\prova_personaggi_unione.ps1 -Prova Kael
+.\Tools\prima_discesa.ps1
+```
+
+L'ultimo comando apre il percorso giocabile con il profilo di Prima Discesa. I generatori comprendono prologo, 21 piani d'autore, 79 piani provvisori, 23 ambienti di capitolo e 100 stanze della scala. Il conteggio dei pacchetti da solo non certifica la giocabilità di ogni incontro.
+
+### Braciere del primo piano
+
+Il confronto è riservato allo sviluppo e richiede un profilo isolato con rendering fuori schermo. Preparare i sorgenti autorizzati nelle cartelle base/models e R12/models, con entrambi i formati GLB e FBX di SM_Abyss001_CheckpointBrazier. Le quattro impronte attese sono in scripts/checkpoint_review.py. I file e le scene di prova rimangono locali. Il comando usa una cartella di destinazione separata in Content/Eidolon/QA/Braci e rifiuta di sovrascrivere l'importazione.
+
+```powershell
+.\Tools\prova_braci.ps1 -Importa $CartellaConfronto
+```
+
+Ripetere senza -Importa per riutilizzare i pacchetti già generati. Il test richiede un convesso, controlla il pivot e le dimensioni, associa al modello FBX i materiali del GLB e prova il posizionamento laterale a (480,635) cm. Verifica una traccia contro il braciere, tre attraversamenti con la capsula del giocatore e un rientro al checkpoint con TeleportTo. Le viste di contesto, dettaglio e percorso servono per la revisione visiva. Il controllo del file della mappa prima e dopo rileva cambiamenti persistenti. La prova di rientro diretto è distinta da morte, ricaricamento del salvataggio e ripresa della missione.
+
+### Voci, suoni ambientali e musica della Gola
+
+I sorgenti delle registrazioni restano nella copia privata di Content_Raw. Il comando usa Python in Unreal e richiede entrambi i moduli compilati. Fornire la cartella Content_Raw e il suo indice JSON. Per importare soltanto le voci e gli effetti aggiungere `-Lotto Audio`. Per i brani usare `-Lotto Musica`. Per controllare entrambi i lotti in un nuovo processo omettere il parametro `-Importa`.
+
+```powershell
+.\Tools\prepara_audio.ps1 -Originali $env:GOLA_ORIGINALI -Indice $env:GOLA_INDICE_ORIGINALI -Importa
+.\Tools\prepara_audio.ps1 -Originali $env:GOLA_ORIGINALI -Indice $env:GOLA_INDICE_ORIGINALI
+python -B tests/audio_gola.py
+```
+
+L'importatore confronta l'indice con le impronte del lotto, verifica i file prima di importarli e controlla la durata, il tipo SoundWave, la ripetizione e il riferimento alla sorgente. In caso di conflitto interrompe l'operazione senza sostituire il pacchetto esistente. Una copia pulita permette di ripartire dagli originali. La verifica automatica non valuta il suono all'ascolto.
+
+### Ripristino della revisione precedente
+
+Per tornare alla situazione precedente usare una copia separata di bb8db45bceda0eed3c9a16558026b600a6a4819a con i pacchetti precedenti e ricompilare i moduli. Conservare separatamente i salvataggi e i pacchetti generati. Su un ramo di verifica è possibile annullare il merge con git revert -m 1 seguito dallo SHA del merge.
