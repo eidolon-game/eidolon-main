@@ -1,0 +1,440 @@
+LA GOLA — DESCRIZIONE COMPLETA DEL GIOCO
+(aggiornata al 3 novembre 2026)
+
+=====================================================================
+1. IN UNA FRASE
+=====================================================================
+Action-RPG dark fantasy in prima o terza persona: sei un Portatore, un umano che il
+Grigiore sta consumando, e scendi nella Gola — un pozzo senza fondo al centro del mondo —
+per riscrivere il Patto che decide chi vive e per quanto. Più scendi, più il mondo smette
+di obbedire alle sue regole, e più tu smetti di essere umano.
+
+Ispirazioni: Dark Cloud (dungeon procedurali, armi che evolvono, mappa che si scopre,
+casse e forzieri), Metal Gear Rising (parry), isekai (gilda a ranghi, dungeon a piani),
+Skyrim (città, dialoghi, oggetti che si afferrano e si lanciano).
+
+=====================================================================
+2. IL MONDO (lore) — VARNHAL
+=====================================================================
+Un continente diviso in sei popoli. Al centro c'è la Gola, nata mille anni fa quando gli
+dei scesero sotto terra e non risalirono più. Nel gioco si esplora SOLO la città di Soglia
+e la Gola: il resto di Varnhal esiste nei dialoghi, nelle mappe e nei ricordi.
+
+I sei popoli e i loro stati (solo lore, non visitabili):
+- UMANI — Impero di Aurenne. Militare, religioso, disperato per il Grigiore. Tiene gli
+  orchi in catene nelle miniere di polvere di fata.
+- ELFI — Corone di Sylvareth. Antichi, chiusi nelle foreste. Ricordano il furto.
+- ORCHI — Clan del Ghar. Liberi nelle steppe, schiavi nell'Impero. Onore e debito di sangue.
+- FATE — Corte Velata. Piccole, magiche, cacciate per la loro polvere (medicine e polvere
+  da sparo runica). Ogni proiettile d'archibugio "ha un po' di fata dentro".
+- NANI — Rocche di Vorrmund. Fabbri e mercanti, vendono armi a tutti.
+- DEMONI — Principato Cinereo. Vivono negli strati profondi della Gola, esiliati dal
+  Patto. Non malvagi: affamati. Alleati segreti degli orchi.
+
+Il Grigiore: da trent'anni gli umani si spengono — perdono i colori, poi la voce, poi si
+fermano come statue di cenere. Tra una generazione non ce ne saranno più.
+La verità (rivelata a pezzi): mille anni fa i re umani scesero nella Gola e rubarono un
+frammento della vita delle altre razze per legarsi al mondo. Il Grigiore è il mondo che si
+riprende ciò che è stato rubato. Ma quel furto fermò anche la guerra degli dei: senza,
+forse nessuno sarebbe vivo.
+
+Il Portatore (tu): NON è immune. Il Grigiore lo divora come tutti; la differenza è che non
+si ferma. Vivere lo lacera: ogni morte, ogni cura, ogni ora nella Gola gli strappa un pezzo,
+e in cambio i suoi poteri crescono. Ha nel sangue un frammento del Cuore: è una chiave.
+
+I tre finali (nessuno è "giusto"):
+1. Salvare l'umanità — rinnovi il furto; gli umani vivono, le fate si estinguono in un secolo.
+2. Distruggere l'umanità — lasci chiudere il Patto; il mondo guarisce, gli umani (e tu) muoiono.
+3. Dominare — assorbi il Cuore e diventi il nuovo Patto: fine delle guerre, inizio di una
+   tirannia che nessuno può rovesciare.
+
+=====================================================================
+3. LE LOCATION
+=====================================================================
+
+---------------------------------------------------------------------
+3.1 SOGLIA — la città sull'orlo della Gola (hub, sempre uguale)
+---------------------------------------------------------------------
+Una città di medie dimensioni costruita sul bordo della voragine, cinta da mura con quattro
+torri. Si attraversa a piedi in 2–3 minuti. È l'unico posto "sicuro", ma il Grigiore la
+cambia col tempo: case che si chiudono, Erranti per strada, NPC che spariscono man mano
+che scendi più in fondo.
+
+Luoghi:
+- LA VORAGINE E L'ARGANO — a nord, al centro: il buco nero della Gola, con un anello di
+  pietra e l'argano di legno con cui si scende. Da qui si parte e qui si torna con la
+  Pietra del Ritorno.
+- GILDA DEI DISCENSORI — grande edificio di pietra a ovest. Bacheca missioni, registro dei
+  piani raggiunti, esami di promozione. Maestra di Gilda: Orwen.
+  Ranghi F → E → D → C → B → A → S. Il rango decide fin dove puoi scendere "ufficialmente"
+  (F: piani 1–5, E: 8, D: 10, C: 15, B: 20, A: 30, S: tutto). Oltre il rango scendi lo
+  stesso, ma la Gilda non ti copre. Esame: scendi al piano più basso del tuo rango, uccidi
+  il guardiano del blocco e torna con la sua zanna.
+- FUCINA DI BRANNOC — a est. Brannock, nano di Vorrmund: ripara, fonde i materiali del
+  dungeon nelle armi, le fa evolvere lungo i rami. Vende a tutti, odia i demoni. Nella
+  forgia vive una salamandra (possibile famiglio).
+- ERBORISTA (Maud) — a sud-ovest. Erbe amare (curano e abbassano il Vuoto, ma costano +1%
+  Grigiore), Bussola di Sangue (indica dove si trova il boss del blocco), la Lucciola Amara
+  (possibile famiglio, trovata "dentro un cranio al piano tre").
+- LOCANDA DEL GRADINO — a sud-est. L'oste raccoglie dicerie sui piani, sui boss in
+  movimento e sui Discensori che non sono tornati. Riposo.
+- TEMPIO DEL CONCILIO — a sud, il più grande edificio, bianco. L'Alto Lettore ti manda
+  nella Gola: "riscrivi il Patto, salva gli umani, il resto è rumore". Qui si vede la fede
+  disperata dell'Impero.
+- QUARTIERE DEGLI ESULI — a est, dietro la Fucina: due case povere dove vivono i non-umani
+  tollerati. SELA, elfa esiliata, che conosce la storia del furto e ti dà la prima vera
+  missione (tre lapidi di sale nero) — e il suo corvo Kaer. GHORZA, orca del Clan della
+  Zanna, che ti odia ma ti rivela la scorciatoia del piano 8 e il lasciapassare per i
+  demoni. Qui si vede la discriminazione da vicino.
+- STALLA — a ovest, fuori dal centro: la cavalcatura.
+- IL FUOCO DELLA PIAZZA — al centro: riposare abbassa il Vuoto, ripara l'arma, ricarica.
+  Oltre il 50% di Grigiore, al fuoco "qualcosa" ti parla e ti offre lo Spettro.
+- Vicoli e piazza con lampioni, casse e barili fisici (si afferrano e si lanciano).
+
+---------------------------------------------------------------------
+3.2 LA GOLA — il dungeon
+---------------------------------------------------------------------
+REGOLE GENERALI
+- I PIANI SONO 100, numerati dall'alto. Ogni blocco di 10 piani è un bioma con la sua fauna:
+  1–10 Cripte di sale · 11–20 Bosco rovesciato · 21–30 Lago · 31–40 Caldera Bianca · 41–50 Mare Pensile
+  (oceano sul soffitto) · 51–60 Selva di Pietra Viva · 61–70 Il Sole Nero · 71–80 Il Rovescio del Tempo
+  · 81–90 Il Ventre (carne che respira) · 91–100 La Bocca (ci si cala con l'argano) · fondo: Giardino del Patto.
+- OGNI PIANO È GENERATO PROCEDURALMENTE E SEMPRE DIVERSO: stanze, corridoi, posizione
+  delle scale, casse, forzieri, mostri. Le uniche costanti: gli SPAWN RATE dei mostri
+  (fissi piano per piano) e la STANZA DEL BOSS (piani 10, 20, 30…: sempre in fondo al
+  piano, a nord). Poche eccezioni fisse verranno aggiunte in futuro.
+- I piani sono GRANDI (griglia 64×64, 12–17 stanze, più grandi di Dark Cloud). Il RANGE di
+  grandezza è fisso: cambia la forma, non l'ordine di grandezza.
+- ELEMENTI BASE SEMPRE PRESENTI su ogni piano: PORTA D'INGRESSO (da dove arrivi), PORTA
+  D'USCITA (scale verso il piano dopo; negli ultimi dieci piani è La Bocca), il portatore
+  della Chiave, forzieri piccoli e casse grandi, torce, mostri secondo lo spawn rate del
+  piano, un bivacco ogni 5 piani, una fonte benedetta ogni 3.
+- MAPPA A NEBBIA (stile Dark Cloud): la minimappa si scopre man mano che esplori.
+- CHIAVE DEL PIANO: le scale per scendere sono sigillate finché non trovi la chiave. Metà
+  delle volte è in una cassa grande lontana dall'ingresso, metà addosso a un mostro
+  "portachiavi" (dorato, più grosso).
+- CASSE GRANDI: possono contenere un oggetto, materiali, un MIMIC o una TRAPPOLA. Tre modi
+  di aprirle: [E] apri normalmente (rischio pieno), [attacco] colpisci prima (sicuro contro
+  mimic e trappole, ma il 35% delle volte rompi l'oggetto), [Spazio] calcia (apre da
+  lontano: la trappola scatta a vuoto, il mimic si sveglia ma non ti morde).
+- FORZIERI PICCOLI: sempre sicuri, sempre qualcosa dentro.
+- MINIBOSS ogni 5 piani (5, 15, 25…): NON hanno una stanza, vagano liberi nel piano.
+- BOSS ogni 10 piani: ha la sua tana, ma "abita" tutto il blocco e VAGA (vedi 5.3). La
+  stanza è sempre aperta ed esplorabile; se il boss è in giro la trovi vuota.
+- BIVACCO ogni 5 piani (fuoco: riposo, Vuoto giù, arma riparata) e PIETRA DEL RITORNO
+  (torna a Soglia; da Soglia riparti dall'ultimo checkpoint).
+- Più scendi: mostri più forti e più frequenti, elite più probabili, Vuoto che sale più
+  in fretta, umani sempre meno umani, natura sempre più "al contrario".
+
+BLOCCO 1 — PIANI 1–10: LE CRIPTE DEL SALE
+Catacombe di sale bianco-grigio, lapidi con nomi elfici cancellati, torce calde. Le
+prime tombe dei re umani. Mostri: Ratto di sale, Berretto Rosso, Ghoul, Scheletro di
+sale, Barghest (cane nero), Esploratore Smarrito, Soldato di Aurenne (Erranti ancora
+riconoscibili: "Mia figlia mi aspetta su. Come si chiamava?").
+Miniboss (5): Annis Faccia Blu, strega degli acquitrini.
+Boss (10): Gashadokuro, scheletro gigante delle fosse comuni, con una corona umana →
+evolve in Re delle Ossa Cave.
+Scorciatoia: un pozzo nascosto a est del piano 8 (lo rivela Ghorza).
+
+BLOCCO 2 — PIANI 11–20: IL BOSCO ROVESCIATO
+Una foresta che cresce verso il basso: radici al soffitto, chiome nel buio, vene verdi
+bioluminescenti nella corteccia. Prima "stranezza" della natura. Mostri: Spiritello di
+Leshy, Jorogumo (ragno-tessitrice), Peluda (drago irsuto), Strzyga, Nue, Pellegrino
+Senza Volto (Errante a sei braccia che continuano a crescere).
+Miniboss (15): Leshy Antico.
+Boss (20): Chimera → Chimera dai Tre Cuori.
+
+BLOCCO 3 — PIANI 21–30: IL LAGO DELLE CAMPANE
+Una caverna allagata dove campane sommerse suonano da sole. Roccia bagnata, luce blu,
+nebbia. Mostri: Kelpie, Annegata, Bukavac, Each-uisge, Grootslang giovane, Coro degli
+Annegati (un grumo di corpi fusi con una campana al posto della testa; non parla, suona).
+Miniboss (25): Bukavac Urlante.
+Boss (30): Nuckelavee (cavallo e cavaliere fusi, senza pelle) → Nuckelavee Scorticato.
+
+BLOCCO 4 — PIANI 31–40: LA CALDERA BIANCA (il vulcano al contrario)
+Un CRIOVULCANO al centro di ogni piano: erutta magma congelato, le colate di ghiaccio
+avanzano e gelano, la "cenere" è neve che cade verso l'alto. Il FUOCO FREDDO: fiamme
+azzurre che congelano invece di scaldare; starci vicino svuota la stamina. Mostri:
+Salamandra di Brina, Fuoco Freddo, Jotun della Caldera, Yuki-onna, Discensore Gelato
+(Errante di rango A, "ho la zanna... per Orwen...").
+Miniboss (35): Cuore di Ghiaccio.
+Boss (40): Surtr Capovolto → Surtr dalla Fiamma Nera.
+
+BLOCCHI FUTURI (progettati, non ancora nel gioco) — la natura si rovescia sempre di più:
+- 41–50 IL MARE PENSILE: l'oceano è il soffitto, pesci e meduse nuotano nell'aria, la
+  pioggia sale, le cascate vanno verso l'alto; frecce e proiettili curvano in su.
+- 51–60 LA SELVA DI PIETRA VIVA: la roccia respira e sanguina, gli animali sono di pietra
+  e si muovono solo quando non li guardi; la catena alimentare è rovesciata (l'erba bruca
+  gli animali, i piccoli cacciano i grandi).
+- 61–70 IL SOLE NERO: un sole sotterraneo che irradia buio; le torce fanno ombra e le
+  ombre fanno luce; le ombre si staccano dai corpi e combattono da sole (anche la tua, con
+  il tuo stile); il suono è solido (un urlo diventa una piattaforma).
+- 71–80 IL ROVESCIO DEL TEMPO: il tempo scorre all'indietro; le cure feriscono e i colpi
+  curano; i cadaveri si rialzano più giovani.
+- IL FONDO — IL GIARDINO DEL PATTO: la natura come l'hanno scritta gli dei. Tutto immobile
+  e perfetto, senza vento e senza suono. Gli alberi sono fatti delle vite rubate (hanno i
+  volti di elfi e fate), i fiumi portano ricordi invece d'acqua. L'unico posto del gioco
+  a colori pieni: qui il Grigiore non toglie il colore, lo restituisce. Qui c'è il Cuore
+  del Patto e la scelta finale.
+
+=====================================================================
+4. IL PERSONAGGIO
+=====================================================================
+- VISUALE: prima o terza persona, si cambia in qualsiasi momento (tasto V).
+- CLASSI (si cambiano a Soglia, tasti 1–4):
+  Spadaccino — difesa: solo PARRY. Zero danni e contrattacco devastante se riesce; se
+    sbagli prendi tutto.
+  Scudiero — difesa: SCUDO. Blocca da davanti senza tempismo, ma danno residuo, stamina,
+    rottura della guardia, lento, nessun contrattacco.
+  Arciere — difesa: ROTOLATA. Tiro caricato, distanza, poca vita.
+  Pistolero — difesa: ROTOLATA. Archibugio runico: 6 colpi, danno altissimo, ricarica
+    lenta; le fate lo odiano.
+- LIVELLO E XP: separati dall'arma. XP da mostri, boss, missioni, scoperte. Ogni livello
+  +3 punti tra Vita, Stamina, Forza, Destrezza, Spirito (resistenza al Vuoto e potenza
+  dei Doni). Salire di livello NON toglie il Grigiore.
+- GRIGIORE / LACERAZIONE (0–100%, non scende mai): +5 a ogni morte, +1 per erba amara,
+  +1 ogni 10 minuti nella Gola, un po' per ogni Dono usato. Riduce la vita massima (fino
+  a −50%). In cambio sblocca i DONI DEL GRIGIORE:
+  15% Pelle di Cenere (−10% danni) · 30% Passo Grigio [Shift] (scatto-teletrasporto 5 m)
+  · 50% Mano di Cenere [F] (esplosione che stordisce; più sei lacerato più fa male)
+  · 70% Occhi del Fondo (vedi le allucinazioni, Vuoto più lento) · 90% Ultima Forma [G]
+  (10 s da avatar di cenere, danni ×2, non vieni stordito; costa un pezzo di te).
+- IL VUOTO (0–100, sale con profondità e tempo; i colpi di spiriti, demoni ed Erranti lo
+  alzano; scende solo al fuoco e un po' con le erbe):
+  25 Sussurri (voci, schermo che si scurisce) · 50 Crepe (vita max −20%, stamina lenta,
+  ALLUCINAZIONI: nemici finti che svaniscono al primo colpo) · 75 Erosione (perdi vita
+  lentamente ma +25% danni: la tentazione) · 100 Consumato (crolli, ti svegli al bivacco).
+- ARMI CHE EVOLVONO (cuore del gioco): ogni arma ha livello, ABS (esperienza), WHP
+  (durezza: a 0 fa ¼ dei danni) e attributi (Attacco, Fuoco, Gelo, Tuono, Sacro, Bestia,
+  Spirito). Alla forgia fondi i materiali e, quando livello e attributi bastano, l'arma
+  EVOLVE lungo un ramo irreversibile. Es.: Spada Corta → Lama di Brace → Lama dell'Alba
+  (cura uccidendo non-morti) / Filo d'Inverno → Zanna del Lago (il parry perfetto
+  congela) / Mannaia del Cacciatore → Divoratrice (ruba vita).
+- OGGETTI ALLA SKYRIM: [Q] afferri casse, barili, detriti; restano sospesi davanti a te;
+  [R] li lanci (anche contro i nemici).
+- CAVALCATURA (dalla Stalla): una per popolo — cavallo da guerra (umani), cervo bianco
+  (elfi), cinghiale da guerra (orchi), ariete (nani), "incubo" di cenere (demoni); un
+  grifone raro da domare nella Gola. In sella sei velocissimo e travolgi i nemici, ma non
+  combatti. Si usa a Soglia e nei piani grandi; nei piani stretti resta alla stalla; il
+  Vuoto la spaventa.
+- FAMIGLIO (uno alla volta, livella con te):
+  Corvo di Sela (Kaer) — rivela la mappa a raggio doppio, gracchia vicino alla Chiave e
+    ai Mimic. Si ottiene completando la missione del sale nero.
+  Lucciola Amara — luce, cura lenta, abbassa il Vuoto. Dall'erborista.
+  Salamandra di Brannock — morde i nemici vicini, assorbe un colpo imparabile ogni 20 s.
+    Dopo il primo esame della Gilda.
+  Spettro del Grigiore — si offre al fuoco oltre il 50% di Grigiore: raddoppia i Doni ma
+    ti mangia 1 vita al secondo.
+
+=====================================================================
+5. IL COMBATTIMENTO
+=====================================================================
+5.1 PARRY (identico a Metal Gear Rising): non c'è un tasto parry. Spingi la direzione
+verso il nemico + attacco nell'istante del colpo. Finestra 0,30 s = parato; ≤0,10 s =
+PARRY PERFETTO: nemico stordito, contrattacco automatico ×2,5, rallentatore. I proiettili
+parati perfettamente tornano indietro. Telegraph: ARANCIONE = parabile, ROSSO = imparabile
+(scappa o rotola).
+5.2 SCUDO: tasto destro tenuto, blocca davanti (120°). Danno all'85% → stamina; stamina a
+zero = guardia rotta (stordito 1,2 s). Guardia perfetta (alzato entro 0,15 s): nessun
+costo, il nemico rimbalza. I rossi sfondano lo scudo.
+5.3 BOSS ERRANTI E EVOLUZIONE: ogni boss ha un'Inquietudine nascosta che sale col tempo,
++6 per ogni mostro che uccidi nel blocco, +15 per ogni elite. Ogni 20 s tira un dado: se
+parte, viaggia 8 s per piano (60% verso il piano con più sangue: il tuo), gira 90–150 s
+divorando mostri, poi torna. Avvisi vaghi ("un ruggito sale dal basso"). Se scappi di
+piano, 50% ti segue. Con la BUSSOLA DI SANGUE [B] sai su che piano è e, sul suo piano, in
+che direzione. Ogni boss accumula Punti Evoluzione (+5 per mostro divorato, +25 se ti
+uccide, +15 se sopravvive sotto il 30%): a 60 EVOLVE una volta per sempre — nuovo nome,
+×1,8 vita, ×1,5 danno, nuovi attacchi. "Qualcosa nell'abisso è cambiato."
+Morire spesso e giocare male rende i boss più pericolosi.
+5.4 MOSTRI: spawn pesato per piano (peso = base × (1 + crescita × (piano − minimo))),
+statistiche ×(1 + 0,12·p + 0,004·p²), elite (×2,2 vita, ×1,4 danno, bagliore dorato)
+sempre più probabili. Ripopolamento lento. Tutti i mostri vengono dal folklore mondiale
+(niente dei greci).
+
+=====================================================================
+6. NPC, MISSIONI, REPUTAZIONE
+=====================================================================
+Dialoghi a scelte (tasti 1–4) con conseguenze: ogni scelta sposta la reputazione con uno
+dei sei popoli (Elfi, Orchi, Nani, Umani, Fate, Demoni) e apre o chiude dialoghi, oggetti,
+famigli e finali.
+- Sela (elfa): la verità sul furto; missione "tre lapidi di sale nero"; il corvo.
+- Ghorza (orca): scorciatoia del piano 8; lasciapassare per i demoni (dal piano 20);
+  disprezzo se usi le pistole.
+- Brannock (nano): forgia; la salamandra; "ho visto il Re delle Ossa con una corona umana".
+- Orwen (Gilda): esami di promozione, missioni in bacheca, compagni di discesa (dal C).
+- Maud (erborista): erbe, bussola, lucciola.
+- Oste: dicerie che cambiano con la profondità raggiunta.
+- Alto Lettore del Concilio: la voce dell'Impero ("salva gli umani, il resto è rumore").
+- La voce al fuoco (oltre il 50% di Grigiore): lo Spettro.
+
+=====================================================================
+7. COMANDI (PC)
+=====================================================================
+WASD muovi · mouse camera · click sinistro attacca (+ direzione verso il nemico = PARRY) ·
+click destro scudo / carica arco · Spazio rotolata (classi a distanza) / calcia cassa ·
+E interagisci / apri cassa · Q afferra · R lancia · V prima/terza persona · H erba amara ·
+J Acqua benedetta · K alberi delle abilità (Q/R cambia albero, 1–4 compra) ·
+B Bussola di Sangue · Shift/F/G Doni del Grigiore · 1–4 classe (a Soglia) o scelte di
+dialogo · ESC pausa.
+
+=====================================================================
+8. STATO DELLO SVILUPPO (3 nov 2026)
+=====================================================================
+Motore: Unreal Engine 5.8 (progetto in D:\LaGola). Tutto il codice di gioco è scritto in
+C++ (combattimento, città, dungeon procedurale, chiave, casse, gilda, XP, Vuoto, Doni,
+dialoghi, famigli, cavalcatura, Caldera Bianca). Asset provvisori: 8 texture PBR
+procedurali e 18 modelli Blender low-poly; gli asset iperrealistici verranno rigenerati
+con l'AI su una GPU più potente. Manca Visual Studio 2022 sul PC per compilare il C++.
+
+=====================================================================
+9. GRAVITÀ ROTTA (riferimento: Docs/Riferimenti/ref_gravita_rotta_cristalli.jpg)
+=====================================================================
+Dal piano 6 in giù compaiono sassi e cristalli luminosi sospesi a mezz'aria, che ondeggiano
+e ruotano piano senza mai cadere; dal Bosco Rovesciato (piano 11) anche piante e radici che
+crescono verso l'alto. Più scendi, più sono numerosi. Nei piani profondi (Mare Pensile,
+Sole Nero) la gravità rotta diventa la regola del livello.
+
+=====================================================================
+10. LA BOCCA — gli ultimi dieci piani (riferimenti: Docs/Riferimenti/ref_bocca_*.jpg)
+=====================================================================
+Negli ultimi dieci piani prima del Giardino del Patto le scale non esistono più. In fondo
+a ogni piano si apre LA BOCCA: un pozzo di carne viva, orlato di denti e di gengive che
+colano, e intorno le pareti sono fatte di volti — gli Erranti che non sono mai risaliti,
+fusi nella roccia, che urlano senza suono. Accanto, un argano marcio di travi nere con
+catene e un gancio: per scendere ti agganci e ti CALI DENTRO, al buio, con le pareti che
+ti sfiorano e sussurrano. La calata è un momento di gioco a sé: puoi fermarti a mezz'aria
+(le voci salgono, il Vuoto sale), scendere piano o lasciarti cadere. In fondo, la Bocca
+si richiude: da lì non si torna su con le scale, solo con la Pietra del Ritorno.
+Ogni piano della Bocca è più stretto, più umido, più "vivo" del precedente: alla fine le
+pareti respirano e il pavimento è lingua.
+
+=====================================================================
+11. LA SETE (stile Dark Cloud) e L'ACQUA BENEDETTA
+=====================================================================
+- Nel dungeon la barra della SETE scende sempre (circa 4 minuti al piano 1, più in fretta
+  scendendo; nella Caldera Bianca il doppio, perché l'aria gelata secca; in sella +40%).
+- A zero la vita cola via (2,5/s) e la stamina è dimezzata. Sotto il 25% il personaggio ti avvisa.
+- Si beve solo ACQUA BENEDETTA (tasto J, +60 Sete). Massimo 5 fiasche. Si trova:
+  nelle casse (45% degli "oggetti"), dall'Erborista a Soglia (1 materiale a fiasca),
+  alle FONTI BENEDETTE nel dungeon (una ogni 3 piani, mai nella Caldera: lì l'acqua è
+  ghiaccio) che riempiono la Sete e danno +2 fiasche, e al fuoco del bivacco (Sete piena).
+- Perk collegati: "Gola di pietra" (Corpo, la Sete scende del 35% più lenta), "Acqua viva"
+  (Volontà, l'Acqua benedetta cura anche 20 HP e −10 Vuoto).
+
+=====================================================================
+12. ALBERI DELLE ABILITÀ (stile Cyberpunk 2077)
+=====================================================================
+Due valute: PUNTI ATTRIBUTO (3 per livello) sui 5 attributi (Vita, Stamina, Forza,
+Destrezza, Spirito) e PUNTI PERK (1 per livello, +1 a ogni promozione di Gilda).
+Ogni albero ha 3 TIER sbloccati dall'attributo di riferimento: tier 1 = attributo 3,
+tier 2 = attributo 6 + un perk del tier 1, tier 3 = attributo 10 + un perk del tier 2.
+Un perk costa tanti punti quanto il suo tier. Si apre con K; Q/R cambia albero; 1–4 compra.
+
+TRE ALBERI IN COMUNE
+  CORPO (Vita): Pelle dura (−10% danni) · Gola di pietra (Sete −35%) · Sangue denso (erbe
+    +65 e niente Grigiore) · Spalle larghe (afferri il doppio del peso, lanci più forte) ·
+    Seconda vita (una volta per piano un colpo mortale ti lascia a 1 HP).
+  RIFLESSI (Destrezza): Piede leggero (rotolata −30% stamina) · Fiato lungo (+30% rigen.) ·
+    Occhio freddo (finestra parry +50%) · Schivata d'ombra (i-frame +0,15 s) · Tempo lento
+    (parry perfetto: slow-motion più lungo e stamina piena).
+  VOLONTÀ (Spirito): Mente chiusa (Vuoto −25%) · Acqua viva · Patto col famiglio (famiglio
+    +50%) · Abbraccio grigio (Doni cooldown −25%) · Voce del fondo (a Vuoto ≥75 +50% danni).
+
+UN ALBERO PER CLASSE
+  LAMA (Spadaccino, Forza): Filo vivo (+15% danni) · Contraccolpo (Risposta ×3,5) · Danza di
+    lame (il 4° colpo della combo colpisce tutto intorno).
+  BALUARDO (Scudiero, Vita): Muro (bloccare −40% stamina) · Guardia di ferro (finestra
+    perfetta 0,25 s, stordisce) · Urto di scudo (la guardia perfetta scaglia via i nemici).
+  ARCO (Arciere, Destrezza): Corda tesa (carica +30%) · Punta pesante (carica piena ×2 e
+    stordimento) · Pioggia (carica piena: 3 frecce a ventaglio).
+  POLVERE (Pistolero, Destrezza): Tamburo largo (+2 colpi) · Mano lesta (ricarica in metà
+    tempo) · Ultimo colpo (l'ultimo proiettile fa ×3).
+
+=====================================================================
+13. ECOLOGIA: CHI ATTACCA CHI, CHI MANGIA CHI, LA VEGETAZIONE VIVA
+=====================================================================
+- Sei famiglie (Bestia, Non morto, Spirito, Demone, Drago, Errante) con una TABELLA DI OSTILITÀ:
+  i non morti divorano le bestie vive, i demoni cacciano gli spiriti e picchiano chiunque, i draghi
+  mangiano bestie e demoni, le bestie si contendono il territorio e mangiano gli Erranti (carne lenta),
+  gli spiriti odiano i demoni, gli Erranti non attaccano mai altri mostri.
+- Ogni mostro ha un TIER nella catena alimentare (1 preda … 4 predatore apicale): non sfida chi è
+  troppo sopra di lui. I CARNIVORI mangiano i cadaveri (restano 25 s): dopo 3 pasti diventano ÉLITE.
+- BRANCHI (ratti, lupi, barghest, denti, falene, scheletri): se ne ferisci uno rispondono tutti.
+  CODARDI (ratti, spiritelli, berretti rossi, esploratori, falene): fuggono sotto il 25% di vita.
+- RANCORE: un mostro ferito da un altro mostro gli dà la caccia per 12 s. Sfrutta le risse.
+- ERBIVORI (chi non è carnivoro): se sei lontano brucano le piante rovesciate ("cibo"), che si
+  rimpiccioliscono e ricrescono in ~90 s; mangiando si curano.
+- PIANTE CARNIVORE (dal piano 11): mordono chiunque passi, te e i mostri. FUNGHI DEL VUOTO (dal 6):
+  alzano il Vuoto se ci stai vicino e ogni minuto chiamano uno Spirito, se ce ne sono meno di 3.
+- EQUILIBRIO DEL PIANO: lo spawn rate del piano è costante, ma uccidere molti predatori fa
+  nascere più prede e uccidere molte prede attira più predatori (carogne). Collisione fisica fra mob.
+
+=====================================================================
+14. SOGLIA È VIVA: I TREDICI, ONORE, VIGILANZA, DECISIONI, ROMANCE
+=====================================================================
+TREDICI ABITANTI con personalità fisse (Big Five + valori: onore, pietà, avidità, Concilio, Gola):
+  Sela (elfa esule, erborista di strada) · Tam (suo fratello, ragazzo curioso della Gola) · Ghorza
+  (orca ex soldata: un demone le ha ucciso il compagno Ruk) · Brannock (nano fabbro, sposato con
+  Ysolde) · Hilde (nana, cugina di Brannock, apprendista) · Ysolde (locandiera umana) · Garin l'Oste
+  (suo fratello, avido, razzista per educazione) · Orwen (Maestra della Gilda, fredda, abbraccia la
+  Gola per pragmatismo) · Maud (erborista umana, religiosa, dolce) · Vedova Irma (madre di Maud, il
+  marito Edric è sceso al piano 7 e non è tornato) · Padre Aldo (sacerdote del Concilio) · Capitano
+  Dorn (Vigilanza, corrotto, aggredito da orchi da giovane) · Nerys (fata cartografa, di passaggio).
+- EMOZIONI: 8 (gioia, fiducia, paura, sorpresa, tristezza, disgusto, rabbia, attesa) + umore e
+  lutto; tornano alla base della personalità in ~1,5 ore di gioco; il Grigiore della città spaventa
+  chi ripudia la Gola ed eccita chi la abbraccia.
+- MEMORIA: ricordano ogni cosa che hai fatto a loro, ai PARENTI e agli AMICI (rete sociale: amici,
+  parenti, nemici; alcuni non si conoscono). Aiutare uno aiuta con chi gli vuole bene; ferirlo
+  fa arrabbiare chi gli vuole bene. Le VOCI viaggiano lungo la rete in mezza giornata.
+- PREGIUDIZIO DI SPECIE con un motivo: "educazione", "concilio", "aggredito", "parente ucciso",
+  "peggio". Conoscerti lo erode in proporzione alla RIGIDITÀ (alcuni si ricredono, altri mai).
+  La tua SPECIE (Umano, Elfo, Elfo scuro, Orco, Nano, Demone — le Fate non sono giocabili) cambia tutto.
+- Gli NPC NON guardano solo l'onore: contano pregiudizio, reputazione della loro specie, memoria
+  diretta, onore, asse Gola (solo per chi ha una posizione, in positivo o negativo), Grigiore,
+  taglia, voci e umore del giorno. Possono rifiutarsi di parlarti.
+- ROUTINE SU CICLI DI PIÙ GIORNI: 1 minuto reale = 1 ora di gioco. Giorni di mercato, giorno del
+  Concilio (ogni 7), Ghorza al cimitero ogni 10 giorni, Irma all'Argano ogni mese, Orwen scende da
+  sola ogni 14 giorni, Brannock alla cava ogni 5, Nerys sparisce ogni 9. Il prompt [E] mostra cosa
+  stanno facendo e come stanno.
+- ONORE (−100…100) e ASSE GOLA (−100 ripudio … +100 abbraccio). Soglie ±40: la città "lo vede" e
+  tutti reagiscono. Acqua benedetta, benedizioni, Concilio = ripudio; Doni, Spettro, Bocca = abbraccio.
+- VIGILANZA: crimini (aggressione a un abitante, discesa oltre il rango, omicidio, profanazione,
+  evasione, corruzione) → livello RICERCATO 0–4 e taglia. Le guardie pattugliano; se sei ricercato ti
+  raggiungono: paghi, ti consegni (3 giorni di cella: metà materiali, +3 Grigiore) o resisti (è
+  omicidio se le uccidi). Il livello scende di 1 ogni 3 giorni senza crimini. Dorn si corrompe.
+- DECISIONI IRREVERSIBILI (10): chiudere o sabotare l'Argano; bruciare o salvare gli Erranti; il
+  sale nero al tempio o alle lapidi; legare Tam o scendere con lui (può morire); la verità o una
+  bugia a Irma; denunciare o coprire Orwen; farsi benedire l'arma o no; pagare o denunciare Dorn;
+  il ricordo per la Bocca; il Patto. Ognuna muove onore, asse Gola, città e tutti gli NPC.
+- ROMANCE (Sela, Ghorza, Orwen, Maud, Nerys, Hilde): lenta, serve affinità e fiducia, cresce con
+  l'estroversione. A 60 nasce un LEGAME: se la persona soffre il tuo Vuoto sale, se è felice il
+  Grigiore rallenta. I nani si legano solo fra nani (maschi o femmine).
+
+=====================================================================
+15. CREATORE DEL PERSONAGGIO (specchio in piazza, o all'inizio)
+=====================================================================
+Specie (Umano, Elfo, Elfo scuro, Orco, Nano, Demone), sesso/tipo di corpo, voce, genitali (scelta
+libera, come Cyberpunk), slider corporei stile Aion 2 (altezza con minimo e TETTO per specie — i nani
+max 140 cm —, corporatura, muscoli, grasso, spalle, torace, seno, vita, fianchi, glutei, braccia,
+mani, gambe, cosce, polpacci, piedi, collo, testa; muscoli/seno/glutei/genitali fino a 3× la media),
+volto (10 basi + mascella, zigomi, mento, naso, occhi, bocca, labbra, orecchie, fronte, età), pelle,
+occhi (anche eterocromia), 16 capigliature, barba, sopracciglia, cicatrici, tatuaggi, trucco,
+piercing, tratto di specie, CORNA (8 stili, lunghezza, curvatura, colore).
+
+=====================================================================
+16. ARMI STILE DARK CLOUD
+=====================================================================
+Ogni arma ha Attacco + affinità (Fuoco, Gelo, Tuono, Sacro, Vuoto, Bestia, Spirito, Non morto).
+Uccidere nutre l'affinità della famiglia uccisa (boss +6, miniboss +3, élite +1.5, normale +0.5);
+i MATERIALI alla fucina diventano GEMME (+6 alla statistica del materiale). Le affinità si
+sommano ai danni contro la famiglia giusta. RAMI DI EVOLUZIONE alla fucina (5 materiali) quando
+tutte le SOGLIE del ramo sono raggiunte; la scheda mostra il progresso di ogni ramo.
+  Spadaccino: Spada Corta → Lama di Brace / Filo d'Inverno / Lama del Sale → Mannaia del
+    Cacciatore, Lingua di Surtr, Zanna di Yuki, Spada dei Nomi → Giudizio delle Bestie, Lama del Patto
+  Scudiero: Mazza di Ferro → Mazza del Giudizio / Martello di Vorrmund / Clava d'Osso → Martello
+    del Concilio, Maglio della Caldera → Baluardo del Patto
+  Arciere: Arco Corto → Arco della Nebbia / Arco di Spine / Arco del Tuono → Arco di Nerys, Arco
+    del Leshy → Arco del Patto
+  Pistolero: Archibugio Runico → Canna del Fulmine / Rosa di Fata / Bocca di Brace → Tuono di
+    Vorrmund, Canto di Nerys → Archibugio del Patto
+Ogni arma ha un'abilità innata (es. Filo d'Inverno: il parry perfetto congela 2 s).

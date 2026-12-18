@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kit": "Eidolon Ingresso / Win64",
+  "source_only": true,
+  "external_git_bases": [],
+  "build_target": {
+    "engine": "5.6",
+    "platform": "Win64",
+    "configuration": "Development",
+    "mode": "Campaign",
+    "map": "/Game/Eidolon/Maps/ValdrisPrologue",
+    "launcher": "Launch-Campaign-Prototype.bat",
+    "launcher_lf_sha256": "909356b05c85e0d152dcafe0d8c2f61a81c3f8cc7b44638bd2b0b5ffbb52f396"
+  },
+  "assembled_with": {
+    "git": "git version 2.56.1",
+    "python": "3.12.14"
+  },
+  "restoration": {
+    "python_min": "3.10",
+    "git_min": "2.31",
+    "network": false,
+    "engine": false
+  },
+  "qa": {
+    "ref": "refs/heads/qa/00-entry-candidate",
+    "commit": "c588057276dbe3b272d7fb7481229e4fce56032b",
+    "source_provenance_sha256": "73bbb557f31dee6e0689ea56335a01ff122b225ea424cb932c323789d2caa0cf"
+  },
+  "repositories": {
+    "eidolon-game": {
+      "commit": "d2def393a8f7d454c7a48b74ae0f8ed603577fb2",
+      "tree": "e6690a5076dbb8f2bce93bb0953ad6d3dc4fe36f",
+      "cloud": "863c0e14770bf5b4361c750bc9a2bda28c209f97",
+      "staging": "38a7e27f7db29da60d574f247881af05938c8554",
+      "ref": "refs/heads/feature/00-campaign-entry-staging",
+      "bundle": "bundles/eidolon-game.bundle",
+      "sha256": "4c2e7364b398cdccd0eb11e432466924e0381123b6809220ef96d889a91cced2",
+      "bytes": 44056370,
+      "prerequisites": []
+    },
+    "eidolon-tools": {
+      "commit": "17c09447a56646c309cd2638013fc2a72e224a1f",
+      "tree": "d4efa3d2fec287ee0fb7a6dddc7f66ca7bb08b88",
+      "cloud": "fbe3975cad233f2cd7542de212f8f8d72f51c528",
+      "staging": "ccb1114f0595d1503dae31f3e56765bd00cb63b0",
+      "ref": "refs/heads/feature/00-campaign-entry-staging",
+      "bundle": "bundles/eidolon-tools.bundle",
+      "sha256": "a4bd7c21461e0f3aaf55f40a4e1ec99d24d78226dd57a96e4db0a1afd16eed44",
+      "bytes": 356022129,
+      "prerequisites": []
+    },
+    "eidolon-docs": {
+      "commit": "89afc19ce14ee7b82293925e8e65c6200d4b0d85",
+      "tree": "f79c9baf2bc7d63cc2ab453d4313c6dd8ca4d575",
+      "cloud": "bfd1fdcd97c18706aa3b871cad7301357aaf8f9a",
+      "staging": "21bcadacc2e5de19a3f2bb2b78bec9e7bee7ffeb",
+      "ref": "refs/heads/feature/00-campaign-entry-staging",
+      "bundle": "bundles/eidolon-docs.bundle",
+      "sha256": "1bc39e16cc32b22dd398e79754612b98d810161f5d0382ded04a895b8a0fb12e",
+      "bytes": 268407,
+      "prerequisites": []
+    }
+  },
+  "external_candidates": [
+    {
+      "name": "Campagna 08 / E",
+      "branch": "feature/08-continuity",
+      "game": "c8daee6842826846724c1dd79b264753ad722a48",
+      "docs": "e1503e553726fa038f7b61dd820d7e71485b1a03",
+      "producer_tested_game": "0098092d98cee303b5b4c8ed3ea3d0937cbbc2a0",
+      "included": false,
+      "tested_with_candidate": false,
+      "required_for_restore": false,
+      "evidence": "Eidolon-08-continuita.md (text only)",
+      "producer_report": {
+        "standalone_routes": 4,
+        "epilogues": 4,
+        "simulated_retry_and_reload": 1981
+      },
+      "pending": "AcceptsDescent vs Prima Discesa staging, six separate hooks, UE verification"
+    }
+  ],
+  "excluded": [
+    "Campagna 08 including E and hooks",
+    "R1-R4",
+    "Pages",
+    "UE 5.8 migration",
+    "engine, SDKs, installers and playable binaries"
+  ]
+}

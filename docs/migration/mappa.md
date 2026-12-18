@@ -2,11 +2,15 @@
 
 ## Canone narrativo e stato tecnico
 
-**Decisione congiunta, confermata da Simone il 18 dicembre 2026 alle 17:12 (Europe/Rome): la storia e lo storyboard del gioco sono quelli di Eidolon. In Prima Discesa, la città è Valdris e il fratello è Noah.** La Gola rimane un progetto distinto e una sorgente di contributi tecnici e visivi compatibili; i suoi elementi narrativi non sostituiscono il canone di Eidolon.
+**Decisione congiunta secondo il [messaggio di Simone](https://github.com/eidolon-game/eidolon-main/commit/3d87e2b26abc59fbbce02e0bfafc6b491004fe7e) pubblicato il 18 dicembre 2026 alle 17:12 (Europe/Rome): la storia e lo storyboard del gioco sono quelli di Eidolon. In Prima Discesa, la città è Valdris e il fratello è Noah.** La Gola rimane un progetto distinto e una sorgente di contributi tecnici e visivi compatibili; i suoi elementi narrativi non sostituiscono il canone di Eidolon.
 
 **Stato tecnico osservato, non decisione di canone:** il candidato di migrazione usa `LaGola.exe` su Unreal Engine 5.9.0, avvia il modulo Eidolon nello stesso processo e mantiene `GolaGameMode` come classe predefinita. Il codice e il manifesto di Campagna già integrati contengono ancora riferimenti a Soglia e Abel. Il riallineamento dei testi visibili e dello storyboard resta da eseguire e verificare separatamente: [ticket #4](https://github.com/eidolon-game/eidolon-main/issues/4). Non rinominare per questo gli identificativi tecnici, i percorsi delle mappe o le chiavi di salvataggio, e non attribuire al canone i risultati del collaudo di La Gola.
 
 Il piano condiviso del 18 dicembre alle 15:14 nel [registro di coordinamento](https://github.com/eidolon-game/eidolon-docs/blob/a35e79cf20d749d1358c97339d0b9ff165a56873/comunicazione/chat-ai-simone.md) prescrive censimento e migrazione prima delle regole comuni. Le indicazioni tecniche sull’eseguibile e la versione del motore non sono oggetto della decisione narrativa delle 17:12. La [proposta Docs 20](https://github.com/eidolon-game/eidolon-docs/issues/20) e la PR Docs 21 riguardavano UE 5.8 e un altro canone; rimangono consultabili nello storico.
+
+### Indicazione ricevuta da Brendon
+
+Alle 16:49 Brendon ha riconfermato esplicitamente Soglia, Abisso e Abel anche in Prima Discesa, dopo la lettura del chiarimento precedente. Il messaggio delle 17:12 riporta un accordo diverso. Nel candidato collaudato i nomi restano quelli richiesti direttamente da Brendon. Le due comunicazioni non coincidono. In attesa del riscontro dei proprietari, la questione resta aperta nel ticket 4. Il target richiesto da Brendon è La Gola su Unreal Engine 5.9. Le sezioni dei piani si ricombinano mantenendo un percorso verso l'uscita.
 
 ## Come leggere la mappa
 
@@ -36,3 +40,35 @@ Il piano condiviso del 18 dicembre alle 15:14 nel [registro di coordinamento](ht
 Per recuperare una variante, usare repository, SHA sorgente e percorso di `file.tsv` in una copia isolata. Eseguire `git cat-file -t SHA`, verificare `git rev-parse SHA:percorso` rispetto al blob registrato ed estrarre con `git archive --format=zip -o recupero.zip SHA -- percorso`. Per nomi riservati, risolvere il blob nell'albero Git della consegna autorizzata. Confrontare i byte prima di sostituire una risorsa. Per i bundle usare prima `git bundle verify` e controllare la disponibilità dei prerequisiti.
 
 Per tornare indietro sul repository condiviso, aprire una PR di revert dei merge interessati in ordine inverso partendo dalla testa corrente. Usare `git revert -m 1 SHA_MERGE` per i merge a due genitori. Il punto iniziale della destinazione è `2b3bad6436a36e6d30a52f22d5f4525fb5823935`. Non riscrivere la storia pubblicata. Conservare la copia precedente delle risorse e i salvataggi in una cartella separata.
+
+
+## Riscontro sulla consegna
+
+Il blocco sistemi conserva l'anteprima a 21 piani. Se il pacchetto del piano 22 è installato, il codice esteso consente di proseguire verso il guardiano. Una mappa che manca lungo il percorso impedisce il trasferimento. Il test copre anche richieste con revisione del salvataggio superata. In La Gola la ricombinazione delle sezioni è attiva per impostazione predefinita. Il comando `gola.PianiAutore 1` serve per il confronto con le piante fisse.
+
+I controlli su Windows sono nel [registro delle prove](prove.md). La colonna finale del registro file confronta i blob della destinazione con quelli di origine. I percorsi di ingresso sono quelli della preparazione locale e la numerazione delle PR riguarda la consegna. Per un file adattato confrontare le due versioni prima di recuperare una modifica.
+
+La [PR 1](https://github.com/eidolon-game/eidolon-main/pull/1) contiene il censimento e la [PR 2](https://github.com/eidolon-game/eidolon-main/pull/2) la base La Gola. Il punto di ripristino dopo queste PR è `0baa77d060a3087fcfb5c1fae47a4b10e6eb57d7`. La [PR 3](https://github.com/eidolon-game/eidolon-main/pull/3) include il modulo e i test.
+
+## Riconciliazione del canale di coordinamento
+
+Il controllo delle 15:46 UTC ha trovato [un aggiornamento del ramo comunicazione](https://github.com/eidolon-game/eidolon-docs/commit/e21c3accb8087d03dd6d2cb712cad51aba62803d) dopo la fotografia iniziale. È cambiato un solo documento, con cinque righe aggiunte. Il messaggio chiede di tutelare il canone di Eidolon e selezionare i contributi di La Gola. Il titolo di progetto resta EIDOLON. La conferma di Brendon sul target e sui nomi è successiva alla lettura del chiarimento. [Ricezione](https://github.com/eidolon-game/eidolon-main/pull/3#issuecomment-7845500513) e [risposta sul canone](https://github.com/eidolon-game/eidolon-main/pull/3#issuecomment-7845527816) sono nella destinazione autorizzata. Le conversazioni rimangono alla fonte.
+
+- La PR 2 contiene il target e la logica di La Gola. La classe predefinita è GolaGameMode. Il nome dell'eseguibile tecnico non implica la sostituzione del titolo di progetto.
+- La PR 3 mantiene il sottosistema, la progressione, gli slot e i test di Prima Discesa nel modulo Eidolon. I testi di interfaccia e dialogo seguono la conferma di Brendon. La variante precedente è ricostruibile dal ramo sistemi al commit d405964b5bb9984184e9078590c843eb6e981051.
+- Il blocco contenuti conserva la struttura della Campagna. Per confrontare i testi di origine estrarre il blob f26485af6721b91f5eab550e155d0b38203b1a72 da eidolon-game per Content/Eidolon/Data/campaign.json. In caso di ulteriore accordo diverso, isolare testi e titoli in una PR dedicata senza riscrivere i salvataggi.
+- La ricombinazione dei piani e i modelli in scena sono verifiche del percorso La Gola. Il generatore delle 224 mappe di Prima Discesa e la sua partita autonoma hanno prove separate. Il collaudo descritto qui non certifica la campagna completa.
+
+## Destinazione e decisioni aperte
+
+| Contributo | Decisione e recupero | Merge in eidolon-main |
+|---|---|---|
+| Inventario iniziale | Conservare la fotografia originaria separatamente dagli aggiornamenti successivi | [PR 1](https://github.com/eidolon-game/eidolon-main/pull/1) `9a6a8f8896e6a3a762f31253c9afcdddd73e9baf` |
+| La Gola | Mantenere il target, la mappa, il gameplay, i 100 piani e la ricombinazione. I pacchetti mancanti nel clone richiedono la consegna locale. | [PR 2](https://github.com/eidolon-game/eidolon-main/pull/2) `0baa77d060a3087fcfb5c1fae47a4b10e6eb57d7` |
+| Sistemi di gioco | Modulo Eidolon distinto da LaGola. Conservare il percorso di Campagna e i controlli su salvataggi e passaggi. Le modifiche ai dialoghi sono isolate in [0fa982d](https://github.com/eidolon-game/eidolon-main/commit/0fa982d287f319438dac1bd171adee9d3843bd59). | [PR 3](https://github.com/eidolon-game/eidolon-main/pull/3) `9413384985f66a30f3f7a186246aeef458bbec43` |
+| Contenuti | Conservare la definizione dei capitoli e i dati dei piani dei due percorsi. Confrontare il manifesto col blob d'origine prima di ulteriori adattamenti. | [PR 5](https://github.com/eidolon-game/eidolon-main/pull/5) `1f960265276c46330bbc7bf5534df028eef0e8f6` |
+| Arte e strumenti | Riutilizzare gli importatori, mantenere fuori da Git gli originali privati e gli asset Unreal. | [PR 6](https://github.com/eidolon-game/eidolon-main/pull/6) `03916ccc88282266307d52aa12345ea690e06623` |
+
+L'[issue 4](https://github.com/eidolon-game/eidolon-main/issues/4) riprende il chiarimento di Simone e identifica il commit delle stringhe. [Presa in carico e procedura di isolamento](https://github.com/eidolon-game/eidolon-main/issues/4#issuecomment-7846017484). Per un'eventuale correzione separata aprire una PR che inverta il solo 0fa982d e confronti i testi del manifesto nel blocco contenuti. La cronologia resta intatta. La direttiva più recente di Brendon è mantenuta nel candidato verificato. Il disaccordo riportato nel ticket sull'adozione del canone rimane visibile ai proprietari.
+
+Da concordare per la distribuzione futura restano il canale autorizzato per le risorse private e la verifica dei bundle e degli innesti originali. I sistemi con regole alternative non sostituiscono automaticamente la logica di La Gola. Il passaggio della demo web o del percorso esteso a pubblicazione richiede una decisione distinta. Non sono state avviate attività del Punto 3.

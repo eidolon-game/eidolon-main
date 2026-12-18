@@ -1,0 +1,10 @@
+{
+  "source_manifest_sha256": "73bbb557f31dee6e0689ea56335a01ff122b225ea424cb932c323789d2caa0cf",
+  "commits": {
+    "eidolon-game": "d2def393a8f7d454c7a48b74ae0f8ed603577fb2",
+    "eidolon-tools": "17c09447a56646c309cd2638013fc2a72e224a1f",
+    "eidolon-docs": "89afc19ce14ee7b82293925e8e65c6200d4b0d85"
+  },
+  "archives_checked": true,
+  "engine_executed": false
+}

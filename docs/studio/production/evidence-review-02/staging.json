@@ -1,0 +1,46 @@
+{
+  "game": "38a7e27f7db29da60d574f247881af05938c8554",
+  "tools": "ccb1114f0595d1503dae31f3e56765bd00cb63b0",
+  "assets": [
+    {
+      "path": "eidolon-tools/previews/art-fidelity/crawler/CatacombCrawler.glb",
+      "sha256": "9b670d65475e087e5bbc87b87c915f0e68248196b945d9095fed758ff8ee8094",
+      "normal_mapped": 174,
+      "missing_tangent": 93,
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "path": "eidolon-game/ContentSource/FirstDescent/SM_Descent_Crawler.glb",
+      "sha256": "e3d57cec6e6436883ebca351aca2460beac1e31393c950ad4571bed391eff902",
+      "normal_mapped": 11,
+      "missing_tangent": 0,
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "path": "eidolon-game/ContentSource/FirstDescent/SM_Descent_Veyr.glb",
+      "sha256": "9adfd48bc9c9d177ce3eb99344ef1c937971c0ea62a3b382fa91abfbef5a7a89",
+      "normal_mapped": 9,
+      "missing_tangent": 0,
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "path": "eidolon-game/ContentSource/FirstDescent/SM_Descent_Toy.glb",
+      "sha256": "12716ccce9ec088abbdf3fde4059bba214f0359315e0fa031be9c58006aca459",
+      "normal_mapped": 4,
+      "missing_tangent": 0,
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "path": "eidolon-game/ContentSource/FirstDescentRig/SK_CrawlerStrike.glb",
+      "sha256": "2e2797dae94128322983dc80d521dd7b7c753be0776cc9fa2ddc1b5513e0a64f",
+      "normal_mapped": 11,
+      "missing_tangent": 0,
+      "skins": 1,
+      "animations": 1
+    }
+  ]
+}

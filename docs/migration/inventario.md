@@ -36,3 +36,18 @@ I conteggi si riferiscono alle directory di progetto autorizzate. Esclusi gli ar
 ## Demo in esercizio
 
 [eidolon-web al commit di riferimento](https://github.com/eidolon-game/eidolon-web/tree/4c5066cfcd36234965de79088d3e39c06a396a82) mantiene la pubblicazione. [Ingresso storico](https://eidolon-game.github.io/eidolon-web/), [Basic](https://eidolon-game.github.io/eidolon-web/basic) e [Ultra](https://eidolon-game.github.io/eidolon-web/ultra) hanno risposto HTTP 200 seguendo i normali reindirizzamenti. [Impronte delle risposte](demo.tsv). Il controllo riguarda la risposta HTTP. Il funzionamento interattivo delle pagine resta da provare.
+
+
+## Verifica delle risorse private
+
+La verifica locale ha calcolato SHA-256 per 19.203 file tra copie di progetto, cartelle artistiche, modelli e consegne. Il conteggio comprende copie degli stessi contenuti. Per Soglia 3D sono stati controllati 14.443 file escludendo 144 log. La copia di collaudo ha ricevuto e verificato 2.007 file mediante indice locale, tra cui la mappa, gli asset Unreal e la UI. L'impronta SHA-256 dell'indice usato è `e0c1f9fa607026e9f506103c8fb9b0061463cb64365b7ad9cf42aeb6534a2096`. In aggiunta sono stati recuperati e verificati tre file dalla Gola originale, con indice separato `94e5f4155ed8e7c1f10f539d06b2b207b5c04d8d8d63d88d19953a6ff872d3d7`. In Content_Raw/Dati si trovano armi.json (11.880 forme di arma, 792 di scudo, 16 basi), stanze.txt (47 intestazioni) e ultime_parole.txt. Il totale nel collaudo è 2.010 risorse private. L'indice dettagliato, i salvataggi e i pacchetti privati restano fuori da Git. In caso di conflitto ripristinare in una nuova copia pulita. Le impronte di Kael R03 non hanno trovato riscontro in questi controlli. Eventuali altre consegne restano non verificate.
+
+
+## Importazione integrativa
+
+Dalla cartella Content_Raw della Gola originale sono stati recuperati 20 FBX di personaggi e 17 di oggetti segnalati in collaudo o appartenenti alla stessa serie dei cittadini. Le 460 animazioni includono per ogni personaggio Idle, Walk e Run. I 696 pacchetti prodotti nel progetto di prova, comprese dipendenze e materiali, sono esterni a Git e aggiuntivi rispetto ai 2.010 file del ripristino. SHA-256 dell'indice locale delle aggiunte `c06a9f9215a1a6124c3cc52648700c116c1407e3d894edf6bf5cec5952871f21`. Il [procedimento di importazione](../../Eidolon/Strumenti/importa_giocatore.py) e il [README](../../README.md) descrivono il ripristino. Questo sottoinsieme non esaurisce l'archivio artistico originale.
+
+
+## Aggiornamenti successivi alla fotografia
+
+Il 18 dicembre alle 15:46 UTC le 57 PR di origine corrispondevano al censimento. Un aggiornamento del ramo comunicazione è riportato in ref.tsv e file.tsv con un'ulteriore riga temporale. L'[issue 4 della destinazione](https://github.com/eidolon-game/eidolon-main/issues/4) e la [sezione sulle decisioni aperte](mappa.md#destinazione-e-decisioni-aperte) documentano il chiarimento sulla distinzione tra base tecnica e storia. I conteggi della tabella iniziale restano riferiti all'inventario precedente alle PR.

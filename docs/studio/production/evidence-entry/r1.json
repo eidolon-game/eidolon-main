@@ -1,0 +1,9 @@
+{
+  "baseline": {
+    "sha256": "9b670d65475e087e5bbc87b87c915f0e68248196b945d9095fed758ff8ee8094",
+    "normal_mapped": 174,
+    "missing": 93,
+    "positions": "5691a141041a769ae05eb5661a2c178a2375ce2dc9e0fcecaa18459894304055"
+  },
+  "applied": false
+}

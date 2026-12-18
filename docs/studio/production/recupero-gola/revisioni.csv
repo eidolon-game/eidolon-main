@@ -1,0 +1,21 @@
+chiave,repo,ramo,commit,file,AGENTS,README,GDD,roadmap,handoff o analoghi
+D,eidolon-docs,integration/studio,de96384c68a9758321e43a21de5183cd3a79432e,19,—,6c337de25f3098c5e257f7a8a5c865b2018f744e,85ddbd1041042d2b080cb4c2d711bbcb09f162a8,production/roadmap.md,production/handoff/00.md
+DC,eidolon-docs,studio/cloud-foundation,bfd1fdcd97c18706aa3b871cad7301357aaf8f9a,41,7ebfdedb58acc872c45338745718e0f3aa43150a,6c337de25f3098c5e257f7a8a5c865b2018f744e,85ddbd1041042d2b080cb4c2d711bbcb09f162a8,production/roadmap.md,"production/handoff/00.md, production/handoff/17.md"
+B,eidolon-docs,comunicazione,cf01bd8013771e396864e21d952d2c4934396b0c,18,—,6c337de25f3098c5e257f7a8a5c865b2018f744e,265355a77f13736791a05b7392ab19548dc99ec2,"comunicazione/ROADMAP.md, production/roadmap.md",—
+DN,eidolon-docs,feature/18-ai-notes,91bf723cd14523a32d4e3ef3d1c97208ce972f64,46,7ebfdedb58acc872c45338745718e0f3aa43150a,6c337de25f3098c5e257f7a8a5c865b2018f744e,85ddbd1041042d2b080cb4c2d711bbcb09f162a8,production/roadmap.md,"production/handoff/00.md, production/handoff/17.md"
+DD,eidolon-docs,directive/d011-gola-merge,f911ee84832cf6752b9dedcb3bec52d6c6c9a53c,22,—,6c337de25f3098c5e257f7a8a5c865b2018f744e,85ddbd1041042d2b080cb4c2d711bbcb09f162a8,production/roadmap.md,production/handoff/00.md
+DE,eidolon-docs,feature/environment-art,ad840f02aa4d1cec9b09e54d11cb2d716b99ec1c,15,—,6c337de25f3098c5e257f7a8a5c865b2018f744e,265355a77f13736791a05b7392ab19548dc99ec2,production/roadmap.md,"production/handoff/12.md, production/handoffs/environment-art.md"
+DA,eidolon-docs,feature/animation-cinematics,2ab9a19f3fe86b9ce3223a1b3d6a4702b6851aa1,14,—,6c337de25f3098c5e257f7a8a5c865b2018f744e,265355a77f13736791a05b7392ab19548dc99ec2,production/roadmap.md,production/handoff/14.md
+G,eidolon-game,integration/studio,82dc0451c7f00ea090249fa4dfb22e7941da0ac7,37,—,1238de5142bc4f7ad9437e580139da386379cb6f,—,—,—
+GC,eidolon-game,studio/cloud-foundation,863c0e14770bf5b4361c750bc9a2bda28c209f97,218,d8669b6159e9abd05b559824d4f8fc0e3714e679,1238de5142bc4f7ad9437e580139da386379cb6f,—,—,"docs/handoff/04.md, docs/handoff/17.md, docs/handoff/19.md"
+F,eidolon-game,build/win64-campaign-preview,72562e30e4a5988d648845e62b5eb7df94e9ae98,220,d8669b6159e9abd05b559824d4f8fc0e3714e679,1238de5142bc4f7ad9437e580139da386379cb6f,—,—,"docs/handoff/04.md, docs/handoff/17.md, docs/handoff/19.md"
+P,eidolon-game,feature/gola-port-rules,b679e174d6fe6ade3d561a940144e407e1d25ee9,229,d8669b6159e9abd05b559824d4f8fc0e3714e679,1238de5142bc4f7ad9437e580139da386379cb6f,—,—,"docs/handoff/04.md, docs/handoff/17.md, docs/handoff/19.md, docs/handoff/gola-port.md"
+GA,eidolon-game,feature/animation-cinematics,e008eeacc8b7ad051cbb8b4e7a890eff87340def,41,—,1238de5142bc4f7ad9437e580139da386379cb6f,—,—,docs/handoff/14.md
+T,eidolon-tools,integration/studio,b0b03fccc9dc76cc0334e08ba75d9e24e3578315,8,—,2ba097976cce04ba20ade26af47248c34ca7f126,—,—,—
+TC,eidolon-tools,studio/cloud-foundation,fbe3975cad233f2cd7542de212f8f8d72f51c528,298,2e15ee84d5a98cd57be5fadbdb03f7db2a052d63,f320982d951b93bb07f80deec3de0ceecb4ba5ba,—,—,"docs/handoff/11.md, docs/handoff/12.md, docs/handoff/15.md, docs/handoff/18.md"
+TP,eidolon-tools,feature/12-first-descent-props,ca91bf3157a60269257b1b6ff4427877197b3923,389,2e15ee84d5a98cd57be5fadbdb03f7db2a052d63,f320982d951b93bb07f80deec3de0ceecb4ba5ba,—,—,"docs/handoff/11.md, docs/handoff/12.md, docs/handoff/15.md, docs/handoff/18.md"
+TA,eidolon-tools,feature/animation-cinematics,a5dd119934fc2fdff32ccfe864671915ecec0c43,11,—,2ba097976cce04ba20ade26af47248c34ca7f126,—,—,docs/handoff/14.md
+W,eidolon-tools,feature/web-prima-discesa,4d3f5ef714d75e71022664cf3991410ad907ff43,27,—,2ba097976cce04ba20ade26af47248c34ca7f126,—,—,docs/handoff/web.md
+M,gola,main,904d76072d1ad40a74e7a600cd8126ba99c14b58,675,—,—,—,—,"Docs/DA_FARE_ALLA_RIPARTENZA.md, Docs/LA_GOLA_descrizione_completa.txt, Docs/LA_GOLA_SISTEMI.md, Eredità/LEGGIMI.md"
+L,gola,feature/unione-eidolon,13d552c811fa00f3ccdb71cb4e20681eb4da8d31,753,—,—,—,—,"Docs/DA_FARE_ALLA_RIPARTENZA.md, Docs/LA_GOLA_descrizione_completa.txt, Docs/LA_GOLA_SISTEMI.md, Eredità/LEGGIMI.md, Docs/UNIONE_EIDOLON.md"
+LW,gola,main-mwzmop,ecf3d5940e9e94f1700c7d3e5bd8e04ad5c4b76d,604,—,—,—,—,"Docs/DA_FARE_ALLA_RIPARTENZA.md, Docs/LA_GOLA_descrizione_completa.txt, Docs/LA_GOLA_SISTEMI.md, Eredità/LEGGIMI.md"
