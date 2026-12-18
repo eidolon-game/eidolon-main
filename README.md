@@ -1,6 +1,6 @@
 # EIDOLON · La Gola
 
-La Gola è il gioco predefinito. Soglia si affaccia sull’Abisso. Le stanze disegnate a mano si ricombinano a ogni ingresso e devono lasciare aperto un percorso verso l’uscita. Nella versione di La Gola collaudata il fratello si chiama Abel. Per le diverse indicazioni ricevute sulla storia di Prima Discesa vedere la [mappa](docs/migration/mappa.md).
+La Gola è il gioco predefinito. Soglia si affaccia sull’Abisso. Le stanze disegnate a mano si ricombinano a ogni ingresso e devono lasciare aperto un percorso verso l’uscita. In La Gola il fratello si chiama Abel. Prima Discesa conserva la storia di Eidolon, la città di Valdris e il fratello Noah. L’[accordo dei proprietari](docs/migration/mappa.md) distingue i due percorsi.
 
 Il progetto Windows usa Unreal Engine 5.9 e i moduli C++ LaGola ed Eidolon. I vecchi nomi tecnici nelle mappe e nei salvataggi servono a mantenere compatibili i riferimenti. La Campagna di Prima Discesa conserva un accesso dedicato e dati separati. La presenza dei due moduli nello stesso processo non dimostra che ogni meccanica sia già attiva nella partita principale.
 

@@ -260,8 +260,8 @@ void AEidolonAbyssFloorGameMode::Interact(AEidolonCharacter* Player)
             {
                 if (!FPackageName::DoesPackageExist(SurfaceMap) || !Campaign->RequestFirstDescentSurfaceReturn())
                 {
-                    FloorNotice = FloorText(TEXT("The route to Soglia is unavailable."),
-                                            TEXT("Il passaggio per Soglia non è disponibile."));
+                    FloorNotice = FloorText(TEXT("The route to Valdris is unavailable."),
+                                            TEXT("Il passaggio per Valdris non è disponibile."));
                     return;
                 }
                 UGameplayStatics::OpenLevel(this, FName(*SurfaceMap));

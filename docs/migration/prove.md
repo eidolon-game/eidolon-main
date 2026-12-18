@@ -31,3 +31,19 @@ Le prove della Gola precedenti alla fusione si riferiscono a un progetto diverso
 Il controllo del manifesto usa file temporanei sintetici. Il passaggio tra piani è una prova C++ della regola con dati di test. Le prove di gioco riguardano il percorso esplicitato per ciascuna voce. Le informazioni del collaudo non certificano la disponibilità di tutte le consegne private.
 
 [Test dell’Editor](prove-tecniche.tsv). Con DX12 restano avvisi su M_GolaAcqua, M_GolaCascata, M_GolaCielo, M_GolaSkin3, M_GolaTriplanar, M_PP_Soglia, M_VFX_Additivo e su un corpo alternativo MakeHuman, alcune tangenti e normali. L'avvio senza renderer non è stato convalidato.
+
+## Separazione del canone
+
+Verifica locale su Windows, UE 5.9.0. Il commit di riferimento è `01b463aa3e79e03cd8f9333602519a1a1df72879`. La compilazione parte dalla copia allineata al merge della PR 7, con le risorse private verificate. Gli otto file aggiornati riguardano il manifesto e le stringhe di Prima Discesa. I risultati precedenti della partita di La Gola rimangono riferiti ai rispettivi commit.
+
+| Prova | Stato | Riscontro |
+|---|---|---|
+| Canone | PASS | Tre test in tests/canone.py. Valdris e Noah nelle indicazioni bilingui, Soglia e Abel nel percorso La Gola. |
+| Integrità della storia | PASS | L'intero modulo Source/Eidolon coincide con d405964. Il manifesto originale di 26 capitoli ha blob f26485af6721b91f5eab550e155d0b38203b1a72. Config, Source/LaGola e mappe invariati rispetto al merge della PR 7. |
+| Generatori | PASS | Prologo di Valdris, piani 1–21, 79 piani provvisori, 23 capitoli aggiuntivi e 100 stanze della Scala. Validazione dei dati senza generazione delle mappe. |
+| Percorso | PASS | Sei prove in tests/route_packages.py su file temporanei sintetici. |
+| Compilazione | PASS | LaGolaEditor Win64 Development. DLL Eidolon ricollegata, DLL LaGola invariata. SHA-256 del log di compilazione 5e9a51642ab0d1207f3667efe8bdc5660b06be5131b7b586ab3835ae3bcaad41. |
+| Editor e automazione | PASS | Avvio DX12 fuori schermo. 18 test riusciti, 2 avvisi. SHA-256 del report 4bda95085ea466da48a8264d0443d4bebb6c86f7723d68adb7b0b436ca68f32d. |
+| Packaging e avvio autonomo | NON ESEGUITO | Brendon ha escluso la build cotta. |
+
+Il confronto dei testi non certifica una partita completa di Prima Discesa.

@@ -167,7 +167,7 @@ void AEidolonGameMode::Interact(AEidolonCharacter* Player)
         {
             C->ApplyDiscrepancy(TEXT("noah_forgotten"), TEXT("noah_present"), false);
             C->SetFlag(TEXT("noah_disappeared"));
-            Notice = TEXT("Abel has vanished. Follow the memory into Oblivion. Interact again.");
+            Notice = TEXT("Noah has vanished. Follow the memory into Oblivion. Interact again.");
             CommitCheckpoint();
             return;
         }
@@ -302,7 +302,7 @@ void AEidolonGameMode::BuildChapterScenery()
         if (C->HasFlag(TEXT("noah_present")))
         {
             Shape(Cylinder,FVector(600,200,55),FVector(.55,.55,1.1));
-            Label(TEXT("Abel"), FVector(600,200,140));
+            Label(TEXT("Noah"), FVector(600,200,140));
         }
     }
     else if (Chapter.Type == TEXT("dungeon"))
