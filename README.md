@@ -50,3 +50,18 @@ try {
     $env:GOLA_IMPORTA_SOGLIA = $null
 }
 ```
+
+## Superfici di Soglia e scia delle armi
+
+Per ricreare questi pacchetti locali servono le texture originali della Gola e il plugin Python di Unreal. Il selciato usa la coppia PavingStones070 di Tex. La terra usa colore e normale di T_Terra_Piazza in Textures. Il terzo script abilita le istanze nel solo materiale M_VFX_Additivo. Conservare una copia privata del pacchetto prima di aggiornarlo. A gioco chiuso, da PowerShell nella cartella del progetto, eseguire un comando alla volta.
+
+```powershell
+$env:GOLA_ORIGINALI = 'D:\percorso\consegna\Content_Raw'
+$ue = 'D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
+foreach ($file in 'gola_strade_locali.py', 'gola_vfx_additivo.py', 'gola_vfx_istanze.py') {
+    & $ue "$PWD\LaGola.uproject" -run=pythonscript "-script=$PWD\Content\Python\$file" -dx12 -AllowCommandletRendering -RenderOffscreen -NoLiveCoding -NoPythonPipInstall -nop4 -unattended -nosound -AssetGatherAll=false
+    if ($LASTEXITCODE) { throw "Importazione fallita per $file" }
+}
+```
+
+Per ripetere il controllo visivo usare Tools/prova_arte.ps1. I risultati restano in Saved/Foto. La [copia privata delle sorgenti](docs/migration/inventario.md#originali-della-gola-conservati-fuori-da-git) va mantenuta separata dal repository.

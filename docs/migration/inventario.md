@@ -51,3 +51,25 @@ Dalla cartella Content_Raw della Gola originale sono stati recuperati 20 FBX di 
 ## Aggiornamenti successivi alla fotografia
 
 Il 18 dicembre alle 15:46 UTC le 57 PR di origine corrispondevano al censimento. Un aggiornamento del ramo comunicazione è riportato in ref.tsv e file.tsv con un'ulteriore riga temporale. L'[issue 4 della destinazione](https://github.com/eidolon-game/eidolon-main/issues/4) e la [sezione sulle decisioni aperte](mappa.md#destinazione-e-decisioni-aperte) documentano il chiarimento sulla distinzione tra base tecnica e storia. I conteggi della tabella iniziale restano riferiti all'inventario precedente alle PR.
+
+## Originali della Gola conservati fuori da Git
+
+Il 18 dicembre 2026 la copia privata di Content_Raw è stata verificata file per file. Le impronte SHA-256 dei 2.339 originali riletti dopo la copia coincidono con l'indice privato. Dimensione totale 4.726.443.940 byte. Sono inclusi i 33 file di dati già tracciati, verificati anche contro il checkout ignorando le differenze CRLF e LF, e 2.306 file locali, tra cui 596 FBX, 12 GLB e 1.134 WAV. L'impronta SHA-256 di indice-originali-gola.json è `66435bb46395e26fc9f4309f6c320c3a74a108981696d8ccaf158837af27c707`. Non sommare questi conteggi ai pacchetti di gioco. La copia contiene i sorgenti, inclusi quelli di materiali non ancora importati in Unreal.
+
+Nella ricerca separata di Kael R03 sono stati aperti sette ZIP, inclusi gli archivi annidati esaminabili. I 100 GLB interni confrontati non corrispondono alle due impronte R03. Il GLB di prova locale corrisponde a R02. Anche la cronologia raggiungibile nei cinque archivi Git iniziali è stata controllata con git rev-list --objects --all. Tra gli oggetti con suffisso GLB compaiono 13 elementi in Game, cinque in Gola e 96 in Tools. Nessuno corrisponde alle due impronte R03. In Tools il blob 790cc278bb64660749ebe820a741dd6b1e82e076 corrisponde a R02. Su GitHub i tre SHA 318ef39, de59764 e c04ceac restano non verificati sia nel repository del gioco sia nella destinazione. Gli originali dei kit privati, dei bundle e dei sei innesti di Campagna rimangono da confrontare. La ricostruzione disponibile resta separata da questi riscontri.
+
+Per controllare nuovamente le copie usare Python 3.11 o successivo e l'indice privato autorizzato. La destinazione deve trovarsi fuori da qualsiasi repository. Con --verifica lo strumento legge entrambi gli alberi senza scrivere. Per recuperare i file in una nuova cartella privata, usare la consegna verificata come sorgente e omettere --verifica. I conflitti fermano la copia.
+
+```powershell
+python -B Tools/conserva_originali.py D:/percorso/originale D:/percorso/consegna D:/percorso/indice-originali-gola.json --verifica
+python -B tests/originali_privati.py
+python -B Tools/verifica_migrazione.py
+```
+
+L'ultimo comando confronta le impronte Git al commit corrente con le 1.610 destinazioni della tabella, le relazioni interne delle 57 PR di origine e i 10 checkpoint. I file nati nella destinazione, compresi README, .gitattributes, verificatori e registro stesso, sono elencati a parte. Il controllo offline non interroga i remoti.
+
+## Risorse locali dopo il collaudo di Soglia
+
+I quattro indici privati individuano 2.713 percorsi distinti. Ai 2.010 file del ripristino e ai 696 pacchetti di personaggi e oggetti si aggiungono quattro texture, due materiali stradali e il materiale additivo degli effetti. SHA-256 iniziale di indice-strade-vfx.json `ba312afc7d7e568acfeff5da0bc4eba6d023da23a2fe48e58255348006911efe`. Questi sette file si rigenerano con la [procedura nel README](../../README.md#superfici-di-soglia-e-scia-delle-armi) e gli originali privati della Gola. Il controllo finale sulle quattro liste ha riletto e confrontato tutti i file con SHA-256. Totale 2157358720 byte.
+
+Durante il controllo della scia il materiale additivo è stato aggiornato per consentire le istanze. Per il ripristino attuale usare indice-strade-vfx-finale.json al posto di indice-strade-vfx.json. SHA-256 del nuovo indice 845e766b959bcdd455ee8c454fb70fe924b5694bea83d1712faecf246cad79cd. I sette pacchetti sono stati riletti dopo l'aggiornamento. È cambiato soltanto M_VFX_Additivo, di cui è disponibile anche la copia precedente fuori da Git. Il conteggio resta 2.713 percorsi.
