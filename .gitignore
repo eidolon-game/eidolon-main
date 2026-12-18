@@ -1,0 +1,23 @@
+# La Gola — cosa NON va in Git
+# file generati da Unreal / Visual Studio
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+.vs/
+*.sln
+*.slnx
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+UpgradeLog.htm
+# asset binari pesanti (3+ GB): fuori da Git per ora (eventualmente Git LFS in futuro)
+Content/*
+!Content/Python/
+Content_Raw/
+Backup/
+_to_delete/
+
+# file di lavoro di Claude Code
+.claude/scheduled_tasks.lock

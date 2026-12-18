@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.glb -text
+*.wav -text
+*.png -text
+*.jpg -text
+*.fbx -text
+*.umap -text
+*.uasset -text
