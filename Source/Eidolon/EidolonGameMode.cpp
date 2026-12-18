@@ -49,7 +49,7 @@ void AEidolonGameMode::StartPlay()
     if (auto* PC = World->GetFirstPlayerController())
     {
         if (!PC->GetPawn()) RestartPlayer(PC);
-        if (auto* Pawn = PC->GetPawn()) Pawn->SetActorLocation(FVector(0,0,110), false, nullptr, ETeleportType::TeleportPhysics);
+        if (APawn* Pawn = PC->GetPawn()) Pawn->SetActorLocation(FVector(0,0,110), false, nullptr, ETeleportType::TeleportPhysics);
         PC->SetControlRotation(FRotator(-15,0,0));
     }
     BuildChapterScenery();

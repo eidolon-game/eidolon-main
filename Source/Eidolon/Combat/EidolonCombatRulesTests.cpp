@@ -1,4 +1,4 @@
-#include "Combat/EidolonCombatRules.h"
+#include "EidolonCombatRules.h"
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 using namespace EidolonCombat;

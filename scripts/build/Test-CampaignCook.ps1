@@ -1,7 +1,8 @@
 # Read-only check shared by Package-Windows and the Studio delivery gate.
 param(
     [Parameter(Mandatory = $true)][string]$ProjectRoot,
-    [Parameter(Mandatory = $true)][string]$ManifestPath
+    [Parameter(Mandatory = $true)][string]$ManifestPath,
+    [switch]$FullRoute
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -11,7 +12,8 @@ $plans = @(Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'Content/Eidolon/D
     Where-Object { $_.Name -cmatch '^abyss_[0-9]{3}_authored\.json$' } | Sort-Object Name)
 if ($plans.Count -lt 1 -or $plans.Count -gt 100 -or
     $manifest.startup_map -isnot [string] -or $manifest.startup_map -cne $start -or
-    $manifest.maps -isnot [array] -or $manifest.maps.Count -notin @(($plans.Count + 1), 224)) {
+    $manifest.maps -isnot [array] -or ($FullRoute -and $manifest.maps.Count -ne 224) -or
+    (!$FullRoute -and $manifest.maps.Count -ne ($plans.Count + 1))) {
     throw 'Campaign cook requires Valdris and every authored Abyss floor.'
 }
 for ($index = 0; $index -le $plans.Count; ++$index) {

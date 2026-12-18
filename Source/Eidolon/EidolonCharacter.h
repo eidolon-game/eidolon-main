@@ -18,7 +18,7 @@ class EIDOLON_API AEidolonCharacter : public ACharacter
 public:
     AEidolonCharacter();
     virtual void Tick(float DeltaSeconds) override;
-    virtual float TakeDamage(float Amount, const FDamageEvent& Event, AController* Instigator, AActor* Causer) override;
+    virtual float TakeDamage(float Amount, const FDamageEvent& Event, AController* DamageInstigator, AActor* Causer) override;
     bool IsDefeated() const { return Health <= 0.f; }
     virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
     bool HasReferenceCamera() const { return ReferenceShot > 0; }

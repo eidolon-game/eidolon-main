@@ -145,7 +145,7 @@ void AEidolonRootclaw::Tick(float DeltaSeconds)
         if (Distance > ThrustRangeCm || FMath::Abs(Offset.Z) > MaxHeightCm || !HasSightOf(*Player))
             return;
 
-        const Move Chosen = Distance > SweepRangeCm || (AttacksSinceLane % 2 != 0)
+        const EidolonRootclaw::Move Chosen = Distance > SweepRangeCm || (AttacksSinceLane % 2 != 0)
             ? Move::Thrust : Move::Sweep;
         if (Attack.Begin(Chosen, false, NextSweepSign))
         {
@@ -232,18 +232,18 @@ void AEidolonRootclaw::UpdatePose()
 }
 
 float AEidolonRootclaw::TakeDamage(float Amount, const FDamageEvent& Event,
-                                   AController* Instigator, AActor* Causer)
+                                   AController* DamageInstigator, AActor* Causer)
 {
     auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !Instigator
-        || Player->GetController() != Instigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
+    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !DamageInstigator
+        || Player->GetController() != DamageInstigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
     {
         return 0.0f;
     }
 
     const float Capped = FMath::Min(Amount, GetHealth());
     const float Applied = Super::TakeDamage(Capped * static_cast<float>(Attack.DamageMultiplier()),
-                                            Event, Instigator, Causer);
+                                            Event, DamageInstigator, Causer);
     Attack.ObserveHealth(GetHealth(), StartingHealth);
     return Applied;
 }

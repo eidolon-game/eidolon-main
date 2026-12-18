@@ -99,7 +99,7 @@ $packageName = 'Arena'
 if ($Campaign) {
     $packageName = 'Campaign-Prototype'
     $startupMap = '/Game/Eidolon/Maps/ValdrisPrologue'
-    $null = & (Join-Path $PSScriptRoot 'Test-CampaignCook.ps1') -ProjectRoot $root -ManifestPath $authoredManifestPath
+    $null = & (Join-Path $PSScriptRoot 'Test-CampaignCook.ps1') -ProjectRoot $root -ManifestPath $authoredManifestPath -FullRoute
     $launcher = 'Launch-Campaign-Prototype.bat'
     $launchCommand = "LaGola.exe $startupMap -EidolonAuthoredCampaign"
     if ($launchCommand -cnotin @(Get-Content -LiteralPath (Join-Path $windows $launcher) -Encoding ASCII)) {

@@ -17,7 +17,7 @@ public:
     void BeginPlay() override;
     void Tick(float DeltaSeconds) override;
     float TakeDamage(float Amount, const FDamageEvent& Event,
-                     AController* Instigator, AActor* Causer) override;
+                     AController* DamageInstigator, AActor* Causer) override;
 
     // World-space actor-center points, starting at the spawn anchor.
     bool SetPatrolRoute(const TArray<FVector>& Points);

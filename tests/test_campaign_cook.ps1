@@ -57,6 +57,27 @@ try {
     if ($preview.maps.Count -ne 22) { throw 'Wrong preview map count' }
     Write-Output 'PASS current 22-map preview'
     Assert-CampaignFixture 'extended manifest requires separate route support' $extended 'every authored'
+    $fullRoute = @($extended | ForEach-Object { $_ -replace 'FixtureStair','StairFloor' })
+    foreach ($entry in $fullRoute[22..223]) {
+        Set-Content -LiteralPath (Join-Path $maps ($entry.Split('/')[-1]+'.umap')) 'fixture'
+    }
+    @{ startup_map = $start; maps = $fullRoute } | ConvertTo-Json | Set-Content -LiteralPath $manifest
+    $complete = & $check -ProjectRoot $root -ManifestPath $manifest -FullRoute
+    if ($complete.maps.Count -ne 224) { throw 'Wrong route map count' }
+    Write-Output 'PASS full 224-map route'
+    $fullRoute[223] = $fullRoute[222]
+    @{ startup_map = $start; maps = $fullRoute } | ConvertTo-Json | Set-Content -LiteralPath $manifest
+    try {
+        $null = & $check -ProjectRoot $root -ManifestPath $manifest -FullRoute
+        throw 'Unexpected success with duplicate final room'
+    } catch {
+        if (!$_.Exception.Message.Contains('StairFloor100')) { throw }
+        Write-Output 'PASS duplicate final room rejected'
+    }
 } finally {
-    if (Test-Path -LiteralPath $root) { Remove-Item -LiteralPath $root -Recurse -Force }
+    $expectedRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar)
+    if ((Test-Path -LiteralPath $root) -and (Split-Path (Resolve-Path -LiteralPath $root).Path) -eq $expectedRoot -and
+        (Split-Path $root -Leaf) -match '^eidolon cook [0-9a-f-]{36}$') {
+        Remove-Item -LiteralPath $root -Recurse -Force
+    }
 }

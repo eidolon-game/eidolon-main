@@ -314,14 +314,14 @@ void AEidolonMineBorer::UpdatePose()
     }
 }
 
-float AEidolonMineBorer::TakeDamage(float Amount, const FDamageEvent& Event, AController* Instigator, AActor* Causer)
+float AEidolonMineBorer::TakeDamage(float Amount, const FDamageEvent& Event, AController* DamageInstigator, AActor* Causer)
 {
     const auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !Instigator
-        || Player->GetController() != Instigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
+    if (!HasAuthority() || !Player || Player->IsDefeated() || Causer != Player || !DamageInstigator
+        || Player->GetController() != DamageInstigator || !FMath::IsFinite(Amount) || Amount <= 0.0f)
         return 0.0f;
 
     const FVector Facing = (Player->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
     const double Front = FVector::DotProduct(Facing, GetActorForwardVector().GetSafeNormal2D());
-    return Super::TakeDamage(Amount * static_cast<float>(Attack.DamageMultiplier(Front)), Event, Instigator, Causer);
+    return Super::TakeDamage(Amount * static_cast<float>(Attack.DamageMultiplier(Front)), Event, DamageInstigator, Causer);
 }

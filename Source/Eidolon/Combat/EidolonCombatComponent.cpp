@@ -1,7 +1,7 @@
-#include "Combat/EidolonCombatComponent.h"
+#include "EidolonCombatComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
-#include "Combat/EidolonCombatProfiles.h"
+#include "EidolonCombatProfiles.h"
 
 using namespace EidolonCombat;
 UEidolonCombatComponent::UEidolonCombatComponent()

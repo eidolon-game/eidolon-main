@@ -58,7 +58,7 @@ bool AEidolonSuspendedTrunksGameMode::BindCompletionActors(UWorld& World)
 
 bool AEidolonSuspendedTrunksGameMode::IsRotationClear(const AStaticMeshActor& Deck) const
 {
-    const auto* Mesh = Deck.GetStaticMeshComponent()->GetStaticMesh();
+    const UStaticMesh* Mesh = Deck.GetStaticMeshComponent()->GetStaticMesh();
     if (!Mesh) return false;
 
     constexpr int32 Samples = 32;
@@ -122,8 +122,8 @@ void AEidolonSuspendedTrunksGameMode::SpawnOptionalThreats()
 
     FActorSpawnParameters Params;
     Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
-    const FName Tags[]{TEXT("abyss_017_stalker_west"), TEXT("abyss_017_stalker_east")};
-    for (const FName Tag : Tags)
+    const FName StalkerTags[]{TEXT("abyss_017_stalker_west"), TEXT("abyss_017_stalker_east")};
+    for (const FName Tag : StalkerTags)
     {
         if (const auto* Spawn = EidolonAbyss::FindTaggedActor<ATargetPoint>(*World, Tag))
         {

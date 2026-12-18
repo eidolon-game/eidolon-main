@@ -12,7 +12,7 @@ class EIDOLON_API AEidolonArenaEnemy : public AActor
 public:
     AEidolonArenaEnemy();
     virtual void Tick(float DeltaSeconds) override;
-    virtual float TakeDamage(float Amount, const FDamageEvent& Event, AController* Instigator, AActor* Causer) override;
+    virtual float TakeDamage(float Amount, const FDamageEvent& Event, AController* DamageInstigator, AActor* Causer) override;
     void Configure(FName Type, int32 Difficulty, bool bCreditObjective = true);
     float GetHealth() const { return Health; }
     FOnArenaEnemyDefeated OnEncounterDefeated;

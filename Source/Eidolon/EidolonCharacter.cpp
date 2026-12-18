@@ -302,7 +302,7 @@ void AEidolonCharacter::Tick(float DeltaSeconds)
     InvulnerableTime = FMath::Max(0.f, InvulnerableTime - DeltaSeconds);
     if (!IsDefeated() && !bBlocking) Stamina = FMath::Min(100.f, Stamina + 18.f * DeltaSeconds);
 }
-float AEidolonCharacter::TakeDamage(float Amount, const FDamageEvent& Event, AController* Instigator, AActor* Causer)
+float AEidolonCharacter::TakeDamage(float Amount, const FDamageEvent& Event, AController* DamageInstigator, AActor* Causer)
 {
     if (IsDefeated() || InvulnerableTime > 0.f || Amount <= 0.f) return 0.f;
     if (bBlocking && Stamina >= 12.f) { Stamina -= 12.f; Amount *= 0.25f; }

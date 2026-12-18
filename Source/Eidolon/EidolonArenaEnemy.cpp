@@ -69,7 +69,7 @@ void AEidolonArenaEnemy::Tick(float DeltaSeconds)
     }
 }
 
-float AEidolonArenaEnemy::TakeDamage(float Amount, const FDamageEvent& Event, AController* Instigator, AActor* Causer)
+float AEidolonArenaEnemy::TakeDamage(float Amount, const FDamageEvent& Event, AController* DamageInstigator, AActor* Causer)
 {
     if (Amount <= 0.f || Health <= 0.f) return 0.f;
     const float Applied = FMath::Min(Health, Amount);
