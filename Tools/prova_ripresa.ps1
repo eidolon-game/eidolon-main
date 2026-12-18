@@ -7,7 +7,16 @@ $env:TMP=$env:TEMP=$dir.FullName
 $editor= !$Eseguibile
 if ($editor) { $Eseguibile='D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe' }
 if (Get-Process UnrealEditor,UnrealEditor-Cmd,LaGola,LaGola-Win64-Development -ErrorAction SilentlyContinue) {throw 'Unreal attivo'}
-$slot=Join-Path $root 'Saved\SaveGames\LaGola_0.sav'
+$gameRoot=$root
+if (!$editor) {
+    $exeDir=Split-Path (Resolve-Path -LiteralPath $Eseguibile).Path
+    if ((Split-Path $exeDir -Leaf) -eq 'Win64') { $gameRoot=Split-Path (Split-Path $exeDir) }
+    else {
+        $gameRoot=Join-Path $exeDir 'LaGola'
+        $Eseguibile=Join-Path $gameRoot 'Binaries\Win64\LaGola.exe'
+    }
+}
+$slot=Join-Path $gameRoot 'Saved\SaveGames\LaGola_0.sav'
 $prima=if(Test-Path $slot){(Get-FileHash $slot).Hash}
 foreach ($passo in 1,2) {
     $log=Join-Path $dir.FullName "partita_$passo.log"
@@ -16,7 +25,7 @@ foreach ($passo in 1,2) {
         $parametri+=@(('"{0}\LaGola.uproject"' -f $root),'-game')
         $parametri+="-DisablePlugins=$(Get-Content "$PSScriptRoot\plugin_spenti.txt" -First 1)"
     }
-    $parametri+=@('-unattended','-nosplash','-nosound','-RenderOffscreen','-dx12','-novideo','-NoLiveCoding','-NoPythonPipInstall','-AssetGatherAll=false','-ResX=960','-ResY=540','-partita','-partitadio',"-partitainizio=$Piano","-partitapiani=$Piano","-partitasec=$Secondi","-provaripresa=$turno",('-abslog="{0}"' -f $log))
+    $parametri+=@('-unattended','-nosplash','-nosound','-RenderOffscreen','-dx12','-novideo','-NoLiveCoding','-NoPythonPipInstall','-AssetGatherAll=false','-ResX=960','-ResY=540','-partita','-partitadio',"-partitainizio=$Piano","-partitapiani=$Piano","-partitasec=$Secondi","-provaripresa=$turno",'-verificapiano','-ExecCmds="scalability 0,t.MaxFPS 30,r.Streaming.PoolSize 400"',('-abslog="{0}"' -f $log))
     if ($passo -eq 2) { $parametri+='-rileggipartita' }
     $proc=Start-Process -FilePath $Eseguibile -ArgumentList $parametri -WindowStyle Hidden -PassThru
     if (!$proc.WaitForExit(1200000)) {throw "Tempo scaduto, verificare PID $($proc.Id)"}
