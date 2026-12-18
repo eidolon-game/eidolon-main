@@ -1,0 +1,45 @@
+# STANZE DISEGNATE A MANO PER LA BOCCA (piani 91-100), 26 nov: legenda di sezioni_bocca.txt (d buio vivo, j giocattolo di Abel, F pellegrino pietrificato, X altare dello Xilaba, k lacrima di pietra); tutte 'area' con porte strette. Il gioco le legge insieme a sezioni_ e catalogo_ e le preferisce. Controllo: perl Tools/valida_stanze.pl Content_Raw/Dati/mano_bocca.txt
+
+@sezione il corridoio dei pellegrini fermi | area | Nd Sd | due file di pellegrini di sale fermi a meta passo, tutti girati verso il fondo; tra loro il buio parla con le loro voci
+#########..#########
+#########..#########
+######........######
+####..F......F..####
+###..d...jj...d..###
+##..F..........F..##
+##......d..d......##
+##..F..........F..##
+##..dd...kk...dd..##
+##..F..........F..##
+##.......M........##
+##..F....j.....F..##
+##..dd........dd..##
+##..F..........F..##
+##......X.....T...##
+###..F........F..###
+####............####
+######........######
+#########..#########
+#########..#########
+
+@sezione la cameretta dei giocattoli sparsi | area | Ed Od | giocattoli di legno sparsi per terra come se un bambino avesse appena smesso di giocare; due altari dello Xilaba guardano il centro. Abel e vicino
+####################
+####################
+####################
+#####..........#####
+####..j....d....####
+###..dd.......j..###
+###.j....ddd.....###
+##.....X....X.....##
+##..d..........j..##
+.......j..k.........
+.........M..........
+##..j..........d..##
+##.....X....X.....##
+###....ddd..j....###
+###..j....T...d..###
+####..d......j..####
+#####..........#####
+####################
+####################
+####################

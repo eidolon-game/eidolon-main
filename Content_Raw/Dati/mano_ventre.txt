@@ -1,0 +1,45 @@
+# STANZE DISEGNATE A MANO PER IL VENTRE (piani 81-90), 26 nov: legenda di sezioni_ventre.txt (~ acido, W dente, G getto di bile, r villi, n nodo nervoso); cupo, mai splatter; tutte 'area' con porte strette. Il gioco le legge insieme a sezioni_ e catalogo_ e le preferisce. Controllo: perl Tools/valida_stanze.pl Content_Raw/Dati/mano_ventre.txt
+
+@sezione il palato dei denti | area | Nd Ed Sd Od | una volta di carne scura sorretta da denti come colonne d avorio; al centro una pozza che fuma, e i nodi ai lati pulsano quando passi
+#########..#########
+#########..#########
+######........######
+####..r......r..####
+###..WW......WW..###
+##..W....rr....W..##
+##......~~~~......##
+##..r..~~~~~~..r..##
+##.....~~~~~~.....##
+.....n...~~...n.....
+....................
+##.......M........##
+##..W..........W..##
+##..WW..rrrr..WW..##
+##......G.....T...##
+###..r........r..###
+####............####
+######........######
+#########..#########
+#########..#########
+
+@sezione il budello del digiuno | area | Ed Od | un budello che si stringe e si allarga; i villi sfiorano le spalle, e dove la carne si chiude passa solo un filo d acido
+####################
+####################
+####################
+#####..........#####
+####..rr..rr....####
+###..rrrr..r.....###
+###....######....###
+##..r.########..r.##
+##.....######.....##
+.......n....n.......
+.........M..........
+##..rr..######.rr.##
+##.....##~~##.....##
+###..G..~~~~..T..###
+###..............###
+####..r......r..####
+#####..........#####
+####################
+####################
+####################

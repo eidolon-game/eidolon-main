@@ -1,0 +1,185 @@
+# SEZIONI DEL DUNGEON — LA BOCCA (piani 91-100). Stesso standard delle Cripte: 20x20, porte nelle caselle 8-11 dei lati.
+# Lo strato più profondo prima del finale: qui la Gola è la bocca di qualcosa che ha fame da sempre. Buio che parla, pellegrini di sale fermi a metà passo,
+# altari dello Xilabà, giocattoli di un bambino sparsi dove non dovrebbero essere (Abel è vicino). Si scende con l'argano dentro la bocca di carne.
+# Simboli in più per la Bocca (oltre a quelli delle Cripte):
+#   d  buio vivo (casella dove la luce non arriva: dentro, le voci di chi è caduto)    j  giocattolo di Abel (punto: ricordo, a volte una voce di bambino)
+#   F  pellegrino pietrificato (ostacolo, figura di sale ferma a metà passo)            X  altare dello Xilabà (ostacolo; pregarci costa Vuoto e dà un dono)
+#   k  lacrima di pietra (punto di raccolta: cristallo scuro che piange)
+# NB: qui "d" minuscola è il buio vivo, NON una porta (le porte stanno solo sul bordo, nelle caselle 8-11, e sono "." come in tutte le sezioni).
+# La fascia esterna (2 caselle) resta neutra: roccia nera, niente buio vivo sul bordo.
+
+@sezione l'ultima candela | accampamento | Nd Sd | una nicchia dove qualcuno ha lasciato una candela che non si consuma: l'ultimo posto sicuro prima del fondo, con i nomi dei Discensori incisi sulle pareti
+#########..#########
+#########..#########
+######..........####
+#####............###
+####..............##
+###......L........##
+###...............##
+###...,.......,...##
+###......E........##
+###...............##
+###.......T.......##
+###...............##
+###......R........##
+###...,.......,...##
+####..............##
+#####............###
+######..........####
+#########..#########
+#########..#########
+#########..#########
+
+@sezione il coro del buio | area | Nd Ed Sd Od | una grande sala di buio vivo a chiazze: dentro le chiazze si sentono le voci di chi è caduto, e qualcuna dice la verità su dove sono i branchi
+#########..#########
+#########..#########
+##dddd........dddd##
+##ddd..........ddd##
+##dd.....M......dd##
+##d..............d##
+##......dddd......##
+##.....dddddd.....##
+.......dd..dd.......
+.......d..K.d.......
+.......dd..dd.......
+##.....dddddd.....##
+##......dddd......##
+##d..............d##
+##dd.....M......dd##
+##ddd..........ddd##
+##dddd........dddd##
+##................##
+#########..#########
+#########..#########
+
+@sezione i pellegrini di sale | area | Nd Sd | una processione di Discensori trasformati in sale a metà passo, tutti rivolti verso il fondo: ci si muove tra loro, e uno di loro a volte si gira
+#########..#########
+#########..#########
+###..............###
+###..F...F...F...###
+###..............###
+###...F...F...F..###
+###..............###
+###..F...F...F...###
+###.......M......###
+###...F...F...F..###
+###.......k......###
+###..F...F...F...###
+###..............###
+###...F...T...F..###
+###..............###
+###..F...F...F...###
+###..............###
+###..............###
+#########..#########
+#########..#########
+
+@sezione la stanza dei giocattoli | area | Ed Od | una stanza scavata nella roccia piena di giocattoli di legno, una culla, un cavallino: tutto pulito, come se qualcuno ci giocasse ancora
+####################
+####################
+###..............###
+###..j......j....###
+###......,.......###
+###..............###
+###...j..A...j...###
+###..............###
+....j...........j...
+.........T..........
+....j...........j...
+###..............###
+###...j......j...###
+###......M.......###
+###..j......j....###
+###..............###
+###..............###
+####################
+####################
+####################
+
+@sezione il labbro della Bocca | affaccio | Nd Ed | il bordo della bocca: sotto, il fondo della Gola si apre e si chiude lentamente come una gola che deglutisce; da qui si vede la luce rossa del piano 101
+#########..#########
+#########..#########
+###..............###
+###...F......F...###
+###..............###
+###......L.......###
+###..............###
+###..............###
+###..............###
+###VVVVVV...........
+###VVVVVVVVV........
+###VVVVVVVVVVV......
+###VVVVVVVVVVVVV.###
+###VVVVVVVVVVVVVV###
+###VVVVVVVVVVVVVV###
+###VVVVVVVVVVVVVV###
+###VVVVVVVVVVVVVV###
+###VVVVVVVVVVVVVV###
+####################
+####################
+
+@sezione il tempio dello Xilabà | area | Nd Od Sd | gli altari dello Xilabà in cerchio: pregarci costa Vuoto e dà un dono, rifiutarli fa arrabbiare qualcosa che dorme sotto il pavimento
+#########..#########
+#########..#########
+###..............###
+###......XX......###
+###..X........X..###
+###..............###
+###.X....dd....X.###
+###.....dddd.....###
+........dddd.....###
+........dRdd.....###
+........dddd.....###
+###.....dddd.....###
+###.X....dd....X.###
+###..............###
+###..X...T....X..###
+###......XX......###
+###..............###
+###..............###
+#########..#########
+#########..#########
+
+@sezione le lacrime di pietra | area | Nd Ed Sd | una caverna dove la roccia piange cristalli scuri: chi li raccoglie sente il ricordo di chi li ha pianti, e i branchi difendono le lacrime più grandi
+#########..#########
+#########..#########
+###..............###
+###..k.......k...###
+###..............###
+###......k.......###
+###...k......M...###
+###..........k......
+###..k..............
+###.......k.........
+###...k.............
+###.........k....###
+###..M...........###
+###......k.......###
+###..k.......k...###
+###......T.......###
+###..............###
+###..............###
+#########..#########
+#########..#########
+
+@sezione la gola che deglutisce | uscita | Nd Od | l'uscita è la bocca di carne con l'argano: si scende dentro, verso il piano 101; davanti, l'ultimo branco della Gola e i pellegrini rivolti verso il buco
+#########..#########
+#########..#########
+###..............###
+###...F......F...###
+###..............###
+###....M....M....###
+###..............###
+###..FFF....FFF..###
+.....F........F..###
+.....F...L....F..###
+.....F........F..###
+###..F..dddd..F..###
+###..F..d..d..F..###
+###..FF.dUUd.FF..###
+###.....dddd.....###
+###..............###
+###..............###
+###..............###
+####################
+####################
