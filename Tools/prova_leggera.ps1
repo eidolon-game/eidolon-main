@@ -1,7 +1,8 @@
 # Avvia una prova di La Gola "leggera": priorita bassa, finestra piccola, qualita minima,
 # texture limitate; la chiude se la RAM libera scende sotto la soglia.
-param([string]$Modo = "-camminata", [int]$Timeout = 900, [double]$SogliaGB = 1.3, [string]$Log = "camminata_run.log", [string]$Qualita = "minima", [string]$RHI = "-d3d11", [string]$Extra = "", [string]$Cmds = "", [ValidateRange(1,20)][int]$FotoModello)
+param([string]$Modo = "-camminata", [int]$Timeout = 900, [double]$SogliaGB = 1.3, [string]$Log = "camminata_run.log", [string]$Qualita = "minima", [string]$RHI = "-d3d11", [string]$Extra = "", [string]$Cmds = "", [ValidateRange(1,20)][int]$FotoModello, [switch]$MemoriaRidotta)
 if ($Qualita -eq "gioco" -and $RHI -eq "-d3d11") { $RHI = "-dx12"; $Cmds = ",sg.GlobalIlluminationQuality 1,sg.ReflectionQuality 1,r.Lumen.Reflections.Allow 0" + $Cmds }   # (14 nov) la qualita di gioco e quella di GIOCA.bat: DX12 + Lumen Lite
+if ($MemoriaRidotta -and $Extra -notmatch '(?i)(^|\s)-GolaLeggera(\s|$)') { throw 'MemoriaRidotta richiede -GolaLeggera' }
 $root = Split-Path $PSScriptRoot
 if (Get-Process UnrealEditor,UnrealEditor-Cmd -ErrorAction SilentlyContinue) { throw "Unreal aperto" }
 $exe = "D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"
@@ -27,12 +28,15 @@ $a = '"' + $root + '\LaGola.uproject" /Game/LaGola/Maps/Gola -game -windowed ' +
 if ($Extra -match '(?i)(^|\s)-GolaLeggera(\s|$)') {
     . "$PSScriptRoot\profilo_ram.ps1"
     $a = $a -replace '(?i)-ExecCmds="[^"]*"',''
-    $a += ' ' + ((Get-GolaArgomentiRidotti) -join ' ') + ' -ExecCmds="' + (Get-GolaComandiRidotti) + '"'
+    $parametri = (Get-GolaArgomentiRidotti -MemoriaRidotta:$MemoriaRidotta) -join ' '
+    $comandi = Get-GolaComandiRidotti -MemoriaRidotta:$MemoriaRidotta
+    $a += ' ' + $parametri + ' -ExecCmds="' + $comandi + '"'
 }
 if (-not (Test-Path "$root\Content\LaGola\Maps\Gola.umap")) { throw "Mappa Gola assente" }
 $opzioni = @{}
 if ($Extra -match '(?i)-RenderOffscreen') { $opzioni.WindowStyle = 'Hidden' }
 $env:TEMP = $env:TMP = (New-Item -ItemType Directory -Force -Path "$root\Saved\Temp").FullName
+$avvioProva = Get-Date
 $p = Start-Process -FilePath $exe -ArgumentList $a -PassThru @opzioni -ErrorAction Stop
 Start-Sleep 3
 try { $p.PriorityClass = 'BelowNormal' } catch {}
@@ -62,5 +66,28 @@ if ($FotoModello) {
   if (!(Select-String -LiteralPath $registro -SimpleMatch '[FOTO] FINE' -Quiet)) { throw "Prova incompleta" }
   $atteso = if ($FotoModello -le 10) { 'QuarryTimberSet' } else { 'riftroot_tangle' }
   if (!(Select-String -LiteralPath $registro -Pattern "\[ZONA\].* / SM_$atteso " -Quiet)) { throw "Modello $atteso non rilevato dai raggi" }
+}
+if ($Modo -eq '-provaatelier' -and $p.ExitCode -eq 0) {
+  # Una chiusura regolare non basta se Unreal ha usato il materiale di riserva.
+  $registro = Get-Item -LiteralPath (Join-Path $root "Saved\Logs\$Log") -ErrorAction Stop
+  if ($registro.LastWriteTime -lt $avvioProva) { throw 'Registro del Portatore precedente alla prova' }
+  $verifiche = @(
+    '\[PROVA_ATELIER\] PASS profili=30 errori=0\b',
+    '\[PROVA_ATELIER\] arrivo=Soglia piano=0 OK\b',
+    '\[PROVA_ATELIER\] arrivo=Cripte piano=1 OK\b',
+    '\[ARREDO\] piano=1 bioma=1 richieste=([1-9]\d*) istanze=\1 mancanti=0\b'
+  )
+  $righe = Select-String -LiteralPath $registro.FullName -Pattern '\[PROVA_ATELIER\]|\[ARREDO\]|Sale_nero/|Failed to compile Material' -ErrorAction Stop | ForEach-Object Line
+  foreach ($condizione in $verifiche) {
+    if (!($righe -match $condizione)) { throw "Controllo Portatore mancante o fallito in $Log ($condizione)" }
+  }
+  if ($righe -match 'Sale_nero/.*(missing usage flag|Default Material will be used)|Failed to compile Material.*(Sale_nero|Protagonista)') {
+    throw "Controllare i materiali del Portatore e delle stele in $Log"
+  }
+  foreach ($indice in '00','05','10','15','20','25','27','30','31') {
+    $immagine = Get-Item -LiteralPath (Join-Path $root "Saved\Foto\atelier_$indice.png") -ErrorAction Stop
+    if ($immagine.LastWriteTime -lt $avvioProva -or !$immagine.Length) { throw "Scatto $indice mancante o precedente" }
+  }
+  'Portatore verificato. 30 profili, Soglia, piano 1 e 9 scatti nuovi.'
 }
 exit $p.ExitCode

@@ -15,7 +15,7 @@ const TArray<FCampo>& Scheda(int32 Pagina)
             { TEXT("Sesso"), TEXT("Base"), {TEXT("Femminile"), TEXT("Maschile"), TEXT("Neutra")} },
             { TEXT("Voce"), TEXT("Voce"), {TEXT("Grave"), TEXT("Media"), TEXT("Chiara"), TEXT("Acuta")} },
             { TEXT("Altezza"), TEXT("Statura"), {} },
-            { TEXT("Eta"), TEXT("Età"), {} },
+            { TEXT("Eta"), TEXT("Segni del tempo"), {} },
         },
         {   // Corpo
             { TEXT("Altezza"), TEXT("Statura"), {} },
@@ -58,7 +58,7 @@ const TArray<FCampo>& Scheda(int32 Pagina)
             { TEXT("Orecchie"), TEXT("Dimensione orecchie"), {} },
             { TEXT("Orecchie_Sporgenti"), TEXT("Apertura orecchie"), {} },
             { TEXT("PuntaElfica"), TEXT("Punta elfica"), {} },
-            { TEXT("Eta"), TEXT("Età"), {} },
+            { TEXT("Eta"), TEXT("Segni del tempo"), {} },
         },
         {   // Tratti
             { TEXT("Occhi_Grandi"), TEXT("Dimensione occhi"), {} },

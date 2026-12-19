@@ -126,6 +126,13 @@ static void GolaInputMode(APlayerController* PC, bool bMenu) {
 }
 void AGolaCharacter::EnterMenuCamera(int32 State) {
 	UIState = State; bCreatorOpen = (State == 2);
+    // Lo sfondo scuro porta l'esposizione automatica a schiarire troppo i volti.
+    // Alla chiusura del creatore tornano i valori del volume di Soglia o del piano.
+    if (Cam)
+    {
+        Cam->PostProcessSettings.bOverride_AutoExposureBias = bCreatorOpen;
+        if (bCreatorOpen) Cam->PostProcessSettings.AutoExposureBias = -3.25f;
+    }
 	// Posa della scheda originale di Grafica. Al rientro riprendono le animazioni.
 	if (GetMesh()) GetMesh()->SetForceRefPose(bCreatorOpen);
 	if (WeaponMesh) WeaponMesh->SetHiddenInGame(bCreatorOpen || bBodyHidden);
@@ -161,11 +168,11 @@ void AGolaCharacter::EnterCreatorStage(bool bEnter) {
 			auto Col = [&](AStaticMeshActor* A, FLinearColor C) { if (A && MB) { UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(MB, A); D->SetVectorParameterValue("Color", C); A->GetStaticMeshComponent()->SetMaterial(0, D); } };   // senza materiale si vedeva la scacchiera grigia di Unreal
 			Col(Mk(Cube, Stage + FVector(0, 0, -50), FVector(30, 30, 1)), FLinearColor(0.06f, 0.05f, 0.05f));                 // pavimento scuro
 			Col(Mk(Cyl, Stage + FVector(0, 0, -2), FVector(2.6f, 2.6f, 0.05f)), FLinearColor(0.07f, 0.062f, 0.058f));         // pedana di pietra scura (20 nov: niente più disco rosa)
-			Col(Mk(Cube, Stage + FVector(-230, 0, 400), FVector(1, 30, 10)), FLinearColor(0.04f, 0.035f, 0.045f));            // fondale dietro
+			Col(Mk(Cube, Stage + FVector(-490, 0, 400), FVector(1, 30, 10)), FLinearColor(0.04f, 0.035f, 0.045f));            // fondale dietro
 			auto Lt = [&](FVector L, float I, FLinearColor C) { APointLight* PL = GetWorld()->SpawnActor<APointLight>(L, FRotator::ZeroRotator); PL->PointLightComponent->SetCastShadows(false); PL->PointLightComponent->SetIntensityUnits(ELightUnits::Candelas); PL->PointLightComponent->SetIntensity(I); PL->PointLightComponent->SetLightColor(C); PL->PointLightComponent->SetAttenuationRadius(1500.f); StageActors.Add(PL); };
-			Lt(Stage + FVector(185, -115, 230), 235.f, FLinearColor(1.f, 0.88f, 0.76f));   // luce principale calda
-			Lt(Stage + FVector(145, 145, 145), 115.f, FLinearColor(0.6f, 0.7f, 1.f));      // riempimento freddo, più tenue
-			Lt(Stage + FVector(-120, 0, 220), 125.f, FLinearColor(1.f, 0.6f, 0.36f));     // controluce di brace: stacca la sagoma dal fondo
+			Lt(Stage + FVector(185, -115, 230), 118.f, FLinearColor(1.f, 0.88f, 0.76f));   // luce principale calda
+			Lt(Stage + FVector(145, 145, 145), 65.f, FLinearColor(0.6f, 0.7f, 1.f));      // riempimento freddo, più tenue
+			Lt(Stage + FVector(-120, 0, 220), 48.f, FLinearColor(1.f, 0.6f, 0.36f));     // controluce di brace: stacca la sagoma dal fondo
 		}
 		{ /* a ogni ingresso (e a ogni cambio d'aspetto) ricontrolla i colori della pedana: nelle foto dopo la prima tornava la scacchiera grigia */
 		  UMaterialInterface* MB2 = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/M_Gola.M_Gola"), nullptr, LOAD_NoWarn | LOAD_Quiet);
