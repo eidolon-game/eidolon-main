@@ -1,5 +1,5 @@
 # Richiede prima_discesa.ps1 -Prepara e i due lotti privati per il confronto.
-param([string]$Importa, [ValidateRange(60,3600)][int]$Timeout = 900)
+param([string]$Importa, [ValidateRange(60,3600)][int]$Timeout = 900, [switch]$Ridotta)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $engine = 'D:\UE_5.9\Engine\Binaries\Win64'
@@ -15,9 +15,23 @@ function Invoke-BraciTest([string]$Mode, [string]$Exe, [string[]]$Flags) {
     if ((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -lt 3200000) { throw 'RAM insufficiente' }
     $log = Join-Path $dir ("braci_{0}_{1:yyyyMMdd_HHmmss_fff}.log" -f $Mode,(Get-Date))
     $params = $common[0..0] + $Flags + $common[1..($common.Count-1)] + @('-abslog="{0}"' -f $log)
+    if ($Ridotta) {
+        $params = @($params | Where-Object { $_ -notmatch '^-(DisablePlugins|ExecCmds)' })
+        if ($Mode -eq 'import') {
+            $params += @('-NoEnginePlugins','-CoreLimit=3','-AsyncTextureCompilationMaxConcurrency=1',
+                '-AsyncStaticMeshCompilationMaxConcurrency=1',
+                '-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities,Cascade,HairStrands,EnhancedInput,ProceduralMeshComponent,InterchangeAssets,Interchange,InterchangeEditor,Niagara,ChaosSolverPlugin,ChaosCloth,AnimationData,ACLPlugin,ControlRig,IKRig,RigLogic,FullBodyIK')
+        } else {
+            . "$PSScriptRoot\profilo_ram.ps1"
+            $params = @($params | Where-Object { $_ -notmatch '^-(NoPythonPipInstall|NoLiveCoding|AssetGatherAll)' })
+            $params += Get-GolaArgomentiRidotti
+            $params += ('-ExecCmds="{0}"' -f (Get-GolaComandiRidotti))
+        }
+    }
     $start = Get-Date
     $p = Start-Process -FilePath "$engine\$Exe" -ArgumentList $params -WorkingDirectory $root -WindowStyle Hidden -PassThru
     Write-Host "PID $($p.Id) $log"
+    $null = $p.Handle
     $p.PriorityClass = 'BelowNormal'
     while (!$p.WaitForExit(5000)) {
         if (((Get-Date)-$start).TotalSeconds -gt $Timeout -or (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -lt 1350000) {
