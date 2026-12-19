@@ -1,4 +1,4 @@
-param([string]$Eseguibile, [ValidateRange(1,21)][int]$Piano=1, [int]$Secondi=45,[switch]$Ridotta)
+param([string]$Eseguibile, [ValidateRange(1,100)][int]$Piano=1, [int]$Secondi=45,[switch]$Ridotta)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 $turno=Get-Random -Minimum 10000000 -Maximum 2000000000
@@ -44,7 +44,7 @@ foreach ($passo in 1,2) {
     $righe=Get-Content $log
     if ($proc.ExitCode -ne 0 -or !($righe -match '\[PARTITA\] .*FINE: piano raggiunto') -or ($righe -match 'Fatal error:|Unhandled Exception|Assertion failed:')) {throw "Partita incompleta, vedere $log"}
     if ($passo -eq 1 -and !($righe -match "\[RIPRESA\] id=$turno scrittura")) {throw 'Scrittura non richiesta'}
-    if ($passo -eq 2 -and !($righe -match "\[RIPRESA\] id=$turno letto=1 .*verifica=1")) {throw 'Ripresa non verificata'}
+    if ($passo -eq 2 -and !($righe -match "\[RIPRESA\] id=$turno letto=1 .*profondo=\d+ checkpoint=\d+ verifica=1")) {throw 'Ripresa non verificata'}
     $righe -match '\[RIPRESA\]|\[PARTITA\] .*FINE:'
 }
 $dopo=if(Test-Path $slot){(Get-FileHash $slot).Hash}
