@@ -10,16 +10,64 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/Texture.h"
 
+// Solo sostituzioni compatibili. Il selciato e il terreno hanno gia' materiali locali dedicati.
+static UMaterialInterface* GcmRiservaLocale(UObject* Outer, const TCHAR* Id, float Scala, FLinearColor Tinta)
+{
+    static const TMap<FString, const TCHAR*> Superfici = {
+        {TEXT("old_planks_02"), TEXT("Legno_Marcio")},
+        {TEXT("weathered_peeling_timber"), TEXT("Legno_Marcio")},
+        {TEXT("medieval_wood"), TEXT("Legno_Case")},
+        {TEXT("raw_plank_wall"), TEXT("Legno_Case")},
+        {TEXT("roof_planks"), TEXT("Legno_Case")},
+        {TEXT("wood_shutter"), TEXT("Legno_Case")},
+        {TEXT("wooden_gate"), TEXT("Legno_Case")},
+        {TEXT("old_stone_wall"), TEXT("Pietra_Soglia")},
+        {TEXT("stacked_stone_wall"), TEXT("Pietra_Soglia")},
+        {TEXT("mossy_stone_wall"), TEXT("Pietra_Soglia")},
+        {TEXT("castle_wall_slates"), TEXT("Pietra_Soglia")},
+        {TEXT("medieval_blocks_05"), TEXT("Pietra_Soglia")},
+        {TEXT("rock_wall_10"), TEXT("Roccia_Bagnata")},
+        {TEXT("rock_wall_13"), TEXT("Roccia_Bagnata")},
+        {TEXT("ferro_battuto"), TEXT("Ferro_Battuto")}
+    };
+    const TCHAR* const* Nome = Superfici.Find(Id);
+    if (!Nome || Scala <= 0.f) return nullptr;
+
+    static TWeakObjectPtr<UMaterial> Base;
+    if (!Base.IsValid()) Base = LoadObject<UMaterial>(nullptr,
+        TEXT("/Game/LaGola/Materials/M_GolaTriplanar2.M_GolaTriplanar2"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+    if (!Base.IsValid() || !Base->GetUsageByFlag(MATUSAGE_InstancedStaticMeshes)) return nullptr;
+
+    // Il master locale usa tre texture distinte e ripetizioni per metro (Scala e' in cm).
+    auto Carica = [Nome](const TCHAR* Suffisso) {
+        const FString Percorso = FString::Printf(TEXT("/Game/LaGola/Textures/T_%s_%s.T_%s_%s"),
+            *Nome, Suffisso, *Nome, Suffisso);
+        return LoadObject<UTexture>(nullptr, *Percorso, nullptr, LOAD_NoWarn | LOAD_Quiet);
+    };
+    UTexture* Colore = Carica(TEXT("D"));
+    UTexture* Normale = Carica(TEXT("N"));
+    UTexture* Rugosita = Carica(TEXT("R"));
+    if (!Colore || !Normale || !Rugosita) return nullptr;
+    UMaterialInstanceDynamic* Locale = UMaterialInstanceDynamic::Create(Base.Get(), Outer);
+    if (!Locale) return nullptr;
+    Locale->SetTextureParameterValue(TEXT("Albedo"), Colore);
+    Locale->SetTextureParameterValue(TEXT("Normal"), Normale);
+    Locale->SetTextureParameterValue(TEXT("Rough"), Rugosita);
+    Locale->SetScalarParameterValue(TEXT("Tiling"), 100.f / Scala);
+    Locale->SetVectorParameterValue(TEXT("Tint"), Tinta);
+    return Locale;
+}
+
 UMaterialInterface* GcmPBR(UObject* Outer, const TCHAR* Id, float Scala, FLinearColor Tinta)   /* usata anche dai piani (GolaGameMode) */
 {
 	static UMaterialInterface* MP = nullptr; static bool bT = false; static TMap<FString, TArray<UTexture*>> Px;
 	if (!bT) { bT = true; MP = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/Tex/M_Gola_PBR.M_Gola_PBR"), nullptr, LOAD_NoWarn | LOAD_Quiet); if (MP) MP->AddToRoot(); }
-	if (!MP) return nullptr;
+	if (!MP) return GcmRiservaLocale(Outer, Id, Scala, Tinta);
 	TArray<UTexture*>* S = Px.Find(Id);
 	if (!S) { TArray<UTexture*> V; for (const TCHAR* Sf : { TEXT("_C"), TEXT("_N"), TEXT("_ARM") }) { const FString Nm = FString::Printf(TEXT("T_PH2_%s%s"), Id, Sf);
 			UTexture* T = LoadObject<UTexture>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Tex/PH2/%s.%s"), *Nm, *Nm), nullptr, LOAD_NoWarn | LOAD_Quiet); if (T) T->AddToRoot(); V.Add(T); }
 		S = &Px.Add(Id, V); }
-	if (!(*S)[0] || !(*S)[1] || !(*S)[2]) { UE_LOG(LogTemp, Warning, TEXT("[Gola] GcmPBR: texture mancanti per %s"), Id); return nullptr; }
+	if (!(*S)[0] || !(*S)[1] || !(*S)[2]) return GcmRiservaLocale(Outer, Id, Scala, Tinta);
 	UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(MP, Outer);
 	D->SetTextureParameterValue("Tex", (*S)[0]); D->SetTextureParameterValue("Nor", (*S)[1]); D->SetTextureParameterValue("Arm", (*S)[2]);
 	D->SetScalarParameterValue("Scala", Scala); D->SetVectorParameterValue("Color", Tinta * 0.5f);   /* (14 nov) M_Gola_PBR moltiplica per 2: 0,5 = neutro. Prima tutto schiarito fino al doppio (suolo verde-lime, case slavate) */
@@ -51,7 +99,8 @@ void GolaCittaMateriali(TArray<AActor*>& FloorActors, UObject* Outer)
 		{ { TEXT("tegol"), TEXT("tetto"), TEXT("roof"), TEXT("coppi"), TEXT("tile") }, TEXT("clay_roof_tiles_02"), 260.f, FLinearColor(0.8f, 0.72f, 0.66f) },
 		{ { TEXT("paglia"), TEXT("thatch"), TEXT("fieno") }, TEXT("thatch_roof_angled"), 300.f, FLinearColor::White },
 		{ { TEXT("intonac"), TEXT("plaster"), TEXT("muro"), TEXT("wall"), TEXT("bianco"), TEXT("white"), TEXT("calce") }, TEXT("worn_mossy_plasterwall"), 340.f, FLinearColor(0.78f, 0.74f, 0.68f) },
-		{ { TEXT("legn"), TEXT("wood"), TEXT("trave"), TEXT("plank"), TEXT("asse"), TEXT("timber"), TEXT("porta"), TEXT("door") }, TEXT("weathered_peeling_timber"), 180.f, FLinearColor(0.7f, 0.62f, 0.55f) },
+		{ { TEXT("slot:m_soglia_ferro"), TEXT("slot:m_argano_ferro") }, TEXT("ferro_battuto"), 90.f, FLinearColor::White },
+        { { TEXT("legn"), TEXT("wood"), TEXT("trave"), TEXT("plank"), TEXT("asse"), TEXT("timber"), TEXT("porta"), TEXT("door") }, TEXT("weathered_peeling_timber"), 180.f, FLinearColor(0.7f, 0.62f, 0.55f) },
 		{ { TEXT("pietr"), TEXT("stone"), TEXT("sasso"), TEXT("roccia"), TEXT("base"), TEXT("zoccolo") }, TEXT("old_stone_wall"), 260.f, FLinearColor::White },
 		{ { TEXT("marmo"), TEXT("marble") }, TEXT("medieval_blocks_05"), 300.f, FLinearColor(0.85f, 0.83f, 0.8f) },   /* il tempio: pietra squadrata vecchia, non marmo bianco liscio */
 		{ { TEXT("coccio"), TEXT("terracott") }, TEXT("terracotta_floor_tiles"), 200.f, FLinearColor::White },
@@ -61,8 +110,12 @@ void GolaCittaMateriali(TArray<AActor*>& FloorActors, UObject* Outer)
 		TArray<UStaticMeshComponent*> Cs; A->GetComponents(Cs);
 		for (UStaticMeshComponent* C : Cs) { const UStaticMesh* SM = C->GetStaticMesh(); if (!SM) continue;
 			if (A->ActorHasTag(TEXT("GolaEsternoCenere"))) continue;
-			const FString Mn = SM->GetName(); if (!Mn.StartsWith(TEXT("SM_Soglia")) && !Mn.StartsWith(TEXT("SM_Borgo")) && !Mn.Contains(TEXT("Casa"))) continue;   // solo i modelli del vecchio kit della città
-			for (int32 i = 0; i < C->GetNumMaterials(); i++) { UMaterialInterface* M = C->GetMaterial(i); if (!M) continue; const FString N = M->GetName().ToLower();
+			const FString Mn = SM->GetName(); if (!Mn.StartsWith(TEXT("SM_Soglia")) && !Mn.StartsWith(TEXT("SM_Borgo")) && !Mn.Contains(TEXT("Casa")) && Mn != TEXT("SM_Argano_Marcio")) continue;   // solo i modelli del vecchio kit della città
+			for (int32 i = 0; i < C->GetNumMaterials(); i++) { UMaterialInterface* M = C->GetMaterial(i); if (!M) continue; FString N = M->GetName().ToLower();
+                // Carro e argano conservano il nome dello slot anche quando il materiale e' WorldGrid.
+                if (N.Contains(TEXT("worldgrid")) && SM->GetStaticMaterials().IsValidIndex(i))
+                    N = FString(TEXT("slot:")) + SM->GetStaticMaterials()[i].MaterialSlotName.ToString().ToLower();
+                else if (Mn == TEXT("SM_Argano_Marcio")) continue;
 				if (N.StartsWith(TEXT("materialinstancedynamic"))) continue;   // già sostituito / colorato dal codice
 				if (Mn.Contains(TEXT("Torre")) || Mn.Contains(TEXT("Chiesa")) || Mn.Contains(TEXT("Castell")) || Mn.Contains(TEXT("Mura"))) {   /* (22 nov) torri, chiesa, castello: pietra squadrata scura e ardesia (con l intonaco chiaro sembravano di plastica accanto alle case vere) */
 					const bool bTetto = N.Contains(TEXT("tett")) || N.Contains(TEXT("roof")) || N.Contains(TEXT("tegol")) || N.Contains(TEXT("coppi")) || N.Contains(TEXT("tile")); const bool bMuro = !bTetto && (N.Contains(TEXT("intonac")) || N.Contains(TEXT("plaster")) || N.Contains(TEXT("muro")) || N.Contains(TEXT("wall")) || N.Contains(TEXT("pietr")) || N.Contains(TEXT("stone")) || N.Contains(TEXT("marmo")) || N.Contains(TEXT("bianco")) || N.Contains(TEXT("calce")));

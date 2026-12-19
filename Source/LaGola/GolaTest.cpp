@@ -18,6 +18,7 @@
 #include "Animation/AnimSingleNodeInstance.h"
 #include "GolaFoe.h"
 #include "GolaChest.h"
+#include "GolaPassoGriglia.h"
 #include "Components/CapsuleComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputAction.h"
@@ -1643,33 +1644,128 @@ void AGolaCharacter::PartitaTick(float Dt) {
 			Tappe.Add({ TEXT("orlo della Gola (dalla Gilda)"), GM->GolaVoragine + FVector(0, -(GM->GolaRaggio + 350.f), 0) });
 			for (const TCHAR* Kc : { TEXT("piacere"), TEXT("emporio"), TEXT("porta_0"), TEXT("castello") }) if (const FVector* Dv = GM->CityDoors.Find(Kc)) Tappe.Add({ Kc, *Dv });
 			Tappe.Add({ TEXT("di nuovo in piazza (falò)"), FVector(0, -750, 0) });
+            // Tre raggi ad altezza del busto verificano i due raccordi e il passaggio centrale.
+            extern FVector GolaMoloGabbia();
+            const double MzQuotaMolo = GolaMoloGabbia().Z - 7.0;
+            int32 MzRaccordi = 0;
+            bool MzLibero = false;
+            for (int32 MzX : {-340, 0, 340})
+            {
+                FHitResult MzHit;
+                FCollisionQueryParams MzParam;
+                MzParam.AddIgnoredActor(this);
+                const bool MzBlocco = GetWorld()->LineTraceSingleByChannel(MzHit,
+                    FVector(MzX, 4500, MzQuotaMolo), FVector(MzX, 4610, MzQuotaMolo), ECC_Pawn, MzParam);
+                if (MzX == 0) MzLibero = !MzBlocco;
+                else if (MzBlocco && FMath::Abs(MzHit.ImpactPoint.Y - 4555.0) < 14.0) ++MzRaccordi;
+            }
+            UE_LOG(LogTemp, Display, TEXT("[GOLA_MOLO] lati=%d centro=%d"), MzRaccordi, MzLibero ? 1 : 0);
 			Leg = 0; CNote(FString::Printf(TEXT("%d tappe, parto da (%.0f,%.0f)"), Tappe.Num(), GetActorLocation().X, GetActorLocation().Y)); }
 		if (GM->InDialogue()) { GM->Choose(0); return; }
-		if (Leg >= Tappe.Num() || PartitaT > 1000.f) { CNote(FString::Printf(TEXT("FINE: tappe raggiunte fino alla %d su %d, blocchi %d"), FMath::Min(Leg, Tappe.Num()), Tappe.Num(), CBlocchi)); PartitaT = -1.f; PC->ConsoleCommand(TEXT("quit")); return; }
-{ static float CVidT = 0.f; static int32 CVidN = 0; static const bool bNoVid = FParse::Param(FCommandLine::Get(), TEXT("novideo")); if (!bNoVid && (CVidT -= Dt) <= 0.f && CVidN < 20000) {   /* -novideo: misura degli fps pulita */ CVidT = 1.0f; { extern int32 GOssFotoFrame; GOssFotoFrame = (int32)GFrameCounter; } FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Video") / TEXT("camminata") / FString::Printf(TEXT("f%05d_tappa%d.png"), CVidN++, Leg), true, false); } }   /* video della camminata: un fotogramma al secondo */
+        // Una prova a tempo si distingue dal completamento dell'itinerario.
+        static const bool MzNoScatti = FParse::Param(FCommandLine::Get(), TEXT("senzafoto"));
+        static const float MzLimite = []() {
+            float MzSecondi = 1000.f;
+            FParse::Value(FCommandLine::Get(), TEXT("camminatasec="), MzSecondi);
+            return FMath::Clamp(MzSecondi, 30.f, 1000.f);
+        }();
+        static TArray<float> MzTempiMs;
+        static double MzPrecedente = 0.0;
+        if (MzNoScatti)
+        {
+            const double MzAdesso = FPlatformTime::Seconds();
+            if (MzPrecedente > 0.0) MzTempiMs.Add(float((MzAdesso - MzPrecedente) * 1000.0));
+            MzPrecedente = MzAdesso;
+        }
+        if (Leg >= Tappe.Num() || PartitaT > MzLimite)
+        {
+            if (MzTempiMs.Num())
+            {
+                MzTempiMs.Sort();
+                double MzTotaleMs = 0.0;
+                int32 MzLenti = 0;
+                for (const float MzMs : MzTempiMs)
+                {
+                    MzTotaleMs += MzMs;
+                    if (MzMs > 50.f) ++MzLenti;
+                }
+                const int32 MzN = MzTempiMs.Num();
+                UE_LOG(LogTemp, Display, TEXT("[GOLA_MISURA] frame=%d durata=%.1fs fps=%.2f p50=%.2fms p95=%.2fms p99=%.2fms oltre50=%d"),
+                    MzN, MzTotaleMs / 1000.0, 1000.0 * MzN / FMath::Max(MzTotaleMs, 1.0),
+                    MzTempiMs[(MzN-1)/2], MzTempiMs[(MzN-1)*95/100], MzTempiMs[(MzN-1)*99/100], MzLenti);
+            }
+            if (Leg < Tappe.Num()) CNote(TEXT("Limite di tempo raggiunto, percorso parziale"));
+            CNote(FString::Printf(TEXT("FINE: tappe raggiunte fino alla %d su %d, blocchi %d"), FMath::Min(Leg, Tappe.Num()), Tappe.Num(), CBlocchi));
+            PartitaT = -1.f;
+            PC->ConsoleCommand(TEXT("quit"));
+            return;
+        }
+{ static float CVidT = 0.f; static int32 CVidN = 0; static const bool bNoVid = FParse::Param(FCommandLine::Get(), TEXT("novideo")); if (!MzNoScatti && !bNoVid && (CVidT -= Dt) <= 0.f && CVidN < 20000) {   /* -novideo: misura degli fps pulita */ CVidT = 1.0f; { extern int32 GOssFotoFrame; GOssFotoFrame = (int32)GFrameCounter; } FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Video") / TEXT("camminata") / FString::Printf(TEXT("f%05d_tappa%d.png"), CVidN++, Leg), true, false); } }   /* video della camminata: un fotogramma al secondo */
 		const FVector CGoal = Tappe[Leg].Dove; const float CDist = FVector::Dist2D(CGoal, GetActorLocation()); LegT += Dt;
-		auto Foto = [&](const FString& Pre) { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / FString::Printf(TEXT("camminata_%02d_%s.png"), CShot++, *Pre), true, false); };
+		auto Foto = [&](const FString& Pre) { if (MzNoScatti) return; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / FString::Printf(TEXT("camminata_%02d_%s.png"), CShot++, *Pre), true, false); };
 		if (CDist < 280.f) { CNote(FString::Printf(TEXT("ARRIVATO a %s in %.0f s"), *Tappe[Leg].Nome, LegT)); Foto(TEXT("arrivo")); Leg++; LegT = 0.f; CPathT = 0.f; return; }
 		if (LegT > 150.f) { CNote(FString::Printf(TEXT("NON ARRIVO a %s: dopo 150 s sono a (%.0f,%.0f), mancano %.0f m"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, CDist / 100.f)); Foto(TEXT("non_arrivo")); Leg++; LegT = 0.f; return; }
 		if ((CPosT -= Dt) <= 0.f) { CPosT = 10.f; CNote(FString::Printf(TEXT("  verso %s: sono a (%.0f,%.0f), mancano %.0f m"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, CDist / 100.f)); }
 		CPathT -= Dt;
 		if (CPathT <= 0.f || FVector::Dist2D(CWp, GetActorLocation()) < 90.f) { CPathT = 0.5f; CWp = CGoal;
 			if (UNavigationSystemV1* CNav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld())) if (UNavigationPath* CPth = CNav->FindPathToLocationSynchronously(GetWorld(), GetActorLocation(), CGoal)) if (CPth->PathPoints.Num() > 1) {
-				CWp = CPth->PathPoints[1]; static int32 AvvisoParz = -1; if (CPth->IsPartial() && AvvisoParz != Leg) { AvvisoParz = Leg; CNote(FString::Printf(TEXT("percorso PARZIALE verso %s (il navmesh non ci arriva)"), *Tappe[Leg].Nome)); } } }
+				CWp = CPth->PathPoints[1]; static int32 AvvisoParz = -1; if (CPth->IsPartial() && AvvisoParz != Leg) { AvvisoParz = Leg; CNote(FString::Printf(TEXT("percorso PARZIALE verso %s (il navmesh non ci arriva)"), *Tappe[Leg].Nome)); } }
+            // Se il tragitto diretto attraversa la Gola, segui la sponda più vicina.
+            // La tappa sul molo e i percorsi interni alla piazza rimangono accessibili.
+            const FVector MzDa = GetActorLocation() - GM->GolaVoragine;
+            const FVector MzA = CWp - GM->GolaVoragine;
+            const FVector MzDelta = MzA - MzDa;
+            const double MzRaggio = GM->GolaRaggio + 240.0;
+            if (MzA.SizeSquared2D() > MzRaggio * MzRaggio && MzDelta.SizeSquared2D() > 1.0)
+            {
+                const double MzT = FMath::Clamp(-(MzDa.X * MzDelta.X + MzDa.Y * MzDelta.Y) / MzDelta.SizeSquared2D(), 0.0, 1.0);
+                if (MzT > 0.0 && (MzDa + MzT * MzDelta).SizeSquared2D() < MzRaggio * MzRaggio)
+                {
+                    const double MzSegno = (MzDa.X * MzA.Y - MzDa.Y * MzA.X) >= 0.0 ? 1.0 : -1.0;
+                    CWp = GM->GolaVoragine + MzDa.GetSafeNormal2D().RotateAngleAxis(18.0 * MzSegno, FVector::UpVector) * (MzRaggio + 900.0);
+                }
+            }
+        }
 		{ /* (20 nov) come un umano: ogni ~9 s si ferma e si guarda intorno (le sparizioni si vedono girando la camera); arrivando alla Gola la guarda ad altezza d occhi */
 		  static float CGuardaT = 6.f, CGiroT = 0.f; static float CGiroYaw = 0.f; static bool bFotoGola = false;
 		  if (CGiroT > 0.f) { CGiroT -= Dt; const float Fz = 1.f - CGiroT / 2.6f; PC->SetControlRotation(FRotator(-6.f, CGiroYaw + FMath::Sin(Fz * 2.f * PI) * 80.f, 0.f)); CLast = GetActorLocation(); CStuckT = 0.f; return; }
 		  if ((CGuardaT -= Dt) <= 0.f) { CGuardaT = FMath::FRandRange(7.f, 11.f); CGiroT = 2.6f; CGiroYaw = (CWp - GetActorLocation()).Rotation().Yaw; return; }
-		  if (!bFotoGola && Tappe[Leg].Nome.StartsWith(TEXT("orlo della Gola")) && CDist < 3200.f) { bFotoGola = true; PC->SetControlRotation(FRotator(-4.f, (GM->GolaVoragine - GetActorLocation()).Rotation().Yaw, 0.f)); { extern int32 GOssFotoFrame; GOssFotoFrame = (int32)GFrameCounter; } Foto(TEXT("verso_la_gola")); CNote(TEXT("foto: la Gola vista arrivando a piedi")); return; } }
+		  if (!MzNoScatti && !bFotoGola && Tappe[Leg].Nome.StartsWith(TEXT("orlo della Gola")) && CDist < 3200.f) { bFotoGola = true; PC->SetControlRotation(FRotator(-4.f, (GM->GolaVoragine - GetActorLocation()).Rotation().Yaw, 0.f)); { extern int32 GOssFotoFrame; GOssFotoFrame = (int32)GFrameCounter; } Foto(TEXT("verso_la_gola")); CNote(TEXT("foto: la Gola vista arrivando a piedi")); return; } }
 		const FVector CSteer = CWp - GetActorLocation(); PC->SetControlRotation(FRotator(-6.f, CSteer.Rotation().Yaw, 0.f));
 		static float CDetT = 0.f; static int32 CDetSide = 1, CDetN = 0; static FVector CFotoPos = FVector(1e9f);   /* aggira gli ostacoli come farebbe un umano: di lato, poi avanti */
-		if (CDetT > 0.f) { CDetT -= Dt; Inj(IA_Move, FVector((float)CDetSide, 0.25f, 0)); } else Inj(IA_Move, FVector(0, 1, 0));
-		if (FVector::Dist2D(CLast, GetActorLocation()) < 12.f && CDetT <= 0.f) { if ((CStuckT += Dt) > 1.2f) { CStuckT = 0.f; CDetN++; CDetSide = (CDetN % 2) ? 1 : -1; CDetT = 1.2f + 0.6f * FMath::Min(CDetN, 6);   /* ostacolo: aggiro, alternando i lati e allargando */
+        static float MzIndietro = 0.f;
+        static double MzDirezione = 0.0;
+        static FVector MzOstacolo = FVector::ZeroVector;
+        if (CDetT > 0.f)
+        {
+            // Evita di premere contro uno spigolo durante tutto l'aggiramento.
+            // La direzione rimane fissa anche se il percorso viene ricalcolato.
+            PC->SetControlRotation(FRotator(-6.f, MzDirezione, 0.f));
+            CDetT -= Dt;
+            if (MzIndietro > 0.f)
+            {
+                MzIndietro -= Dt;
+                Inj(IA_Move, FVector(0, -1, 0));
+            }
+            else Inj(IA_Move, FVector((float)CDetSide, 0, 0));
+            if (CDetT <= 0.f) CPathT = 0.f;
+        }
+        else Inj(IA_Move, FVector(0, 1, 0));
+		if (FVector::Dist2D(CLast, GetActorLocation()) < 12.f && CDetT <= 0.f) { if ((CStuckT += Dt) > 1.2f) { CStuckT = 0.f; if (FVector::Dist2D(MzOstacolo, GetActorLocation()) > 600.f) CDetN = 0;
+            MzOstacolo = GetActorLocation();
+            ++CDetN;
+            MzDirezione = CSteer.Rotation().Yaw;
+            MzIndietro = 0.48f + 0.13f * CDetN;
+            const FVector MzEsterno = (MzOstacolo - GM->GolaVoragine).GetSafeNormal2D();
+            const FVector MzDestra = FVector::CrossProduct(FVector::UpVector, CSteer.GetSafeNormal2D());
+            const int32 MzPrima = FVector::DotProduct(MzEsterno, MzDestra) >= 0.0 ? 1 : -1;
+            CDetSide = (CDetN % 2) ? MzPrima : -MzPrima;
+            CDetT = MzIndietro + 1.1f + 0.45f * CDetN;   /* ostacolo: aggiro, alternando i lati e allargando */
 			if (CDetN >= 6) { CBlocchi++; CNote(FString::Printf(TEXT("BLOCCATO DAVVERO verso %s a (%.0f,%.0f,%.0f): %d tentativi di aggirare"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, GetActorLocation().Z, CDetN));
 				if (FVector::Dist2D(CFotoPos, GetActorLocation()) > 300.f) { CFotoPos = GetActorLocation(); Foto(TEXT("bloccato")); } CDetN = 0; }
 			else if (CDetN == 1) { FString MzCosa = TEXT("?"); { FHitResult MzH; FCollisionQueryParams MzQ; MzQ.AddIgnoredActor(this); const FVector MzS = GetActorLocation(); const FVector MzE = MzS + (CWp - MzS).GetSafeNormal2D() * 250.f; if (GetWorld()->LineTraceSingleByChannel(MzH, MzS, MzE, ECC_Pawn, MzQ) && MzH.GetComponent()) { const UStaticMeshComponent* MzSm = Cast<UStaticMeshComponent>(MzH.GetComponent()); MzCosa = FString::Printf(TEXT("%s / %s / %s a %.0f cm"), *GetNameSafe(MzH.GetActor()), *MzH.GetComponent()->GetName(), MzSm && MzSm->GetStaticMesh() ? *MzSm->GetStaticMesh()->GetName() : TEXT("-"), MzH.Distance); } }   /* (20 nov) cosa blocca il passo */
 				CNote(FString::Printf(TEXT("ostacolo verso %s a (%.0f,%.0f): lo aggiro — davanti: %s"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, *MzCosa)); } } }
-		else if (FVector::Dist2D(CLast, GetActorLocation()) >= 12.f) { CStuckT = 0.f; if (CDetT <= 0.f && FVector::Dist2D(CFotoPos, GetActorLocation()) > 600.f) CDetN = FMath::Max(0, CDetN - 1); }
+		else if (FVector::Dist2D(CLast, GetActorLocation()) >= 12.f) { CStuckT = 0.f; if (CDetT <= 0.f && FVector::Dist2D(MzOstacolo, GetActorLocation()) > 1000.f) CDetN = 0; }
 		CLast = GetActorLocation(); return; }
 	// -partitasec=1200 -partitapiani=30: partite lunghe per stanare i crash (8 nov: tre crash trovati così)
 	// -partitainizio=21 -partitadio: si parte da un piano profondo, invulnerabili, e ogni 75 s si scende comunque: si attraversano i biomi in cerca di crash
@@ -1742,7 +1838,14 @@ void AGolaCharacter::PartitaTick(float Dt) {
 			if (GM->Walk(S) && GM->Walk(G)) { TArray<int32> Prev; Prev.Init(-1, N * N); TArray<int32> Q; const int32 Si = S.Y * N + S.X, Gi = G.Y * N + G.X; Q.Add(Si); Prev[Si] = Si; int32 Hq = 0;
 				while (Hq < Q.Num()) { const int32 C = Q[Hq++]; if (C == Gi) break; const int32 X = C % N, Y = C / N; const int32 Dx[4] = { 1, -1, 0, 0 }, Dy[4] = { 0, 0, 1, -1 };
 					for (int32 k = 0; k < 4; k++) { const int32 Nx = X + Dx[k], Ny = Y + Dy[k]; if (Nx < 0 || Ny < 0 || Nx >= N || Ny >= N) continue; const int32 Ni = Ny * N + Nx; if (Prev[Ni] >= 0 || !GM->Walk(FIntPoint(Nx, Ny))) continue; Prev[Ni] = C; Q.Add(Ni); } }
-				if (Prev[Gi] >= 0) { TArray<int32> Pt; for (int32 C = Gi; C != Si; C = Prev[C]) Pt.Add(C); if (Pt.Num()) { const int32 C = Pt[FMath::Max(0, Pt.Num() - 3)]; Wp = FVector((C % N - N / 2) * GM->Tile, (C / N - N / 2) * GM->Tile, GetActorLocation().Z); PathInfo += TEXT(" → griglia"); } } } }
+                const int32 MzIndice = GolaPassoGriglia(Prev.GetData(), Prev.Num(), Si, Gi);
+                if (MzIndice >= 0)
+                {
+                    Wp = FVector((MzIndice % N - N / 2) * GM->Tile, (MzIndice / N - N / 2) * GM->Tile, GetActorLocation().Z);
+                    PathInfo += TEXT(" → griglia");
+                }
+            }
+        }
 	const FVector Steer = (Dist < 300.f ? Goal : Wp) - GetActorLocation();
 	PC->SetControlRotation(FRotator(-12.f, Steer.Rotation().Yaw, 0.f));
 	bool bQaMovimentoRichiesto = false;

@@ -608,7 +608,11 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 	  const float MzDist = FMath::Sqrt(D2p);
 	  const float WantSveglio = (bBoss || bMini) ? 0.f : MzDist > 8000.f ? 0.25f : MzDist > 4500.f ? 0.1f : MzDist > 2000.f ? 0.05f : 0.f;
 	  const float Want = FMath::Max(Liv == 2 ? 0.5f : Liv == 1 ? 0.15f : 0.f, WantSveglio);
-	  if (!FMath::IsNearlyEqual(GetActorTickInterval(), Want)) { SetActorTickInterval(Want); if (GetCharacterMovement()) GetCharacterMovement()->SetComponentTickInterval(Want);
+	  if (!FMath::IsNearlyEqual(GetActorTickInterval(), Want)) { SetActorTickInterval(Want);
+        // Il movimento ha 8 passi da 50 ms. Lascia margine per i frame lunghi
+        // senza aumentare la frequenza di logica, scheletro e navigazione.
+        if (UCharacterMovementComponent* MzMovimento = GetCharacterMovement())
+            MzMovimento->SetComponentTickInterval(FMath::Min(Want, 0.30f));
 		if (GetMesh()) GetMesh()->SetComponentTickInterval(Want);
 		if (AAIController* MzAI = Cast<AAIController>(GetController())) { MzAI->SetActorTickInterval(Want); if (UPathFollowingComponent* MzPF = MzAI->GetPathFollowingComponent()) MzPF->SetComponentTickInterval(Want); } }
 	  if (GetMesh()) { GetMesh()->VisibilityBasedAnimTickOption = Liv > 0 || !bBoss ? EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered : EVisibilityBasedAnimTickOption::AlwaysTickPose; GetMesh()->bEnableUpdateRateOptimizations = true; } }

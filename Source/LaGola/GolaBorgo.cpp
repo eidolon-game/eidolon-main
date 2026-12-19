@@ -90,7 +90,16 @@ void AGolaGameMode::BuildBorgo(TSet<FIntPoint>& Used, TFunctionRef<void(FVector,
 	UHierarchicalInstancedStaticMeshComponent* IFieno = MakeISM(CylMesh, FLinearColor(0.7f, 0.58f, 0.3f), true, 14000.f);
 	TexForza = 4; UHierarchicalInstancedStaticMeshComponent* IPietra = MakeISM(CubeMesh, FLinearColor(0.55f, 0.53f, 0.5f), true, 16000.f);          // pavimenti delle piazze, vasche, muretti
 	TexForza = 4; UHierarchicalInstancedStaticMeshComponent* IPavim = MakeISM(CubeMesh, FLinearColor(0.5f, 0.48f, 0.44f), false, 20000.f);
-	TexForza = 5; UHierarchicalInstancedStaticMeshComponent* ILegno = MakeISM(CubeMesh, FLinearColor(0.36f, 0.25f, 0.14f), true, 9000.f);           // panche, pollai, legnaie, tettoie
+    // Un materiale condiviso per le travi, le staccionate di riserva e le piattaforme.
+    // Mantieni TexMatFor se la copia locale non ha le texture del pontile.
+    TexForza = 5;
+    UHierarchicalInstancedStaticMeshComponent* ILegno = MakeISM(CubeMesh, FLinearColor(0.36f, 0.25f, 0.14f), true, 9000.f);
+    if (ILegno)
+    {
+        extern UMaterialInterface* GcmPBR(UObject*, const TCHAR*, float, FLinearColor);
+        if (UMaterialInterface* MzLegnoBorgo = GcmPBR(this, TEXT("medieval_wood"), 160.f, FLinearColor(0.68f, 0.56f, 0.43f)))
+            ILegno->SetMaterial(0, MzLegnoBorgo);
+    }
 	UHierarchicalInstancedStaticMeshComponent* IAcqua = MakeISM(CubeMesh, FLinearColor(0.08f, 0.14f, 0.18f), false, 12000.f);
 	UHierarchicalInstancedStaticMeshComponent* IAnimale = MakeISM(CubeMesh, FLinearColor(0.82f, 0.8f, 0.74f), false, 8000.f);         // pecore e galline (sagome finché non ci sono i modelli)
 	TexForza = 1; UHierarchicalInstancedStaticMeshComponent* IStrada = MakeISM(CubeMesh, FLinearColor(0.34f, 0.28f, 0.2f), false, 40000.f);
