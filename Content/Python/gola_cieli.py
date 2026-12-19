@@ -1,31 +1,86 @@
-# CIELI DEGLI STRATI (15 nov) — Brendon: "rendi il cielo di ogni dungeon incredibile, diversi e sensati in base all'area".
-# 1) importa i cieli fotografici Poly Haven (D:\Fab_Download\PolyHaven\cieli\*.jpg, CC0) in /Game/LaGola/Cieli (gruppo Skybox, senza streaming)
-# 2) crea M_GolaCielo: cupola unlit "is sky" che legge la foto in proiezione equirettangolare e ci aggiunge l'effetto dello strato (Tipo 0-9):
-#    sale che brilla, spore dorate, nebbia del lago e luna annegata, aurora, il MARE SOPRA LA TESTA (finestra di Snell, caustiche, leviatano),
-#    vortice di tempesta coi fulmini, sole nero con la corona, cielo frantumato in schegge di tempi diversi, vene che pulsano, cielo cremisi con stelle e braci.
-import unreal, os
-AT = unreal.AssetToolsHelpers.get_asset_tools(); EAL = unreal.EditorAssetLibrary; mel = unreal.MaterialEditingLibrary
-def log(*a): unreal.log_warning("[CIELI] " + " ".join(str(x) for x in a))
-SRC = r"D:\Fab_Download\PolyHaven\cieli"; DST = "/Game/LaGola/Cieli"
+"""Cieli degli strati. Sorgenti Poly Haven CC0, una foto per strato e una notte condivisa."""
+import json
+import os
+from pathlib import Path
+import struct
 
-# ---- 1) texture
-tasks = []
-for f in sorted(os.listdir(SRC)):
-    if not f.lower().endswith(".jpg") or f.startswith("_"): continue
-    nome = "T_Cielo_" + os.path.splitext(f)[0]
-    if EAL.does_asset_exist(DST + "/" + nome): continue
-    t = unreal.AssetImportTask(); t.filename = os.path.join(SRC, f); t.destination_path = DST; t.destination_name = nome
-    t.automated = True; t.save = True; t.replace_existing = True; tasks.append(t)
-if tasks: AT.import_asset_tasks(tasks); log("importate", len(tasks))
-for a in EAL.list_assets(DST, recursive=False):
-    o = EAL.load_asset(a)
-    if isinstance(o, unreal.Texture2D):
-        o.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_SKYBOX)
-        o.set_editor_property("never_stream", True)
-        o.set_editor_property("address_x", unreal.TextureAddress.TA_WRAP); o.set_editor_property("address_y", unreal.TextureAddress.TA_CLAMP)
-        EAL.save_asset(a)
+DST = "/Game/LaGola/Cieli"
+CATALOGO = Path(__file__).resolve().parents[2] / "Tools" / "cieli_polyhaven.json"
+NOTTE = "qwantani_night_puresky"
 
-# ---- 2) materiale
+
+def dimensioni_jpeg(path):
+    """Controlla la proiezione prima di caricare texture in Unreal."""
+    with path.open("rb") as f:
+        if f.read(2) != b"\xff\xd8":
+            raise ValueError(f"JPEG non riconosciuto {path.name}")
+        while f.read(1) == b"\xff":
+            mark = f.read(1)
+            while mark == b"\xff":
+                mark = f.read(1)
+            if mark in (b"", b"\xd9", b"\xda"):
+                break
+            block = f.read(2)
+            if len(block) != 2:
+                break
+            length, = struct.unpack(">H", block)
+            if length < 2:
+                break
+            if mark in (b"\xc0", b"\xc1", b"\xc2") and length >= 8:
+                header = f.read(5)
+                if len(header) != 5:
+                    break
+                _, h, w = struct.unpack(">BHH", header)
+                return w, h
+            f.seek(length - 2, 1)
+    raise ValueError(f"Dimensioni JPEG assenti {path.name}")
+
+
+def sorgenti(root):
+    root = Path(root).resolve(strict=True)
+    ids = [row["id"] for row in json.loads(CATALOGO.read_text(encoding="utf-8-sig"))]
+    if len(ids) != 10 or len(set(ids)) != 10 or ids[3] != NOTTE:
+        raise ValueError("Catalogo dei cieli incompleto")
+    files = {}
+    for key in ids:
+        path = (root / (key + ".jpg")).resolve(strict=True)
+        if not path.is_relative_to(root) or dimensioni_jpeg(path) not in ((4096, 2048), (8192, 4096)):
+            raise ValueError(f"Usare un cielo equirettangolare di gioco per {key}")
+        files[key] = path
+    return files
+
+
+def carica(ue, nome, path):
+    lib = ue.EditorAssetLibrary
+    dest = f"{DST}/{nome}"
+    if lib.does_asset_exist(dest):
+        tex = lib.load_asset(dest)
+        if not isinstance(tex, ue.Texture2D):
+            raise RuntimeError(f"Tipo errato in {dest}")
+        return tex
+    task = ue.AssetImportTask()
+    task.filename = str(path)
+    task.destination_path = DST
+    task.destination_name = nome
+    task.automated = True
+    task.save = False
+    task.replace_existing = False
+    ue.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    textures = [obj for obj in task.get_objects() if isinstance(obj, ue.Texture2D)]
+    if len(textures) != 1 or textures[0].get_path_name() != dest + "." + nome:
+        raise RuntimeError(f"Importazione ambigua {nome}")
+    tex = textures[0]
+    tex.set_editor_property("lod_group", ue.TextureGroup.TEXTUREGROUP_SKYBOX)
+    tex.set_editor_property("never_stream", False)
+    tex.set_editor_property("max_texture_size", 4096)
+    tex.set_editor_property("address_x", ue.TextureAddress.TA_WRAP)
+    tex.set_editor_property("address_y", ue.TextureAddress.TA_CLAMP)
+    tex.set_editor_property("srgb", True)
+    if not lib.save_loaded_asset(tex):
+        raise RuntimeError(f"Salvataggio fallito {nome}")
+    return tex
+
+
 HLSL = r"""
 struct GS {
  float h(float2 p){ int2 qi = int2(floor(p*10.0 + 0.5)); uint2 q = uint2(qi) * uint2(1597334673u, 3812015801u); uint k = (q.x ^ q.y) * 1597334673u; k ^= k >> 16; k *= 2246822519u; k ^= k >> 13; return float(k & 16777215u) / 16777216.0; }   // (24 nov) hash intero: quello con frac() dava valori diversi allo stesso vertice in celle vicine (tagli dritti nelle onde)
@@ -168,44 +223,75 @@ if (el < 0.0 && tipo != 4) {
 return max(c * Luce, 0.0);
 """
 
-P = "/Game/LaGola/Cieli/M_GolaCielo"
-if EAL.does_asset_exist(P): EAL.delete_asset(P)
-m = AT.create_asset("M_GolaCielo", "/Game/LaGola/Cieli", unreal.Material, unreal.MaterialFactoryNew())
-m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
-m.set_editor_property("two_sided", True)
-try: m.set_editor_property("is_sky", True)
-except Exception as e: log("is_sky non impostabile", e)
 
-def par(cls, name, x, y, val=None):
-    e = mel.create_material_expression(m, cls, x, y); e.set_editor_property("parameter_name", name)
-    if val is not None: e.set_editor_property("default_value", val)
-    return e
-tex0 = None
-for a in EAL.list_assets(DST, recursive=False):
-    o = EAL.load_asset(a)
-    if isinstance(o, unreal.Texture2D):
-        if tex0 is None: tex0 = o
-        if "qwantani_night" in a: notte0 = o
-cu = mel.create_material_expression(m, unreal.MaterialExpressionCustom, -300, 0)
-cu.set_editor_property("code", HLSL)
-cu.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
-nomi = ["CV", "T", "Tex", "Notte", "Tipo", "Luce", "Giro", "Tinta", "Accento", "SoleDir"]
-ins = []
-for nm in nomi:
-    ci = unreal.CustomInput(); ci.set_editor_property("input_name", nm); ins.append(ci)
-cu.set_editor_property("inputs", ins)
-cv = mel.create_material_expression(m, unreal.MaterialExpressionCameraVectorWS, -900, -300)
-tm = mel.create_material_expression(m, unreal.MaterialExpressionTime, -900, -220)
-tx = mel.create_material_expression(m, unreal.MaterialExpressionTextureObjectParameter, -900, -120); tx.set_editor_property("parameter_name", "Cielo"); tx.set_editor_property("texture", tex0)
-tn = mel.create_material_expression(m, unreal.MaterialExpressionTextureObjectParameter, -900, 40); tn.set_editor_property("parameter_name", "Notte"); tn.set_editor_property("texture", notte0)
-tipo = par(unreal.MaterialExpressionScalarParameter, "Tipo", -900, 200, 0.0)
-luce = par(unreal.MaterialExpressionScalarParameter, "Luce", -900, 280, 1.0)
-giro = par(unreal.MaterialExpressionScalarParameter, "Giro", -900, 360, 0.0)
-tin = par(unreal.MaterialExpressionVectorParameter, "Tinta", -900, 440, unreal.LinearColor(1, 1, 1, 1))
-acc = par(unreal.MaterialExpressionVectorParameter, "Accento", -900, 600, unreal.LinearColor(1, 0.8, 0.5, 1))
-sole = par(unreal.MaterialExpressionVectorParameter, "SoleDir", -900, 760, unreal.LinearColor(0.5, 0.2, 0.4, 1))
-for e, nm in [(cv, "CV"), (tm, "T"), (tx, "Tex"), (tn, "Notte"), (tipo, "Tipo"), (luce, "Luce"), (giro, "Giro"), (tin, "Tinta"), (acc, "Accento"), (sole, "SoleDir")]:
-    ok = mel.connect_material_expressions(e, "", cu, nm)
-    if not ok: log("collegamento fallito", nm)
-mel.connect_material_property(cu, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-mel.recompile_material(m); EAL.save_asset(P); log("creato", P)
+def prepare(root):
+    import unreal
+
+    files = sorgenti(root)
+    AT = unreal.AssetToolsHelpers.get_asset_tools()
+    EAL = unreal.EditorAssetLibrary
+    mel = unreal.MaterialEditingLibrary
+    P = DST + "/M_GolaCielo"
+    emissive = unreal.MaterialProperty.MP_EMISSIVE_COLOR
+    present = EAL.does_asset_exist(P)
+    if present:
+        previous = EAL.load_asset(P)
+        if not isinstance(previous, unreal.Material) or not mel.get_material_property_input_node(previous, emissive):
+            raise RuntimeError("Materiale del cielo preesistente non valido. Conservato senza modifiche.")
+    tex0 = notte0 = None
+    for key, path in files.items():
+        tex = carica(unreal, "T_Cielo_" + key, path)
+        if tex0 is None:
+            tex0 = tex
+        if key == NOTTE:
+            notte0 = tex
+        unreal.log_warning(f"[CIELI] disponibile {key}")
+    if present:
+        unreal.log_warning("[CIELI] PASS 10 cieli, materiale conservato")
+        return
+    if not tex0 or not notte0:
+        raise RuntimeError("Cielo di base o di notte assente")
+    m = AT.create_asset("M_GolaCielo", "/Game/LaGola/Cieli", unreal.Material, unreal.MaterialFactoryNew())
+    if not m:
+        raise RuntimeError("Impossibile creare il materiale del cielo")
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    m.set_editor_property("two_sided", True)
+    m.set_editor_property("is_sky", True)
+
+    def par(cls, name, x, y, val=None):
+        e = mel.create_material_expression(m, cls, x, y); e.set_editor_property("parameter_name", name)
+        if val is not None: e.set_editor_property("default_value", val)
+        return e
+
+    cu = mel.create_material_expression(m, unreal.MaterialExpressionCustom, -300, 0)
+    cu.set_editor_property("code", HLSL)
+    cu.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    nomi = ["CV", "T", "Tex", "Notte", "Tipo", "Luce", "Giro", "Tinta", "Accento", "SoleDir"]
+    ins = []
+    for nm in nomi:
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", nm); ins.append(ci)
+    cu.set_editor_property("inputs", ins)
+    cv = mel.create_material_expression(m, unreal.MaterialExpressionCameraVectorWS, -900, -300)
+    tm = mel.create_material_expression(m, unreal.MaterialExpressionTime, -900, -220)
+    tx = mel.create_material_expression(m, unreal.MaterialExpressionTextureObjectParameter, -900, -120); tx.set_editor_property("parameter_name", "Cielo"); tx.set_editor_property("texture", tex0)
+    tn = mel.create_material_expression(m, unreal.MaterialExpressionTextureObjectParameter, -900, 40); tn.set_editor_property("parameter_name", "Notte"); tn.set_editor_property("texture", notte0)
+    tipo = par(unreal.MaterialExpressionScalarParameter, "Tipo", -900, 200, 0.0)
+    luce = par(unreal.MaterialExpressionScalarParameter, "Luce", -900, 280, 1.0)
+    giro = par(unreal.MaterialExpressionScalarParameter, "Giro", -900, 360, 0.0)
+    tin = par(unreal.MaterialExpressionVectorParameter, "Tinta", -900, 440, unreal.LinearColor(1, 1, 1, 1))
+    acc = par(unreal.MaterialExpressionVectorParameter, "Accento", -900, 600, unreal.LinearColor(1, 0.8, 0.5, 1))
+    sole = par(unreal.MaterialExpressionVectorParameter, "SoleDir", -900, 760, unreal.LinearColor(0.5, 0.2, 0.4, 1))
+    for e, nm in [(cv, "CV"), (tm, "T"), (tx, "Tex"), (tn, "Notte"), (tipo, "Tipo"), (luce, "Luce"), (giro, "Giro"), (tin, "Tinta"), (acc, "Accento"), (sole, "SoleDir")]:
+        ok = mel.connect_material_expressions(e, "", cu, nm)
+        if not ok:
+            raise RuntimeError(f"Collegamento del cielo fallito {nm}")
+    if not mel.connect_material_property(cu, "", emissive):
+        raise RuntimeError("Uscita del cielo scollegata")
+    mel.recompile_material(m)
+    if not mel.get_material_property_input_node(m, emissive) or not EAL.save_loaded_asset(m):
+        raise RuntimeError("Salvataggio del materiale del cielo fallito")
+    unreal.log_warning("[CIELI] PASS 10 cieli, materiale creato")
+
+
+if __name__ == "__main__":
+    prepare(os.environ.get("GOLA_CIELI", r"D:\Fab_Download\PolyHaven\cieli"))
