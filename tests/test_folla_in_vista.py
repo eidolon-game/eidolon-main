@@ -18,7 +18,6 @@ VICINO = numero(r"return L < (\d+)\.f")
 COSENO = numero(r", Fw\) > ([0-9.]+)f")
 LIMITE = numero(r"CrowdFar = (\d+)\.f")
 RILASCIO = LIMITE + numero(r"CrowdFar \+ (\d+)\.f")
-NASCITA = numero(r"RNasce2 = (\d+)\.f")
 SICURO = numero(r"D2 <= (\d+)\.f \*")
 BUDGET = int(numero(r"int32 MzRaggi = (\d+);"))
 QUOTE = [float(q) for q in re.findall(r"!MzCoperto\((\d+)\.f\)", DOPO)]
@@ -42,7 +41,7 @@ def candidati(persone, partenza=0):
         cm, angolo, suolo, ostacolo = persone[i]
         if cm > LIMITE:
             continue
-        if in_vista(cm, angolo) and cm < NASCITA:
+        if in_vista(cm, angolo):
             if cm <= SICURO or raggi < len(QUOTE):
                 continue
             prossimo = (i + 1) % len(persone)
@@ -61,13 +60,13 @@ class Folla(unittest.TestCase):
     def test_patch_e_vincoli(self):
         self.assertNotIn("A.bOccluded", DOPO)
         self.assertEqual(DOPO.count("Want.Num() < MzPosti"), 2)
-        for voce in ("!MzAttore->IsHidden() && InVista(MzAttore->GetActorLocation())",
+        for voce in ("if (MzAttore->IsHidden()) continue", "if (!InVista(MzPosCorpo)", "MzCorpiInVista.Contains(B.Agent)",
                      "CrowdPool.Num() - MzRiservati.Num()", "MzRiservati.Contains(b)",
                      "FRotator(0.f, X->GetActorRotation().Yaw, 0.f)",
-                     "if (InVista(Aw.Pos)) continue", "const int32 MzInizio = CrowdRayCursor",
-                     "(MzInizio + n) % Crowd.Num()", "MzRaggi < 2", "--MzRaggi",
+                     "if (MzCorpiInVista.Contains(Wi) || InVista(Aw.Pos)) continue", "const int32 MzInizio = CrowdRayCursor",
+                     "(MzInizio + n) % Crowd.Num()", "MzRaggi < 3", "--MzRaggi",
                      "MzBase(A.Pos.X, A.Pos.Y, GolaTerrenoAltezza(A.Pos.X, A.Pos.Y))",
-                     "MzBase + FVector(0, 0, MzQuota)", "!MzCoperto(185.f) || !MzCoperto(20.f)"):
+                     "MzBase + FVector(0, 0, MzQuota)", "!MzCoperto(185.f) || !MzCoperto(20.f) || !MzCoperto(110.f)", "if (InVista(A.Pos))"):
             self.assertIn(voce, DOPO)
         self.assertLess(DOPO.index("MzRiservati.Contains(b)"), DOPO.index("CrowdPool[b].Agent = Ai"))
         for voce in ("SetActorHiddenInGame(true)", "CrowdPool.Add", "CrowdPool.SetNum"):
@@ -91,7 +90,8 @@ class Folla(unittest.TestCase):
         self.assertTrue(riservato(4999, 0))
         self.assertFalse(riservato(5000, 0))
         prove = [(cm, 0, 0, lambda z: False) for cm in (3499, 3500, 4500, 4501)]
-        self.assertEqual(candidati(prove)[0], [1, 2])
+        self.assertEqual(candidati(prove)[0], [])
+        self.assertEqual(candidati([(cm, 0, 0, lambda z: True) for cm in (3500, 4500, 4501)])[0], [0, 1])
 
     def test_rampa_e_terrazza(self):
         # Su un piano lineare il raggio dalla camera (170 cm sopra il suolo)
@@ -122,11 +122,11 @@ class Folla(unittest.TestCase):
         self.assertEqual(vecchi, [0, 2, 1, 1])  # Il quarto veniva saltato.
         folla = [(3000, 0, 0, lambda z: True)] * 29
         cursor, coperti = 27, set()
-        for _ in range(3):
+        for _ in range(4):
             ammessi, visitati, cursor, costo = candidati(folla, cursor)
             self.assertEqual(sorted(visitati), list(range(29)))
             self.assertEqual(costo, 24)
-            self.assertEqual(len(ammessi), 12)
+            self.assertEqual(len(ammessi), 8)
             coperti.update(ammessi)
         self.assertEqual(len(coperti), 29)
 
