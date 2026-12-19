@@ -1798,11 +1798,20 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 	if (!bHome) { AActor* Ct = Box(FVector(0, D / 2 - 170, 55), FVector(bTemple ? 260 : 420, 70, 110), bTemple ? StoneC : Wood);
 		AActor* CtTop = Box(FVector(0, D / 2 - 170, 112), FVector(bTemple ? 280 : 440, 84, 8), Plank, false);
 		/* (18 dic, unione Eidolon) Gilda: il banco di registrazione e il registro del GPT di Simone al posto del cubo; il cubo resta invisibile per collisione e interazione */
-		if (bGuild) if (UStaticMesh* EidDesk = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Eidolon/Modelli/SM_Guild_RegistrationDesk/SM_Guild_RegistrationDesk.SM_Guild_RegistrationDesk"), nullptr, LOAD_NoWarn | LOAD_Quiet)) {
-			Ct->SetActorHiddenInGame(true); if (CtTop) CtTop->SetActorHiddenInGame(true);
-			for (int32 EidK = -1; EidK <= 1; EidK += 2) if (AActor* EidA = Add(Prop(EidDesk, O + FVector(EidK * 121.f, D / 2 - 170, 0), FVector(1.f, 1.1f, 0.85f), FLinearColor(1, 1, 1, 0), false))) EidA->SetActorRotation(FRotator(0, 180.f, 0));
+		if (bGuild && Ct) if (UStaticMesh* EidDesk = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Eidolon/Modelli/SM_Guild_RegistrationDesk/SM_Guild_RegistrationDesk.SM_Guild_RegistrationDesk"), nullptr, LOAD_NoWarn | LOAD_Quiet)) {
+			// Il piano di quercia e' a 105 cm. La piuma arriva a 134 cm.
+			constexpr float MzScalaBanco = 0.85f;
+			constexpr float MzPianoBanco = 105.2f * MzScalaBanco;
+			// FocusInteractable scarta gli attori nascosti. Oscurare solo la mesh del blocco.
+			if (UStaticMeshComponent* MzBloccoBanco = Ct->FindComponentByClass<UStaticMeshComponent>())
+				MzBloccoBanco->SetVisibility(false);
+			Ct->SetActorScale3D(FVector(4.82f, 0.88f, MzPianoBanco / 100.f));
+			Ct->SetActorLocation(O + FVector(0, D / 2 - 170, MzPianoBanco / 2.f));
+			if (CtTop) CtTop->SetActorHiddenInGame(true);
+			for (int32 EidK = -1; EidK <= 1; EidK += 2) if (AActor* EidA = Add(Prop(EidDesk, O + FVector(EidK * 121.f, D / 2 - 170, 0), FVector(1.f, 1.1f, MzScalaBanco), FLinearColor(1, 1, 1, 0), false))) EidA->SetActorRotation(FRotator(0, 180.f, 0));
 			if (UStaticMesh* EidLed = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Eidolon/Modelli/SM_Guild_Ledger/SM_Guild_Ledger.SM_Guild_Ledger"), nullptr, LOAD_NoWarn | LOAD_Quiet))
-				if (AActor* EidL = Add(Prop(EidLed, O + FVector(60.f, D / 2 - 190, 134.f * 0.85f), FVector(1.f), FLinearColor(1, 1, 1, 0), false))) EidL->SetActorRotation(FRotator(0, 170.f, 0)); }
+				// Sul lato libero del piano destro, lontano da calamaio e sigillo.
+				if (AActor* EidL = Add(Prop(EidLed, O + FVector(43.f, D / 2 - 170, MzPianoBanco), FVector(1.f), FLinearColor(1, 1, 1, 0), false))) EidL->SetActorRotation(FRotator(0, 170.f, 0)); }
 		const FString CL = bGuild ? FString(TEXT("Bancone della Gilda — Orwen")) : bSmith ? FString(TEXT("Incudine di Brannock")) : bShop ? FString(TEXT("Bancone dell'erborista")) : bInn ? FString(TEXT("Bancone della locanda — Garin")) : Kind == TEXT("taverna") ? FString(TEXT("Bancone della taverna — ordina")) : bTemple ? FString(TEXT("Altare del Concilio")) : FString(TEXT("Bancone — ")) + Label;
 		Interactables.Add({Ct, Kind, CL});
 		if (bInn || bPiacere) for (int32 Bv = 0; Bv < 3; Bv++) {   // ALCOL solo nei locali dove ha senso bere (Locanda, Casa del Peccato; la taverna ha il suo menu): bottiglie sul bancone
@@ -2483,11 +2492,18 @@ bool AGolaGameMode::CurrentObjective(AGolaCharacter* P, FString& Text, FVector& 
 		if (!Flags.Contains("obj_gilda")) { Text = TEXT("Registrati alla Gilda dei Discensori"); Sub = TEXT("Il grande edificio a ovest della piazza"); if (AActor* A = Find(TEXT("guild"))) { Where = A->GetActorLocation(); Sub = TEXT("Parla con Orwen al bancone"); return true; } if (AActor* A = Find(TEXT("door:guild"))) { Where = A->GetActorLocation(); return true; } return false; }
 		if (Flags.Contains(TEXT("visita_casa_dovuta")) && !FParse::Param(FCommandLine::Get(), TEXT("collaudo")) && !FParse::Param(FCommandLine::Get(), TEXT("partita"))) {
 			Text = TEXT("Passa da casa prima di scendere");
-			Sub = TEXT("La tua famiglia ti aspetta vicino alla piazza");
+			Sub = DeepestFloor < 1 ? TEXT("Dai anche un'occhiata alla vecchia culla") : TEXT("La tua famiglia ti aspetta vicino alla piazza");
 			if (AActor* MzCasa = Find(TEXT("door:casa_mia"))) Where = MzCasa->GetActorLocation();
 			return true;
 		}
-		Text = TEXT("Scendi nella Gola con l'Argano"); Sub = TEXT("A nord della piazza, oltre la staccionata"); if (AActor* A = Find(TEXT("stairs_down"))) { Where = A->GetActorLocation(); return true; } return false;
+		Text = TEXT("Scendi nella Gola con l'Argano");
+		Sub = DeepestFloor < 5 ? TEXT("Raggiungi il molo a nord della piazza") : TEXT("A nord della piazza, oltre la staccionata");
+		if (DeepestFloor >= 1 && DeepestFloor < 5 && FamPath == 0 && FamStage() == 0 && !Flags.Contains(TEXT("fam_fatto"))) {
+			Sub = Flags.Contains(TEXT("abel_visto"))
+				? TEXT("Molo a nord. Puoi chiedere di tuo fratello in città")
+				: TEXT("Molo a nord. A casa puoi controllare la culla");
+		}
+		if (AActor* A = Find(TEXT("stairs_down"))) { Where = A->GetActorLocation(); return true; } return false;
 	}
 	if (!P->bHasFloorKey) {
 		Text = TEXT("Trova la Chiave del Piano");
