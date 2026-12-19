@@ -89,3 +89,28 @@ Il lotto Comparse mantiene 111 pacchetti. Per Kael usare il lotto privato Kael-m
 Il filtro della città è rigenerabile dal sorgente con Tools/prepara_soglia.ps1. Il suo pacchetto è locale e aggiuntivo rispetto alle 2.713 risorse di base. [Procedura di prova](mappa.md#personaggi-campagna-e-prove-visive) e [risultati](prove.md#prove-dei-personaggi-e-delle-mappe-su-windows).
 
 Il censimento dei 2.339 originali comprende 1.134 file audio PCM a 16 bit per 10.693 secondi complessivi. Si tratta di 1.051 battute in Audio/Voci, 19 effetti, 12 suoni ambientali e 52 brani musicali. I pacchetti di destinazione sono in Content/LaGola/Audio e Content/LaGola/Musica. Gli originali e i pacchetti generati sono conservati fuori dal repository. [Procedura audio](mappa.md#voci-suoni-ambientali-e-musica-della-gola).
+
+## Grafica Gola, verifica locale del 19 dicembre
+
+Le fonti sono i manifesti privati di Grafica Gola. Le impronte degli indici identificano le versioni senza pubblicare i file. Il primo indice di 12 case è un sottoinsieme del secondo. Le cinque alternative sono già comprese nelle quantità.
+
+| Gruppo | Modelli censiti | Modelli con riscontro | Pacchetti mesh verificati |
+|---|---:|---:|---:|
+| Esterni | 435 | 87 | 87 |
+| Interni | 135 | 27 | 27 |
+| Moduli | 500 | 100 | 100 |
+| Natura | 160 | 32 | 32 |
+| Monumenti | 200 | 40 | 40 |
+| Diario | 95 | 19 | 19 |
+| Oggetti e Mimic | 75 | 15 | 18 |
+| Totale | 1.600 | 320 | 323 |
+
+Il cassone, lo scrigno e il tesoro hanno ciascuno base e coperchio separati. Per 1.280 alternative manca una destinazione nel manifesto di questo lotto. Si conservano fuori da Git. In altra raccolta si trovano 30 anteprime statiche del creatore e 31 parti FBX. Non sono una prova di importazione del nuovo creatore. I 213 pacchetti verificati di esterni e interni comprendono anche materiali e immagini. Non sommarli ai 323 modelli Unreal.
+
+| Manifesto | SHA-256 |
+|---|---|
+| 01_case_cenere.json | `fcfb5de656306fa66856f17f954e48ca5cd967abb90e27cb53ea4aa0b5fb1176` |
+| 02_esterni_interni.json | `5440df01cd9925b889de3be448a1223b4a09ea190005cd9c7160490a0e77438b` |
+| 03_ambienti.json | `fcac9cae25e03616a3a5744cf0776065ad16746add93d80c592a3a4165fc61fa` |
+
+L'inventario rileva 1.295 esportazioni con dipendenze attribuite a Poly Haven e 305 da verificare. La classificazione delle dipendenze non concede diritti sull'intero modello. I file locali e le licenze restano separati dal codice. Per il recupero selezionare la versione corretta dai manifesti, mantenere affiancati glTF, buffer e immagini e confrontare le impronte con l'indice dei pacchetti. Le luci incorporate e le finiture procedurali richiedono una verifica in scena.
