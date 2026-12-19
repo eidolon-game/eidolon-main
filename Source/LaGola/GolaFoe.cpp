@@ -276,6 +276,7 @@ static USkeletalMesh* GfCaricaMimic() {
 	return MzRig;
 }
 void GolaCaricaDopo(const FString& Package, TFunction<void(UObject*)> Fine);   /* GolaSentinella.cpp */
+static bool GfClipEsiste(const AGolaFoe* F, const TCHAR* Act);
 void AGolaFoe::PlayAnim(const FString& Act, bool bLoop, float Lock, float StrikeIn) {
 	if (!bRigged || (Act == CurAnim && bLoop)) return;
 	if (AnimLock > 0.f && Lock <= 0.f && Act != TEXT("Death")) return;
@@ -293,6 +294,11 @@ void AGolaFoe::PlayAnim(const FString& Act, bool bLoop, float Lock, float Strike
 		return;
 	}
 	const TCHAR* MzClip = bMzMorso ? TEXT("Morso") : *Act;
+	// Balzo delle bestie senza Jump: usa un attacco dello stesso rig al contatto di GfFirmaColpo.
+	if (!bMzMorso && Def.Fam == EGolaFam::Bestia && Act == TEXT("Jump") && !GfClipEsiste(this, TEXT("Jump"))) {
+		MzClip = GfClipEsiste(this, TEXT("Attack2")) ? TEXT("Attack2") : TEXT("Attack");
+		if (StrikeIn <= 0.f) StrikeIn = 0.55f;
+	}
 	const FString P = FString::Printf(TEXT("%s/%s/A_%s_%s.A_%s_%s"), *CreatureRoot, *CreatureAsset, *CreatureAsset, MzClip, *CreatureAsset, MzClip);
 
 	if (Act == TEXT("Idle")) for (const TCHAR* MzC : { TEXT("Walk"), TEXT("Run"), TEXT("Attack"), TEXT("Attack2"), TEXT("Attack3"), TEXT("Hurt"), TEXT("Death") }) {
@@ -303,15 +309,20 @@ void AGolaFoe::PlayAnim(const FString& Act, bool bLoop, float Lock, float Strike
 	UAnimSequence* S = Carica(P);
 	if (!S && Act == TEXT("Run")) S = Carica(P.Replace(TEXT("_Run"), TEXT("_Walk")));
 	if (!S) return;
-	if (S->GetSkeleton() && GetMesh()->GetSkeletalMeshAsset()->GetSkeleton() && S->GetSkeleton() != GetMesh()->GetSkeletalMeshAsset()->GetSkeleton()) return;   // scheletro diverso: niente animazione, niente crash
+	if (!S->GetSkeleton() || S->GetPlayLength() <= 0.f || S->GetSkeleton() != GetMesh()->GetSkeletalMeshAsset()->GetSkeleton()) return;   // scheletro diverso: niente animazione, niente crash
 #if WITH_EDITOR
-	if (bMzMorso || Act == TEXT("Idle") || Act == TEXT("Death")) S->WaitOnExistingCompression(true);   // nel gioco lanciato dall'editor le animazioni si comprimono in background: usarne una a metà compressione crashava (8 nov, partita automatica: PlayAnim -> 0xffffffffffffffff)
+	S->WaitOnExistingCompression(true);   // nel gioco lanciato dall'editor le animazioni si comprimono in background: usarne una a metà compressione crashava (8 nov, partita automatica: PlayAnim -> 0xffffffffffffffff)
 	if (!S->IsCompressedDataValid()) return;
 #endif
 	GetMesh()->PlayAnimation(S, bLoop && !bMzMorso); CurAnim = Act; AnimLock = Lock;
 	if (StrikeIn > 0.f) {   // il fendente dell'animazione cade quando finisce il preavviso: si schiva guardando il corpo, non solo il cerchio
-		const float Frac = bMzMorso ? 13.f / 30.f : Act == TEXT("Attack2") ? 0.45f : Act == TEXT("Attack3") ? 0.3f : 0.35f;
+		const float Frac = bMzMorso ? 13.f / 30.f : FCString::Strcmp(MzClip, TEXT("Attack2")) == 0 ? 0.45f : Act == TEXT("Attack3") ? 0.3f : 0.35f;
 		const float Rate = FMath::Clamp(S->GetPlayLength() * Frac / StrikeIn, 0.35f, 2.5f); GetMesh()->SetPlayRate(Rate); AnimLock = FMath::Max(Lock, StrikeIn + 0.25f); }
+	else if (Act == TEXT("Death")) {
+		// Poof nasconde il corpo anche se la clip non e' finita. Conserva la velocita' delle clip brevi.
+		const float MzTempoMorte = FMath::Max(0.1f, (bBoss ? 2.6f : 1.5f) - DeadT);
+		GetMesh()->SetPlayRate(FMath::Clamp(S->GetPlayLength() / MzTempoMorte, 1.f, 2.5f));
+	}
 	else GetMesh()->SetPlayRate(1.f);
 }
 /* (27 nov) ogni attacco la sua clip: i modelli hanno Attack, Attack1, Attack2, Attack3, Special, Roar, Hit, ma si usavano solo Attack e Attack2.
