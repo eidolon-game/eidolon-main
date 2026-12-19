@@ -1,3 +1,4 @@
+#include "GolaTraccia.h"
 #include "GolaCharacter.h"
 #include "GolaBodyScale.h"
 #include "Engine/OverlapResult.h"
@@ -109,6 +110,8 @@ void AGolaCharacter::BeginPlay() {
 	SetClass(Cls); LastMsg.Empty();
 	if (APlayerController* PCm = Cast<APlayerController>(GetController())) PCm->ConsoleCommand(TEXT("DisableAllScreenMessages"));   // niente scritte di debug del motore sopra il gioco
 	Boom->ProbeSize = 16.f; GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+	for (const TCHAR* MzModo : {TEXT("collaudo"), TEXT("foto"), TEXT("partita"), TEXT("camminata"), TEXT("provaatelier"), TEXT("salta")})
+		if (FParse::Param(FCommandLine::Get(), MzModo) && !FParse::Param(FCommandLine::Get(), TEXT("rileggipartita"))) { GolaTracciaInizio(false); break; }
 	if (FParse::Param(FCommandLine::Get(), TEXT("collaudo"))) { FGolaCreator::Randomize(Look); ApplyLook(); StartPlay(); StartSelfTest(); }
 	else if (FParse::Param(FCommandLine::Get(), TEXT("foto"))) { StartPhotoTour(); }
 	else if (FParse::Param(FCommandLine::Get(), TEXT("partita")) || FParse::Param(FCommandLine::Get(), TEXT("camminata"))) { FGolaCreator::Randomize(Look); ApplyLook(); StartPlay(); PartitaT = 0.f; }

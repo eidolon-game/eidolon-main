@@ -231,7 +231,7 @@ static FString CreatureFor(const FString& Name) {
 		{ TEXT("Brezza"), TEXT("Regina_Vento") }, { TEXT("Aurora"), TEXT("Regina_Sacro") }, { TEXT("Notturna"), TEXT("Regina_Vuoto") }, { TEXT("Morrigan"), TEXT("Morrigan") } };
 	  if (Name.Contains(TEXT("Regina"))) for (int32 q = 0; q < 9; q++) if (Name.StartsWith(Q[q][0])) return Q[q][1]; }
 	static const TMap<FString, FString> M = {
-		{TEXT("Incappucciato della Setta"),TEXT("Cittadino_3")}, {TEXT("Il Campanaro"),TEXT("Cittadino_3")}, {TEXT("La Badessa Velata"),TEXT("Cittadino_3")}, {TEXT("Nyx"),TEXT("Yuki_Onna")}, {TEXT("Nyx, Madre della Notte"),TEXT("Yuki_Onna")}, {TEXT("Erebo"),TEXT("Il_Patto")}, {TEXT("Abel"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, Signore dello Xilabà"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, l'Ultimo Pugnale"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Servo di Abel"),TEXT("Cittadino_3")}, {TEXT("Rahu"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu, il Divoratore di Soli"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu dell'Eclissi"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Erebo, l'Oscurità"),TEXT("Il_Patto")}, {TEXT("Erebo senza Notte"),TEXT("Il_Patto")}, {TEXT("Popolano infuriato"),TEXT("Cittadino_1")}, {TEXT("Avventore ubriaco"),TEXT("Cittadino_6")}, {TEXT("Avventuriero di spada"),TEXT("Cittadino_2")}, {TEXT("Mago avventuriero"),TEXT("Cittadino_5")}, {TEXT("Arciere avventuriero"),TEXT("Cittadino_4")},   // segnaposto finché non ci sono i modelli
+		{TEXT("Incappucciato della Setta"),TEXT("Cittadino_3")}, {TEXT("Il Campanaro"),TEXT("Cittadino_3")}, {TEXT("La Badessa Velata"),TEXT("Cittadino_3")}, {TEXT("Nyx"),TEXT("Yuki_Onna")}, {TEXT("Nyx, Madre della Notte"),TEXT("Yuki_Onna")}, {TEXT("Erebo"),TEXT("Il_Patto")}, {TEXT("Mira"),TEXT("Cittadino_4")}, {TEXT("Abel"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, Signore dello Xilabà"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, l'Ultimo Pugnale"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Servo di Abel"),TEXT("Cittadino_3")}, {TEXT("Rahu"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu, il Divoratore di Soli"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu dell'Eclissi"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Erebo, l'Oscurità"),TEXT("Il_Patto")}, {TEXT("Erebo senza Notte"),TEXT("Il_Patto")}, {TEXT("Popolano infuriato"),TEXT("Cittadino_1")}, {TEXT("Avventore ubriaco"),TEXT("Cittadino_6")}, {TEXT("Avventuriero di spada"),TEXT("Cittadino_2")}, {TEXT("Mago avventuriero"),TEXT("Cittadino_5")}, {TEXT("Arciere avventuriero"),TEXT("Cittadino_4")},   // segnaposto finché non ci sono i modelli
 		{TEXT("Goblin"),TEXT("Goblin")}, {TEXT("Hobgoblin"),TEXT("Hobgoblin")}, {TEXT("Re dei Goblin"),TEXT("Re_dei_Goblin")}, {TEXT("Berretto Rosso"),TEXT("Berretto_Rosso")},
 		{TEXT("Ghoul"),TEXT("Ghoul")}, {TEXT("Ghoul Anziano"),TEXT("Ghoul_Anziano")}, {TEXT("Scheletro di sale"),TEXT("Scheletro_Sale")}, {TEXT("Capitano d'Ossa"),TEXT("Capitano_Ossa")},
 		{TEXT("Gashadokuro"),TEXT("Gashadokuro")}, {TEXT("Re delle Ossa Cave"),TEXT("Re_delle_Ossa_Cave")}, {TEXT("Esploratore Smarrito"),TEXT("Esploratore_Smarrito")}, {TEXT("Soldato di Aurenne"),TEXT("Soldato_Aurenne")},
@@ -487,7 +487,14 @@ void AGolaFoe::Hurt(float Dmg, AGolaCharacter* By) {
 	if (bPhantom) { bDead = true; Destroy(); return; } // hallucination vanishes
 	if (ExhaustT > 0.f) Dmg *= 1.5f;   // boss esausto: la finestra per punirlo
 	if (bInEvoluzione) return;   // durante la cutscene di evoluzione non si tocca
-	HP -= Dmg; VoiceT = FMath::Min(VoiceT, 1.5f); if (HP > 0) PlayAnim(GolaFoeClipFerita(this), false, 0.35f);
+	HP -= Dmg;
+	if (bBoss && Floor == 101 && Def.Name == TEXT("Abel"))
+	{
+		if (const AGolaGameMode* MzFin = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)))
+			if (MzFin->FinFase == 1 && MzFin->FinPasso != 2 && MzFin->FinAbel.Get() == this)
+				HP = FMath::Max(HP, MaxHP / 3.f);
+	}
+	VoiceT = FMath::Min(VoiceT, 1.5f); if (HP > 0) PlayAnim(GolaFoeClipFerita(this), false, 0.35f);
 	if (bBoss && BrainIdx >= 0) if (AGolaGameMode* GMb = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) {   // FASI DEI PADRONI: 2 barre
 		if (Barra == 1 && HP <= 0.f && GMb->BossFineBarra(this)) return;   /* fine della prima barra: con un evoluzione cutscene e fase 2, altrimenti muore (13 nov) */
 		if (Barra == 2 && !bMetaFatta && HP > 0.f && HP <= MaxHP * 0.5f) { bMetaFatta = true; GMb->BossMetaBarra(this); } }   // metà della seconda: la fase 3

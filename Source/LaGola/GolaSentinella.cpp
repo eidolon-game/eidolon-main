@@ -2,6 +2,7 @@
 //  - ogni 5 s una riga [PERF] nel log e in Saved\prestazioni.txt: FPS, ms di gioco / disegno / scheda video, quanti attori, luci, NPC, dove sei
 //  - ogni 0,25 s controlla il giocatore: sotto la mappa, dentro il pavimento o un muro, fuori dalle caselle calpestabili, fermo mentre spinge
 //    -> riga [ANOMALIA] nel log e in Saved\anomalie.txt (con l'ultima posizione sicura) e, se serve, lo riporta sull'ultima posizione sicura.
+#include "GolaTraccia.h"
 #include "GolaGameMode.h"
 #include "GolaMemoria.h"
 #include "GolaCharacter.h"
@@ -146,14 +147,14 @@ void GolaSentinellaTick(AGolaGameMode* GM, float Dt)
 	// rimetti in salvo (non per il "bloccato" semplice: può essere un muro vero davanti)
 	if (Tipo != TEXT("bloccato (spinge ma non si muove)") && GS.Sicure.Num() > 0)
 	{
-		P->SetActorLocation(Salva + FVector(0, 0, 20.f), false, nullptr, ETeleportType::TeleportPhysics);
+		GolaTracciaAiuto(); P->SetActorLocation(Salva + FVector(0, 0, 20.f), false, nullptr, ETeleportType::TeleportPhysics);
 		MC->Velocity = FVector::ZeroVector; MC->SetMovementMode(MOVE_Walking);
 		GS.IncastroT = GS.FuoriT = GS.CadutaT = GS.FermoT = 0.f;
 		GM->Msg(TEXT("La Gola ti ha spinto dove non dovevi stare: torni indietro di qualche passo."));
 	}
 	else if (Tipo == TEXT("bloccato (spinge ma non si muove)") && GS.FermoT >= 10.f && GS.Sicure.Num() > 0)
 	{   // dieci secondi a spingere contro il nulla: è un incastro vero
-		P->SetActorLocation(Salva + FVector(0, 0, 20.f), false, nullptr, ETeleportType::TeleportPhysics); GS.FermoT = 0.f;
+		GolaTracciaAiuto(); P->SetActorLocation(Salva + FVector(0, 0, 20.f), false, nullptr, ETeleportType::TeleportPhysics); GS.FermoT = 0.f;
 	}
 }
 
