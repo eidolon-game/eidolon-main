@@ -1,7 +1,7 @@
 """Valuta una sola sessione LaGola. Nessun avvio del gioco, nessuna scrittura.
 
 I log correnti sono campioni, mai una ricevuta di vittoria. --traccia verifica
-solo il contratto esterno proposto in docs/gola/verifica_percorso.md.
+la sequenza dichiarata, senza autenticare il file o attestare una vittoria.
 """
 import argparse
 import json
@@ -208,39 +208,76 @@ def analizza(righe):
                 piani_perf=sorted(campioni))
 
 
-def percorso_atteso():
-    """Profilo minimo per UNA discesa continua, senza rientri o aiuti."""
+AVVII = {"inizio nuova_partita": "manuale", "inizio guidata": "guidata",
+         "inizio prova": "prova", "inizio ripresa": "ripresa"}
+NINNE = ("ninna_nyx", "ninna_erebo")
+
+
+def percorso_atteso(ramo="cuore_acceso", offerta=False):
+    """Senza argomenti conserva il percorso storico completo, inclusa la chiusura."""
+    if ramo not in (*NINNE, "brucia", "bevi", "cuore_acceso") or (offerta and ramo != "bevi"):
+        raise ValueError("ramo o offerta incompatibili")
     yield "inizio nuova_partita"
     for piano in range(1, 101):
         yield f"ingresso {piano}"
         yield f"chiave {piano}"
         if piano % 10 == 0:
             yield f"tana_aperta {piano}"
-            yield f"padroni_sconfitti {piano}"
+            if piano == 100 and ramo in NINNE:
+                yield ramo
+            else:
+                yield f"padroni_sconfitti {piano}"
         yield f"uscita_giocata {piano}"
         if piano in (20, 40, 60, 80):
             yield f"avamposto {piano}"
             yield f"discesa_avamposto {piano}"
-    yield from ("finale_fondo 101", "abel_prima_fase", "soglia_servi_superata",
-                "gigante_qte 7/7", "finale_gigante", "vene 3/3", "cuore_acceso",
-                "abel_riemerso", "abel_sconfitto", "fine finale_fatto")
+    yield from ("finale_fondo 101", "abel_prima_fase")
+    if ramo in NINNE:
+        yield "abel_seconda_fase"
+    else:
+        if offerta:
+            yield "offerta_accettata"
+        yield from ("soglia_servi_superata", "gigante_qte 7/7", "finale_gigante",
+                    "vene 3/3", ramo)
+        if not offerta:
+            yield "abel_riemerso"
+    yield from ("abel_sconfitto", "fine finale_fatto")
 
 
+# Ogni sequenza è completa. Un evento può solo ridurre le alternative rimaste.
+# La prima riga identifica l'avvio e viene verificata separatamente.
+PERCORSI = tuple(tuple(percorso_atteso(ramo, offerta))[1:] for ramo, offerta in (
+    ("brucia", False), ("bevi", False), ("bevi", True),
+    ("ninna_nyx", False), ("ninna_erebo", False), ("cuore_acceso", False),
+))
 RECORD = re.compile(r"id=([a-zA-Z0-9_-]{1,64}) seq=([1-9][0-9]{0,8}) "
-                    r"ms=([0-9]{1,16}) aiuti=([0-9]+) evento=(.+)")
+                    r"ms=([0-9]{1,16}) aiuti=(0|[1-9][0-9]{0,9}) evento=(.+)")
 
 
 def verifica_traccia(righe):
-    """Contratto proposto, separato dai log UE. La provenienza va verificata a parte."""
-    attesi = iter(percorso_atteso())
-    sessione, ultimo_ms, ingresso_ms, numero = None, -1, -1, 0
+    """Controlla ordine e ramo dichiarati. Un file da solo non prova la provenienza."""
+    sessione = avvio = ramo = prima_assistenza = None
+    numero = aiuti = posizione = 0
+    ultimo_ms = ingresso_ms = -1
+    offerta = storica = finita = False
+    possibili = PERCORSI
 
     def esito(stato, motivo, riga):
+        modalita = "assistita" if avvio == "prova" or aiuti else avvio
         return dict(stato=stato, motivo=motivo, riga=riga, sessione=sessione,
+                    avvio=avvio, modalita=modalita, aiuti=aiuti,
+                    prima_assistenza=prima_assistenza, ramo=ramo, storica=storica,
+                    offerta_accettata=offerta, ripresa=avvio == "ripresa", fine_osservata=finita,
+                    sequenza_completa=finita and avvio != "ripresa" and stato != "non_valida",
                     percorso_verificabile=stato == "traccia_coerente",
                     provenienza_verificata=False)
 
+    def alternative():
+        return " oppure ".join(sorted({p[posizione] for p in possibili}))
+
     for numero, raw in enumerate(righe, 1):
+        if finita:
+            return esito("non_valida", "dati dopo la chiusura", numero)
         m = RECORD.fullmatch(raw.rstrip("\r\n"))
         if not m:
             return esito("non_valida", "formato o riga estranea", numero)
@@ -251,25 +288,60 @@ def verifica_traccia(righe):
         if numero == 1 and int(m[3]) != 0:
             return esito("non_valida", "orologio iniziale non azzerato", numero)
         ultimo_ms = int(m[3])
-        if m[4] != "0":
-            return esito("assistita", "contatore aiuti diverso da zero", numero)
-        atteso = next(attesi, None)
-        if atteso is None or m[5] != atteso:
-            return esito("non_valida", f"atteso {atteso or 'fine del file'}", numero)
-        if atteso.startswith("ingresso ") or atteso == "finale_fondo 101":
-            ingresso_ms = ultimo_ms
-        if (atteso.startswith("uscita_giocata ") or atteso == "abel_sconfitto") and ultimo_ms == ingresso_ms:
-            return esito("non_valida", "durata nulla sul piano", numero)
-    if atteso := next(attesi, None):
-        return esito("parziale" if numero else "nessuna_prova", f"manca {atteso}", numero + 1)
-    return esito("traccia_coerente", "controllare la provenienza della traccia", numero)
+        if int(m[4]) < aiuti:
+            return esito("non_valida", f"aiuti diminuiti fra righe {numero-1} e {numero}", numero-1)
+        aiuti = int(m[4])
+        if aiuti and prima_assistenza is None:
+            prima_assistenza = numero
+        evento = m[5]
+        if numero == 1:
+            avvio = AVVII.get(evento)
+            if not avvio:
+                return esito("non_valida", "avvio sconosciuto o mancante", numero)
+            continue
 
+        if avvio == "ripresa" and numero == 2:
+            # Una ripresa può cominciare più avanti. Nessun credito per il prefisso.
+            if not evento.startswith(("ingresso ", "avamposto ", "finale_fondo ")) or evento not in PERCORSI[0]:
+                return esito("non_valida", "ripresa senza ingresso identificabile", numero)
+            posizione = PERCORSI[0].index(evento)
+
+        compatibili = tuple(p for p in possibili if p[posizione] == evento)
+        if not compatibili:
+            return esito("non_valida", f"atteso {alternative()}", numero)
+        possibili = compatibili
+        posizione += 1
+        if evento.startswith("ingresso ") or evento == "finale_fondo 101":
+            ingresso_ms = ultimo_ms
+        if (evento.startswith("uscita_giocata ") or evento == "abel_sconfitto") and ultimo_ms == ingresso_ms:
+            return esito("non_valida", "durata nulla sul piano", numero)
+        if evento in (*NINNE, "brucia", "bevi"):
+            ramo = evento
+        elif evento == "cuore_acceso":
+            # Nessuna scelta esplicita nella traccia storica.
+            storica = True
+        elif evento == "offerta_accettata":
+            offerta = True
+        elif evento == "fine finale_fatto":
+            finita = True
+
+    if not numero:
+        return esito("nessuna_prova", "manca l'avvio", 1)
+    if avvio == "ripresa":
+        return esito("ripresa", "sessione ripresa, discesa integrale non attestata", numero)
+    if not finita:
+        return esito("parziale", f"manca {alternative()}", numero + 1)
+    if avvio == "prova" or aiuti:
+        return esito("assistita", "avvio di prova o aiuti durante il percorso", prima_assistenza or 1)
+    if avvio == "guidata":
+        return esito("guidata", "sequenza completa in modalità guidata", numero)
+    return esito("traccia_coerente", "controllare la provenienza della traccia", numero)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path, help="un solo registro UTF-8, anche con BOM")
     parser.add_argument("--traccia", action="store_true",
-                        help="solo per il contratto esterno proposto, non per i log UE")
+                        help="legge una traccia dedicata con id, seq, ms, aiuti ed evento")
     args = parser.parse_args()
     try:
         with args.file.open(encoding="utf-8-sig") as f:

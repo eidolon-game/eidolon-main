@@ -1,3 +1,5 @@
+#include "GolaTraccia.h"
+#include "GolaNinna.h"
 #include "GolaGameMode.h"
 #include "GolaMemoria.h"
 #include "GolaEsterniCenere.h"
@@ -397,7 +399,9 @@ static TSet<TWeakObjectPtr<UPointLightComponent>>& GolaLuciSpentePerDistanza()
     return SpentePerDistanza;
 }
 
-void AGolaGameMode::ClearFloor() { GolaRilievoImposta(0.f, 0, 0.f); { extern void GolaFunghiPulisci(); GolaFunghiPulisci(); extern void GolaMossePulisci(); GolaMossePulisci(); extern void GolaStanzaBossDimentica(); GolaStanzaBossDimentica(); extern void GolaRampinoPulisci(); GolaRampinoPulisci(); extern void GolaTrappolePulisci(); GolaTrappolePulisci(); extern void GolaAcquaPulisci(); GolaAcquaPulisci(); extern void GolaPosturaPulisci(); { extern void GolaFamePulisci(); GolaFamePulisci(); extern void GolaBossFirmePulisci(); GolaBossFirmePulisci(); } GolaPosturaPulisci(); }
+void AGolaGameMode::ClearFloor() {
+	if (FinFase > 0 || FinGigante.Num()) FinaleChiudi();
+	GolaRilievoImposta(0.f, 0, 0.f); { extern void GolaFunghiPulisci(); GolaFunghiPulisci(); extern void GolaMossePulisci(); GolaMossePulisci(); extern void GolaStanzaBossDimentica(); GolaStanzaBossDimentica(); extern void GolaRampinoPulisci(); GolaRampinoPulisci(); extern void GolaTrappolePulisci(); GolaTrappolePulisci(); extern void GolaAcquaPulisci(); GolaAcquaPulisci(); extern void GolaPosturaPulisci(); { extern void GolaFamePulisci(); GolaFamePulisci(); extern void GolaBossFirmePulisci(); GolaBossFirmePulisci(); } GolaPosturaPulisci(); }
 	for (AActor* A : FloorActors) if (A) A->Destroy();
 	FloorActors.Empty(); Interactables.Empty(); Coins.Empty(); KeyDrop = nullptr; ActiveBoss = nullptr; BossBarName.Empty();
 	for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) It->Destroy();
@@ -669,11 +673,12 @@ if (FParse::Param(FCommandLine::Get(), TEXT("diagpiazza"))) {   /* (19 nov) diag
 
 static bool GArrivoCorde = false;   /* (22 nov) risalito con la corda dal piano 1: si arriva alla balza delle corde (GolaMolo.cpp) */
 void AGolaGameMode::EnterCity() {
+	TracciaDa = 0; BoccaDescent = 0.f;
 	bRimescolaVaganti = true;   /* (13 nov) al prossimo ingresso nel dungeon i padroni vaganti cambiano piano */
 	if (InInterior()) ExitInterior();
 	ClearFloor(); CurrentFloor = 0; TimeOnFloor = 0; BuildCity();
 	if (AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) { extern float GolaTerrenoAltezza(float X, float Y); P->SetActorLocation(FVector(0, -200, 120.f + GolaTerrenoAltezza(0.f, -200.f))); if (GArrivoCorde) { extern FVector GolaCordeArrivo(); P->SetActorLocation(GolaCordeArrivo()); if (APlayerController* MzPc = Cast<APlayerController>(P->GetController())) MzPc->SetControlRotation(FRotator(-10.f, 0.f, 0.f)); GArrivoCorde = false; Msg(TEXT("Mani callose ti tirano oltre l'orlo. «Ancora uno vivo!» grida un calatore, e suona la campana.")); } CheckRank(P); }   /* (19 nov) la piazza sta sulla terrazza (~3,6 m): a quota fissa nascevi sotto il terreno e lo vedevi da sotto come un soffitto nero */
-	ShowArea(TEXT("SOGLIA"), TEXT("la città sull'orlo della Gola")); SettaCitta(); BassifondiCostruisci(); RitiCostruisci();   // tossici di cenere, Lenzo, ospedale e carri medici; l'altare del prete e il pentacolo del Mercato Nero
+	ShowArea(TEXT("SOGLIA"), TEXT("la città sull'orlo della Gola")); SettaCitta(); BassifondiCostruisci(); RitiCostruisci(); GolaIndiziPiano(this);   // tossici di cenere, Lenzo, ospedale e carri medici; l'altare del prete e il pentacolo del Mercato Nero
 	if (RitoVitaSalvata > 0.f) if (AGolaCharacter* Pr = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) { Pr->MaxHP = RitoVitaSalvata; RitoVitaSalvata = 0.f; }
 	StartAmbient(TEXT("Soglia"), nullptr);
 	GolaMood(GetWorld(), 0);
@@ -1361,14 +1366,6 @@ if (!bKitGS && F >= 1 && F <= 10 && CentriTutti.Num()) { { extern void GolaSezio
 	}
 	// fonte benedetta ogni 3 piani (non nella Caldera: lì l'acqua è ghiaccio)
 	// PAGINE DEL DIARIO: frammenti di lore lasciati da un Discensore; si trovano in ordine, scendendo
-	{ int32 Next = 0; while (Next < LorePageCount() && Flags.Contains(FString::Printf(TEXT("pagina_%d"), Next))) Next++;
-	  if (bLoreOn && Next < LorePageCount() && F >= 1 + Next * 3 && (FMath::FRand() < 0.6f || FParse::Param(FCommandLine::Get(), TEXT("collaudo")))) { const FIntPoint T = RandomWalkable();
-		UStaticMesh* MzFoglio = GolaNuovoModello(TEXT("Diario"), *FString::Printf(TEXT("P%02d_A"), Next + 1));
-		AActor* Pg = MzFoglio ? Prop(MzFoglio, TileToWorld(T, 5), FVector(1), FLinearColor(1,1,1,0), false) : nullptr;
-		if (!Pg) Pg = Prop(CubeMesh, TileToWorld(T, 25), FVector(0.25f, 0.18f, 0.03f), FLinearColor(0.85f, 0.78f, 0.6f), false);
-		Pg->SetActorRotation(FRotator(0, FMath::FRandRange(0.f, 360.f), 0));
-		Interactables.Add({Pg, FString::Printf(TEXT("pagina:%d"), Next), TEXT("Pagina strappata — Leggi")});
-		APointLight* L = GetWorld()->SpawnActor<APointLight>(TileToWorld(T, 90), FRotator::ZeroRotator); L->PointLightComponent->SetIntensity(900); L->PointLightComponent->SetLightColor(FLinearColor(1.f, 0.85f, 0.55f)); L->PointLightComponent->SetAttenuationRadius(380.f); FloorActors.Add(L); } }
 	if (F % 3 == 0 && !(F >= 31 && F <= 40)) { FIntPoint T = RandomWalkable(); UStaticMesh* FM = GolaMesh(TEXT("Fonte_Benedetta")); AActor* Fonte = Prop(FM ? FM : CylMesh, TileToWorld(T, FM ? 0 : 20), FM ? FVector(1.f) : FVector(1.4f, 1.4f, 0.4f), FLinearColor(0.5f,0.8f,1.f));
 		if (F <= 10) GolaRivestiOggettoCripte(Fonte, TEXT("Fonte"), 140.0, FVector(0, 0, FM ? 0 : -20), 0.0);
 		Interactables.Add({Fonte, TEXT("fonte"), TEXT("Fonte benedetta — Bevi e riempi le fiasche")}); APointLight* L = GetWorld()->SpawnActor<APointLight>(TileToWorld(T, 120), FRotator::ZeroRotator); L->PointLightComponent->SetIntensity(1800); L->PointLightComponent->SetLightColor(FLinearColor(0.5f,0.8f,1.f)); FloorActors.Add(L); }
@@ -1468,6 +1465,7 @@ void AGolaGameMode::EnterFloor(int32 F) {
 		if (RitoVitaSalvata > 0.f) { Pr->MaxHP = RitoVitaSalvata; RitoVitaSalvata = 0.f; }
 		if (F == RitoPianoPenale) { RitoVitaSalvata = Pr->MaxHP; Pr->MaxHP *= 0.5f; Pr->HP = FMath::Min(Pr->HP, Pr->MaxHP); RitoPianoPenale = -1; Msg(TEXT("Il prezzo del rito: su questo piano hai metà della tua vita.")); } } KeyHintT = 0.f; IntroFloor = -1; HuntHintT = FMath::FRandRange(HuntFirstMin, HuntFirstMax); bHuntNear = false; CurrentFloor = F; TimeOnFloor = 0; KillsByTier.Empty(); EcoT = 0; FungoT = 30.f; DeepestFloor = FMath::Max(DeepestFloor, F);
 	BuildFloorGeometry(F); QuestFloor(F); SettaPiano(F); SuccubiPiano(F);
+	if (bLoreOn) GolaIndiziPiano(this);
 	{ extern void GolaRocceAiCubi(UWorld* W, TArray<AActor*>& FloorActors, UStaticMesh* Cubo, const TSet<AActor*>& Escludi, int32 Piano); TSet<AActor*> MzInt; for (const FInteractable& Ii : Interactables) if (Ii.Actor) MzInt.Add(Ii.Actor); GolaRocceAiCubi(GetWorld(), FloorActors, CubeMesh, MzInt, F); }   /* (14 nov) i blocchi-cubo visibili diventano massi veri (GolaRocceAiCubi.cpp) */
 	// lastra scura sotto tutto il piano: tra le mattonelle si vedevano righe bianche (il cielo sotto il pavimento)
 	LastraConBuco(-45.f, 0.5f, FLinearColor(0.02f, 0.018f, 0.016f), false, true, true);   // aperta sotto il baratro (lì si vede il fondo) e sotto la scala d'uscita
@@ -1478,7 +1476,18 @@ void AGolaGameMode::EnterFloor(int32 F) {
 	{ const FString AmbKit = F <= 10 ? TEXT("Sale") : F <= 20 ? TEXT("Bosco") : F <= 30 ? TEXT("Lago") : F <= 40 ? TEXT("Caldera") : F <= 50 ? TEXT("Mare") : F <= 60 ? TEXT("Pietra") : F <= 70 ? TEXT("Sole") : F <= 80 ? TEXT("Tempo") : F <= 90 ? TEXT("Ventre") : TEXT("Bocca");
 	  const bool bHasBrace = BraceRoom.Area() > 0; const FVector BraceC = bHasBrace ? TileToWorld(BraceRoom.Min + (BraceRoom.Max - BraceRoom.Min) / 2, 120) : FVector::ZeroVector; StartAmbient(AmbKit, bHasBrace ? &BraceC : nullptr); }
 	if (AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) {
-		P->SetActorLocation(TileToWorld(StairsUp, 140)); P->bHasFloorKey = false;
+		const bool bMzCollocato = P->SetActorLocation(TileToWorld(StairsUp, 140));
+		P->bHasFloorKey = false;
+		if (bMzCollocato && F >= 1 && F <= 100)
+		{
+			if (TracciaDa != 0 && F == FMath::Abs(TracciaDa) + 1)
+			{
+				if (TracciaDa > 0) GolaTraccia(FString::Printf(TEXT("uscita_giocata %d"), TracciaDa));
+				else GolaTraccia(FString::Printf(TEXT("discesa_avamposto %d"), -TracciaDa));
+			}
+			GolaTraccia(FString::Printf(TEXT("ingresso %d"), F));
+		}
+		TracciaDa = 0;
         // Tornando al Velluto gli abitanti sono amici e la resa non si ripete.
         if (F == 69 && bVellutoVinto) P->bHasFloorKey = true;
         RevealAround(P->GetActorLocation());
@@ -1619,6 +1628,21 @@ void AGolaGameMode::OnKill(AGolaFoe* F) {
 	const int32 Mi = CurrentFloor <= 30 ? FMath::Clamp((CurrentFloor - 1) / 5, 0, 5) : FMath::Clamp(6 + (CurrentFloor - 31) / 10, 6, 12); if (FMath::FRand() < 0.45f) { Materials.FindOrAdd(Mats[Mi])++; Msg(FString::Printf(TEXT("+1 %s"), Mats[Mi])); }
 }
 void AGolaGameMode::OnFoeDied(AGolaFoe* F) {
+	if (!F || F == FinAbel.Get() || F == FinDuelloMira.Get()) return; // il karma della scelta non cambia per la morte di Abel
+	extern bool GolaArenaAttiva();
+	extern bool GolaStanzaBossDentro(const FVector&);
+	if (F->bBoss && F->bDead && CurrentFloor >= 10 && CurrentFloor < 100 && CurrentFloor % 10 == 0
+		&& bLairOpen && !GolaArenaAttiva() && GolaStanzaBossDentro(F->GetActorLocation()))
+	{
+		const int32 MzIndiceTana = MajorBrainOf(CurrentFloor);
+		if (Brains.IsValidIndex(MzIndiceTana) && F->BrainIdx == MzIndiceTana && Brains[MzIndiceTana].bAlive)
+			GolaTraccia(FString::Printf(TEXT("padroni_sconfitti %d"), CurrentFloor));
+	}
+	if (CurrentFloor == 100 && F->bDead && bLairOpen && !GolaArenaAttiva() && GolaStanzaBossDentro(F->GetActorLocation()))
+	{
+		if (F == CoppiaNyx.Get()) Flags.Add(TEXT("duello_nyx"));
+		if (F == CoppiaErebo.Get()) Flags.Add(TEXT("duello_erebo"));
+	}
 	if (F && !F->bGuard) { const FString Nm = F->BossName.IsEmpty() ? F->Def.Name : F->BossName; const bool bNew = !BestiaryKills.Contains(Nm); BestiaryKills.FindOrAdd(Nm)++; if (bNew) { BestiaryInfo.Add(Nm, FString::Printf(TEXT("%d|%s"), (int32)F->Def.Fam, F->Def.Voice.Num() ? *F->Def.Voice[0] : TEXT(""))); Msg(FString::Printf(TEXT("Nuova voce nel bestiario: %s (L)"), *Nm)); } }
 	NemesisOnFoeDied(F); SewerFoeDied(F); if (F && F->Def.Name == TEXT("Principe Calen")) PrincipeMorto(Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)));
 	if (F && F->bCarriesKey) { F->bCarriesKey = false; DropKey(F->GetActorLocation()); }   // ucciso da un altro mostro o da una trappola: la chiave cade lo stesso
@@ -1629,8 +1653,8 @@ void AGolaGameMode::OnFoeDied(AGolaFoe* F) {
     const bool bMzDuello = CurrentFloor == 100 && (F == CoppiaErebo.Get() || F == CoppiaNyx.Get());
     AGolaFoe* MzAltro = bMzDuello ? (F == CoppiaErebo.Get() ? CoppiaNyx.Get() : CoppiaErebo.Get()) : nullptr;
     const bool bMzSuperstite = MzAltro && !MzAltro->bDead;
-    extern bool GolaArenaAttiva(); if (F->bBoss && !bMzSuperstite && CurrentFloor % 10 == 0 && !GolaArenaAttiva()) {   /* (28 nov) padrone battuto nella sua stanza: dopo 5 s torni nel piano, davanti alla tana aperta */
-		extern bool GolaStanzaBossDentro(const FVector& L); AGolaCharacter* MzPw = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+    if (F->bBoss && !bMzSuperstite && CurrentFloor % 10 == 0 && !GolaArenaAttiva()) {   /* (28 nov) padrone battuto nella sua stanza: dopo 5 s torni nel piano, davanti alla tana aperta */
+		AGolaCharacter* MzPw = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
 		if (MzPw && GolaStanzaBossDentro(MzPw->GetActorLocation())) { TWeakObjectPtr<AGolaCharacter> MzWp = MzPw; const FVector MzRit = TileToWorld(Lair, 140.f); FTimerHandle MzTh;
 			GetWorldTimerManager().SetTimer(MzTh, [MzWp, MzRit]() { if (MzWp.IsValid() && MzWp->HP > 0.f) MzWp->SetActorLocation(MzRit, false, nullptr, ETeleportType::TeleportPhysics); }, 5.f, false);
 			Msg(TEXT("La tana trema. Fra poco la Gola ti riporta fuori.")); } }
@@ -1655,6 +1679,11 @@ void AGolaGameMode::OnFoeDied(AGolaFoe* F) {
             if (bMzDuello)
             {
                 const int32 MzIndice = MajorBrainOf(100);
+                if (!Flags.Contains(TEXT("duello_nyx")) || !Flags.Contains(TEXT("duello_erebo")))
+                {
+                    Msg(TEXT("Il duello è incompleto. Rientra al centesimo piano per riprovare."));
+                    return;
+                }
                 if (Brains.IsValidIndex(MzIndice)) Brains[MzIndice].bAlive = false;
             }
             else
@@ -1663,6 +1692,7 @@ void AGolaGameMode::OnFoeDied(AGolaFoe* F) {
                     if (Bosses[B.Index].Name == F->BossName || Bosses[B.Index].EvolvedName == F->BossName)
                         B.bAlive = false;
             }
+            if (CurrentFloor == 70 && F->bBoss && !GolaArenaAttiva()) GolaIndiziPiano(this);
             BossBarName.Empty();
             ActiveBoss = nullptr;
             Msg(FString::Printf(TEXT("%s è caduto. Le scale sono aperte."), *F->BossName));
@@ -1682,28 +1712,8 @@ void AGolaGameMode::OnPlayerDied(AGolaCharacter* P) {
 
 
 // ---------------- PAGINE DEL DIARIO (lore a pezzi, in ordine) ----------------
-static const TCHAR* GLore[] = {
-	TEXT("«Il Concilio dice che il Grigiore è una malattia. Mia madre è diventata grigia in una settimana: prima le mani, poi la voce. Scendo per lei. Scendo perché ce lo chiedono.»"),
-	TEXT("«Al terzo piano un uomo con la divisa di Aurenne mi ha chiesto come si chiamava sua figlia. Non ho avuto il coraggio di rispondergli che non lo sapevo nemmeno io.»"),
-	TEXT("«Gli elfi del quartiere sputano a terra quando passiamo. Ghorza dice che hanno i loro motivi. Non me li ha voluti dire. Ha solo detto: \"Chiedi ai vostri re.\"»"),
-	TEXT("«Brannock dice che i nani hanno smesso di scendere tre generazioni fa. Non per paura: per vergogna. Le prime scale della Gola le hanno scavate loro, a pagamento.»"),
-	TEXT("«Le cronache della Chiesa parlano del Cuore del Patto: chi lo tocca riscrive chi vive e quanto. Il Concilio vuole che siamo noi a toccarlo. Nessuno dice cosa succede agli altri.»"),
-	TEXT("«Sotto il sale ho trovato incisioni naniche. Raccontano di re umani che scesero \"a mani vuote e risalirono pieni\". Pieni di cosa?»"),
-	TEXT("«Il Grigiore non mi fa più paura. Mi fa paura che, ogni volta che muoio e mi risveglio, il fuoco mi sembra un po' meno caldo.»"),
-	TEXT("«Ho incontrato un Errante che ripeteva un nome. Non il suo: il mio. Credo che il Grigiore ricordi chi stai per diventare, prima di te.»"),
-	TEXT("«Tra le radici del bosco c'era una fata morta. Aveva la taglia di una bambina e il viso di una vecchia. Le fate dovrebbero vivere mille anni.»"),
-	TEXT("«I demoni non attaccano per fame. Ci guardano come si guarda chi ti ha chiuso fuori di casa e poi ha cambiato la serratura.»"),
-	TEXT("«Sotto il ventesimo piano la Gola smette di essere una grotta. Le pareti sono tiepide. Ho appoggiato l'orecchio: batte piano, come un cuore che non ha fretta.»"),
-	TEXT("«Le voci del fondo ripetono \"ridacci quello che è nostro\". Stanotte lo dicevano con la voce di mio padre.»"),
-	TEXT("«Ho bevuto l'acqua benedetta e per un'ora le voci hanno taciuto. Poi una ha riso. Ha detto: anche quella l'avete presa da noi.»"),
-	TEXT("«Ho capito cosa portarono su i re: un pezzo della vita degli altri popoli. Per questo noi umani siamo nel mondo. Per questo il mondo ci rivuole indietro.»"),
-	TEXT("«Eppure la guerra degli dei finì quel giorno. Se non avessero rubato, forse oggi non ci sarebbe nessuno, né umano né elfo, a odiarsi.»"),
-	TEXT("«Al quarantesimo piano ho incontrato un altro Portatore. Il suo sangue brillava. Ha detto: \"Il Cuore mi tiene vivo. Lo sento masticare.\"»"),
-	TEXT("«Il Portatore è morto stanotte, sorridendo. Dal suo petto è uscita una luce piccola che è scesa da sola, verso il fondo. Non scappava. Tornava a casa.»"),
-	TEXT("«In fondo si può scegliere: rubare ancora, restituire tutto, o tenerlo per sé. Ho cercato un quarto modo per trenta piani. Non c'è.»"),
-	TEXT("«Se trovi queste pagine: non fidarti di chi ti manda giù. E non fidarti di chi ti dice di restare su. Decidi tu. È l'unica cosa che nessuno può rubarti.»") };
-int32 AGolaGameMode::LorePageCount() const { return UE_ARRAY_COUNT(GLore); }
-FString AGolaGameMode::LorePage(int32 I) const { return GLore[FMath::Clamp(I, 0, (int32)UE_ARRAY_COUNT(GLore) - 1)]; }
+int32 AGolaGameMode::LorePageCount() const { return GolaPagineTotali(); }
+FString AGolaGameMode::LorePage(int32 I) const { return GolaPagina(I); }
 
 // ---------------- MONETE ----------------
 void AGolaGameMode::DropCoins(const FVector& At, int32 Amount) {
@@ -1724,7 +1734,7 @@ void AGolaGameMode::DropKey(const FVector& At) {
 }
 void AGolaGameMode::CoinsTick(float Dt, AGolaCharacter* P) {
 	const FVector PL = P->GetActorLocation();
-	if (AActor* K = KeyDrop.Get()) { K->AddActorWorldRotation(FRotator(0.f, 120.f * Dt, 0.f)); if (FVector::Dist2D(K->GetActorLocation(), PL) < 120.f) { P->bHasFloorKey = true; K->Destroy(); KeyDrop = nullptr; GolaSfx(this, TEXT("Cassa"), PL, 0.8f, 1.4f); Msg(TEXT("Hai la CHIAVE DEL PIANO. Le scale ora si aprono.")); } }
+	if (AActor* K = KeyDrop.Get()) { K->AddActorWorldRotation(FRotator(0.f, 120.f * Dt, 0.f)); if (FVector::Dist2D(K->GetActorLocation(), PL) < 120.f) { if (!P->bHasFloorKey) GolaTraccia(FString::Printf(TEXT("chiave %d"), CurrentFloor)); P->bHasFloorKey = true; K->Destroy(); KeyDrop = nullptr; GolaSfx(this, TEXT("Cassa"), PL, 0.8f, 1.4f); Msg(TEXT("Hai la CHIAVE DEL PIANO. Le scale ora si aprono.")); } }
 	for (int32 i = Coins.Num() - 1; i >= 0; i--) {
 		FGolaCoin& K = Coins[i]; AActor* A = K.A.Get(); if (!A) { Coins.RemoveAt(i); continue; }
 		K.T += Dt; A->AddActorWorldRotation(FRotator(0.f, 220.f * Dt, 0.f));
@@ -2026,8 +2036,9 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 				InteriorActors.Add(SA); FloorActors.Add(SA); Who = SA; }
 			if (!Who) Who = Box(F.At + FVector(0, 0, 85), FVector(45, 45, 170), FLinearColor(0.5f, 0.4f, 0.35f));
 			Interactables.Add({Who, F.Id, F.Label}); }
-		AActor* Crib = Box(FVector(-300, 260, 35), FVector(90, 60, 50), Plank); if (FamPath != 2 && DeepestFloor >= 1) Box(FVector(-300, 260, 66), FVector(30, 30, 18), FLinearColor(0.9f, 0.85f, 0.75f), false);   // culla e fagottino (vuota se Abel è sparito)
-		Interactables.Add({Crib, TEXT("fam_neonato"), FamPath == 2 ? TEXT("La culla di Abel") : (DeepestFloor < 1 ? TEXT("La vecchia culla, vuota") : TEXT("Il tuo fratellino (Abel), nella culla"))}); }
+		AActor* Crib = Box(FVector(-300, 260, 35), FVector(90, 60, 50), Plank); const bool bMzCullaVuota = FamPath == 2 || Flags.Contains(TEXT("mira_morta")) || Flags.Contains(TEXT("finale_fatto"));
+		if (!bMzCullaVuota && DeepestFloor >= 1) Box(FVector(-300, 260, 66), FVector(30, 30, 18), FLinearColor(0.9f, 0.85f, 0.75f), false);   // culla e fagottino (vuota se Abel è sparito)
+		Interactables.Add({Crib, TEXT("fam_neonato"), bMzCullaVuota ? TEXT("La culla di Abel") : (DeepestFloor < 1 ? TEXT("La vecchia culla, vuota") : TEXT("Il tuo fratellino (Abel), nella culla"))}); }
 	if (!bTemple) for (int i = 0; i < 5; i++) if (UStaticMesh* CM = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/LaGola/Env/SM_Cassa_Piccola.SM_Cassa_Piccola"))) Add(Prop(CM, O + FVector(R.FRandRange(-W / 2 + 80, W / 2 - 80), -D / 2 + 90 + R.FRandRange(0, 60), 0), FVector(1.f), FLinearColor(1, 1, 1, 0)));
 	// luci calde (e una fredda nel tempio)
 	const FLinearColor LC = bTemple ? FLinearColor(1.f, 0.7f, 0.42f) : FLinearColor(1.f, 0.66f, 0.34f);   /* (15 nov) la chiesa: la luce fredda viene dalle finestre, quella calda dalle candele */
@@ -2061,6 +2072,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 		}, 6.f, false); }
 	if (Kind == TEXT("casa_mia")) { Flags.Remove(TEXT("visita_casa_dovuta")); VisitaGiorno = (DeepestFloor / 5 + 1) * 5;   // visita fatta: la prossima al prossimo traguardo (ogni 5 piani)
 		if (!Flags.Contains(TEXT("mira_cucina_fatta")) && FamStage() == 0 && FamPath == 0) { FTimerHandle Tc; GetWorldTimerManager().SetTimer(Tc, [this]() { if (InteriorKind == TEXT("casa_mia")) CuocaInizia(); }, 1.5f, false); } }
+	GolaIndiziPiano(this);
 	GolaMood(GetWorld(), -1);
 }
 void AGolaGameMode::ExitInterior() {
@@ -2072,10 +2084,13 @@ void AGolaGameMode::ExitInterior() {
 
 // ---------------- Interaction ----------------
 void AGolaGameMode::Interact(AGolaCharacter* P) {
-	if (MenuKind > 0) return;
+	if (MenuKind > 0 || (FinFase > 0 && FinFase != 4)) return;
 	FInteractable* Best = FocusInteractable(P);
 	if (!Best) return;
 	const FString K = Best->Kind;
+	if (bLoreOn && GolaIndizioUsa(this, K, P)) return;
+	if (bLoreOn) GolaIndizioDialogo(this, K, P);
+	if (ZeroInvito(K)) return;
 	if (FedeInteract(K, P)) return; if (FinaleInteract(K, P)) return;   // edicole, botteghe, servizi del borgo, case private (GolaBorgo.cpp)
 	if (K.StartsWith(TEXT("folla:")) && TryCatchThief(FCString::Atoi(*K.Mid(6)), P)) return;
 	if (K.StartsWith(TEXT("folla:")) && MoglieInteract(FCString::Atoi(*K.Mid(6)), P)) return;   // la moglie del cliente della Casa del Peccato
@@ -2098,7 +2113,7 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 	if (K.StartsWith(TEXT("negozio:"))) { NegozioApri(K.Mid(8)); return; }
 	if (K.StartsWith(TEXT("avv:"))) { Msg(AvampostoVoce(FCString::Atoi(*K.Mid(4)))); return; }
 	if (K == TEXT("avamposto_fabbro")) { AvampostoRipara(P); return; }
-	if (K == TEXT("avamposto_scendi")) { const int32 F = AvampostoN * 20 + 1; ExitInterior(); EnterFloor(F); return; }
+	if (K == TEXT("avamposto_scendi")) { const int32 F = AvampostoN * 20 + 1; TracciaDa = -AvampostoN * 20; ExitInterior(); EnterFloor(F); return; }
 	if (K == TEXT("avamposto_ritorno")) { SaveGame(TEXT("avamposto")); ExitInterior(); EnterCity(); return; }
 	if (K == TEXT("fabbri") || K == TEXT("frecciaio") || K == TEXT("armaiolo") || K == TEXT("sarto") || K == TEXT("gioielliere") || K == TEXT("accessori") || K == TEXT("alchimista") || K == TEXT("canne")) { NegozioApri(K); return; }
 	if (K == TEXT("mappa_piano")) { for (int32 k = 0; k < Seen.Num(); k++) Seen[k] = 1; bMappaPiano = true; Msg(TEXT("Srotoli la pergamena: qualcuno ha disegnato tutto il piano, fino all'ultima nicchia. Scale, padrone, casse: ora li vedi sulla mappa.")); GolaSfx2D(this, TEXT("Cassa"), 0.5f, 1.3f); if (Best->Actor) Best->Actor->Destroy(); Best->Actor = nullptr; Best->Kind = TEXT("raccolto"); return; }
@@ -2170,13 +2185,10 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 	if (K.StartsWith(TEXT("door:"))) { FString L = Best->Label; L.RemoveFromStart(TEXT("Entra — ")); EnterInterior(K.Mid(5), L, Best->Actor); return; }
 	if (K == "exit") { ExitInterior(); return; }
 	if (K == "bacheca") { OpenMenu(1); return; }   // bacheca delle missioni della Gilda (menu)
-	if (K.StartsWith(TEXT("pagina:"))) { const int32 Ix = FCString::Atoi(*K.Mid(7)); Flags.Add(FString::Printf(TEXT("pagina_%d"), Ix)); P->AddXP(40);
-		CurDlg = FGolaDialogue(); CurDlg.Id = TEXT("pagina"); FGolaNode Nd; Nd.Speaker = FString::Printf(TEXT("Diario di un Discensore — pagina %d di %d"), Ix + 1, LorePageCount()); Nd.Line = LorePage(Ix);
-		FGolaChoice Ch; Ch.Text = TEXT("Metti via la pagina"); Nd.Choices.Add(Ch); CurDlg.Nodes.Add(Nd); DlgNode = 0;
-		Best->Actor->SetActorHiddenInGame(true); Best->Actor->SetActorEnableCollision(false); Best->Kind = TEXT("letta"); return; }
 	if (K == "lair_door") { if (!P->bHasFloorKey) { Msg(TEXT("La porta della tana non ha maniglia, solo una serratura. Serve la Chiave del Piano.")); return; }
 		P->bHasFloorKey = false; bLairOpen = true; for (FInteractable& I : Interactables) if (I.Kind == TEXT("lair_door") && I.Actor) { I.Actor->Destroy(); I.Actor = nullptr; }
 		Interactables.RemoveAll([](const FInteractable& I) { return I.Kind == TEXT("lair_door"); }); GolaSfx2D(this, TEXT("Porta"), 1.f, 0.7f);
+		GolaTraccia(FString::Printf(TEXT("tana_aperta %d"), CurrentFloor));
 		Msg(TEXT("La chiave gira da sola, come se la porta la aspettasse. La tana è aperta."));
 		{ const int32 MzLb = MajorBrainOf(CurrentFloor);   /* (28 nov) la porta della tana porta nella STANZA DEL PADRONE, sempre uguale (GolaStanzaBoss.cpp) */
 		  if (MzLb >= 0 && Brains[MzLb].bAlive) { extern FVector GolaStanzaBoss(AGolaGameMode*, const FString&, int32); const FVector MzC = GolaStanzaBoss(this, Bosses[MzLb].Name, Bosses[MzLb].LairFloor);
@@ -2190,11 +2202,14 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 		return; }
 	if ((K == "stairs_down" || K == "stairs_down_argano") && CurrentFloor == 0 && Flags.Contains(TEXT("visita_casa_dovuta")) && !FParse::Param(FCommandLine::Get(), TEXT("collaudo")) && !FParse::Param(FCommandLine::Get(), TEXT("partita"))) {
 		Msg(TEXT("Prima di scendere passa da casa: la tua famiglia ti aspetta. (Casa tua, vicino alla piazza)")); return; }
+	if ((K == "stairs_down" || K == "stairs_down_argano") && CurrentFloor == 0 && Flags.Contains(TEXT("zero_mira")) && !Flags.Contains(TEXT("finale_fatto"))) { if (FinFase == 0) FinaleRiprendi(); return; }
+	if ((K == "stairs_down" || K == "stairs_down_argano") && CurrentFloor == 0 && Flags.Contains(TEXT("fin_iniziato")) && !Flags.Contains(TEXT("finale_fatto"))) { FinaleRiprendi(); return; }
 	if (K == "stairs_down" && CurrentFloor == 0 && DeepestFloor > 1 && !FParse::Param(FCommandLine::Get(), TEXT("collaudo")) && !FParse::Param(FCommandLine::Get(), TEXT("partita"))) { ArganoSel = FMath::Clamp(ArganoSel > 0 ? ArganoSel : DeepestFloor, 1, DeepestFloor); if (const int32 PM = PianoMissione()) { ArganoSel = FMath::Clamp(PM, 1, DeepestFloor); Msg(FString::Printf(TEXT("Missione della Gilda: vai al piano %d.%s"), PM, PM > DeepestFloor ? TEXT(" L'argano arriva solo fin dove sei già sceso: il resto a piedi.") : TEXT(""))); } OpenMenu(6); return; }   // ARGANO: scegli il piano, fino al più profondo che hai conquistato
 	if (K == "stairs_down") { if (CurrentFloor > 0 && !P->bHasFloorKey && !(CurrentFloor % 10 == 0 && bLairOpen)) { Msg(TEXT("Le scale sono sigillate. Serve la Chiave del Piano: cercala nelle casse o addosso ai mostri.")); return; } if (CurrentFloor % 10 == 0 && CurrentFloor > 0) { const int32 B = MajorBrainOf(CurrentFloor); if (B >= 0 && Brains[B].bAlive && Brains[B].Floor == CurrentFloor && ActiveBoss && !ActiveBoss->bDead) { Msg(TEXT("La tana è sigillata finché il padrone è dentro.")); return; } } if (CurrentFloor % 5 == 0 && CurrentFloor > 0) Checkpoint = CurrentFloor + 1;
-		if (CurrentFloor > 0 && bPortaAperta) { if (const int32 Av = AvampostoDi(CurrentFloor + 1)) { EnterAvamposto(Av); return; } if (CurrentFloor + 1 > 100) { EnterFinale(); return; } EnterFloor(CurrentFloor + 1); return; }   // porta già aperta: si scende
+		if (CurrentFloor > 0 && bPortaAperta) { TracciaDa = CurrentFloor; if (const int32 Av = AvampostoDi(CurrentFloor + 1)) { EnterAvamposto(Av); return; } if (CurrentFloor + 1 > 100) { EnterFinale(); return; } EnterFloor(CurrentFloor + 1); return; }   // porta già aperta: si scende
 		if (CurrentFloor > 0 && !ExitLeaf.IsValid() && bScendiCorda) { PortaApertaECorda(); return; }   // la corda sul baratro: legata, ora si sceglie
 		if (CurrentFloor > 0 && ExitLeaf.IsValid()) { if (PortaApreT <= 0.f) { PortaApreT = PortaDurata; PortaDest = CurrentFloor + 1; P->GetCharacterMovement()->DisableMovement(); GolaSfx2D(this, TEXT("Porta"), 1.f, 0.6f); P->Say(TEXT("La chiave gira. La porta si apre.")); } return; }   // animazione d'apertura, poi si scende
+		TracciaDa = CurrentFloor;
 		if (const int32 Av = AvampostoDi(CurrentFloor + 1)) { EnterAvamposto(Av); return; } EnterFloor(CurrentFloor + 1); return; }
 	if (K == "bocca") {
         if (!P->bHasFloorKey && !(CurrentFloor == 100 && bLairOpen)) { Msg(TEXT("Il gancio non scende: la Bocca vuole la Chiave del Piano.")); return; }
@@ -2203,7 +2218,10 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
         {
             // La chiave apre la tana e viene consumata. Non basta averla in borsa.
             const int32 MzPadrone = MajorBrainOf(CurrentFloor);
-            if (!bLairOpen || !Brains.IsValidIndex(MzPadrone) || Brains[MzPadrone].bAlive ||
+            const bool bMzPatto = GolaSetteVersi(this) && (Flags.Contains(TEXT("ninna_nyx")) != Flags.Contains(TEXT("ninna_erebo")));
+            const bool bMzSconfitti = Flags.Contains(TEXT("coppia_morta")) &&
+                !Flags.Contains(TEXT("ninna_nyx")) && !Flags.Contains(TEXT("ninna_erebo"));
+            if ((!bMzSconfitti && !bMzPatto) || !bLairOpen || !Brains.IsValidIndex(MzPadrone) || Brains[MzPadrone].bAlive ||
                 (CoppiaNyx.IsValid() && !CoppiaNyx->bDead) || (CoppiaErebo.IsValid() && !CoppiaErebo->bDead))
             {
                 Msg(TEXT("Il gancio resta fermo. Sconfiggi Erebo e Nyx nella tana."));
@@ -2294,6 +2312,9 @@ void AGolaGameMode::Choose(int32 Idx) {
 	if (Nd.Choices.Num() == 0) { DlgNode = -1; return; }
 	if (Idx < 0 || Idx >= Nd.Choices.Num()) return;
 	const FGolaChoice Ch = Nd.Choices[Idx];
+	if (CurDlg.Id == TEXT("zero_ascolto")) { if (FadeNeroT <= 0.f) DlgNode = -1; return; }
+	if (CurDlg.Id.StartsWith(TEXT("zero_"))) { ZeroScegli(Idx); return; }
+	if (CurDlg.Id == TEXT("fin_offerta") || CurDlg.Id == TEXT("fin_cuore")) { FinaleScegli(Idx); return; }
 	if (!Ch.RepRace.IsEmpty() && Ch.RepDelta) { Rep.FindOrAdd(Ch.RepRace) += Ch.RepDelta; Log.Insert(FString::Printf(TEXT("Reputazione %s %+d"), *Ch.RepRace, Ch.RepDelta), 0); }
 	if (Ch.Flag.StartsWith(TEXT("stoapri:"))) { extern bool GolaStorieParla(AGolaGameMode*, const FString&); if (!GolaStorieParla(this, Ch.Flag.Mid(8))) DlgNode = -1; return; }
 	if (Ch.Flag.StartsWith(TEXT("sto:"))) { extern void GolaStorieScelta(AGolaGameMode*, const FString&); GolaStorieScelta(this, Ch.Flag); if (InDialogue()) DlgNode = Ch.Next; return; }   /* (21 nov) storie */
@@ -2487,6 +2508,33 @@ FInteractable* AGolaGameMode::FocusInteractable(AGolaCharacter* P) {
 bool AGolaGameMode::CurrentObjective(AGolaCharacter* P, FString& Text, FVector& Where, FString& Sub) {
 	Where = FVector::ZeroVector; Sub.Empty(); if (!P) return false;
 	auto Find = [&](const TCHAR* Kind) -> AActor* { for (auto& I : Interactables) if (I.Actor && I.Kind == Kind) return I.Actor; return nullptr; };
+	if (FinFase > 0)
+	{
+		if (FinFase == 4 && InteriorKind == TEXT("finale_gigante") && FinPasso == 0)
+		{
+			const bool bMzVene = FinSquarci < 3;
+			AActor* MzObiettivo = Find(bMzVene ? TEXT("fin_squarcia") : TEXT("fin_fuoco"));
+			if (!IsValid(MzObiettivo)) return false;
+			Text = bMzVene ? TEXT("Apri le vene di Varn") : TEXT("Raggiungi il cuore di Varn");
+			Sub = bMzVene ? TEXT("Segui il battito tra le costole") : TEXT("Scegli il destino della Gola");
+			Where = MzObiettivo->GetActorLocation();
+			return true;
+		}
+		if (FinFase == 2)
+		{
+			Text = Flags.Contains(TEXT("fin_alleanza")) ? TEXT("Spezza la difesa della Gilda") : TEXT("Difendi Soglia");
+			for (const auto& MzNemico : FinServi)
+				if (MzNemico.IsValid() && !MzNemico->bDead) { Where = MzNemico->GetActorLocation(); return true; }
+		}
+		if (FinFase == 1 || FinFase == 4 || FinFase == 6)
+		{
+			if (!IsValid(ActiveBoss) || ActiveBoss->bDead) return false;
+			Text = FinFase == 6 ? TEXT("Affronta Mira") : TEXT("Affronta Abel");
+			Where = ActiveBoss->GetActorLocation();
+			return true;
+		}
+		return false;
+	}
 	if (CurrentFloor == 0) {
 		if (InInterior() && (Flags.Contains("obj_gilda") || InteriorKind != TEXT("guild"))) { Text = TEXT("Esci dall'edificio"); Sub = TEXT("La porta alle tue spalle"); if (AActor* A = Find(TEXT("exit"))) { Where = A->GetActorLocation(); return true; } return true; }
 		if (!Flags.Contains("obj_gilda")) { Text = TEXT("Registrati alla Gilda dei Discensori"); Sub = TEXT("Il grande edificio a ovest della piazza"); if (AActor* A = Find(TEXT("guild"))) { Where = A->GetActorLocation(); Sub = TEXT("Parla con Orwen al bancone"); return true; } if (AActor* A = Find(TEXT("door:guild"))) { Where = A->GetActorLocation(); return true; } return false; }
@@ -2507,7 +2555,7 @@ bool AGolaGameMode::CurrentObjective(AGolaCharacter* P, FString& Text, FVector& 
 	}
 	if (!P->bHasFloorKey) {
 		Text = TEXT("Trova la Chiave del Piano");
-		if (bKeyOnMob) { if (AActor* KA = KeyDrop.Get()) { Sub = TEXT("È caduta a terra: raccoglila"); Where = KA->GetActorLocation(); return true; } Sub = TEXT("La porta uno dei mostri del piano: non sai quale finché non lo uccidi. Chi la porta, da vicino, tintinna."); return true; }
+		if (bKeyOnMob) { if (AActor* KA = KeyDrop.Get()) { Sub = TEXT("È caduta a terra: raccoglila"); Where = KA->GetActorLocation(); return true; } Sub = TEXT("Il mostro con la chiave tintinna da vicino."); return true; }
 		else { Sub = TEXT("È chiusa in una cassa grande"); for (TActorIterator<AGolaChest> It(GetWorld()); It; ++It) if (It->Content == EChestContent::Key && !It->bOpened) { Where = It->GetActorLocation(); return true; } }
 		return true;
 	}
@@ -2543,7 +2591,7 @@ void AGolaGameMode::Tick(float Dt) {
 	if (PortaApreT > 0.f) { PortaApreT -= Dt; const float K = FMath::Clamp(1.f - PortaApreT / PortaDurata, 0.f, 1.f);   // le ante scendono nel pavimento con un tremito
 		if (AActor* Lf = ExitLeaf.Get()) Lf->SetActorLocation(ExitLeaf0 + FVector(FMath::Sin(K * 60.f) * 2.f * (1.f - K), 0, -330.f * FMath::InterpEaseInOut(0.f, 1.f, K, 2.f)));
 		if (PortaApreT <= 0.f) { PortaApreT = 0.f; P->GetCharacterMovement()->SetMovementMode(MOVE_Walking); PortaApertaECorda(); } return; }   // (8 nov) la porta resta aperta e cade la corda di risalita: scegli tu se scendere o tornare su   // sotto il 100: il fondo, Abel;   // dopo i padroni dei piani 20/40/60/80: l'avamposto
-	if (BoccaDescent > 0) { BoccaDescent -= Dt; P->AddActorWorldOffset(FVector(0, 0, -90.f * Dt), false); P->AddControllerYawInput(14.f * Dt); if (FMath::Fmod(BoccaDescent, 2.f) < Dt) { static const TCHAR* W[] = { TEXT("...non scendere..."), TEXT("...resta con noi..."), TEXT("...anche tu, presto..."), TEXT("...ci ricordiamo di te...") }; Shout(nullptr, W[FMath::RandRange(0,3)]); } if (BoccaDescent <= 0) { P->GetCharacterMovement()->SetMovementMode(MOVE_Walking); EnterFloor(BoccaTarget); } return; }
+	if (BoccaDescent > 0) { BoccaDescent -= Dt; P->AddActorWorldOffset(FVector(0, 0, -90.f * Dt), false); P->AddControllerYawInput(14.f * Dt); if (FMath::Fmod(BoccaDescent, 2.f) < Dt) { static const TCHAR* W[] = { TEXT("...non scendere..."), TEXT("...resta con noi..."), TEXT("...anche tu, presto..."), TEXT("...ci ricordiamo di te...") }; Shout(nullptr, W[FMath::RandRange(0,3)]); } if (BoccaDescent <= 0) { P->GetCharacterMovement()->SetMovementMode(MOVE_Walking); TracciaDa = CurrentFloor; EnterFloor(BoccaTarget); } return; }
 	{ GOLA_PROF("Luci"); LuciTick(Dt, P); } { GOLA_PROF("Varie"); EsecuzioneTick(Dt, P); FedeTick(Dt, P); WorldTick(Dt, P); CiboTick(Dt, P); SettaTick(Dt, P); CutsceneTick(Dt, P); CoppiaTick(Dt, P); FinaleTick(Dt, P); BossIntroTick(P); MountTick(Dt, P); SewerNightTick(Dt, P); }
 	{ extern void GolaPgFotoTick(AGolaCharacter*, float); GolaPgFotoTick(P, Dt); extern void GolaPgPoseTick(AGolaCharacter*, float); GolaPgPoseTick(P, Dt); extern void GolaPgControlla(AGolaCharacter*, float); GolaPgControlla(P, Dt); }   /* -fotopg -fotopose */
 	{ extern void GolaPrecaricaTick(AGolaGameMode*, float); GolaPrecaricaTick(this, Dt); }   /* (24 nov) i pezzi del prossimo strato in sottofondo */
@@ -2856,6 +2904,7 @@ bool AGolaGameMode::LoadGame() {
 		if (B.bEvoMinerali) B.ElemMin = BossElemMinerale(i); if (S->BossKills.IsValidIndex(i)) B.KillsBlock = S->BossKills[i]; }
 	if (S->BossStato.Num() == 0) for (FBossBrain& B : Brains) B.Cristalli = 3;   // salvataggio vecchio: cristalli al loro posto
 	MediaMostri = S->MediaMostri > 1.f ? S->MediaMostri : 200.f; MediaN = 10;
+	GolaTracciaInizio(true);
 	return true;
 }
 

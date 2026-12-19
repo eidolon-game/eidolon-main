@@ -1,3 +1,5 @@
+#include "GolaTraccia.h"
+#include "GolaNinna.h"
 #include "GolaAudio.h"
 #include "Engine/SkeletalMesh.h"
 #include "Containers/Ticker.h"
@@ -934,11 +936,11 @@ void AGolaCharacter::TestTick(float Dt) {
 		if (Once(1, 1.0f) && GM) { for (auto& I : GM->Interactables) if (I.Actor && I.Kind == TEXT("stable")) { SetActorLocation(I.Actor->GetActorLocation() + FVector(0, -150, 60)); if (PC) PC->SetControlRotation(FRotator(-10, 90, 0)); break; } }
 		if (Once(2, 1.8f)) Press(IA_Interact);
 		if (Once(3, 3.0f)) { const bool bBought = OwnsMount(0); if (bMounted) ToggleMount(); ToggleMount(); Res(TEXT("Comprare e richiamare il cavallo"), bBought && bMounted, FString::Printf(TEXT("posseduti %d, in sella %d, monete %d"), MountsOwned, bMounted ? 1 : 0, Monete)); if (bMounted) ToggleMount(); Next(); } break;
-	// --- lore: una pagina del diario sul piano 1 si raccoglie e si legge ---
+	// --- lore: la prima pagina sorteggiata nelle Cripte si raccoglie e si legge ---
 	case 36: if (!AGolaGameMode::bLoreOn) { Res(TEXT("Pagina del diario"), true, TEXT("diario spento per ora")); Next(); break; }
-		if (Once(0, 0.f) && GM) { for (int k = 0; k < 20; k++) GM->Flags.Remove(FString::Printf(TEXT("pagina_%d"), k)); GM->EnterFloor(1); }
+		if (Once(0, 0.f) && GM) { for (int k = 0; k < 20; k++) GM->Flags.Remove(FString::Printf(TEXT("pagina_%d"), k)); const int32 MzPrima = GolaPianoPrimaPagina(GM); if (MzPrima < 1) { Res(TEXT("Pagina del diario"), false, TEXT("blocco senza pagina")); Next(); break; } GM->EnterFloor(MzPrima); }
 		if (Once(1, 1.5f) && GM) { bool bF = false; for (auto& I : GM->Interactables) if (I.Actor && I.Kind.StartsWith(TEXT("pagina:"))) { SetActorLocation(I.Actor->GetActorLocation() + FVector(-110, 0, 70)); if (PC) PC->SetControlRotation(FRotator(-20, 0, 0)); bF = true; break; }
-			if (!bF) { Res(TEXT("Pagina del diario"), false, TEXT("nessuna pagina sul piano 1")); Next(); break; } }
+			if (!bF) { Res(TEXT("Pagina del diario"), false, TEXT("nessuna pagina sul piano estratto")); Next(); break; } }
 		if (Once(2, 2.3f)) Press(IA_Interact);
 		if (Once(3, 3.3f) && GM) { const bool bOk = GM->InDialogue() && GM->CurDlg.Id == TEXT("pagina"); Res(TEXT("Pagina del diario"), bOk, bOk ? GM->CurDlg.Nodes[0].Speaker : GM->WorldMsg); for (int k = 0; k < 4 && GM->InDialogue(); k++) GM->Choose(0); Next(); } break;
 	// --- fendente caricato: tieni premuto l'attacco ---
@@ -1346,7 +1348,7 @@ void AGolaCharacter::TestTick(float Dt) {
 			GM->World.Day = D0; GM->World.Hour = H0;
 			Res(TEXT("Giorno della Fiamma"), Tempio > Feriale * 3 && Tempio > 60, FString::Printf(TEXT("a messa alle 10: festa %d, giorno feriale %d"), Tempio, Feriale)); Next(); } break;
 	// --- FINALE: piano 101 con Abel -> il villaggio dei servi -> il gigante a tasti a tempo -> dentro il gigante -> Abel muore ---
-	case 83: if (Once(0, 0.f) && GM) { bGodMode = true; GM->Flags.Remove(TEXT("finale_fatto")); GM->EnterFloor(101); GT.Txt = FString::Printf(TEXT("piano %d, Abel %d"), GM->CurrentFloor, GM->FinAbel.IsValid()); }
+	case 83: if (Once(0, 0.f) && GM) { GolaTracciaAiuto(); bGodMode = true; GM->Flags.Remove(TEXT("finale_fatto")); GM->EnterFloor(101); GT.Txt = FString::Printf(TEXT("piano %d, Abel %d"), GM->CurrentFloor, GM->FinAbel.IsValid()); }
 		if (Once(1, 1.5f) && GM) { if (AGolaFoe* A = GM->FinAbel.Get()) A->HP = A->MaxHP * 0.3f; }
 		if (Once(2, 9.5f) && GM) { GT.Acq = GM->FinFase == 2 && GM->CurrentFloor == 0 ? 1 : 0; GT.Txt += FString::Printf(TEXT("; villaggio %d (servi %d)"), GT.Acq, GM->FinServiTot); GM->FinServiTot = FMath::Min(GM->FinServiTot, GM->FinUccisi + 6); GM->Flags.Add(TEXT("isaia_sacrificio")); }   // per il collaudo bastano pochi servi
 		if (Once(3, 12.0f) && GM) { GT.Pot = GM->FinServi.Num(); for (const TWeakObjectPtr<AGolaFoe>& W : GM->FinServi) if (AGolaFoe* F = W.Get()) if (!F->bDead) DealDamage(F, 1e7f, false); }
@@ -1355,11 +1357,12 @@ void AGolaCharacter::TestTick(float Dt) {
 		if (TestStep == 83 && GM && GM->FinFase == 3 && GM->QteAttivo() && GM->QteT < GM->QteMax - 0.3f) GM->QtePremi(GM->QteKind, this);   // il collaudo preme sempre il tasto giusto
 		if (Once(6, 45.0f) && GM) { GT.HP = GM->FinFase == 4 ? 1.f : 0.f; GT.Txt += FString::Printf(TEXT("; tasti a tempo %d/%d, dentro %d"), GM->QteOk, GM->QteN, GM->FinFase == 4);
 			for (int32 i = GM->Interactables.Num() - 1; i >= 0; i--) if (GM->Interactables.IsValidIndex(i) && GM->Interactables[i].Kind == TEXT("fin_squarcia") && GM->Interactables[i].Actor) { SetActorLocation(GM->Interactables[i].Actor->GetActorLocation() + FVector(-120, 0, 60)); GM->FinaleInteract(TEXT("fin_squarcia"), this); }
-			GM->FinaleInteract(TEXT("fin_fuoco"), this); GT.Yaw = (float)GM->FinSquarci; }
+			GM->FinaleInteract(TEXT("fin_fuoco"), this); if (GM->InDialogue() && GM->CurDlg.Id == TEXT("fin_cuore")) GM->Choose(0); GT.Yaw = (float)GM->FinSquarci; }
 		if (Once(7, 50.0f) && GM) { GT.Z0 = GM->FinAbel.IsValid() ? 1.f : 0.f; if (AGolaFoe* A = GM->FinAbel.Get()) DealDamage(A, 1e8f, false); }
 		if (Once(8, 53.0f) && GM) { const bool bFine = GM->Flags.Contains(TEXT("finale_fatto"));
 			Res(TEXT("Finale: Abel, villaggio, gigante, dentro"), GT.Acq == 1 && GT.Acq2 == 1 && GT.HP > 0.f && GT.Yaw >= 3.f && GT.Z0 > 0.f && bFine, FString::Printf(TEXT("%s; vene squarciate %.0f, Abel esce %d, fine %d"), *GT.Txt, GT.Yaw, GT.Z0 > 0.f, bFine));
-			GM->FinFase = 0; GM->QteKind = -1; GM->Flags.Remove(TEXT("finale_fatto")); if (GM->InInterior()) GM->ExitInterior(); GM->EnterCity(); bGodMode = false; Next(); } break;
+			GM->FinaleChiudi();
+			for (const TCHAR* MzTestFlag : { TEXT("fin_iniziato"), TEXT("fin_villaggio"), TEXT("fin_qte"), TEXT("fin_dentro"), TEXT("fin_brucia"), TEXT("fin_cenere"), TEXT("finale_fatto") }) GM->Flags.Remove(MzTestFlag); if (GM->InInterior()) GM->ExitInterior(); GM->EnterCity(); bGodMode = false; Next(); } break;
 	// --- STATI ALTERATI: il veleno toglie vita, l'Antidoto lo toglie; luce e buio si ribaltano col karma ---
 	case 84: if (Once(0, 0.f)) { bGodMode = false; for (float& V : Stato) V = 0.f; HP = MaxHP; GT.HP = HP; AccumulaStato(0, 70.f); GT.Txt = FString::Printf(TEXT("veleno %.0f"), Stato[0]); }
 		if (Once(1, 2.5f) && GM) { const float Perso = GT.HP - HP; GM->Materials.FindOrAdd(TEXT("Antidoto")) += 1; const int32 Prima = GM->Materials.FindRef(TEXT("Antidoto")); const bool bUso = UsaOggetto(TEXT("Antidoto"));
