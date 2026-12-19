@@ -1635,7 +1635,7 @@ void AGolaCharacter::PartitaTick(float Dt) {
 		FFileHelper::SaveStringArrayToFile(Log, *(FPaths::ProjectSavedDir() / TEXT("partita.txt")), FFileHelper::EEncodingOptions::ForceUTF8); };   // salvato a ogni nota: se crasha resta fin dove è arrivata
 	PartitaT += Dt;
 	if (FParse::Param(FCommandLine::Get(), TEXT("camminata"))) {   /* (13 nov) GIOCARE COME UN UMANO: a piedi, niente teletrasporti, dalla Gilda alla Gola e per il borgo; annota tempi, blocchi e percorsi impossibili in Saved\camminata.txt */
-		static TArray<FString> CLog; static int32 Leg = -1, CShot = 0, CBlocchi = 0; static float LegT = 0.f, CStuckT = 0.f, CPathT = 0.f, CPosT = 0.f; static FVector CLast = FVector::ZeroVector, CWp = FVector::ZeroVector;
+		static TArray<FString> CLog; static int32 Leg = -1, CShot = 0, CBlocchi = 0, MzSaltate = 0; static float LegT = 0.f, CStuckT = 0.f, CPathT = 0.f, CPosT = 0.f; static FVector CLast = FVector::ZeroVector, CWp = FVector::ZeroVector;
 		struct FTappa { FString Nome; FVector Dove; }; static TArray<FTappa> Tappe;
 		auto CNote = [&](const FString& L) { CLog.Add(FString::Printf(TEXT("[%6.1fs] %s"), PartitaT, *L)); UE_LOG(LogTemp, Warning, TEXT("[CAMMINATA] %s"), *L); FFileHelper::SaveStringArrayToFile(CLog, *(FPaths::ProjectSavedDir() / TEXT("camminata.txt")), FFileHelper::EEncodingOptions::ForceUTF8); };
 		if (Leg < 0) { if (PartitaT < 4.f) return;
@@ -1695,7 +1695,7 @@ void AGolaCharacter::PartitaTick(float Dt) {
                     MzTempiMs[(MzN-1)/2], MzTempiMs[(MzN-1)*95/100], MzTempiMs[(MzN-1)*99/100], MzLenti);
             }
             if (Leg < Tappe.Num()) CNote(TEXT("Limite di tempo raggiunto, percorso parziale"));
-            CNote(FString::Printf(TEXT("FINE: tappe raggiunte fino alla %d su %d, blocchi %d"), FMath::Min(Leg, Tappe.Num()), Tappe.Num(), CBlocchi));
+            CNote(FString::Printf(TEXT("FINE: tappe raggiunte %d su %d, blocchi %d, saltate %d, pendenti %d"), Leg - MzSaltate, Tappe.Num(), CBlocchi, MzSaltate, Tappe.Num() - Leg));
             PartitaT = -1.f;
             PC->ConsoleCommand(TEXT("quit"));
             return;
@@ -1704,7 +1704,7 @@ void AGolaCharacter::PartitaTick(float Dt) {
 		const FVector CGoal = Tappe[Leg].Dove; const float CDist = FVector::Dist2D(CGoal, GetActorLocation()); LegT += Dt;
 		auto Foto = [&](const FString& Pre) { if (MzNoScatti) return; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / FString::Printf(TEXT("camminata_%02d_%s.png"), CShot++, *Pre), true, false); };
 		if (CDist < 280.f) { CNote(FString::Printf(TEXT("ARRIVATO a %s in %.0f s"), *Tappe[Leg].Nome, LegT)); Foto(TEXT("arrivo")); Leg++; LegT = 0.f; CPathT = 0.f; return; }
-		if (LegT > 150.f) { CNote(FString::Printf(TEXT("NON ARRIVO a %s: dopo 150 s sono a (%.0f,%.0f), mancano %.0f m"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, CDist / 100.f)); Foto(TEXT("non_arrivo")); Leg++; LegT = 0.f; return; }
+		if (LegT > 150.f) { CNote(FString::Printf(TEXT("NON ARRIVO a %s: dopo 150 s sono a (%.0f,%.0f), mancano %.0f m"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, CDist / 100.f)); Foto(TEXT("non_arrivo")); ++MzSaltate; Leg++; LegT = 0.f; return; }
 		if ((CPosT -= Dt) <= 0.f) { CPosT = 10.f; CNote(FString::Printf(TEXT("  verso %s: sono a (%.0f,%.0f), mancano %.0f m"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, CDist / 100.f)); }
 		CPathT -= Dt;
 		if (CPathT <= 0.f || FVector::Dist2D(CWp, GetActorLocation()) < 90.f) { CPathT = 0.5f; CWp = CGoal;

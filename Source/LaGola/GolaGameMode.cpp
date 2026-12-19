@@ -628,17 +628,31 @@ void AGolaGameMode::BuildCity() {
 	if (MzCvMi->GetInt() != 0) for (int i = -1; i <= 1; i += 2) for (int Sg = -1; Sg <= 1; Sg += 2) { const float Cm = Sg * 1725.f;
 		Tri(Prop(CubeMesh, FVector(i * 2950, Cm, 150), FVector(1, 25.5f, 3), Stone), TEXT("Pietra_Soglia"), 1.f, FLinearColor(1.1f, 1.05f, 1.f)); Tri(Prop(CubeMesh, FVector(Cm, i * 2950, 150), FVector(25.5f, 1, 3), Stone), TEXT("Pietra_Soglia"), 1.f, FLinearColor(1.1f, 1.05f, 1.f));
 		Prop(CylMesh, FVector(i * 2950, Sg * 500.f, 230), FVector(1.6f, 1.6f, 4.6f), Stone); Prop(CylMesh, FVector(Sg * 500.f, i * 2950, 230), FVector(1.6f, 1.6f, 4.6f), Stone); }
-	for (int x = -1; x <= 1; x += 2) for (int y = -1; y <= 1; y += 2) { if (STorre) Prop(STorre, FVector(x*2950, y*2950, 0), FVector(0.75f), FLinearColor(1,1,1,0)); else Prop(CylMesh, FVector(x*2950, y*2950, 300), FVector(2.4f, 2.4f, 6), Stone); }
+	TArray<AActor*> MzTorriCenere, MzLampioniCenere;
+	for (int x = -1; x <= 1; x += 2) for (int y = -1; y <= 1; y += 2)
+	{
+		if (STorre) Prop(STorre, FVector(x*2950, y*2950, 0), FVector(0.75f), FLinearColor(1,1,1,0));
+		else MzTorriCenere.Add(Prop(CylMesh, FVector(x*2950, y*2950, 300), FVector(2.4f, 2.4f, 6), Stone));
+	}
 	// casse e barili fisici (Skyrim grab)
 	{ UStaticMesh* CasM = Env(TEXT("Cassa_Piccola"));
 	  for (int i = 0; i < 14; i++) { const FVector CL(FMath::FRandRange(-1800.f, 1800.f), FMath::FRandRange(-1700.f, 600.f), 60); if (FVector::Dist2D(CL, FVector(0, -300, 0)) < 500.f) continue;   // niente casse sul punto di partenza
 		Prop(CasM ? CasM : CubeMesh, CL, CasM ? FVector(1.f) : FVector(0.6f), CasM ? FLinearColor(1, 1, 1, 0) : Wood, true, true, TEXT("prop")); } }
 	// lampioni
-	for (int i = 0; i < 8; i++) { const FVector P(FMath::Cos(i * PI / 4) * 900, -400 + FMath::Sin(i * PI / 4) * 900, 0); if (!Env(TEXT("Soglia_Lampione"))) Prop(CylMesh, P + FVector(0,0,150), FVector(0.15f, 0.15f, 3), Stone); MzLuceCitta(P + FVector(0,0,320), 1800.f, FLinearColor(1.f,0.75f,0.4f)); }
+	for (int i = 0; i < 8; i++) { const FVector P(FMath::Cos(i * PI / 4) * 900, -400 + FMath::Sin(i * PI / 4) * 900, 0); if (!Env(TEXT("Soglia_Lampione"))) MzLampioniCenere.Add(Prop(CylMesh, P + FVector(0,0,150), FVector(0.15f, 0.15f, 3), Stone)); MzLuceCitta(P + FVector(0,0,320), 1800.f, FLinearColor(1.f,0.75f,0.4f)); }
 	{ // (14 nov) a città COSTRUITA: terreno a conca con le montagne attorno (GolaTerreno.cpp), tutto appoggiato sul terreno, materiali fotografici sulle case
 	  extern void GolaTerrenoApplica(UWorld* W, TArray<AActor*>& FloorActors, UStaticMesh* Cubo); extern float GolaTerrenoAltezza(float X, float Y);
 	  extern void GolaCittaMateriali(TArray<AActor*>& FloorActors, UObject* Outer);
 	  GolaTerrenoApplica(GetWorld(), FloorActors, CubeMesh); GolaCittaMateriali(FloorActors, this);
+	  if (!MzLampioniCenere.IsEmpty() || !MzTorriCenere.IsEmpty())
+	  {
+	      extern void GolaPiazzaCenere(AActor*, UStaticMesh*, UStaticMesh*, const TArray<AActor*>&, const TArray<AActor*>&);
+	      if (AActor* MzDettagli = GetWorld()->SpawnActor<AActor>())
+	      {
+	          FloorActors.Add(MzDettagli);
+	          GolaPiazzaCenere(MzDettagli, CubeMesh, CylMesh, MzLampioniCenere, MzTorriCenere);
+	      }
+	  }
 	  for (TPair<FString, FVector>& Dp : CityDoors) Dp.Value.Z += GolaTerrenoAltezza(Dp.Value.X, Dp.Value.Y);
 	  for (FVector& Hp : CityHomes) Hp.Z += GolaTerrenoAltezza(Hp.X, Hp.Y); }
 if (FParse::Param(FCommandLine::Get(), TEXT("diagpiazza"))) {   /* (19 nov) diagnosi del soffitto sopra la piazza: cosa c'è attorno al falò e a che quota rispetto al terreno */		extern float GolaTerrenoAltezza(float X, float Y); UE_LOG(LogTemp, Warning, TEXT("[PIAZZA] terreno al falò %.0f, al centro %.0f"), GolaTerrenoAltezza(0.f, -400.f), GolaTerrenoAltezza(0.f, 0.f));
