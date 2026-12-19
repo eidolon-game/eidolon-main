@@ -246,3 +246,20 @@ Prove locali sotto Windows con Unreal Engine 5.9.0. Il profilo ridotto usa DX12,
 | Collegamenti della consegna 08 | PASS offline | Sei prove in `tests/riscontro_innesti.py`. Cinque controlli statici sui sei percorsi, una prova Python con la sequenza reale di 24 generatori in modalità di validazione. Non dimostrano l'equivalenza con gli originali storici o il funzionamento a runtime. |
 
 La prova da copia pulita, la pubblicazione delle eventuali risorse autorizzate e la prova giocata della Campagna rimangono separate. Cottura e avvio fuori dall'Editor restano NON ESEGUITI su richiesta di Brendon.
+
+## Campagna e ripristino del progetto unico
+
+Windows, Unreal Engine 5.9.0. Candidato `61ea33f34c3d0567d9629304a2c949e8c6c1ac13`, codice C++ di gioco e configurazione invariati da `224246f0a4827c9d7eb715587e1a6a3af70f412b`. Controlli svolti nella copia di prova con i file del candidato, tranne dove indicato.
+
+| Prova | Esito | Riscontro |
+|---|---|---|
+| Prima generazione su 224246f | FAIL | Registro campagna_20261219_014240_289. Arresto dopo 21 mappe sulla proprietà body_pivot. Copia parziale conservata a parte. |
+| Generazione con nomi nativi | PASS | campagna_20261219_015127_992. Importati quattro modelli del Mine Borer e tre suoni. 224 mappe verificate due volte con dimensioni, intestazioni e SHA-256. Partenza da ValdrisPrologue. Zero errori, nove avvisi fra cui ridenominazioni all'importazione. |
+| Controlli offline | PASS | Sei prove di riscontro_innesti.py, tre di test_campaign_route.py, quattro rifiuti prima del capitolo 4. test_chapter_four_handoff.py con tre mutazioni rilevate e ripresa di 29 campi mediante servizi simulati. |
+| Percorso della Campagna | PASS | Sei programmi C++ indipendenti compilati ed eseguiti con Clang su Windows. campaign_route, route_campaign, route_abyss, route_input, abyss_progression e campaign_motion. Il simulatore ha coperto anche le 720 sequenze delle città e quattro finali. Non equivale a una partita completa. |
+| Matrice del recupero | PASS | controlla.py verifica 212 decisioni, 66 gruppi, 61 mesh e 1.008 griglie. |
+| Ripristino dei quattro lotti | PASS | Quattro prove sintetiche, poi lo script del candidato applicato a un checkout pulito di 224246f. 2.873 file controllati e copiati con impronte corrispondenti. git status pulito. |
+| Primo import del braciere | FAIL | braci_import_20261219_015509_864. Il sottosistema StaticMeshEditor non era inizializzato nella modalità da riga di comando. |
+| Secondo import del braciere | PASS | braci_import_20261219_020259_620. Controllo diretto del corpo fisico su entrambe le versioni. Un convesso ciascuna e margine prudenziale 38,66 cm. Zero errori, sette avvisi. La correzione di checkpoint_review.py è nel commit di questa registrazione successivo al candidato. |
+
+L'importazione non verifica da sola la collisione in partita o la qualità delle immagini. Avvio diretto di Soglia, prove di gioco su entrambe le mappe e riscontro finale da checkout pulito restano da confermare separatamente. Packaging e avvio autonomo NON ESEGUITI su richiesta di Brendon.

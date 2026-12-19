@@ -136,7 +136,7 @@ Per ripristinare insieme gli strumenti e il registro usare il genitore 349fccb79
 
 La Gola rimane l'avvio predefinito. Soglia e Abel appartengono alla Gola. Il modulo Eidolon offre Prima Discesa con Valdris e Noah. Il progetto e l'Editor sono comuni. Le mappe e i profili dei due percorsi restano distinti.
 
-Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 19 dicembre alle 00.22 UTC con la storia del ramo principale fino a a331defbe222c6b9511d646f3674f1aa605a59ad. Comprende 16 PR, le 32 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
+Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 19 dicembre alle 00.46 UTC con la storia del ramo principale fino a 224246f0a4827c9d7eb715587e1a6a3af70f412b. Comprende 17 PR, le 34 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
 
 ### Verifica locale
 
@@ -239,3 +239,15 @@ Sul ramo `refs/heads/comunicazione` di `eidolon-docs`, dopo `e21c3accb8087d03dd6
 Ciascun passaggio cambia soltanto il documento di coordinamento. Le conversazioni rimangono alla fonte. In [ref.tsv](ref.tsv) ciascun albero ha 18 file, di cui 7 coincidono per percorso e blob con la selezione iniziale. Le altre 11 voci comprendono anche i percorsi esclusi dalla selezione.
 
 Per recuperare una delle due varianti, cercare lo SHA in [file.tsv](file.tsv) e usare una copia autorizzata di `eidolon-docs`. Confrontare `git rev-parse SHA:percorso` con la colonna `blob` prima di consultare il documento con `git show SHA:percorso`. Usare lo SHA completo e il percorso della riga scelta.
+
+## Come confluiscono i due progetti
+
+I tre repository eidolon-game, eidolon-docs ed eidolon-tools portano gioco, documentazione e strumenti nella stessa radice di gola. La [tabella per repository](../../README.md) include anche eidolon-web, mantenendo il deploy esistente. Tutti i percorsi C++ di gioco di La Gola e Prima Discesa censiti hanno una versione integrata. Un percorso può avere più varianti storiche. Questo controllo non dimostra l'equivalenza di tutte le varianti. Il numero di repository è indipendente dai tre riferimenti storici della Campagna rimasti non verificati.
+
+- [Sette stati ambientali](../game/Design/EnvironmentArt/reality-variants.json) recuperati dal ramo storico come contratto. Le condizioni appartengono a missioni e salvataggi, il solo numero del capitolo non attiva i cambiamenti. La presenza dei sette stati in scena è non verificata.
+- [Avvio diretto](../../GIOCA_SALTA_MENU.bat) da gola ora usa il launcher leggero e lo slot di collaudo. Il percorso normale conserva menu e salvataggi.
+- [Controllo della matrice](../studio/production/recupero-gola/controlla.py) dai documenti originali con lettura UTF-8 esplicita per i sette CSV. [Controlli sui salvataggi](../../tests/boundary_rejections.cpp) importati da qa-entry. Per provarli compilare con C++20 e includere Source/Eidolon.
+- Le quattro immagini di [prova del movimento](../studio/production/handoff/00-prova-movimento.md) e le impronte sono consultabili al commit di origine. Il log degli appoggi rimane non verificato.
+- I pacchetti della Campagna si generano in locale. Il mostro della miniera ora usa le proprietà C++ native del DataAsset anche nel processo di importazione ridotto. Il collaudo del braciere legge la geometria di collisione dal corpo fisico, come GetConvexCollisionCount del motore.
+
+Per tornare allo stato precedente usare una copia separata di `224246f0a4827c9d7eb715587e1a6a3af70f412b`. Conservare gli indici e le risorse private fuori dal repository, senza modificare i progetti sorgente.

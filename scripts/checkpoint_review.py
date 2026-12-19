@@ -82,8 +82,12 @@ def associate(ue, version, files):
     folder = f"{DEST}/{version}"
     visual = bring(ue, files["glb"], folder + "/Materiali")
     body = bring(ue, files["fbx"], folder + "/Scena")
-    tools = ue.get_editor_subsystem(ue.StaticMeshEditorSubsystem)
-    hulls = tools.get_convex_collision_count(body)
+    # The editor subsystem is unavailable in commandlet mode. Read the same
+    # convex geometry as GetConvexCollisionCount after synchronous import.
+    setup = body.get_editor_property("body_setup")
+    if setup is None:
+        raise RuntimeError(f"Corpo fisico mancante per {version}")
+    hulls = len(setup.get_editor_property("agg_geom").get_editor_property("convex_elems"))
     if hulls != 1:
         raise RuntimeError(f"Verificare UCX di {version}, trovati {hulls} convessi")
     dims, gap = check_bounds(body.get_bounding_box())

@@ -66,7 +66,7 @@ python -B tests/originali_privati.py
 python -B Tools/verifica_migrazione.py
 ```
 
-L'ultimo comando confronta le impronte Git al commit corrente con le 1.637 destinazioni della tabella, le relazioni interne delle 57 PR di origine e i 10 checkpoint. I file nati nella destinazione, compresi README, .gitattributes, verificatori e registro stesso, sono elencati a parte. Il controllo offline non interroga i remoti.
+L'ultimo comando confronta le impronte Git al commit corrente con le 1.641 destinazioni della tabella, le relazioni interne delle 57 PR di origine e i 10 checkpoint. I file nati nella destinazione, compresi README, .gitattributes, verificatori e registro stesso, sono elencati a parte. Il controllo offline non interroga i remoti.
 
 ## Risorse locali dopo il collaudo di Soglia
 
@@ -114,3 +114,7 @@ Il cassone, lo scrigno e il tesoro hanno ciascuno base e coperchio separati. Per
 | 03_ambienti.json | `fcac9cae25e03616a3a5744cf0776065ad16746add93d80c592a3a4165fc61fa` |
 
 L'inventario rileva 1.295 esportazioni con dipendenze attribuite a Poly Haven e 305 da verificare. La classificazione delle dipendenze non concede diritti sull'intero modello. I file locali e le licenze restano separati dal codice. Per il recupero selezionare la versione corretta dai manifesti, mantenere affiancati glTF, buffer e immagini e confrontare le impronte con l'indice dei pacchetti. Le luci incorporate e le finiture procedurali richiedono una verifica in scena.
+
+## Ripristino del progetto unico
+
+Da un clone pulito seguire la [preparazione](../../README.md). Il ripristino controlla prima gli indici e poi ogni file tramite SHA-256. I quattro lotti locali sono pacchetti e interfaccia (2.710), dati di gioco (3), comparse (111), Kael con materiali corretti (49). Il totale di 2.873 riguarda il contenuto del deposito e non si somma al conteggio dei file Git. Il comando non recupera file da Internet. Senza accesso alla copia privata, la disponibilità dei binari su un altro PC rimane non verificata. Il clone pubblico da solo non riproduce la prova locale.

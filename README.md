@@ -4,18 +4,49 @@ La Gola è il gioco predefinito. Soglia si affaccia sull’Abisso. Le stanze dis
 
 Il progetto Windows usa Unreal Engine 5.9 e i moduli C++ LaGola ed Eidolon. I vecchi nomi tecnici nelle mappe e nei salvataggi servono a mantenere compatibili i riferimenti. La Campagna di Prima Discesa conserva un accesso dedicato e dati separati. La presenza dei due moduli nello stesso processo non dimostra che ogni meccanica sia già attiva nella partita principale.
 
+## Un progetto, due percorsi
+
+Aprire soltanto `LaGola.uproject`. Entrambi i moduli sono compilati da `LaGolaEditor`. Per modificare i file usare la copia su `eidolon-main`. La [mappa](docs/migration/mappa.md) e il [registro per percorso](docs/migration/file.tsv) consentono di risalire al contributo originale.
+
+| Sorgente | Percorsi integrati | Dove lavorare |
+|---|---:|---|
+| eidolon-game | 450 | Source/Eidolon, Content/Eidolon, ContentSource, scripts, tests e docs/game |
+| eidolon-docs | 221 | docs/studio e tests/boundary_rejections.cpp |
+| eidolon-tools | 432 | Studio/Tools |
+| gola | 534 | Source/LaGola, Config, Tools, Eidolon, Content/Python, Content_Raw e docs/gola |
+| eidolon-web | 4 | Studio/Web per i riferimenti. Il deploy resta alla fonte |
+
+Le 1.641 destinazioni sono contate una volta ciascuna. Le versioni storiche dello stesso percorso si consultano per SHA. I nuovi strumenti e i registri creati durante l'unione si aggiungono al conteggio.
+
 ## Preparazione locale
 
-Servono Visual Studio con C++ e Windows SDK, il motore su D: e la consegna locale autorizzata dei pacchetti Unreal. Il solo clone non contiene la mappa di avvio e i binari artistici privati. Usare un checkout pulito su D: e un indice JSON autorizzato che associa i percorsi relativi alle impronte SHA-256. Conservare l’indice e i file originali fuori dal repository.
+Servono Visual Studio con C++ e Windows SDK, Python 3 e Unreal Engine in `D:\UE_5.9`. Il clone pubblico da solo non contiene i binari artistici privati. Su D usare una copia pulita, separata dal deposito autorizzato. Il comando seguente legge quattro indici con impronte note. Controlla tutte le sorgenti e i conflitti prima di iniziare. Su un conflitto fermarsi e conservare la copia precedente. Un'interruzione durante la scrittura può lasciare file parziali.
 
 ```powershell
-python -B Tools/ripristina_consegna.py D:/percorso/consegna D:/percorso/indice-locale.json
-python -B Tools/ripristina_consegna.py D:/percorso/gola D:/percorso/indice-dati-gola.json --dati-gola
-.\Tools\compila.ps1 -Paralleli 2
-.\GIOCA.bat
+$deposito = 'D:\percorso\ConsegnaPrivata'
+python -B Tools/ripristina_unione.py $deposito
+if ($LASTEXITCODE) { throw 'Ripristino incompleto' }
+python -B Tools/ripristina_unione.py $deposito --verifica
+if ($LASTEXITCODE) { throw 'Risorse da controllare' }
+.\Tools\compila.ps1 -Paralleli 1
 ```
 
-Il ripristino rifiuta file in conflitto. L'avvio tramite GIOCA.bat richiede UnrealEditor e carica la mappa Gola. Chiudere la sessione prima di avviare un altro processo Unreal.
+I 2.873 file comprendono il lotto della Gola, i tre dati di gioco, le comparse e Kael con i materiali corretti. Audio, superfici aggiuntive e mappe di Prima Discesa sono operazioni separate. Con il gioco chiuso si possono preparare in sequenza. Per gli originali audio e superfici servono anche il relativo indice e la cartella privata LaGola/Content_Raw.
+
+```powershell
+$originali = Join-Path $deposito 'LaGola\Content_Raw'
+$indice = Join-Path $deposito 'indice-originali-gola.json'
+.\Tools\prepara_soglia.ps1
+.\Tools\prepara_superfici.ps1 -Originali $originali -Indice $indice -Importa
+.\Tools\prepara_audio.ps1 -Originali $originali -Indice $indice -Importa -Ridotta
+.\Tools\prima_discesa.ps1 -Prepara -Ridotta -ConAnimazioneCrawler
+.\Tools\prima_discesa.ps1 -Verifica
+```
+
+- **La Gola** si avvia da `GIOCA.bat` o `GIOCA_LEGGERO.bat`. Per saltare il menu in prova usare `GIOCA_SALTA_MENU.bat`, che usa lo slot LaGola_collaudo.
+- **Prima Discesa** si avvia da `.\Tools\prima_discesa.ps1 -Ridotta` dopo aver preparato le mappe. Usare solo `-Verifica` per ricontrollare quelle esistenti senza rigenerarle.
+
+Chiudere sempre una sessione Unreal prima di aprirne un'altra.
 
 ## Verifiche da Unreal Engine
 
