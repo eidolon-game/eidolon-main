@@ -15,6 +15,9 @@
 #include "Components/AudioComponent.h"
 #include "Misc/PackageName.h"
 #include "Misc/App.h"
+#if !UE_BUILD_SHIPPING
+#include "GolaProvaAudio.h"
+#endif
 
 static float GMusVol = 0.55f;
 static FAutoConsoleVariableRef CVarMusVol(TEXT("gola.Musica"), GMusVol, TEXT("Volume della musica (0-1)"));

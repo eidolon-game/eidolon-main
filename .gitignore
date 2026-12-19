@@ -21,3 +21,5 @@ _to_delete/
 
 # file di lavoro di Claude Code
 .claude/scheduled_tasks.lock
+Saved_AudioQA*/
+__pycache__/

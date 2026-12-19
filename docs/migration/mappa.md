@@ -136,7 +136,7 @@ Per ripristinare insieme gli strumenti e il registro usare il genitore 349fccb79
 
 La Gola rimane l'avvio predefinito. Soglia e Abel appartengono alla Gola. Il modulo Eidolon offre Prima Discesa con Valdris e Noah. Il progetto e l'Editor sono comuni. Le mappe e i profili dei due percorsi restano distinti.
 
-Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 19 dicembre alle 00.46 UTC con la storia del ramo principale fino a 224246f0a4827c9d7eb715587e1a6a3af70f412b. Comprende 17 PR, le 34 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
+Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 19 dicembre alle 01.07 UTC con la storia del ramo principale fino a 893cca49ed58884302d2e546768e2a24b681ba13. Comprende 18 PR, le 36 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
 
 ### Verifica locale
 
@@ -251,3 +251,20 @@ I tre repository eidolon-game, eidolon-docs ed eidolon-tools portano gioco, docu
 - I pacchetti della Campagna si generano in locale. Il mostro della miniera ora usa le proprietà C++ native del DataAsset anche nel processo di importazione ridotto. Il collaudo del braciere legge la geometria di collisione dal corpo fisico, come GetConvexCollisionCount del motore.
 
 Per tornare allo stato precedente usare una copia separata di `224246f0a4827c9d7eb715587e1a6a3af70f412b`. Conservare gli indici e le risorse private fuori dal repository, senza modificare i progetti sorgente.
+
+## Verifiche locali a memoria ridotta
+
+Una sola sessione Unreal per volta, da PowerShell nel progetto compilato. Per le misure di gioco usare il profilo ridotto su DX12. L'avvio normale mantiene i comandi e il profilo di salvataggio del giocatore.
+
+| Comando | Cosa controlla |
+|---|---|
+| `.\Tools\prova_audio_unione.ps1` | Usa un mixer offline con uscita silenziata e un registro in Saved_AudioQA. Misura il segnale di una voce, di un effetto e di un brano, separati da intervalli di silenzio. Richiede il ripristino degli originali audio. |
+| `.\Tools\prova_ripresa_valdris.ps1` | Richiede le mappe di Prima Discesa. Due processi con lo stesso profilo di prova controllano il dialogo, la camminata, la registrazione alla Gilda e l'obiettivo della ripresa. |
+| `.\Tools\prova_fluidita.ps1 -Secondi 120` | Campiona il tempo fra due aggiornamenti durante la camminata senza video o fotografie. Scrive media FPS, percentili dei tempi e numero di fotogrammi sopra 50 ms. Un percorso interrotto per durata viene indicato come parziale. |
+| `.\Tools\prova_ripresa.ps1 -Ridotta` | Controlla che la partita di prova in La Gola venga riletta da un secondo processo e che lo slot principale risulti invariato. |
+
+La prova del braciere in `Tools/prova_braci.ps1` usa le due varianti private solo per il confronto nel primo piano. Si attende la preparazione della mesh e l'avvio della simulazione prima di lanciare i controlli fisici. Le immagini del confronto escludono l'interfaccia. La posizione del checkpoint originale rimane invariata.
+
+Il profilo ridotto limita a uno i lavori simultanei per tipo di risorsa e usa un tetto di 30 fps. Il precaricamento cede il passo quando la memoria scarseggia. Per il personaggio lontano inattivo il tempo tra aggiornamenti del movimento è limitato per evitare passi di simulazione troppo lunghi. Le luci che seguono il terreno possono muoversi e quelle distrutte vengono rimosse dalla raccolta. La camminata senza scatti verifica due raccordi fisici del molo e il passaggio centrale. Una caduta sotto la mappa fa fallire la prova anche se la sentinella recupera il personaggio.
+
+Il test a tempo misura solo il tratto effettivamente percorso. Le due prove di ripresa hanno obiettivi e profili distinti. La generazione delle 224 mappe include 79 piani provvisori. Questi controlli non certificano la percorribilità integrale delle campagne. Per annullare il blocco usare una PR che inverta il merge con primo genitore `893cca49ed58884302d2e546768e2a24b681ba13`. I salvataggi del giocatore e i lotti privati restano fuori da Git.

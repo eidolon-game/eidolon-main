@@ -390,16 +390,42 @@ AActor* AGolaGameMode::Prop(UStaticMesh* M, FVector Loc, FVector Scale, FLinearC
 	FloorActors.Add(A); return A;
 }
 
+// Solo le luci spente dal controllo di distanza possono essere riaccese da LuciTick.
+static TSet<TWeakObjectPtr<UPointLightComponent>>& GolaLuciSpentePerDistanza()
+{
+    static TSet<TWeakObjectPtr<UPointLightComponent>> SpentePerDistanza;
+    return SpentePerDistanza;
+}
+
 void AGolaGameMode::ClearFloor() { GolaRilievoImposta(0.f, 0, 0.f); { extern void GolaFunghiPulisci(); GolaFunghiPulisci(); extern void GolaMossePulisci(); GolaMossePulisci(); extern void GolaStanzaBossDimentica(); GolaStanzaBossDimentica(); extern void GolaRampinoPulisci(); GolaRampinoPulisci(); extern void GolaTrappolePulisci(); GolaTrappolePulisci(); extern void GolaAcquaPulisci(); GolaAcquaPulisci(); extern void GolaPosturaPulisci(); { extern void GolaFamePulisci(); GolaFamePulisci(); extern void GolaBossFirmePulisci(); GolaBossFirmePulisci(); } GolaPosturaPulisci(); }
 	for (AActor* A : FloorActors) if (A) A->Destroy();
 	FloorActors.Empty(); Interactables.Empty(); Coins.Empty(); KeyDrop = nullptr; ActiveBoss = nullptr; BossBarName.Empty();
 	for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) It->Destroy();
 	for (TActorIterator<AGolaProjectile> It(GetWorld()); It; ++It) It->Destroy();
+    // Ripulisci al cambio piano senza perdere le luci persistenti o quelle di altri mondi.
+    for (auto MzIt = GolaLuciSpentePerDistanza().CreateIterator(); MzIt; ++MzIt) {
+        const UPointLightComponent* MzLuce = MzIt->Get();
+        const AActor* MzAttoreLuce = MzLuce ? MzLuce->GetOwner() : nullptr;
+        if (!IsValid(MzAttoreLuce) || MzAttoreLuce->IsActorBeingDestroyed()) MzIt.RemoveCurrent();
+    }
 if (GEngine) GEngine->ForceGarbageCollection(true);   /* (13 nov) il piano vecchio (~2600 attori, centinaia di luci) restava in memoria fino al GC periodico: cambiando piano spesso la RAM esplodeva (collaudo chiuso a 0,5 GB liberi) */
 }
 
 // ---------------- City: Soglia ----------------
 void AGolaGameMode::BuildCity() {
+    // Il terreno sposta le luci dopo la posa. LuciTick attiva le ombre solo in prossimita.
+    auto MzLuceCitta = [this](const FVector& MzPos, float MzIntensita, FLinearColor MzColore, float MzRaggio = 0.f) {
+        APointLight* MzLampada = GetWorld()->SpawnActor<APointLight>(MzPos, FRotator::ZeroRotator);
+        if (!IsValid(MzLampada)) return;
+        UPointLightComponent* MzPunto = MzLampada->PointLightComponent;
+        if (!IsValid(MzPunto)) { MzLampada->Destroy(); return; }
+        MzPunto->SetMobility(EComponentMobility::Movable);
+        MzPunto->SetCastShadows(false);
+        MzPunto->SetIntensity(MzIntensita);
+        MzPunto->SetLightColor(MzColore);
+        if (MzRaggio > 0.f) MzPunto->SetAttenuationRadius(MzRaggio);
+        FloorActors.Add(MzLampada);
+    };
 	const FLinearColor Stone(0.45f,0.42f,0.38f), Wood(0.35f,0.22f,0.12f), Roof(0.3f,0.12f,0.1f), Ground(0.28f,0.26f,0.22f);
 	// materiale triplanare con le texture vere (terra battuta, pietra): niente più grigio piatto
 	auto Tri = [this](AActor* A, const TCHAR* Tex, float Tiling, FLinearColor Tint) { if (!A) return; UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/Materials/M_GolaTriplanar2.M_GolaTriplanar2"), nullptr, LOAD_NoWarn | LOAD_Quiet); if (!M) M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/Materials/M_GolaTriplanar.M_GolaTriplanar")); if (!M) return;   /* il vecchio non compila: la piazza era il grigio di riserva */
@@ -521,7 +547,7 @@ void AGolaGameMode::BuildCity() {
 					const FVector Off = Dv->GetActorRotation().RotateVector(FVector(Bd.GetCenter().X * ScD.X, Bd.GetCenter().Y * ScD.Y, Bd.Min.Z * ScD.Z)); Dv->SetActorLocation(DoorAt - Off); } }
 			else Prop(CubeMesh, DoorAt + FVector(0, 0, 120), FVector(1.4f, 0.12f, 2.4f), FLinearColor(0.2f, 0.12f, 0.06f), false); }
 		if (bEnterable) {   // lanterna calda sopra ogni porta in cui si può entrare: si riconoscono da lontano
-			APointLight* DL = GetWorld()->SpawnActor<APointLight>(P + FVector(0, -S.Y*50 - 70, 260), FRotator::ZeroRotator); DL->PointLightComponent->SetIntensity(2600); DL->PointLightComponent->SetLightColor(FLinearColor(1.f, 0.72f, 0.38f)); DL->PointLightComponent->SetAttenuationRadius(520.f); FloorActors.Add(DL);
+			MzLuceCitta(P + FVector(0, -S.Y*50 - 70, 260), 2600.f, FLinearColor(1.f, 0.72f, 0.38f), 520.f);
 			Prop(CubeMesh, P + FVector(0, -S.Y*50 - 40, 255), FVector(0.12f, 0.12f, 0.18f), FLinearColor(1.f, 0.75f, 0.35f), false);
 		}
 	};
@@ -594,7 +620,7 @@ void AGolaGameMode::BuildCity() {
 	{ // specchio: cornice di legno scuro + lastra chiara (il modello del bioma del Sole era enorme e copriva la piazza)
 	  Prop(CubeMesh, FVector(600, -300, 100), FVector(0.14f, 1.3f, 2.0f), FLinearColor(0.18f, 0.11f, 0.06f));
 	  AActor* Mirror = Prop(CubeMesh, FVector(594, -300, 100), FVector(0.06f, 1.1f, 1.8f), FLinearColor(0.022f, 0.024f, 0.028f));   /* (21 nov) vetro scuro: col colore chiaro prendeva la texture di pietra (TexMatFor) e sembrava una lastra di muro in cornice */ Interactables.Add({Mirror, TEXT("specchio"), TEXT("Specchio — Cambia aspetto")}); }
-	APointLight* L = GetWorld()->SpawnActor<APointLight>(FVector(0,-400,160), FRotator::ZeroRotator); L->PointLightComponent->SetIntensity(6000); L->PointLightComponent->SetLightColor(FLinearColor(1.f,0.6f,0.25f)); FloorActors.Add(L);
+	MzLuceCitta(FVector(0,-400,160), 6000.f, FLinearColor(1.f,0.6f,0.25f));
 	// mura e torri
 	/* (13 nov) mura con QUATTRO PORTE: prima erano quattro muri pieni e dalla piazza non si usciva (Brendon: "dalla Gilda alla Gola a piedi non ci arrivi"). Varco di 9 m al centro di ogni lato, con due pilastri */
 	/* (21 nov) mura interne TOLTE: la piazza stava chiusa in quattro muri di pietra alti 3 m in mezzo alla citta (che ha le sue mura a 195 m). Brendon: "un muro di sassi", "non riesco a uscire dal villaggio"; la prova a piedi restava incastrata 150 s davanti al muro nord, che nascondeva anche la Gola. Restano le quattro torri d angolo. gola.MuraInterne 1 = di nuovo su. */
@@ -608,7 +634,7 @@ void AGolaGameMode::BuildCity() {
 	  for (int i = 0; i < 14; i++) { const FVector CL(FMath::FRandRange(-1800.f, 1800.f), FMath::FRandRange(-1700.f, 600.f), 60); if (FVector::Dist2D(CL, FVector(0, -300, 0)) < 500.f) continue;   // niente casse sul punto di partenza
 		Prop(CasM ? CasM : CubeMesh, CL, CasM ? FVector(1.f) : FVector(0.6f), CasM ? FLinearColor(1, 1, 1, 0) : Wood, true, true, TEXT("prop")); } }
 	// lampioni
-	for (int i = 0; i < 8; i++) { const FVector P(FMath::Cos(i * PI / 4) * 900, -400 + FMath::Sin(i * PI / 4) * 900, 0); if (!Env(TEXT("Soglia_Lampione"))) Prop(CylMesh, P + FVector(0,0,150), FVector(0.15f, 0.15f, 3), Stone); APointLight* PL = GetWorld()->SpawnActor<APointLight>(P + FVector(0,0,320), FRotator::ZeroRotator); PL->PointLightComponent->SetIntensity(1800); PL->PointLightComponent->SetLightColor(FLinearColor(1.f,0.75f,0.4f)); FloorActors.Add(PL); }
+	for (int i = 0; i < 8; i++) { const FVector P(FMath::Cos(i * PI / 4) * 900, -400 + FMath::Sin(i * PI / 4) * 900, 0); if (!Env(TEXT("Soglia_Lampione"))) Prop(CylMesh, P + FVector(0,0,150), FVector(0.15f, 0.15f, 3), Stone); MzLuceCitta(P + FVector(0,0,320), 1800.f, FLinearColor(1.f,0.75f,0.4f)); }
 	{ // (14 nov) a città COSTRUITA: terreno a conca con le montagne attorno (GolaTerreno.cpp), tutto appoggiato sul terreno, materiali fotografici sulle case
 	  extern void GolaTerrenoApplica(UWorld* W, TArray<AActor*>& FloorActors, UStaticMesh* Cubo); extern float GolaTerrenoAltezza(float X, float Y);
 	  extern void GolaCittaMateriali(TArray<AActor*>& FloorActors, UObject* Outer);
@@ -2779,15 +2805,15 @@ void AGolaGameMode::LuciTick(float Dt, AGolaCharacter* P) {
 	// (12 nov, ottimizzazione) le OMBRE delle luci puntiformi costano moltissimo: in città 63 luci su 77 le proiettavano (scheda video a 25 ms).
 	// Ora l'ombra ce l'hanno solo le 3 luci più vicine entro 15 m (con un margine, così non lampeggiano); le altre illuminano senza ombra.
 	{ TArray<TPair<float, UPointLightComponent*>> Vicine; const UWorld* Wl = GetWorld();
-	  static TSet<TWeakObjectPtr<UPointLightComponent>> MzSpente;   /* (14 nov) luci oltre 50 m spente da qui (e riaccese solo da qui): l illuminazione costava 7 ms */
-	  for (TObjectIterator<UPointLightComponent> It; It; ++It) { UPointLightComponent* C = *It; if (!C || C->GetWorld() != Wl || !C->IsRegistered()) continue;
+	  auto& MzSpente = GolaLuciSpentePerDistanza();   /* (14 nov) luci oltre 50 m spente da qui (e riaccese solo da qui): l illuminazione costava 7 ms */
+	  for (TObjectIterator<UPointLightComponent> It; It; ++It) { UPointLightComponent* C = *It; if (!IsValid(C) || C->GetWorld() != Wl || !C->IsRegistered() || !IsValid(C->GetOwner())) continue;
 		{ const float MzD2 = FVector::DistSquared(C->GetComponentLocation(), PL); const float MzR = C->AttenuationRadius + 3500.f; const bool bLontana = MzD2 > MzR * MzR;
 		  if (bLontana && C->IsVisible()) { C->SetVisibility(false); MzSpente.Add(C); } else if (!bLontana && MzSpente.Contains(C)) { C->SetVisibility(true); MzSpente.Remove(C); } }
 		const float D2 = FVector::DistSquared(C->GetComponentLocation(), PL); const float Lim = C->CastShadows ? 1700.f : 1500.f;
 		if (D2 < Lim * Lim && C->IsVisible()) Vicine.Add({ D2, C }); else if (C->CastShadows) C->SetCastShadows(false); }
 	  Vicine.Sort([](const TPair<float, UPointLightComponent*>& X, const TPair<float, UPointLightComponent*>& Y) { return X.Key < Y.Key; });
 	  for (int32 i = 0; i < Vicine.Num(); i++) { const bool bOmbra = i < ((CurrentFloor > 0 && GolaCieloAperto(CurrentFloor)) ? 1 : 3) && !Vicine[i].Value->GetOwner()->IsA(APawn::StaticClass());   /* (14 nov) cielo aperto: 1 sola luce con ombra (c e il sole); mai ombre dalla luce del giocatore */ if (Vicine[i].Value->CastShadows != bOmbra) { Vicine[i].Value->SetCastShadows(bOmbra); Vicine[i].Value->ContactShadowLength = bOmbra ? 0.05f : 0.f; Vicine[i].Value->MarkRenderStateDirty(); } }   /* (13 nov) contact shadow sulle 3 luci con ombra: oggetti e piedi appoggiati davvero */ }
-	for (const TWeakObjectPtr<APointLight>& W : FloorLights) if (APointLight* L = W.Get()) { const FVector D = L->GetActorLocation() - PL; const float Dd = D.Size2D();
+	for (const TWeakObjectPtr<APointLight>& W : FloorLights) if (APointLight* L = W.Get()) { if (!IsValid(L->PointLightComponent) || L->GetWorld() != GetWorld()) continue; const FVector D = L->GetActorLocation() - PL; const float Dd = D.Size2D();
 		const bool bOn = Dd < (L->PointLightComponent->IsVisible() ? 4800.f : 4200.f);   /* (12 nov) solo la distanza, con un margine: girando la camera le luci non saltano più */ (void)Fw;
 		if (L->PointLightComponent->IsVisible() != bOn) L->PointLightComponent->SetVisibility(bOn);
 		if (bOn && Dd < 3500.f && L->Tags.Contains(TEXT("torcia"))) L->PointLightComponent->SetIntensity(FMath::FRandRange(2700.f, 3900.f)); }   // la fiamma trema

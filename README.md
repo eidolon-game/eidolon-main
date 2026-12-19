@@ -50,6 +50,8 @@ Chiudere sempre una sessione Unreal prima di aprirne un'altra.
 
 ## Verifiche da Unreal Engine
 
+La [procedura di collaudo](docs/migration/mappa.md#verifiche-locali-a-memoria-ridotta) elenca le prove di fluidità, audio e ripresa delle due campagne.
+
 ```powershell
 python -B scripts/create_authored_campaign_maps.py --validate
 python -B tests/route_packages.py

@@ -76,6 +76,14 @@ AEidolonCharacter::AEidolonCharacter()
 void AEidolonCharacter::BeginPlay()
 {
     Super::BeginPlay();
+    // Only the two authored scenes with overlapping warm fixtures need compensation.
+    const FString EntryMap = UGameplayStatics::GetCurrentLevelName(this, true);
+    if (EntryMap == TEXT("ValdrisPrologue") || EntryMap == TEXT("AbyssFloor001"))
+    {
+        auto& Exposure = FollowCamera->PostProcessSettings;
+        Exposure.bOverride_AutoExposureBias = true;
+        Exposure.AutoExposureBias = EntryMap == TEXT("ValdrisPrologue") ? -2.0f : -1.0f;
+    }
     USkeletalMeshComponent* Body = GetMesh();
     if (!Body || Body->GetSkeletalMeshAsset() || FParse::Param(FCommandLine::Get(), TEXT("EidolonPrototypeBody"))) return;
     const FString Folder(TEXT("/Game/Eidolon/Characters/Kael/R03Fit/"));
@@ -115,7 +123,12 @@ void AEidolonCharacter::BeginPlay()
     PrototypeBody->SetVisibility(false);
 #if !UE_BUILD_SHIPPING
     bKaelProbe = FParse::Param(FCommandLine::Get(), TEXT("EidolonProvaKael"));
-    if (bKaelProbe) Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+    if (bKaelProbe)
+    {
+        Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+        if (FParse::Param(FCommandLine::Get(), TEXT("EidolonFotoKael")))
+            Body->PlayAnimation(KaelClips[0].Get(), true);
+    }
 #endif
     UpdateKaelBody();
     UE_LOG(LogTemp, Display, TEXT("[KAEL] Corpo attivo %s, %d clip"), *Rig->GetPathName(), KaelClips.Num());
@@ -128,6 +141,9 @@ void AEidolonCharacter::UpdateKaelBody()
 #if !UE_BUILD_SHIPPING
     if (bKaelProbe)
     {
+        // A cold editor may still be preparing the materials during the first poses.
+        if (KaelPlaying == INDEX_NONE && GetWorld()->GetTimeSeconds() < 6.f
+            && FParse::Param(FCommandLine::Get(), TEXT("EidolonFotoKael"))) return;
         if (KaelPlaying != INDEX_NONE)
         {
             UAnimSingleNodeInstance* Player = Body->GetSingleNodeInstance();
@@ -406,6 +422,75 @@ void AEidolonCharacter::EndJump() { StopJumping(); }
 void AEidolonCharacter::StartSprint() { if (!IsDefeated() && !bBlocking) GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
 void AEidolonCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
 
+#if UE_BUILD_DEVELOPMENT && WITH_EDITOR
+namespace
+{
+    enum class EValdrisProbePass { Disabled, Register, Resume };
+
+    EValdrisProbePass ValdrisProbePass()
+    {
+        const TCHAR* Args = FCommandLine::Get();
+        const bool bRegister = FParse::Param(Args, TEXT("EidolonValdrisRegister"));
+        const bool bResume = FParse::Param(Args, TEXT("EidolonValdrisResume"));
+        if (bRegister == bResume || !FParse::Param(Args, TEXT("game"))
+            || !FParse::Param(Args, TEXT("unattended")) || !FParse::Param(Args, TEXT("RenderOffscreen"))
+            || !FParse::Param(Args, TEXT("GolaLeggera")) || FParse::Param(Args, TEXT("EidolonProvaKael"))
+            || EidolonCampaignProbe::Get().Slot.IsEmpty())
+            return EValdrisProbePass::Disabled;
+        return bResume ? EValdrisProbePass::Resume : EValdrisProbePass::Register;
+    }
+
+    // One isolated -game process per pass. Use the same movement, distance and quest gates as play.
+    void TickValdrisProbe(AEidolonCharacter& Player, bool bObservedMovement)
+    {
+        static const EValdrisProbePass Pass = ValdrisProbePass();
+        static bool bFinished = false;
+        if (Pass == EValdrisProbePass::Disabled || bFinished || !Player.IsLocallyControlled()) return;
+
+        UWorld* World = Player.GetWorld();
+        auto* Mode = World->GetAuthGameMode<AEidolonValdrisPrologueGameMode>();
+        if (!Mode || World->GetTimeSeconds() < 1.f) return;
+        auto* Instance = Player.GetGameInstance();
+        const auto* Campaign = Instance ? Instance->GetSubsystem<UEidolonCampaignSubsystem>() : nullptr;
+        const bool bResume = Pass == EValdrisProbePass::Resume;
+        static const bool bInitiallyOccupied = UGameplayStatics::DoesSaveGameExist(EidolonCampaignProbe::Get().Slot, 0);
+        const auto Finish = [bResume](bool bSuccess)
+        {
+            bFinished = true;
+            UE_LOG(LogTemp, Display, TEXT("[VALDRIS] pass=%s result=%s"),
+                bResume ? TEXT("Resume") : TEXT("Register"), bSuccess ? TEXT("PASS") : TEXT("FAIL"));
+            FPlatformMisc::RequestExit(false);
+        };
+        if (bInitiallyOccupied != bResume || !Campaign || Player.IsDefeated() || World->GetTimeSeconds() > 60.f)
+        {
+            Finish(false);
+            return;
+        }
+
+        const int32 Chapter = Campaign->CurrentChapter().Id;
+        const int32 Cursor = Campaign->GetFirstDescentCursor();
+        if (bResume || Cursor != 0)
+        {
+            // The second process must exit without any interaction or new write.
+            Finish(Chapter == 2 && Cursor == 1 && (bResume || bObservedMovement));
+            return;
+        }
+        const AActor* Goal = Mode->FirstDescentDestination();
+        if (!Goal || (Chapter != 1 && Chapter != 2))
+        {
+            Finish(false);
+            return;
+        }
+        if (!Player.GetCharacterMovement()->IsMovingOnGround()) return;
+        const FVector Delta = Goal->GetActorLocation() - Player.GetActorLocation();
+        if (Delta.SizeSquared2D() > 170.0 * 170.0)
+            Player.AddMovementInput(Delta.GetSafeNormal2D());
+        else
+            Mode->Interact(&Player);
+    }
+}
+#endif
+
 void AEidolonCharacter::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
@@ -421,6 +506,9 @@ void AEidolonCharacter::Tick(float DeltaSeconds)
         if (Distance > 0)
             UE_LOG(LogTemp, Display, TEXT("EIDOLON_QA event=move map=ValdrisPrologue cm=%d"), Distance);
     }
+#if WITH_EDITOR
+    TickValdrisProbe(*this, ProbeMotion.Recorded);
+#endif
 #endif
     UpdateKaelBody();
     UpdateCrawlerView();

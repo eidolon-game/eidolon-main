@@ -70,6 +70,23 @@ void GolaMoloCostruisci(UWorld* W, TArray<AActor*>& FA)
 		for (float Y = 4480.f; Y <= GmY1 - 10.f; Y += 200.f) Box(GTravi, FVector(X, Y, Zd + 55.f), FVector(12.f, 12.f, 110.f));
 		Box(GTravi, FVector(X, (4480.f + GmY1) * 0.5f, Zd + 108.f), FVector(10.f, GmY1 - 4480.f, 9.f), FRotator(0.f, 0.f, 0.f));
 		Box(GTravi, FVector(X, (4480.f + GmY1) * 0.5f, Zd + 55.f), FVector(6.f, GmY1 - 4480.f, 7.f)); }
+    // Raccordo fra i parapetti del pontile e la staccionata circolare.
+    // L'apertura laterale alla base del molo era più larga della capsula.
+    for (int32 MzLato : {-1, 1})
+    {
+        const float MzY = 4555.f;
+        const float MzInterno = GmMezza - 8.f, MzEsterno = 570.f;
+        const float MzCentro = MzLato * (MzEsterno + MzInterno) * 0.5f;
+        const float MzLunghezza = MzEsterno - MzInterno;
+        for (float MzX : {MzInterno, 410.f, MzEsterno})
+        {
+            const float MzBase = FMath::Min(Zd, GolaTerrenoAltezza(MzLato * MzX, MzY)) - 15.f;
+            const float MzAlto = Zd + 114.f;
+            Box(GTravi, FVector(MzLato * MzX, MzY, (MzBase + MzAlto) * 0.5f), FVector(18.f, 18.f, MzAlto - MzBase));
+        }
+        for (float MzZ : {0.f, 53.f, 105.f})
+            Box(GTravi, FVector(MzCentro, MzY, Zd + MzZ), FVector(MzLunghezza, 20.f, 15.f));
+    }
 	// 5) il portale in fondo: due montanti alti 9 m, la trave in alto, il braccio che sporge sul vuoto con le sue saette
 	const float Yp = GmY1 - 80.f, Hp = 900.f;
 	for (int32 s = -1; s <= 1; s += 2) { Box(GTravi, FVector(s * (GmMezza - 20.f), Yp, Zd + Hp * 0.5f), FVector(34.f, 34.f, Hp));
