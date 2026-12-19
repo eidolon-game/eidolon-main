@@ -35,3 +35,11 @@ if ($LASTEXITCODE) { throw 'Importazione fallita' }
 ```
 
 Controllare i tre asset in `/Game/Eidolon/Oggetti` e il messaggio `FINE 3 modelli, 0 errori`. Nel registro del gioco cercare `[CAPPELLA]`. La stanza iniziale di `Content_Raw/Dati/mano_cripte.txt` ha due A e quattro L. Se compare, deve contribuire con due altari, sei ceri separati e quattro lumi. Il registro somma tutte le stanze del piano. Un piano senza questi simboli non prova la posa. Verificare a vista il contatto col pavimento, la rotazione dei ceri con la mensa e il passaggio fra gli arredi. Se mancano i nuovi modelli, il gioco conserva i ripieghi precedenti per altare e lume.
+
+Per centrare le fotografie sui gruppi di altari e lumi, dopo aver conservato le eventuali foto di zona precedenti, usare il comando seguente.
+
+```powershell
+.\Tools\prova_leggera.ps1 -Modo '-foto' -RHI '-dx12' -MemoriaRidotta -Extra '-GolaLeggera -RenderOffscreen -novideo -fotozonapiano=1 -fotozona=A,0,550;L,0,680' -Log 'foto_cappella.log'
+```
+
+Le tre foto del gruppo A si chiamano `zona1_1.png` fino a `zona1_3.png`. Quelle del gruppo L usano il prefisso `zona2`. Se il piano casuale non contiene il gruppo, la camera punta al centro del piano. In tal caso scartare gli scatti di quel gruppo.
