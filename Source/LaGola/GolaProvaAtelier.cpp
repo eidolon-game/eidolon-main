@@ -77,7 +77,7 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
     bool bOk = P->bCreatorOpen && GolaPgAttivo() && Parti.Num() >= 2 && P->GearMesh;
     if (P->GearMesh) Parti.Add(P->GearMesh);
     const auto Pesi = GolaAtelier::Pesi(P->Look);
-    int32 Attive = 0;
+    int32 Attive = 0, PesiErrati = 0, MaterialiAssenti = 0;
     Parti.Add(P->GetMesh());
     int32 Forme = 0;
     for (USkeletalMeshComponent* Parte : Parti)
@@ -85,7 +85,7 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
         USkeletalMesh* Modello = Parte->GetSkeletalMeshAsset();
         if (!Modello || !Parte->IsVisible()) { bOk = false; continue; }
         for (int32 I = 0; I < Parte->GetNumMaterials(); ++I)
-            if (!Parte->GetMaterial(I)) bOk = false;
+            if (!Parte->GetMaterial(I)) ++MaterialiAssenti;
         Forme += Modello->GetMorphTargets().Num();
         for (const UMorphTarget* Tratto : Modello->GetMorphTargets())
         {
@@ -93,7 +93,7 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
             const FName Nome = Tratto->GetFName();
             const float Atteso = GolaAtelier::PesoMorph(Nome, Pesi);
             if (!FMath::IsNearlyZero(Atteso)) ++Attive;
-            if (!FMath::IsNearlyEqual(Parte->GetMorphTarget(Nome), Atteso, 0.001f)) bOk = false;
+            if (!FMath::IsNearlyEqual(Parte->GetMorphTarget(Nome), Atteso, 0.001f)) ++PesiErrati;
         }
         if (Parte == P->GetMesh() && Modello->GetMorphTargets().Num() < 113) bOk = false;
     }
@@ -102,8 +102,9 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
     TArray<uint8> Dati;
     const UGolaSaveGame* Letto = UGameplayStatics::SaveGameToMemory(Salva, Dati)
         ? Cast<UGolaSaveGame>(UGameplayStatics::LoadGameFromMemory(Dati)) : nullptr;
-    if (!Letto || !FGolaAppearance::StaticStruct()->CompareScriptStruct(&Salva->Look, &Letto->Look, 0)) bOk = false;
-    if (!Attive) bOk = false;
+    const bool bSalvato = Letto && FGolaAppearance::StaticStruct()->CompareScriptStruct(&Salva->Look, &Letto->Look, 0);
+    if (!bSalvato || !Attive || PesiErrati || MaterialiAssenti) bOk = false;
+    if (!bOk) UE_LOG(LogTemp, Warning, TEXT("[CONTROLLO_PG] memoria=%d materialiAssenti=%d pesiErrati=%d"), bSalvato ? 1 : 0, MaterialiAssenti, PesiErrati);
     if (!bOk) ++Errori;
     UE_LOG(LogTemp, Warning, TEXT("[PROVA_ATELIER] %02d %s parti=%d forme=%d attive=%d"), Passo, bOk ? TEXT("OK") : TEXT("KO"), Parti.Num(), Forme, Attive);
     bFoto = (Passo % 5 == 0 || Passo == 27);

@@ -54,6 +54,7 @@ def load(path, folder, kind):
         raise RuntimeError(objpath)
     return obj
 
+repair = os.environ.get('GOLA_PORTATORE_RIPARA')=='1'
 meshes = {}
 for row in sorted(rows,key=lambda x:x['pezzo']!='Corpo'):
     name = 'SK_PG_'+row['pezzo']
@@ -63,13 +64,13 @@ for row in sorted(rows,key=lambda x:x['pezzo']!='Corpo'):
     count = len(obj.get_all_morph_target_names()) if hasattr(obj,'get_all_morph_target_names') else -1
     log(f"{name} {names} morph {count}/{row['morph']}")
     meshes[name] = obj
-for name in rigid:
+for name in ([] if repair else rigid):
     obj = load(dst/(name+'.fbx'),root,ue.StaticMesh)
     meshes[name] = obj
     log(f'{name} {obj.get_bounds().origin} {obj.get_material_slot_names() if hasattr(obj,"get_material_slot_names") else obj.get_num_sections(0)}')
 
 textures = {}
-for path in sorted(dst.glob('T_PG_*.*')):
+for path in ([] if repair else sorted(dst.glob('T_PG_*.*'))):
     key = path.stem[5:]
     obj = load(path,root+'/Tex',ue.Texture2D)
     obj.set_editor_property('max_texture_size',2048)
@@ -79,8 +80,9 @@ for path in sorted(dst.glob('T_PG_*.*')):
     obj.set_editor_property('srgb',key not in mode)
     lib.save_loaded_asset(obj)
     textures[key] = obj
-assert len(textures)==16
-log('MESH 31 + 20 TEXTURE 16')
+if not repair:
+    assert len(textures)==16
+    log('MESH 31 + 20 TEXTURE 16')
 # Quattro famiglie di superfici più le varianti con maschera o trama.
 mel = ue.MaterialEditingLibrary
 mp = ue.MaterialProperty
@@ -91,6 +93,11 @@ def master(family):
     if family in masters:
         return masters[family]
     name = 'M_PG_Atelier_'+family
+    if repair:
+        mat = lib.load_asset(matdir+'/'+name)
+        if not mat:
+            raise RuntimeError(name)
+        return mat
     if lib.does_asset_exist(matdir+'/'+name):
         m = lib.load_asset(matdir+'/'+name)
         mel.delete_all_material_expressions(m)
@@ -177,6 +184,11 @@ def instance(name,family,key=None,values=None):
     parent = master(family)
     name_mi = 'MI_PG_Atelier_'+name
     path = matdir+'/'+name_mi
+    if repair:
+        mat = lib.load_asset(path)
+        if not mat:
+            raise RuntimeError(path)
+        return mat
     mi = lib.load_asset(path) if lib.does_asset_exist(path) else tools.create_asset(
         name_mi,matdir,ue.MaterialInstanceConstant,ue.MaterialInstanceConstantFactoryNew())
     mel.set_material_instance_parent(mi,parent)
@@ -200,7 +212,7 @@ def surface(slot):
         return master(key)
     if key.startswith('Sopr'):
         key = 'Sopr'
-    if key.startswith(('Cap_','Barba_')) and key not in textures:
+    if key.startswith(('Cap_','Barba_')) and key not in ('Cap_braid01','Cap_short04'):
         return master('Chioma')
     if key=='Guanti':
         return instance(key,'Stoffa','Stivali')
@@ -216,11 +228,28 @@ for name,obj in meshes.items():
             values = rigid[name][key]
             obj.set_material(i,instance(name[6:]+'_'+key,'Solido',values=values))
     else:
-        slots = obj.get_editor_property('materials')
-        for slot in slots:
-            slot.set_editor_property('material_interface',surface(str(slot.get_editor_property('material_slot_name'))))
+        # Iterando un Array UE Python si ottengono copie delle struct.
+        # Conservare le copie modificate e riassegnarle, poi rileggere il risultato.
+        slots = []
+        expected = []
+        for slot in obj.get_editor_property('materials'):
+            mat = surface(str(slot.get_editor_property('material_slot_name')))
+            slot.set_editor_property('material_interface',mat)
+            slots.append(slot)
+            expected.append(mat.get_path_name())
         obj.set_editor_property('materials',slots)
+        saved = [slot.get_editor_property('material_interface') for slot in obj.get_editor_property('materials')]
+        if [m.get_path_name() if m else None for m in saved] != expected:
+            raise RuntimeError('Materiali non applicati '+name)
     if not slots or not lib.save_loaded_asset(obj,False):
         raise RuntimeError(name)
+    if name not in rigid:
+        package = dst.parent.parent/'Content/LaGola/Protagonista'/(name+'.uasset')
+        data = package.read_bytes()
+        if not all(path.split('.')[0].encode('ascii') in data for path in expected):
+            raise RuntimeError('Materiali non persistiti '+name)
     log('vestito '+name)
-log(f'PASS 31 parti, 20 ornamenti, 16 texture, {len(masters)} materiali e {len(instances)} istanze')
+if repair:
+    log('PASS materiali ricollegati a 31 mesh animate')
+else:
+    log(f'PASS 31 parti, 20 ornamenti, 16 texture, {len(masters)} materiali e {len(instances)} istanze')

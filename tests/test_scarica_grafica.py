@@ -27,6 +27,12 @@ class Scambio(unittest.TestCase):
             receipt = app.scarica(11,self.sha,len(self.content),path)
             return receipt, m.call_count
 
+    def test_deposito_nel_progetto_rifiutato_prima_della_rete(self):
+        with patch.object(app, 'apri') as richiesta:
+            with self.assertRaisesRegex(ValueError, 'deposito esterno'):
+                app.scarica(11, self.sha, len(self.content), app.PROGETTO / 'Saved')
+            richiesta.assert_not_called()
+
     def test_roundtrip(self):
         with tempfile.TemporaryDirectory() as d:
             p,n = self.download(d,self.content)

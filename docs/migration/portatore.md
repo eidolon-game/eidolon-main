@@ -14,7 +14,7 @@ Su Windows eseguire le operazioni in sequenza con Unreal chiuso. L'importatore u
 .\Tools\prova_leggera.ps1 -Modo '-provaatelier' -RHI '-dx12' -Extra '-GolaLeggera -RenderOffscreen -novideo' -Log 'prova_atelier.log'
 ```
 
-Per una sessione interattiva usare il percorso Nuova partita oppure `.\Tools\gioca_leggero.ps1 -Atelier`. Il collegamento diretto del creatore usa lo slot di prova. Il comando automatico apre i 30 profili e controlla la serializzazione in memoria. I log contengono il marcatore `[PROVA_ATELIER]` e gli scatti sono nella cartella Saved/Foto. Controllare anche in movimento il contatto fra vesti, fibbia e accessori, in particolare agli estremi dei cursori. Le cinque cinture si adattano alla sezione del vestito nell'editor. Fuori dall'editor il codice usa una stima del girovita.
+Per una sessione interattiva usare il percorso Nuova partita oppure [GIOCA_PORTATORE.bat](../../GIOCA_PORTATORE.bat), equivalente a `.\Tools\gioca_leggero.ps1 -Atelier`. Il collegamento diretto del creatore usa lo slot di prova. Il comando automatico apre i 30 profili e controlla la serializzazione in memoria. I log contengono il marcatore `[PROVA_ATELIER]` e gli scatti sono nella cartella Saved/Foto. Controllare anche in movimento il contatto fra vesti, fibbia e accessori, in particolare agli estremi dei cursori. Le cinque cinture si adattano alla sezione del vestito nell'editor. Fuori dall'editor il codice usa una stima del girovita.
 
 | Comando | Funzione |
 |---|---|
@@ -25,6 +25,14 @@ Per una sessione interattiva usare il percorso Nuova partita oppure `.\Tools\gio
 | V o clic della levetta destra | Alterna figura e volto |
 | F / R | Ripristina profilo o genera una proposta |
 | Invio o A | Seleziona la conferma e poi entra in partita |
+
+## Esito e limiti del collaudo
+
+Nella prova leggera da Unreal con Cenere, i 30 profili hanno superato la verifica delle parti, dei pesi di deformazione e del salvataggio in memoria. Dopo la conferma il gioco ha raggiunto Soglia e il piano 1. In questa generazione sono state registrate 800 istanze di arredo su 800 richieste. La misurazione del processo ha riportato un picco di 3.073 MiB. Si tratta di una prova breve, senza audio e fuori schermo. La memoria di una partita interattiva può variare.
+
+Nelle prime tre immagini il corpo e gli abiti apparivano grigi, nelle successive erano colorati. Verificare su un secondo avvio con cache calda. I tre materiali Laiton2, Fer2 e Flamme di Sale_nero richiedono il controllo dell'uso su mesh istanziate. Il conteggio delle istanze non garantisce la resa di ciascun materiale. Rimangono da provare il caricamento da disco dopo il riavvio e la percorrenza di tutti i piani con questo personaggio.
+
+Per riparare gli abbinamenti fra mesh già importate e materiali già generati, eseguire `Tools/importa_portatore.ps1` con `-Originali` e `-Ricollega`. La procedura controlla anche i riferimenti nei pacchetti salvati.
 
 ## Scambio degli asset con Simo
 

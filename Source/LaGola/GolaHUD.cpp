@@ -311,14 +311,14 @@ void AGolaHUD::DrawCreator(float W, float H)
     }
     if (P->Boom)
     {
-        float Quota = 10.f;
+        float Quota = -3.f;
         if (bVicino && P->GetMesh() && P->GetMesh()->DoesSocketExist(TEXT("head")))
             Quota = float(P->GetMesh()->GetSocketLocation(TEXT("head")).Z - P->GetActorLocation().Z) + 8.f;
         const float ScalaCorpo = Aspetto.HeightCm() / 175.f;
         const bool bCorna = Aspetto.Corna > 0 && !Indice(Aspetto, TEXT("Cappuccio"));
-        const float Distanza = (bVicino ? (bCorna ? 134.f : 108.f) : (bCorna ? 326.f : 300.f)) * ScalaCorpo;
+        const float Distanza = (bVicino ? (bCorna ? 96.f : 74.f) : (bCorna ? 258.f : 228.f)) * ScalaCorpo;
         P->Boom->TargetArmLength = FMath::FInterpTo(P->Boom->TargetArmLength, Distanza, RealDt, 4.5f);
-        P->Boom->SocketOffset = FMath::VInterpTo(P->Boom->SocketOffset, FVector(0, -.355f * Distanza, Quota), RealDt, 4.5f);
+        P->Boom->SocketOffset = FMath::VInterpTo(P->Boom->SocketOffset, FVector(0, -.406f * Distanza, Quota), RealDt, 4.5f);
     }
     bool bStart = Click() && In(Margine, PulsanteY, Spazio, 48 * S);
     if (Confirm()) { if (Riga == Totale) bStart = true; else Riga = Totale; }
