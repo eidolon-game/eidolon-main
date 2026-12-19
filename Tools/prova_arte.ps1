@@ -1,5 +1,5 @@
 # Prova di integrazione. Usa lo slot LaGola_collaudo e non porta la finestra in primo piano.
-param([int]$Timeout = 1100)
+param([int]$Timeout = 1100, [switch]$Ridotta)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $stamp = Get-Date -Format yyyyMMdd_HHmmss_fff
@@ -14,6 +14,7 @@ if (Test-Path $slot) { $prima = (Get-FileHash $slot).Hash }
 $spenti = Get-Content "$PSScriptRoot\plugin_spenti.txt" -First 1
 $nome = "prova_arte_$stamp.log"
 $extra = "-AssetGatherAll=false -DisablePlugins=$spenti -RenderOffscreen -DisablePython -ini:Engine:[SystemSettings]:r.Streaming.PoolSize=300 -AsyncTextureCompilationMaxConcurrency=1 -AsyncStaticMeshCompilationMaxConcurrency=1 -AsyncSkinnedAssetCompilationMaxConcurrency=1 -CoreLimit=3 -novideo -fotoarte -verificapiano"
+if($Ridotta){$extra='-RenderOffscreen -novideo -fotoarte -verificapiano -GolaLeggera'}
 $inizio = Get-Date
 & "$PSScriptRoot\prova_leggera.ps1" -Modo '-foto' -RHI '-dx12' -Extra $extra -Log $nome -Timeout $Timeout -SogliaGB 1.5
 if ($LASTEXITCODE -ne 0) { throw "Gioco interrotto, vedere $nome" }

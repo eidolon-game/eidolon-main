@@ -58,7 +58,22 @@ bool GolaCasaKit(UWorld* W, TArray<AActor*>& FloorActors, UObject* Outer, UStati
 	static TWeakObjectPtr<UInstancedStaticMeshComponent> GCkGuardia;
 	if (GCk.bPronto && GCkGuardia.IsValid() && GCkGuardia->GetWorld() == W) return true;   /* riferimento debole: al ritorno in citta i pezzi vecchi sono gia distrutti (crash del 20 nov) */   /* gia pronto in questa citta (edifici speciali + borgo) */
 	GCk = FCkKit(); GCkImpronte.Reset(); if (!W || !Cubo) return false;
-	auto Pbr = [&](const TCHAR* Id, float Sc, FLinearColor T) -> UMaterialInterface* { UMaterialInterface* M = GcmPBR(Outer, Id, Sc, T); return M ? M : MatBase; };
+	// Una tinta per gruppo di istanze quando il pacchetto fotografico non e disponibile.
+    auto Pbr = [&](const TCHAR* Id, float Sc, FLinearColor T) -> UMaterialInterface* {
+        if (UMaterialInterface* Completo = GcmPBR(Outer, Id, Sc, T)) return Completo;
+        if (!MatBase) return nullptr;
+        const FString NomeSuperficie(Id);
+        FLinearColor Riflesso(0.18f, 0.16f, 0.14f);
+        if (NomeSuperficie.Contains(TEXT("plaster"))) Riflesso = FLinearColor(0.49f, 0.42f, 0.33f);
+        else if (NomeSuperficie.Contains(TEXT("slates"))) Riflesso = FLinearColor(0.055f, 0.063f, 0.085f);
+        else if (NomeSuperficie.Contains(TEXT("clay"))) Riflesso = FLinearColor(0.21f, 0.082f, 0.048f);
+        else if (NomeSuperficie.Contains(TEXT("thatch"))) Riflesso = FLinearColor(0.33f, 0.23f, 0.125f);
+        else if (NomeSuperficie.Contains(TEXT("wood")) || NomeSuperficie.Contains(TEXT("timber")) || NomeSuperficie.Contains(TEXT("muddy")))
+            Riflesso = FLinearColor(0.145f, 0.082f, 0.046f);
+        UMaterialInstanceDynamic* Riserva = UMaterialInstanceDynamic::Create(MatBase, Outer);
+        Riserva->SetVectorParameterValue("Color", Riflesso * T);
+        return Riserva;
+    };
 	auto Tinta = [&](FLinearColor C) -> UMaterialInterface* { if (!MatBase) return nullptr; UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(MatBase, Outer); D->SetVectorParameterValue("Color", C); return D; };
 	GCk.I[CkPietra]        = CkNuovo(W, FloorActors, Cubo, Pbr(TEXT("old_stone_wall"), 240.f, FLinearColor(0.95f, 0.92f, 0.88f)), true, 45000.f, true);   /* (21 nov) muri e tetti spariscono INSIEME: prima i muri a 320 m e i tetti a 400 m, e in lontananza restavano solo tetti a terra ("piramidi") */
 	GCk.I[CkPietraScura]   = CkNuovo(W, FloorActors, Cubo, Pbr(TEXT("mossy_stone_wall"), 240.f, FLinearColor(0.62f, 0.62f, 0.6f)), true, 45000.f, true);   /* (21 nov) muri e tetti spariscono INSIEME: prima i muri a 320 m e i tetti a 400 m, e in lontananza restavano solo tetti a terra ("piramidi") */

@@ -13,6 +13,7 @@
 #include "Materials/MaterialInterface.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Misc/PackageName.h"
 #include "HAL/IConsoleManager.h"
 
 UMaterialInterface* GcmPBR(UObject* Outer, const TCHAR* Id, float Scala, FLinearColor Tinta);   // GolaCittaMateriali.cpp
@@ -36,7 +37,7 @@ void GcvLeggi()
 		if (!GcvCase.Num()) continue;
 		TArray<FString> C; Rg.ParseIntoArray(C, TEXT("\t")); if (C.Num() < 4) continue;
 		UStaticMesh** Mc = Cache.Find(C[0]);
-		if (!Mc) { const FString Nome = FPaths::GetBaseFilename(C[0]); UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *(C[0] + TEXT(".") + Nome), nullptr, LOAD_NoWarn | LOAD_Quiet); if (M && !M->IsRooted()) M->AddToRoot(); if (!M) Mancanti++; Mc = &Cache.Add(C[0], M); }
+		if (!Mc) { const FString Nome = FPaths::GetBaseFilename(C[0]); UStaticMesh* M = FPackageName::DoesPackageExist(C[0]) ? LoadObject<UStaticMesh>(nullptr, *(C[0] + TEXT(".") + Nome), nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr; if (M && !M->IsRooted()) M->AddToRoot(); if (!M) Mancanti++; Mc = &Cache.Add(C[0], M); }
 		if (!*Mc) continue;
 		TArray<FString> L, Ro, S; C[1].ParseIntoArray(L, TEXT(" ")); C[2].ParseIntoArray(Ro, TEXT(" ")); C[3].ParseIntoArray(S, TEXT(" ")); if (L.Num() < 3 || Ro.Num() < 3 || S.Num() < 3) continue;
 		FGcvPezzo P; P.M = *Mc; P.D = FVector(FCString::Atof(*L[0]), FCString::Atof(*L[1]), FCString::Atof(*L[2])); P.R = FRotator(FCString::Atof(*Ro[0]), FCString::Atof(*Ro[1]), FCString::Atof(*Ro[2]));

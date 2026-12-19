@@ -1,6 +1,7 @@
 """Verifica senza Editor del manifesto audio. I WAV privati non sono in Git."""
 import importlib.util
 import json
+import hashlib
 import os
 from pathlib import Path
 import tempfile
@@ -13,6 +14,13 @@ SPEC.loader.exec_module(audio)
 
 
 class AudioGola(unittest.TestCase):
+    def test_hash_stream(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "audio.wav"
+            data = bytes(range(256)) * 8192 + b"fine"
+            path.write_bytes(data)
+            self.assertEqual(audio.digest_file(path), hashlib.sha256(data).hexdigest())
+
     def test_bad_index(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)

@@ -6,6 +6,7 @@
 // Due canali che si danno il cambio con dissolvenza; caricamento in sottofondo (niente scatti). Volume: gola.Musica (0-1).
 #include "CoreMinimal.h"
 #include "GolaGameMode.h"
+#include "GolaMemoria.h"
 #include "GolaCharacter.h"
 #include "GolaFoe.h"
 #include "GolaAudio.h"
@@ -58,10 +59,11 @@ static void GmSuona(UObject* WC, const FString& Pacchetto) {
 		GmBranoOra = Pacchetto; UE_LOG(LogTemp, Warning, TEXT("[MUSICA] %s"), *Pacchetto); return; }
 	GmInArrivo.Add(Ob);
 	TWeakObjectPtr<UObject> WWc = WC;
-	GolaCaricaDopo(Pacchetto, [Ob, Pacchetto, WWc](UObject* O) { GmInArrivo.Remove(Ob); if (USoundBase* Sb = Cast<USoundBase>(O)) { Sb->AddToRoot(); if (GmVoluto == Pacchetto && WWc.IsValid()) GmSuona(WWc.Get(), Pacchetto); } else GmEsiste.Add(FPaths::GetBaseFilename(Pacchetto), false); });
+	GolaCaricaDopo(Pacchetto, [Ob, Pacchetto, WWc](UObject* O) { GmInArrivo.Remove(Ob); if (Cast<USoundBase>(O)) { if (GmVoluto == Pacchetto && WWc.IsValid()) GmSuona(WWc.Get(), Pacchetto); } else GmEsiste.Add(FPaths::GetBaseFilename(Pacchetto), false); });
 }
 
 void GolaMusicaTick(AGolaCharacter* P, float Dt) {
+	if (GolaSenzaAudio()) return;
 	if (!P || P->UIState != 3) return;   // solo in partita (il creatore del personaggio ha la sua atmosfera)
 	AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(P)); if (!GM) return;
 	const float RDt = FApp::GetDeltaTime(); GmControlloT -= RDt; GmPericoloT = FMath::Max(0.f, GmPericoloT - RDt);

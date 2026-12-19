@@ -212,3 +212,19 @@ Unreal Engine 5.9.0, editor con DX12, copia di lavoro di collaudo. Il confronto 
 La revisione b58ff28 e la successiva a9a289c sono fotografie locali intermedie dei sorgenti. I riferimenti pubblicati per ripetere le verifiche sono dc60c56 e il suo successore fc655a5. La copia di prova differiva anche per i due generatori originali delle comparse, lo script di verifica dei bundle e il verificatore della migrazione. Questi quattro file non sono richiamati dal gioco nelle prove riportate.
 
 Restano NON ESEGUITI su questa revisione il giro completo dei sei scatti, la conferma in scena di tutti i tipi di comparsa, la generazione delle mappe in Unreal, il confronto in gioco del braciere e il collaudo da un checkout pulito. Packaging e avvio autonomo rimangono NON ESEGUITI su indicazione di Brendon. Le prove precedenti restano riferite ai rispettivi commit.
+
+## Profilo ridotto su Windows con 16 GiB
+
+Le prove seguenti usano UE 5.9.0, editor con `-game`, DX12 fuori schermo, 960×540 e audio disattivato, salvo i comandi di importazione. La base è `f1cc9b604ed032550e8cb04d0aeb255e1076f3fb`. Le revisioni intermedie sono incluse nel ramo della PR. Il lavoro è stato compilato nella copia di prova con sorgenti e configurazione confrontati con Git. Queste misure non sono un confronto a parità di RAM libera.
+
+| Prova | Risultato | Riscontro |
+|---|---|---|
+| Prova precedente alla riduzione | FAIL | `prova_arte_20261218_225030_612.log` ha registrato due foto e 295 plugin del motore. La protezione ha interrotto la discesa. Picco fisico non misurato. |
+| Compilazione di `6f13767234d8448b9206bdc41787a703b19e6215` | PASS | `compila59_20261218_232040_326.log`, 8 azioni e DLL LaGola aggiornata. |
+| Attraversamento e sei foto | PASS per il contenuto | `prova_arte_20261218_233153_718.log`, 76 plugin del motore, 1.622 abitanti, 262 routine e 24 corpi. Gilda S05, piano 1 con i due modelli B01, percorso di 104 passi su 1.301 caselle raggiunte. Scheletro visibile di 156,029 cm. Coperchio a −98° e morso del Mimic. Restavano case bianche, testo doppio e scrigni scuri. |
+| Chiusura nello stesso giro | FAIL | Lo script ha fermato il processo dopo `Game engine shut down` con 1.495 MiB disponibili. Il CSV riporta 2.281 MiB di picco residente e 3.341 MiB di picco privato campionato. Inizio del gioco 1.660 MiB residenti, Soglia 1.970, ingresso al piano 2.088. Valori distinti dalla VRAM. Nessuna misura affidabile degli fps in modalità foto. |
+| Corrado dopo il ripristino di ACL in `7e0bb50fdff0f602f2bf673e9c970b7922e119f4` | FAIL | `personaggi_Varro_20261218_233937_280.log` interrotto a 1.076.512 KiB disponibili prima del dialogo. Nessuna ricompressione osservata fino allo stop. |
+| Importazione musicale senza rendering | PASS | `audio_gola_Musica_1_20261218_234243_106.log`, 9 brani nuovi su 52 verificati, zero errori e 8 avvisi. Con 1.082 voci, effetti e suoni ambientali già verificati si arriva a 1.134 pacchetti locali. Il controllo dei metadati non sostituisce una prova di ascolto. |
+| Compilazione incrementale di `dde45db420dc6ef8f98ae26cb52571bc39be3f0b` | PASS | `compila59_20261218_234917_198.log`, 9 azioni, DLL LaGola di 5.458.432 byte aggiornata il 19 dicembre alle 00.41.50 locali. Eidolon invariato. Avvisi di deprecazione per Cascade e PREPROCESSOR_JOIN. |
+
+Il codice evita le richieste di caricamento dei 236 modelli del villaggio non risolti nella copia di prova, preservando il kit procedurale. I materiali di riserva delle case ora usano tinte distinte e i sottotitoli non devono ripetersi nel registro a schermo. La luce di rimbalzo della pietra nelle cripte usa la SkyLight esistente. Su questa revisione servono ancora il confronto visivo, una prova di stabilità, il riavvio e la conferma da checkout pulito. Packaging e avvio senza Editor restano NON ESEGUITI su indicazione dei proprietari.

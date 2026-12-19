@@ -3,6 +3,7 @@
 //  - ogni 0,25 s controlla il giocatore: sotto la mappa, dentro il pavimento o un muro, fuori dalle caselle calpestabili, fermo mentre spinge
 //    -> riga [ANOMALIA] nel log e in Saved\anomalie.txt (con l'ultima posizione sicura) e, se serve, lo riporta sull'ultima posizione sicura.
 #include "GolaGameMode.h"
+#include "GolaMemoria.h"
 #include "GolaCharacter.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
@@ -160,6 +161,7 @@ void GolaSentinellaTick(AGolaGameMode* GM, float Dt)
 #include "Misc/PackageName.h"
 #include "Sound/SoundBase.h"
 USoundBase* GolaSoundPath(const FString& Package) {
+	if (GolaSenzaAudio()) return nullptr;
 	static TMap<FString, TWeakObjectPtr<USoundBase>> Trovati; static TSet<FString> Mancanti;
 	if (Mancanti.Contains(Package)) return nullptr;
 	if (TWeakObjectPtr<USoundBase>* F = Trovati.Find(Package)) if (F->IsValid()) return F->Get();
@@ -167,11 +169,12 @@ USoundBase* GolaSoundPath(const FString& Package) {
 	const FString Nome = FPackageName::GetShortName(Package);
 	USoundBase* S = LoadObject<USoundBase>(nullptr, *(Package + TEXT(".") + Nome), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	if (!S) { Mancanti.Add(Package); return nullptr; }
-	S->AddToRoot(); Trovati.Add(Package, S); return S;
+	// La cache contiene riferimenti deboli. I canali attivi conservano il suono.
+    Trovati.Add(Package, S); return S;
 }
 
 // (24 nov) CARICAMENTO IN SOTTOFONDO: nella partita di Brendon ogni animazione e ogni voce al primo uso fermava il gioco fino a 1 s (disco meccanico).
-// Chiama Fine(oggetto) quando e pronto (nullptr se manca); l oggetto resta in memoria.
+// Le animazioni rimangono protette. L'audio di dialoghi e musica vive nei componenti che lo riproducono.
 #include "UObject/UObjectGlobals.h"
 #include "UObject/Package.h"
 void GolaCaricaDopo(const FString& Package, TFunction<void(UObject*)> Fine) {
@@ -180,16 +183,30 @@ void GolaCaricaDopo(const FString& Package, TFunction<void(UObject*)> Fine) {
 	const FString NomeCd = FPackageName::GetShortName(Package);
 	LoadPackageAsync(Package, FLoadPackageAsyncDelegate::CreateLambda([NomeCd, Fine](const FName&, UPackage* Pk, EAsyncLoadingResult::Type Esito) {
 		UObject* O = (Pk && Esito == EAsyncLoadingResult::Succeeded) ? StaticFindObject(UObject::StaticClass(), Pk, *NomeCd) : nullptr;
-		if (O && !O->IsRooted()) O->AddToRoot();
+		if (O && !O->IsRooted() && !O->IsA<USoundBase>()) O->AddToRoot();
 		Fine(O); }));
 }
 // i suoni di gioco (12 MB in tutto) si preparano all avvio
 void GolaSuoniPrepara() {
 	static bool bFattoSp = false; if (bFattoSp) return; bFattoSp = true;
 	TArray<FString> Fl; IFileManager::Get().FindFiles(Fl, *(FPaths::ProjectContentDir() / TEXT("LaGola/Audio/S_*.uasset")), true, false);
-	for (const FString& F : Fl) GolaCaricaDopo(TEXT("/Game/LaGola/Audio/") + FPaths::GetBaseFilename(F), [](UObject*) {});
+	if (!GolaSenzaAudio()) for (const FString& F : Fl)
+    {
+        const FString NomeSuono = FPaths::GetBaseFilename(F);
+        if (NomeSuono.StartsWith(TEXT("S_Amb_"))) continue;
+        if (GolaMemoriaRidotta() && NomeSuono != TEXT("S_Passo") && NomeSuono != TEXT("S_Colpo_Carne") &&
+            NomeSuono != TEXT("S_Colpo_Metallo") && NomeSuono != TEXT("S_Blocco")) continue;
+        GolaCaricaDopo(TEXT("/Game/LaGola/Audio/") + NomeSuono, [](UObject*) {});
+    }
 	/* le animazioni del giocatore e della folla: senza, ogni gesto nuovo si leggeva dal disco a meta partita (e il garbage collector le buttava) */
 	for (const TCHAR* Cart : { TEXT("LaGola/Creatures/Gola_Corpo"), TEXT("LaGola/NPC/Umani/Anim2") }) {
 		TArray<FString> An; IFileManager::Get().FindFiles(An, *(FPaths::ProjectContentDir() / Cart / TEXT("A_*.uasset")), true, false);
-		for (const FString& F : An) GolaCaricaDopo(FString(TEXT("/Game/")) + Cart + TEXT("/") + FPaths::GetBaseFilename(F), [](UObject*) {}); }
+		for (const FString& F : An)
+        {
+            const FString NomeAnim = FPaths::GetBaseFilename(F);
+            if (GolaMemoriaRidotta() && !NomeAnim.EndsWith(TEXT("Idle")) && !NomeAnim.EndsWith(TEXT("Walk")) &&
+                !NomeAnim.EndsWith(TEXT("Run"))) continue;
+            GolaCaricaDopo(FString(TEXT("/Game/")) + Cart + TEXT("/") + NomeAnim, [](UObject*) {});
+        }
+    }
 }

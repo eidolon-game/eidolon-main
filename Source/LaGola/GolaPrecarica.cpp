@@ -3,6 +3,7 @@
 // 2) in citta si preparano in sottofondo, uno per volta, i pezzi dello strato piu profondo raggiunto; dal piano 8 di ogni blocco quelli dello strato dopo;
 // 3) restano in memoria finche servono. Con meno di 1,5 GB liberi si sospende.
 #include "GolaGameMode.h"
+#include "GolaMemoria.h"
 #include "GolaFoe.h"
 #include "GolaCharacter.h"
 #include "GolaAppearance.h"
@@ -33,6 +34,51 @@ static TAutoConsoleVariable<int32> CVarGolaPrecarica(TEXT("gola.Precarica"), 1, 
 static int32 GpStrato = -1, GpIndice = 0, GpInVolo = 0, GpFatti = 0, GpPianoVisto = -1; static float GpAttesa = 0.f; static double GpT0 = 0.0;
 static TArray<FString> GpLista;
 static TMap<FString, TStrongObjectPtr<UObject>> GpTenuti;
+static uint32 GpGenerazione = 0;
+static uint64 GpByteTenuti = 0;
+static constexpr uint64 GpBilancio = 64ull * 1024 * 1024;
+
+// Lascia lavorare il GC nel normale punto sicuro del frame. Una richiesta gia'
+// in volo non deve ripopolare la cache dopo il rilascio o un cambio di mondo.
+static void GpRilascia()
+{
+    ++GpGenerazione;
+    GpTenuti.Reset();
+    GpByteTenuti = 0;
+    GpStrato = -1;
+    GpIndice = 0;
+    GpLista.Reset();
+}
+
+static bool GpSospendi(UWorld* Mondo)
+{
+    static TWeakObjectPtr<UWorld> Precedente;
+    static double ProssimaMisura = 0.;
+    static bool Sospesa = false;
+    if (Precedente.Get() != Mondo)
+    {
+        GpRilascia();
+        Precedente = Mondo;
+        GpPianoVisto = -1;
+        GpAttesa = 0.f;
+        ProssimaMisura = 0.;
+        Sospesa = false;
+    }
+    const double Ora = FPlatformTime::Seconds();
+    if (Ora < ProssimaMisura) return Sospesa;
+    ProssimaMisura = Ora + 1.;
+    const uint64 Disponibile = FPlatformMemory::GetStats().AvailablePhysical >> 20;
+    const uint64 Minimo = GolaMemoriaRidotta() ? 2560ull : 1536ull;
+    const bool Ferma = Disponibile < Minimo + (Sospesa ? 768ull : 0ull);
+    if (Ferma != Sospesa)
+    {
+        UE_LOG(LogTemp, Display, TEXT("[MEMORIA] precarica=%s liberiMiB=%llu pacchetti=%d"),
+            Ferma ? TEXT("sospesa") : TEXT("ripresa"), Disponibile, GpTenuti.Num());
+        if (Ferma) GpRilascia();
+        Sospesa = Ferma;
+    }
+    return Sospesa;
+}
 
 static FString GpFile(int32 S) { return FPaths::ProjectSavedDir() / TEXT("Precarica") / FString::Printf(TEXT("strato_%d.txt"), S); }
 
@@ -76,7 +122,8 @@ static void GpVestiNudi(AGolaGameMode* GM)
 {
 	int32 N = 0; UMaterialInterface* Roccia = GcmPBR(GM, TEXT("rock_wall_10"), 300.f, FLinearColor(0.75f, 0.75f, 0.75f));
 	auto Tinta = [&](FLinearColor C) -> UMaterialInterface* { static TMap<uint32, TWeakObjectPtr<UMaterialInstanceDynamic>> Ca; const uint32 K = C.ToFColor(true).ToPackedARGB(); if (TWeakObjectPtr<UMaterialInstanceDynamic>* W = Ca.Find(K)) if (W->IsValid()) return W->Get(); if (!GM->BaseMat) return nullptr; UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(GM->BaseMat, GM); D->SetVectorParameterValue("Color", C); Ca.Add(K, D); return D; };
-	for (TActorIterator<AActor> It(GM->GetWorld()); It; ++It) { TInlineComponentArray<UStaticMeshComponent*> Cs(*It); for (UStaticMeshComponent* C : Cs) { UStaticMesh* Sm = C->GetStaticMesh(); if (!Sm) continue; const FString Nm = Sm->GetName();
+	if (!Roccia) Roccia = Tinta(FLinearColor(0.125f, 0.105f, 0.085f));
+    for (TActorIterator<AActor> It(GM->GetWorld()); It; ++It) { TInlineComponentArray<UStaticMeshComponent*> Cs(*It); for (UStaticMeshComponent* C : Cs) { UStaticMesh* Sm = C->GetStaticMesh(); if (!Sm) continue; const FString Nm = Sm->GetName();
 		for (int32 i = 0; i < C->GetNumMaterials(); i++) { UMaterialInterface* Mi = C->GetMaterial(i); if (Mi && !Mi->GetName().Contains(TEXT("WorldGrid")) && Mi->GetName() != TEXT("DefaultMaterial")) continue;
 			UMaterialInterface* Nuovo = Nm.Contains(TEXT("Cristallo")) ? Tinta(FLinearColor(0.16f, 0.3f, 0.38f)) : Nm.Contains(TEXT("Spada")) || Nm.Contains(TEXT("SM_W_")) || Nm.Contains(TEXT("Lama")) ? Tinta(FLinearColor(0.3f, 0.31f, 0.33f)) : Nm.Contains(TEXT("Cylinder")) ? Tinta(FLinearColor(0.08f, 0.075f, 0.07f)) : Roccia;
 			if (Nuovo) { C->SetMaterial(i, Nuovo); N++; } } } }
@@ -122,7 +169,13 @@ static bool GpScaldaTick(AGolaGameMode* GM)
 void GolaPrecaricaTick(AGolaGameMode* GM, float Dt)
 {
 	if (GpScaldaTick(GM)) return;
-	static const bool bNoColl = FParse::Param(FCommandLine::Get(), TEXT("collaudo")); if (!GM || bNoColl || CVarGolaPrecarica.GetValueOnGameThread() == 0) return;   /* nel collaudo si salta di continuo: la preparazione riempiva disco e RAM (1 fps) */
+    if (!GM) return;
+    if (CVarGolaPrecarica.GetValueOnGameThread() == 0 || FParse::Param(FCommandLine::Get(), TEXT("collaudo")))
+    {
+        if (GpStrato >= 0 || !GpTenuti.IsEmpty()) GpRilascia();
+        return;
+    }
+    const bool bSospendi = GpSospendi(GM->GetWorld());
 	GpAttesa -= Dt; if (GpAttesa > 0.f) return; GpAttesa = 0.1f;
 	const int32 F = GM->CurrentFloor;
 	/* -annotastrati: giro automatico (piani 3, 8, 13, 18 ...) per riempire gli elenchi di tutti gli strati, poi il gioco si chiude */
@@ -135,21 +188,30 @@ void GolaPrecaricaTick(AGolaGameMode* GM, float Dt)
 		else if (GfFase == 1 && GiroT < 15.f) { if (GfP && GM->ZoneRects.Num() > 2) { const FIntRect Zr = GM->ZoneRects[FMath::RandRange(1, GM->ZoneRects.Num() - 2)]; for (int32 k = 0; k < 400; k++) { const FIntPoint Q(FMath::RandRange(Zr.Min.X + 3, Zr.Max.X - 4), FMath::RandRange(Zr.Min.Y + 3, Zr.Max.Y - 4)); if (GM->Walk(Q) && GM->Walk(Q + FIntPoint(1, 0)) && GM->Walk(Q - FIntPoint(1, 0))) { GfP->SetActorLocation(GM->TileToWorld(Q, 160)); const FVector Cz = GM->TileToWorld(Zr.Min + (Zr.Max - Zr.Min) / 2); GfPc->SetControlRotation(FRotator(-10.f, (Cz - GM->TileToWorld(Q)).Rotation().Yaw, 0.f)); break; } } } GfFase = 2; }
 		else if (GfFase == 2 && GiroT < 8.f) { Scatta(TEXT("stanza")); GfFase = 3; } }
 	if (bGiro) { GiroT -= 0.1f; if (GiroT <= 0.f) { if (AGolaCharacter* GfC = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(GM, 0))) if (GfC->UIState != 3) { FGolaCreator::Randomize(GfC->Look); GfC->ApplyLook(); GfC->StartPlay(); GfC->bGodMode = true; } GiroT = FParse::Param(FCommandLine::Get(), TEXT("fotogiro")) ? 21.f : 7.f; static const bool bDecine = FParse::Param(FCommandLine::Get(), TEXT("girodecine")); const int32 Pn = bDecine ? 10 * (++GiroK) : 3 + 5 * GiroK++; if (Pn > 100) { FPlatformMisc::RequestExit(false); return; } const double T0 = FPlatformTime::Seconds(); GM->EnterFloor(Pn); UE_LOG(LogTemp, Warning, TEXT("[PRECARICA] giro: piano %d costruito in %.1f s"), Pn, FPlatformTime::Seconds() - T0); } }
-	if (F != GpPianoVisto) { GpPianoVisto = F; GpVestiNudi(GM); GpRaggiungibile(GM); if (F <= 100) GpAnnota(GM->GetWorld(), F); if (FParse::Param(FCommandLine::Get(), TEXT("triangoli"))) GpTriangoli(GM->GetWorld()); GpAttesa = F > 0 ? 20.f : 8.f; return; }   /* prima si lascia respirare l arrivo */
+	if (F != GpPianoVisto) { GpPianoVisto = F; GpVestiNudi(GM); GpRaggiungibile(GM); if (F <= 100 && (!bSospendi || bGiro)) GpAnnota(GM->GetWorld(), F); if (FParse::Param(FCommandLine::Get(), TEXT("triangoli"))) GpTriangoli(GM->GetWorld()); GpAttesa = F > 0 ? 20.f : 8.f; return; }   /* prima si lascia respirare l arrivo */
+	if (bSospendi) return;
 	int32 Vuole = F <= 0 ? FMath::Clamp((FMath::Max(1, GM->DeepestFloor) - 1) / 10, 0, 9) : F > 100 ? -1 : (F - 1) / 10;
 	if (F > 0 && F < 100 && (F - 1) % 10 >= 7) Vuole++;
-	if (Vuole < 0) return;
-	if (Vuole != GpStrato) { GpStrato = Vuole; GpIndice = 0; GpFatti = 0; GpT0 = FPlatformTime::Seconds(); GpLista.Reset(); FFileHelper::LoadFileToStringArray(GpLista, *GpFile(Vuole));
-		TSet<FString> Serve(GpLista); for (auto It = GpTenuti.CreateIterator(); It; ++It) if (!Serve.Contains(It.Key())) It.RemoveCurrent(); }
+	if (Vuole < 0) { if (GpStrato >= 0) GpRilascia(); return; }
+	if (Vuole != GpStrato) { GpRilascia(); GpStrato = Vuole; GpIndice = 0; GpFatti = 0; GpT0 = FPlatformTime::Seconds(); GpLista.Reset(); FFileHelper::LoadFileToStringArray(GpLista, *GpFile(Vuole));
+	}
 	if (F <= 0 && !GM->InInterior() && !GM->InDialogue() && !UGameplayStatics::IsGamePaused(GM)) { const AGolaCharacter* MzPc = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(GM, 0)); if (MzPc && MzPc->UIState == 3 && !FParse::Param(FCommandLine::Get(), TEXT("annotastrati"))) return; }   /* (29 nov) in citta si prepara solo dentro gli edifici, nei dialoghi, in pausa o nel creatore: per strada ogni pezzo letto dall editor bloccava 0,6-1,5 s */
 	if (GpInVolo > 0 || GpIndice >= GpLista.Num()) return;   /* uno per volta: il disco serve anche al gioco */
-	static float Guardia = 0.f; Guardia -= 0.1f; static bool bPoca = false;
-	if (Guardia <= 0.f) { Guardia = 1.f; bPoca = FPlatformMemory::GetStats().AvailablePhysical < 1536ull * 1024 * 1024; } if (bPoca) return;
+    if (GolaMemoriaRidotta() && (GpTenuti.Num() >= 32 || GpByteTenuti >= GpBilancio)) return;
 	const FString Pk = GpLista[GpIndice++]; if (Pk.IsEmpty() || GpTenuti.Contains(Pk) || !FPackageName::DoesPackageExist(Pk)) return;
 	const FString Nome = FPackageName::GetShortName(Pk); if (Nome.StartsWith(TEXT("SK_")) && !FParse::Param(FCommandLine::Get(), TEXT("precaricask"))) return;   /* (29 nov) i modelli scheletrici no: dall editor si leggono tutti sul thread del gioco (1-4,6 s di blocco in citta); si caricano con la schermata del piano */
-	GpInVolo++; const int32 Mio = GpStrato;
-	LoadPackageAsync(Pk, FLoadPackageAsyncDelegate::CreateLambda([Pk, Nome, Mio](const FName&, UPackage* P, EAsyncLoadingResult::Type Esito) {
-		GpInVolo--; if (!P || Esito != EAsyncLoadingResult::Succeeded || Mio != GpStrato) return;
-		if (UObject* O = StaticFindObject(UObject::StaticClass(), P, *Nome)) GpTenuti.Add(Pk, TStrongObjectPtr<UObject>(O));
+	GpInVolo++; const int32 Mio = GpStrato; const uint32 Richiesta = GpGenerazione;
+	LoadPackageAsync(Pk, FLoadPackageAsyncDelegate::CreateLambda([Pk, Nome, Mio, Richiesta](const FName&, UPackage* P, EAsyncLoadingResult::Type Esito) {
+		GpInVolo--; if (!P || Esito != EAsyncLoadingResult::Succeeded || Mio != GpStrato || Richiesta != GpGenerazione) return;
+		if (UObject* O = StaticFindObject(UObject::StaticClass(), P, *Nome))
+        {
+            if (GolaMemoriaRidotta())
+            {
+                const uint64 Costo = O->GetResourceSizeBytes(EResourceSizeMode::EstimatedTotal);
+                if (Costo > GpBilancio - GpByteTenuti) return;
+                GpByteTenuti += Costo;
+            }
+            GpTenuti.Add(Pk, TStrongObjectPtr<UObject>(O));
+        }
 		GpFatti++; if (GpIndice >= GpLista.Num()) UE_LOG(LogTemp, Log, TEXT("[PRECARICA] strato %d pronto: %d pezzi in %.0f s"), Mio, GpFatti, FPlatformTime::Seconds() - GpT0); }));
 }

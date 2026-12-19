@@ -24,6 +24,11 @@ if ($FotoModello) {
 }
 $a = '"' + $root + '\LaGola.uproject" /Game/LaGola/Maps/Gola -game -windowed ' + $(if ($Qualita -eq 'gioco') { '-ResX=1600 -ResY=900 ' } else { '-ResX=960 -ResY=540 ' }) + $Modo +
      ' -nosplash -nosound -unattended ' + $RHI + ' ' + $Extra + ' -log=' + $Log + $(if ($Qualita -eq 'gioco') { ' -ExecCmds="scalability 2,r.Streaming.PoolSize 900' + $Cmds + '"' } else { ' -ExecCmds="scalability 0,r.Streaming.PoolSize 300,r.SkeletalMeshLODBias 1,t.MaxFPS 30"' })
+if ($Extra -match '(?i)(^|\s)-GolaLeggera(\s|$)') {
+    . "$PSScriptRoot\profilo_ram.ps1"
+    $a = $a -replace '(?i)-ExecCmds="[^"]*"',''
+    $a += ' ' + ((Get-GolaArgomentiRidotti) -join ' ') + ' -ExecCmds="' + (Get-GolaComandiRidotti) + '"'
+}
 if (-not (Test-Path "$root\Content\LaGola\Maps\Gola.umap")) { throw "Mappa Gola assente" }
 $opzioni = @{}
 if ($Extra -match '(?i)-RenderOffscreen') { $opzioni.WindowStyle = 'Hidden' }
@@ -32,9 +37,17 @@ $p = Start-Process -FilePath $exe -ArgumentList $a -PassThru @opzioni -ErrorActi
 Start-Sleep 3
 try { $p.PriorityClass = 'BelowNormal' } catch {}
 $t0 = Get-Date; $minimo = 99
+$stat = Join-Path $root "Saved\Logs\$Log.ram.csv"
+$null=New-Item -ItemType Directory -Force -Path "$root\Saved\Logs"
+'secondi,processoMiB,piccoMiB,privatiMiB,liberiMiB' | Set-Content -LiteralPath $stat -Encoding Ascii
 while (-not $p.HasExited) {
-  Start-Sleep 5
+  if ($p.WaitForExit(3000)) { break }
+  $p.Refresh()
+  if ($p.HasExited) { break }
   $lib = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
+  if ($p.HasExited) { break }
+  $sample = @([int]((Get-Date)-$t0).TotalSeconds,[int]($p.WorkingSet64/1MB),[int]($p.PeakWorkingSet64/1MB),[int]($p.PrivateMemorySize64/1MB),[int]($lib*1024))
+  ($sample -join ',') | Add-Content -LiteralPath $stat -Encoding Ascii
   if ($lib -lt $minimo) { $minimo = $lib }
   if ($lib -lt $SogliaGB) { "RAM BASSA ({0:N1} GB): chiuso" -f $lib; Stop-Process -Id $p.Id -Force; exit 1 }
   if (((Get-Date) - $t0).TotalSeconds -gt $Timeout) { "TIMEOUT: chiuso"; Stop-Process -Id $p.Id -Force; exit 1 }
