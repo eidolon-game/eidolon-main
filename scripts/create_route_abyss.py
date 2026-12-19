@@ -93,6 +93,8 @@ def generate(validate_only):
         import unreal
         for floor in FLOORS:
             build(unreal, floor)
+            if (floor) % 5 == 0:
+                unreal.SystemLibrary.collect_garbage()
 
 
 if __name__ == "__main__":

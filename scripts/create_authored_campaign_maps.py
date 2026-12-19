@@ -3,6 +3,7 @@
 Pass --validate with standard Python for structural checks. In the Unreal
 editor Python commandlet, omit --validate to create the campaign packages.
 """
+from hashlib import sha256
 import json
 import os
 import re
@@ -90,32 +91,71 @@ def check_binding(index, interactive, namespace):
         raise ValueError(f"Unknown gameplay mode for {expected}: {name}")
 
 
+def manifest_path():
+    return PROJECT / "Saved" / "EidolonAuthoredMaps.json"
+
+
+def check_destinations():
+    """Never reuse an interrupted run or overwrite an existing presentation asset."""
+    folder = PROJECT / "Content" / "Eidolon"
+    output = manifest_path()
+    for path in (output, output.with_suffix(".tmp"), folder / "FirstDescent", folder / "Creatures/MineBorer"):
+        if os.path.lexists(path):
+            raise FileExistsError(f"Existing campaign output, use a fresh checkout: {path}")
+    maps = folder / "Maps"
+    if maps.exists():
+        for path in maps.iterdir():
+            if re.fullmatch(r"ValdrisPrologue|(?:CampaignChapter|StairFloor|AbyssFloor)[0-9]+", path.stem, re.I):
+                raise FileExistsError(f"Existing campaign package: {path}")
+
+
 def write_package_manifest():
     maps = ["ValdrisPrologue"] + [f"AbyssFloor{floor:03d}" for floor in range(1, len(GENERATORS))]
     import create_route_chapters, create_route_abyss
     maps.extend(create_route_abyss.PACKAGES)
     maps.extend(create_route_chapters.PACKAGES)
-    for name in maps:
+    packages = [f"/Game/Eidolon/Maps/{name}" for name in maps]
+    files = []
+    for name, package in zip(maps, packages):
         path = PROJECT / "Content" / "Eidolon" / "Maps" / f"{name}.umap"
         if not path.is_file() or path.stat().st_size == 0:
             raise RuntimeError(f"Campaign generator did not produce a nonempty map at {path}.")
+        digest = sha256()
+        with path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+            files.append({"package": package, "bytes": stream.tell(), "sha256": digest.hexdigest()})
 
-    packages = [f"/Game/Eidolon/Maps/{name}" for name in maps]
-    manifest = PROJECT / "Saved" / "EidolonAuthoredMaps.json"
+    manifest = manifest_path()
     manifest.parent.mkdir(parents=True, exist_ok=True)
+    if os.path.lexists(manifest):
+        raise FileExistsError(f"Existing campaign manifest: {manifest}")
     pending = manifest.with_suffix(".tmp")
-    pending.write_text(json.dumps({"startup_map": packages[0], "maps": packages}, indent=2) + "\n", encoding="utf-8")
-    pending.replace(manifest)
+    data = {"startup_map": packages[0], "maps": packages, "map_files": files,
+            "crawler_rig": os.environ.get("EIDOLON_CRAWLER_RIG") == "1"}
+    with pending.open("x", encoding="utf-8") as stream:
+        json.dump(data, stream, indent=2)
+        stream.write("\n")
+    # Prima Discesa publishes only after the commandlet exits successfully.
+    # The standalone Windows packaging script still expects the final name.
+    if os.environ.get("EIDOLON_DEFER_MANIFEST") != "1":
+        pending.rename(manifest)
 
 
 if __name__ == "__main__":
     sys.path.insert(0, str(SCRIPTS))
     import first_descent_art
+    if "--validate" not in sys.argv[1:]:
+        check_destinations()
     first_descent_art.verify()
     check_route(PROJECT, GENERATORS)
     for index, (filename, interactive_variable) in enumerate(GENERATORS):
         bindings = run_generator(filename, interactive_variable)
         check_binding(index, interactive_variable, bindings)
+        del bindings
+        if "--validate" not in sys.argv[1:]:
+            import unreal
+            unreal.SystemLibrary.collect_garbage()
     for extra in ("create_route_abyss.py", "create_route_chapters.py"):
         run_generator(extra, None)
     if "--validate" not in sys.argv[1:]:

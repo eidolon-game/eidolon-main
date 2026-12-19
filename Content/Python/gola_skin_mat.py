@@ -7,7 +7,8 @@ ROOT = "/Game/LaGola"; EAL = unreal.EditorAssetLibrary; mel = unreal.MaterialEdi
 def L(*a): unreal.log_warning(" ".join(str(x) for x in a))   # nel log (print finiva perso)
 PROJ = unreal.SystemLibrary.get_project_directory(); RAW = os.path.join(PROJ, "Content_Raw", "Textures")
 
-for name in ("Stoffa", "Cuoio", "PelleUmana"):
+solo_master = globals().get("SOLO_MASTER_UNIONE", False)
+for name in (() if solo_master else ("Stoffa", "Cuoio", "PelleUmana")):
     for suf in ("_D", "_N", "_R"):
         dst = f"{ROOT}/Textures/T_{name}{suf}"; p = os.path.join(RAW, f"T_{name}{suf}.png")
         if EAL.does_asset_exist(dst) or not os.path.exists(p): continue
@@ -20,7 +21,9 @@ for name in ("Stoffa", "Cuoio", "PelleUmana"):
         L("SKINMAT texture", dst, bool(tex))
 
 P = ROOT + "/Materials/M_GolaSkin3"   # v3: specular basso (spalle e petto riflettevano il cielo: chiazze bianche); v2: pesi dalla normale vera (la PreSkinnedNormal dava NaN: pelle nera a chiazze bianche)
-if EAL.does_asset_exist(P):
+if solo_master:
+    pass  # Skin3 non serve nel progetto unificato
+elif EAL.does_asset_exist(P):
     L("SKINMAT esiste gia")
 else:
     mat = AT.create_asset("M_GolaSkin3", ROOT + "/Materials", unreal.Material, unreal.MaterialFactoryNew())
