@@ -14,14 +14,39 @@ $before = @{}
 foreach ($dll in $dlls) {
     $before[$dll] = (Get-Item -LiteralPath $dll -ErrorAction SilentlyContinue).LastWriteTimeUtc
 }
-# Lettura sequenziale del PCH condiviso sul disco meccanico prima di compilare.
-$pch = Get-ChildItem "$root\Intermediate\Build\Win64\x64\LaGolaEditor\Development\UnrealEd\SharedPCH*.pch" -ErrorAction SilentlyContinue |
-    Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if ($pch -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -gt 3500000) {
-    $stream = [IO.File]::OpenRead($pch.FullName)
-    try { $stream.CopyTo([IO.Stream]::Null, 8388608) } finally { $stream.Dispose() }
+# La scansione dei sorgenti puo durare minuti. Leggere il PCH solo a coda pronta
+# evita sia l'espulsione dalla cache durante la scansione sia 2,4 GiB di letture
+# quando non ci sono modifiche. Un solo buffer, mai una copia del file in RAM.
+function Read-GolaSharedPch {
+    $pch = Get-ChildItem "$root\Intermediate\Build\Win64\x64\LaGolaEditor\Development\UnrealEd\SharedPCH*.pch" -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (!$pch -or (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -lt 2900000) { return }
+    $stream = $null
+    try {
+        $stream = [IO.FileStream]::new($pch.FullName, [IO.FileMode]::Open, [IO.FileAccess]::Read,
+            [IO.FileShare]::ReadWrite, 65536, [IO.FileOptions]::SequentialScan)
+        $buffer = [byte[]]::new(4MB)
+        $check = 0
+        while (($bytes = $stream.Read($buffer,0,$buffer.Length)) -gt 0) {
+            $check += $bytes
+            if ($check -ge 512MB) {
+                if ((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -lt 1850000) { break }
+                $check = 0
+            }
+        }
+        "PCH condiviso letto in sequenza, $([int]($stream.Position/1MB)) MiB"
+    } catch [IO.IOException] {
+        Write-Warning 'PCH non disponibile durante la compilazione. Proseguo senza preriscaldamento.'
+    } finally { if ($stream) { $stream.Dispose() } }
 }
-& $build LaGolaEditor Win64 Development "-Project=$project" -WaitMutex -NoHotReload -NoUBA -NoUBALocal "-MaxParallelActions=$Paralleli" "-Log=$log" "-UBARootDir=$root\Saved\UBA" "-UBATraceOutputFile=$root\Saved\UBA\compila.uba"
+$letto = $false
+& $build LaGolaEditor Win64 Development "-Project=$project" -WaitMutex -NoHotReload -NoUBA -NoUBALocal "-MaxParallelActions=$Paralleli" "-Log=$log" "-UBARootDir=$root\Saved\UBA" "-UBATraceOutputFile=$root\Saved\UBA\compila.uba" | ForEach-Object {
+    $_
+    if (!$letto -and $_ -match '(?i)Using .*executor to run [1-9]\d* action') {
+        $letto = $true
+        Read-GolaSharedPch
+    }
+}
 if ($LASTEXITCODE -ne 0) { throw "Compilazione fallita. Log $log" }
 $aggiornato = Select-String -LiteralPath $log -Pattern 'Target is up to date|Result: UpToDate' -Quiet
 $nuove = 0

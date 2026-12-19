@@ -140,6 +140,8 @@ def generate(validate_only):
         targets = read_anchors()
         for index, name in enumerate(PACKAGES):
             build(unreal, index, name, targets)
+            if (index + 1) % 5 == 0:
+                unreal.SystemLibrary.collect_garbage()
 
 
 if __name__ == "__main__":

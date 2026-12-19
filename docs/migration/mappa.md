@@ -136,7 +136,7 @@ Per ripristinare insieme gli strumenti e il registro usare il genitore 349fccb79
 
 La Gola rimane l'avvio predefinito. Soglia e Abel appartengono alla Gola. Il modulo Eidolon offre Prima Discesa con Valdris e Noah. Il progetto e l'Editor sono comuni. Le mappe e i profili dei due percorsi restano distinti.
 
-Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 18 dicembre alle 22.15 UTC con la storia del ramo principale fino a f1cc9b604ed032550e8cb04d0aeb255e1076f3fb. Comprende 15 PR, le 30 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
+Il [registro delle integrazioni](integrazioni.tsv) confronta la fotografia del 19 dicembre alle 00.22 UTC con la storia del ramo principale fino a a331defbe222c6b9511d646f3674f1aa605a59ad. Comprende 16 PR, le 32 ref di ramo e di PR e il commit diretto 3d87e2b sulla mappa. Per ogni PR l'albero del merge coincide con l'albero del ramo. Il registro storico [destinazione.tsv](destinazione.tsv) conserva la fotografia precedente associata ai bundle.
 
 ### Verifica locale
 
@@ -217,3 +217,25 @@ Eseguire una sessione alla volta nella copia di prova con gli asset ripristinati
 Per riprendere la preparazione della musica usare `Tools/prepara_audio.ps1` con i percorsi privati indicati sopra e `-Lotto Musica -Importa -Ridotta`. Ripetere senza `-Importa` per controllare i pacchetti dal disco. I brani vengono trattati uno alla volta, prima quelli mancanti. Gli originali rimangono fuori da Git.
 
 Per il ripristino completo del codice precedente usare un checkout separato di `f1cc9b604ed032550e8cb04d0aeb255e1076f3fb`. Confrontare i registri senza copiare DLL, cache o salvataggi da una revisione all'altra.
+
+## Varianti e integrazione della Campagna
+
+Il materiale disponibile è la base del collaudo. Nessun intervento è richiesto a Simone per proseguire. Si tengono separati il recupero dei file storici, la copertura della ricostruzione e la prova giocata. Il confronto testuale con gli innesti originali rimane **non verificato**. Il [rapporto dell'integrazione 08](../studio/production/handoff/08-integration.md) riporta i riferimenti dei due diff. I [sei percorsi](../../Studio/Tools/scripts/check_route_08.py) riguardano il sottosistema di campagna, i due file del nemico Arena, il prologo di Valdris, il generatore delle mappe e lo script per Windows. Il pacchetto del checkpoint non include i sei diff. L'albero atteso per la prova su Cloud è `b0bfd1f917c5fa33b59c55e3a29b83176f2a7b11`. Le patch sintetiche dei test non sostituiscono le originali.
+
+Il generatore protegge le destinazioni esistenti. `Tools/prima_discesa.ps1 -Prepara -Ridotta -ConAnimazioneCrawler` lavora in una copia separata e verifica i pacchetti dopo l'uscita di Unreal. Rieseguire con `-Verifica` per ricontrollare l'elenco, le dimensioni, le intestazioni e le impronte delle mappe. Per una generazione interrotta conservare la copia e il registro, quindi ripartire in una nuova area isolata. La preparazione non cambia l'avvio di La Gola. Il profilo leggero conserva le regole del gioco.
+
+## Soglia e risorse esistenti
+
+L'elenco dei ruoli è condiviso fra gli edifici interattivi e le case del borgo in `Source/LaGola/GolaEsterniCenere.h`. Le 12 case provengono dalla selezione già disponibile. Il codice impiega le quote del terreno e un volume di collisione per lotto. Per i materiali che supportano le istanze si raggruppano le case dello stesso tipo. Gli altri riutilizzano la stessa mesh su componenti separati. Per una prova del percorso precedente usare `-casefab` oppure `-nocasevillage` per la costruzione procedurale. I 236 riferimenti del vecchio kit Medieval Village restano un lotto distinto.
+
+Per verificare le risorse locali usare `python -B Tools/verifica_grafica_gola.py <cartella-indici> --rapporto <nuovo-csv>` nella copia ripristinata. Conservare il CSV sul disco autorizzato. Il riscontro riguarda i byte dei pacchetti riportati negli indici. Non identifica gli asset caricati durante una partita. Per ricontrollare le geometrie impostare `GOLA_FISICA_CENERE` sulla cartella Esterni di FisicaSoglia dello stile 1 e avviare `python -B tests/borgo_cenere.py`. I test sulle superfici richiedono le sorgenti e l'indice privati. Il comando `Tools/prepara_superfici.ps1` senza `-Importa` verifica le texture e i quattro materiali principali.
+
+Per tornare al codice precedente utilizzare una copia separata di `a331defbe222c6b9511d646f3674f1aa605a59ad`. Le risorse di test generate e i salvataggi restano separati. Nessun invio di modelli o dati riservati con questa modifica.
+
+## Grafica Gola, aggiornamenti del 19 dicembre 2026
+
+Sul ramo `refs/heads/comunicazione` di `eidolon-docs`, dopo `e21c3accb8087d03dd6d2cb712cad51aba62803d`, si sono succedute due revisioni. Il controllo delle 00.22.45 UTC ha rilevato `6af9d572d8c759926af2c91ccb6f828692e0ce07`. Alle 00.27.09 UTC la verifica locale di `FETCH_HEAD` ha confermato `319357026febe8196b93ee7b9130aab42db95171`.
+
+Ciascun passaggio cambia soltanto il documento di coordinamento. Le conversazioni rimangono alla fonte. In [ref.tsv](ref.tsv) ciascun albero ha 18 file, di cui 7 coincidono per percorso e blob con la selezione iniziale. Le altre 11 voci comprendono anche i percorsi esclusi dalla selezione.
+
+Per recuperare una delle due varianti, cercare lo SHA in [file.tsv](file.tsv) e usare una copia autorizzata di `eidolon-docs`. Confrontare `git rev-parse SHA:percorso` con la colonna `blob` prima di consultare il documento con `git show SHA:percorso`. Usare lo SHA completo e il percorso della riga scelta.

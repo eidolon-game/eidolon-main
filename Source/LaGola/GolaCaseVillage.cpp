@@ -6,6 +6,11 @@
 // uno zoccolo di pietra la regge (niente case in pendenza). Tutti i pezzi uguali di tutte le case sono un'unica istanza (poche chiamate di disegno).
 // gola.CaseVillage 0 = di nuovo le case procedurali.
 #include "CoreMinimal.h"
+#include "GolaEsterniCenere.h"
+#include "Materials/Material.h"
+#include "Components/InstancedStaticMeshComponent.h"
+
+UStaticMesh* GolaNuovoModello(const TCHAR*, const TCHAR*);
 #include "Engine/World.h"
 #include "Engine/StaticMesh.h"
 #include "GameFramework/Actor.h"
@@ -21,14 +26,112 @@ float GolaTerrenoAltezza(float X, float Y);   // GolaTerreno.cpp
 
 namespace {
 struct FGcvPezzo { UStaticMesh* M = nullptr; FVector D; FRotator R; FVector S; bool bPaglia = false; };
-struct FGcvCasa { TArray<FGcvPezzo> P; float Raggio = 800.f; float RaggioMuri = 500.f; bool bMulino = false; };
+struct FGcvCasa { const FEsternoCenere* Cenere = nullptr; TArray<FGcvPezzo> P; float Raggio = 800.f; float RaggioMuri = 500.f; bool bMulino = false; };
 TArray<FGcvCasa> GcvCase; bool bGcvLetto = false;
 TWeakObjectPtr<UWorld> GcvMondo; TWeakObjectPtr<AActor> GcvHost; TMap<UStaticMesh*, UHierarchicalInstancedStaticMeshComponent*> GcvIst; UHierarchicalInstancedStaticMeshComponent* GcvZoccolo = nullptr;
 int32 GcvPosate = 0; int32 GcvMulini = 0;
 
+
+UInstancedStaticMeshComponent* GcvBlocchi = nullptr;
+int32 GcvSingole = 0;
+
+// I pacchetti sono facoltativi. Teniamo solo le impronte e carichiamo una mesh
+// quando il primo lotto libero la usa. Le istanze la trattengono fino al cambio piano.
+bool GcvScegliCenere()
+{
+	if (FParse::Param(FCommandLine::Get(), TEXT("casefab"))) return false;
+	for (const FEsternoCenere& Ed : GolaEsterniCenere) {
+		if (!FCString::Strstr(Ed.Nome, TEXT("_lotto_"))) continue;
+		if (!FPackageName::DoesPackageExist(FString::Printf(TEXT("/Game/Eidolon/Esterni/SM_%s"), Ed.Nome))) continue;
+		FGcvCasa& Casa = GcvCase.AddDefaulted_GetRef();
+		Casa.Cenere = &Ed;
+		// Riserva anche le gronde e il portico (fino a 1,76 m davanti alla soglia).
+		Casa.RaggioMuri = FMath::Max(Ed.Larg * .5f + 65.f, Ed.Prof * .5f + 180.f);
+	}
+	UE_LOG(LogTemp, Log, TEXT("[BORGO] Cenere: %d/12 tipi disponibili"), GcvCase.Num());
+	return !GcvCase.IsEmpty();
+}
+
+bool GcvPosaCenere(AActor* Host, const FEsternoCenere& Ed, const FVector& Punto, float Yaw, float Scala)
+{
+	const FRotator Strada(0.f, Yaw, 0.f);
+	const float L = Ed.Larg * Scala, D = Ed.Prof * Scala;
+	const auto Quota = [&](float X, float Y) {
+		const FVector Q = Punto + Strada.RotateVector(FVector(X, Y, 0));
+		return GolaTerrenoAltezza(Q.X, Q.Y);
+	};
+	const float Suolo = Quota(0.f, -D * .5f) + 4.f;
+	constexpr float Fondazione = 405.f;
+	for (float X : {-L * .5f, 0.f, L * .5f}) {
+		for (float Y : {-D * .5f, 0.f, D * .5f}) {
+			const float Dislivello = Suolo - Quota(X, Y);
+			if (Dislivello > (Fondazione - 15.f) * Scala || Dislivello < -175.f * Scala) return false;
+		}
+	}
+	UStaticMesh* Mesh = GolaNuovoModello(TEXT("Esterni"), Ed.Nome);
+	if (!Mesh) return false;
+	const FBox Limiti = Mesh->GetBoundingBox();
+	if (!Limiti.IsValid || Limiti.GetSize().Z <= Fondazione || Limiti.GetSize().Z > 5000.) return false;
+	const FVector Centro(Punto.X, Punto.Y, Suolo);
+	const FRotator Rotazione(0.f, Yaw + Ed.Yaw, 0.f);
+	const FVector Offset(Ed.CentroX, Ed.CentroY, Limiti.Min.Z + Fondazione);
+	const FTransform Posa(Rotazione, Centro - Rotazione.RotateVector(Offset * Scala), FVector(Scala));
+
+	// Una sola collisione rettangolare per edificio. Evita la collisione automatica
+	// del glTF obliquo che ingloberebbe il marciapiede e la porta.
+	if (!GcvBlocchi) {
+		UStaticMesh* Cubo = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+		if (!Cubo) return false;
+		GcvBlocchi = NewObject<UInstancedStaticMeshComponent>(Host);
+		GcvBlocchi->SetupAttachment(Host->GetRootComponent());
+		GcvBlocchi->SetStaticMesh(Cubo);
+		GcvBlocchi->SetHiddenInGame(true);
+		GcvBlocchi->SetCastShadow(false);
+		GcvBlocchi->SetCollisionProfileName(TEXT("BlockAll"));
+		GcvBlocchi->SetCanEverAffectNavigation(true);
+		GcvBlocchi->RegisterComponent();
+	}
+	UHierarchicalInstancedStaticMeshComponent*& Gruppo = GcvIst.FindOrAdd(Mesh);
+	if (!Gruppo) {
+		bool Istanziabile = true;
+		for (const FStaticMaterial& Slot : Mesh->GetStaticMaterials()) {
+			UMaterialInterface* Materiale = Slot.MaterialInterface;
+			if (!Materiale || !Materiale->GetMaterial() || !Materiale->GetMaterial()->GetUsageByFlag(MATUSAGE_InstancedStaticMeshes)) {
+				Istanziabile = false;
+				break;
+			}
+		}
+		// Con un padre glTF privo del flag ISM si conserva la finitura originale.
+		UStaticMeshComponent* Parte = nullptr;
+		if (Istanziabile) {
+			Gruppo = NewObject<UHierarchicalInstancedStaticMeshComponent>(Host);
+			Parte = Gruppo;
+		} else {
+			Parte = NewObject<UStaticMeshComponent>(Host);
+			Parte->SetRelativeTransform(Posa);
+			++GcvSingole;
+		}
+		Parte->SetupAttachment(Host->GetRootComponent());
+		Parte->SetStaticMesh(Mesh);
+		Parte->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Parte->SetCanEverAffectNavigation(false);
+		Parte->bAffectDistanceFieldLighting = false;
+		if (Gruppo) Gruppo->SetCullDistances(0, 30000);
+		else Parte->SetCullDistance(30000.f);
+		Parte->RegisterComponent();
+	}
+	if (Gruppo) Gruppo->AddInstance(Posa, true);
+	const float H = Limiti.GetSize().Z * Scala;
+	GcvBlocchi->AddInstance(FTransform(Strada, Centro + FVector(0, 0, H * .5f - Fondazione * Scala),
+		FVector(L, D, H) / 100.), true);
+	++GcvPosate;
+	return true;
+}
+
 void GcvLeggi()
 {
 	if (bGcvLetto) return; bGcvLetto = true;
+	if (GcvScegliCenere()) return;
 	TArray<FString> Righe; if (!FFileHelper::LoadFileToStringArray(Righe, *(FPaths::ProjectDir() / TEXT("Content_Raw/Dati/case_village.txt")))) { UE_LOG(LogTemp, Warning, TEXT("[CASE] manca case_village.txt")); return; }
 	TMap<FString, UStaticMesh*> Cache; int32 Mancanti = 0;
 	for (const FString& Rg : Righe) {
@@ -60,12 +163,13 @@ bool GolaCaseVillagePosa(UWorld* W, TArray<AActor*>& FA, const FVector& P, float
 {
 	if (!W || !GolaCaseVillageAttive()) return false;
 	if (GcvMondo.Get() != W || !GcvHost.IsValid()) {   // nuova città: nuovo contenitore delle istanze
-		GcvMondo = W; GcvIst.Reset(); GcvZoccolo = nullptr; GcvPosate = 0; GcvMulini = 0;
+		GcvMondo = W; GcvIst.Reset(); GcvBlocchi = nullptr; GcvSingole = 0; GcvZoccolo = nullptr; GcvPosate = 0; GcvMulini = 0;
 		AActor* H = W->SpawnActor<AActor>(FVector::ZeroVector, FRotator::ZeroRotator); if (!H) return false;
-		USceneComponent* Rt = NewObject<USceneComponent>(H, TEXT("CaseVillage")); H->SetRootComponent(Rt); Rt->RegisterComponent(); H->Tags.Add(TEXT("GolaNoTerreno")); FA.Add(H); GcvHost = H; }
+		USceneComponent* Rt = NewObject<USceneComponent>(H, TEXT("CaseVillage")); H->SetRootComponent(Rt); Rt->RegisterComponent(); H->Tags.Add(TEXT("GolaNoTerreno")); if (GcvCase[0].Cenere) H->Tags.Add(TEXT("GolaEsternoCenere")); FA.Add(H); GcvHost = H; }
 	AActor* H = GcvHost.Get();
 	int32 MzIdx = Seme % GcvCase.Num(); if (GcvCase[MzIdx].bMulino && GcvMulini > 0) MzIdx = (MzIdx + 1) % GcvCase.Num(); if (GcvCase[MzIdx].bMulino) GcvMulini++;
 	const FGcvCasa& K = GcvCase[MzIdx];
+	if (K.Cenere) return GcvPosaCenere(H, *K.Cenere, P, Yaw, Scala);
 	const FRotator Ry(0.f, Yaw + (Seme % 4) * 90.f, 0.f);   // ogni casa ha un lato "bello" diverso: la si gira di un quarto a caso
 	// quota: il punto più alto sotto i muri (la casa resta dritta); quanto scende il terreno sotto, lo copre lo zoccolo
 	float Zmax = -1e9f, Zmin = 1e9f;
@@ -112,11 +216,14 @@ void GolaCaseVillageRiempi(UWorld* W, TArray<AActor*>& FA, int32 Quante)
 		/* i vicoli ad anello non bloccano: il nastro si interrompe dove c e una casa */
 		if (FMath::Abs(P.X) < 4200.f && P.Y > -3800.f && P.Y < 4600.f) continue;   // la piazza vecchia
 		if (GolaStagnoDentro(P.X, P.Y, Rv + 500.f)) continue;
-		const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(C.Y - P.Y, C.X - P.X)) - 90.f;
+		const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(C.Y - P.Y, C.X - P.X)) + (GcvCase[0].Cenere ? 90.f : -90.f);
 		if (!GolaCasaLibera(P, Yaw, Rv * 2.f, Rv * 2.f, 40.f)) { NoImp++; continue; }
 		const float Zc = GolaTerrenoAltezza(P.X, P.Y);
 		FCollisionQueryParams Qp(SCENE_QUERY_STAT(GcvRiempi), false); FCollisionObjectQueryParams Op; Op.AddObjectTypesToQuery(ECC_WorldStatic); Op.AddObjectTypesToQuery(ECC_WorldDynamic);
 		if (W->OverlapAnyTestByObjectType(FVector(P.X, P.Y, Zc + 520.f), FQuat::Identity, Op, FCollisionShape::MakeBox(FVector(Rv + 80.f, Rv + 80.f, 250.f)), Qp)) { NoFis++; continue; }
 		if (GolaCaseVillagePosa(W, FA, P, Yaw, Seme, 1.f)) { GolaCasaOccupa(P, Yaw, Rv * 2.f, Rv * 2.f); Messe++; } }
+	if (GcvCase[0].Cenere && GcvHost.IsValid())
+		UE_LOG(LogTemp, Log, TEXT("[BORGO] Cenere case=%d modelli=%d istanze=%d singole=%d collisioni=%d"),
+			GcvPosate, GcvIst.Num(), GcvPosate - GcvSingole, GcvSingole, GcvBlocchi ? GcvBlocchi->GetInstanceCount() : 0);
 	UE_LOG(LogTemp, Log, TEXT("[CASE] riempimento: %d case del villaggio in piu (scartate: strade %d, impronte %d, ostacoli %d)"), Messe, NoStr, NoImp, NoFis); (void)NoAltro;
 }

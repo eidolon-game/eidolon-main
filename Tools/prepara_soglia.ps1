@@ -13,7 +13,7 @@ $script="$root\Content\Python\gola_pp_soglia.py"
 if((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -lt 3100000){throw 'RAM'}
 $log="$root\Saved\Logs\filtro_soglia_$(Get-Date -Format yyyyMMdd_HHmmss_fff).log"
 $flags=@(('"{0}\LaGola.uproject"' -f $root),'-run=pythonscript',('-script="{0}"' -f $script),
-    '-AllowCommandletRendering','-dx12','-RenderOffscreen','-ini:Engine:[SystemSettings]:r.Streaming.PoolSize=300','-CoreLimit=3','-AsyncTextureCompilationMaxConcurrency=1','-NoPythonPipInstall','-NoLiveCoding','-nop4','-unattended','-nosplash','-nopause',
+    '-AllowCommandletRendering','-dx12','-RenderOffscreen','-forceDisableDebugViewModes','-ini:Engine:[SystemSettings]:r.Streaming.PoolSize=300','-CoreLimit=3','-AsyncTextureCompilationMaxConcurrency=1','-NoPythonPipInstall','-NoLiveCoding','-nop4','-unattended','-nosplash','-nopause',
     '-nosound','-AssetGatherAll=false',"-DisablePlugins=$spenti",('-abslog="{0}"' -f $log))
 $p=Start-Process -FilePath 'D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe' -ArgumentList $flags -WorkingDirectory $root -WindowStyle Hidden -PassThru
 "PID $($p.Id) $log"
