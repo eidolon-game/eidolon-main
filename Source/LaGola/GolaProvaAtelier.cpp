@@ -6,12 +6,97 @@
 #include "Animation/MorphTarget.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
+#include "Components/StaticMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "UnrealClient.h"
 
 void GolaPgPezziDi(AGolaCharacter*, TArray<USkeletalMeshComponent*>&);
 bool GolaPgAttivo();
 bool GolaPgInPreparazione(AGolaCharacter*);
+
+// Dopo aver chiuso il creatore, far passare il normale Tick del personaggio
+// tra selezione, controllo e foto. Si usa solo uno slot aggiunto in fondo.
+static bool GolaProvaPreseAtelier(AGolaCharacter* P, int32& Errori)
+{
+    struct FCasoPresa { const TCHAR* Nome; const TCHAR* Modello; uint8 Richiesta; uint8 Mano; bool Coppia; };
+    static const FCasoPresa Casi[] = {
+        {TEXT("Lama del Discensore"), TEXT("SM_valdris_recruit_sword"), 0, 0, false},
+        {TEXT("Lama di Brace"), TEXT("SM_W_Lama_di_Brace"), 1, 1, false},
+        {TEXT("Lama Sacrata"), TEXT("SM_W_Lama_del_Sale"), 2, 2, false},
+        {TEXT("Spadone di Cava"), TEXT("SM_W_Giudizio_delle_Bestie"), 1, 0, false},
+        {TEXT("Accetta del Boscaiolo"), TEXT("SM_AsciaCenere"), 2, 0, false},
+        {TEXT("Mazza dell'Ossario"), TEXT("SM_W_Mazza_di_Ferro"), 1, 1, false},
+        {TEXT("Lancia del Guado"), TEXT("SM_LanciaCenere"), 1, 0, false},
+        {TEXT("Pugnali del Vicolo"), TEXT("SM_PugnaleCenere"), 0, 0, true},
+        {TEXT("Pugnali del Vicolo"), TEXT("SM_PugnaleCenere"), 2, 2, false},
+        {TEXT("Arco di Frassino"), TEXT("SM_W_Arco_Corto"), 2, 0, false},
+        {TEXT("Balestra della Vigilanza"), TEXT("SM_BalestraCenere"), 0, 0, false},
+        {TEXT("Bastone dell'Erborista"), TEXT("SM_BastoneCenere"), 1, 0, false},
+        {TEXT("Pistola del Ponte"), TEXT("SM_W_Rosa_di_Fata"), 0, 0, false},
+        {TEXT("Archibugio del Bastione"), TEXT("SM_W_Archibugio_Runico"), 0, 0, false},
+        {TEXT("Gemelle del Vicolo"), TEXT("SM_W_Rosa_di_Fata"), 1, 0, true},
+        {TEXT("Gemelle del Vicolo"), TEXT("SM_W_Rosa_di_Fata"), 3, 3, false},
+        {TEXT("Lama Lunga del Pellegrino"), TEXT("SM_W_Spada_dei_Nomi"), 1, 1, false},
+        {TEXT("Spada Corta del Guardiano"), TEXT("SM_W_Spada_Corta"), 0, 0, false},
+        {TEXT("Lame Gemelle"), TEXT("SM_LamaGemellaCenere"), 2, 0, true},
+        {TEXT("Lama del Discensore"), TEXT("SM_valdris_recruit_sword"), 1, 1, false}
+    };
+    static int32 Caso = -1;
+    constexpr int32 Numero = UE_ARRAY_COUNT(Casi);
+    if (Caso >= Numero) return false;
+    static const int32 Prima = P->ArmaSel, Slot = P->Armi.Num(), Colpi = P->Ammo, Capienza = P->MaxAmmo;
+    static const uint8 ManoPrima = P->ManoSx;
+    static bool bScattata = false;
+    if (Caso < 0)
+    {
+        P->Armi.AddDefaulted();
+    }
+    else if (!bScattata)
+    {
+        const FCasoPresa& Riga = Casi[Caso];
+        const UStaticMeshComponent* Dx = P->WeaponMesh;
+        const UStaticMeshComponent* Sx = P->ShieldMesh;
+        const bool bDx = Dx->IsVisible() && !Dx->bHiddenInGame;
+        const bool bSx = Sx->IsVisible() && !Sx->bHiddenInGame;
+        const bool bOk = P->ArmaSel == Slot && P->ManoSx == Riga.Mano
+            && Dx->GetAttachParent() == P->GetMesh() && Sx->GetAttachParent() == P->GetMesh()
+            && Dx->GetAttachSocketName() == FName(TEXT("hand_r")) && Sx->GetAttachSocketName() == FName(TEXT("hand_l"))
+            && P->GetMesh()->DoesSocketExist(Dx->GetAttachSocketName())
+            && P->GetMesh()->DoesSocketExist(Sx->GetAttachSocketName())
+            && GetNameSafe(Dx->GetStaticMesh()) == Riga.Modello && bDx == (Riga.Mano != 3)
+            && bSx == (Riga.Coppia || Riga.Mano == 1)
+            && (!Riga.Coppia || Sx->GetStaticMesh() == Dx->GetStaticMesh())
+            && (Riga.Mano != 1 || GetNameSafe(Sx->GetStaticMesh()) == TEXT("SM_W_Scudo"));
+        if (!bOk) ++Errori;
+        UE_LOG(LogTemp, Log, TEXT("[QA_PRESE] %02d %s dx=%s/%d sx=%s/%d mano=%d %s"), Caso, Riga.Nome,
+            *GetNameSafe(Dx->GetStaticMesh()), bDx, *GetNameSafe(Sx->GetStaticMesh()), bSx, P->ManoSx, bOk ? TEXT("OK") : TEXT("KO"));
+        if (FParse::Param(FCommandLine::Get(), TEXT("fotoprese")))
+        {
+            const FString NomeFoto = FString::Printf(TEXT("presa_%02d.png"), Caso);
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / NomeFoto, false, false);
+            bScattata = true;
+            return true;
+        }
+    }
+    bScattata = false;
+    ++Caso;
+    if (Caso == Numero || !P->Armi.IsValidIndex(Slot))
+    {
+        if (P->Armi.IsValidIndex(Slot)) P->Armi.RemoveAt(Slot);
+        else ++Errori;
+        Caso = Numero;
+        P->ArmaSel = Prima;
+        P->ManoSx = ManoPrima;
+        P->MaxAmmo = Capienza;
+        P->Ammo = Colpi;
+        return true;
+    }
+    P->Armi[Slot] = FGolaGear::Nuova(Casi[Caso].Nome, true);
+    P->ArmaSel = Slot;
+    P->ManoSx = Casi[Caso].Richiesta;
+    return true;
+}
 
 // Solo -provaatelier. Il test serializza in memoria e non apre lo slot del giocatore.
 void GolaProvaAtelier(AGolaCharacter* P, float Dt)
@@ -72,6 +157,11 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
         if (AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(P)))
         {
             GM->CloseMenu();
+            if (FParse::Param(FCommandLine::Get(), TEXT("provaprese")) && GolaProvaPreseAtelier(P, Errori))
+            {
+                Attesa = .5f;
+                return;
+            }
             GM->EnterFloor(1);
             Attesa = 5.f;
             bFoto = true;

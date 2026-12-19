@@ -17,6 +17,7 @@
 #include "Animation/SkeletalMeshActor.h"
 #include "Animation/AnimSequence.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/PointLightComponent.h"
@@ -85,13 +86,11 @@ AGolaCharacter::AGolaCharacter() {
 	Grab = CreateDefaultSubobject<UPhysicsHandleComponent>("Grab");
 	Grab->LinearDamping = 40.f; Grab->AngularDamping = 40.f; Grab->InterpolationSpeed = 30.f;
 
-	// Placeholder visuals: engine mannequin if present, else capsule stays invisible; weapon = scaled cube
+	// Il manichino è facoltativo. Le mani restano vuote fino alla scelta del modello.
 	if (FPackageName::DoesPackageExist(TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny"))) {
 		static ConstructorHelpers::FObjectFinder<USkeletalMesh> Manny(TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny.SKM_Manny"));
 		if (Manny.Succeeded()) { GetMesh()->SetSkeletalMesh(Manny.Object); GetMesh()->SetRelativeLocation(FVector(0,0,-92)); GetMesh()->SetRelativeRotation(FRotator(0,-90,0)); }
 	}
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
-	if (Cube.Succeeded()) { WeaponMesh->SetStaticMesh(Cube.Object); WeaponMesh->SetRelativeScale3D(FVector(0.06f, 0.06f, 0.9f)); WeaponMesh->SetRelativeLocation(FVector(0,0,40)); ShieldMesh->SetStaticMesh(Cube.Object); ShieldMesh->SetRelativeScale3D(FVector(0.5f, 0.08f, 0.6f)); }
 	// Input assets created by Content/Python/gola_setup.py
 	static ConstructorHelpers::FObjectFinder<UInputMappingContext> FIMC(TEXT("/Game/LaGola/Input/IMC_Gola.IMC_Gola")); if (FIMC.Succeeded()) IMC = FIMC.Object;
 	auto LoadIA = [](const TCHAR* N) -> UInputAction* { ConstructorHelpers::FObjectFinder<UInputAction> F(*FString::Printf(TEXT("/Game/LaGola/Input/%s.%s"), N, N)); return F.Succeeded() ? F.Object : nullptr; };
@@ -189,6 +188,7 @@ void AGolaCharacter::StartPlay() {
 	Pg.Init();
 	if (Indossa.Num() == 0) for (const TCHAR* N : { TEXT("Cappuccio di cuoio"), TEXT("Giubba imbottita"), TEXT("Guanti da lavoro"), TEXT("Stivali da guado") }) for (const FGolaArmatura& A : FGolaGear::Armature()) if (A.Nome == N) { Indossa.Add(A); break; }   // vestiti di partenza
 	if (Armi.Num() == 0) { Armi.Add(FGolaGear::Nuova(TEXT("Lama del Discensore"), true)); ArmaSel = 0; }   // l'arma iniziale non si perde mai
+	AdeguaStileAllArma();
 	APlayerController* PC = Cast<APlayerController>(GetController());
 	if (PC) if (auto* Sub = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer())) if (IMC && !Sub->HasMappingContext(IMC)) Sub->AddMappingContext(IMC, 0);
 	EnterMenuCamera(3);
@@ -594,6 +594,7 @@ void AGolaCharacter::ThrowPressed() {
 	if (GolaL1Tenuto(this)) { GolaL1Usato = true; Dono2(); return; }   /* (29 nov) pad alla Revengeance: L1+Triangolo = secondo dono */
 	if (bCreatorOpen) { CreatorIdx = (CreatorIdx + 1) % FGolaCreator::Fields().Num(); return; }
 	if (bSkillsOpen) { SkillsCycle(+1); return; }
+	if (!Held && ManoSx == 3) return;
 	if (!Held) {   /* (19 nov) senza un oggetto in mano, R / Y del pad è il COLPO PESANTE */
 		if (Cls == EGolaClass::Arciere || Cls == EGolaClass::Pistolero) return;
 		if (auto* GMq = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GMq->MenuKind > 0 || GMq->InDialogue() || GMq->bPescaRilasciabile) return;
@@ -611,66 +612,225 @@ void AGolaCharacter::UpdateGrab(float Dt) {
 
 // ---------------- Class / weapons ----------------
 void GolaSpadaVera(UStaticMeshComponent* W);
+void GolaArmaVfxTick(AGolaCharacter* P, float Dt);
 
-// Le due tabelle usano nomi diversi per l'arma iniziale. Il nome della mesh
-// da solo non distingue una spada da una mazza priva di modello specifico.
 static const FName GolaTagLamaIniziale(TEXT("GolaLamaIniziale"));
+static const FName GolaTagDefArma(TEXT("GolaDefArma"));
+static const FName GolaTagAnteprimaArma(TEXT("GolaAnteprimaArma"));
+
+// Arma() restituisce un elemento del catalogo statico Armi(). Il numero distingue
+// anche due definizioni dello stesso tipo, senza costruire stringhe a ogni Tick.
+static FName GolaIdentitaArma(const FGolaArmaDef* D)
+{
+	return FName(GolaTagDefArma, D ? int32(D - FGolaGear::Armi().GetData()) + 1 : 0);
+}
+
+static const TCHAR* GolaRipiegoArma(EGolaArmaTipo Tipo)
+{
+	switch (Tipo)
+	{
+	case EGolaArmaTipo::Spada: return TEXT("Spada");
+	case EGolaArmaTipo::SpadaCorta: return TEXT("Spada_Corta");
+	case EGolaArmaTipo::LamaLunga: return TEXT("Lama_Lunga");
+	case EGolaArmaTipo::Spadone: return TEXT("Spadone");
+	case EGolaArmaTipo::Mazza: return TEXT("Mazza");
+	case EGolaArmaTipo::Ascia: return TEXT("Ascia");
+	case EGolaArmaTipo::Lancia: return TEXT("Lancia");
+	case EGolaArmaTipo::Pugnali: return TEXT("Pugnali");
+	case EGolaArmaTipo::Bastone: return TEXT("Bastone");
+	case EGolaArmaTipo::Arco: return TEXT("Arco");
+	case EGolaArmaTipo::Balestra: return TEXT("Balestra");
+	case EGolaArmaTipo::Pistola: return TEXT("Pistola");
+	case EGolaArmaTipo::PistolaPesante: return TEXT("Pistola_Pesante");
+	case EGolaArmaTipo::DoppiePistole: return TEXT("Doppie_Pistole");
+	case EGolaArmaTipo::DoppieLame: return TEXT("Doppie_Lame");
+	default: return nullptr;
+	}
+}
+
+static UStaticMesh* GolaCaricaPresa(const FString& Pacchetto)
+{
+	if (!FPackageName::IsValidLongPackageName(Pacchetto) || !FPackageName::DoesPackageExist(Pacchetto)) return nullptr;
+	const FString Percorso = Pacchetto + TEXT(".") + FPackageName::GetShortName(Pacchetto);
+	return LoadObject<UStaticMesh>(nullptr, *Percorso, nullptr, LOAD_NoWarn | LOAD_Quiet);
+}
+
+UStaticMesh* GolaNuovoModello(const TCHAR* Gruppo, const TCHAR* Nome);
+
+static UStaticMesh* GolaCercaArma(const FString& Nome, const TCHAR* Ripiego)
+{
+	const FString Chiave = Nome.Replace(TEXT(" "), TEXT("_")).Replace(TEXT("'"), TEXT("")).Replace(TEXT("’"), TEXT(""));
+	if (!Chiave.IsEmpty() && !Chiave.Contains(TEXT("/")) && !Chiave.Contains(TEXT("\\")))
+	{
+		if (UStaticMesh* Specifica = GolaCaricaPresa(TEXT("/Game/LaGola/Weapons/SM_W_") + Chiave)) return Specifica;
+	}
+	// La variante generica di famiglia serve solo in assenza del pezzo esatto.
+	UStaticMesh* MzGenerico = Ripiego ? GolaCaricaPresa(FString(TEXT("/Game/LaGola/Meshes/SM_")) + Ripiego) : nullptr;
+	if (MzGenerico || !Ripiego) return MzGenerico;
+	static const TMap<FString, FString> MzFamiglie = {
+		{ TEXT("Spada"), TEXT("Lama_del_Sale") },
+		{ TEXT("Spada_Corta"), TEXT("Spada_Corta") },
+		{ TEXT("Lama_Lunga"), TEXT("Spada_dei_Nomi") },
+		{ TEXT("Spadone"), TEXT("Giudizio_delle_Bestie") },
+		{ TEXT("Mazza"), TEXT("Mazza_di_Ferro") },
+		{ TEXT("Arco"), TEXT("Arco_Corto") },
+		{ TEXT("Pistola"), TEXT("Rosa_di_Fata") },
+		{ TEXT("Doppie_Pistole"), TEXT("Rosa_di_Fata") },
+		{ TEXT("Pistola_Pesante"), TEXT("Archibugio_Runico") }
+	};
+	static const TMap<FString, FString> MzCenere = {
+		{ TEXT("Ascia"), TEXT("AsciaCenere") },
+		{ TEXT("Lancia"), TEXT("LanciaCenere") },
+		{ TEXT("Bastone"), TEXT("BastoneCenere") },
+		{ TEXT("Balestra"), TEXT("BalestraCenere") },
+		{ TEXT("Pugnali"), TEXT("PugnaleCenere") },
+		{ TEXT("Doppie_Lame"), TEXT("LamaGemellaCenere") }
+	};
+	const FString MzTipo(Ripiego);
+	if (const FString* MzOggetto = MzCenere.Find(MzTipo))
+		return GolaNuovoModello(TEXT("Oggetti"), **MzOggetto);
+	const FString* MzPresaComune = MzFamiglie.Find(MzTipo);
+	return MzPresaComune ? GolaCaricaPresa(TEXT("/Game/LaGola/Weapons/SM_W_") + *MzPresaComune) : nullptr;
+}
 
 static void GolaModelloEquipaggiato(UStaticMeshComponent* Mano, UStaticMesh* Modello,
 	const FGolaArma* Oggetto, bool bSpadaIniziale)
 {
+	// Chiude la scia precedente anche fra armi dello stesso elemento.
+	Mano->SetVisibility(false);
+	GolaArmaVfxTick(Cast<AGolaCharacter>(Mano->GetOwner()), 0.f);
+	Mano->SetOverlayMaterial(nullptr);
 	Mano->EmptyOverrideMaterials();
 	Mano->SetStaticMesh(Modello); // Anche nullptr, altrimenti resta visibile l'arma precedente.
-	// Memorizza lo stato dell'inventario al cambio. Un'evoluzione di EquipWeapon
-	// non deve essere annullata al Tick successivo se l'inventario è invariato.
+	Mano->ComponentTags.RemoveAll([](const FName& Tag) {
+		return Tag.GetComparisonIndex() == GolaTagDefArma.GetComparisonIndex();
+	});
+	Mano->ComponentTags.Remove(GolaTagAnteprimaArma);
+	Mano->ComponentTags.Add(GolaIdentitaArma(Oggetto ? FGolaGear::Arma(Oggetto->Def) : nullptr));
 	const bool bLamaInMano = Oggetto && Oggetto->Def == TEXT("Lama del Discensore");
 	if (bLamaInMano) Mano->ComponentTags.AddUnique(GolaTagLamaIniziale);
 	else Mano->ComponentTags.Remove(GolaTagLamaIniziale);
 	if (bSpadaIniziale && (!Oggetto || bLamaInMano)) GolaSpadaVera(Mano);
 }
 
-// NIENTE CLASSI: lo stile di combattimento lo decide l'arma che hai in mano. Arco e balestra tirano, la mazza va con lo scudo,
-// tutto il resto (spade, spadoni, asce, lance, pugnali, bastoni) si usa di lama. Cambi arma, cambi stile — senza toccare equipaggiamento né abilità
-void AGolaCharacter::AdeguaStileAllArma() {
-	const FGolaArma* Ar = ArmaInMano(); if (!Ar) return; const FGolaArmaDef* D = FGolaGear::Arma(Ar->Def); if (!D) return;
-	// mani (7 novembre): a due mani niente scudo né magia; lo scudo solo con spade, spade corte, lame lunghe e mazze; le pistole sparano e ricaricano
-	if (FGolaGear::DueMani(D->Tipo) && (ManoSx == 1 || ManoSx == 2)) ManoSx = 0;
-	if (ManoSx == 1 && !FGolaGear::ConScudo(D->Tipo)) ManoSx = 0;
-	const EGolaClass C = (D->Tipo == EGolaArmaTipo::Arco || D->Tipo == EGolaArmaTipo::Balestra) ? EGolaClass::Arciere : FGolaGear::DaFuoco(D->Tipo) ? EGolaClass::Pistolero : ManoSx == 1 ? EGolaClass::Scudiero : EGolaClass::Spadaccino;
-	{ const int32 Mx = D->Tipo == EGolaArmaTipo::PistolaPesante ? 2 : D->Tipo == EGolaArmaTipo::DoppiePistole ? 12 : 6; if (MaxAmmo != Mx + (HasPerk("tamburo_largo") ? 2 : 0)) { MaxAmmo = Mx + (HasPerk("tamburo_largo") ? 2 : 0); Ammo = FMath::Min(Ammo, MaxAmmo); } }
-	const bool bIniziale = Ar->Def == TEXT("Lama del Discensore");
-	ShieldMesh->SetVisibility(C == EGolaClass::Scudiero);
-	if (C == Cls)
+static uint8 GolaManoConsentita(uint8 Richiesta, bool DueMani, bool ConScudo)
+{
+	// 3 ripone l'arma per lanciare con entrambe le mani, anche partendo da un arco.
+	if (Richiesta == 3) return 3;
+	if (DueMani) return 0;
+	if (Richiesta == 1 && ConScudo) return 1;
+	if (Richiesta == 2) return 2;
+	return 0;
+}
+
+static const FName GolaTagCoppia(TEXT("GolaArmaSinistra"));
+
+static void GolaPreparaSinistra(AGolaCharacter* P, const FGolaArmaDef* D)
+{
+	// Si cambia modello solo al cambio di equipaggiamento. La magia può
+	// nascondere la seconda presa senza perdere la selezione dei pugnali.
+	UStaticMeshComponent* MzSx = P->ShieldMesh;
+	const bool bMzCoppia = D && (D->Tipo == EGolaArmaTipo::DoppiePistole
+		|| D->Tipo == EGolaArmaTipo::DoppieLame || D->Tipo == EGolaArmaTipo::Pugnali);
+	if (!bMzCoppia && !MzSx->ComponentHasTag(GolaTagCoppia) && MzSx->GetStaticMesh()) return;
+	MzSx->SetVisibility(false);
+	MzSx->EmptyOverrideMaterials();
+	MzSx->SetOverlayMaterial(nullptr);
+	const FVector MzScala = GolaScalaAccessori(P->GetMesh());
+	if (bMzCoppia)
 	{
-		// Fra due armi dello stesso stile non si azzera una parata in corso.
-		if (WeaponMesh->ComponentHasTag(GolaTagLamaIniziale) == bIniziale) return;
+		MzSx->ComponentTags.AddUnique(GolaTagCoppia);
+		MzSx->SetStaticMesh(P->WeaponMesh->GetStaticMesh());
+		MzSx->SetWorldScale3D(MzScala);
 	}
 	else
 	{
-		Cls = C; Weapon.Cls = C; bBlocking = false; bBowCharging = false;
+		MzSx->ComponentTags.Remove(GolaTagCoppia);
+		UStaticMesh* MzScudo = GolaCercaArma(TEXT("Scudo"), TEXT("Scudo"));
+		MzSx->SetStaticMesh(MzScudo);
+		MzSx->SetRelativeLocationAndRotation(FVector::ZeroVector, FRotator::ZeroRotator);
+		// Il nuovo scudo di 82 cm ha già la misura di gioco.
+		const bool bMzOriginale = MzScudo && MzScudo->GetName() == TEXT("SM_W_Scudo");
+		MzSx->SetWorldScale3D(MzScala * (bMzOriginale ? 1.f : 0.55f));
 	}
-	const TCHAR* MzModello = C == EGolaClass::Arciere ? TEXT("Arco") : C == EGolaClass::Pistolero ? TEXT("Pistola") : TEXT("Spada_Corta");
-	GolaModelloEquipaggiato(WeaponMesh, GolaMesh(MzModello), Ar, bIniziale);
-	WeaponMesh->SetRelativeLocation(FVector::ZeroVector);
-	WeaponMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh()));
 }
-void AGolaCharacter::SetClass(EGolaClass C) {
-	Cls = C;
-	ApplyClassGear();
-	switch (C) {
-		case EGolaClass::Spadaccino: EquipWeapon(FGolaWeaponDB::Starter(C)->Name); break;
-		case EGolaClass::Scudiero:   EquipWeapon(FGolaWeaponDB::Starter(C)->Name); break;
-		case EGolaClass::Arciere:    EquipWeapon(FGolaWeaponDB::Starter(C)->Name); break;
-		case EGolaClass::Pistolero:  EquipWeapon(FGolaWeaponDB::Starter(C)->Name); break;
+
+static void GolaMostraPrese(AGolaCharacter* P)
+{
+	P->WeaponMesh->SetVisibility(P->ManoSx != 3 && P->WeaponMesh->GetStaticMesh() != nullptr);
+	if (P->ShieldMesh->ComponentHasTag(GolaTagCoppia))
+	{
+		const FRotator MzDx = P->WeaponMesh->GetRelativeRotation();
+		const FVector MzOffset = P->WeaponMesh->GetRelativeLocation();
+		const FRotator MzRot(MzDx.Pitch, -MzDx.Yaw, -MzDx.Roll);
+		const FVector MzPos(MzOffset.X, -MzOffset.Y, MzOffset.Z);
+		if (!P->ShieldMesh->GetRelativeRotation().Equals(MzRot, 0.01f)
+			|| !P->ShieldMesh->GetRelativeLocation().Equals(MzPos, 0.01f))
+			P->ShieldMesh->SetRelativeLocationAndRotation(MzPos, MzRot);
+		P->ShieldMesh->SetVisibility(P->ManoSx == 0 && P->ShieldMesh->GetStaticMesh() != nullptr);
 	}
-	Weapon.Cls = C; ShieldMesh->SetVisibility(C == EGolaClass::Scudiero);
-	{ const TCHAR* WN = C == EGolaClass::Spadaccino ? TEXT("Spada_Corta") : C == EGolaClass::Arciere ? TEXT("Arco") : C == EGolaClass::Pistolero ? TEXT("Pistola") : TEXT("Spada_Corta");
-	  GolaModelloEquipaggiato(WeaponMesh, GolaMesh(WN), ArmaInMano(), Weapon.Name == TEXT("Spada Corta"));
-	  WeaponMesh->SetRelativeLocation(FVector::ZeroVector);
-	  if (UStaticMesh* SS = GolaMesh(TEXT("Scudo"))) { ShieldMesh->SetStaticMesh(SS); }
-	  // arma e scudo in scala "del mondo" come il corpo: le ossa delle mani del corpo di Blender hanno scala 100
-	  WeaponMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh())); ShieldMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh()) * 0.55f); }
-	Say(FString::Printf(TEXT("Classe: %s — %s"), *UEnum::GetDisplayValueAsText(C).ToString(), *Weapon.Name));
+	else P->ShieldMesh->SetVisibility(P->ManoSx == 1 && P->ShieldMesh->GetStaticMesh() != nullptr);
+}
+
+void AGolaCharacter::AdeguaStileAllArma() {
+	const FGolaArma* Ar = ArmaInMano();
+	if (!Ar && Armi.IsEmpty() && WeaponMesh->ComponentHasTag(GolaTagAnteprimaArma))
+	{
+		GolaMostraPrese(this);
+		return;
+	}
+	const FGolaArmaDef* D = Ar ? FGolaGear::Arma(Ar->Def) : nullptr;
+	ManoSx = GolaManoConsentita(ManoSx, D && FGolaGear::DueMani(D->Tipo), D && FGolaGear::ConScudo(D->Tipo));
+	const bool bIniziale = Ar && Ar->Def == TEXT("Lama del Discensore");
+	const bool bStessaArma = WeaponMesh->ComponentHasTag(GolaIdentitaArma(D))
+		&& WeaponMesh->ComponentHasTag(GolaTagLamaIniziale) == bIniziale
+		&& !WeaponMesh->ComponentHasTag(GolaTagAnteprimaArma);
+	const EGolaClass C = D && (D->Tipo == EGolaArmaTipo::Arco || D->Tipo == EGolaArmaTipo::Balestra) ? EGolaClass::Arciere
+		: D && FGolaGear::DaFuoco(D->Tipo) ? EGolaClass::Pistolero
+		: ManoSx == 1 ? EGolaClass::Scudiero : EGolaClass::Spadaccino;
+	if (D)
+	{
+		const int32 MzCapienza = (D->Tipo == EGolaArmaTipo::PistolaPesante ? 2 : D->Tipo == EGolaArmaTipo::DoppiePistole ? 12 : 6)
+			+ (HasPerk("tamburo_largo") ? 2 : 0);
+		if (MaxAmmo != MzCapienza) { MaxAmmo = MzCapienza; Ammo = FMath::Min(Ammo, MaxAmmo); }
+	}
+	if (C != Cls || ManoSx == 3 || (bBlocking && ManoSx != 1))
+	{
+		if (bBlocking) GetCharacterMovement()->MaxWalkSpeed = 520.f;
+		bBlocking = false;
+		bBowCharging = false;
+	}
+	if (!bStessaArma || ManoSx == 3)
+	{
+		bBowCharging = false;
+		MeleeHoldT = -1.f;
+		if (GolaCaricaPes)
+		{
+			GolaCaricaPes = false;
+			PlayerAnimLock = 0.f;
+			GolaAnimRate(GetMesh(), 1.f);
+		}
+	}
+	Cls = C;
+	Weapon.Cls = C;
+	if (!bStessaArma)
+	{
+		// Un cambio della sola mano sinistra conserva anche un'evoluzione di EquipWeapon.
+		UStaticMesh* MzModello = nullptr;
+		if (D) MzModello = bIniziale ? GolaCercaArma(TEXT("Spada Corta"), TEXT("Spada_Corta"))
+			: GolaCercaArma(D->Nome, GolaRipiegoArma(D->Tipo));
+		GolaModelloEquipaggiato(WeaponMesh, MzModello, Ar, bIniziale);
+		GolaPreparaSinistra(this, D);
+		WeaponMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh()));
+	}
+	GolaMostraPrese(this);
+}
+
+void AGolaCharacter::SetClass(EGolaClass C) {
+	if (Armi.IsEmpty()) Cls = C;
+	if (const FGolaWeaponNode* MzBase = FGolaWeaponDB::Starter(C)) EquipWeapon(MzBase->Name);
+	ApplyClassGear();
+	Say(FString::Printf(TEXT("Classe: %s — %s"), *UEnum::GetDisplayValueAsText(Cls).ToString(), *Weapon.Name));
 }
 
 TArray<AGolaFoe*> AGolaCharacter::FoesInCone(float Range, float HalfAngleDeg) const {
@@ -1084,7 +1244,6 @@ void AGolaCharacter::VuotoTick(float Dt) {
 }
 
 bool GolaVistaAttiva();   /* GolaHUD.cpp: menu PERSONAGGIO aperto */
-void GolaArmaVfxTick(AGolaCharacter* P, float Dt);   /* GolaArmaVfx.cpp: elemento sulla lama e scia dei fendenti */
 /* (29 nov) OCCLUSIONE DELLA CAMERA: pilastri, casse e pali tra la camera e il giocatore spariscono finche coprono (nelle Cripte
    si vedeva solo pietra per secondi interi). Solo oggetti piccoli e medi (raggio < 9 m): muri e pavimenti restano. */
 static TSet<TWeakObjectPtr<UPrimitiveComponent>> GolaOcclNascosti;
@@ -1106,9 +1265,9 @@ void AGolaCharacter::Tick(float Dt) {
 	static const bool bProvaAtelier = FParse::Param(FCommandLine::Get(), TEXT("provaatelier"));
 	if (bProvaAtelier) { extern void GolaProvaAtelier(AGolaCharacter*, float); GolaProvaAtelier(this, Dt); }
 #endif
-	 GOLA_PROF("Personaggio"); GolaCameraOcclusione(this); GolaArmaVfxTick(this, Dt); { extern void GolaArenaTick(AGolaCharacter*, float); GolaArenaTick(this, Dt); extern void GolaMusicaTick(AGolaCharacter*, float); GolaMusicaTick(this, Dt); extern void GolaMagiaTick(AGolaCharacter*, float); GolaMagiaTick(this, Dt); }   /* (27 nov) arena dei padroni (GolaArena.cpp) */ { extern void GolaOsservatoreTick(UWorld*, APlayerController*, float); static float MzOssT = 0.f; MzOssT += Dt; GolaOsservatoreTick(GetWorld(), Cast<APlayerController>(GetController()), MzOssT); }   /* (20 nov) scatti e popping: Saved/osservatore.txt */
+	 GOLA_PROF("Personaggio"); GolaCameraOcclusione(this); { extern void GolaArenaTick(AGolaCharacter*, float); GolaArenaTick(this, Dt); extern void GolaMusicaTick(AGolaCharacter*, float); GolaMusicaTick(this, Dt); extern void GolaMagiaTick(AGolaCharacter*, float); GolaMagiaTick(this, Dt); }   /* (27 nov) arena dei padroni (GolaArena.cpp) */ { extern void GolaOsservatoreTick(UWorld*, APlayerController*, float); static float MzOssT = 0.f; MzOssT += Dt; GolaOsservatoreTick(GetWorld(), Cast<APlayerController>(GetController()), MzOssT); }   /* (20 nov) scatti e popping: Saved/osservatore.txt */
 	Super::Tick(Dt);
-	UpdatePlayerAnim(Dt); AuraTick(Dt); AdeguaStileAllArma(); StatiTick(Dt); GolaEbbrezzaTick(this);
+	UpdatePlayerAnim(Dt); AuraTick(Dt); AdeguaStileAllArma(); GolaArmaVfxTick(this, Dt); StatiTick(Dt); GolaEbbrezzaTick(this);
 	GolaFameTick(this, Dt);   /* (19 nov) la Fame si spegne se non attacchi */
 	if (GolaPicchiata) { GolaPicchiataT -= Dt;   /* PICCHIATA: all'atterraggio colpisce tutto attorno */
 		if (!GetCharacterMovement()->IsFalling() || GolaPicchiataT <= 0.f) { GolaPicchiata = false;
@@ -1313,11 +1472,37 @@ void AGolaCharacter::EquipWeapon(const FString& Name) {
 	// l'evoluzione conserva le affinità accumulate (come in Dark Cloud) e porta l'attacco alla base del nuovo tier se più alto
 	WStats = Old; WStats.Attacco = FMath::Max(Old.Attacco, N->Base.Attacco);
 	Weapon.Attack = WStats.Attacco; WeaponWHP = 100;
-	// arma modellata in Blender per QUESTO nome (SM_W_<Nome>, impugnatura all'origine, lama verso +Z); altrimenti la mesh generica del tipo
-	FString Key = N->Name.Replace(TEXT(" "), TEXT("_")).Replace(TEXT("'"), TEXT("")).Replace(TEXT("’"), TEXT(""));
-	UStaticMesh* MzSpecifico = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Weapons/SM_W_%s.SM_W_%s"), *Key, *Key));
-	GolaModelloEquipaggiato(WeaponMesh, MzSpecifico ? MzSpecifico : GolaMesh(*N->Mesh), ArmaInMano(), N->Name == TEXT("Spada Corta"));
-	WeaponMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh()) * (MzSpecifico ? 1.f : (1.f + N->Tier * 0.08f)));
+	// Il salvataggio contiene sia il ramo storico sia la selezione dell'inventario.
+	// Un nome storico (es. Spada Corta) non deve sovrascrivere una mazza selezionata.
+	const FGolaArma* MzOggetto = ArmaInMano();
+	const bool bMzAnteprima = Armi.IsEmpty();
+	const bool bMzRamoLama = MzOggetto && MzOggetto->Def == TEXT("Lama del Discensore")
+		&& N->Cls == EGolaClass::Spadaccino;
+	if (!bMzAnteprima && !bMzRamoLama)
+	{
+		AdeguaStileAllArma();
+		return;
+	}
+
+	// La vecchia tabella assegna Spada_Corta anche a mazze ed evoluzioni.
+	const TCHAR* MzTipo = N->Cls == EGolaClass::Scudiero ? TEXT("Mazza")
+		: N->Cls == EGolaClass::Spadaccino && N->Tier > 1 ? TEXT("Spada") : *N->Mesh;
+	UStaticMesh* MzPresa = GolaCercaArma(N->Name, MzTipo);
+	if (bMzAnteprima)
+	{
+		GolaModelloEquipaggiato(WeaponMesh, MzPresa, nullptr, N->Name == TEXT("Spada Corta"));
+		WeaponMesh->ComponentTags.AddUnique(GolaTagAnteprimaArma);
+		GolaPreparaSinistra(this, nullptr);
+		if (N->Cls != EGolaClass::Scudiero && ManoSx == 1) ManoSx = 0;
+		GolaMostraPrese(this);
+	}
+	else
+	{
+		GolaModelloEquipaggiato(WeaponMesh, MzPresa, MzOggetto, Weapon.Name == TEXT("Spada Corta"));
+		GolaPreparaSinistra(this, nullptr);
+		AdeguaStileAllArma();
+	}
+	WeaponMesh->SetWorldScale3D(GolaScalaAccessori(GetMesh()));
 }
 bool AGolaCharacter::TryEvolve(int32 Idx, FString& Out) {
 	const FGolaWeaponNode* N = FGolaWeaponDB::Find(Weapon.Name); if (!N || !N->Branches.IsValidIndex(Idx)) { Out = TEXT("Nessun ramo."); return false; }

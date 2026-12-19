@@ -235,9 +235,14 @@ void GolaPgPoseTick(AGolaCharacter* P, float Dt)
 // Conservare la trasformazione della mano e i materiali separati di lama e fornimento.
 void GolaSpadaVera(UStaticMeshComponent* W)
 {
-	if (!W || !W->GetStaticMesh()) return;
-	const FString N = W->GetStaticMesh()->GetName();
-	if (N != TEXT("SM_Spada_Corta") && N != TEXT("SM_W_Spada_Corta") && N != TEXT("SM_Spada_Vera")) return;
+	if (!W) return;
+	// La selezione è già stata verificata dal chiamante. Cenere resta utilizzabile
+	// anche se mancano entrambi i vecchi modelli. Un modello dedicato resta intatto.
+	if (const UStaticMesh* MzAttuale = W->GetStaticMesh())
+	{
+		const FString N = MzAttuale->GetName();
+		if (N != TEXT("SM_Spada_Corta") && N != TEXT("SM_W_Spada_Corta") && N != TEXT("SM_Spada_Vera")) return;
+	}
 
 	UStaticMesh* Recluta = LoadObject<UStaticMesh>(nullptr,
 		TEXT("/Game/Eidolon/Modelli/valdris_recruit_sword/SM_valdris_recruit_sword.SM_valdris_recruit_sword"),
@@ -245,7 +250,9 @@ void GolaSpadaVera(UStaticMeshComponent* W)
 	if (Recluta && Recluta->GetStaticMaterials().Num() == 4)
 	{
 		const FBox Limiti = Recluta->GetBoundingBox();
-		bool bCompleta = Limiti.IsValid && Limiti.Min.Z < 0 && Limiti.Min.Z > -15
+		bool bCompleta = Limiti.IsValid && Limiti.IsInside(FVector::ZeroVector)
+			&& Limiti.GetSize().X < Limiti.GetSize().Z && Limiti.GetSize().Y < Limiti.GetSize().Z
+			&& Limiti.Min.Z < 0 && Limiti.Min.Z > -15
 			&& Limiti.Max.Z > 85 && Limiti.Max.Z < 95;
 		for (const FStaticMaterial& Parte : Recluta->GetStaticMaterials())
 			if (!Parte.MaterialInterface) bCompleta = false;
