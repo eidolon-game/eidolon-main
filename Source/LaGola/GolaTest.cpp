@@ -1329,7 +1329,7 @@ void AGolaCharacter::TestTick(float Dt) {
 			GM->World.Day = D0; GM->World.Hour = H0;
 			Res(TEXT("Giorno della Fiamma"), Tempio > Feriale * 3 && Tempio > 60, FString::Printf(TEXT("a messa alle 10: festa %d, giorno feriale %d"), Tempio, Feriale)); Next(); } break;
 	// --- FINALE: piano 101 con Abel -> il villaggio dei servi -> il gigante a tasti a tempo -> dentro il gigante -> Abel muore ---
-	case 83: if (Once(0, 0.f) && GM) { bGodMode = true; GM->Flags.Remove(TEXT("finale_fatto")); GM->EnterFinale(); GT.Txt = FString::Printf(TEXT("piano %d, Abel %d"), GM->CurrentFloor, GM->FinAbel.IsValid()); }
+	case 83: if (Once(0, 0.f) && GM) { bGodMode = true; GM->Flags.Remove(TEXT("finale_fatto")); GM->EnterFloor(101); GT.Txt = FString::Printf(TEXT("piano %d, Abel %d"), GM->CurrentFloor, GM->FinAbel.IsValid()); }
 		if (Once(1, 1.5f) && GM) { if (AGolaFoe* A = GM->FinAbel.Get()) A->HP = A->MaxHP * 0.3f; }
 		if (Once(2, 9.5f) && GM) { GT.Acq = GM->FinFase == 2 && GM->CurrentFloor == 0 ? 1 : 0; GT.Txt += FString::Printf(TEXT("; villaggio %d (servi %d)"), GT.Acq, GM->FinServiTot); GM->FinServiTot = FMath::Min(GM->FinServiTot, GM->FinUccisi + 6); GM->Flags.Add(TEXT("isaia_sacrificio")); }   // per il collaudo bastano pochi servi
 		if (Once(3, 12.0f) && GM) { GT.Pot = GM->FinServi.Num(); for (const TWeakObjectPtr<AGolaFoe>& W : GM->FinServi) if (AGolaFoe* F = W.Get()) if (!F->bDead) DealDamage(F, 1e7f, false); }
@@ -1705,9 +1705,78 @@ void AGolaCharacter::PartitaTick(float Dt) {
 		auto Foto = [&](const FString& Pre) { if (MzNoScatti) return; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / FString::Printf(TEXT("camminata_%02d_%s.png"), CShot++, *Pre), true, false); };
 		if (CDist < 280.f) { CNote(FString::Printf(TEXT("ARRIVATO a %s in %.0f s"), *Tappe[Leg].Nome, LegT)); Foto(TEXT("arrivo")); Leg++; LegT = 0.f; CPathT = 0.f; return; }
 		if (LegT > 150.f) { CNote(FString::Printf(TEXT("NON ARRIVO a %s: dopo 150 s sono a (%.0f,%.0f), mancano %.0f m"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, CDist / 100.f)); Foto(TEXT("non_arrivo")); ++MzSaltate; Leg++; LegT = 0.f; return; }
-		if ((CPosT -= Dt) <= 0.f) { CPosT = 10.f; CNote(FString::Printf(TEXT("  verso %s: sono a (%.0f,%.0f), mancano %.0f m"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, CDist / 100.f)); }
+        // Memoria della sola tappa corrente. Stessi campioni del registro di camminata.
+        struct FMzCampioneGiro
+        {
+            float Tempo;
+            FVector Punto;
+            FName Davanti; // NAME_None per le misure periodiche
+            float Distanza;
+        };
+        static TArray<FMzCampioneGiro> MzGiro;
+        static int32 MzTappaGiro = INDEX_NONE;
+        static FVector MzNormaleGiro = FVector::ZeroVector;
+        static TArray<FVector> MzVarco;
+        static float MzScadenzaVarco = 0.f;
+        if (MzTappaGiro != Leg)
+        {
+            MzTappaGiro = Leg;
+            MzGiro.Reset();
+            MzNormaleGiro = FVector::ZeroVector;
+            MzVarco.Reset();
+        }
+        auto MzRegistraGiro = [&](FName MzAttore) -> bool
+        {
+            MzGiro.RemoveAll([&](const FMzCampioneGiro& MzVecchio) { return PartitaT - MzVecchio.Tempo > 60.f; });
+            const FVector MzQui = GetActorLocation();
+            MzGiro.Add(FMzCampioneGiro{PartitaT, MzQui, MzAttore, CDist});
+            if (MzAttore.IsNone()) return false;
+            for (int32 MzI = 0; MzI + 4 < MzGiro.Num(); ++MzI)
+            {
+                const FMzCampioneGiro& MzBase = MzGiro[MzI];
+                if (MzBase.Davanti != MzAttore || FVector::Dist2D(MzBase.Punto, MzQui) > 200.) continue;
+                int32 MzUltimo = MzI;
+                int32 MzRientri = 0, MzMisure = 0;
+                float MzInizio = 0.f;
+                for (int32 MzJ = MzI + 1; MzJ < MzGiro.Num(); ++MzJ)
+                {
+                    const FMzCampioneGiro& MzOra = MzGiro[MzJ];
+                    if (MzOra.Davanti.IsNone())
+                    {
+                        if (++MzMisure == 1) MzInizio = MzOra.Distanza;
+                        if (MzInizio - MzOra.Distanza >= 300.f) break;
+                        continue;
+                    }
+                    if (MzOra.Davanti != MzAttore || FVector::Dist2D(MzBase.Punto, MzOra.Punto) > 200.) continue;
+                    for (int32 MzK = MzUltimo + 1; MzK < MzJ; ++MzK)
+                    {
+                        const FVector& MzVia = MzGiro[MzK].Punto;
+                        if (FVector::Dist2D(MzVia, MzGiro[MzUltimo].Punto) < 500. ||
+                            FVector::Dist2D(MzVia, MzOra.Punto) < 500.) continue;
+                        MzUltimo = MzJ;
+                        ++MzRientri;
+                        break;
+                    }
+                    if (MzJ == MzGiro.Num() - 1 && MzUltimo == MzJ && MzRientri >= 2 && MzMisure >= 2) return true;
+                }
+            }
+            return false;
+        };
+        if ((CPosT -= Dt) <= 0.f)
+        {
+            CPosT = 10.f;
+            MzRegistraGiro(NAME_None);
+            CNote(FString::Printf(TEXT("  verso %s: sono a (%.0f,%.0f), mancano %.0f m"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, CDist / 100.f));
+        }
+        if (!MzVarco.IsEmpty())
+        {
+            if (PartitaT > MzScadenzaVarco || !GetCharacterMovement()->IsMovingOnGround()) MzVarco.Reset();
+            else if (FVector::Dist2D(GetActorLocation(), MzVarco.Last()) < 50.) MzVarco.Pop();
+            CPathT = 0.f;
+        }
 		CPathT -= Dt;
-		if (CPathT <= 0.f || FVector::Dist2D(CWp, GetActorLocation()) < 90.f) { CPathT = 0.5f; CWp = CGoal;
+        if (!MzVarco.IsEmpty()) CWp = MzVarco.Last();
+        else if (CPathT <= 0.f || FVector::Dist2D(CWp, GetActorLocation()) < 90.f) { CPathT = 0.5f; CWp = CGoal;
 			if (UNavigationSystemV1* CNav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld())) if (UNavigationPath* CPth = CNav->FindPathToLocationSynchronously(GetWorld(), GetActorLocation(), CGoal)) if (CPth->PathPoints.Num() > 1) {
 				CWp = CPth->PathPoints[1]; static int32 AvvisoParz = -1; if (CPth->IsPartial() && AvvisoParz != Leg) { AvvisoParz = Leg; CNote(FString::Printf(TEXT("percorso PARZIALE verso %s (il navmesh non ci arriva)"), *Tappe[Leg].Nome)); } }
             // Se il tragitto diretto attraversa la Gola, segui la sponda più vicina.
@@ -1746,12 +1815,73 @@ void AGolaCharacter::PartitaTick(float Dt) {
             {
                 MzIndietro -= Dt;
                 Inj(IA_Move, FVector(0, -1, 0));
+                if (MzIndietro <= 0.f && !MzNormaleGiro.IsNearlyZero())
+                {
+                    // Dopo il passo indietro verifica entrambi i lati del muro e il tratto oltre il bordo.
+                    const FVector MzVersoMuro = -MzNormaleGiro;
+                    MzNormaleGiro = FVector::ZeroVector;
+                    const FVector MzPartenza = GetActorLocation();
+                    const FVector MzTangente = FVector::CrossProduct(FVector::UpVector, MzVersoMuro);
+                    const float MzMezzaAltezza = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+                    const float MzRaggioCorpo = GetCapsuleComponent()->GetScaledCapsuleRadius();
+                    const FCollisionShape MzCorpo = FCollisionShape::MakeCapsule(MzRaggioCorpo, MzMezzaAltezza);
+                    const double MzGradino = GetCharacterMovement()->MaxStepHeight;
+                    FCollisionQueryParams MzFiltro;
+                    MzFiltro.AddIgnoredActor(this);
+                    auto MzPassoLibero = [&](FVector& MzCentro, const FVector& MzPasso) -> bool
+                    {
+                        const FVector MzPiede = MzCentro + MzPasso - FVector::UpVector * MzMezzaAltezza;
+                        if (FVector::Dist2D(MzPiede, GM->GolaVoragine) <= GM->GolaRaggio + 240.) return false;
+                        const FVector MzSonda = FVector::UpVector * (MzGradino + 5.);
+                        FHitResult MzSuolo;
+                        if (!GetWorld()->LineTraceSingleByChannel(MzSuolo, MzPiede + MzSonda, MzPiede - MzSonda, ECC_Pawn, MzFiltro)
+                            || !GetCharacterMovement()->IsWalkable(MzSuolo)) return false;
+                        const FVector MzProssimo = MzSuolo.ImpactPoint + FVector::UpVector * (MzMezzaAltezza + 2.);
+                        if (FMath::Abs(MzProssimo.Z - MzCentro.Z) > MzGradino ||
+                            GetWorld()->SweepTestByChannel(MzCentro, MzProssimo, FQuat::Identity, ECC_Pawn, MzCorpo, MzFiltro)) return false;
+                        MzCentro = MzProssimo;
+                        return true;
+                    };
+                    FVector MzMargini[2] = {MzPartenza, MzPartenza};
+                    bool MzAperti[2] = {true, true};
+                    const double MzProfondita = FVector::DotProduct(MzOstacolo - MzPartenza, MzVersoMuro) + 400.;
+                    const int32 MzPassiOltre = static_cast<int32>(FMath::CeilToInt(MzProfondita / 80.));
+                    for (int32 MzPassiLaterali = 1; MzPassiLaterali <= 25 && MzVarco.IsEmpty() && MzPassiOltre > 0 && MzPassiOltre <= 16
+                         && GetCharacterMovement()->IsMovingOnGround(); ++MzPassiLaterali)
+                    {
+                        for (int32 MzLato = 0; MzLato < 2; ++MzLato)
+                        {
+                            if (!MzAperti[MzLato]) continue;
+                            FVector& MzMargine = MzMargini[MzLato];
+                            MzAperti[MzLato] = MzPassoLibero(MzMargine, MzTangente * (MzLato ? -80. : 80.));
+                            if (!MzAperti[MzLato] || MzPassiLaterali < 3) continue;
+                            // Escludi subito i tratti di parete ancora chiusi, prima delle prove con la capsula.
+                            const FVector MzFineSonda = MzMargine + MzVersoMuro * (80. * MzPassiOltre);
+                            if (FVector::Dist2D(MzFineSonda, CGoal) >= FVector::Dist2D(MzOstacolo, CGoal) ||
+                                GetWorld()->LineTraceTestByChannel(MzMargine, MzFineSonda, ECC_Pawn, MzFiltro)) continue;
+                            FVector MzUscita = MzMargine;
+                            int32 MzPassiAvanti = 0;
+                            while (MzPassiAvanti < MzPassiOltre && MzPassoLibero(MzUscita, MzVersoMuro * 80.)) ++MzPassiAvanti;
+                            if (MzPassiAvanti != MzPassiOltre) continue;
+                            // Prima il bordo, poi l'uscita, sempre con il normale comando di marcia.
+                            MzVarco.Add(MzUscita);
+                            MzVarco.Add(MzMargine);
+                            MzScadenzaVarco = PartitaT + 14.f;
+                            CDetT = 0.f;
+                            CPathT = 0.f;
+                            CNote(FString::Printf(TEXT("varco via (%.0f,%.0f) fino a (%.0f,%.0f)"), MzMargine.X, MzMargine.Y, MzUscita.X, MzUscita.Y));
+                            break;
+                        }
+                    }
+                    if (MzVarco.IsEmpty()) CNote(TEXT("nessun varco verificato, riprendo l'aggiramento normale"));
+                }
             }
             else Inj(IA_Move, FVector((float)CDetSide, 0, 0));
             if (CDetT <= 0.f) CPathT = 0.f;
         }
         else Inj(IA_Move, FVector(0, 1, 0));
 		if (FVector::Dist2D(CLast, GetActorLocation()) < 12.f && CDetT <= 0.f) { if ((CStuckT += Dt) > 1.2f) { CStuckT = 0.f; if (FVector::Dist2D(MzOstacolo, GetActorLocation()) > 600.f) CDetN = 0;
+            MzVarco.Reset();
             MzOstacolo = GetActorLocation();
             ++CDetN;
             MzDirezione = CSteer.Rotation().Yaw;
@@ -1763,8 +1893,29 @@ void AGolaCharacter::PartitaTick(float Dt) {
             CDetT = MzIndietro + 1.1f + 0.45f * CDetN;   /* ostacolo: aggiro, alternando i lati e allargando */
 			if (CDetN >= 6) { CBlocchi++; CNote(FString::Printf(TEXT("BLOCCATO DAVVERO verso %s a (%.0f,%.0f,%.0f): %d tentativi di aggirare"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, GetActorLocation().Z, CDetN));
 				if (FVector::Dist2D(CFotoPos, GetActorLocation()) > 300.f) { CFotoPos = GetActorLocation(); Foto(TEXT("bloccato")); } CDetN = 0; }
-			else if (CDetN == 1) { FString MzCosa = TEXT("?"); { FHitResult MzH; FCollisionQueryParams MzQ; MzQ.AddIgnoredActor(this); const FVector MzS = GetActorLocation(); const FVector MzE = MzS + (CWp - MzS).GetSafeNormal2D() * 250.f; if (GetWorld()->LineTraceSingleByChannel(MzH, MzS, MzE, ECC_Pawn, MzQ) && MzH.GetComponent()) { const UStaticMeshComponent* MzSm = Cast<UStaticMeshComponent>(MzH.GetComponent()); MzCosa = FString::Printf(TEXT("%s / %s / %s a %.0f cm"), *GetNameSafe(MzH.GetActor()), *MzH.GetComponent()->GetName(), MzSm && MzSm->GetStaticMesh() ? *MzSm->GetStaticMesh()->GetName() : TEXT("-"), MzH.Distance); } }   /* (20 nov) cosa blocca il passo */
-				CNote(FString::Printf(TEXT("ostacolo verso %s a (%.0f,%.0f): lo aggiro — davanti: %s"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, *MzCosa)); } } }
+            else if (CDetN == 1)
+            {
+                FString MzCosa = TEXT("?");
+                FHitResult MzH;
+                FCollisionQueryParams MzQ;
+                MzQ.AddIgnoredActor(this);
+                const FVector MzS = GetActorLocation();
+                const FVector MzE = MzS + (CWp - MzS).GetSafeNormal2D() * 250.f;
+                if (GetWorld()->LineTraceSingleByChannel(MzH, MzS, MzE, ECC_Pawn, MzQ) && MzH.GetComponent())
+                {
+                    const UStaticMeshComponent* MzSm = Cast<UStaticMeshComponent>(MzH.GetComponent());
+                    MzCosa = FString::Printf(TEXT("%s / %s / %s a %.0f cm"), *GetNameSafe(MzH.GetActor()), *MzH.GetComponent()->GetName(),
+                        MzSm && MzSm->GetStaticMesh() ? *MzSm->GetStaticMesh()->GetName() : TEXT("-"), MzH.Distance);
+                    if (MzH.GetActor() && MzRegistraGiro(MzH.GetActor()->GetFName()))
+                    {
+                        MzNormaleGiro = MzH.ImpactNormal.GetSafeNormal2D();
+                        MzGiro.Reset();
+                        CNote(FString::Printf(TEXT("ritorno ciclico verso %s davanti a %s"), *Tappe[Leg].Nome, *MzH.GetActor()->GetName()));
+                    }
+                }
+                CNote(FString::Printf(TEXT("ostacolo verso %s a (%.0f,%.0f): lo aggiro — davanti: %s"), *Tappe[Leg].Nome, GetActorLocation().X, GetActorLocation().Y, *MzCosa));
+            }
+        } }
 		else if (FVector::Dist2D(CLast, GetActorLocation()) >= 12.f) { CStuckT = 0.f; if (CDetT <= 0.f && FVector::Dist2D(MzOstacolo, GetActorLocation()) > 1000.f) CDetN = 0; }
 		CLast = GetActorLocation(); return; }
 	// -partitasec=1200 -partitapiani=30: partite lunghe per stanare i crash (8 nov: tre crash trovati così)
@@ -1774,6 +1925,13 @@ void AGolaCharacter::PartitaTick(float Dt) {
 		PianoInizio = FMath::Clamp(PianoInizio, 1, 100); if (PianoMax < PianoInizio) PianoMax = 100; bDio = FParse::Param(FCommandLine::Get(), TEXT("partitadio")); UE_LOG(LogTemp, Warning, TEXT("[PARTITA] durata %.0f s, piani %d-%d%s"), DurataSec, PianoInizio, PianoMax, bDio ? TEXT(", invulnerabile") : TEXT("")); }
 	#if !UE_BUILD_SHIPPING
     static int32 RipresaID = 0;
+    // Memorizza la progressione nello slot QA, prima che EnterFloor possa
+    // alzare DeepestFloor e nascondere una perdita di dati durante il carico.
+    auto MzProgressoQA = [GM]() {
+        return FString::Printf(TEXT("qa_progresso_%d_%d_%d_%d_%d"), GM->DeepestFloor, GM->Checkpoint,
+            GM->World.BossesDead, GM->Flags.Contains(TEXT("velluto_vinto")) ? 1 : 0,
+            GM->Flags.Contains(TEXT("coppia_morta")) ? 1 : 0);
+    };
     if (!bInit && FParse::Value(FCommandLine::Get(), TEXT("provaripresa="), RipresaID) && RipresaID > 0 &&
         FParse::Param(FCommandLine::Get(), TEXT("rileggipartita")))
     {
@@ -1781,10 +1939,11 @@ void AGolaCharacter::PartitaTick(float Dt) {
         const FString Sigillo = FString::Printf(TEXT("qa_ripresa_%d_%d"), RipresaID, PianoInizio);
         const bool bLetto = GM->LoadGame();
         const bool bRipreso = bLetto && GM->Flags.Contains(Sigillo) &&
+            GM->DeepestFloor >= PianoInizio && GM->Flags.Contains(MzProgressoQA()) &&
             GM->Flags.Contains(FString::Printf(TEXT("qa_monete_%d"), Monete)) &&
             GM->Flags.Contains(FString::Printf(TEXT("qa_livello_%d"), Level));
-        UE_LOG(LogTemp, Display, TEXT("[RIPRESA] id=%d letto=%d monete=%d livello=%d verifica=%d"),
-            RipresaID, bLetto, Monete, Level, bRipreso);
+        UE_LOG(LogTemp, Display, TEXT("[RIPRESA] id=%d letto=%d monete=%d livello=%d profondo=%d checkpoint=%d verifica=%d"),
+            RipresaID, bLetto, Monete, Level, GM->DeepestFloor, GM->Checkpoint, bRipreso);
         if (!bRipreso) { PartitaT = -1.f; PC->ConsoleCommand(TEXT("quit")); return; }
         Kills0 = GM->Kills;
         bGodMode = bDio;
@@ -1803,8 +1962,10 @@ void AGolaCharacter::PartitaTick(float Dt) {
             GM->Flags.Add(FString::Printf(TEXT("qa_ripresa_%d_%d"), RipresaID, PianoInizio));
             GM->Flags.Add(FString::Printf(TEXT("qa_monete_%d"), Monete));
             GM->Flags.Add(FString::Printf(TEXT("qa_livello_%d"), Level));
+            GM->Flags.Add(MzProgressoQA());
             GM->SaveGame(TEXT("verifica ripresa"));
-            UE_LOG(LogTemp, Display, TEXT("[RIPRESA] id=%d scrittura monete=%d livello=%d"), RipresaID, Monete, Level);
+            UE_LOG(LogTemp, Display, TEXT("[RIPRESA] id=%d scrittura monete=%d livello=%d profondo=%d checkpoint=%d"),
+                RipresaID, Monete, Level, GM->DeepestFloor, GM->Checkpoint);
         }
 #endif
 		Note(FString::Printf(TEXT("FINE: piano raggiunto %d, nemici uccisi %d, morti %d, blocchi %d, monete %d"), GM->CurrentFloor, GM->Kills - Kills0, Deaths, StuckN, Monete));
@@ -1816,14 +1977,40 @@ void AGolaCharacter::PartitaTick(float Dt) {
 	if (HP <= 0.f || DeathFx > 0.f) { if (DeathFx > 3.9f && PartitaT - UltimaMorteT > 2.f) { UltimaMorteT = PartitaT; Deaths++; Note(TEXT("MORTO")); }   /* una morte sola (prima la contava due volte, prima e dopo la risalita) */ if (GM->CurrentFloor == 0) { GM->EnterFloor(PianoInizio); Note(FString::Printf(TEXT("riscendo al piano %d"), PianoInizio)); } return; }
 	if (HP < MaxHP * 0.4f && Potions > 0) { Inj(IA_Potion, FVector(1, 0, 0)); }
 	{ static float BevutoT = -99.f; if (Sete < 25.f && AcquaBenedetta > 0 && PartitaT - BevutoT > 3.f) { BevutoT = PartitaT; Inj(IA_Drink, FVector(1, 0, 0)); Note(FString::Printf(TEXT("bevo l'acqua benedetta (sete %.0f, fiasche %d)"), Sete, AcquaBenedetta)); } }   // come un giocatore: prima il robot moriva anche di sete
-	// obiettivo: chiave caduta > scale (se ho la chiave) > nemico più vicino
+	// Cerca la tana prima delle scale. Dopo la vittoria la chiave è già stata usata.
 	FVector Goal = FVector::ZeroVector; AGolaFoe* Foe = nullptr; float BD = 1e9f;
 	static TMap<TWeakObjectPtr<AGolaFoe>, float> Skip;   // nemici irraggiungibili (oltre un muro, fuori navmesh): li salto per 30 s
 	for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) if (!It->bDead && It->bHostile && !It->bGuard) { if (const float* Sk = Skip.Find(*It)) if (PartitaT < *Sk) continue; const float D = FVector::Dist(It->GetActorLocation(), GetActorLocation()); if (D < BD) { BD = D; Foe = *It; } }
-	if (AActor* K = GM->KeyDrop.Get()) Goal = K->GetActorLocation();
-	else if (bHasFloorKey || GM->bPortaAperta) { for (auto& I : GM->Interactables) if (I.Actor && (I.Kind == TEXT("stairs_down") || I.Kind == TEXT("bocca"))) { Goal = I.Actor->GetActorLocation(); break; } }
+    const bool bMzAvamposto = GM->InteriorKind == TEXT("avamposto");
+    const bool bMzPianoTana = GM->CurrentFloor > 0 && GM->CurrentFloor <= 100 && GM->CurrentFloor % 10 == 0;
+    const int32 MzIndiceTana = bMzPianoTana ? GM->MajorBrainOf(GM->CurrentFloor) : -1;
+    const bool bMzTanaAperta = bMzPianoTana && GM->bLairOpen;
+    const bool bMzDuelloInCorso = bMzTanaAperta && GM->Brains.IsValidIndex(MzIndiceTana) && GM->Brains[MzIndiceTana].bAlive;
+    bool bMzInterazione = false;
+    if (!bMzAvamposto && !bMzTanaAperta && GM->KeyDrop.IsValid()) Goal = GM->KeyDrop->GetActorLocation();
+    else if (bMzAvamposto || (!bMzDuelloInCorso && (bHasFloorKey || GM->bPortaAperta || bMzTanaAperta)))
+    {
+        const bool bMzCercaTana = bMzPianoTana && !bMzTanaAperta;
+        double MzMinDistanza = 1.e30;
+        for (const auto& MzPunto : GM->Interactables)
+        {
+            if (!MzPunto.Actor) continue;
+            const bool bMzAdatto = bMzAvamposto ? MzPunto.Kind == TEXT("avamposto_scendi") :
+                bMzCercaTana ? MzPunto.Kind == TEXT("lair_door") :
+                (MzPunto.Kind == TEXT("stairs_down") || MzPunto.Kind == TEXT("bocca"));
+            if (!bMzAdatto) continue;
+            const FVector MzLuogo = MzPunto.Actor->GetActorLocation();
+            const double MzDist = FVector::DistSquared(MzLuogo, GetActorLocation());
+            if (MzDist < MzMinDistanza)
+            {
+                MzMinDistanza = MzDist;
+                Goal = MzLuogo;
+                bMzInterazione = true;
+            }
+        }
+    }
 	if (Goal.IsZero() && Foe) Goal = Foe->GetActorLocation();
-	if (!bHasFloorKey && !GM->KeyDrop.IsValid() && BD > 450.f) for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) if (It->bCarriesKey && !It->bDead) { if (const float* Sk = Skip.Find(*It)) if (PartitaT < *Sk) break; Foe = *It; BD = FVector::Dist(It->GetActorLocation(), GetActorLocation()); Goal = It->GetActorLocation(); static float CacciaT = -99.f; if (PartitaT - CacciaT > 30.f) { CacciaT = PartitaT; Note(FString::Printf(TEXT("caccio il portatore della chiave: %s a %.0f m"), *It->Def.Name, BD / 100.f)); } break; }   /* (25 nov) come un giocatore con le orme: si va dal portatore */
+	if (!bMzTanaAperta && !bMzAvamposto && !bHasFloorKey && !GM->KeyDrop.IsValid() && BD > 450.f) for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) if (It->bCarriesKey && !It->bDead) { if (const float* Sk = Skip.Find(*It)) if (PartitaT < *Sk) break; Foe = *It; BD = FVector::Dist(It->GetActorLocation(), GetActorLocation()); Goal = It->GetActorLocation(); static float CacciaT = -99.f; if (PartitaT - CacciaT > 30.f) { CacciaT = PartitaT; Note(FString::Printf(TEXT("caccio il portatore della chiave: %s a %.0f m"), *It->Def.Name, BD / 100.f)); } break; }   /* (25 nov) come un giocatore con le orme: si va dal portatore */
 	if (Goal.IsZero()) return;
 	{ static TWeakObjectPtr<AGolaFoe> Near; static float NearHP = 0.f, NearT = 0.f;   // nemico accanto che non perde vita da 8 s (dietro un muro?): lo salto
 	  if (Foe && BD < 230.f) { if (Near.Get() != Foe || Foe->HP < NearHP - 0.5f) { Near = Foe; NearHP = Foe->HP; NearT = 0.f; } else if ((NearT += Dt) > 8.f) { Note(FString::Printf(TEXT("NON RIESCO A COLPIRE %s (vita %.0f) — lo salto"), *Foe->Def.Name, Foe->HP)); Skip.Add(Foe, PartitaT + 30.f); NearT = 0.f; } } }
@@ -1851,7 +2038,7 @@ void AGolaCharacter::PartitaTick(float Dt) {
 	bool bQaMovimentoRichiesto = false;
 	if (Foe && BD < 230.f && !(bHasFloorKey && !GM->KeyDrop.IsValid() && Goal != Foe->GetActorLocation())) { if (AttackCd <= 0.f && FMath::Fmod(PartitaT, 0.3f) < 0.15f) Inj(IA_Attack, FVector(1, 0, 0)); if (Foe->GetWindup() > 0.f && Foe->GetWindup() < 0.25f && Stamina > 30.f) Inj(IA_Roll, FVector(1, 0, 0)); }   // a impulsi: tenuto premuto sempre diventava un unico colpo caricato e poi più nulla
 	else if (Dist > 120.f) { bQaMovimentoRichiesto = true; Inj(IA_Move, FVector(0, 1, 0)); }
-	if ((bHasFloorKey || GM->bPortaAperta) && Dist < 260.f && !GM->KeyDrop.IsValid() && FMath::Fmod(PartitaT, 0.8f) < 0.12f) { Inj(IA_Interact, FVector(1, 0, 0)); }   /* a impulsi: la porta si apre col primo E e si scende col secondo */
+	if (bMzInterazione && Dist < 260.f && FMath::Fmod(PartitaT, 0.8f) < 0.12f) { Inj(IA_Interact, FVector(1, 0, 0)); }   /* a impulsi: la porta si apre col primo E e si scende col secondo */
 	// blocco: voglio muovermi ma resto fermo per 4 secondi
 	NoteT -= Dt;
 	/* Misura la distanza dal punto in cui è iniziata l'attesa, anche ad alti FPS. */

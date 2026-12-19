@@ -822,7 +822,7 @@ void AGolaFoe::HurtBy(AGolaFoe* Other, float Dmg) {
 void AGolaFoe::FellOutOfWorld(const UDamageType& DmgType) {
 	// un padrone che cade fuori dal mondo (comparso mentre il pavimento caricava ancora) spariva per sempre: niente padrone = tana che non si chiude.
 	// Collaudo dell'8 nov: "Nuckelavee: mai comparso" al primo caricamento del suo modello. Ora torna su una casella calpestabile.
-	if (!bDead && (bBoss || bMini || NemesisIdx >= 0)) if (AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GM->CurrentFloor > 0) {
+	if (!bDead && (bBoss || bMini || NemesisIdx >= 0 || bCarriesKey)) if (AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GM->CurrentFloor > 0) {
 		const FVector L = GM->TileToWorld(GM->RandomWalkable(), 220.f); SetActorLocation(L, false, nullptr, ETeleportType::TeleportPhysics);
 		if (GetCharacterMovement()) GetCharacterMovement()->StopMovementImmediately();
 		UE_LOG(LogTemp, Warning, TEXT("[Gola] %s era caduto fuori dal mondo: rimesso nel piano a (%.0f, %.0f)"), *(BossName.IsEmpty() ? Def.Name : BossName), L.X, L.Y); return; }

@@ -198,7 +198,7 @@ void AGolaGameMode::CoppiaTick(float Dt, AGolaCharacter* P) {
 		if (ActiveBoss != Viva) { ActiveBoss = Viva; BossBarName = Viva->BossName; }
 		Msg(bE ? TEXT("Erebo s'inginocchia accanto a lei. Non urla. Il buio intorno diventa così fitto che senti la sua mano stringerti il cuore. «Tu mi hai tolto la Notte.»")
 			: TEXT("Nyx tiene la testa di Erebo in grembo e canta una ninna nanna senza parole. Poi alza gli occhi su di te, e non sono più occhi. «Ora tocca a te, Portatore.»")); }
-	if (bCoppiaLutto && !bE && !bN && !Flags.Contains(TEXT("coppia_morta"))) {   // morti tutti e due: la Gola torna a vedere
+	if ((bCoppiaLutto || (E && N)) && !bE && !bN && !Flags.Contains(TEXT("coppia_morta"))) {   // morti tutti e due: la Gola torna a vedere
 		Flags.Add(TEXT("coppia_morta")); GolaMoodRefresh();
 		Msg(TEXT("Il buio si strappa come un velo. Per la prima volta la Gola è piena di luce, fino in fondo. E in fondo, da qualche parte, ride un bambino."));
 	}

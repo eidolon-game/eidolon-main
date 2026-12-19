@@ -47,7 +47,29 @@ void AGolaGameMode::EnterFinale() {
 	// il fondo: un cerchio di sale bianco, e al centro la culla
 	Add(Prop(CylMesh, GOF + FVector(0, 0, -50), FVector(60.f, 60.f, 1.f), FLinearColor(0.85f, 0.83f, 0.78f)));
 	for (int32 k = 0; k < 28; k++) { const float A = k / 28.f * 2.f * PI; Add(Prop(CubeMesh, GOF + FVector(FMath::Cos(A) * 2900.f, FMath::Sin(A) * 2900.f, 400), FVector(6.5f, 1.f, 9.f), FLinearColor(0.7f, 0.68f, 0.62f)))->SetActorRotation(FRotator(0, FMath::RadiansToDegrees(A) + 90.f, 0)); }
-	Add(Prop(CubeMesh, GOF + FVector(0, 600, 30), FVector(0.9f, 0.6f, 0.5f), FLinearColor(0.42f, 0.28f, 0.16f)));   // la culla vuota
+	// Il volume di collisione resta semplice anche con il modello dettagliato.
+    extern UStaticMesh* GolaNuovoModello(const TCHAR*, const TCHAR*);
+    const FVector MzBaseCulla = GOF + FVector(0, 600, 0);
+    AActor* MzBloccoCulla = Add(Prop(CubeMesh, MzBaseCulla + FVector(0,0,25), FVector(.9,.6,.5), FLinearColor(.42f,.28f,.16f)));
+    if (UStaticMesh* MzCulla = GolaNuovoModello(TEXT("Oggetti"), TEXT("CullaCenere")))
+    {
+        const FBox MzLimiti = MzCulla->GetBoundingBox();
+        const FVector MzMisure = MzLimiti.GetSize();
+        if (MzMisure.Z > 0.01 && MzMisure.X > 0.01 && MzMisure.Y > 0.01)
+        {
+            const double MzScala = 50.0 / MzMisure.Z;
+            const bool bMzRuota = MzMisure.Y > MzMisure.X;
+            const FRotator MzRotazione(0, bMzRuota ? 90 : 0, 0);
+            const FVector MzCentro(MzLimiti.GetCenter().X, MzLimiti.GetCenter().Y, MzLimiti.Min.Z);
+            const FVector MzOrigine = MzBaseCulla - MzRotazione.RotateVector(MzCentro * MzScala);
+            if (AActor* MzVista = Add(Prop(MzCulla, MzOrigine, FVector(MzScala), FLinearColor(1,1,1,0), false)))
+            {
+                MzVista->SetActorRotation(MzRotazione);
+                if (MzBloccoCulla) MzBloccoCulla->SetActorHiddenInGame(true);
+                UE_LOG(LogTemp, Log, TEXT("[FINALE] CullaCenere altezza=50 cm"));
+            }
+        }
+    }
 	if (APointLight* L = GetWorld()->SpawnActor<APointLight>(GOF + FVector(0, 0, 900), FRotator::ZeroRotator)) { L->PointLightComponent->SetIntensity(9000.f); L->PointLightComponent->SetAttenuationRadius(5000.f); L->PointLightComponent->SetLightColor(FLinearColor(1.f, 0.85f, 0.75f)); Add(L); }
 	bFinMira = !Flags.Contains(TEXT("mira_morta"));   // Mira è qui: Abel l'ha portata giù con sé
 	if (bFinMira) FinMiraA = Add(Prop(CylMesh, GOF + FVector(300, 450, 30), FVector(0.5f, 1.6f, 0.4f), FLinearColor(0.55f, 0.3f, 0.3f), false));   // Mira a terra
@@ -109,8 +131,8 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 			FinFase = 3; FinT = 0.f; FinPasso = 0; QteOk = 0;
 			for (FGolaCrowdAgent& Ag : Crowd) Ag.bDead = true;
 			ShowArea(TEXT("IL GIGANTE DELLA GOLA"), TEXT("Abel lo tira fuori dal pozzo"));
-			Msg(TEXT("Il silenzio dura un respiro. Poi la terra trema fino alle mura. Oltre la porta nord, dalla voragine della Gola, sale una testa grande come il castello. Il gigante si aggrappa all'orlo, allunga un braccio sopra le mura e appoggia la mano sulle case, che si piegano come grano. Sulla sua spalla c'è Abel."));
-			// il gigante: alto circa 120 m, esce a busto dalla voragine oltre le mura a nord e allunga un braccio fin sopra la città
+			Msg(TEXT("Il silenzio dura un respiro. Poi la terra trema fino alle mura. Nel cuore di Soglia, dalla Gola emerge una testa grande come il castello. Il gigante si aggrappa all'orlo, allunga un braccio e appoggia la mano sulle case, che si piegano come grano. Sulla sua spalla c'è Abel."));
+			// Il gigante emerge dalla voragine al centro di Soglia.
 			const FVector Gb = GolaVoragine + FVector(0, 0, -15000);
 			FinGigante.Empty(); FinGiganteOff.Empty();
 			auto Pezzo = [&](UStaticMesh* M, const FVector& Off, const FVector& S, FLinearColor C, const FRotator& Rr) { if (AActor* X = Prop(M, Gb + Off, S, C, false)) { X->SetActorRotation(Rr); FinGigante.Add(X); FinGiganteOff.Add(Off); } };
