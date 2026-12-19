@@ -112,6 +112,7 @@ void AGolaCharacter::BeginPlay() {
 	if (FParse::Param(FCommandLine::Get(), TEXT("collaudo"))) { FGolaCreator::Randomize(Look); ApplyLook(); StartPlay(); StartSelfTest(); }
 	else if (FParse::Param(FCommandLine::Get(), TEXT("foto"))) { StartPhotoTour(); }
 	else if (FParse::Param(FCommandLine::Get(), TEXT("partita")) || FParse::Param(FCommandLine::Get(), TEXT("camminata"))) { FGolaCreator::Randomize(Look); ApplyLook(); StartPlay(); PartitaT = 0.f; }
+	else if (FParse::Param(FCommandLine::Get(), TEXT("atelier"))) OpenCreator(false);
 	else if (FParse::Param(FCommandLine::Get(), TEXT("salta"))) StartPlay();
 	else EnterMenuCamera(0);
 }
@@ -125,13 +126,17 @@ static void GolaInputMode(APlayerController* PC, bool bMenu) {
 }
 void AGolaCharacter::EnterMenuCamera(int32 State) {
 	UIState = State; bCreatorOpen = (State == 2);
+	// Posa della scheda originale di Grafica. Al rientro riprendono le animazioni.
+	if (GetMesh()) GetMesh()->SetForceRefPose(bCreatorOpen);
+	if (WeaponMesh) WeaponMesh->SetHiddenInGame(bCreatorOpen || bBodyHidden);
+	if (ShieldMesh) ShieldMesh->SetHiddenInGame(bCreatorOpen || bBodyHidden);
 	APlayerController* PC = Cast<APlayerController>(GetController());
 	GolaInputMode(PC, State != 3);
 	if (State == 3) { Boom->TargetArmLength = bMounted ? 620.f : 420.f; Boom->SocketOffset = FVector(0, 60, 70); Boom->bEnableCameraLag = true; Boom->bDoCollisionTest = true; return; }
 	Boom->bEnableCameraLag = false;
 	if (State == 2) {   // ritratto: la camera davanti al personaggio, lui a destra dello schermo (il pannello è a sinistra)
-		Boom->TargetArmLength = 300.f; Boom->SocketOffset = FVector(0, -95, 10); Boom->bDoCollisionTest = false;
-		if (PC) PC->SetControlRotation(FRotator(-6.f, GetActorRotation().Yaw + 180.f, 0));
+		Boom->TargetArmLength = 228.f; Boom->SocketOffset = FVector(0, -92, 0); Boom->bDoCollisionTest = false;
+		if (PC) PC->SetControlRotation(FRotator(-2.f, GetActorRotation().Yaw + 180.f, 0));
 	} else {            // titolo: veduta larga della piazza che gira piano
 		Boom->TargetArmLength = 3400.f; Boom->SocketOffset = FVector(0, 0, 600); Boom->bDoCollisionTest = false;   // alto sopra i tetti, guarda verso la Gola (nord)
 		if (PC) PC->SetControlRotation(FRotator(-20.f, 90.f, 0));
@@ -140,7 +145,7 @@ void AGolaCharacter::EnterMenuCamera(int32 State) {
 // nasconde/mostra il corpo senza toccare la visibilità "logica" dei pezzi (lo scudo resta solo allo Scudiero, i capelli solo se ci sono)
 void AGolaCharacter::SetBodyHidden(bool bHide) {
 	bBodyHidden = bHide;
-	for (USceneComponent* C : TArray<USceneComponent*>{ GetMesh(), GearMesh, HairMesh, BeardMesh, HornMesh, WeaponMesh, ShieldMesh }) if (UPrimitiveComponent* Pc = Cast<UPrimitiveComponent>(C)) Pc->SetHiddenInGame(bHide);
+	for (USceneComponent* C : TArray<USceneComponent*>{ GetMesh(), GearMesh, HairMesh, BeardMesh, HornMesh, WeaponMesh, ShieldMesh }) if (UPrimitiveComponent* Pc = Cast<UPrimitiveComponent>(C)) Pc->SetHiddenInGame(bHide || (bCreatorOpen && (Pc == WeaponMesh || Pc == ShieldMesh)));
 	{ extern void GolaPgPezziDi(AGolaCharacter*, TArray<USkeletalMeshComponent*>&); TArray<USkeletalMeshComponent*> Pz; GolaPgPezziDi(this, Pz); for (USkeletalMeshComponent* K : Pz) K->SetHiddenInGame(bHide); }
 	for (UStaticMeshComponent* Pc : IrisParts) if (Pc) Pc->SetHiddenInGame(bHide);
 }
@@ -156,11 +161,11 @@ void AGolaCharacter::EnterCreatorStage(bool bEnter) {
 			auto Col = [&](AStaticMeshActor* A, FLinearColor C) { if (A && MB) { UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(MB, A); D->SetVectorParameterValue("Color", C); A->GetStaticMeshComponent()->SetMaterial(0, D); } };   // senza materiale si vedeva la scacchiera grigia di Unreal
 			Col(Mk(Cube, Stage + FVector(0, 0, -50), FVector(30, 30, 1)), FLinearColor(0.06f, 0.05f, 0.05f));                 // pavimento scuro
 			Col(Mk(Cyl, Stage + FVector(0, 0, -2), FVector(2.6f, 2.6f, 0.05f)), FLinearColor(0.07f, 0.062f, 0.058f));         // pedana di pietra scura (20 nov: niente più disco rosa)
-			Col(Mk(Cube, Stage + FVector(-700, 0, 400), FVector(1, 30, 10)), FLinearColor(0.04f, 0.035f, 0.045f));            // fondale dietro
-			auto Lt = [&](FVector L, float I, FLinearColor C) { APointLight* PL = GetWorld()->SpawnActor<APointLight>(L, FRotator::ZeroRotator); PL->PointLightComponent->SetIntensity(I); PL->PointLightComponent->SetLightColor(C); PL->PointLightComponent->SetAttenuationRadius(1500.f); StageActors.Add(PL); };
-			Lt(Stage + FVector(350, -250, 260), 700.f, FLinearColor(1.f, 0.88f, 0.76f));   // luce principale calda
-			Lt(Stage + FVector(250, 350, 160), 260.f, FLinearColor(0.6f, 0.7f, 1.f));      // riempimento freddo, più tenue
-			Lt(Stage + FVector(-300, 0, 300), 1100.f, FLinearColor(1.f, 0.6f, 0.36f));     // controluce di brace: stacca la sagoma dal fondo
+			Col(Mk(Cube, Stage + FVector(-230, 0, 400), FVector(1, 30, 10)), FLinearColor(0.04f, 0.035f, 0.045f));            // fondale dietro
+			auto Lt = [&](FVector L, float I, FLinearColor C) { APointLight* PL = GetWorld()->SpawnActor<APointLight>(L, FRotator::ZeroRotator); PL->PointLightComponent->SetCastShadows(false); PL->PointLightComponent->SetIntensityUnits(ELightUnits::Candelas); PL->PointLightComponent->SetIntensity(I); PL->PointLightComponent->SetLightColor(C); PL->PointLightComponent->SetAttenuationRadius(1500.f); StageActors.Add(PL); };
+			Lt(Stage + FVector(185, -115, 230), 235.f, FLinearColor(1.f, 0.88f, 0.76f));   // luce principale calda
+			Lt(Stage + FVector(145, 145, 145), 115.f, FLinearColor(0.6f, 0.7f, 1.f));      // riempimento freddo, più tenue
+			Lt(Stage + FVector(-120, 0, 220), 125.f, FLinearColor(1.f, 0.6f, 0.36f));     // controluce di brace: stacca la sagoma dal fondo
 		}
 		{ /* a ogni ingresso (e a ogni cambio d'aspetto) ricontrolla i colori della pedana: nelle foto dopo la prima tornava la scacchiera grigia */
 		  UMaterialInterface* MB2 = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/M_Gola.M_Gola"), nullptr, LOAD_NoWarn | LOAD_Quiet);
@@ -1057,7 +1062,12 @@ static void GolaCameraOcclusione(AGolaCharacter* P) {
 	for (auto It = GolaOcclNascosti.CreateIterator(); It; ++It) { UPrimitiveComponent* C = It->Get(); if (!C) { It.RemoveCurrent(); continue; } if (!Ora.Contains(C)) { C->SetVisibility(true); It.RemoveCurrent(); } }
 	for (UPrimitiveComponent* C : Ora) if (C->IsVisible() && !GolaOcclNascosti.Contains(C)) { C->SetVisibility(false); GolaOcclNascosti.Add(C); }
 }
-void AGolaCharacter::Tick(float Dt) { GOLA_PROF("Personaggio"); GolaCameraOcclusione(this); GolaArmaVfxTick(this, Dt); { extern void GolaArenaTick(AGolaCharacter*, float); GolaArenaTick(this, Dt); extern void GolaMusicaTick(AGolaCharacter*, float); GolaMusicaTick(this, Dt); extern void GolaMagiaTick(AGolaCharacter*, float); GolaMagiaTick(this, Dt); }   /* (27 nov) arena dei padroni (GolaArena.cpp) */ { extern void GolaOsservatoreTick(UWorld*, APlayerController*, float); static float MzOssT = 0.f; MzOssT += Dt; GolaOsservatoreTick(GetWorld(), Cast<APlayerController>(GetController()), MzOssT); }   /* (20 nov) scatti e popping: Saved/osservatore.txt */
+void AGolaCharacter::Tick(float Dt) {
+#if !UE_BUILD_SHIPPING
+	static const bool bProvaAtelier = FParse::Param(FCommandLine::Get(), TEXT("provaatelier"));
+	if (bProvaAtelier) { extern void GolaProvaAtelier(AGolaCharacter*, float); GolaProvaAtelier(this, Dt); }
+#endif
+	 GOLA_PROF("Personaggio"); GolaCameraOcclusione(this); GolaArmaVfxTick(this, Dt); { extern void GolaArenaTick(AGolaCharacter*, float); GolaArenaTick(this, Dt); extern void GolaMusicaTick(AGolaCharacter*, float); GolaMusicaTick(this, Dt); extern void GolaMagiaTick(AGolaCharacter*, float); GolaMagiaTick(this, Dt); }   /* (27 nov) arena dei padroni (GolaArena.cpp) */ { extern void GolaOsservatoreTick(UWorld*, APlayerController*, float); static float MzOssT = 0.f; MzOssT += Dt; GolaOsservatoreTick(GetWorld(), Cast<APlayerController>(GetController()), MzOssT); }   /* (20 nov) scatti e popping: Saved/osservatore.txt */
 	Super::Tick(Dt);
 	UpdatePlayerAnim(Dt); AuraTick(Dt); AdeguaStileAllArma(); StatiTick(Dt); GolaEbbrezzaTick(this);
 	GolaFameTick(this, Dt);   /* (19 nov) la Fame si spegne se non attacchi */
@@ -1108,7 +1118,7 @@ void AGolaCharacter::Tick(float Dt) { GOLA_PROF("Personaggio"); GolaCameraOcclus
 	  static const bool bReg = FParse::Param(FCommandLine::Get(), TEXT("registra")); static float RegT = 0.f; static int32 RegN = 0;
 	  if (bReg && UIState == 3 && RegN < 1500) { RegT -= Dt; if (RegT <= 0.f) { RegT = 2.f; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Registrazioni") / FString::Printf(TEXT("gioco_%04d.png"), RegN++), true, false); } } }
 	// la camera non deve mai finire dentro il corpo: se si avvicina troppo (muro alle spalle) il corpo sparisce invece di riempire lo schermo
-	if (!bFirstPerson && Cam) { const bool bTooClose = FVector::Dist(Cam->GetComponentLocation(), GetActorLocation() + FVector(0, 0, 50)) < 75.f; if (bTooClose != bBodyHidden) SetBodyHidden(bTooClose); }
+	if (!bFirstPerson && Cam) { const bool bTooClose = !bCreatorOpen && FVector::Dist(Cam->GetComponentLocation(), GetActorLocation() + FVector(0, 0, 50)) < 75.f; if (bTooClose != bBodyHidden) SetBodyHidden(bTooClose); }
 	{ const float Spd = GetVelocity().Size2D(); if (Spd > 60.f && GetCharacterMovement()->IsMovingOnGround()) { StepT -= Dt; if (StepT <= 0.f) { StepT = bMounted ? 0.24f : FMath::Clamp(180.f / Spd, 0.28f, 0.6f); GolaSfx(this, TEXT("Passo"), GetActorLocation() - FVector(0, 0, 80), bMounted ? 0.5f : 0.3f, bMounted ? 0.7f : 1.f, 0.15f); } } else StepT = 0.f; }
 	AttackCd = FMath::Max(0.f, AttackCd - Dt); IFrames = FMath::Max(0.f, IFrames - Dt);
 	{ const float CdMul = HasPerk("abbraccio_grigio") ? 1.33f : 1.f; DonoCd1 = FMath::Max(0.f, DonoCd1 - Dt * CdMul); DonoCd2 = FMath::Max(0.f, DonoCd2 - Dt * CdMul); DonoCd3 = FMath::Max(0.f, DonoCd3 - Dt * CdMul); }
@@ -1239,8 +1249,9 @@ void AGolaCharacter::ApplyLook() {
 	const float H = Look.HeightCm() / 180.f; const float Wd = FGolaAppearance::Mid(Look.Corporatura) * (0.8f + Look.Muscoli * 0.3f) * (0.9f + Look.Grasso * 0.3f);
 	GetMesh()->SetRelativeScale3D(FVector(Wd, Wd, H)); GetCapsuleComponent()->SetCapsuleHalfHeight(92.f * H);
 	if (USkeletalMeshComponent* M = GetMesh()) for (int32 i = 0; i < M->GetNumBones(); i++) { const FName B = M->GetBoneName(i); const FVector S = Look.BoneScale(B); if (!S.Equals(FVector(1.f))) { /* applicato dal PoseableMesh/AnimBP quando disponibile */ } }
-	if (bGolaBody) { GetMesh()->SetRelativeScale3D(FVector(H * GolaUnitaCorpo(GetMesh()))); if (!bMounted) GetMesh()->SetRelativeLocation(FVector(0, 0, -92.f * H)); ApplyMorphs(); ApplyHeadParts();   // i piedi restano a terra anche per nani e giganti
+	if (bGolaBody) { GetMesh()->SetRelativeScale3D(FVector(H * GolaUnitaCorpo(GetMesh()))); if (!bMounted) GetMesh()->SetRelativeLocation(FVector(0, 0, -92.f * H)); ApplyHeadParts();   // i piedi restano a terra anche per nani e giganti
 		{ extern bool GolaPgAttivo(); extern void GolaPgVesti(AGolaCharacter*); if (GolaPgAttivo()) { GolaPgVesti(this); ApplyMorphs(); VoltoKarma = -999.f; return; } }   /* (24 nov) protagonista nuovo: pelli, capelli e vestiti fotografici */
+		ApplyMorphs();
 		// colore della pelle e dei capelli dal creatore (i materiali di Blender erano grigi)
 		if (AGolaGameMode* GMc = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GMc->BaseMat) {
 			USkeletalMeshComponent* M = GetMesh(); const TArray<FName> Sl = M->GetMaterialSlotNames();

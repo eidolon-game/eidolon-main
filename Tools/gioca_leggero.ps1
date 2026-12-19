@@ -1,5 +1,6 @@
 # Profilo con audio e controlli normali. L'avvio e' interattivo.
-param([switch]$Diretto)
+param([switch]$Diretto, [switch]$Atelier)
+if ($Diretto -and $Atelier) { throw 'Scegliere una sola destinazione' }
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 $exe='D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe'
@@ -14,6 +15,10 @@ $a=@(('"{0}\LaGola.uproject"' -f $root),'/Game/LaGola/Maps/Gola','-game','-windo
     '-ResX=1280','-ResY=720','-dx12','-unattended','-nosplash')
 # -novideo usa il salvataggio LaGola_collaudo e lascia intatto LaGola_0.
 if ($Diretto) { $a+=@('-salta','-novideo') }
+if ($Atelier) {
+    if (!(Test-Path -LiteralPath "$root\Content\LaGola\Protagonista\SK_PG_Corpo.uasset")) { throw 'Ripristinare Il Portatore' }
+    $a+=@('-atelier','-novideo')
+}
 $a+=Get-GolaArgomentiRidotti
 $a+=('-ExecCmds="{0}"' -f (Get-GolaComandiRidotti))
 Start-Process -FilePath $exe -ArgumentList $a -WorkingDirectory $root

@@ -6,6 +6,7 @@
 #include "GolaCharacter.h"
 #include "GolaBodyScale.h"
 #include "GolaAppearance.h"
+#include "GolaAtelier.h"
 #include "GolaGameMode.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -191,8 +192,20 @@ static float Sgn(float V, float K = 2.f) { return (V - 0.5f) * K; }
 
 void AGolaCharacter::ApplyMorphs() {
 	USkeletalMeshComponent* M = GetMesh(); if (!M || !bGolaBody) return; if (GolaMHAttivo) return;
-	M->ClearMorphTargets(); USkeletalMeshComponent* G = (GearMesh && GearMesh->GetSkinnedAsset()) ? GearMesh : nullptr; if (G) G->ClearMorphTargets();
-	TArray<USkeletalMeshComponent*> MzPz; if (GolaPgAttivo()) GolaPgPezziDi(this, MzPz); for (USkeletalMeshComponent* Pz : MzPz) Pz->ClearMorphTargets();
+	USkeletalMeshComponent* G = (GearMesh && GearMesh->GetSkinnedAsset()) ? GearMesh : nullptr;
+	TArray<USkeletalMeshComponent*> MzPz;
+	if (GolaPgAttivo()) GolaPgPezziDi(this, MzPz);
+	if (GolaPgAttivo() && GolaAtelier::Attivo(Look))
+	{
+		const auto PesiAtelier = GolaAtelier::Pesi(Look);
+		GolaAtelier::Applica(M, PesiAtelier);
+		if (G) GolaAtelier::Applica(G, PesiAtelier);
+		for (USkeletalMeshComponent* Parte : MzPz) GolaAtelier::Applica(Parte, PesiAtelier);
+		return;
+	}
+	M->ClearMorphTargets();
+	if (G) G->ClearMorphTargets();
+	for (USkeletalMeshComponent* Pz : MzPz) Pz->ClearMorphTargets();
 	auto Set = [M, G, &MzPz](const TCHAR* N, float W) { if (FMath::Abs(W) > 0.001f) { M->SetMorphTarget(FName(N), W); if (G) G->SetMorphTarget(FName(N), W); for (USkeletalMeshComponent* Pz : MzPz) Pz->SetMorphTarget(FName(N), W); } };   // i vestiti hanno le stesse morph del corpo
 	auto Pair = [&Set](const TCHAR* Up, const TCHAR* Down, float V, float K = 2.f) { const float W = Sgn(V, K); if (W >= 0.f) Set(Up, W); else Set(Down, -W); };
 	const FGolaAppearance& L = Look;
@@ -227,6 +240,13 @@ void AGolaCharacter::ApplyMorphs() {
 }
 
 void AGolaCharacter::ApplyHeadParts() {
+	if (GolaPgAttivo() && GolaAtelier::Attivo(Look))
+	{
+		for (UStaticMeshComponent* Vecchio : { HairMesh, BeardMesh, HornMesh })
+			if (Vecchio) Vecchio->SetVisibility(false);
+		for (UStaticMeshComponent* Iride : IrisParts) if (Iride) Iride->SetVisibility(false);
+		return;
+	}
 	if (GolaMHAttivo) return;
 	USkeletalMeshComponent* M = GetMesh(); if (!M || !M->GetSkinnedAsset()) return;
 	// i pezzi di Blender hanno l'origine sull'osso della testa ma sono orientati come il modello: annulla la rotazione di riposo dell'osso

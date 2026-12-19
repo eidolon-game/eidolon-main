@@ -18,6 +18,10 @@ Aprire soltanto `LaGola.uproject`. Entrambi i moduli sono compilati da `LaGolaEd
 
 Le 1.641 destinazioni sono contate una volta ciascuna. Le versioni storiche dello stesso percorso si consultano per SHA. I nuovi strumenti e i registri creati durante l'unione si aggiungono al conteggio.
 
+## Il Portatore
+
+Per il creatore del personaggio, lo stile Cenere e lo scambio dei lotti grafici con Simo consultare la [guida grafica](docs/migration/portatore.md). I sorgenti grafici privati sono necessari anche per ricostruire il creatore.
+
 ## Preparazione locale
 
 Servono Visual Studio con C++ e Windows SDK, Python 3 e Unreal Engine in `D:\UE_5.9`. Il clone pubblico da solo non contiene i binari artistici privati. Su D usare una copia pulita, separata dal deposito autorizzato. Il comando seguente legge quattro indici con impronte note. Controlla tutte le sorgenti e i conflitti prima di iniziare. Su un conflitto fermarsi e conservare la copia precedente. Un'interruzione durante la scrittura può lasciare file parziali.

@@ -17,6 +17,7 @@
 #include "GolaFamiliar.h"
 #include "GolaFoe.h"
 #include "GolaAppearance.h"
+#include "GolaAtelier.h"
 #include "EngineUtils.h"
 #include "Engine/Canvas.h"
 #include "Engine/Font.h"
@@ -219,159 +220,259 @@ void AGolaHUD::DrawIntro(float W, float H) {
 }
 
 // ---------------------------------------------------------------- CREATORE
-namespace {
-	struct FCRow { FString Field; FString Label; };
-	const TCHAR* Human(const FString& F) {
-		static TMap<FString, FString> M;
-		if (M.Num() == 0) {
-			const TCHAR* L[][2] = { {TEXT("Altezza"),TEXT("Altezza")},{TEXT("Corporatura"),TEXT("Corporatura")},{TEXT("Muscoli"),TEXT("Muscoli")},{TEXT("Grasso"),TEXT("Peso")},{TEXT("Spalle"),TEXT("Spalle")},{TEXT("Torace"),TEXT("Torace")},{TEXT("Seno"),TEXT("Seno")},{TEXT("Vita"),TEXT("Vita")},{TEXT("Fianchi"),TEXT("Fianchi")},{TEXT("Glutei"),TEXT("Glutei")},{TEXT("Braccia"),TEXT("Braccia")},{TEXT("Mani"),TEXT("Mani")},{TEXT("Gambe"),TEXT("Gambe")},{TEXT("Cosce"),TEXT("Cosce")},{TEXT("Polpacci"),TEXT("Polpacci")},{TEXT("Piedi"),TEXT("Piedi")},{TEXT("Collo"),TEXT("Collo")},{TEXT("Testa"),TEXT("Testa")},{TEXT("ColoreOcchi"),TEXT("Colore dell'iride")},{TEXT("ColorePelle"),TEXT("Colore della pelle")},{TEXT("ColoreCapelli"),TEXT("Colore dei capelli")},
-				{TEXT("VoltoBase"),TEXT("Volto di base")},{TEXT("Mascella"),TEXT("Mascella")},{TEXT("Zigomi"),TEXT("Zigomi")},{TEXT("Mento"),TEXT("Mento")},{TEXT("Naso"),TEXT("Naso: lunghezza")},{TEXT("NasoLargo"),TEXT("Naso: larghezza")},{TEXT("Occhi"),TEXT("Occhi: grandezza")},{TEXT("OcchiDist"),TEXT("Occhi: distanza")},{TEXT("Bocca"),TEXT("Bocca")},{TEXT("Labbra"),TEXT("Labbra")},{TEXT("Orecchie"),TEXT("Orecchie")},{TEXT("Fronte"),TEXT("Fronte")},{TEXT("Eta"),TEXT("Età")},
-				{TEXT("Capelli"),TEXT("Capelli")},{TEXT("Barba"),TEXT("Barba")},{TEXT("Sopracciglia"),TEXT("Sopracciglia")},{TEXT("Cicatrici"),TEXT("Cicatrici")},{TEXT("Tatuaggi"),TEXT("Tatuaggi")},{TEXT("Trucco"),TEXT("Trucco")},{TEXT("Piercing"),TEXT("Piercing")},{TEXT("TrattoSpecie"),TEXT("Tratto della specie")},{TEXT("Corna"),TEXT("Corna")},{TEXT("CornaLung"),TEXT("Corna: lunghezza")},{TEXT("CornaCurva"),TEXT("Corna: curva")},
-				{TEXT("Specie"),TEXT("Specie")},{TEXT("Sesso"),TEXT("Corpo")},{TEXT("Voce"),TEXT("Voce")},{TEXT("Genitali"),TEXT("Genitali")},{TEXT("Classe"),TEXT("Classe")},{TEXT("__inizia"),TEXT("")} };
-			for (auto& E : L) M.Add(E[0], E[1]);
-			for (const FString& Tn : FGolaCreator::Fields()) if (!M.Contains(Tn)) M.Add(Tn, Tn == TEXT("TipoPelle") ? FString(TEXT("Pelle: tipo")) : Tn == TEXT("MostraElmo") ? FString(TEXT("Elmo in vista")) : Tn.Replace(TEXT("_"), TEXT(": ")).ToLower());
-		}
-		const FString* R = M.Find(F); return R ? **R : *F;
-	}
-	int32 IntMax(const FString& F) {
-		if (F == "VoltoBase") return 9; if (F == "TipoPelle") return 8; if (F == "MostraElmo") return 1; if (F == "Capelli") return 14; if (F == "Barba") return 4; if (F == "Sopracciglia") return 4; if (F == "Cicatrici" || F == "Tatuaggi") return 8;
-		if (F == "Trucco") return 6; if (F == "Piercing") return 5; if (F == "TrattoSpecie" || F == "Voce") return 3; if (F == "Genitali") return 2; if (F == "Sesso") return 1; if (F == "Corna") return 7; if (F.StartsWith(TEXT("Colore"))) return FGolaCreator::Palette(F).Num() - 1; return -1;
-	}
-	const TCHAR* ClassName(int32 C) { static const TCHAR* N[] = { TEXT("Spadaccino"), TEXT("Scudiero"), TEXT("Arciere"), TEXT("Pistolero") }; return N[FMath::Clamp(C, 0, 3)]; }
-	const TCHAR* ClassDesc(int32 C) { static const TCHAR* D[] = {
-		TEXT("Spada corta e riflessi. Para al momento giusto (attacca verso il nemico mentre colpisce) e contrattacca."),
-		TEXT("Spada e scudo. Tieni premuto per bloccare da davanti; alzato all'ultimo istante fa rimbalzare il nemico."),
-		TEXT("Arco: tieni premuto per caricare, rilascia per tirare. Capriola veloce per tenere le distanze."),
-		TEXT("Pistola runica a sei colpi, poi ricarica. Colpi forti da lontano, capriola per scappare.") }; return D[FMath::Clamp(C, 0, 3)]; }
-}
-void AGolaHUD::DrawCreator(float W, float H) {
-	const TArray<FString>& F = FGolaCreator::Fields();
-	static const TCHAR* TabN[] = { TEXT("IDENTITÀ"), TEXT("CORPO"), TEXT("VOLTO"), TEXT("STILE") };
-	// righe per scheda, nell'ordine dei campi del creatore
-	TArray<FString> Rows;
-	const int32 iVolto = F.IndexOfByKey(FString(TEXT("VoltoBase"))), iStile = F.IndexOfByKey(FString(TEXT("Capelli"))), iId = F.IndexOfByKey(FString(TEXT("Specie")));
-	switch (P->CreatorTab) {
-		case 0: for (int i = iId; i < F.Num(); i++) Rows.Add(F[i]); break;   // niente classe: si può usare ogni arma, lo stile lo decide l'arma in mano
-		case 1: for (int i = 0; i < iVolto; i++) { if (F[i] == TEXT("Seno") && P->Look.Sesso == EGolaSesso::Maschile) continue; Rows.Add(F[i]); } break;   // il seno solo nei corpi femminili e neutri
-		case 2: for (int i = iVolto; i < iStile; i++) Rows.Add(F[i]); break;
-		default: for (int i = iStile; i < iId; i++) Rows.Add(F[i]); break;
-	}
-	Rows.Add(TEXT("__inizia"));
-	int32& Row = P->CreatorRow; Row = FMath::Clamp(Row, 0, Rows.Num() - 1);
-	// --- input ---
-	auto ChangeTab = [&](int32 D) { P->CreatorTab = (P->CreatorTab + D + 4) % 4; P->CreatorRow = 0; };
-	if (JP({ EKeys::Q, EKeys::Gamepad_LeftShoulder, EKeys::PageUp })) ChangeTab(-1);
-	if (JP({ EKeys::E, EKeys::Tab, EKeys::Gamepad_RightShoulder, EKeys::PageDown })) ChangeTab(+1);
-	if (Down()) Row = (Row + 1) % Rows.Num(); if (Up()) Row = (Row - 1 + Rows.Num()) % Rows.Num();
-	auto Change = [&](const FString& Fd, int32 D) {
-		if (Fd == "__inizia") return;
-		if (Fd == "Classe") { P->SetClass((EGolaClass)(((int32)P->Cls + D + 4) % 4)); P->LastMsg.Empty(); return; }
-		if (Fd == "Specie") { static const int32 Pl[] = { 0, 1, 6, 2, 3, 5 }; int32 Cur = 0; for (int i = 0; i < 6; i++) if (Pl[i] == (int32)P->Look.Specie) Cur = i; FGolaCreator::Set(P->Look, Fd, (float)Pl[(Cur + D + 6) % 6]); P->ApplyLook(); return; }
-		const int32 Mx = IntMax(Fd);
-		if (Mx >= 0) { const int32 V = ((int32)FGolaCreator::Get(P->Look, Fd) + D + Mx + 1) % (Mx + 1); FGolaCreator::Set(P->Look, Fd, (float)V); }
-		else FGolaCreator::Set(P->Look, Fd, FGolaCreator::Get(P->Look, Fd) + D * 0.05f);
-		P->ApplyLook();
-	};
-	if (Left()) Change(Rows[Row], -1); if (Right()) Change(Rows[Row], +1);
-	if (PC->WasInputKeyJustPressed(EKeys::MouseScrollUp)) Change(Rows[Row], +1); if (PC->WasInputKeyJustPressed(EKeys::MouseScrollDown)) Change(Rows[Row], -1);
-	if (JP({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { FGolaCreator::Randomize(P->Look); P->ApplyLook(); }
-	// ruota il personaggio: levetta destra o tasti Z / C
-	{ const float Rx = PC->GetInputAnalogKeyState(EKeys::Gamepad_RightX) + (Held({ EKeys::C }) ? 1.f : 0.f) - (Held({ EKeys::Z }) ? 1.f : 0.f); if (FMath::Abs(Rx) > 0.2f) P->AddActorWorldRotation(FRotator(0, Rx * 120.f * RealDt, 0)); }
-	bool bStart = false;
-	if (Confirm()) { if (Rows[Row] == "__inizia") bStart = true; else Row = Rows.Num() - 1; }
-	if (Back()) { if (P->bCreatorFromMirror) { P->CloseCreator(true); return; } P->EnterCreatorStage(false); P->UIState = 0; P->EnterMenuCamera(0); FadeIn = 0.f; return; }
-	// --- camera (20 nov): corpo intero per IDENTITÀ e CORPO, primo piano sul volto per VOLTO e STILE, con passaggio morbido
-	if (P->Boom) { const bool bPvVolto = P->CreatorTab >= 2;
-		float PvZ = 10.f; if (bPvVolto && P->GetMesh() && P->GetMesh()->DoesSocketExist(TEXT("head"))) PvZ = P->GetMesh()->GetSocketLocation(TEXT("head")).Z - P->GetActorLocation().Z + 8.f;
-		P->Boom->TargetArmLength = FMath::FInterpTo(P->Boom->TargetArmLength, bPvVolto ? 112.f : 300.f, RealDt, 4.5f);
-		P->Boom->SocketOffset = FMath::VInterpTo(P->Boom->SocketOffset, bPvVolto ? FVector(0, -36, PvZ) : FVector(0, -95, 10), RealDt, 4.5f); }
-	// --- disegno (20 nov, alla Cyberpunk): pannello sfumato a sinistra, schede numerate, valori a scatti con le tacche, campioni di colore
-	const FLinearColor CrBrace(0.95f, 0.32f, 0.16f), CrLinea(0.62f, 0.5f, 0.32f, 0.35f);
-	const float PW = FMath::Min(W * 0.4f, 620 * S), Mg = 44 * S;
-	{ const int32 Nb = 64; const float Ext = PW * 1.08f; for (int32 b = 0; b < Nb; b++) { const float Fr = b / (float)Nb; const float A = Fr < 0.72f ? 0.9f : 0.9f * FMath::Square(1.f - (Fr - 0.72f) / 0.28f); const float X0 = FMath::FloorToFloat(Ext * b / Nb), X1 = FMath::FloorToFloat(Ext * (b + 1) / Nb); DrawRect(FLinearColor(0.008f, 0.007f, 0.009f, A), X0, 0, X1 - X0, H); } }   /* strisce intere senza sovrapposizioni: niente righe verticali */
-	auto Angoli = [&](float X, float Y, float Wd, float Ht, FLinearColor C, float L) { const float T = FMath::Max(1.f, 2 * S);
-		DrawRect(C, X, Y, L, T); DrawRect(C, X, Y, T, L); DrawRect(C, X + Wd - L, Y, L, T); DrawRect(C, X + Wd - T, Y, T, L);
-		DrawRect(C, X, Y + Ht - T, L, T); DrawRect(C, X, Y + Ht - L, T, L); DrawRect(C, X + Wd - L, Y + Ht - T, L, T); DrawRect(C, X + Wd - T, Y + Ht - L, T, L); };
-	DrawRect(CrBrace, Mg, 48 * S, 34 * S, 2 * S); Txt(P->bCreatorFromMirror ? TEXT("SPECCHIO") : TEXT("IL PORTATORE"), Mg + 42 * S, 40 * S, FS(), 0.85f, CrBrace, 0, false);
-	Txt(P->bCreatorFromMirror ? TEXT("Cambia il tuo aspetto") : TEXT("Chi scende nell'Abisso?"), Mg, 58 * S, FM(), 1.55f, FLinearColor::White);
-	// schede numerate
-	{ float TX = Mg; const float TY = 112 * S;
-	  for (int t = 0; t < 4; t++) { const bool bSel = t == P->CreatorTab; const FString Num = FString::Printf(TEXT("0%d"), t + 1); const float Wn = TxtW(Num, FS(), 0.7f), Wt = TxtW(TabN[t], FS(), 0.92f), Tw = Wn + Wt + 30 * S;
-		if (Click() && In(TX, TY - 4 * S, Tw, 32 * S)) { P->CreatorTab = t; P->CreatorRow = 0; }
-		Txt(Num, TX, TY + 2 * S, FS(), 0.7f, bSel ? CrBrace : CDim, 0, false); Txt(TabN[t], TX + Wn + 6 * S, TY, FS(), 0.92f, bSel ? FLinearColor::White : CDim);
-		if (bSel) DrawRect(CrBrace, TX, TY + 24 * S, Wn + Wt + 6 * S, 2 * S);
-		TX += Tw; }
-	  Txt(P->bPad ? TEXT("LB / RB") : TEXT("Q / E"), PW - 10 * S, TY + 2 * S, FS(), 0.72f, CDim, 2, false);
-	  DrawRect(CrLinea, Mg, TY + 34 * S, PW - Mg - 10 * S, 1); }
-	// righe, con lo scorrimento quando non entrano
-	const float Top = 162 * S, Bottom = H - 214 * S, RH = 40 * S; const int32 NRig = Rows.Num() - 1;   /* l'ultima riga è il bottone */
-	const int32 Vis = FMath::Max(1, FMath::FloorToInt((Bottom - Top) / RH)); const int32 Primo = FMath::Clamp(FMath::Min(Row, NRig - 1) - Vis / 2, 0, FMath::Max(0, NRig - Vis));
-	const float VX = Mg + (PW - Mg) * 0.42f, VW = PW - 10 * S - VX;
-	if (Primo > 0) Txt(TEXT("▲"), Mg + (PW - Mg) * 0.5f, Top - 16 * S, FS(), 0.7f, CDim, 1, false);
-	if (Primo + Vis < NRig) Txt(TEXT("▼"), Mg + (PW - Mg) * 0.5f, Top + Vis * RH - 4 * S, FS(), 0.7f, CDim, 1, false);
-	for (int i = 0; i < Rows.Num(); i++) {
-		const FString& Fd = Rows[i]; const bool bSel = i == Row;
-		if (Fd == "__inizia") {   // bottone grande in fondo
-			const float BY = H - 96 * S, BW = PW - Mg - 10 * S, BH = 46 * S;
-			if (bMouseMoved && In(Mg, BY, BW, BH)) Row = i;
-			DrawRect(bSel ? CrBrace : FLinearColor(0.95f, 0.32f, 0.16f, 0.1f), Mg, BY, BW, BH); Angoli(Mg - 4 * S, BY - 4 * S, BW + 8 * S, BH + 8 * S, bSel ? CrBrace : CrLinea, 12 * S);
-			Txt(P->bCreatorFromMirror ? TEXT("FATTO") : TEXT("INIZIA IL VIAGGIO"), Mg + BW * 0.5f, BY + 11 * S, FM(), 1.1f, bSel ? FLinearColor(0.06f, 0.03f, 0.02f) : FLinearColor::White, 1, false);
-			if (Click() && In(Mg, BY, BW, BH)) bStart = true;
-			continue; }
-		if (i < Primo || i >= Primo + Vis) continue;
-		const float Y = Top + (i - Primo) * RH;
-		if (bMouseMoved && In(Mg - 8 * S, Y, PW - Mg, RH - 4 * S)) Row = i;
-		if (bSel) { DrawRect(FLinearColor(0.95f, 0.32f, 0.16f, 0.13f), Mg - 8 * S, Y, PW - Mg, RH - 4 * S); DrawRect(CrBrace, Mg - 8 * S, Y, 3 * S, RH - 4 * S); }
-		Txt(FString(Human(Fd)).ToUpper(), Mg + 4 * S, Y + RH * 0.5f - 10 * S, FS(), 0.8f, bSel ? FLinearColor::White : CText, 0, false);
-		const float v = Fd == "Classe" ? 0.f : FGolaCreator::Get(P->Look, Fd); const int32 Mx = IntMax(Fd);
-		FString Val;
-		if (Fd == "Classe") Val = ClassName((int32)P->Cls);
-		else if (Fd == "Specie") Val = FGolaNpcDB::SpecieName((EGolaSpecie)(int32)v);
-		else if (Fd == "MostraElmo") Val = (int32)v == 0 ? TEXT("no") : TEXT("sì");
-		else if (Fd == "Sesso") Val = (int32)v == 0 ? TEXT("femminile") : TEXT("maschile");
-		else if (Fd == "Voce") { static const TCHAR* Vc[] = { TEXT("grave"), TEXT("media"), TEXT("chiara"), TEXT("acuta") }; Val = Vc[FMath::Clamp((int32)v, 0, 3)]; }
-		else if (Fd.StartsWith(TEXT("Colore"))) Val = TEXT("·");
-		else if (Mx >= 0) Val = (int32)v == 0 && (Fd == "Barba" || Fd == "Cicatrici" || Fd == "Tatuaggi" || Fd == "Trucco" || Fd == "Piercing" || Fd == "Corna") ? FString(TEXT("nessuno")) : FString::Printf(TEXT("%d / %d"), (int32)v + (Fd == "VoltoBase" || Fd == "Capelli" ? 1 : 0), Mx + (Fd == "VoltoBase" || Fd == "Capelli" ? 1 : 0));
-		if (Val.IsEmpty()) {   // cursore: filo sottile, rombo, numero
-			const float SY = Y + RH * 0.5f - 3 * S, SW = VW - 52 * S; const float Fv = FMath::Clamp(v, 0.f, 1.f);
-			DrawRect(FLinearColor(1, 1, 1, 0.16f), VX, SY, SW, 2 * S); DrawRect(bSel ? CrBrace : FLinearColor(0.75f, 0.68f, 0.58f), VX, SY, SW * Fv, 2 * S);
-			for (int32 Tk = 0; Tk <= 4; Tk++) DrawRect(FLinearColor(1, 1, 1, 0.22f), VX + SW * Tk / 4.f, SY - 3 * S, 1, 8 * S);
-			Circle(VX + SW * Fv, SY + 1 * S, (bSel ? 7.f : 5.f) * S, bSel ? FLinearColor::White : FLinearColor(0.85f, 0.8f, 0.72f), 4);
-			Txt(Fd == "Altezza" ? FString::Printf(TEXT("%.0f cm"), P->Look.HeightCm()) : FString::Printf(TEXT("%.0f"), v * 100.f), VX + VW, Y + RH * 0.5f - 10 * S, FS(), 0.85f, bSel ? FLinearColor::White : CDim, 2, false);
-			const bool bGiu = PC->IsInputKeyDown(EKeys::LeftMouseButton);
-			if (!bGiu) TrascinaFd.Empty();
-			else if (TrascinaFd.IsEmpty() && Click() && In(VX - 6 * S, Y, SW + 12 * S, RH)) TrascinaFd = Fd;
-			if (bGiu && TrascinaFd == Fd) { FGolaCreator::Set(P->Look, Fd, FMath::Clamp((Mouse.X - VX) / SW, 0.f, 1.f)); P->ApplyLook(); Row = i; }
-		} else {               // scelta a scatti: frecce, valore e tacche (o i campioni di colore)
-			{ const FLinearColor Fc = bSel ? CrBrace : CDim; const float Fy = Y + 13 * S, Fs = 5 * S; DrawLine(VX + Fs, Fy - Fs, VX, Fy, Fc, 2.f * S); DrawLine(VX, Fy, VX + Fs, Fy + Fs, Fc, 2.f * S); DrawLine(VX + VW - Fs, Fy - Fs, VX + VW, Fy, Fc, 2.f * S); DrawLine(VX + VW, Fy, VX + VW - Fs, Fy + Fs, Fc, 2.f * S); }   /* frecce disegnate: il font non ha i triangolini */
-			const int32 N = Mx >= 0 ? Mx + 1 : 0; const float PipW = VW - 40 * S, PipX = VX + 20 * S;
-			if (Fd.StartsWith(TEXT("Colore")) && N > 0) { const TArray<FLinearColor>& Pal = FGolaCreator::Palette(Fd); const float Cw = FMath::Min(20 * S, PipW / N);
-				for (int32 c = 0; c < N && c < Pal.Num(); c++) { const float Cx = PipX + (PipW - Cw * N) * 0.5f + c * Cw; const bool bC = c == (int32)v;
-					DrawRect(Pal[c], Cx + 1 * S, Y + 6 * S, Cw - 2 * S, bC ? RH - 14 * S : RH - 18 * S); if (bC) Angoli(Cx - 1 * S, Y + 4 * S, Cw + 2 * S, RH - 10 * S, FLinearColor::White, 4 * S);
-					if (Click() && In(Cx, Y, Cw, RH - 4 * S)) { FGolaCreator::Set(P->Look, Fd, (float)c); P->ApplyLook(); Row = i; } } }
-			else { Txt(Val, VX + VW * 0.5f, Y + 2 * S, FS(), 0.95f, bSel ? FLinearColor::White : CText, 1, false);
-				if (N > 1 && N <= 24) { const float Pw = PipW / N; const int32 Cur = FMath::Clamp((int32)v, 0, N - 1);
-					for (int32 c = 0; c < N; c++) DrawRect(c == Cur ? (bSel ? CrBrace : FLinearColor(0.85f, 0.78f, 0.66f)) : FLinearColor(1, 1, 1, 0.14f), PipX + c * Pw + 1 * S, Y + RH - 13 * S, Pw - 2 * S, c == Cur ? 4 * S : 2 * S); } }
-			if (Click() && In(VX - 6 * S, Y, 22 * S, RH)) { Row = i; Change(Fd, -1); }
-			if (Click() && In(VX + VW - 16 * S, Y, 22 * S, RH)) { Row = i; Change(Fd, +1); }
-		}
-	}
-	// descrizione
-	const float DY = H - 196 * S;
-	DrawRect(CrLinea, Mg, DY - 8 * S, PW - Mg - 10 * S, 1);
-	Wrap(P->Look.Describe(), Mg, DY, PW - Mg - 10 * S, FS(), 0.92f, CText, 18 * S);
-	Wrap(FString::Printf(TEXT("%s: %s"), ClassName((int32)P->Cls), ClassDesc((int32)P->Cls)), Mg, DY + 40 * S, PW - Mg - 10 * S, FS(), 0.84f, CDim, 16 * S);
-	// tasti come etichette, in basso a destra
-	{ struct FCrT { const TCHAR* Kb; const TCHAR* Pad; const TCHAR* Cosa; };
-	  const FCrT Tt[] = { { TEXT("↑ ↓"), TEXT("croce"), TEXT("Scegli") }, { TEXT("← →"), TEXT("croce"), TEXT("Cambia") }, { TEXT("R"), TEXT("Y"), TEXT("Casuale") }, { TEXT("Z / C"), TEXT("Lev. destra"), TEXT("Ruota") }, { TEXT("Invio"), TEXT("A"), P->bCreatorFromMirror ? TEXT("Fatto") : TEXT("Inizia") } };
-	  float X = W - 30 * S; const float Y = H - 40 * S;
-	  for (int32 k = UE_ARRAY_COUNT(Tt) - 1; k >= 0; k--) { const FCrT& T = Tt[k]; const FString Kk = P->bPad ? T.Pad : T.Kb; const float Kw = TxtW(Kk, FS(), 0.72f) + 12 * S, Cw = TxtW(T.Cosa, FS(), 0.78f);
-		X -= Cw; Txt(T.Cosa, X, Y + 1 * S, FS(), 0.78f, CText); X -= Kw + 6 * S;
-		DrawRect(FLinearColor(0.9f, 0.86f, 0.78f, 0.9f), X, Y, Kw, 20 * S); Txt(Kk, X + Kw * 0.5f, Y + 2 * S, FS(), 0.72f, FLinearColor(0.05f, 0.04f, 0.04f), 1, false); X -= 22 * S; } }
-	if (bStart) {
-		P->CloseCreator(true); GM->SaveGame(TEXT("nuovo portatore"));   /* (20 nov) prima il personaggio creato non si salvava finché non trovavi un falò */
-		if (!P->bCreatorFromMirror) { FadeIn = 0.f; P->PlayT = 0.f; TipsDone.Empty(); GM->ShowArea(TEXT("SOGLIA"), TEXT("la città sull'orlo dell'Abisso")); }
-	}
+void AGolaHUD::DrawCreator(float W, float H)
+{
+    using namespace GolaAtelier;
+    FGolaAppearance& Aspetto = P->Look;
+    if (!Attivo(Aspetto))
+    {
+        Inizia(Aspetto, P->bCreatorFromMirror);
+        P->ApplyLook();
+    }
+
+    // L'altezza minima lascia spazio ai comandi e al pulsante anche nella prova a 960 x 540.
+    TGuardValue<float> ScalaHUD(S, FMath::Min3(S, H / 700.f, W / 1050.f));
+    const float Margine = 26 * S, Larghezza = FMath::Min(504 * S, .44f * W);
+    const float Spazio = Larghezza - 2 * Margine, Fine = Larghezza - Margine;
+    const float TabY = 108 * S, TabW = Spazio / 6.f, Passo = 37 * S;
+    const float Fondo = H - 164 * S, PulsanteY = H - 94 * S;
+    const FLinearColor Oro(.92f,.65f,.34f), Avorio(.98f,.94f,.82f), Cenere(.60f,.64f,.62f);
+    const FLinearColor FondoScuro(.009f,.016f,.019f,.965f), RigaOro(.93f,.68f,.36f,.25f);
+    auto Scrivi = [&](const FString& Testo, float X, float Y, float MaxW, float Scala, FLinearColor Colore, int32 Allinea = 0)
+    {
+        const float Misura = TxtW(Testo, FS(), Scala);
+        Txt(Testo, X, Y, FS(), Scala * FMath::Min(1.f, MaxW / FMath::Max(1.f, Misura)), Colore, Allinea, false);
+    };
+
+    static const TCHAR* Titoli[] = { TEXT("Origine"), TEXT("Corpo"), TEXT("Volto"), TEXT("Tratti"), TEXT("Parti"), TEXT("Tinte") };
+    int32& Tab = P->CreatorTab;
+    int32& Riga = P->CreatorRow;
+    Tab = FMath::Clamp(Tab, 0, 5);
+    // L'inquadratura è una preferenza temporanea, non un tratto del salvataggio.
+    static TWeakObjectPtr<AGolaHUD> UltimoHUD;
+    static int32 Vista = INDEX_NONE;
+    if (UltimoHUD.Get() != this) { UltimoHUD = this; Vista = INDEX_NONE; }
+    auto Apri = [&](int32 Pagina)
+    {
+        Tab = (Pagina + 6) % 6;
+        Riga = 0;
+        TrascinaFd.Empty();
+        Vista = INDEX_NONE;
+    };
+    if (JP({ EKeys::Q, EKeys::Gamepad_LeftShoulder, EKeys::PageUp })) Apri(Tab - 1);
+    if (JP({ EKeys::E, EKeys::Tab, EKeys::Gamepad_RightShoulder, EKeys::PageDown })) Apri(Tab + 1);
+    if (Click() && In(Margine, TabY, Spazio, 34 * S))
+        Apri(FMath::Clamp(FMath::FloorToInt(float(Mouse.X - Margine) / TabW), 0, 5));
+
+    const TArray<FCampo>& Righe = Scheda(Tab);
+    const int32 Totale = Righe.Num();
+    const float Inizio = (Tab == 5 ? 196.f : 156.f) * S;
+    const int32 Visibili = FMath::Max(1, FMath::FloorToInt((Fondo - Inizio) / Passo));
+    Riga = FMath::Clamp(Riga, 0, Totale);
+    if (Down()) Riga = (Riga + 1) % (Totale + 1);
+    if (Up()) Riga = (Riga + Totale) % (Totale + 1);
+    if (PC->WasInputKeyJustPressed(EKeys::MouseScrollDown)) Riga = FMath::Min(Riga + 1, Totale);
+    if (PC->WasInputKeyJustPressed(EKeys::MouseScrollUp)) Riga = FMath::Max(0, Riga - 1);
+    if (!PC->IsInputKeyDown(EKeys::LeftMouseButton)) TrascinaFd.Empty();
+
+    auto Cambia = [&](const FCampo& Campo, int32 Direzione)
+    {
+        if (Campo.Nome == TEXT("Specie")) CambiaSpecie(Aspetto, Direzione);
+        else if (!Campo.Opzioni.IsEmpty())
+        {
+            const int32 N = Campo.Opzioni.Num();
+            Imposta(Aspetto, Campo.Nome, float((Indice(Aspetto, Campo.Nome) + Direzione + N) % N));
+        }
+        else
+        {
+            const bool bFine = Held({ EKeys::LeftShift, EKeys::Gamepad_LeftTrigger });
+            const float Scatto = Tab == 5 ? (bFine ? 1.f : 8.f) / 255.f : (bFine ? .01f : .05f);
+            Imposta(Aspetto, Campo.Nome, Valore(Aspetto, Campo.Nome) + Direzione * Scatto);
+        }
+        P->ApplyLook();
+    };
+    if (Riga < Totale && (Left() || Right())) Cambia(Righe[Riga], Left() ? -1 : 1);
+    if (JP({ EKeys::R, EKeys::Gamepad_FaceButton_Top })) { Casuale(Aspetto); P->ApplyLook(); }
+    if (JP({ EKeys::F, EKeys::Gamepad_FaceButton_Left }))
+    {
+        Profilo(Aspetto, Indice(Aspetto, TEXT("ProfiloAtelier")));
+        P->ApplyLook();
+    }
+    const float Rx = PC->GetInputAnalogKeyState(EKeys::Gamepad_RightX)
+        + (Held({ EKeys::C }) ? 1.f : 0.f) - (Held({ EKeys::Z }) ? 1.f : 0.f);
+    if (FMath::Abs(Rx) > .2f) P->AddActorWorldRotation(FRotator(0, Rx * 120.f * RealDt, 0));
+    const bool bVolto = Tab == 2 || Tab == 3 || (Tab == 4 && Riga >= 1 && Riga <= 8)
+        || (Tab == 5 && Riga < 9);
+    bool bVicino = Vista == INDEX_NONE ? bVolto : Vista == 1;
+    if (JP({ EKeys::V, EKeys::Gamepad_RightThumbstick }) || (Click() && In(W - 164*S, Margine, 138*S, 36*S)))
+    {
+        bVicino = !bVicino;
+        Vista = bVicino ? 1 : 0;
+    }
+    if (P->Boom)
+    {
+        float Quota = -3.f;
+        if (bVicino && P->GetMesh() && P->GetMesh()->DoesSocketExist(TEXT("head")))
+            Quota = float(P->GetMesh()->GetSocketLocation(TEXT("head")).Z - P->GetActorLocation().Z) + 8.f;
+        const float ScalaCorpo = Aspetto.HeightCm() / 175.f;
+        const bool bCorna = Aspetto.Corna > 0 && !Indice(Aspetto, TEXT("Cappuccio"));
+        const float Distanza = (bVicino ? (bCorna ? 96.f : 74.f) : (bCorna ? 258.f : 228.f)) * ScalaCorpo;
+        P->Boom->TargetArmLength = FMath::FInterpTo(P->Boom->TargetArmLength, Distanza, RealDt, 4.5f);
+        P->Boom->SocketOffset = FMath::VInterpTo(P->Boom->SocketOffset, FVector(0, -.406f * Distanza, Quota), RealDt, 4.5f);
+    }
+    bool bStart = Click() && In(Margine, PulsanteY, Spazio, 48 * S);
+    if (Confirm()) { if (Riga == Totale) bStart = true; else Riga = Totale; }
+    if (Back())
+    {
+        Vista = INDEX_NONE;
+        TrascinaFd.Empty();
+        if (P->bCreatorFromMirror) { P->CloseCreator(true); return; }
+        P->EnterCreatorStage(false);
+        P->UIState = 0;
+        P->EnterMenuCamera(0);
+        FadeIn = 0.f;
+        return;
+    }
+
+    DrawRect(FondoScuro, 0, 0, Larghezza, H);
+    DrawRect(RigaOro, Larghezza - 1, 0, 1, H);
+    const int32 Base = Indice(Aspetto, TEXT("ProfiloAtelier"));
+    const FString& Romano = Scheda(0)[1].Opzioni[Base];
+    DrawRect(Oro, Margine, 28*S, 22*S, 2*S);
+    Scrivi(P->bCreatorFromMirror ? TEXT("SPECCHIO") : TEXT("IL PORTATORE"), Margine + 32*S, 20*S, Spazio*.6f, .86f, Oro);
+    Scrivi(P->bPad ? TEXT("LB / RB   Schede") : TEXT("Q / E   Schede"), Fine, 20*S, Spazio*.37f, .82f, Cenere, 2);
+    Txt(FGolaNpcDB::SpecieName(Aspetto.Specie), Margine, 47*S, FM(), 1.65f, Avorio, 0, false);
+    Scrivi(FString::Printf(TEXT("Profilo %s   ·   %d cm"), *Romano, FMath::RoundToInt(Aspetto.HeightCm())),
+        Fine, 57*S, Spazio*.45f, 1.f, Avorio, 2);
+    for (int32 I = 0; I < 6; ++I)
+    {
+        const float X = Margine + I * TabW;
+        if (Tab == I) DrawRect(FLinearColor(.6f,.37f,.15f,.14f), X, TabY, TabW, 33*S);
+        Scrivi(Titoli[I], X + TabW*.5f, TabY + 6*S, TabW - 8*S, .93f, Tab == I ? Oro : Cenere, 1);
+        DrawRect(Tab == I ? Oro : RigaOro, X, TabY + 32*S, TabW, Tab == I ? 2*S : 1.f);
+    }
+    Box(W - 164*S, Margine, 138*S, 36*S, FondoScuro, RigaOro);
+    Scrivi(FString(P->bPad ? TEXT("RS   ") : TEXT("V   ")) + (bVicino ? TEXT("Figura") : TEXT("Volto")),
+        W - 95*S, Margine + 8*S, 128*S, .92f, Avorio, 1);
+
+    if (Tab == 5)
+    {
+        // Ogni campione porta ai tre canali sRGB corrispondenti.
+        for (int32 I = 0; I < 5; ++I)
+        {
+            const float X = Margine + I * Spazio / 5.f;
+            const FString Nome = Righe[3*I].Nome.LeftChop(2);
+            Box(X + 2*S, 153*S, Spazio / 5.f - 4*S, 27*S, Tinta(Aspetto, Nome), Riga / 3 == I ? Avorio : RigaOro);
+            if (Click() && In(X, 153*S, Spazio / 5.f, 27*S)) Riga = 3*I;
+        }
+    }
+
+    const int32 Prima = (FMath::Min(Riga, Totale - 1) / Visibili) * Visibili;
+    const int32 Ultima = FMath::Min(Prima + Visibili, Totale);
+    const float VX = Margine + .43f * Spazio, VW = Fine - VX;
+    for (int32 I = Prima; I < Ultima; ++I)
+    {
+        const FCampo& Campo = Righe[I];
+        const float Y = Inizio + (I - Prima) * Passo;
+        const bool bDentro = In(Margine, Y, Spazio, Passo);
+        if (bDentro && (bMouseMoved || Click()) && TrascinaFd.IsEmpty()) Riga = I;
+        const bool bSel = I == Riga;
+        if (bSel)
+        {
+            DrawRect(FLinearColor(.91f,.65f,.34f,.13f), Margine - 6*S, Y, Spazio + 12*S, Passo - 2*S);
+            DrawRect(Oro, Margine - 6*S, Y, 2*S, Passo - 2*S);
+        }
+        Scrivi(Campo.Etichetta, Margine + 4*S, Y + 8*S, VX - Margine - 13*S, .93f, bSel ? Avorio : Cenere);
+        const float V = Valore(Aspetto, Campo.Nome);
+        if (Campo.Nome == TEXT("ProfiloAtelier"))
+        {
+            const float Quinto = VW / 5.f;
+            for (int32 J = 0; J < 5; ++J)
+            {
+                const float X = VX + J * Quinto;
+                Box(X + S, Y + 2*S, Quinto - 3*S, Passo - 7*S, J == Base ? Oro : FondoScuro, RigaOro);
+                Scrivi(Campo.Opzioni[J], X + Quinto*.5f, Y + 7*S, Quinto - 4*S, .96f, J == Base ? FondoScuro : Avorio, 1);
+                if (Click() && In(X, Y, Quinto, Passo)) { Profilo(Aspetto, J); P->ApplyLook(); }
+            }
+        }
+        else if (!Campo.Opzioni.IsEmpty())
+        {
+            const int32 J = FMath::Clamp(FMath::RoundToInt(V), 0, Campo.Opzioni.Num() - 1);
+            const FString Scelta = Campo.Nome == TEXT("Specie") ? FGolaNpcDB::SpecieName(Aspetto.Specie) : Campo.Opzioni[J];
+            Scrivi(Scelta, VX + VW*.5f, Y + 8*S, VW - 44*S, .96f, bSel ? Oro : Avorio, 1);
+            for (int32 Verso : { -1, 1 })
+            {
+                const float X = Verso < 0 ? VX + 6*S : Fine - 6*S;
+                DrawLine(X, Y + 17*S, X - Verso * 5*S, Y + 12*S, Oro, 1.5f*S);
+                DrawLine(X, Y + 17*S, X - Verso * 5*S, Y + 22*S, Oro, 1.5f*S);
+            }
+            if (Click() && In(VX, Y, VW, Passo)) Cambia(Campo, Mouse.X < VX + VW*.5f ? -1 : 1);
+        }
+        else
+        {
+            const float Barra = VW - 68*S, Centro = Y + 17*S;
+            const float Quota = FMath::Clamp(V, 0.f, 1.f);
+            const FLinearColor Tono = Tab == 5 ? (I % 3 == 0 ? FLinearColor(.93f,.30f,.24f)
+                : I % 3 == 1 ? FLinearColor(.36f,.81f,.46f) : FLinearColor(.33f,.59f,.94f)) : Oro;
+            DrawRect(FLinearColor(1,1,1,.17f), VX, Centro - S, Barra, 2*S);
+            DrawRect(Tono, VX, Centro - S, Barra * Quota, 2*S);
+            DrawRect(Cenere, VX + Barra*.5f, Centro - 3*S, S, 6*S);
+            Circle(VX + Barra * Quota, Centro, (bSel ? 6.f : 4.f) * S, bSel ? Avorio : Tono, 4);
+            const FString Numero = Campo.Nome == TEXT("Altezza")
+                ? FString::Printf(TEXT("%d cm"), FMath::RoundToInt(Aspetto.HeightCm()))
+                : FString::FromInt(FMath::RoundToInt(Quota * (Tab == 5 ? 255.f : 100.f)));
+            Scrivi(Numero, Fine, Y + 8*S, 60*S, .9f, bSel ? Oro : Avorio, 2);
+            if (Click() && In(VX - 6*S, Y, Barra + 12*S, Passo)) TrascinaFd = Campo.Nome;
+            if (TrascinaFd == Campo.Nome)
+            {
+                const float Scala = Tab == 5 ? 255.f : 100.f;
+                const float Nuovo = FMath::RoundToFloat(FMath::Clamp(float(Mouse.X - VX) / Barra, 0.f, 1.f) * Scala) / Scala;
+                if (!FMath::IsNearlyEqual(Nuovo, V)) { Imposta(Aspetto, Campo.Nome, Nuovo); P->ApplyLook(); }
+                Riga = I;
+            }
+        }
+    }
+    if (Totale > Visibili)
+    {
+        const float Binario = Visibili * Passo;
+        DrawRect(RigaOro, Fine + 11*S, Inizio, 2*S, Binario);
+        DrawRect(Oro, Fine + 11*S, Inizio + Binario * Prima / Totale, 2*S, Binario * (Ultima - Prima) / Totale);
+        if (Click() && In(Fine + 5*S, Inizio, 15*S, Binario))
+            Riga = FMath::Clamp(FMath::FloorToInt(float(Mouse.Y - Inizio) * Totale / Binario), 0, Totale - 1);
+    }
+    DrawRect(RigaOro, Margine, Fondo, Spazio, 1);
+    const FString PosizioneRiga = FString::Printf(TEXT("%d / %d"), FMath::Min(Riga + 1, Totale), Totale);
+    Scrivi(PosizioneRiga, Fine, Fondo + 8*S, 66*S, .8f, Oro, 2);
+    FString Nota = P->bPad ? TEXT("Croce per scegliere e modificare   ·   LT per affinare")
+                            : TEXT("Frecce per scegliere e modificare   ·   Maiusc per affinare");
+    if (Tab == 0) Nota = TEXT("Cambiando specie o profilo riapplichi i valori iniziali.");
+    if (Tab == 4 && Indice(Aspetto, TEXT("Cappuccio"))) Nota = TEXT("Il cappuccio copre capelli, corna, diadema e orecchini.");
+    Scrivi(Nota, Margine, Fondo + 8*S, Spazio - 74*S, .82f, Cenere);
+    Scrivi(P->bPad ? TEXT("Y   Casuale         X   Ripristina profilo         Leva destra   Ruota")
+        : TEXT("R   Casuale         F   Ripristina profilo         Z / C   Ruota"),
+        Margine, Fondo + 35*S, Spazio, .9f, Avorio);
+    if (bMouseMoved && In(Margine, PulsanteY, Spazio, 48*S)) Riga = Totale;
+    const bool bScelto = Riga == Totale;
+    Box(Margine, PulsanteY, Spazio, 48*S, bScelto ? Oro : FLinearColor(.29f,.19f,.10f,.6f), Oro);
+    const FString Azione = P->bCreatorFromMirror ? TEXT("CONFERMA ASPETTO") : TEXT("INIZIA IL VIAGGIO");
+    Scrivi(Azione, Margine + Spazio*.5f, PulsanteY + 13*S, Spazio - 28*S, 1.06f, bScelto ? FondoScuro : Avorio, 1);
+    Scrivi(P->bPad ? TEXT("B   Indietro") : TEXT("Esc   Indietro"), Margine, H - 34*S, Spazio*.44f, .84f, Cenere);
+    Scrivi(FString(P->bPad ? TEXT("A   ") : TEXT("Invio   ")) + (bScelto ? TEXT("Conferma") : TEXT("Vai alla conferma")),
+        Fine, H - 34*S, Spazio*.54f, .84f, Avorio, 2);
+    if (bStart)
+    {
+        Vista = INDEX_NONE;
+        TrascinaFd.Empty();
+        P->CloseCreator(true);
+        GM->SaveGame(TEXT("nuovo portatore"));
+        if (!P->bCreatorFromMirror)
+        {
+            FadeIn = 0.f;
+            P->PlayT = 0.f;
+            TipsDone.Empty();
+            GM->ShowArea(TEXT("SOGLIA"), TEXT("la città sull'orlo dell'Abisso"));
+        }
+    }
 }
 
 // ---------------------------------------------------------------- COMANDI
