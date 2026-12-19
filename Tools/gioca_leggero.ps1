@@ -1,5 +1,5 @@
 # Profilo con audio e controlli normali. L'avvio e' interattivo.
-param([switch]$Diretto, [switch]$Atelier)
+param([switch]$Diretto, [switch]$Atelier, [switch]$MemoriaRidotta)
 if ($Diretto -and $Atelier) { throw 'Scegliere una sola destinazione' }
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
@@ -19,6 +19,6 @@ if ($Atelier) {
     if (!(Test-Path -LiteralPath "$root\Content\LaGola\Protagonista\SK_PG_Corpo.uasset")) { throw 'Ripristinare Il Portatore' }
     $a+=@('-atelier','-novideo')
 }
-$a+=Get-GolaArgomentiRidotti
-$a+=('-ExecCmds="{0}"' -f (Get-GolaComandiRidotti))
+$a+=Get-GolaArgomentiRidotti -MemoriaRidotta:$MemoriaRidotta
+$a+=('-ExecCmds="{0}"' -f (Get-GolaComandiRidotti -MemoriaRidotta:$MemoriaRidotta))
 Start-Process -FilePath $exe -ArgumentList $a -WorkingDirectory $root

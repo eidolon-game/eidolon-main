@@ -313,7 +313,7 @@ void AGolaHUD::DrawCreator(float W, float H)
     {
         float Quota = -3.f;
         if (bVicino && P->GetMesh() && P->GetMesh()->DoesSocketExist(TEXT("head")))
-            Quota = float(P->GetMesh()->GetSocketLocation(TEXT("head")).Z - P->GetActorLocation().Z) + 8.f;
+            Quota = float(P->GetMesh()->GetSocketLocation(TEXT("head")).Z - P->GetActorLocation().Z) + (Aspetto.Corna > 0 ? 6.f : -1.f);
         const float ScalaCorpo = Aspetto.HeightCm() / 175.f;
         const bool bCorna = Aspetto.Corna > 0 && !Indice(Aspetto, TEXT("Cappuccio"));
         const float Distanza = (bVicino ? (bCorna ? 96.f : 74.f) : (bCorna ? 258.f : 228.f)) * ScalaCorpo;
@@ -459,6 +459,13 @@ void AGolaHUD::DrawCreator(float W, float H)
     Scrivi(P->bPad ? TEXT("B   Indietro") : TEXT("Esc   Indietro"), Margine, H - 34*S, Spazio*.44f, .84f, Cenere);
     Scrivi(FString(P->bPad ? TEXT("A   ") : TEXT("Invio   ")) + (bScelto ? TEXT("Conferma") : TEXT("Vai alla conferma")),
         Fine, H - 34*S, Spazio*.54f, .84f, Avorio, 2);
+    extern bool GolaPgInPreparazione(AGolaCharacter*);
+    if (GolaPgInPreparazione(P))
+    {
+        DrawRect(FLinearColor(.015f,.023f,.029f,1.f), Larghezza, 0, W - Larghezza, H);
+        Scrivi(TEXT("Preparazione dei materiali…"), (W + Larghezza)*.5f, H*.5f - 10*S,
+            W - Larghezza - 2*Margine, 1.15f, Oro, 1);
+    }
     if (bStart)
     {
         Vista = INDEX_NONE;
@@ -1811,7 +1818,7 @@ void AGolaHUD::DrawPlay(float W, float H) {
 		{ /* (29 nov) pad alla Revengeance: L1 da solo = mossa speciale (al rilascio, se non lo hai usato con Quadrato/Triangolo/Cerchio) */
 		  static bool MzL1Giu = false; extern bool GolaL1ModificatoreUsato(); APlayerController* MzPc = GetOwningPlayerController(); const bool MzL1 = MzPc && MzPc->IsInputKeyDown(EKeys::Gamepad_LeftShoulder);
 		  if (MzL1 && !MzL1Giu) GolaL1ModificatoreUsato(); if (!MzL1 && MzL1Giu && !GolaL1ModificatoreUsato()) P->MossaSpeciale(); MzL1Giu = MzL1; }
-		const float MzBX = 24 * S, MzBW = 210 * S, MzBH = 9 * S, MzBY = H - 166 * S;   /* (28 nov) etichette SOPRA le barre: a destra finivano sotto il sottotitolo */   /* sopra il riquadro SUGGERIMENTO (prima ci finivano sopra) */
+		const float MzBX = 24 * S, MzBW = 210 * S, MzBH = 9 * S, MzBY = H - 194 * S;   /* (28 nov) etichette SOPRA le barre: a destra finivano sotto il sottotitolo */   /* sopra il riquadro SUGGERIMENTO (prima ci finivano sopra) */
 		const bool MzbPronta = P->BarraMossa >= 100.f; const float MzLamp = MzbPronta ? 0.6f + 0.4f * FMath::Abs(FMath::Sin(GetWorld()->GetRealTimeSeconds() * 4.f)) : 1.f;
 		DrawRect(FLinearColor(0, 0, 0, 0.55f), MzBX - 2, MzBY - 2, MzBW + 4, MzBH + 4); DrawRect(FLinearColor(1.f, 0.55f, 0.15f, MzLamp), MzBX, MzBY, MzBW * P->BarraMossa / 100.f, MzBH);
 		Txt(MzbPronta ? TEXT("MOSSA SPECIALE PRONTA  (X / L1)") : TEXT("Mossa speciale"), MzBX, MzBY - 15 * S, FS(), 0.75f, MzbPronta ? CGold : CDim);
@@ -1820,7 +1827,7 @@ void AGolaHUD::DrawPlay(float W, float H) {
 			DrawRect(MzbUlt ? FLinearColor(1.f, 0.2f, 0.2f) : FLinearColor(0.75f, 0.3f, 1.f), MzBX, MzMY, MzBW * MzFr, MzBH);
 			Txt(FString::Printf(TEXT("%s  %.0f s"), AGolaCharacter::NomeModo(P->ModoAtt), FMath::Max(0.f, P->ModoT)), MzBX, MzMY - 15 * S, FS(), 0.8f, FLinearColor(0.85f, 0.6f, 1.f)); }
 		else { DrawRect(FLinearColor(0.55f, 0.3f, 0.85f, P->BarraModo >= 100.f ? MzLamp : 0.8f), MzBX, MzMY, MzBW * P->BarraModo / 100.f, MzBH);
-			Txt(P->ModoScelto >= 0 ? FString::Printf(TEXT("Modalità: %s%s"), AGolaCharacter::NomeModo(P->ModoScelto), P->BarraModo >= 100.f ? TEXT("  (T / L3+R3)") : TEXT("")) : FString(TEXT("Modalità: nessuna (si sbloccano negli alberi)")), MzBX, MzMY - 15 * S, FS(), 0.75f, CDim); } }
+			Txt(P->ModoScelto >= 0 ? FString::Printf(TEXT("Modalità: %s%s"), AGolaCharacter::NomeModo(P->ModoScelto), P->BarraModo >= 100.f ? TEXT("  (T / L3+R3)") : TEXT("")) : FString(TEXT("Modalità da sbloccare")), MzBX, MzMY - 15 * S, FS(), 0.75f, CDim); } }
 	if (P->LockTarget.IsValid()) { const FVector Sc = Canvas->Project(P->LockTarget->GetActorLocation() + FVector(0, 0, 40)); if (Sc.Z > 0.f) { const float R = 14 * S; DrawRect(CGold, Sc.X - R, Sc.Y - 1, 2 * R, 2); DrawRect(CGold, Sc.X - 1, Sc.Y - R, 2, 2 * R); } }
 	if (bDebugOpen) {}
 	else if (!bPauseOpen && !GM->InDialogue() && JP({ EKeys::F10 })) { bDebugOpen = true; DebugSel = 0; DebugFloor = FMath::Max(1, GM->CurrentFloor); if (!GM->bPaused) GM->TogglePause(); }

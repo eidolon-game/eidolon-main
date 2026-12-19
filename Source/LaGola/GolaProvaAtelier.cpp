@@ -11,6 +11,7 @@
 
 void GolaPgPezziDi(AGolaCharacter*, TArray<USkeletalMeshComponent*>&);
 bool GolaPgAttivo();
+bool GolaPgInPreparazione(AGolaCharacter*);
 
 // Solo -provaatelier. Il test serializza in memoria e non apre lo slot del giocatore.
 void GolaProvaAtelier(AGolaCharacter* P, float Dt)
@@ -32,6 +33,33 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
     }
     if (bFoto)
     {
+        // Solo i ritratti. Lascia disegnare almeno un frame dopo la compilazione.
+        static double InizioShader = -1.;
+        if (Passo < 30 && GolaPgInPreparazione(P))
+        {
+            const double Ora = FPlatformTime::Seconds();
+            if (InizioShader < 0.) InizioShader = Ora;
+            if (Ora - InizioShader < 120.) { Attesa = .15f; return; }
+            UE_LOG(LogTemp, Error, TEXT("[PROVA_ATELIER] materiali ancora in compilazione al profilo %d"), Passo);
+            ++Errori;
+            InizioShader = -1.;
+        }
+        else if (InizioShader >= 0.)
+        {
+            UE_LOG(LogTemp, Log, TEXT("[PROVA_ATELIER] profilo=%d attesa materiali %.2f s"), Passo, FPlatformTime::Seconds() - InizioShader);
+            InizioShader = -1.;
+            Attesa = .35f;
+            return;
+        }
+        if (Passo == 30 || Passo == 31)
+        {
+            const AGolaGameMode* Mondo = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(P));
+            const int32 Piano = Mondo ? Mondo->CurrentFloor : -1;
+            const bool bArrivato = Piano == Passo - 30 && !P->bCreatorOpen && GolaAtelier::Attivo(P->Look);
+            if (!bArrivato) ++Errori;
+            UE_LOG(LogTemp, Log, TEXT("[PROVA_ATELIER] arrivo=%s piano=%d %s"),
+                Passo == 30 ? TEXT("Soglia") : TEXT("Cripte"), Piano, bArrivato ? TEXT("OK") : TEXT("KO"));
+        }
         const FString Nome = FString::Printf(TEXT("atelier_%02d.png"), Passo);
         FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / Nome, false, false);
         bFoto = false;

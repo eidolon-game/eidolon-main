@@ -14,6 +14,8 @@ Su Windows eseguire le operazioni in sequenza con Unreal chiuso. L'importatore u
 .\Tools\prova_leggera.ps1 -Modo '-provaatelier' -RHI '-dx12' -Extra '-GolaLeggera -RenderOffscreen -novideo' -Log 'prova_atelier.log'
 ```
 
+Se il PC ha poco margine, aggiungere `-MemoriaRidotta` alla prova precedente oppure avviare [GIOCA_PORTATORE_RIDOTTO.bat](../../GIOCA_PORTATORE_RIDOTTO.bat), equivalente a `.\Tools\gioca_leggero.ps1 -Atelier -MemoriaRidotta`. Questa opzione usa due core, limita il budget delle texture a 128 MB e carica texture meno dettagliate. Senza l'opzione restano tre core e 192 MB. Il limite di arresto della prova automatica resta invariato.
+
 Per una sessione interattiva usare il percorso Nuova partita oppure [GIOCA_PORTATORE.bat](../../GIOCA_PORTATORE.bat), equivalente a `.\Tools\gioca_leggero.ps1 -Atelier`. Il collegamento diretto del creatore usa lo slot di prova. Il comando automatico apre i 30 profili e controlla la serializzazione in memoria. I log contengono il marcatore `[PROVA_ATELIER]` e gli scatti sono nella cartella Saved/Foto. Controllare anche in movimento il contatto fra vesti, fibbia e accessori, in particolare agli estremi dei cursori. Le cinque cinture si adattano alla sezione del vestito nell'editor. Fuori dall'editor il codice usa una stima del girovita.
 
 | Comando | Funzione |
@@ -30,7 +32,15 @@ Per una sessione interattiva usare il percorso Nuova partita oppure [GIOCA_PORTA
 
 Nella prova leggera da Unreal con Cenere, i 30 profili hanno superato la verifica delle parti, dei pesi di deformazione e del salvataggio in memoria. Dopo la conferma il gioco ha raggiunto Soglia e il piano 1. In questa generazione sono state registrate 800 istanze di arredo su 800 richieste. La misurazione del processo ha riportato un picco di 3.073 MiB. Si tratta di una prova breve, senza audio e fuori schermo. La memoria di una partita interattiva può variare.
 
-Nelle prime tre immagini il corpo e gli abiti apparivano grigi, nelle successive erano colorati. Verificare su un secondo avvio con cache calda. I tre materiali Laiton2, Fer2 e Flamme di Sale_nero richiedono il controllo dell'uso su mesh istanziate. Il conteggio delle istanze non garantisce la resa di ciascun materiale. Rimangono da provare il caricamento da disco dopo il riavvio e la percorrenza di tutti i piani con questo personaggio.
+Al secondo avvio con la cache pronta le vesti erano colorate già nel primo scatto. La combinazione delle stanze era diversa e il piano 1 aveva 759 istanze su 759 richieste. Durante la compilazione dei materiali del corpo o delle vesti il creatore mostra un avviso nel riquadro di anteprima e lascia i comandi disponibili. Il controllo automatico dei ritratti attende fino a due minuti per la compilazione prima di segnalare un errore.
+
+### Ripristino delle stele
+
+Dopo aver verificato le impronte del lotto originale, lavorare nella copia di gioco a motore chiuso. Conservare il lotto intatto nel deposito privato. Se il gruppo Oggetti è già stato importato con la procedura precedente, copiare la cartella `Content/Eidolon/Oggetti/Sale_nero` in un backup locale separato. Eseguire `.\Tools\importa_arte.ps1 -Gruppi Oggetti`. Per una nuova importazione l'operazione fa già parte della preparazione del gruppo.
+
+L'importatore abilita l'uso delle istanze sulle stele, controlla il materiale di ogni sezione e riusa i modelli presenti. Nel lotto provato cambiano le impronte dei tre materiali Laiton2, Fer2 e Flamme. La geometria e le quattro texture restano identiche. Il log deve riportare `Sale_nero ISM verificato per 3 slot`.
+
+Per `-provaatelier` lo script verifica anche le due destinazioni, le istanze effettivamente create, l'assenza degli avvisi di ripiego delle stele e nove nuovi scatti. Guardare le immagini per giudicare la resa. Il collaudo non copre il caricamento da disco dopo il riavvio né la percorrenza di tutti i piani con questo personaggio.
 
 Per riparare gli abbinamenti fra mesh già importate e materiali già generati, eseguire `Tools/importa_portatore.ps1` con `-Originali` e `-Ricollega`. La procedura controlla anche i riferimenti nei pacchetti salvati.
 

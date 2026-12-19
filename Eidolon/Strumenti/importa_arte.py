@@ -136,6 +136,16 @@ def one(group, src, name):
         if not obj.get_editor_property("skeleton") or obj.get_editor_property("skeleton") != clip.get_editor_property("skeleton") or clip.get_play_length() <= 0:
             raise RuntimeError("scheletro non compatibile")
         return {"animazione":clip.get_name(), "durata":clip.get_play_length()}
+    # Le tre stele nelle Cripte di Sale sono disegnate insieme in un HISM.
+    if group == "Oggetti" and name == "Sale_nero":
+        instanced_materials(folder)
+        slots = obj.get_editor_property("static_materials")
+        for slot in slots:
+            mat = slot.get_editor_property("material_interface")
+            base = mat.get_base_material() if isinstance(mat, ue.MaterialInstance) else mat
+            if not base or not base.get_editor_property("used_with_instanced_static_meshes"):
+                raise RuntimeError("Materiale delle stele non pronto per le istanze")
+        log(f"{name} ISM verificato per {len(slots)} slot")
     return geometry(obj)
 
 

@@ -25,6 +25,34 @@ void GolaPgPezziDi(AGolaCharacter* C, TArray<USkeletalMeshComponent*>& Out)
 {
 	if (TMap<FName, TWeakObjectPtr<USkeletalMeshComponent>>* T = GpgPezzi.Find(C)) for (auto& P : *T) if (P.Value.IsValid() && P.Value->GetSkeletalMeshAsset()) Out.Add(P.Value.Get());
 }
+// Controllo locale al creatore. Non bloccare il thread di gioco né attendere shader del mondo.
+bool GolaPgInPreparazione(AGolaCharacter* C)
+{
+#if WITH_EDITOR
+    auto InCorso = [](USkeletalMeshComponent* Parte)
+    {
+        if (!Parte || !Parte->IsVisible() || !Parte->GetSkeletalMeshAsset()) return false;
+        for (int32 I = 0; I < Parte->GetNumMaterials(); ++I)
+        {
+            // Le istanze dinamiche delegano le permutazioni al materiale padre.
+            UMaterialInterface* Mat = Parte->GetMaterial(I);
+            while (Mat)
+            {
+                if (Mat->IsCompiling()) return true;
+                const UMaterialInstance* Istanza = Cast<UMaterialInstance>(Mat);
+                Mat = Istanza ? Istanza->Parent.Get() : nullptr;
+            }
+        }
+        return false;
+    };
+    if (InCorso(C->GetMesh()) || InCorso(C->GearMesh)) return true;
+    if (const auto* Parti = GpgPezzi.Find(C))
+        for (const auto& Parte : *Parti)
+            if (InCorso(Parte.Value.Get())) return true;
+#endif
+    return false;
+}
+
 static USkeletalMeshComponent* GpgMetti(AGolaCharacter* C, const TCHAR* Posto, const FString& Nome)
 {
 	TMap<FName, TWeakObjectPtr<USkeletalMeshComponent>>& T = GpgPezzi.FindOrAdd(C); TWeakObjectPtr<USkeletalMeshComponent>& W = T.FindOrAdd(FName(Posto)); USkeletalMeshComponent* K = W.Get();
