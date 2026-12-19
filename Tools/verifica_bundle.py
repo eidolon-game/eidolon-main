@@ -16,11 +16,16 @@ def digest(path):
         return h.hexdigest()
 
 
-def required_heads(ledger):
+def required_heads(ledger, cutoff=None):
     expected = defaultdict(dict)
     for name in ('ref.tsv', 'destinazione.tsv'):
         with (ledger / name).open(encoding='utf-8-sig', newline='') as f:
             for row in csv.DictReader(f, delimiter='\t'):
+                if cutoff is not None:
+                    if row['repo'] not in cutoff:
+                        raise ValueError('Repository non censito')
+                    if row['UTC'] > cutoff[row['repo']]:
+                        continue
                 ref = 'refs/snapshot/' + row['UTC'] + '/' + row['ref'][5:]
                 repo = row['repo']
                 if not row['ref'].startswith('refs/') or ref in expected[repo]:
@@ -31,9 +36,16 @@ def required_heads(ledger):
 
 def check(directory, ledger):
     # Usare la tabella del commit che descrive la fotografia, anche dopo altri merge.
-    expected = required_heads(ledger)
     with (ledger / 'bundle.tsv').open(encoding='utf-8', newline='') as f:
         records = list(csv.DictReader(f, delimiter='\t'))
+    # Il registro delle sorgenti puo crescere anche dopo il backup.
+    # Per gli archivi precedenti senza la colonna serve il registro storico.
+    cutoff = None
+    if records and 'fino_UTC' in records[0]:
+        cutoff = {r['repo']: r['fino_UTC'] for r in records}
+        if not all(cutoff.values()):
+            raise ValueError('Data di riferimento mancante')
+    expected = required_heads(ledger, cutoff)
     if len(records) != len(expected) or {r['repo'] for r in records} != set(expected):
         raise ValueError('Censimento dei bundle incompleto')
     for row in records:
