@@ -93,14 +93,17 @@ void GolaStanzeArreda(AGolaGameMode* GM, int32 F, FLinearColor Muro) {
 				if (!Posa(AltareCenere, P, 110.f, AngoloAltare, true)) break;
 				++AltariPosati;
 				// Coordinate locali in cm. I tre ceri seguono la rotazione della mensa.
-				if (CeroCenere)
+				const FVector PuntiCeri[] = {{-54, 9, 110}, {-42, -6, 110}, {56, 13, 110}};
+				for (int32 IndiceCero = 0; IndiceCero < static_cast<int32>(UE_ARRAY_COUNT(PuntiCeri)); ++IndiceCero)
 				{
-					const FVector PuntiCeri[] = {{-54, 9, 110}, {-42, -6, 110}, {56, 13, 110}};
-					for (const FVector& PuntoCero : PuntiCeri)
+					const FVector BaseCero = P + FRotator(0, AngoloAltare, 0).RotateVector(PuntiCeri[IndiceCero]);
+					if (CeroCenere)
 					{
-						const FVector BaseCero = P + FRotator(0, AngoloAltare, 0).RotateVector(PuntoCero);
 						if (Posa(CeroCenere, BaseCero, 23.5f, 0.f, false)) ++CeriPosati;
 					}
+					else if (!Posa(MCandela[IndiceCero], BaseCero, 23.5f, 0.f, false))
+						GM->Prop(GM->CylMesh, BaseCero + FVector(0, 0, 11.75), FVector(.08, .08, .235),
+							FLinearColor(.76f, .58f, .34f), false);
 				}
 				break;
 			}
@@ -110,6 +113,8 @@ void GolaStanzeArreda(AGolaGameMode* GM, int32 F, FLinearColor Muro) {
 			else { GM->Prop(GM->CylMesh, P + FVector(0, 0, 40), FVector(0.7f, 0.7f, 0.8f), Muro * 0.7f, true); GM->Prop(GM->CubeMesh, P + FVector(0, 0, 170), FVector(0.45f, 0.35f, 1.6f), Muro * 0.9f, true); } break;   // statua incappucciata su piedistallo
 		case TEXT('x'): for (int32 k = 0; k < 3; k++) { AActor* M = GM->Prop(GM->CubeMesh, P + FVector(FMath::FRandRange(-90.f, 90.f), FMath::FRandRange(-90.f, 90.f), 15), FVector(FMath::FRandRange(0.2f, 0.5f)), Muro * 0.75f, false); if (M) M->SetActorRotation(FRotator(FMath::FRandRange(0.f, 40.f), FMath::FRandRange(0.f, 360.f), FMath::FRandRange(0.f, 40.f))); } break;   // macerie
 		default: break; } }
+	if (AltariPosati && !CeroCenere)
+		UE_LOG(LogTemp, Warning, TEXT("[CAPPELLA] CeroCenere assente, usati ceri di riserva"));
 	if (bCripte)
 		UE_LOG(LogTemp, Log, TEXT("[CAPPELLA] piano=%d altari=%d ceri=%d lumi=%d"), F, AltariPosati, CeriPosati, LumiPosati);
 	UE_LOG(LogTemp, Warning, TEXT("[STANZE] piano %d: %d arredi delle stanze fatte a mano"), F, N);
