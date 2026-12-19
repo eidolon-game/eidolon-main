@@ -1,4 +1,4 @@
-"""Validate the Mine Borer source bundle and import it in the UE 5.6 Editor."""
+"""Validate the Mine Borer source bundle and import it in the Unreal Editor."""
 
 from hashlib import sha256
 from itertools import permutations, product
@@ -180,23 +180,25 @@ def import_presentation(unreal):
     if presentation is None:
         asset_class = unreal.load_class(None, "/Script/Eidolon.EidolonMineBorerPresentation")
         if asset_class is None:
-            raise RuntimeError("Build EidolonEditor before importing the Mine Borer presentation.")
+            raise RuntimeError("Build LaGolaEditor before importing the Mine Borer presentation.")
         factory = unreal.DataAssetFactory()
         factory.set_editor_property("data_asset_class", asset_class)
         presentation = tools.create_asset(DATA_ASSET, DESTINATION, asset_class, factory)
         if presentation is None:
             raise RuntimeError("Could not create the Mine Borer presentation asset.")
-    for name, key in PARTS.items():
-        presentation.set_editor_property(key, assets[name])
-        presentation.set_editor_property(f"{key}_pivot", unreal.Vector(*entries[name]["pivot_cm"]))
-    presentation.set_editor_property("imported_axes", unreal.IntVector(*axes))
-    presentation.set_editor_property("import_scale", scale)
-    presentation.set_editor_property("rear_hinge_axis", unreal.Vector(*hinge["axis"]))
-    presentation.set_editor_property("rear_open_radians", hinge["radians"])
+    # UDataAsset may only expose the base class wrapper in a reduced editor.
+    # Use the exact native property names from EidolonMineBorerPresentation.h.
+    for name in PARTS:
+        presentation.set_editor_property(name, assets[name])
+        presentation.set_editor_property(f"{name}Pivot", unreal.Vector(*entries[name]["pivot_cm"]))
+    presentation.set_editor_property("ImportedAxes", unreal.IntVector(*axes))
+    presentation.set_editor_property("ImportScale", scale)
+    presentation.set_editor_property("RearHingeAxis", unreal.Vector(*hinge["axis"]))
+    presentation.set_editor_property("RearOpenRadians", hinge["radians"])
     for phase, entry in audio.items():
         sound = import_asset(unreal, tools, library, SOURCE / "Audio" / entry["file"], f"{DESTINATION}/Audio",
                              unreal.SoundWave, entry["sha256"])
-        presentation.set_editor_property(f"{phase}_sound", sound)
+        presentation.set_editor_property(f"{phase.capitalize()}Sound", sound)
     if not library.save_directory(DESTINATION, only_if_is_dirty=True, recursive=True):
         raise RuntimeError("Could not save the Mine Borer meshes, materials and presentation.")
     unreal.log(f"Imported Mine Borer from four calibrated GLBs and three phase cues, axes {axes}, scale {scale}.")

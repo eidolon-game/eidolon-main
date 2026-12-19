@@ -1,6 +1,6 @@
 # 00 · Prova di movimento dalla camera di gioco
 
-18 dicembre 2026 · [Sorgenti, SHA completi, mappa e vincoli del personaggio](00-kael-prima-discesa.md) · [Criteri di revisione degli asset](../../art/asset-fidelity-review.md) · [Hash delle prove](../evidence-kael/SHA256SUMS).
+18 dicembre 2026 · [Sorgenti, SHA completi, mappa e vincoli del personaggio](00-kael-prima-discesa.md) · [Criteri di revisione degli asset](../../art/asset-fidelity-review.md) · [Hash delle prove](https://github.com/eidolon-game/eidolon-docs/blob/f50d3c6eb36a62bce2cdfff30683c0fea123927b/production/evidence-kael/SHA256SUMS).
 
 **Stato del lotto · 0 su 3 pronti in Unreal.** Kael attende il materiale. Due esportazioni interne sono state riprodotte e controllate in parallelo su copie indipendenti in Blender. Le immagini qui sotto sono confronti di studio. Non c'è ancora una ripresa di gioco di 15 secondi.
 
@@ -40,7 +40,7 @@ Game `c04ceac`, Tools `72bf774`. Origine interna dichiarata in `ContentSource/Fi
 | Crawler | `9b670d65475e087e5bbc87b87c915f0e68248196b945d9095fed758ff8ee8094` | `2e2797dae94128322983dc80d521dd7b7c753be0776cc9fa2ddc1b5513e0a64f` |
 | Spada | `30bb84e7ba8c8fd640952e9d39c19cbc33a4c5479478943721146588945e4e4e` | `c1267649e07434af1fe9c56170647399fcfd7eddb2f2736541cd22288cda5518` |
 
-### Crawler · [luce calda](../evidence-kael/crawler-calda.png) · [luce fredda](../evidence-kael/crawler-fredda.png) · [misure](../evidence-kael/crawler-appoggi.log)
+### Crawler · [luce calda](https://github.com/eidolon-game/eidolon-docs/blob/f50d3c6eb36a62bce2cdfff30683c0fea123927b/production/evidence-kael/crawler-calda.png) · [luce fredda](https://github.com/eidolon-game/eidolon-docs/blob/f50d3c6eb36a62bce2cdfff30683c0fea123927b/production/evidence-kael/crawler-fredda.png) · misure di appoggio (registro non verificato)
 
 - Export e `rig.json` identici ai file Game. 22 ossa, 11 primitive con mappe verificate, 109 campioni a 60 Hz. Scarto massimo delle articolazioni dopo la reimportazione 0,001819 mm. Il fotogramma editoriale 34 corrisponde al campione 33, a 0,55 s.
 - Controllo ulteriore sulla superficie deformata in Blender. Reimportare il GLB a 60 Hz, valutare la mesh dopo i modificatori ai frame 0–108. Selezionare per ogni gruppo i vertici con peso superiore a 0,5. Applicare la matrice mondo, convertire da metri a mm e misurare a ogni frame la distanza XY e 3D dallo stesso vertice al frame zero. Registrare il minimo Z per gruppo e lo scarto fra primo e ultimo fotogramma.
@@ -48,7 +48,7 @@ Game `c04ceac`, Tools `72bf774`. Origine interna dichiarata in `ContentSource/Fi
 - In preparazione la gola è più esposta. Al contatto i denti la coprono in parte. Con luce fredda il fianco in ombra e gli arti sono più grigi, la gola resta rossa in questa vista di studio. La zampa destra in primo piano è tagliata dal bordo. Per valutare tutti gli appoggi serve anche una vista intera. La leggibilità dalla camera di gioco resta aperta.
 - Confronto delle pose neutra, preparazione e contatto con `previews/first-descent/strike` tramite `compare -metric AE` di ImageMagick. Rispettivamente 1, 0 e 0 pixel diversi. Nel primo caso variazione massima 1/255. I file PNG hanno metadati differenti.
 
-### Spada · [luce calda](../evidence-kael/spada-calda.png) · [luce fredda](../evidence-kael/spada-fredda.png)
+### Spada · [luce calda](https://github.com/eidolon-game/eidolon-docs/blob/f50d3c6eb36a62bce2cdfff30683c0fea123927b/production/evidence-kael/spada-calda.png) · [luce fredda](https://github.com/eidolon-game/eidolon-docs/blob/f50d3c6eb36a62bce2cdfff30683c0fea123927b/production/evidence-kael/spada-fredda.png)
 
 Due esportazioni uguali byte per byte. `stage.json` coincide con il rapporto Tools. 23 mesh, 10.410 triangoli, 24,571 × 4,6 × 102,2 cm, quattro materiali. Dopo il cambio luce il cuoio rimane distinguibile dal metallo della guardia e dai rivetti. Il dettaglio non mostra l'intera punta. Le due viste statiche non coprono sfarfallio, presa e movimento.
 

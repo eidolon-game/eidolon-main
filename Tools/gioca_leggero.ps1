@@ -1,4 +1,5 @@
 # Profilo con audio e controlli normali. L'avvio e' interattivo.
+param([switch]$Diretto)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 $exe='D:\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe'
@@ -11,6 +12,8 @@ foreach($mod in 'LaGola','Eidolon'){
 $env:TMP=$env:TEMP=(New-Item -ItemType Directory -Force -Path "$root\Saved\Temp").FullName
 $a=@(('"{0}\LaGola.uproject"' -f $root),'/Game/LaGola/Maps/Gola','-game','-windowed',
     '-ResX=1280','-ResY=720','-dx12','-unattended','-nosplash')
+# -novideo usa il salvataggio LaGola_collaudo e lascia intatto LaGola_0.
+if ($Diretto) { $a+=@('-salta','-novideo') }
 $a+=Get-GolaArgomentiRidotti
 $a+=('-ExecCmds="{0}"' -f (Get-GolaComandiRidotti))
 Start-Process -FilePath $exe -ArgumentList $a -WorkingDirectory $root
