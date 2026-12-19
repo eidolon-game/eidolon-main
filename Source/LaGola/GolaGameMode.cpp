@@ -684,6 +684,9 @@ FIntPoint AGolaGameMode::RandomWalkable() const { for (int i = 0; i < 500; i++) 
 //    - stanza del boss SOLO sui piani x10 (sempre presente, anche se il boss è a spasso: allora è vuota)
 //  Tutto il resto (posizioni, forma, corridoi, loot) cambia ad ogni ingresso.
 // ============================================================================
+// KHR_lights_punctual delle dieci varianti A, riferimento anche per lo sfarfallio.
+static constexpr float GolaCandeleCenere = 45.f;
+
 void AGolaGameMode::BuildFloorGeometry(int32 F) {
 	GolaStanzeAzzera(); { static const float MzAmp[10] = { 0.f, 260.f, 190.f, 380.f, 230.f, 330.f, 210.f, 250.f, 300.f, 260.f }; GolaRilievoImposta((F >= 11 && F != 69 && F <= 100) ? MzAmp[FMath::Clamp((F - 1) / 10, 0, 9)] : 0.f, F, MapN * Tile * 0.5f + Tile); }   /* (14 nov) rilievo del piano */ Map.Init(0, MapN * MapN); Seen.Init(0, MapN * MapN); VoidMap.Init(0, MapN * MapN); PitC = FIntPoint(MapN / 2, MapN / 2); PitR = 0;
 	const bool bLairFloor = (F % 10 == 0);   // solo i boss hanno la tana; i miniboss (5,15,25...) vagano liberi
@@ -1013,7 +1016,24 @@ void AGolaGameMode::BuildFloorGeometry(int32 F) {
 			MzBasePil = FVector(MzB.GetCenter().X, MzB.GetCenter().Y, MzB.Min.Z) * MzScalaPil;
 		}
 	}
+	// NaturaLuci/Modelli/N01_luce_A ... N10_luce_A. Il lotto Interchange mantiene la
+	// geometria, ma scarta il figlio Bagliore. glTF (x,y,z) in m -> UE (x,z,y) in cm.
+	// I colori di KHR_lights_punctual sono già lineari.
+	struct FLumeCenere { FVector Nodo; FLinearColor Colore; };
+	static const FLumeCenere MzLumiCenere[] = {
+		{ FVector(0.000000, 0., 155.000000), FLinearColor(1.000000000f, 0.284452062f, 0.034230207f) }, // N01
+		{ FVector(51.144759, 0., 111.706488), FLinearColor(0.101145164f, 0.982826255f, 0.781750678f) }, // N02
+		{ FVector(0.000000, 0., 155.000000), FLinearColor(1.000000000f, 0.659223992f, 0.197516431f) }, // N03
+		{ FVector(0.000000, 0., 155.000000), FLinearColor(0.093875867f, 0.618685727f, 1.000000000f) }, // N04
+		{ FVector(43.557425, 0., 108.675141), FLinearColor(0.049433458f, 0.923993335f, 0.867135538f) }, // N05
+		{ FVector(0.000000, 0., 155.000000), FLinearColor(0.227136526f, 0.612065600f, 1.000000000f) }, // N06
+		{ FVector(0.000000, 0., 155.000000), FLinearColor(1.000000000f, 0.652370105f, 0.106156068f) }, // N07
+		{ FVector(0.000000, 0., 155.000000), FLinearColor(0.254915857f, 0.835527791f, 0.363603898f) }, // N08
+		{ FVector(54.469208, 0., 108.712329), FLinearColor(0.151058047f, 0.789313742f, 0.404540823f) }, // N09
+		{ FVector(0.000000, 0., 155.000000), FLinearColor(1.000000000f, 0.073827766f, 0.011126082f) }, // N10
+	};
 	UStaticMesh* MzLume = bMzModuli ? GolaNuovoModello(TEXT("Natura"), *FString::Printf(TEXT("N%02d_luce_A"), MzIndiceKit)) : nullptr;
+	const FLumeCenere* MzLuceKHR = MzLume ? &MzLumiCenere[MzIndiceKit-1] : nullptr;
 	UStaticMesh* MzTorcia = MzLume ? nullptr : Env(TEXT("Torcia_Muro"));
 	FVector MzPiedeLume = FVector::ZeroVector;
 	double MzScalaLume = 1.0;
@@ -1052,8 +1072,9 @@ void AGolaGameMode::BuildFloorGeometry(int32 F) {
 				const FRotator MzGiro(0, Yaw, 0);
 				if (MzLume) {
 					const FVector MzPosto = C + MzVerso * (Tile * 0.5f - 35.f);
-					Inst(MzLume, FTransform(MzGiro, MzPosto - MzGiro.RotateVector(MzPiedeLume), FVector(MzScalaLume)));
-					Torce.Add(MzPosto - MzVerso * 30.f + FVector(0, 0, MzLume->GetBoundingBox().GetSize().Z * MzScalaLume * 0.88));
+					const FTransform MzPosaLume(MzGiro, MzPosto - MzGiro.RotateVector(MzPiedeLume), FVector(MzScalaLume));
+					Inst(MzLume, MzPosaLume);
+					Torce.Add(MzPosaLume.TransformPosition(MzLuceKHR->Nodo));
 				} else {
 					Inst(MzTorcia, FTransform(MzGiro, C + MzVerso * (Tile * 0.5f - 15.f), FVector(1)));
 					Torce.Add(C + MzVerso * (Tile * 0.5f - 60.f) + FVector(0, 0, 230));
@@ -1085,11 +1106,40 @@ if (!bKitGS && F >= 1 && F <= 10 && CentriTutti.Num()) { { extern void GolaSezio
 		  extern void GolaAlberiViviPiano(UWorld* W, TArray<AActor*>& FloorActors, const TArray<FVector>& Centri, int32 F); GolaAlberiViviPiano(GetWorld(), FloorActors, CentriPav, F);
 		  extern void GolaAcquaPiano(UWorld* W, TArray<AActor*>& FA, const TArray<FVector>& Centri, const TArray<FBox2D>& Affacci, float RaggioCorona, int32 F); GolaAcquaPiano(GetWorld(), FloorActors, CentriPav, MzAff, MapN * Tile * 0.5f * 1.42f + 3000.f, F);
 		  extern void GolaArredoBioma(UWorld* W, TArray<AActor*>& FA, const TArray<FVector>& Centri, int32 F); GolaArredoBioma(GetWorld(), FloorActors, CentriPav, F); }   /* (15 nov) arredo degli strati profondi (GolaArredoBiomi.cpp) */   /* (15 nov) alberi vivi e ACQUA (pozze, lago, cascate: GolaAcqua.cpp) */ }   /* (14 nov) vegetazione dello strato e parete della Gola attorno */   /* (14 nov) pavimento unico senza giunture (GolaPavimento.cpp) */
-	// LE TORCE fanno luce davvero: una luce arancione piccola per torcia (le lontane le spegne LuciTick, quelle vicine tremano come fiamme)
-	{ int32 Nt = 0; for (const FVector& Tp : Torce) { if (Nt >= 220) break;
-		if (APointLight* L = GetWorld()->SpawnActor<APointLight>(Tp, FRotator::ZeroRotator)) { UPointLightComponent* Lc = L->PointLightComponent; Lc->SetMobility(EComponentMobility::Movable);
-			Lc->SetIntensity(3400.f); Lc->SetAttenuationRadius(820.f); Lc->SetCastShadows(false); Lc->MaxDrawDistance = 4300.f; Lc->MaxDistanceFadeRange = 1200.f; Lc->bAffectTranslucentLighting = false;   /* (12 nov) si spengono sfumando con la distanza */ Lc->SetLightColor(FLinearColor(1.f, 0.55f, 0.22f)); L->Tags.Add(TEXT("torcia"));
-			FloorActors.Add(L); FloorLights.Add(L); Nt++; } } }
+	// Il nucleo emissivo circonda il nodo. Evita che le sue stesse pareti oscurino la luce.
+	if (MzLume) if (auto* MzIstanzeLume = KitISM.FindRef(MzLume)) MzIstanzeLume->SetCastShadow(false);
+	int32 MzNumeroLumi = 0;
+	for (const FVector& Tp : Torce)
+	{
+		if (MzNumeroLumi >= 220) break;
+		APointLight* L = GetWorld()->SpawnActor<APointLight>(Tp, FRotator::ZeroRotator);
+		if (!L) continue;
+		UPointLightComponent* Lc = L->PointLightComponent;
+		Lc->SetMobility(EComponentMobility::Movable);
+		if (MzLuceKHR)
+		{
+			Lc->SetUseInverseSquaredFalloff(true);
+			Lc->SetIntensityUnits(ELightUnits::Candelas);
+			Lc->SetIntensity(GolaCandeleCenere);
+			Lc->SetAttenuationRadius(500.f); // portata KHR di 5 m, indipendente dalla scala del supporto
+			Lc->SetLightColor(MzLuceKHR->Colore);
+			L->Tags.Add(TEXT("LumeCenere"));
+		}
+		else
+		{
+			Lc->SetIntensity(3400.f);
+			Lc->SetAttenuationRadius(820.f);
+			Lc->SetLightColor(FLinearColor(1.f, 0.55f, 0.22f));
+		}
+		Lc->SetCastShadows(false);
+		Lc->MaxDrawDistance = 4300.f;
+		Lc->MaxDistanceFadeRange = 1200.f;
+		Lc->bAffectTranslucentLighting = false;
+		L->Tags.Add(TEXT("torcia"));
+		FloorActors.Add(L);
+		FloorLights.Add(L);
+		++MzNumeroLumi;
+	}
 	// arredo per bioma: 1-3 pezzi per stanza (lapidi, alberi rovesciati, campane annegate, guglie, relitti, clessidre, costole, denti)
 	{ TArray<FString> Dec;
 	  switch ((F - 1) / 10) { case 0: Dec = {TEXT("Sale_Lapide"), TEXT("Sale_Pilastro"), TEXT("Braciere")}; break; case 1: Dec = {TEXT("Albero_Rovesciato_1"), TEXT("Albero_Rovesciato_2"), TEXT("Funghi_Vuoto"), TEXT("Bosco_Radici_Pendenti")}; break;
@@ -2699,7 +2749,7 @@ const TCHAR* AGolaGameMode::SaveSlot() {
     if (!ProvaSlot.IsEmpty()) return *ProvaSlot;
 #endif
 	/* (25 nov) i giri automatici dei piani (-annotastrati) e la camminata NON erano in questo elenco: dal 24 nov sera ogni giro ha riscritto il salvataggio vero (LaGola_0) con un personaggio a caso. Ora qualunque prova automatica usa il posto di prova. */
-	static const bool bTest = [] { const TCHAR* SvCl = FCommandLine::Get(); static const TCHAR* SvProve[] = { TEXT("collaudo"), TEXT("partita"), TEXT("foto"), TEXT("camminata"), TEXT("annotastrati"), TEXT("girodecine"), TEXT("fotogiro"), TEXT("triangoli"), TEXT("osserva"), TEXT("hitches"), TEXT("novideo"), TEXT("nomostri") }; for (const TCHAR* SvP : SvProve) if (FParse::Param(SvCl, SvP)) return true; int32 SvN = 0; return FParse::Value(SvCl, TEXT("girostrati="), SvN); }();
+	static const bool bTest = [] { const TCHAR* SvCl = FCommandLine::Get(); static const TCHAR* SvProve[] = { TEXT("provaatelier"), TEXT("collaudo"), TEXT("partita"), TEXT("foto"), TEXT("camminata"), TEXT("annotastrati"), TEXT("girodecine"), TEXT("fotogiro"), TEXT("triangoli"), TEXT("osserva"), TEXT("hitches"), TEXT("novideo"), TEXT("nomostri") }; for (const TCHAR* SvP : SvProve) if (FParse::Param(SvCl, SvP)) return true; int32 SvN = 0; return FParse::Value(SvCl, TEXT("girostrati="), SvN); }();
 	return bTest ? TEXT("LaGola_collaudo") : TEXT("LaGola_0");
 }
 bool AGolaGameMode::LoadGame() {
@@ -2816,7 +2866,14 @@ void AGolaGameMode::LuciTick(float Dt, AGolaCharacter* P) {
 	for (const TWeakObjectPtr<APointLight>& W : FloorLights) if (APointLight* L = W.Get()) { if (!IsValid(L->PointLightComponent) || L->GetWorld() != GetWorld()) continue; const FVector D = L->GetActorLocation() - PL; const float Dd = D.Size2D();
 		const bool bOn = Dd < (L->PointLightComponent->IsVisible() ? 4800.f : 4200.f);   /* (12 nov) solo la distanza, con un margine: girando la camera le luci non saltano più */ (void)Fw;
 		if (L->PointLightComponent->IsVisible() != bOn) L->PointLightComponent->SetVisibility(bOn);
-		if (bOn && Dd < 3500.f && L->Tags.Contains(TEXT("torcia"))) L->PointLightComponent->SetIntensity(FMath::FRandRange(2700.f, 3900.f)); }   // la fiamma trema
+		if (bOn && Dd < 3500.f && L->Tags.Contains(TEXT("torcia")))
+		{
+			// Una sola estrazione come prima. La fiamma oscilla sempre intorno al valore originale.
+			const float MzFiamma = L->Tags.Contains(TEXT("LumeCenere"))
+				? GolaCandeleCenere * FMath::FRandRange(0.90f, 1.10f) : FMath::FRandRange(2700.f, 3900.f);
+			L->PointLightComponent->SetIntensity(MzFiamma);
+		}
+	}
 }
 
 void AGolaGameMode::FiltroSoglia(AGolaCharacter* P) {

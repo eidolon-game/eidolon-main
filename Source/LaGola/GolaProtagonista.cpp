@@ -4,6 +4,8 @@
 #include "GolaCharacter.h"
 #include "GolaAppearance.h"
 #include "GolaGear.h"
+#include "GolaAtelier.h"
+#include "GolaOrnamenti.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
@@ -35,9 +37,17 @@ static UMaterialInstanceDynamic* GpgMid(USkeletalMeshComponent* K, int32 i)
 {
 	UMaterialInterface* M = K->GetMaterial(i); if (UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(M)) return D; return M ? K->CreateDynamicMaterialInstance(i, M) : nullptr;
 }
-static UTexture2D* GpgTex(const FString& N) { return LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Protagonista/Tex/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet); }
+static UTexture2D* GpgTex(const FString& N)
+{
+	static TSet<FString> Mancanti;
+	if (Mancanti.Contains(N)) return nullptr;
+	UTexture2D* Tex = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Protagonista/Tex/%s.%s"), *N, *N), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Tex) Mancanti.Add(N);
+	return Tex;
+}
 FLinearColor GolaPgTintaPelle(const FGolaAppearance& L)
 {
+	if (GolaAtelier::Attivo(L)) return GolaAtelier::Tinta(L, TEXT("Pelle"));
 	const FLinearColor Rif(0.75f, 0.58f, 0.48f); return FLinearColor(FMath::Clamp(L.Pelle.R / Rif.R, 0.12f, 1.35f), FMath::Clamp(L.Pelle.G / Rif.G, 0.12f, 1.35f), FMath::Clamp(L.Pelle.B / Rif.B, 0.12f, 1.5f)) * 0.44f;
 }
 // ---- i tratti in piu del volto (cursori 0..1, 0,5 = medio); il nome e quello del morph
@@ -68,11 +78,35 @@ void GolaPgVesti(AGolaCharacter* C)
 	static const TCHAR* Cap[] = { TEXT("short02"), TEXT("short04"), TEXT("short01"), TEXT("afro01"), TEXT("long01"), TEXT("ponytail01"), TEXT("braid01"), TEXT("culturalibre_hair_01"), TEXT("elvs_unkempt_french_braid"), TEXT("rehmanpolanski_hair_bun_brown"), TEXT("sonntag78_junglebook_hair"), TEXT("culturalibre_hair_05"), TEXT("cortu_short_messy_hair"), TEXT("toigo_blunt_bob") };
 	static const TCHAR* Sop[] = { TEXT("001"), TEXT("005"), TEXT("009"), TEXT("010"), TEXT("012") };
 	const float* Me = L.Tratti.Find(TEXT("MostraElmo")); bool bElmo = false, bElmoPes = false; if (Me && *Me > 0.5f) for (const FGolaArmatura& A : C->Indossa) if (A.Posto == EGolaPosto::Elmo) { bElmo = true; bElmoPes = A.bPesante; }
-	const int32 Ci = L.Capelli; USkeletalMeshComponent* Kc = GpgMetti(C, TEXT("Capelli"), !bElmo && Ci >= 0 && Ci < UE_ARRAY_COUNT(Cap) ? FString(TEXT("Cap_")) + Cap[Ci] : FString());
-	USkeletalMeshComponent* Ks = GpgMetti(C, TEXT("Sopracciglia"), FString(TEXT("Sopr_")) + Sop[FMath::Clamp(L.Sopracciglia, 0, 4)]);
-	USkeletalMeshComponent* Kb = GpgMetti(C, TEXT("Barba"), L.Barba == 1 || L.Barba == 4 ? TEXT("Barba_vikingbeard") : L.Barba == 2 ? TEXT("Barba_vikingmoustache") : L.Barba == 3 ? TEXT("Barba_beardfaun") : TEXT(""));
-	USkeletalMeshComponent* Kf = GpgMetti(C, TEXT("Baffi"), L.Barba == 4 ? TEXT("Barba_vikingmoustache") : TEXT(""));
-	for (USkeletalMeshComponent* K : { Kc, Ks, Kb, Kf }) if (K) for (int32 i = 0; i < K->GetNumMaterials(); i++) if (UMaterialInstanceDynamic* D = GpgMid(K, i)) { D->SetVectorParameterValue("Tinta", L.CapelliColore * (K == Ks ? 0.8f : 1.f)); D->SetScalarParameterValue("Forza", K == Kc ? 2.6f : 2.0f); }
+	// I selettori dell'Atelier hanno un ordine diverso da quello dei vecchi salvataggi.
+	const bool bAtelier = GolaAtelier::Attivo(L);
+	const bool bAnteprima = bAtelier && C->bCreatorOpen;
+	if (bAnteprima) { bElmo = false; bElmoPes = false; }
+	const bool bCoperto = bElmo || (bAtelier && GolaAtelier::Indice(L, TEXT("Cappuccio")) != 0);
+	static constexpr int32 Tagli[] = { -1, 6, 1, 5, 4, 3, 2, 0, 7, 11, 8, 9, 10, 13, 12 };
+	static const TCHAR* Barbe[] = { TEXT(""), TEXT("Barba_beardfaun"), TEXT("Barba_beardscruffy"), TEXT("Barba_vikingbeard"), TEXT("Barba_vikingmoustache"), TEXT("Barba_vikingbeard") };
+	const int32 Ci = bAtelier ? Tagli[FMath::Clamp(GolaAtelier::Indice(L, TEXT("Capelli")), 0, 14)] : L.Capelli;
+	const int32 Si = bAtelier ? GolaAtelier::Indice(L, TEXT("Sopr")) : L.Sopracciglia;
+	const int32 Bi = bAtelier ? FMath::Clamp(GolaAtelier::Indice(L, TEXT("Barba")), 0, 5) :
+		(L.Barba == 1 ? 3 : L.Barba == 2 ? 4 : L.Barba == 3 ? 1 : L.Barba == 4 ? 5 : 0);
+	USkeletalMeshComponent* Kc = GpgMetti(C, TEXT("Capelli"), !bCoperto && Ci >= 0 && Ci < UE_ARRAY_COUNT(Cap) ? FString(TEXT("Cap_")) + Cap[Ci] : FString());
+	USkeletalMeshComponent* Ks = GpgMetti(C, TEXT("Sopracciglia"), FString(TEXT("Sopr_")) + Sop[FMath::Clamp(Si, 0, 4)]);
+	USkeletalMeshComponent* Kb = GpgMetti(C, TEXT("Barba"), Barbe[Bi]);
+	USkeletalMeshComponent* Kf = GpgMetti(C, TEXT("Baffi"), Bi == 5 ? TEXT("Barba_vikingmoustache") : TEXT(""));
+	const FLinearColor Chioma = bAtelier ? GolaAtelier::Tinta(L, TEXT("Chioma")) : L.CapelliColore;
+	for (USkeletalMeshComponent* K : { Kc, Ks, Kb, Kf })
+	{
+		if (!K) continue;
+		K->SetOwnerNoSee(C->bFirstPerson);
+		for (int32 i = 0; i < K->GetNumMaterials(); ++i)
+		{
+			UMaterialInstanceDynamic* D = GpgMid(K, i);
+			if (!D) continue;
+			D->SetVectorParameterValue("Tinta", Chioma * (!bAtelier && K == Ks ? 0.8f : 1.f));
+			D->SetScalarParameterValue("Forza", bAtelier ? 1.f : (K == Kc ? 2.6f : 2.f));
+			D->SetScalarParameterValue("Grigio", bAtelier ? 0.f : 1.f);
+		}
+	}
 	// vestiti: quello che indossi davvero (25 nov); senza armatura, quelli della classe. Sempre vestito
 	struct FGpgAbito { const TCHAR* Nome; const TCHAR* Pezzo; FLinearColor T; float Grigio; };
 	static const FGpgAbito Ab[] = { { TEXT("Giubba imbottita"), TEXT("Veste_Maglione"), FLinearColor(0.3f, 0.2f, 0.12f), 1.f }, { TEXT("Cotta di maglia"), TEXT("Veste_Tunica"), FLinearColor(1.7f, 1.65f, 1.6f), 0.f }, { TEXT("Mantello del Discensore"), TEXT("Veste_Tonaca"), FLinearColor(0.42f, 0.4f, 0.4f), 0.6f },
@@ -80,27 +114,52 @@ void GolaPgVesti(AGolaCharacter* C)
 		{ TEXT("Scaglie dell'Annegato"), TEXT("Veste_Tunica"), FLinearColor(0.75f, 1.02f, 1.08f), 0.85f }, { TEXT("Corteccia Viva"), TEXT("Veste_Tunica"), FLinearColor(0.85f, 0.88f, 0.55f), 0.85f }, { TEXT("Armatura del Giuramento"), TEXT("Veste_Tunica"), FLinearColor(2.4f, 2.35f, 2.2f), 0.8f }, { TEXT("Manto della Lacrima Nera"), TEXT("Veste_Tonaca"), FLinearColor(0.12f, 0.1f, 0.14f), 1.f } };
 	const bool bMaglia = C->Cls == EGolaClass::Spadaccino || C->Cls == EGolaClass::Scudiero;
 	FString Torso = bMaglia ? TEXT("Veste_Tunica") : TEXT("Veste_Maglione"); float Gri = bMaglia ? 0.f : 1.f; FLinearColor Tin = C->Cls == EGolaClass::Spadaccino ? FLinearColor(1.75f, 1.4f, 1.25f) : C->Cls == EGolaClass::Scudiero ? FLinearColor(1.25f, 1.5f, 1.95f) : C->Cls == EGolaClass::Arciere ? FLinearColor(0.16f, 0.2f, 0.1f) : FLinearColor(0.24f, 0.17f, 0.11f);
-	bool bGuanti = C->Indossa.Num() == 0, bAcciaioM = false, bAcciaioP = false;
-	for (const FGolaArmatura& A : C->Indossa) { if (A.Posto == EGolaPosto::Guanti) { bGuanti = true; bAcciaioM = A.bPesante; } if (A.Posto == EGolaPosto::Stivali) bAcciaioP = A.bPesante; if (A.Posto == EGolaPosto::Corpo) for (const FGpgAbito& Q : Ab) if (A.Nome == Q.Nome) { Torso = Q.Pezzo; Tin = Q.T; Gri = Q.Grigio; } }
+	const FLinearColor Cuoio = bAtelier ? GolaAtelier::Tinta(L, TEXT("Cuoio")) : FLinearColor::White;
+	const FLinearColor Stoffa = bAtelier ? GolaAtelier::Tinta(L, TEXT("Stoffa")) : FLinearColor::White;
+	if (bAtelier)
+	{
+		static const TCHAR* Abiti[] = { TEXT("Veste_Tunica"), TEXT("Veste_Maglione"), TEXT("Veste_Tonaca") };
+		const int32 Scelta = FMath::Clamp(GolaAtelier::Indice(L, TEXT("Abito")), 0, 2);
+		Torso = Abiti[Scelta];
+		Gri = 0.f;
+		Tin = Stoffa * (Scelta == 0 ? 1.f : 0.54f);
+	}
+	// Il corredo iniziale ha l'aspetto scelto. Gli equipaggiamenti successivi
+	// restano visibili in gioco, con i loro materiali, senza alterare la ricetta.
+	bool bGuanti = bAtelier ? GolaAtelier::Indice(L, TEXT("Guanti")) != 0 : C->Indossa.IsEmpty();
+	bool bAcciaioM = false, bAcciaioP = false;
+	if (!bAnteprima) for (const FGolaArmatura& A : C->Indossa)
+	{
+		if (A.Posto == EGolaPosto::Guanti && (!bAtelier || A.Nome != TEXT("Guanti da lavoro"))) { bGuanti = true; bAcciaioM = A.bPesante; }
+		if (A.Posto == EGolaPosto::Stivali) bAcciaioP = A.bPesante;
+		if (A.Posto == EGolaPosto::Corpo && (!bAtelier || A.Nome != TEXT("Giubba imbottita")))
+			for (const FGpgAbito& Q : Ab) if (A.Nome == Q.Nome) { Torso = Q.Pezzo; Tin = Q.T; Gri = Q.Grigio; break; }
+	}
 	auto Tingi = [](USkeletalMeshComponent* K, FLinearColor T, float G) { if (K) for (int32 i = 0; i < K->GetNumMaterials(); i++) if (UMaterialInstanceDynamic* D = GpgMid(K, i)) { D->SetVectorParameterValue("Tinta", T); D->SetScalarParameterValue("Grigio", G); } };
 	if (C->GearMesh) { USkeletalMesh* Tr = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Protagonista/SK_PG_%s.SK_PG_%s"), *Torso, *Torso), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		if (C->GearMesh->GetSkeletalMeshAsset() != Tr) { C->GearMesh->EmptyOverrideMaterials(); C->GearMesh->SetSkeletalMesh(Tr); }
 		C->GearMesh->SetRelativeScale3D(FVector(1.f)); C->GearMesh->SetLeaderPoseComponent(M); C->GearMesh->SetVisibility(Tr != nullptr); if (Tr) Tingi(C->GearMesh, Tin, Gri); }
-	GpgMetti(C, TEXT("Pantaloni"), Torso == TEXT("Veste_Tonaca") ? TEXT("") : TEXT("Veste_Pantaloni")); Tingi(GpgMetti(C, TEXT("Stivali"), TEXT("Veste_Stivali")), bAcciaioP ? FLinearColor(0.75f, 0.76f, 0.8f) : FLinearColor(0.8f, 0.74f, 0.68f), bAcciaioP ? 1.f : 0.f);
-	Tingi(GpgMetti(C, TEXT("Elmo"), bElmo ? TEXT("Veste_Cappuccio") : TEXT("")), bElmoPes ? FLinearColor(1.1f, 1.12f, 1.2f) : FLinearColor(0.8f, 0.6f, 0.45f), bElmoPes ? 1.f : 0.f);   /* cappuccio di cuoio o camaglio di ferro */
-	Tingi(GpgMetti(C, TEXT("Guanti"), bGuanti ? TEXT("Veste_Guanti") : TEXT("")), bAcciaioM ? FLinearColor(2.2f, 2.25f, 2.4f) : FLinearColor(1.f, 0.85f, 0.7f), bAcciaioM ? 1.f : 0.f);
+	Tingi(GpgMetti(C, TEXT("Pantaloni"), Torso == TEXT("Veste_Tonaca") ? TEXT("") : TEXT("Veste_Pantaloni")), Cuoio, 0.f);
+	Tingi(GpgMetti(C, TEXT("Stivali"), TEXT("Veste_Stivali")), bAcciaioP ? FLinearColor(0.75f, 0.76f, 0.8f) : (bAtelier ? Cuoio : FLinearColor(0.8f, 0.74f, 0.68f)), bAcciaioP ? 1.f : 0.f);
+	USkeletalMeshComponent* Cappuccio = GpgMetti(C, TEXT("Elmo"), bCoperto ? TEXT("Veste_Cappuccio") : TEXT(""));
+	if (Cappuccio) Cappuccio->SetOwnerNoSee(C->bFirstPerson);
+	Tingi(Cappuccio, bElmoPes ? FLinearColor(1.1f, 1.12f, 1.2f) : (bAtelier ? Stoffa * 0.54f : FLinearColor(0.8f, 0.6f, 0.45f)), bElmoPes ? 1.f : 0.f);
+	Tingi(GpgMetti(C, TEXT("Guanti"), bGuanti ? TEXT("Veste_Guanti") : TEXT("")), bAcciaioM ? FLinearColor(2.2f, 2.25f, 2.4f) : (bAtelier ? Cuoio : FLinearColor(1.f, 0.85f, 0.7f)), bAcciaioM ? 1.f : 0.f);
+	GolaOrnamenti::Aggiorna(C, bCoperto, Torso);
 	// pelle e occhi
 	static const TCHAR* PM[] = { TEXT("M_Giovane"), TEXT("M_Adulto"), TEXT("M_Anziano"), TEXT("M_Africano"), TEXT("M_Asiatico"), TEXT("M_Lentiggini"), TEXT("M_Rosso"), TEXT("M_Tatuato"), TEXT("M_Aksel") };
 	static const TCHAR* PF[] = { TEXT("F_Giovane"), TEXT("F_Adulta"), TEXT("F_Anziana"), TEXT("F_Africana"), TEXT("F_Asiatica"), TEXT("F_Lentiggini"), TEXT("F_Rossa"), TEXT("F_Chiara"), TEXT("F_Chiara") };
 	const float* Tp = L.Tratti.Find(TEXT("TipoPelle")); const int32 Pi = FMath::Clamp(Tp ? FMath::RoundToInt(*Tp) : 0, 0, 8);
-	UTexture2D* Pel = GpgTex(FString(TEXT("T_PG_Pelle_")) + (bF ? PF[Pi] : PM[Pi]));
+	UTexture2D* Pel = bAtelier ? nullptr : GpgTex(FString(TEXT("T_PG_Pelle_")) + (bF ? PF[Pi] : PM[Pi]));
+	if (!Pel) Pel = GpgTex((bF || (bAtelier && L.Sesso == EGolaSesso::Neutro)) ? TEXT("T_PG_Pelle_F_Giovane") : TEXT("T_PG_Pelle_M_Giovane"));
 	static const TCHAR* Oc[] = { TEXT("brown"), TEXT("brownlight"), TEXT("brownlight"), TEXT("green"), TEXT("bluegreen"), TEXT("blue"), TEXT("ice"), TEXT("grey"), TEXT("grey"), TEXT("grey"), TEXT("brownlight"), TEXT("brown") };
-	const int32 Oi = FMath::Clamp(FGolaCreator::NearestPal(L, TEXT("ColoreOcchi")), 0, 11); UTexture2D* Occ = GpgTex(FString(TEXT("T_PG_Occhi_")) + Oc[Oi]);
+	const int32 Oi = FMath::Clamp(FGolaCreator::NearestPal(L, TEXT("ColoreOcchi")), 0, 11); UTexture2D* Occ = bAtelier ? nullptr : GpgTex(FString(TEXT("T_PG_Occhi_")) + Oc[Oi]);
+	if (!Occ) Occ = GpgTex(TEXT("T_PG_Occhi_lightblue"));
 	const TArray<FName> Sl = M->GetMaterialSlotNames();
 	for (int32 i = 0; i < M->GetNumMaterials(); i++) { const FString N = (Sl.IsValidIndex(i) ? Sl[i].ToString() : FString()).ToLower(); UMaterialInstanceDynamic* D = GpgMid(M, i); if (!D) continue;
 		if (N.Contains(TEXT("pelle"))) { if (Pel) D->SetTextureParameterValue("Pelle", Pel); D->SetVectorParameterValue("Tinta", GolaPgTintaPelle(L)); }
-		else if (N.Contains(TEXT("occhi"))) { if (Occ) D->SetTextureParameterValue("Occhi", Occ); D->SetVectorParameterValue("Tinta", Oi == 8 ? FLinearColor(0.9f, 0.6f, 1.4f) : Oi == 9 ? FLinearColor(1.6f, 0.35f, 0.3f) : Oi == 10 ? FLinearColor(1.4f, 1.15f, 0.6f) : Oi == 11 ? FLinearColor(0.35f, 0.35f, 0.35f) : FLinearColor::White); }
-		else if (N.Contains(TEXT("ciglia"))) { D->SetVectorParameterValue("Tinta", FLinearColor(0.16f, 0.12f, 0.09f)); D->SetScalarParameterValue("Forza", 1.2f); } }
+		else if (N.Contains(TEXT("occhi"))) { if (Occ) D->SetTextureParameterValue("Occhi", Occ); D->SetVectorParameterValue("Tinta", bAtelier ? GolaAtelier::Tinta(L, TEXT("Iride")) : Oi == 8 ? FLinearColor(0.9f, 0.6f, 1.4f) : Oi == 9 ? FLinearColor(1.6f, 0.35f, 0.3f) : Oi == 10 ? FLinearColor(1.4f, 1.15f, 0.6f) : Oi == 11 ? FLinearColor(0.35f, 0.35f, 0.35f) : FLinearColor::White); }
+		else if (N.Contains(TEXT("ciglia"))) { D->SetVectorParameterValue("Tinta", bAtelier ? FLinearColor::FromSRGBColor(FColor(53, 30, 21)) : FLinearColor(0.16f, 0.12f, 0.09f)); D->SetScalarParameterValue("Forza", bAtelier ? 1.f : 1.2f); } }
 }
 
 // ---------------------------------------------------------------- -fotopg: otto personaggi, corpo intero e volto (Saved/Foto/pg_N_corpo.png, pg_N_volto.png)
@@ -154,6 +213,22 @@ void GolaSpadaVera(UStaticMeshComponent* W)
 // ogni mezzo secondo: se hai cambiato armatura, il protagonista si cambia
 void GolaPgControlla(AGolaCharacter* P, float Dt)
 {
-	static float T = 0.f; static FString Prima; T -= Dt; if (T > 0.f || !P || !GpgAttivo) return; T = 0.5f;
-	FString Ora; for (const FGolaArmatura& A : P->Indossa) Ora += A.Nome + TEXT("|"); if (Ora == Prima) return; Prima = Ora; GolaPgVesti(P); P->ApplyMorphs();
+	if (!P || !GpgAttivo) return;
+	GolaOrnamenti::Visibilita(P);
+	if (const auto* Tabella = GpgPezzi.Find(P))
+		if (const auto* Elmo = Tabella->Find(TEXT("Elmo")); Elmo && Elmo->IsValid() && (*Elmo)->bOwnerNoSee != P->bFirstPerson)
+			(*Elmo)->SetOwnerNoSee(P->bFirstPerson);
+	static float T = 0.f;
+	static FString Prima;
+	static TWeakObjectPtr<AGolaCharacter> Ultimo;
+	T -= Dt;
+	if (T > 0.f && Ultimo.Get() == P) return;
+	T = 0.5f;
+	FString Ora = P->bCreatorOpen ? TEXT("anteprima|") : TEXT("gioco|");
+	for (const FGolaArmatura& A : P->Indossa) Ora += A.Nome + TEXT("|");
+	if (Ultimo.Get() == P && Ora == Prima) return;
+	Prima = Ora;
+	Ultimo = P;
+	GolaPgVesti(P);
+	P->ApplyMorphs();
 }

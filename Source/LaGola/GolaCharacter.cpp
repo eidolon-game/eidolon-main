@@ -112,6 +112,7 @@ void AGolaCharacter::BeginPlay() {
 	if (FParse::Param(FCommandLine::Get(), TEXT("collaudo"))) { FGolaCreator::Randomize(Look); ApplyLook(); StartPlay(); StartSelfTest(); }
 	else if (FParse::Param(FCommandLine::Get(), TEXT("foto"))) { StartPhotoTour(); }
 	else if (FParse::Param(FCommandLine::Get(), TEXT("partita")) || FParse::Param(FCommandLine::Get(), TEXT("camminata"))) { FGolaCreator::Randomize(Look); ApplyLook(); StartPlay(); PartitaT = 0.f; }
+	else if (FParse::Param(FCommandLine::Get(), TEXT("atelier"))) OpenCreator(false);
 	else if (FParse::Param(FCommandLine::Get(), TEXT("salta"))) StartPlay();
 	else EnterMenuCamera(0);
 }
@@ -1057,7 +1058,12 @@ static void GolaCameraOcclusione(AGolaCharacter* P) {
 	for (auto It = GolaOcclNascosti.CreateIterator(); It; ++It) { UPrimitiveComponent* C = It->Get(); if (!C) { It.RemoveCurrent(); continue; } if (!Ora.Contains(C)) { C->SetVisibility(true); It.RemoveCurrent(); } }
 	for (UPrimitiveComponent* C : Ora) if (C->IsVisible() && !GolaOcclNascosti.Contains(C)) { C->SetVisibility(false); GolaOcclNascosti.Add(C); }
 }
-void AGolaCharacter::Tick(float Dt) { GOLA_PROF("Personaggio"); GolaCameraOcclusione(this); GolaArmaVfxTick(this, Dt); { extern void GolaArenaTick(AGolaCharacter*, float); GolaArenaTick(this, Dt); extern void GolaMusicaTick(AGolaCharacter*, float); GolaMusicaTick(this, Dt); extern void GolaMagiaTick(AGolaCharacter*, float); GolaMagiaTick(this, Dt); }   /* (27 nov) arena dei padroni (GolaArena.cpp) */ { extern void GolaOsservatoreTick(UWorld*, APlayerController*, float); static float MzOssT = 0.f; MzOssT += Dt; GolaOsservatoreTick(GetWorld(), Cast<APlayerController>(GetController()), MzOssT); }   /* (20 nov) scatti e popping: Saved/osservatore.txt */
+void AGolaCharacter::Tick(float Dt) {
+#if !UE_BUILD_SHIPPING
+	static const bool bProvaAtelier = FParse::Param(FCommandLine::Get(), TEXT("provaatelier"));
+	if (bProvaAtelier) { extern void GolaProvaAtelier(AGolaCharacter*, float); GolaProvaAtelier(this, Dt); }
+#endif
+	 GOLA_PROF("Personaggio"); GolaCameraOcclusione(this); GolaArmaVfxTick(this, Dt); { extern void GolaArenaTick(AGolaCharacter*, float); GolaArenaTick(this, Dt); extern void GolaMusicaTick(AGolaCharacter*, float); GolaMusicaTick(this, Dt); extern void GolaMagiaTick(AGolaCharacter*, float); GolaMagiaTick(this, Dt); }   /* (27 nov) arena dei padroni (GolaArena.cpp) */ { extern void GolaOsservatoreTick(UWorld*, APlayerController*, float); static float MzOssT = 0.f; MzOssT += Dt; GolaOsservatoreTick(GetWorld(), Cast<APlayerController>(GetController()), MzOssT); }   /* (20 nov) scatti e popping: Saved/osservatore.txt */
 	Super::Tick(Dt);
 	UpdatePlayerAnim(Dt); AuraTick(Dt); AdeguaStileAllArma(); StatiTick(Dt); GolaEbbrezzaTick(this);
 	GolaFameTick(this, Dt);   /* (19 nov) la Fame si spegne se non attacchi */
@@ -1239,8 +1245,9 @@ void AGolaCharacter::ApplyLook() {
 	const float H = Look.HeightCm() / 180.f; const float Wd = FGolaAppearance::Mid(Look.Corporatura) * (0.8f + Look.Muscoli * 0.3f) * (0.9f + Look.Grasso * 0.3f);
 	GetMesh()->SetRelativeScale3D(FVector(Wd, Wd, H)); GetCapsuleComponent()->SetCapsuleHalfHeight(92.f * H);
 	if (USkeletalMeshComponent* M = GetMesh()) for (int32 i = 0; i < M->GetNumBones(); i++) { const FName B = M->GetBoneName(i); const FVector S = Look.BoneScale(B); if (!S.Equals(FVector(1.f))) { /* applicato dal PoseableMesh/AnimBP quando disponibile */ } }
-	if (bGolaBody) { GetMesh()->SetRelativeScale3D(FVector(H * GolaUnitaCorpo(GetMesh()))); if (!bMounted) GetMesh()->SetRelativeLocation(FVector(0, 0, -92.f * H)); ApplyMorphs(); ApplyHeadParts();   // i piedi restano a terra anche per nani e giganti
+	if (bGolaBody) { GetMesh()->SetRelativeScale3D(FVector(H * GolaUnitaCorpo(GetMesh()))); if (!bMounted) GetMesh()->SetRelativeLocation(FVector(0, 0, -92.f * H)); ApplyHeadParts();   // i piedi restano a terra anche per nani e giganti
 		{ extern bool GolaPgAttivo(); extern void GolaPgVesti(AGolaCharacter*); if (GolaPgAttivo()) { GolaPgVesti(this); ApplyMorphs(); VoltoKarma = -999.f; return; } }   /* (24 nov) protagonista nuovo: pelli, capelli e vestiti fotografici */
+		ApplyMorphs();
 		// colore della pelle e dei capelli dal creatore (i materiali di Blender erano grigi)
 		if (AGolaGameMode* GMc = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GMc->BaseMat) {
 			USkeletalMeshComponent* M = GetMesh(); const TArray<FName> Sl = M->GetMaterialSlotNames();

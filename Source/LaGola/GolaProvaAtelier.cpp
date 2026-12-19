@@ -1,0 +1,113 @@
+#include "GolaCharacter.h"
+#if !UE_BUILD_SHIPPING
+#include "GolaAtelier.h"
+#include "GolaSave.h"
+#include "GolaGameMode.h"
+#include "Animation/MorphTarget.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Kismet/GameplayStatics.h"
+#include "UnrealClient.h"
+
+void GolaPgPezziDi(AGolaCharacter*, TArray<USkeletalMeshComponent*>&);
+bool GolaPgAttivo();
+
+// Solo -provaatelier. Il test serializza in memoria e non apre lo slot del giocatore.
+void GolaProvaAtelier(AGolaCharacter* P, float Dt)
+{
+    static int32 Passo = -1, Errori = 0;
+    static float Attesa = 2.f;
+    static bool bFoto = false;
+    static const EGolaSpecie Origini[] = { EGolaSpecie::Umano, EGolaSpecie::Elfo, EGolaSpecie::ElfoScuro,
+        EGolaSpecie::Orco, EGolaSpecie::Nano, EGolaSpecie::Demone };
+    if (Passo > 32 || FScreenshotRequest::IsScreenshotRequested()) return;
+    Attesa -= Dt;
+    if (Attesa > 0) return;
+    if (Passo < 0)
+    {
+        if (!P->bCreatorOpen) P->OpenCreator(false);
+        Passo = 0;
+        Attesa = 1.f;
+        return;
+    }
+    if (bFoto)
+    {
+        const FString Nome = FString::Printf(TEXT("atelier_%02d.png"), Passo);
+        FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / Nome, false, false);
+        bFoto = false;
+        ++Passo;
+        Attesa = 0.45f;
+        return;
+    }
+    if (Passo == 31)
+    {
+        if (AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(P)))
+        {
+            GM->CloseMenu();
+            GM->EnterFloor(1);
+            Attesa = 5.f;
+            bFoto = true;
+            return;
+        }
+        ++Errori;
+        ++Passo;
+    }
+    if (Passo == 32)
+    {
+        UE_LOG(LogTemp, Warning, TEXT("[PROVA_ATELIER] %s profili=30 errori=%d"), Errori ? TEXT("KO") : TEXT("PASS"), Errori);
+        ++Passo;
+        FPlatformMisc::RequestExit(false);
+        return;
+    }
+    if (Passo == 30)
+    {
+        P->CloseCreator(true);
+        if (!GolaAtelier::Attivo(P->Look) || P->bCreatorOpen || !GolaPgAttivo()) ++Errori;
+        Attesa = 3.f;
+        bFoto = true;
+        return;
+    }
+    P->Look.Specie = Origini[Passo / 5];
+    GolaAtelier::Profilo(P->Look, Passo % 5);
+    P->CreatorTab = Passo / 5;
+    P->CreatorRow = 0;
+    P->ApplyLook();
+    TArray<USkeletalMeshComponent*> Parti;
+    GolaPgPezziDi(P, Parti);
+    bool bOk = P->bCreatorOpen && GolaPgAttivo() && Parti.Num() >= 2 && P->GearMesh;
+    if (P->GearMesh) Parti.Add(P->GearMesh);
+    const auto Pesi = GolaAtelier::Pesi(P->Look);
+    int32 Attive = 0;
+    Parti.Add(P->GetMesh());
+    int32 Forme = 0;
+    for (USkeletalMeshComponent* Parte : Parti)
+    {
+        USkeletalMesh* Modello = Parte->GetSkeletalMeshAsset();
+        if (!Modello || !Parte->IsVisible()) { bOk = false; continue; }
+        for (int32 I = 0; I < Parte->GetNumMaterials(); ++I)
+            if (!Parte->GetMaterial(I)) bOk = false;
+        Forme += Modello->GetMorphTargets().Num();
+        for (const UMorphTarget* Tratto : Modello->GetMorphTargets())
+        {
+            if (!Tratto) continue;
+            const FName Nome = Tratto->GetFName();
+            const float Atteso = GolaAtelier::PesoMorph(Nome, Pesi);
+            if (!FMath::IsNearlyZero(Atteso)) ++Attive;
+            if (!FMath::IsNearlyEqual(Parte->GetMorphTarget(Nome), Atteso, 0.001f)) bOk = false;
+        }
+        if (Parte == P->GetMesh() && Modello->GetMorphTargets().Num() < 113) bOk = false;
+    }
+    UGolaSaveGame* Salva = NewObject<UGolaSaveGame>();
+    Salva->Look = P->Look;
+    TArray<uint8> Dati;
+    const UGolaSaveGame* Letto = UGameplayStatics::SaveGameToMemory(Salva, Dati)
+        ? Cast<UGolaSaveGame>(UGameplayStatics::LoadGameFromMemory(Dati)) : nullptr;
+    if (!Letto || !FGolaAppearance::StaticStruct()->CompareScriptStruct(&Salva->Look, &Letto->Look, 0)) bOk = false;
+    if (!Attive) bOk = false;
+    if (!bOk) ++Errori;
+    UE_LOG(LogTemp, Warning, TEXT("[PROVA_ATELIER] %02d %s parti=%d forme=%d attive=%d"), Passo, bOk ? TEXT("OK") : TEXT("KO"), Parti.Num(), Forme, Attive);
+    bFoto = (Passo % 5 == 0 || Passo == 27);
+    Attesa = bFoto ? 2.8f : .32f;
+    if (!bFoto) ++Passo;
+}
+#endif
