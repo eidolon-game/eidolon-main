@@ -29,6 +29,10 @@ namespace {
 #include "GolaTraccia.h"
 #include "GolaNinna.h"
 
+bool GolaVarnCrea(AGolaGameMode* GM, const FVector& Base);
+bool GolaVarnPosa(AGolaGameMode* GM, const FVector& Base);
+void GolaVarnFine(AGolaGameMode* GM);
+
 extern bool GolaArenaAttiva();
 extern bool GolaStanzaBossDentro(const FVector& L);
 
@@ -102,6 +106,7 @@ namespace GolaEpilogo
 		GM->FinPasso = 2;
 		GM->FinT = 0.f;
 		GM->Flags.Add(TEXT("fin_ombra"));
+		UE_LOG(LogTemp, Display, TEXT("[EPILOGO] sonno seconda_fase"));
 		A->BossName = TEXT("Abel, la voce nel buio");
 		GM->BossBarName = A->BossName;
 		A->HP = A->MaxHP / 3.f;
@@ -187,6 +192,7 @@ AGolaFoe* AGolaGameMode::FinaleAbel(const FVector& At, bool bUltimo) {
 
 void AGolaGameMode::FinaleChiudi()
 {
+	if (FinFase == 3 || FinGigante.Num()) GolaVarnFine(this);
 	for (auto& MzPezzo : FinGigante) if (AActor* MzParte = MzPezzo.Get()) MzParte->Destroy();
 	FinGigante.Empty();
 	FinGiganteOff.Empty();
@@ -210,15 +216,18 @@ void AGolaGameMode::FinaleGigante()
 	// Il gigante emerge dalla voragine al centro di Soglia.
 	const FVector Gb = GolaVoragine + FVector(0, 0, -15000);
 	FinGigante.Empty(); FinGiganteOff.Empty();
-	auto Pezzo = [&](UStaticMesh* M, const FVector& Off, const FVector& S, FLinearColor C, const FRotator& Rr) { if (AActor* X = Prop(M, Gb + Off, S, C, false)) { X->SetActorRotation(Rr); FinGigante.Add(X); FinGiganteOff.Add(Off); } };
-	const FLinearColor Sale(0.78f, 0.76f, 0.7f), Carne(0.45f, 0.3f, 0.28f);
-	Pezzo(CylMesh, FVector(0, 0, 4000), FVector(55.f, 45.f, 90.f), Sale, FRotator::ZeroRotator);               // il busto (90 m)
-	Pezzo(SphereMesh, FVector(0, -800, 10500), FVector(40.f, 36.f, 38.f), Carne, FRotator::ZeroRotator);       // la testa
-	Pezzo(SphereMesh, FVector(-1400, -2600, 11000), FVector(5.f, 5.f, 5.f), FLinearColor(0.9f, 0.1f, 0.05f), FRotator::ZeroRotator);   // gli occhi rossi
-	Pezzo(SphereMesh, FVector(1400, -2600, 11000), FVector(5.f, 5.f, 5.f), FLinearColor(0.9f, 0.1f, 0.05f), FRotator::ZeroRotator);
-	Pezzo(CylMesh, FVector(-4200, 0, 6500), FVector(16.f, 16.f, 70.f), Sale, FRotator(0, 0, 15.f));          // il braccio sinistro, aggrappato all'orlo
-	Pezzo(CylMesh, FVector(3000, -8000, 5500), FVector(15.f, 15.f, 110.f), Sale, FRotator(-62.f, 90.f, 0));   // il braccio destro, allungato verso Soglia
-	Pezzo(SphereMesh, FVector(3000, -16500, 1200), FVector(22.f, 26.f, 10.f), Carne, FRotator::ZeroRotator);  // la mano, appoggiata oltre le mura
+	if (!GolaVarnCrea(this, Gb))
+	{
+		auto Pezzo = [&](UStaticMesh* M, const FVector& Off, const FVector& S, FLinearColor C, const FRotator& Rr) { if (AActor* X = Prop(M, Gb + Off, S, C, false)) { X->SetActorRotation(Rr); FinGigante.Add(X); FinGiganteOff.Add(Off); } };
+		const FLinearColor Sale(0.78f, 0.76f, 0.7f), Carne(0.45f, 0.3f, 0.28f);
+		Pezzo(CylMesh, FVector(0, 0, 4000), FVector(55.f, 45.f, 90.f), Sale, FRotator::ZeroRotator);               // il busto (90 m)
+		Pezzo(SphereMesh, FVector(0, -800, 10500), FVector(40.f, 36.f, 38.f), Carne, FRotator::ZeroRotator);       // la testa
+		Pezzo(SphereMesh, FVector(-1400, -2600, 11000), FVector(5.f, 5.f, 5.f), FLinearColor(0.9f, 0.1f, 0.05f), FRotator::ZeroRotator);   // gli occhi rossi
+		Pezzo(SphereMesh, FVector(1400, -2600, 11000), FVector(5.f, 5.f, 5.f), FLinearColor(0.9f, 0.1f, 0.05f), FRotator::ZeroRotator);
+		Pezzo(CylMesh, FVector(-4200, 0, 6500), FVector(16.f, 16.f, 70.f), Sale, FRotator(0, 0, 15.f));          // il braccio sinistro, aggrappato all'orlo
+		Pezzo(CylMesh, FVector(3000, -8000, 5500), FVector(15.f, 15.f, 110.f), Sale, FRotator(-62.f, 90.f, 0));   // il braccio destro, allungato verso Soglia
+		Pezzo(SphereMesh, FVector(3000, -16500, 1200), FVector(22.f, 26.f, 10.f), Carne, FRotator::ZeroRotator);  // la mano, appoggiata oltre le mura
+	}
 }
 
 void AGolaGameMode::FinaleRiprendi()
@@ -409,10 +418,15 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 		break; }
 	case 3: {   // FASE 2: il gigante esce dalla Gola. Tasti a tempo
 		const float Su = FMath::Clamp(FinT / 8.f, 0.f, 1.f); const float Z = -15000.f + 15000.f * FMath::InterpEaseOut(0.f, 1.f, Su, 2.f) + (QteOk >= QteN ? -15000.f * FMath::Clamp((FinT - FinCadeT) / 5.f, 0.f, 1.f) : 0.f);
-		for (int32 i = 0; i < FinGigante.Num(); i++) if (AActor* X = FinGigante[i].Get()) X->SetActorLocation(GolaVoragine + FVector(0, 0, Z) + FinGiganteOff[i]);
+		if (!GolaVarnPosa(this, GolaVoragine + FVector(0, 0, Z)))
+			for (int32 i = 0; i < FinGigante.Num(); i++) if (AActor* X = FinGigante[i].Get()) X->SetActorLocation(GolaVoragine + FVector(0, 0, Z) + FinGiganteOff[i]);
 		if (FinT < 8.5f) break;
 		if (QteOk >= QteN) { if (FinT - FinCadeT > 5.5f) {   // è caduto: gli entri dentro
-				for (auto& W : FinGigante) if (AActor* X = W.Get()) X->Destroy(); FinGigante.Empty(); FinaleDentro(P); } break; }
+				GolaVarnFine(this);
+				for (auto& W : FinGigante) if (AActor* X = W.Get()) X->Destroy();
+				FinGigante.Empty();
+				FinGiganteOff.Empty();
+				FinaleDentro(P); } break; }
 		if (QteKind < 0) { QteKind = FMath::RandRange(0, 2); QteMax = FMath::Lerp(1.9f, 1.1f, QteOk / (float)FMath::Max(1, QteN - 1)); QteT = QteMax;
 			static const TCHAR* Cosa[] = { TEXT("La mano del gigante cala sulla piazza."), TEXT("Il gigante spalanca la bocca: dentro c'è la Gola."), TEXT("Abel lancia pugnali dalla spalla."), TEXT("Il gigante ti afferra per una gamba."), TEXT("Una costola si stacca e cade."), TEXT("Ti arrampichi sul braccio, verso la gola."), TEXT("L'occhio rosso è a un passo.") };
 			Msg(Cosa[QteOk % UE_ARRAY_COUNT(Cosa)]); }
@@ -566,6 +580,7 @@ void AGolaGameMode::FinaleFine(AGolaCharacter* P)
 			: TEXT("Abel si sbriciola. Mira ti chiede della zuppa. Le prometti che la finirete. Sorride e chiude gli occhi fra le tue braccia.");
 		if (Flags.Contains(TEXT("eva_salva"))) Msg(TEXT("Sui gradini del Tempio Eva ti aspetta ancora."));
 	}
+	UE_LOG(LogTemp, Display, TEXT("[EPILOGO] concluso sonno=%d"), bMzCanto ? 1 : 0);
 	ShowArea(MzTitolo, TEXT("FINE"));
 	GolaEpilogo::Dialogo(this, TEXT("fin_epilogo"), *MzTitolo, *MzVoce, TEXT("Ritorna a Soglia"));
 	SaveGame(TEXT("finale_fatto"));

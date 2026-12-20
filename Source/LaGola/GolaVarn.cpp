@@ -1,0 +1,213 @@
+// Varn, la montagna addormentata. GolaFinale conserva tempi, danni e scelte.
+// L'intero scheletro è sostituibile, senza aggiungere dipendenze al GameMode.
+#include "GolaGameMode.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInterface.h"
+#include "Math/RotationMatrix.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "GolaVarnPosa.inl"
+
+extern UStaticMesh* GolaNuovoModello(const TCHAR* Gruppo, const TCHAR* Nome);
+extern float GolaTerrenoAltezza(float X, float Y);
+bool GolaVarnPosa(AGolaGameMode* GM, const FVector& Base);
+void GolaVarnFine(AGolaGameMode* GM);
+
+namespace GolaVarn
+{
+    // Quote estreme espresse in metri. Controlliamo anche assi e perni,
+    // perché un'importazione con origine ricentrata separerebbe gli arti.
+    struct FModule
+    {
+        const TCHAR* Name;
+        V Low, High;
+    };
+    static constexpr FModule Modules[] =
+    {
+        {TEXT("VarnBusto"), {-41.29,-26.31,-21.}, {42.38,26.16,97.}},
+        {TEXT("VarnTesta"), {-22.53,-23.33,-2.}, {22.41,18.16,46.57}},
+        {TEXT("VarnMandibola"), {-14.85,-20.20,-16.48}, {14.88,2.13,2.81}},
+        {TEXT("VarnCostola"), {-10.25,-3.45,-3.62}, {18.2,37.08,10.33}},
+        {TEXT("VarnOmeroS"), {-14.01,-60.84,-11.93}, {12.04,7.,15.01}},
+        {TEXT("VarnAvambraccioS"), {-11.75,-64.32,-8.84}, {11.81,4.15,14.4}},
+        {TEXT("VarnManoS"), {-10.22,-33.85,-7.62}, {16.86,3.,5.44}},
+        {TEXT("VarnOmeroD"), {-11.68,-60.84,-11.94}, {14.07,7.,15.03}},
+        {TEXT("VarnAvambraccioD"), {-11.75,-64.32,-8.84}, {11.8,4.15,14.25}},
+        {TEXT("VarnManoD"), {-10.19,-17.15,-5.61}, {10.75,3.,5.44}},
+        {TEXT("VarnDitaD"), {-11.67,-19.85,-5.73}, {11.64,1.20,2.26}},
+        {TEXT("VarnPolliceD"), {-10.45,-15.32,-6.50}, {1.66,3.94,3.35}},
+        {TEXT("VarnAbel"), {-2.82,-1.68,-4.40}, {3.94,3.86,2.18}},
+        {TEXT("VarnPugnali"), {-.76,-.84,-.28}, {.76,.52,.06}}
+    };
+    static_assert(UE_ARRAY_COUNT(Modules) == Parts);
+
+    struct FScene
+    {
+        TWeakObjectPtr<AGolaGameMode> Owner;
+        TWeakObjectPtr<ACameraActor> Lens;
+        TWeakObjectPtr<AActor> Before;
+        Beats Timeline{};
+        Terrain Height{};
+    };
+
+    static TArray<FScene> Sessions;
+    static FVector UEVec(V Q) { return FVector(Q.x, Q.y, Q.z); }
+    static FQuat UERotation(const Frame& F)
+    {
+        return FRotationMatrix::MakeFromXY(UEVec(F.i), UEVec(F.j)).ToQuat();
+    }
+
+    static bool Ready(UStaticMesh* Mesh, const FModule& Module)
+    {
+        if (!IsValid(Mesh) || Mesh->GetStaticMaterials().IsEmpty()) return false;
+        const FBox Bounds = Mesh->GetBoundingBox();
+        if (!Bounds.IsValid || !Bounds.Min.Equals(UEVec(Module.Low)*100., 2.) ||
+            !Bounds.Max.Equals(UEVec(Module.High)*100., 2.)) return false;
+        for (const FStaticMaterial& Entry : Mesh->GetStaticMaterials())
+            if (!Entry.MaterialInterface) return false;
+        return true;
+    }
+
+    static FScene* Find(const AGolaGameMode* GM)
+    {
+        return Sessions.FindByPredicate([GM](const FScene& S) { return S.Owner.Get() == GM; });
+    }
+
+    static void FrameCamera(AGolaGameMode* GM, FScene& Scene, const Shot& View)
+    {
+        ACameraActor* Lens = Scene.Lens.Get();
+        if (!Lens) return;
+        const FRotator Rotation = (UEVec(View.to)-UEVec(View.from)).Rotation();
+        Lens->SetActorLocationAndRotation(GM->GolaVoragine + UEVec(View.from)*100., Rotation);
+        Lens->GetCameraComponent()->SetFieldOfView(static_cast<float>(View.fov));
+    }
+}
+
+namespace GVarn = GolaVarn;
+
+bool GolaVarnCrea(AGolaGameMode* GM, const FVector& Base)
+{
+    if (!GM || !GM->GetWorld() || GM->FinGigante.Num() || GM->FinGiganteOff.Num()) return false;
+    GolaVarnFine(GM);
+    GVarn::Sessions.RemoveAll([](const GVarn::FScene& Old) { return !Old.Owner.IsValid(); });
+    UStaticMesh* Meshes[GVarn::Parts]{};
+    for (int32 N = 0; N < GVarn::Parts; ++N)
+    {
+        const GVarn::FModule& Module = GVarn::Modules[N];
+        Meshes[N] = GolaNuovoModello(TEXT("Oggetti"), Module.Name);
+        if (!GVarn::Ready(Meshes[N], Module))
+        {
+            UE_LOG(LogTemp, Warning, TEXT("[VARN] Ripiego integrale, verificare %s, materiali e origine"), Module.Name);
+            return false;
+        }
+    }
+
+    FActorSpawnParameters Options;
+    Options.Owner = GM;
+    Options.ObjectFlags |= RF_Transient;
+    Options.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+    AStaticMeshActor* Pieces[GVarn::Parts]{};
+    for (int32 N = 0; N < GVarn::Parts; ++N)
+    {
+        AStaticMeshActor* Piece = GM->GetWorld()->SpawnActor<AStaticMeshActor>(Base, FRotator::ZeroRotator, Options);
+        Pieces[N] = Piece;
+        UStaticMeshComponent* Shape = Piece ? Piece->GetStaticMeshComponent() : nullptr;
+        if (Shape)
+        {
+            Shape->SetMobility(EComponentMobility::Movable);
+            Shape->SetCanEverAffectNavigation(false);
+            Shape->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            Shape->SetGenerateOverlapEvents(false);
+            Shape->bNeverDistanceCull = true;
+            Shape->SetCastShadow(N != GVarn::Blades);
+        }
+        if (!Shape || !Shape->SetStaticMesh(Meshes[N]))
+        {
+            for (AStaticMeshActor* OwnPiece : Pieces) if (OwnPiece) OwnPiece->Destroy();
+            UE_LOG(LogTemp, Warning, TEXT("[VARN] Ripiego integrale, creazione fallita %s"), GVarn::Modules[N].Name);
+            return false;
+        }
+    }
+
+    GVarn::FScene& Scene = GVarn::Sessions.AddDefaulted_GetRef();
+    Scene.Owner = GM;
+    Scene.Height.plaza = GolaTerrenoAltezza(1200.f, -2000.f)*.01;
+    Scene.Height.left = GolaTerrenoAltezza(-4900.f, 4700.f)*.01;
+    for (AStaticMeshActor* Piece : Pieces)
+    {
+        GM->FloorActors.Add(Piece);
+        GM->FinGigante.Add(Piece);
+        GM->FinGiganteOff.Add(FVector::ZeroVector);
+    }
+
+    APlayerController* PC = UGameplayStatics::GetPlayerController(GM, 0);
+    const bool bRegia = PC && PC->IsLocalController() && !FParse::Param(FCommandLine::Get(), TEXT("noregiavarn"));
+    if (bRegia)
+    {
+        Scene.Before = PC->GetViewTarget();
+        Scene.Lens = GM->GetWorld()->SpawnActor<ACameraActor>(Base, FRotator::ZeroRotator, Options);
+        if (ACameraActor* Lens = Scene.Lens.Get()) Lens->GetCameraComponent()->bConstrainAspectRatio = false;
+    }
+    GolaVarnPosa(GM, Base);
+    if (bRegia && Scene.Lens.IsValid()) PC->SetViewTargetWithBlend(Scene.Lens.Get(), .42f, VTBlend_Cubic);
+    UE_LOG(LogTemp, Display, TEXT("[VARN] Pronto pezzi=%d regia=%d piazza=%.2f orlo=%.2f"),
+           GM->FinGigante.Num(), Scene.Lens.IsValid()?1:0, Scene.Height.plaza, Scene.Height.left);
+    return true;
+}
+
+bool GolaVarnPosa(AGolaGameMode* GM, const FVector& Base)
+{
+    if (!GM || GM->FinGigante.Num() != GVarn::Parts || GM->FinGiganteOff.Num() != GVarn::Parts) return false;
+    GVarn::FScene* Scene = GVarn::Find(GM);
+    if (!Scene) return false;
+    const int Previous = Scene->Timeline.last;
+    Scene->Timeline.Observe(GM->FinT, GM->QteOk, GM->QteN, GM->FinCadeT);
+    const GVarn::Pose P = GVarn::Evaluate(GM->FinT, (Base.Z-GM->GolaVoragine.Z)*.01, Scene->Height, Scene->Timeline);
+    for (int32 N = 0; N < GVarn::Parts; ++N)
+    {
+        AActor* Piece = GM->FinGigante[N].Get();
+        if (!Piece) continue;
+        const bool bHidden = (N == GVarn::Blades && !P.showBlades) || (N == GVarn::Rib && !P.showRib);
+        if (Piece->IsHidden() != bHidden) Piece->SetActorHiddenInGame(bHidden);
+        const FVector Location = GM->GolaVoragine + GVarn::UEVec(P.part[N].p)*100.;
+        GM->FinGiganteOff[N] = Location-Base;
+        if (!bHidden) Piece->SetActorLocationAndRotation(Location, GVarn::UERotation(P.part[N]));
+    }
+    GVarn::FrameCamera(GM, *Scene, P.shot);
+    if (Scene->Timeline.last != Previous)
+        UE_LOG(LogTemp, Display, TEXT("[VARN] Gesto=%d t=%.3f testa_m=%.2f polso_m=%.2f"),
+               Scene->Timeline.last, GM->FinT, P.part[GVarn::Head].p.z, P.part[GVarn::HandR].p.z);
+    return true;
+}
+
+void GolaVarnFine(AGolaGameMode* GM)
+{
+    if (!GM) return;
+    GVarn::FScene* Scene = GVarn::Find(GM);
+    if (!Scene) return;
+    ACameraActor* Lens = Scene->Lens.Get();
+    if (Lens)
+    {
+        APlayerController* PC = UGameplayStatics::GetPlayerController(GM, 0);
+        const bool bInIngresso = PC && PC->PlayerCameraManager &&
+            PC->PlayerCameraManager->PendingViewTarget.Target == Lens;
+        if (PC && (PC->GetViewTarget() == Lens || bInIngresso))
+        {
+            AActor* ReturnTarget = Scene->Before.Get();
+            if (!ReturnTarget) ReturnTarget = PC->GetPawn();
+            if (ReturnTarget) PC->SetViewTarget(ReturnTarget);
+        }
+        Lens->Destroy();
+    }
+    GVarn::Sessions.RemoveAll([GM](const GVarn::FScene& S) { return S.Owner.Get() == GM; });
+    UE_LOG(LogTemp, Display, TEXT("[VARN] Fine regia, controllo restituito"));
+}
