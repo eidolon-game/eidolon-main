@@ -56,6 +56,28 @@ static void Check(const Pose& r, double t)
     Require(r.shot.from.z>12. && Length(r.shot.to-r.shot.from)>3., "camera", t);
 }
 
+static unsigned Grips = 0;
+static void Grip(const Pose& r, double t)
+{
+    const V ahead = Dir(r.shot.to-r.shot.from);
+    const V side = Dir(Cross({0.,0.,1.},ahead));
+    const V up = Cross(ahead,side);
+    const double factor = .5/std::tan(r.shot.fov*3.141592653589793/360.);
+    const V marks[] = {r.part[HandR].Point({0.,-7.,0.}),
+        r.part[Knuckles].Point({-6.,-9.,-.5}),r.part[Knuckles].Point({6.,-9.,-.5}),
+        r.part[Knuckles].Point({0.,-15.,-2.}),r.part[Thumb].Point({-6.,-7.,-1.})};
+    for (V point : marks)
+    {
+        const V v = point-r.shot.from;
+        const double depth = Dot(ahead,v);
+        Require(depth>0., "dito dietro la camera",t);
+        const double x = .5+factor*Dot(side,v)/depth, y = .5-factor*Dot(up,v)/depth*16./9.;
+        Require(x>.25 && x<.75 && y>.08 && y<.71, "presa coperta dal comando",t);
+        Require(point.z>29.16, "mano sotto il tetto della Locanda",t);
+    }
+    ++Grips;
+}
+
 static void Run(Terrain ground, double interval, int hz)
 {
     Beats beats;
@@ -70,6 +92,7 @@ static void Run(Terrain ground, double interval, int hz)
         beats.Observe(t,q,count,fall);
         const Pose r = Evaluate(t,Elevation(t,beats),ground,beats);
         Check(r,t);
+        if (ground.roofs>0. && beats.last==3) Grip(r,t);
         Require(seenRib || !r.showRib, "costola ricomparsa", t);
         Require(seenBlade || !r.showBlades, "lame ricomparse", t);
         if (i>0)
@@ -101,7 +124,7 @@ static void Snapshot(std::ofstream& file, const char* label, double time)
     Beats beats;
     for (int q=0; q<=7 && 8.5+q*1.35<=time; ++q)
         beats.Observe(8.5+q*1.35,q,7,17.95);
-    const Pose p = Evaluate(time, Elevation(time,beats), {3.,15.47}, beats);
+    const Pose p = Evaluate(time, Elevation(time,beats), {4.3,15.47,30.91}, beats);
     file << label << ' ' << p.showRib << ' ' << p.showBlades << ' ' << p.shot.fov;
     WriteV(file,p.shot.from);
     WriteV(file,p.shot.to);
@@ -115,7 +138,7 @@ static void Snapshot(std::ofstream& file, const char* label, double time)
 
 int main(int argc, char** argv)
 {
-    for (const Terrain floor : {Terrain{0.,7.2},Terrain{3.,15.47},Terrain{5.,16.},Terrain{8.,10.}})
+    for (const Terrain floor : {Terrain{0.,7.2},Terrain{3.,15.47},Terrain{5.,16.},Terrain{8.,10.},Terrain{4.3,15.47,30.91}})
         for (const double seconds : {.30,.61,1.35,1.9,4.2})
             for (const int hz : {20,30,60,120})
                 Run(floor,seconds,hz);
@@ -140,6 +163,8 @@ int main(int argc, char** argv)
         out.flush();
         Require(out.good(),"salvataggio pose",0.);
     }
+    std::printf("Varn: %u prese con cinque punti visibili sopra le case\n",Grips);
+    Require(Grips>1000, "prese insufficienti",0.);
     Require(Worst<1.e-5, "la mano non raggiunge il bersaglio",0.);
     Require(Step<170., "scatto di posizione",PeakTime);
     Require(Alignment>.80, "inversione di un osso",PeakTime);

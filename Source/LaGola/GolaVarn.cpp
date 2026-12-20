@@ -2,9 +2,15 @@
 // L'intero scheletro è sostituibile, senza aggiungere dipendenze al GameMode.
 #include "GolaGameMode.h"
 #include "Camera/CameraActor.h"
+#include "CollisionQueryParams.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/AssetManager.h"
+#include "Engine/StreamableManager.h"
+#include "Materials/MaterialInstance.h"
+#include "Misc/PackageName.h"
+#include "TimerManager.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
@@ -57,6 +63,7 @@ namespace GolaVarn
         TWeakObjectPtr<AActor> Before;
         Beats Timeline{};
         Terrain Height{};
+        int32 LastCheck = -1;
     };
 
     static TArray<FScene> Sessions;
@@ -82,22 +89,182 @@ namespace GolaVarn
         return Sessions.FindByPredicate([GM](const FScene& S) { return S.Owner.Get() == GM; });
     }
 
+    // La sola proprietà forte della richiesta è nel timer del mondo.
+    // Chiudere il finale o perdere il GameMode la rilascia, anche se il
+    // giocatore abbandona prima del gigante. Niente puntatori di gioco statici.
+    struct FStream
+    {
+        TSharedPtr<FStreamableHandle> Request;
+        FTimerHandle Timer;
+        TWeakObjectPtr<AGolaGameMode> Owner;
+        int32 Pending = -1;
+        int32 Loaded = -1;
+        int32 Missing = 0;
+    };
+
+    static TArray<TWeakPtr<FStream>> PendingScenes;
+
+    static bool Busy(UMaterialInterface* Material)
+    {
+#if WITH_EDITOR
+        for (int32 Level=0; Level<16 && IsValid(Material); ++Level)
+        {
+            if (Material->IsCompiling()) return true;
+            const UMaterialInstance* Instance = Cast<UMaterialInstance>(Material);
+            Material = Instance ? Instance->Parent.Get() : nullptr;
+        }
+#endif
+        return false;
+    }
+
+    static void CheckStream(const TSharedPtr<FStream>& Stream, int32 Phase, bool bForce)
+    {
+        if (!Stream || !Stream->Request || !Stream->Request->HasLoadCompleted()) return;
+        if (!bForce && Stream->Pending == 0) return;
+        TArray<UStaticMesh*> Loaded;
+        Stream->Request->GetLoadedAssets(Loaded);
+        int32 Count = 0, Waiting = 0;
+        for (UStaticMesh* Mesh : Loaded)
+        {
+            if (!IsValid(Mesh)) continue;
+            ++Count;
+            if (Mesh->IsCompiling()) { ++Waiting; continue; }
+            for (const FStaticMaterial& Entry : Mesh->GetStaticMaterials())
+                if (Busy(Entry.MaterialInterface.Get())) { ++Waiting; break; }
+        }
+        if (bForce || Stream->Pending != Waiting || Stream->Loaded != Count)
+            UE_LOG(LogTemp, Display, TEXT("[VARN_MAT] fase=%d caricati=%d assenti=%d in_preparazione=%d"),
+                Phase,Count,Stream->Missing+Loaded.Num()-Count,Waiting);
+        Stream->Loaded = Count;
+        Stream->Pending = Waiting;
+    }
+
+    static TSharedPtr<FStream> FindStream(AGolaGameMode* GM)
+    {
+        PendingScenes.RemoveAll([](const TWeakPtr<FStream>& Ref){ return !Ref.IsValid(); });
+        for (const TWeakPtr<FStream>& Ref : PendingScenes)
+            if (TSharedPtr<FStream> Batch = Ref.Pin())
+                if (Batch->Owner.Get() == GM) return Batch;
+        return {};
+    }
+
+    // Solo una lettura all'emersione. Le collisioni dei negozi sono più
+    // basse dei colmi dei tetti. Qui servono i vertici della parte visibile.
+    static double Roofs(AGolaGameMode* GM, double Plaza)
+    {
+        const FVector Origin = GM->GolaVoragine;
+        double Roof = Plaza;
+        for (AActor* House : GM->FloorActors)
+        {
+            if (!IsValid(House) || House->IsHidden() || !House->ActorHasTag(TEXT("GolaEsternoCenere"))) continue;
+            const UStaticMeshComponent* Front = Cast<UStaticMeshComponent>(House->GetRootComponent());
+            const UStaticMesh* Mesh = Front ? Front->GetStaticMesh() : nullptr;
+            if (!IsValid(Mesh) || !Front->IsVisible()) continue;
+            const FBox B = Mesh->GetBoundingBox().TransformBy(Front->GetComponentTransform());
+            if (!B.IsValid || B.Max.X < Origin.X-450. || B.Min.X > Origin.X+3100. ||
+                B.Max.Y < Origin.Y-11950. || B.Min.Y > Origin.Y-7700.) continue;
+            Roof = FMath::Max(Roof,(B.Max.Z-Origin.Z)*.01+1.75);
+        }
+        UE_LOG(LogTemp, Display, TEXT("[VARN_PRESA] piazza_m=%.2f appoggio_m=%.2f"),Plaza,Roof);
+        return Roof;
+    }
+
+    static void CheckHand(AGolaGameMode* GM, FScene& Scene, const Pose& P)
+    {
+        const int32 Beat = Scene.Timeline.last;
+        if ((Beat != 0 && Beat != 3) || Scene.LastCheck == Beat || !Scene.Lens.IsValid() ||
+            Scene.Timeline.Age(Beat,GM->FinT) < .31) return;
+        Scene.LastCheck = Beat;
+        const FVector Start = GM->GolaVoragine + UEVec(P.shot.from)*100.;
+        const V Aim[] = {P.part[HandR].Point({0.,-7.,0.}),
+            P.part[Knuckles].Point({-6.,-9.,-.5}), P.part[Knuckles].Point({6.,-9.,-.5}),
+            P.part[Knuckles].Point({0.,-15.,-2.}), P.part[Thumb].Point({-6.,-7.,-1.})};
+        int32 Clear = 0;
+        FString Obstacle = TEXT("-");
+        FCollisionQueryParams Filter(SCENE_QUERY_STAT(GolaVarnPresa),false,Scene.Lens.Get());
+        for (const V Target : Aim)
+        {
+            FHitResult Hit;
+            if (GM->GetWorld()->LineTraceSingleByChannel(Hit,Start,GM->GolaVoragine+UEVec(Target)*100.,ECC_Visibility,Filter))
+                Obstacle = GetNameSafe(Hit.GetActor());
+            else ++Clear;
+        }
+        UE_LOG(LogTemp, Display, TEXT("[VARN_PRESA] gesto=%d t=%.3f liberi=%d/5 ostacolo=%s camera=%s"),
+            Beat,GM->FinT,Clear,*Obstacle,*Start.ToCompactString());
+    }
+
     static void FrameCamera(AGolaGameMode* GM, FScene& Scene, const Shot& View)
     {
         ACameraActor* Lens = Scene.Lens.Get();
         if (!Lens) return;
         const FRotator Rotation = (UEVec(View.to)-UEVec(View.from)).Rotation();
         Lens->SetActorLocationAndRotation(GM->GolaVoragine + UEVec(View.from)*100., Rotation);
-        Lens->GetCameraComponent()->SetFieldOfView(static_cast<float>(View.fov));
+        double Angle = View.fov;
+        if (Scene.Timeline.last == 3 || Scene.Timeline.last == 0)
+        {
+            // Conserva l'ampiezza verticale della presa anche in formato panoramico.
+            int32 W = 0, H = 0;
+            if (const APlayerController* LocalPC = UGameplayStatics::GetPlayerController(GM,0))
+                LocalPC->GetViewportSize(W,H);
+            if (H > 0 && W*9 > H*16)
+                Angle = 2.*FMath::RadiansToDegrees(std::atan(std::tan(FMath::DegreesToRadians(Angle*.5))*W*9./(H*16.)));
+        }
+        Lens->GetCameraComponent()->SetFieldOfView(static_cast<float>(Angle));
     }
 }
 
 namespace GVarn = GolaVarn;
 
+// Richiesta anticipata solo al Fondo. Nessun caricamento in più durante la
+// partita ordinaria. Il montaggio conserva il ripiego in assenza dei modelli.
+void GolaVarnPrepara(AGolaGameMode* GM)
+{
+    if (!IsValid(GM) || !GM->GetWorld() || GM->FinFase < 1 || GM->FinFase > 3 ||
+        !UAssetManager::IsInitialized() || GVarn::FindStream(GM)) return;
+    FStreamableAsyncLoadParams Params;
+    TSharedPtr<GVarn::FStream> Stream = MakeShared<GVarn::FStream>();
+    Stream->Owner = GM;
+    auto Reserve = [&](const TCHAR* Name)
+    {
+        const FString Package = FString::Printf(TEXT("/Game/Eidolon/Oggetti/%s/SM_%s"),Name,Name);
+        if (!FPackageName::DoesPackageExist(Package)) { ++Stream->Missing; return; }
+        Params.TargetsToStream.Emplace(Package+TEXT(".SM_")+Name);
+    };
+    // La ripresa diretta dei gesti sta già aprendo i pezzi del corpo.
+    if (GM->FinFase < 3)
+        for (const GVarn::FModule& Module : GVarn::Modules) Reserve(Module.Name);
+    for (const TCHAR* Name : {TEXT("VarnCatino"),TEXT("VarnArteria"),TEXT("VarnAfflusso"),
+                              TEXT("VarnCuore"),TEXT("VarnTizzone")}) Reserve(Name);
+    const int32 Count = Params.TargetsToStream.Num();
+    if (!Count) return;
+    Stream->Request = UAssetManager::GetStreamableManager().RequestAsyncLoad(MoveTemp(Params),TEXT("VarnAlFondo"));
+    if (!Stream->Request) return;
+    GVarn::PendingScenes.Add(Stream);
+    FTimerDelegate Life = FTimerDelegate::CreateWeakLambda(GM,[GM,Stream]()
+    {
+        if (GM->FinFase >= 1 && GM->FinFase <= 3)
+        {
+            GVarn::CheckStream(Stream,GM->FinFase,false);
+            return;
+        }
+        // La camera del cuore possiede ormai i propri modelli, oppure
+        // il giocatore ha interrotto lo scontro. Libera anche la richiesta.
+        FTimerHandle Token = Stream->Timer;
+        UE_LOG(LogTemp, Display, TEXT("[VARN_MAT] rilascio fase=%d"),GM->FinFase);
+        GM->GetWorldTimerManager().ClearTimer(Token);
+    });
+    GM->GetWorldTimerManager().SetTimer(Stream->Timer,Life,.5f,true);
+    UE_LOG(LogTemp, Display, TEXT("[VARN_MAT] anticipo fase=%d richiesti=%d assenti=%d"),
+        GM->FinFase,Count,Stream->Missing);
+}
+
 bool GolaVarnCrea(AGolaGameMode* GM, const FVector& Base)
 {
     if (!GM || !GM->GetWorld() || GM->FinGigante.Num() || GM->FinGiganteOff.Num()) return false;
     GolaVarnFine(GM);
+    if (TSharedPtr<GVarn::FStream> Pre = GVarn::FindStream(GM))
+        GVarn::CheckStream(Pre,GM->FinFase,true);
+    else GolaVarnPrepara(GM);
     GVarn::Sessions.RemoveAll([](const GVarn::FScene& Old) { return !Old.Owner.IsValid(); });
     UStaticMesh* Meshes[GVarn::Parts]{};
     for (int32 N = 0; N < GVarn::Parts; ++N)
@@ -141,6 +308,7 @@ bool GolaVarnCrea(AGolaGameMode* GM, const FVector& Base)
     GVarn::FScene& Scene = GVarn::Sessions.AddDefaulted_GetRef();
     Scene.Owner = GM;
     Scene.Height.plaza = GolaTerrenoAltezza(1200.f, -2000.f)*.01;
+    Scene.Height.roofs = GVarn::Roofs(GM,Scene.Height.plaza);
     Scene.Height.left = GolaTerrenoAltezza(-4900.f, 4700.f)*.01;
     for (AStaticMeshActor* Piece : Pieces)
     {
@@ -183,6 +351,7 @@ bool GolaVarnPosa(AGolaGameMode* GM, const FVector& Base)
         if (!bHidden) Piece->SetActorLocationAndRotation(Location, GVarn::UERotation(P.part[N]));
     }
     GVarn::FrameCamera(GM, *Scene, P.shot);
+    GVarn::CheckHand(GM, *Scene, P);
     if (Scene->Timeline.last != Previous)
         UE_LOG(LogTemp, Display, TEXT("[VARN] Gesto=%d t=%.3f testa_m=%.2f polso_m=%.2f"),
                Scene->Timeline.last, GM->FinT, P.part[GVarn::Head].p.z, P.part[GVarn::HandR].p.z);
