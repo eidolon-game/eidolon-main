@@ -30,7 +30,10 @@ namespace GolaAbil {
 USTRUCT(BlueprintType)
 struct FGolaArmaValori {
 	GENERATED_BODY()
-	UPROPERTY() float Attacco = 0, Resistenza = 0, Velocita = 0, Magia = 0;
+	UPROPERTY() float Attacco = 0;
+	UPROPERTY() float Resistenza = 0;
+	UPROPERTY() float Velocita = 0;
+	UPROPERTY() float Magia = 0;
 	UPROPERTY() float Elem[8];      // Fuoco, Gelo, Tuono, Vento, Sacro, Vuoto, Acqua, Erba (0..99)
 	UPROPERTY() float Anti[6];      // per EGolaFam: Bestia, NonMorto, Spirito, Demone, Drago, Errante (0..99)
 	UPROPERTY() uint32 Abil = 0;
@@ -85,7 +88,8 @@ struct FGolaArma {
 	GENERATED_BODY()
 	UPROPERTY() FString Def;                                // nome nel catalogo
 	UPROPERTY() FGolaArmaValori V;                          // valori attuali (base + livelli + assorbiti)
-	UPROPERTY() float WHP = 40, WHPMax = 40;
+	UPROPERTY() float WHP = 40;
+	UPROPERTY() float WHPMax = 40;
 	UPROPERTY() float ABS = 0;
 	UPROPERTY() int32 Livello = 0;                          // +0, +1, ...
 	UPROPERTY() int32 SlotN = 2;                            // slot NORMALI (1..5), più lo slot blu della sfera
