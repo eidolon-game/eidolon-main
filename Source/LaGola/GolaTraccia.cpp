@@ -35,7 +35,7 @@ namespace GolaTracciaInterna
             TEXT("girodecine"), TEXT("arena"), TEXT("provaripresa"), TEXT("rileggipartita"),
             TEXT("provastoria"), TEXT("provaatelier"), TEXT("fotogiro"), TEXT("nomostri"),
             TEXT("triangoli"), TEXT("salta"), TEXT("atelier"), TEXT("prova"),
-            TEXT("fotoprese"), TEXT("scaldaddc")
+            TEXT("fotoprese"), TEXT("scaldaddc"), TEXT("provadiscesa")
         };
         for (const TCHAR* Opzione : Prove)
         {
@@ -138,6 +138,18 @@ namespace GolaTracciaInterna
         if (Testo == TEXT("fine finale_fatto")) Stato.bAttiva = false;
     }
 }
+
+#if !UE_BUILD_SHIPPING
+class AGolaCharacter;
+extern void GolaProvaDiscesaTick(AGolaCharacter*, float, const FString&, int32);
+void GolaTracciaDiscesa(AGolaCharacter* P, float Dt)
+{
+    check(IsInGameThread());
+    const auto& Sessione = GolaTracciaInterna::Stato;
+    if (Sessione.bAttiva) GolaProvaDiscesaTick(P, Dt, Sessione.Id, Sessione.Aiuti);
+    else GolaProvaDiscesaTick(P, Dt, FString(), -1);
+}
+#endif
 
 void GolaTracciaInizio(bool bRipresa)
 {

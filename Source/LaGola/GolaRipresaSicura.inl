@@ -21,7 +21,7 @@ namespace GolaRipresa
         static const TCHAR* const Prove[] = {
             TEXT("collaudo"), TEXT("collaudodal"), TEXT("partita"), TEXT("partitadio"),
             TEXT("partitainizio"), TEXT("partitapiani"), TEXT("partitasec"), TEXT("rileggipartita"),
-            TEXT("provaripresa"), TEXT("guidata"), TEXT("arena"), TEXT("prova"), TEXT("salta"),
+            TEXT("provadiscesa"), TEXT("provaripresa"), TEXT("guidata"), TEXT("arena"), TEXT("prova"), TEXT("salta"),
             TEXT("atelier"), TEXT("provaatelier"), TEXT("provastoria"), TEXT("storiaprova"),
             TEXT("storia"), TEXT("provaprese"), TEXT("camminata"), TEXT("camminatasec"),
             TEXT("annotastrati"), TEXT("girodecine"), TEXT("girostrati"), TEXT("verificapiano"),
