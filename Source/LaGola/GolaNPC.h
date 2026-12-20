@@ -42,7 +42,8 @@ struct FNpcRoutineStep {
 	GENERATED_BODY()
 	UPROPERTY(BlueprintReadOnly) int32 DayMod = 1;      // ciclo: ogni quanti giorni
 	UPROPERTY(BlueprintReadOnly) int32 DayIdx = 0;      // quale giorno del ciclo
-	UPROPERTY(BlueprintReadOnly) float H0 = 6, H1 = 22; // ore
+	UPROPERTY(BlueprintReadOnly) float H0 = 6;
+	UPROPERTY(BlueprintReadOnly) float H1 = 22; // ore
 	UPROPERTY(BlueprintReadOnly) FString Place;         // "casa","bottega","tempio","locanda","piazza","mercato","cimitero","argano","gilda","fucina","mura","esuli","assente"
 	UPROPERTY(BlueprintReadOnly) FString Doing;         // testo per il giocatore
 };
@@ -55,15 +56,29 @@ struct FGolaNpcState {
 	UPROPERTY(BlueprintReadOnly) EGolaSpecie Specie = EGolaSpecie::Umano;
 	UPROPERTY(BlueprintReadOnly) FString Role;
 	// personalità (Big Five, 0..1) e valori (-1..1)
-	UPROPERTY(BlueprintReadOnly) float Apertura = .5f, Coscienza = .5f, Estroversione = .5f, Gradevolezza = .5f, Nevroticismo = .5f;
-	UPROPERTY(BlueprintReadOnly) float ValOnore = 0, ValPieta = 0, ValAvidita = 0, ValConcilio = 0, ValGola = 0;   // ValGola: -1 ripudia ... +1 abbraccia
+	UPROPERTY(BlueprintReadOnly) float Apertura = .5f;
+	UPROPERTY(BlueprintReadOnly) float Coscienza = .5f;
+	UPROPERTY(BlueprintReadOnly) float Estroversione = .5f;
+	UPROPERTY(BlueprintReadOnly) float Gradevolezza = .5f;
+	UPROPERTY(BlueprintReadOnly) float Nevroticismo = .5f;
+	UPROPERTY(BlueprintReadOnly) float ValOnore = 0;
+	UPROPERTY(BlueprintReadOnly) float ValPieta = 0;
+	UPROPERTY(BlueprintReadOnly) float ValAvidita = 0;
+	UPROPERTY(BlueprintReadOnly) float ValConcilio = 0;
+	UPROPERTY(BlueprintReadOnly) float ValGola = 0;   // ValGola: -1 ripudia ... +1 abbraccia
 	// emozioni correnti 0..1 e umore di fondo -1..1
 	UPROPERTY(BlueprintReadOnly) TArray<float> Emo;       // indice EGolaEmo
 	UPROPERTY(BlueprintReadOnly) float Umore = 0;
 	UPROPERTY(BlueprintReadOnly) float Lutto = 0;         // 0..1, scende lentamente
 	// rapporto col giocatore
-	UPROPERTY(BlueprintReadOnly) float Affinita = 0, Fiducia = 0, Paura = 0, Rispetto = 0, Romance = 0; // -100..100 (Romance 0..100)
-	UPROPERTY(BlueprintReadOnly) bool bRomanceable = false, bMet = false, bOffended = false;
+	UPROPERTY(BlueprintReadOnly) float Affinita = 0;
+	UPROPERTY(BlueprintReadOnly) float Fiducia = 0;
+	UPROPERTY(BlueprintReadOnly) float Paura = 0;
+	UPROPERTY(BlueprintReadOnly) float Rispetto = 0;
+	UPROPERTY(BlueprintReadOnly) float Romance = 0; // -100..100 (Romance 0..100)
+	UPROPERTY(BlueprintReadOnly) bool bRomanceable = false;
+	UPROPERTY(BlueprintReadOnly) bool bMet = false;
+	UPROPERTY(BlueprintReadOnly) bool bOffended = false;
 	UPROPERTY(BlueprintReadOnly) int32 Talks = 0;
 	UPROPERTY(BlueprintReadOnly) TArray<FNpcMemory> Memory;
 	UPROPERTY(BlueprintReadOnly) TArray<FNpcPrejudice> Prejudice;
@@ -72,7 +87,8 @@ struct FGolaNpcState {
 	UPROPERTY(BlueprintReadOnly) TArray<FNpcRoutineStep> Routine;
 	UPROPERTY(BlueprintReadOnly) FString Place = TEXT("casa");  // dove si trova adesso
 	UPROPERTY(BlueprintReadOnly) FString Doing;
-	UPROPERTY(BlueprintReadOnly) bool bAlive = true, bLeftTown = false;
+	UPROPERTY(BlueprintReadOnly) bool bAlive = true;
+	UPROPERTY(BlueprintReadOnly) bool bLeftTown = false;
 	UPROPERTY(BlueprintReadOnly) TArray<FString> Rumors;        // voci che ha sentito (id evento)
 	float E(EGolaEmo K) const { return Emo.IsValidIndex((int32)K) ? Emo[(int32)K] : 0.f; }
 };
