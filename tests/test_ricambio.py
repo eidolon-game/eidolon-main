@@ -8,13 +8,13 @@ def visible(p):
     d=math.hypot(*p)
     return d<2.5 or p[0]/d>.2
 
-def exchange(current, actor, agent, target, opening=None, available=24, inside=False, fallen=False):
+def exchange(current, actor, agent, target, opening=None, available=24, inside=False, fallen=False, covered=True, drawn=False):
     """Una casella contendibile, altre 23 occupate e protette. Escluso il ladro."""
     for token in ("CrowdFar = 4500.f", "CrowdFar + 500.f", "if (InVista(A.Pos))",
                   "D2 <= 2500.f * 2500.f", "C.Key < Ld * 0.5f", "MzRiservati.Contains(b)",
                   "MzCoperto(185.f) || !MzCoperto(20.f)", "int32 MzRaggi = 24;"):
         assert token in new
-    src = visible(actor) and math.hypot(*actor)<50
+    src = visible(actor) and (math.hypot(*actor)<50 or (current and (not covered or drawn or available<21)))
     if fallen and src:
         return False,0
     dist=math.hypot(*target)
@@ -45,6 +45,10 @@ def exchange(current, actor, agent, target, opening=None, available=24, inside=F
     return not protected and dist**2<d**2*.5,rays
 
 cases=[
+    ("907, visibile a 51.09 m",(51.09,0),(51.2,0),(-12,0),dict(covered=False),True,False),
+    ("4742, oltre 55 m, disegnato",(55.59,0),(55.6,0),(-12,0),dict(drawn=True),True,False),
+    ("visibilita ignota, raggi per gli ingressi",(51,0),(51,0),(-12,0),dict(available=20),True,False),
+    ("caduto lontano in vista",(65,0),(65,0),(-8,0),dict(fallen=True,covered=False),True,False),
     ("arrivo davanti oltre 35 m",(-51,0),(-51,0),(44,0),dict(opening=(0.,2.)),True,False),
     ("finestra, riuso da -39 a +27 m",(-39,0),(-39,0),(27,0),dict(opening=(1.,1.60)),True,False),
     ("stessa distanza, muro pieno",(-39,0),(-39,0),(27,0),{},True,True),

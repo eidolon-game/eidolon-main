@@ -27,8 +27,8 @@ def in_vista(cm, angolo):
     return cm < VICINO or math.cos(math.radians(angolo)) > COSENO
 
 
-def riservato(cm, angolo, nascosto=False):
-    return not nascosto and in_vista(cm, angolo) and cm < RILASCIO
+def riservato(cm, angolo, nascosto=False, coperto=False, recente=False, residui=24):
+    return not nascosto and in_vista(cm, angolo) and (cm < RILASCIO or not coperto or recente or residui < 21)
 
 
 def candidati(persone, partenza=0):
@@ -57,6 +57,27 @@ def candidati(persone, partenza=0):
 
 
 class Folla(unittest.TestCase):
+    def test_ritiro_e_raggi(self):
+        for voce in ("MzRaggi >= 21", "GetLastRenderTimeOnScreen() > 0.55f", "MzPelle->Bounds.Origin",
+                     "MzHit.Distance + 120.f", "MzHit.bStartPenetrating", "MzUscita.AddIgnoredActor(MzAttore)"):
+            self.assertIn(voce, DOPO)
+        for costo in [1,2,3]:
+            residui = BUDGET
+            for _ in range(40):
+                if residui >= 21:
+                    residui -= costo
+            self.assertGreaterEqual(residui, 18)
+            self.assertLess(residui, 21)
+
+    def test_personaggio_di_casa(self):
+        gm=(Path(__file__).resolve().parents[1]/"Source/LaGola/GolaGameMode.cpp").read_text(encoding="utf-8")
+        self.assertEqual(gm.count("GolaPostoNpc(this, N.Id, N.Place)"),3)
+        self.assertNotIn("PlaceLoc(N.Place)",gm)
+        self.assertIn("GetTypeHash(MzId)",gm[gm.index("static FVector GolaPostoNpc"):gm.index("void AGolaGameMode::BuildNpcFigures")])
+        self.assertIn("SA->AttachToActor(A, FAttachmentTransformRules::KeepWorldTransform)",gm)
+        self.assertIn("NpcActors.Add(N.Id, A); Interactables.Add({A,",gm)
+        self.assertNotIn("FMath::FRandRange",gm.split("void AGolaGameMode::UpdateNpcFigures()")[1].split("}",1)[0])
+
     def test_patch_e_vincoli(self):
         self.assertNotIn("A.bOccluded", DOPO)
         self.assertEqual(DOPO.count("Want.Num() < MzPosti"), 2)
@@ -88,7 +109,10 @@ class Folla(unittest.TestCase):
         self.assertTrue(riservato(249, 180))
         self.assertFalse(riservato(250, 180))
         self.assertTrue(riservato(4999, 0))
-        self.assertFalse(riservato(5000, 0))
+        self.assertTrue(riservato(5000, 0))
+        self.assertFalse(riservato(5000, 0, coperto=True))
+        self.assertTrue(riservato(5109, 0, coperto=True, recente=True))
+        self.assertTrue(riservato(5559, 0, coperto=True, residui=20))
         prove = [(cm, 0, 0, lambda z: False) for cm in (3499, 3500, 4500, 4501)]
         self.assertEqual(candidati(prove)[0], [])
         self.assertEqual(candidati([(cm, 0, 0, lambda z: True) for cm in (3500, 4500, 4501)])[0], [0, 1])
