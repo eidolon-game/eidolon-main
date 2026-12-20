@@ -8,6 +8,7 @@
 #include "GolaProf.h"
 #include "GolaFoe.h"
 #include "GolaGameMode.h"
+#include "GolaScudoCenere.h"
 #include "GolaChest.h"
 #include "GolaFamiliar.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -756,6 +757,7 @@ static void GolaPreparaSinistra(AGolaCharacter* P, const FGolaArmaDef* D)
 		// Il nuovo scudo di 82 cm ha già la misura di gioco.
 		const bool bMzOriginale = MzScudo && MzScudo->GetName() == TEXT("SM_W_Scudo");
 		MzSx->SetWorldScale3D(MzScala * (bMzOriginale ? 1.f : 0.55f));
+		if (bMzOriginale) GolaScudoCenere::ApplicaLegno(MzSx);
 	}
 }
 
