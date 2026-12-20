@@ -57,6 +57,16 @@ class Prese(unittest.TestCase):
             self.assertEqual(next((m for m in ordered if m in installed), None), result)
         self.assertEqual(cases[19][:2], ("Lama del Discensore", "SM_valdris_recruit_sword"))
 
+    def test_scudo(self):
+        helper = (ROOT/"Source/LaGola/GolaScudoCenere.h").read_text(encoding="utf-8")
+        self.assertEqual(source.count("GolaScudoCenere::ApplicaLegno("),1)
+        self.assertIn("if (bMzOriginale) GolaScudoCenere::ApplicaLegno(MzSx);",source)
+        self.assertIn("MzSx->EmptyOverrideMaterials()",source)
+        for part in ("SM_W_Scudo.SM_W_Scudo","M_W_legno.M_W_legno","T_Legno_Case_D"):
+            self.assertLess(helper.index(part),helper.index("SetMaterial(IndiceParte, LegnoScudo)"))
+        self.assertEqual(helper.count("->SetMaterial("),1)
+        self.assertNotIn("SetRelative",helper)
+
     def test_coppia(self):
         self.assertIn("MzSx->SetStaticMesh(P->WeaponMesh->GetStaticMesh())",source)
         self.assertIn("MzSx->ComponentTags.Remove(GolaTagCoppia)",source)
