@@ -1734,6 +1734,7 @@ void AGolaCharacter::PartitaTick(float Dt) {
         static int32 MzTappaGiro = INDEX_NONE;
         static FVector MzNormaleGiro = FVector::ZeroVector;
         static TArray<FVector> MzVarco;
+        static TArray<FVector> MzViaCorte;
         static float MzScadenzaVarco = 0.f;
         if (MzTappaGiro != Leg)
         {
@@ -1741,6 +1742,33 @@ void AGolaCharacter::PartitaTick(float Dt) {
             MzGiro.Reset();
             MzNormaleGiro = FVector::ZeroVector;
             MzVarco.Reset();
+            MzViaCorte.Reset();
+            // Al ritorno il segmento verso la piazza taglia la cinta. Usa la porta
+            // del borgo come guida, senza aggiungere tappe o cambiare CGoal.
+            if (Leg > 0 && Leg == Tappe.Num() - 1 && Tappe[Leg - 1].Nome == TEXT("castello"))
+            {
+                if (const FVector* MzPorta = GM->CityDoors.Find(TEXT("porta_corte")))
+                {
+                    const FVector MzFuori = (GM->GolaVoragine - *MzPorta).GetSafeNormal2D();
+                    const FVector MzAsse = FVector::CrossProduct(FVector::UpVector, MzFuori);
+                    // GolaBorgo colloca la porta 3 m oltre il muro. Allineati 6 m prima
+                    // fra le torri, tenendo 1 m a destra per il tratto di muro sporgente.
+                    const FVector MzInvito = *MzPorta - MzFuori * 900.;
+                    const FVector MzDalCastello = Tappe[Leg - 1].Dove - MzInvito;
+                    if (FVector::Dist2D(GetActorLocation(), Tappe[Leg - 1].Dove) < 500. &&
+                        FVector::DotProduct(CGoal - *MzPorta, MzFuori) > 0.)
+                    {
+                        // Pila in ordine inverso. Prima libera le torri del castello,
+                        // poi affianca il varco e infine attraversalo a piedi.
+                        MzViaCorte.Add(*MzPorta + MzAsse * 100.);
+                        MzViaCorte.Add(MzInvito + MzAsse * 100.);
+                        MzViaCorte.Add(MzInvito + MzAsse * FVector::DotProduct(MzDalCastello, MzAsse));
+                        extern float GolaTerrenoAltezza(float X, float Y);
+                        for (FVector& MzPuntoCorte : MzViaCorte)
+                            MzPuntoCorte.Z = GolaTerrenoAltezza(MzPuntoCorte.X, MzPuntoCorte.Y);
+                    }
+                }
+            }
         }
         auto MzRegistraGiro = [&](FName MzAttore) -> bool
         {
@@ -1791,10 +1819,17 @@ void AGolaCharacter::PartitaTick(float Dt) {
             else if (FVector::Dist2D(GetActorLocation(), MzVarco.Last()) < 50.) MzVarco.Pop();
             CPathT = 0.f;
         }
+        if (!MzViaCorte.IsEmpty() && FVector::Dist2D(GetActorLocation(), MzViaCorte.Last()) < 70.)
+        {
+            MzViaCorte.Pop();
+            CNote(FString::Printf(TEXT("Porta della Corte, passaggio %d/3 a (%.0f,%.0f)"), 3 - MzViaCorte.Num(), GetActorLocation().X, GetActorLocation().Y));
+            CPathT = 0.f;
+        }
+        const FVector MzMetaPasso = MzViaCorte.IsEmpty() ? CGoal : MzViaCorte.Last();
 		CPathT -= Dt;
         if (!MzVarco.IsEmpty()) CWp = MzVarco.Last();
-        else if (CPathT <= 0.f || FVector::Dist2D(CWp, GetActorLocation()) < 90.f) { CPathT = 0.5f; CWp = CGoal;
-			if (UNavigationSystemV1* CNav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld())) if (UNavigationPath* CPth = CNav->FindPathToLocationSynchronously(GetWorld(), GetActorLocation(), CGoal)) if (CPth->PathPoints.Num() > 1) {
+        else if (CPathT <= 0.f || FVector::Dist2D(CWp, GetActorLocation()) < 90.f) { CPathT = 0.5f; CWp = MzMetaPasso;
+			if (UNavigationSystemV1* CNav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld())) if (UNavigationPath* CPth = CNav->FindPathToLocationSynchronously(GetWorld(), GetActorLocation(), MzMetaPasso)) if (CPth->PathPoints.Num() > 1) {
 				CWp = CPth->PathPoints[1]; static int32 AvvisoParz = -1; if (CPth->IsPartial() && AvvisoParz != Leg) { AvvisoParz = Leg; CNote(FString::Printf(TEXT("percorso PARZIALE verso %s (il navmesh non ci arriva)"), *Tappe[Leg].Nome)); } }
             // Se il tragitto diretto attraversa la Gola, segui la sponda più vicina.
             // La tappa sul molo e i percorsi interni alla piazza rimangono accessibili.
