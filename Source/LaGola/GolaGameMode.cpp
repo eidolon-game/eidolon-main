@@ -358,7 +358,10 @@ UMaterialInterface* AGolaGameMode::TexMatFor(UObject* Outer, FLinearColor Col, c
 static int32 GolaFpsMax = 90; static FAutoConsoleVariableRef GolaCvFpsMax(TEXT("gola.FpsMax"), GolaFpsMax, TEXT("Limite di fotogrammi in gioco (20 nov: 90, prima 60)"));
 static int32 GolaRisoluzione = 85; static FAutoConsoleVariableRef GolaCvRis(TEXT("gola.Risoluzione"), GolaRisoluzione, TEXT("Risoluzione interna in gioco, percento (fluido 70)"));
 AActor* AGolaGameMode::Prop(UStaticMesh* M, FVector Loc, FVector Scale, FLinearColor Col, bool bCollide, bool bPhysics, const FString& Tag) {
-	AStaticMeshActor* A = GetWorld()->SpawnActor<AStaticMeshActor>(Loc, FRotator::ZeroRotator);
+	UWorld* MzMondoProp = GetWorld();
+	if (!MzMondoProp) return nullptr;
+	AStaticMeshActor* A = MzMondoProp->SpawnActor<AStaticMeshActor>(Loc, FRotator::ZeroRotator);
+	if (!IsValid(A)) return nullptr;
 	A->SetMobility(EComponentMobility::Movable);
 	// modelli importati 100 volte troppo grandi (es. il falò: centinaia di metri di "lastre" in mezzo alla piazza): si riportano a misura
 	if (M && M != CubeMesh && M != CylMesh && M != SphereMesh && M != PlaneMesh && M->GetBounds().BoxExtent.GetMax() * Scale.GetMax() > 8000.f) { UE_LOG(LogTemp, Warning, TEXT("[Gola] %s fuori scala (%.0f cm): ridotto di 100x"), *M->GetName(), M->GetBounds().BoxExtent.GetMax()); Scale /= 100.f; }
@@ -672,6 +675,8 @@ if (FParse::Param(FCommandLine::Get(), TEXT("diagpiazza"))) {   /* (19 nov) diag
 }
 
 static bool GArrivoCorde = false;   /* (22 nov) risalito con la corda dal piano 1: si arriva alla balza delle corde (GolaMolo.cpp) */
+extern bool GolaNerysUsa(AGolaGameMode* GM, const FString& K, AGolaCharacter* P);
+extern bool GolaNerysScelta(AGolaGameMode* GM, int32 Idx);
 extern void GolaYsmeraCrea(AGolaGameMode* GM);
 extern bool GolaYsmeraUsa(AGolaGameMode* GM, const FString& K, AGolaCharacter* P);
 
@@ -2101,6 +2106,7 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 	FInteractable* Best = FocusInteractable(P);
 	if (!Best) return;
 	const FString K = Best->Kind;
+	if (GolaNerysUsa(this, K, P)) return;
 	if (GolaYsmeraUsa(this, K, P)) return;
 	if (bLoreOn && GolaIndizioUsa(this, K, P)) return;
 	if (bLoreOn) GolaIndizioDialogo(this, K, P);
@@ -2325,10 +2331,11 @@ void AGolaGameMode::Choose(int32 Idx) {
 	if (!InDialogue()) return; const FGolaNode& Nd = CurDlg.Nodes[DlgNode];
 	if (Nd.Choices.Num() == 0) { DlgNode = -1; return; }
 	if (Idx < 0 || Idx >= Nd.Choices.Num()) return;
+	if (GolaNerysScelta(this, Idx)) return;
 	const FGolaChoice Ch = Nd.Choices[Idx];
 	if (CurDlg.Id == TEXT("zero_ascolto")) { if (FadeNeroT <= 0.f) DlgNode = -1; return; }
 	if (CurDlg.Id.StartsWith(TEXT("zero_"))) { ZeroScegli(Idx); return; }
-	if (CurDlg.Id == TEXT("fin_offerta") || CurDlg.Id == TEXT("fin_cuore")) { FinaleScegli(Idx); return; }
+	if (CurDlg.Id == TEXT("fin_offerta") || CurDlg.Id == TEXT("fin_cuore") || CurDlg.Id == TEXT("fin_nerys_mappa")) { FinaleScegli(Idx); return; }
 	if (!Ch.RepRace.IsEmpty() && Ch.RepDelta) { Rep.FindOrAdd(Ch.RepRace) += Ch.RepDelta; Log.Insert(FString::Printf(TEXT("Reputazione %s %+d"), *Ch.RepRace, Ch.RepDelta), 0); }
 	if (Ch.Flag.StartsWith(TEXT("stoapri:"))) { extern bool GolaStorieParla(AGolaGameMode*, const FString&); if (!GolaStorieParla(this, Ch.Flag.Mid(8))) DlgNode = -1; return; }
 	if (Ch.Flag.StartsWith(TEXT("sto:"))) { extern void GolaStorieScelta(AGolaGameMode*, const FString&); GolaStorieScelta(this, Ch.Flag); if (InDialogue()) DlgNode = Ch.Next; return; }   /* (21 nov) storie */
@@ -2780,7 +2787,7 @@ static FString NpcUmano(const FGolaNpcState& N)
 void AGolaGameMode::BuildNpcFigures() {
 	NpcRigs.Empty(); NpcAnim.Empty(); GNpcMH.Empty();
 	for (auto& N : Npcs) {
-		if (!N.bAlive) continue;
+		if (!N.bAlive || (N.Id == TEXT("nerys") && N.bLeftTown)) continue;
 		const FLinearColor Col = N.Specie == EGolaSpecie::Elfo ? FLinearColor(0.35f,0.4f,0.5f) : N.Specie == EGolaSpecie::Orco ? FLinearColor(0.35f,0.3f,0.25f) : N.Specie == EGolaSpecie::Nano ? FLinearColor(0.4f,0.3f,0.25f) : N.Specie == EGolaSpecie::Fata ? FLinearColor(0.7f,0.6f,0.9f) : FLinearColor(0.5f,0.42f,0.38f);
 		// 1) corpo riggato da Blender (SK_NPC_*), se importato: una figura invisibile fa da collisione/interazione, il corpo vero è attaccato sopra
 		const FString As = NpcRigAsset(N.Id); const FString Mh = NpcUmano(N);

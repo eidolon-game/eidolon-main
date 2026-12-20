@@ -1699,7 +1699,75 @@ void AGolaHUD::DrawDialogue(float W, float H) {
 	}
 	if (NC > 0) { if (Down() || JP({ EKeys::Down, EKeys::S })) P->DlgSel = (P->DlgSel + 1) % NC; if (Up() || JP({ EKeys::Up, EKeys::W })) P->DlgSel = (P->DlgSel - 1 + NC) % NC; }
 	if (JP({ EKeys::Enter })) { GM->Choose(NC > 0 ? FMath::Clamp(P->DlgSel, 0, NC - 1) : 0); P->DlgSel = 0; return; }
-	const float PW = FMath::Min(W * 0.72f, 980 * S), PX = (W - PW) * 0.5f, PH = (110 + FMath::Max(1, NC) * 28) * S, PY = H - PH - 30 * S;
+	const float PW = FMath::Min(W * 0.72f, 980 * S), PX = (W - PW) * 0.5f;
+	float PH = (110 + FMath::Max(1, NC) * 28) * S;
+	if (GM->CurDlg.Id == TEXT("fin_nerys_mappa")) {
+		// Riserva le righe effettive prima di ridimensionare la carta. Wrap usa lo stesso passo.
+		const int32 MzRigheVoce = GolaHudRighe(*this, Nd.Line, FS(), 1.2f * S, PW - 48 * S).Num();
+		PH += FMath::Max(0, MzRigheVoce - 1) * 20 * S;
+		const float MzSpazio = H - PH - 30 * S;
+		if (MzSpazio > 8.f) {
+			const float MzScala = FMath::Min3(W / 1060.f, FMath::Max(S, H / 600.f), (MzSpazio - 8.f) / 304.f);
+			const float MzX = W - 316 * MzScala, MzY = 16 * MzScala;
+			const FLinearColor MzPergamena(0.85f, 0.72f, 0.47f), MzInchiostro(0.024f, 0.018f, 0.014f);
+			const FLinearColor MzSangue(0.29f, 0.016f, 0.016f), MzBronzo(0.35f, 0.19f, 0.074f);
+			auto MzTratto = [&](float X1, float Y1, float X2, float Y2, FLinearColor Tinta, float Spessore) {
+				DrawLine(MzX + X1 * MzScala, MzY + Y1 * MzScala, MzX + X2 * MzScala, MzY + Y2 * MzScala, Tinta, Spessore * MzScala);
+			};
+			auto MzDisco = [&](float X, float Y, float R, FLinearColor Tinta) {
+				Circle(MzX + X * MzScala, MzY + Y * MzScala, R * MzScala, Tinta, R > 50.f ? 48 : 16);
+			};
+			auto MzNota = [&](const FString& Parola, float X, float Y, float Larg, FLinearColor Tinta) {
+				float MzTW = 0.f, MzTH = 0.f;
+				GetTextSize(Parola, MzTW, MzTH, FS(), 1.f);
+				const float MzCorpo = FMath::Min3(1.25f, Larg / FMath::Max(1.f, MzTW), 21.f / FMath::Max(1.f, MzTH));
+				DrawRect(MzPergamena, MzX + (X - Larg * 0.5f - 2) * MzScala, MzY + (Y - 11) * MzScala, (Larg + 4) * MzScala, 22 * MzScala);
+				Txt(Parola, MzX + X * MzScala, MzY + (Y - MzTH * MzCorpo * 0.5f) * MzScala, FS(), MzCorpo * MzScala / S, Tinta, 1, false);
+			};
+
+			Box(MzX, MzY, 300 * MzScala, 284 * MzScala, MzInchiostro, CGold);
+			Box(MzX + 4 * MzScala, MzY + 4 * MzScala, 292 * MzScala, 276 * MzScala, MzPergamena, MzBronzo);
+			MzTratto(18, 21, 282, 21, MzBronzo, 1.5f);
+			MzNota(TEXT("DENTRO VARN"), 150, 21, 132, MzInchiostro);
+			MzNota(TEXT("Apri le due vene, poi vai al cuore."), 150, 265, 274, MzInchiostro);
+
+			// FinaleDentro, raggio 2000. All'ingresso si guarda verso +Y, quindi a destra si trova -X.
+			MzDisco(150, 139, 101, MzBronzo);
+			MzDisco(150, 139, 98, MzPergamena);
+			for (int32 MzK = 0; MzK < 16; ++MzK) {
+				const float MzAng = MzK * PI / 8.f;
+				MzDisco(150 - 95 * FMath::Cos(MzAng), 139 - 95 * FMath::Sin(MzAng), 2.5f, MzBronzo);
+			}
+			const float MzTuY = 139 + 690 * 0.05f, MzCuoreY = 139 - 900 * 0.05f;
+			for (int32 MzV = 0; MzV < 3; ++MzV) {
+				const float MzA = MzV / 3.f * 2.f * PI + 0.5f;
+				const float MzVX = 150 - 65 * FMath::Cos(MzA), MzVY = 139 - 65 * FMath::Sin(MzA);
+				if (MzV == 2) {
+					MzTratto(MzVX - 7, MzVY - 7, MzVX + 7, MzVY + 7, MzInchiostro, 3.5f);
+					MzTratto(MzVX + 7, MzVY - 7, MzVX - 7, MzVY + 7, MzInchiostro, 3.5f);
+					MzNota(TEXT("Interrotta"), 214, MzVY, 98, MzInchiostro);
+					continue;
+				}
+				MzTratto(MzVX, MzVY, 150, MzCuoreY, MzSangue, 2.5f);
+				for (int32 MzJ = 2; MzJ <= 8; MzJ += 2) {
+					MzDisco(150 + (MzVX - 150) * MzJ / 10, MzTuY + (MzVY - MzTuY) * MzJ / 10, 2, MzInchiostro);
+				}
+				MzDisco(MzVX, MzVY, 10, MzSangue);
+				MzDisco(MzVX, MzVY, 6, MzPergamena);
+				MzNota(TEXT("Apri"), MzVX < 150 ? 49 : 251, MzVY, 54, MzSangue);
+			}
+			MzDisco(145, MzCuoreY - 3, 6, MzSangue);
+			MzDisco(155, MzCuoreY - 3, 6, MzSangue);
+			for (int32 MzD = 0; MzD < 10; ++MzD) MzTratto(140 + MzD, MzCuoreY + MzD, 160 - MzD, MzCuoreY + MzD, MzSangue, 2.f);
+			MzNota(TEXT("Cuore"), 150, 67, 68, MzSangue);
+			MzTratto(150, MzTuY - 10, 150, MzTuY + 10, MzInchiostro, 3.5f);
+			MzTratto(141, MzTuY, 150, MzTuY - 10, MzInchiostro, 3.5f);
+			MzTratto(159, MzTuY, 150, MzTuY - 10, MzInchiostro, 3.5f);
+			MzNota(TEXT("Tu"), 181, MzTuY, 32, MzInchiostro);
+			MzNota(TEXT("Ingresso sud"), 150, 233, 124, MzInchiostro);
+		}
+	}
+	const float PY = H - PH - 30 * S;
 	Box(PX, PY, PW, PH, CPanel, CEdge);
 	Txt(Nd.Speaker, PX + 24 * S, PY + 14 * S, FM(), 1.15f, CGold);
 	const float LH = Wrap(Nd.Line, PX + 24 * S, PY + 44 * S, PW - 48 * S, FS(), 1.2f, CText, 20 * S);
