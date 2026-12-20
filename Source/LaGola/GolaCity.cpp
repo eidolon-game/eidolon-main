@@ -409,6 +409,8 @@ void AGolaGameMode::BuildCrowd() {
 			  A.Festa.Add({ 13.f + Sv * 0.5f, TEXT("casa") }); A.Festa.Add({ 16.f + Sv, R.FRand() < 0.5f ? FString(TEXT("piazza:0")) : Svago }); A.Festa.Add({ 20.5f + Sv, TEXT("casa") }); }
 			if (bPrecise && Flags.Contains(TEXT("morto_") + A.Name)) A.bDead = true;   // chi hai ucciso resta morto
 			A.Pos = A.Home; A.HP = A.Role.Contains(TEXT("Guardia")) || A.Role == TEXT("Mercenario") || A.Role == TEXT("Gladiatore") || A.Role == TEXT("Capitano della Vigilanza") ? 120.f : 40.f;
+			// Dal giorno della rivolta Ysmera ha la propria scena nei Bassifondi.
+			if (CityChaos >= 2 && A.Role == TEXT("Regina")) continue;
 			Crowd.Add(A);
 		}
 	};
@@ -431,7 +433,7 @@ void AGolaGameMode::BuildCrowd() {
 		int32 G = 0; for (FGolaCrowdAgent& A : Crowd) {
 			if (A.Role == TEXT("Re")) A.bDead = true;
 			if (A.Role == TEXT("Principe")) A.bDead = true;   // non è morto: è scappato nella Gola
-			if (A.Role == TEXT("Regina")) { A.Home = CityPlace(TEXT("covo")); A.Sched.Empty(); A.Sched.Add({ 0.f, TEXT("casa") }); }   // prigioniera nel covo
+
 			if (A.Role.Contains(TEXT("Guardia")) && (G++ % 2 == 0)) A.bDead = true;
 			if (A.Role == TEXT("Bandito")) { A.Sched.Empty(); A.Sched.Add({ 0.f, TEXT("strada") }); A.Home = CityHomes.Num() ? CityHomes[FMath::RandRange(0, CityHomes.Num() - 1)] : A.Home; }
 		} }
@@ -521,29 +523,13 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 		A.bMoving = FVector::Dist2D(A.Pos, G) > 10.f;
 		A.bInside = !A.bMoving && A.FleeT <= 0.f && (Pl == TEXT("casa") || Pl == TEXT("castello") || Pl == TEXT("caserma") || Pl == TEXT("covo") || Pl == TEXT("piacere"));   // dentro un edificio: invisibile
 	}
-	// 2) SIGNIFICATIVITÀ (come gli open world: significance manager + LOD + impostori):
-	//    conta solo chi può essere VISTO: dentro l'inquadratura della camera e non coperto da un edificio (pochi raggi per volta, risultato memorizzato).
-	//    Livello 0 = corpo animato pieno (vicini e visibili), livello 1 = corpo animato a frequenza ridotta (media distanza),
-	//    livello 2 = sagoma economica (istanza) lontano, nessun corpo = fuori schermo o coperto (resta solo la simulazione).
+	// 2) Assegnazione dei corpi. La copertura va verificata dalla camera di questo giro.
 	CrowdAssignT -= Dt; bool bAssegnato = false;
 	if (CrowdAssignT <= 0.f) {
 		CrowdAssignT = 0.25f; bAssegnato = true;
 		FVector CamL = PL; FRotator CamR = P->GetControlRotation();
 		if (APlayerCameraManager* Cm = UGameplayStatics::GetPlayerCameraManager(this, 0)) { CamL = Cm->GetCameraLocation(); CamR = Cm->GetCameraRotation(); }
 		const FVector Fw = CamR.Vector().GetSafeNormal2D();
-		// occlusione: 24 raggi a giro, a rotazione su tutti i candidati
-		int32 Rays = 0;
-		TArray<TPair<float, int32>> Vis;
-		for (int32 n = 0; n < Crowd.Num(); n++) { const int32 i = (CrowdRayCursor + n) % Crowd.Num(); FGolaCrowdAgent& A = Crowd[i];
-			if (A.bDead || A.bInside) continue; const FVector D = A.Pos - CamL; const float D2 = D.SizeSquared2D(); if (D2 > CrowdFar * CrowdFar) continue;
-			const bool bInFrustum = D2 < 2500.f * 2500.f || FVector::DotProduct(D.GetSafeNormal2D(), Fw) > (A.Body >= 0 ? -0.35f : 0.1f);   /* (12 nov) entro 25 m sempre: girando la camera la gente non sparisce più */   // chi ha già il corpo lo tiene un po' oltre il bordo (niente lampeggi)   // ~125° di campo, con margine (chi è appena dietro non sparisce di colpo)
-			if (!bInFrustum) continue;
-			if (Rays < 24 && D2 > 2500.f * 2500.f) { Rays++; CrowdRayCursor = i + 1; FHitResult Hr; FCollisionQueryParams Q; Q.AddIgnoredActor(P);
-				A.bOccluded = GetWorld()->LineTraceSingleByChannel(Hr, CamL, A.Pos + FVector(0, 0, 150), ECC_WorldStatic, Q); }
-			else if (D2 <= 2500.f * 2500.f) A.bOccluded = false;
-			if (A.bOccluded && A.Body < 0) continue;   // dietro un muro non si accende, ma chi è già acceso non si spegne (lo copre il muro stesso)
-			Vis.Add({ D2, i }); }
-		Vis.Sort([](const TPair<float, int32>& X, const TPair<float, int32>& Y) { return X.Key < Y.Key; });
 		TSet<int32> Want; int32 Imp = 0; TArray<int32> Far;
 		// chi ha già un corpo e resta in vista lo tiene (isteresi): i corpi non saltano da un abitante all'altro a ogni giro
 		// i più vicini hanno SEMPRE il corpo (un ladro che ti sfiora deve esserci); gli ultimi 12 posti vanno a chi l'aveva già, così ai margini niente lampeggi
@@ -552,30 +538,103 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 		// dentro ci stanno solo quelli che hanno un corpo), chi ha il corpo LO TIENE, e un nuovo arrivato lo prende solo se è molto più vicino del più lontano.
 		// (20 nov) Brendon: "gli omini spariscono, ricompaiono". L'osservatore li ha contati: decine al minuto, anche a 8-12 m, con salti di 20-37 m
 		// (un corpo passato a un altro abitante davanti alla camera). Regola degli open world: CHI SI VEDE NON CAMBIA MAI.
-		// - un corpo si toglie solo se l'abitante non e inquadrato (alle spalle o di lato) o e oltre 45 m;
-		// - un corpo nuovo si da solo a chi non e inquadrato o e lontano (oltre 35 m, nella foschia): non si "accende" nessuno davanti agli occhi;
+		// - un corpo si toglie solo se l'abitante non e inquadrato (alle spalle o di lato) o se coperto oltre 50 m;
+		// - un corpo nuovo si da solo a chi non e inquadrato o e coperto: non si "accende" nessuno davanti agli occhi;
 		// - i corpi si preparano anche per chi ti sta alle spalle: girandoti la gente c'e gia.
-		(void)Vis;
 		auto InVista = [&](const FVector& Pp) { const FVector D = Pp - CamL; const float L = D.Size2D(); return L < 250.f || FVector::DotProduct(D / FMath::Max(L, 1.f), Fw) > 0.2f; };
-		const float RLasc2 = (CrowdFar + 500.f) * (CrowdFar + 500.f), RNasce2 = 3500.f * 3500.f;
+		int32 MzRaggi = 24;
+		FCollisionQueryParams MzQuery;
+		MzQuery.AddIgnoredActor(P);
+		// Niente riuso al limite dei 50 m finche' il corpo e' in vista.
+		// Verifiche a rotazione, almeno 18 dei 24 raggi restano per i nuovi ingressi.
+		const int32 MzTurno = FMath::FloorToInt(GetWorld()->GetTimeSeconds() * 4.f);
+		auto MzSchermato = [&](const FVector& MzFine, const FCollisionQueryParams& MzFiltro) {
+			--MzRaggi;
+			FHitResult MzHit;
+			return GetWorld()->LineTraceSingleByChannel(MzHit, CamL, MzFine, ECC_Visibility, MzFiltro)
+				&& !MzHit.bStartPenetrating && MzHit.Distance > 30.f && MzHit.Distance + 120.f < FVector::Dist(CamL, MzFine);
+		};
+		const float RLasc2 = (CrowdFar + 500.f) * (CrowdFar + 500.f);
+		// La simulazione ha gia' mosso A.Pos, il corpo e' ancora nella posizione precedente.
+		// Riservare i caduti e trattenere i vivi anche durante il passaggio del limite.
+		TSet<int32> MzRiservati, MzCorpiInVista;
+		for (int32 MzOrd = 0; MzOrd < CrowdPool.Num(); ++MzOrd) {
+			const int32 MzIndice = (MzOrd + MzTurno) % CrowdPool.Num();
+			const FGolaCrowdBody& MzSlot = CrowdPool[MzIndice];
+			const AActor* MzAttore = MzSlot.A.Get();
+			if (!MzAttore) {
+				if (MzSlot.Agent < 0) MzRiservati.Add(MzIndice);
+				continue;
+			}
+			if (MzAttore->IsHidden()) continue;
+			const FVector MzPosCorpo = MzAttore->GetActorLocation();
+			if (!InVista(MzPosCorpo)) continue;
+			if (FVector::DistSquared2D(MzPosCorpo, CamL) >= RLasc2 && MzRaggi >= 21) {
+				const USkeletalMeshComponent* MzPelle = MzAttore->FindComponentByClass<USkeletalMeshComponent>();
+				if (MzPelle && GetWorld()->GetTimeSeconds() - MzPelle->GetLastRenderTimeOnScreen() > 0.55f) {
+					FCollisionQueryParams MzUscita(MzQuery);
+					MzUscita.AddIgnoredActor(MzAttore);
+					const FVector MzCentro = MzPelle->Bounds.Origin;
+					const FVector MzAlto(0, 0, MzPelle->Bounds.BoxExtent.Z);
+					if (MzSchermato(MzCentro, MzUscita) && MzSchermato(MzCentro + MzAlto, MzUscita)
+						&& MzSchermato(MzCentro - MzAlto, MzUscita)) continue;
+				}
+			}
+			if (MzSlot.Agent < 0) MzRiservati.Add(MzIndice);
+			else MzCorpiInVista.Add(MzSlot.Agent);
+		}
+		const int32 MzPosti = CrowdPool.Num() - MzRiservati.Num();
 		for (const FGolaCrowdBody& B : CrowdPool) if (B.Agent >= 0) { const FGolaCrowdAgent& A = Crowd[B.Agent]; if (A.bDead) continue;
-			const float D2 = FVector::DistSquared2D(A.Pos, CamL); const bool bVisto = InVista(A.Pos) && D2 < RLasc2;
+			const float D2 = FVector::DistSquared2D(A.Pos, CamL); const bool bVisto = MzCorpiInVista.Contains(B.Agent) || (InVista(A.Pos) && D2 < RLasc2);
 			if (bVisto || (!A.bInside && D2 < RLasc2)) Want.Add(B.Agent); }   // chi e entrato in casa resta finche non ti giri
-		if (Crowd.IsValidIndex(ThiefAgent) && !Crowd[ThiefAgent].bDead && Want.Num() < CrowdPool.Num()) Want.Add(ThiefAgent);   /* il ladro ha sempre il suo corpo: deve poterti venire incontro anche davanti agli occhi */
+		if (Crowd.IsValidIndex(ThiefAgent) && !Crowd[ThiefAgent].bDead && Want.Num() < MzPosti) Want.Add(ThiefAgent);   /* il ladro ha sempre il suo corpo: deve poterti venire incontro anche davanti agli occhi */
 		TArray<TPair<float, int32>> Cand;
-		for (int32 i = 0; i < Crowd.Num(); i++) { const FGolaCrowdAgent& A = Crowd[i]; if (A.bDead || A.bInside || A.Body >= 0) continue;
-			const float D2 = FVector::DistSquared2D(A.Pos, CamL); if (D2 > CrowdFar * CrowdFar) continue;
-			if (InVista(A.Pos) && D2 < RNasce2 && !A.bOccluded) continue;   // comparirebbe davanti agli occhi: aspetta che ti giri o che si allontani
-			Cand.Add({ D2, i }); }
+		// Partenza fissa: spostare il cursore dentro l'indice saltava abitanti.
+		const int32 MzInizio = CrowdRayCursor;
+
+		for (int32 n = 0; n < Crowd.Num(); ++n) {
+			const int32 i = (MzInizio + n) % Crowd.Num();
+			const FGolaCrowdAgent& A = Crowd[i];
+			if (A.bDead || A.bInside || A.Body >= 0) continue;
+			const float D2 = FVector::DistSquared2D(A.Pos, CamL);
+			if (D2 > CrowdFar * CrowdFar) continue;
+			if (InVista(A.Pos)) {
+				if (D2 <= 2500.f * 2500.f || MzRaggi < 3) continue;
+				CrowdRayCursor = (i + 1) % Crowd.Num();
+				// Stessa quota dei piedi usata da GolaGroundRig, anche sulle rampe.
+				extern float GolaTerrenoAltezza(float X, float Y);
+				const FVector MzBase(A.Pos.X, A.Pos.Y, GolaTerrenoAltezza(A.Pos.X, A.Pos.Y));
+				auto MzCoperto = [&](float MzQuota) {
+					return MzSchermato(MzBase + FVector(0, 0, MzQuota), MzQuery);
+				};
+				// Una finestra puo' lasciare visibile il busto anche se copre testa e piedi.
+				if (!MzCoperto(185.f) || !MzCoperto(20.f) || !MzCoperto(110.f)) continue;
+			}
+			Cand.Add({ D2, i });
+		}
 		Cand.Sort([](const TPair<float, int32>& X, const TPair<float, int32>& Y) { return X.Key < Y.Key; });
 		for (const auto& C : Cand) {
-			if (Want.Num() < CrowdPool.Num()) { Want.Add(C.Value); continue; }
+			if (Want.Num() < MzPosti) { Want.Add(C.Value); continue; }
 			int32 Lontano = -1; float Ld = -1.f;   // pool pieno: si libera il corpo piu lontano tra quelli NON inquadrati, se e molto piu lontano
-			for (int32 Wi : Want) { const FGolaCrowdAgent& Aw = Crowd[Wi]; if (InVista(Aw.Pos)) continue; const float Dw = FVector::DistSquared2D(Aw.Pos, CamL); if (Dw > Ld) { Ld = Dw; Lontano = Wi; } }
+			for (int32 Wi : Want) { const FGolaCrowdAgent& Aw = Crowd[Wi]; if (MzCorpiInVista.Contains(Wi) || InVista(Aw.Pos)) continue; const float Dw = FVector::DistSquared2D(Aw.Pos, CamL); if (Dw > Ld) { Ld = Dw; Lontano = Wi; } }
 			if (Lontano >= 0 && C.Key < Ld * 0.5f) { Want.Remove(Lontano); Want.Add(C.Value); } else break; }
 		(void)Imp;   // (12 nov) niente più sagome a cilindro: lampeggiavano
 		for (FGolaCrowdBody& B : CrowdPool) if (B.Agent >= 0 && !Want.Contains(B.Agent)) { Crowd[B.Agent].Body = -1; B.Agent = -1; if (B.Spada.IsValid()) { B.Spada->Destroy(); B.Spada = nullptr; } if (AActor* X = B.A.Get()) X->SetActorHiddenInGame(true); }
-		for (int32 Ai : Want) { if (Crowd[Ai].Body >= 0) continue; for (int32 b = 0; b < CrowdPool.Num(); b++) if (CrowdPool[b].Agent < 0) { CrowdPool[b].Agent = Ai; Crowd[Ai].Body = b; if (AActor* X = CrowdPool[b].A.Get()) { X->SetActorLocation(FVector(Crowd[Ai].Pos.X, Crowd[Ai].Pos.Y, X->GetActorLocation().Z)); X->SetActorHiddenInGame(false); } break; } }
+		for (int32 Ai : Want) {
+			if (Crowd[Ai].Body >= 0) continue;
+			for (int32 b = 0; b < CrowdPool.Num(); ++b) {
+				if (CrowdPool[b].Agent >= 0 || MzRiservati.Contains(b)) continue;
+				AActor* X = CrowdPool[b].A.Get();
+				if (!X) continue;
+				CrowdPool[b].Agent = Ai;
+				Crowd[Ai].Body = b;
+				// Al riuso non ereditare i 90 gradi di inclinazione del caduto.
+				X->SetActorRotation(FRotator(0.f, X->GetActorRotation().Yaw, 0.f));
+				X->SetActorLocation(FVector(Crowd[Ai].Pos.X, Crowd[Ai].Pos.Y, X->GetActorLocation().Z));
+				X->SetActorHiddenInGame(false);
+				break;
+			}
+		}
 		// livello 1: oltre 30 m l'animazione si aggiorna meno spesso (come l'Animation Budget Allocator / URO)
 		for (FGolaCrowdBody& B : CrowdPool) if (B.Agent >= 0) if (ASkeletalMeshActor* SA = Cast<ASkeletalMeshActor>(B.A.Get())) {
 			const float Dd2 = FVector::DistSquared2D(Crowd[B.Agent].Pos, PL); const bool bLod1 = Dd2 > 2000.f * 2000.f; USkeletalMeshComponent* K = SA->GetSkeletalMeshComponent();

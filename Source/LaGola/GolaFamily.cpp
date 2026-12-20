@@ -15,7 +15,7 @@ int32 AGolaGameMode::FamStage() const {
 
 // un passo avanti nella Gola (un piano nuovo raggiunto): mentre scendi la casa resta a se stessa. Non conta i giorni.
 void AGolaGameMode::FamilyDay() {
-	if (Flags.Contains(TEXT("fam_niente"))) return;
+	if (Flags.Contains(TEXT("fam_niente")) || Flags.Contains(TEXT("finale_fatto")) || Flags.Contains(TEXT("zero_mira"))) return;
 	const bool bAway = true; DaysAwayToday = false;
 	const float On = World.Onore;
 	if (FamPath != 2) {
@@ -38,6 +38,8 @@ void AGolaGameMode::FamilyDay() {
 }
 
 FString AGolaGameMode::FamilyLine(const FString& Who) const {
+	if (Who == TEXT("fam_neonato") && Flags.Contains(TEXT("finale_fatto")))
+		return TEXT("La culla è vuota. Sul legno è rimasto un segno di gesso.");
 	const int32 St = FamStage(); const bool bNight = World.Hour > 21.f || World.Hour < 6.f;
 	/* (30 nov, spunto di Brendon) IL FRATELLO CHE STAMATTINA NON C'ERA: prima della prima discesa la culla e vuota da anni;
 	   al primo ritorno dalla Gola dentro c'e Abel e in casa tutti lo trattano come se ci fosse sempre stato. Tu non lo ricordi. */
@@ -79,6 +81,8 @@ FString AGolaGameMode::FamilyLine(const FString& Who) const {
 
 // chi c'è in casa adesso (per mettere o togliere le figure)
 bool AGolaGameMode::FamilyPresent(const FString& Who) const {
+	if (Who == TEXT("fam_sorella") && (Flags.Contains(TEXT("mira_morta")) ||
+		Flags.Contains(TEXT("mira_pugnalata")) || Flags.Contains(TEXT("zero_mira")))) return false;
 	if (FamPath == 2) { if (Who == TEXT("fam_neonato")) return true; /* la culla resta: è vuota */ if (Who == TEXT("fam_sorella")) return FamPositive < 2; return true; }
 	if (Who == TEXT("fam_sorella")) return !Flags.Contains(TEXT("mira_strada"));
 	if (Who == TEXT("fam_mamma")) return !Flags.Contains(TEXT("fam_sparita_mamma"));

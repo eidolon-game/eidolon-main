@@ -4,6 +4,7 @@
 // generatore appoggia su una casella (muri, oggetti, torce, mostri, arrivo del giocatore) segue il terreno senza cambiare il generatore.
 // Il pavimento e il soffitto sono UNA mesh procedurale continua (niente giunture), il pavimento con collisione e navmesh.
 #include "CoreMinimal.h"
+#include "GolaGameMode.h"
 #include "ProceduralMeshComponent.h"
 #include "Engine/World.h"
 #include "Materials/MaterialInterface.h"
@@ -120,14 +121,52 @@ void GolaRocciaPiena(UWorld* W, TArray<AActor*>& FloorActors, const TArray<uint8
 	AActor* A = W->SpawnActor<AActor>(FVector::ZeroVector, FRotator::ZeroRotator); if (!A) return; FloorActors.Add(A);
 	USceneComponent* Rt = NewObject<USceneComponent>(A, TEXT("RocciaRoot")); A->SetRootComponent(Rt); Rt->RegisterComponent();
 	const int32 Bl = 26; int32 Nq = 0;
+	// GolaRocciaPiena viene chiamata solo sui piani a cielo aperto.
+	const AGolaGameMode* MzPiano = W->GetAuthGameMode<AGolaGameMode>();
+	const bool bMzCripte = MzPiano && MzPiano->CurrentFloor >= 1 && MzPiano->CurrentFloor <= 10;
+	int32 MzFianchi = 0;
 	for (int32 by = 0; by < MapN; by += Bl) for (int32 bx = 0; bx < MapN; bx += Bl) {
 		TArray<FVector> V, Nr; TArray<int32> T; TArray<FVector2D> Uv; TArray<FLinearColor> Cc; TArray<FProcMeshTangent> Tg; TMap<int32, int32> Ix;
 		auto Vert = [&](int32 x, int32 y) { const int32 K = y * (MapN + 1) + x; if (const int32* F = Ix.Find(K)) return *F; const FVector2D P = Mondo(x, y); const float H = Quota(x, y);
 			const FVector Nv = FVector(Quota(x - 1, y) - Quota(x + 1, y), Quota(x, y - 1) - Quota(x, y + 1), 2.f * Tile).GetSafeNormal(); Ix.Add(K, V.Num()); V.Add(FVector(P.X, P.Y, H)); Nr.Add(Nv); Uv.Add(P / 300.f); Tg.Add(FProcMeshTangent(1, 0, 0)); return V.Num() - 1; };
 		for (int32 y = by; y < FMath::Min(by + Bl, MapN); y++) for (int32 x = bx; x < FMath::Min(bx + Bl, MapN); x++) { if (!Pieno(x, y)) continue;
-			const int32 a = Vert(x, y), b = Vert(x + 1, y), c = Vert(x, y + 1), d = Vert(x + 1, y + 1); T.Append({ a, c, b, b, c, d }); Nq++; }
+			const int32 a = Vert(x, y), b = Vert(x + 1, y), c = Vert(x, y + 1), d = Vert(x + 1, y + 1); T.Append({ a, c, b, b, c, d }); Nq++;
+			// Il dorso da solo lascia vedere il cielo sotto la roccia. La prima
+			// fascia (Dist 1) contiene i muri modulari e la nicchia della scala.
+			// Rivestire solo il confine 2 -> 1, dentro la roccia, senza toccare
+			// aperture, affacci, collisioni o le caselle della mappa.
+			if (!bMzCripte || Dist[y * MapN + x] != 2) continue;
+			auto MzFianco = [&](int32 MzX, int32 MzY, int32 MzDa, int32 MzA)
+			{
+				if (MzX < 0 || MzY < 0 || MzX >= MapN || MzY >= MapN ||
+					Dist[MzY * MapN + MzX] != 1) return;
+				// Copie per valore prima di accrescere V. I bordi superiori coincidono
+				// con la superficie anche fra due blocchi procedurali diversi.
+				const FVector MzP = V[MzDa], MzQ = V[MzA];
+				const FVector MzU = (MzQ - MzP).GetSafeNormal2D();
+				const FVector MzNormale(-MzU.Y, MzU.X, 0.);
+				const int32 MzBase = V.Num();
+				for (int32 MzK = 0; MzK < 4; ++MzK)
+				{
+					FVector MzVertice = (MzK % 2 == 0) ? MzP : MzQ;
+					if (MzK >= 2) MzVertice.Z = -6000.; // fondo degli affacci
+					V.Add(MzVertice);
+					Nr.Add(MzNormale);
+					Uv.Add(FVector2D(FVector::DotProduct(MzVertice, MzU), -MzVertice.Z) / 300.);
+					Tg.Add(FProcMeshTangent(MzU, false));
+				}
+				T.Append({ MzBase, MzBase + 2, MzBase + 1, MzBase + 1, MzBase + 2, MzBase + 3 });
+				++MzFianchi;
+			};
+			MzFianco(x - 1, y, a, c);
+			MzFianco(x + 1, y, d, b);
+			MzFianco(x, y - 1, b, a);
+			MzFianco(x, y + 1, c, d);
+		}
 		if (T.Num() == 0) continue;
 		UProceduralMeshComponent* PM = NewObject<UProceduralMeshComponent>(A); PM->SetupAttachment(Rt); PM->bUseAsyncCooking = false; PM->SetCollisionEnabled(ECollisionEnabled::NoCollision); PM->SetCanEverAffectNavigation(false); PM->SetCastShadow(false); PM->RegisterComponent();
 		PM->CreateMeshSection_LinearColor(0, V, T, Nr, Uv, Cc, Tg, false); PM->SetMaterial(0, Mat); }
+	if (bMzCripte)
+		UE_LOG(LogTemp, Log, TEXT("[CRIPTE09] piano=%d fianchi=%d arretramento_cm=%.0f"), MzPiano->CurrentFloor, MzFianchi, Tile);
 	UE_LOG(LogTemp, Log, TEXT("[Gola] roccia piena: %d caselle"), Nq);
 }

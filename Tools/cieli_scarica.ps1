@@ -1,18 +1,38 @@
-# Cieli degli strati (15 nov): scarica i cieli fotografici Poly Haven (CC0, versione JPG già tonemappata) e li riduce a 8192x4096.
-# Uscita: D:\Fab_Download\PolyHaven\cieli\<id>.jpg  (poi Content\Python\gola_cieli.py li importa in /Game/LaGola/Cieli)
-Add-Type -AssemblyName System.Drawing
-$out = "D:\Fab_Download\PolyHaven\cieli"; New-Item -ItemType Directory -Force $out | Out-Null
-$ids = "kloofendal_misty_morning_puresky","qwantani_late_afternoon_puresky","kloofendal_overcast_puresky","qwantani_night_puresky","kloppenheim_02_puresky",
-       "wasteland_clouds_puresky","qwantani_moonrise_puresky","the_sky_is_on_fire","industrial_sunset_02_puresky","qwantani_dusk_2_puresky"
-foreach ($id in $ids) {
-  $dst = Join-Path $out "$id.jpg"; if (Test-Path $dst) { "gia' presente $id"; continue }
-  $tmp = Join-Path $out "_orig_$id.jpg"
-  try { Invoke-WebRequest "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/$id.jpg" -OutFile $tmp -UserAgent "GolaClient" -UseBasicParsing } catch { "ERRORE download $id"; continue }
-  $img = [System.Drawing.Image]::FromFile($tmp); $w = [Math]::Min(8192, $img.Width); $h = [int]($w / 2)
-  $bmp = New-Object System.Drawing.Bitmap $w, $h; $g = [System.Drawing.Graphics]::FromImage($bmp)
-  $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic; $g.DrawImage($img, 0, 0, $w, $h)
-  $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | ? { $_.MimeType -eq "image/jpeg" }; $ep = New-Object System.Drawing.Imaging.EncoderParameters 1
-  $ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 92L
-  $bmp.Save($dst, $enc, $ep); $g.Dispose(); $bmp.Dispose(); $img.Dispose(); Remove-Item $tmp
-  "ok $id ${w}x$h"
+# Cieli Poly Haven CC0. Preserva i JPEG originali senza una seconda compressione.
+# Il limite a 4096 pixel è applicato sul contenuto del gioco da gola_cieli.py.
+param([string]$Cartella='D:\Fab_Download\PolyHaven\cieli',
+      [switch]$SoloLocale)
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+$base = [System.IO.Path]::GetFullPath($Cartella)
+if ($base -notlike 'D:\*') { throw 'Usare una cartella su D.' }
+$originali = (New-Item -ItemType Directory -Force -Path $base).FullName
+$elenco = @(Get-Content -LiteralPath "$PSScriptRoot\cieli_polyhaven.json" -Raw | ConvertFrom-Json)
+if ($elenco.Count -ne 10 -or ($elenco.id | Sort-Object -Unique).Count -ne 10) { throw 'Elenco dei dieci strati incompleto.' }
+$ua = 'LaGola/1.0 (https://github.com/eidolon-game/eidolon-main; local game assets)'
+
+function Test-GolaOriginaleCielo($Percorso, $Voce) {
+    $file = Get-Item -LiteralPath $Percorso
+    if ($file.Length -ne $Voce.size -or (Get-FileHash -LiteralPath $Percorso -Algorithm MD5).Hash -ne $Voce.md5) {
+        throw "Consegna Poly Haven incompleta o differente. Conservato $Percorso"
+    }
+}
+
+foreach ($voce in $elenco) {
+    $id = $voce.id
+    if ($id -cnotmatch '^[a-z0-9_]+$' -or $voce.md5 -cnotmatch '^[a-f0-9]{32}$' -or $voce.size -lt 4096 -or $voce.size -gt 85MB) {
+        throw 'Dati del catalogo non validi.'
+    }
+    $src = Join-Path $originali "$id.jpg"
+    if (!(Test-Path -LiteralPath $src)) {
+        if ($SoloLocale) { throw "Manca l'originale $id" }
+        $uri = "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/$id.jpg"
+        $download = "$src.$([guid]::NewGuid().ToString('N')).part"
+        Invoke-WebRequest -Uri $uri -OutFile $download -UseBasicParsing -UserAgent $ua -MaximumRedirection 0 -TimeoutSec 120
+        Test-GolaOriginaleCielo $download $voce
+        [IO.File]::Move($download, $src)
+    } else {
+        Test-GolaOriginaleCielo $src $voce
+    }
+    "Poly Haven verificato $id"
 }
