@@ -1,6 +1,10 @@
 #include "GolaCharacter.h"
 #if !UE_BUILD_SHIPPING
 #include "GolaAtelier.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "Engine/World.h"
 #include "GolaSave.h"
 #include "GolaGameMode.h"
 #include "Animation/MorphTarget.h"
@@ -14,6 +18,58 @@
 void GolaPgPezziDi(AGolaCharacter*, TArray<USkeletalMeshComponent*>&);
 bool GolaPgAttivo();
 bool GolaPgInPreparazione(AGolaCharacter*);
+
+// Fotografa le prese di lato, dopo che i componenti hanno seguito le ossa.
+// La camera di gioco resta immutata. Ripristina la vista prima di cambiare arma.
+struct FGolaVistaPresaAtelier
+{
+    TWeakObjectPtr<ACameraActor> Camera;
+    TWeakObjectPtr<AActor> Ritorno;
+
+    bool Apri(AGolaCharacter* P, int32 Indice, bool bCoppia, bool bScudo)
+    {
+        APlayerController* PC = Cast<APlayerController>(P->GetController());
+        if (!PC || !P->GetWorld()) return false;
+        const FVector Destra = P->WeaponMesh->GetComponentLocation();
+        const FVector Sinistra = P->ShieldMesh->GetComponentLocation();
+        const FVector Mira = bCoppia ? (Destra + Sinistra) * .5 : (bScudo ? Sinistra : Destra);
+        const bool bCorta = Indice == 7 || Indice == 8 || Indice == 18;
+        const double Distanza = bCorta ? (bCoppia ? 152. : 120.) : (bScudo ? 170. : 235.);
+        const FVector Lato = P->GetActorRightVector() * (bScudo ? -1. : 1.);
+        const FVector Direzione = (Lato + P->GetActorForwardVector() * (bCoppia ? 1.65 : .55)
+            + FVector::UpVector * .24).GetSafeNormal();
+        const FVector Punto = Mira + Direzione * Distanza;
+        FActorSpawnParameters Opzioni;
+        Opzioni.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+        ACameraActor* Vista = P->GetWorld()->SpawnActor<ACameraActor>(Punto, (Mira - Punto).Rotation(), Opzioni);
+        if (!Vista) return false;
+        Camera = Vista;
+        Ritorno = PC->GetViewTarget();
+        Vista->GetCameraComponent()->bConstrainAspectRatio = false;
+        Vista->GetCameraComponent()->SetFieldOfView(65.f);
+        PC->SetViewTarget(Vista);
+        UE_LOG(LogTemp, Log, TEXT("[VISTA_PRESE] %02d distanza=%.0f cm coppia=%d scudo=%d"), Indice, Distanza, bCoppia, bScudo);
+        return true;
+    }
+
+    bool Attiva(AGolaCharacter* P) const
+    {
+        APlayerController* PC = Cast<APlayerController>(P->GetController());
+        return Camera.IsValid() && PC && PC->GetViewTarget() == Camera.Get();
+    }
+
+    void Chiudi(AGolaCharacter* P)
+    {
+        if (Attiva(P))
+        {
+            APlayerController* PC = CastChecked<APlayerController>(P->GetController());
+            PC->SetViewTarget(Ritorno.IsValid() ? Ritorno.Get() : static_cast<AActor*>(P));
+        }
+        if (Camera.IsValid()) Camera->Destroy();
+        Camera.Reset();
+        Ritorno.Reset();
+    }
+};
 
 // Dopo aver chiuso il creatore, far passare il normale Tick del personaggio
 // tra selezione, controllo e foto. Si usa solo uno slot aggiunto in fondo.
@@ -48,6 +104,25 @@ static bool GolaProvaPreseAtelier(AGolaCharacter* P, int32& Errori)
     static const int32 Prima = P->ArmaSel, Slot = P->Armi.Num(), Colpi = P->Ammo, Capienza = P->MaxAmmo;
     static const uint8 ManoPrima = P->ManoSx;
     static bool bScattata = false;
+    static bool bInquadrata = false;
+    static FGolaVistaPresaAtelier Dettaglio;
+    if (bInquadrata)
+    {
+        bInquadrata = false;
+        if (!Dettaglio.Attiva(P))
+        {
+            ++Errori;
+            UE_LOG(LogTemp, Error, TEXT("[VISTA_PRESE] %02d camera assente"), Caso);
+        }
+        else
+        {
+            const FString NomeFoto = FString::Printf(TEXT("presa_%02d.png"), Caso);
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / NomeFoto, false, false);
+            bScattata = true;
+            return true;
+        }
+        bScattata = true;
+    }
     if (Caso < 0)
     {
         P->Armi.AddDefaulted();
@@ -73,12 +148,13 @@ static bool GolaProvaPreseAtelier(AGolaCharacter* P, int32& Errori)
             *GetNameSafe(Dx->GetStaticMesh()), bDx, *GetNameSafe(Sx->GetStaticMesh()), bSx, P->ManoSx, bOk ? TEXT("OK") : TEXT("KO"));
         if (FParse::Param(FCommandLine::Get(), TEXT("fotoprese")))
         {
-            const FString NomeFoto = FString::Printf(TEXT("presa_%02d.png"), Caso);
-            FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / NomeFoto, false, false);
-            bScattata = true;
-            return true;
+            bInquadrata = Dettaglio.Apri(P, Caso, Riga.Coppia, Riga.Mano == 1);
+            if (bInquadrata) return true;
+            ++Errori;
+            UE_LOG(LogTemp, Error, TEXT("[VISTA_PRESE] %02d creazione fallita"), Caso);
         }
     }
+    Dettaglio.Chiudi(P);
     bScattata = false;
     ++Caso;
     if (Caso == Numero || !P->Armi.IsValidIndex(Slot))
