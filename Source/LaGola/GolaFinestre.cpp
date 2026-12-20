@@ -114,7 +114,7 @@ namespace GolaFinestre
             Visti.Add(A);
             const auto* Esterno = Cast<AStaticMeshActor>(A);
             const auto* Componente = Esterno ? Esterno->GetStaticMeshComponent() : nullptr;
-            const auto* Mesh = Componente ? Componente->GetStaticMesh() : nullptr;
+            const UStaticMesh* Mesh = Componente ? Componente->GetStaticMesh() : nullptr;
             if (!Mesh) continue;
             FString Nome = Mesh->GetName();
             if (!Nome.RemoveFromStart(TEXT("SM_"))) continue;
