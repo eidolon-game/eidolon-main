@@ -2908,6 +2908,11 @@ void AGolaGameMode::SaveGame(const FString& Why) {
 		S->BossStato.Add((B.bEvolved ? 1 : 0) | (B.bEvoMostri ? 2 : 0) | (B.bEvoMinerali ? 4 : 0) | (B.bInTana ? 8 : 0) | (B.bCaccia ? 16 : 0) | (FMath::Clamp(B.Sesto, 0, 15) << 8) | (FMath::Clamp(B.Cristalli, 0, 15) << 12) | (FMath::Clamp(B.Umani, 0, 0x7FFF) << 16) | (FMath::Clamp(B.StadioVisto, 0, 3) << 5) | (B.bVagante ? 128 : 0)); }
 	S->MediaMostri = MediaMostri; S->SavedAt = FDateTime::Now();
     const FString MzSlot(SaveSlot());
+    if (GolaRipresa::bProvaFallita)
+    {
+        UE_LOG(LogTemp, Warning, TEXT("[ARCHIVIO_TEST] scrittura=bloccata"));
+        return;
+    }
     if (!GolaRipresa::Valido(*S))
     {
         Msg(TEXT("Salvataggio annullato. I dati della partita non sono validi."));
@@ -2930,6 +2935,8 @@ void AGolaGameMode::SaveGame(const FString& Why) {
         Msg(TEXT("Scrittura del salvataggio non riuscita."));
         return;
     }
+    if (MzSlot.StartsWith(TEXT("LaGola_QA_")))
+        UE_LOG(LogTemp, Display, TEXT("[ARCHIVIO_TEST] salvato=%s byte=%d"), *MzSlot, MzNuovi.Num());
     Msg(FString::Printf(TEXT("Salvato (%s)."), *Why));
 }
 const TCHAR* AGolaGameMode::SaveSlot() {
@@ -2942,7 +2949,11 @@ const TCHAR* AGolaGameMode::SaveSlot() {
             UE_LOG(LogTemp, Display, TEXT("[ARCHIVIO] memoria=%s"), bOk ? TEXT("PASS") : TEXT("KO"));
             return bOk;
         }();
-        if (!bMzEsito) return GolaRipresa::Collaudo;
+        if (!bMzEsito)
+        {
+            GolaRipresa::bProvaFallita = true;
+            return GolaRipresa::Collaudo;
+        }
     }
     return *MzSlot;
 }
