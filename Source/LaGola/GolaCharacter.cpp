@@ -1,5 +1,6 @@
 #include "GolaCharacter.h"
 #include "GolaTraccia.h"
+#include "GolaTam.h"
 #include "GolaBodyScale.h"
 #include "Engine/OverlapResult.h"
 #include "GolaAnimInstance.h"
@@ -1480,6 +1481,7 @@ int32 AGolaCharacter::CuraDi(const FString& N) {
 	if (N == TEXT("Antidoto")) return 0; if (N == TEXT("Unguento di malva")) return 1; if (N == TEXT("Sale")) return 2;
 	if (N == TEXT("Ambra isolante")) return 3; if (N == TEXT("Lacrima d'ombra")) return 4; if (N == TEXT("Candela benedetta")) return 5; return -1; }
 FString AGolaCharacter::DescOggetto(const FString& N) {
+	if (GolaTam::Oggetto(N)) return GolaTam::Descrizione(N);
 	if (N == TEXT("Erbe")) return TEXT("Erbe amare della Gola. Ridanno vita.");
 	if (N == TEXT("Acqua benedetta")) return TEXT("Toglie la sete e allontana il Vuoto.");
 	switch (CuraDi(N)) {
@@ -1499,9 +1501,11 @@ FString AGolaCharacter::DescOggetto(const FString& N) {
 	return TEXT("Materiale della Gola: serve alla forgia, alle missioni della Gilda o si vende.");
 }
 int32 AGolaCharacter::QuantiOggetti(const FString& N) const {
+	if (GolaTam::Oggetto(N)) return GolaTam::Quantita(this, N);
 	if (N == TEXT("Erbe")) return Potions; if (N == TEXT("Acqua benedetta")) return AcquaBenedetta;
 	if (const AGolaGameMode* G = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) return G->Materials.FindRef(N); return 0; }
 bool AGolaCharacter::UsaOggetto(const FString& N) {
+	if (GolaTam::Oggetto(N)) return GolaTam::Usa(this, N);
 	if (N.IsEmpty() || QuantiOggetti(N) <= 0) { if (!N.IsEmpty()) Say(FString::Printf(TEXT("Niente %s."), *N)); return false; }
 	if (N == TEXT("Erbe")) { PotionPressed(); return true; }
 	if (N == TEXT("Acqua benedetta")) { Drink(); AccumulaStato(5, 0.f); Stato[5] = FMath::Max(0.f, Stato[5] - 35.f); return true; }
@@ -1524,6 +1528,7 @@ bool AGolaCharacter::UsaOggetto(const FString& N) {
 	Say(FString::Printf(TEXT("%s: %s passato."), *N, NomeStato(C))); return true;
 }
 bool AGolaCharacter::ButtaOggetto(const FString& N) {
+	if (GolaTam::Oggetto(N)) return false;
 	if (QuantiOggetti(N) <= 0) return false;
 	if (N == TEXT("Erbe")) Potions--; else if (N == TEXT("Acqua benedetta")) AcquaBenedetta--;
 	else if (AGolaGameMode* G = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) { G->Materials.FindOrAdd(N)--; if (G->Materials.FindRef(N) <= 0) G->Materials.Remove(N); }
