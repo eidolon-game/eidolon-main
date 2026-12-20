@@ -74,7 +74,7 @@ namespace GolaVarn
         double Age(int q, double t) const { return q > last ? 0. : Limit(t-start[q], 0., 300.); }
     };
 
-    struct Terrain { double left = 0., plaza = 0.; };
+    struct Terrain { double left = 0., plaza = 0., roofs = 0.; };
     struct Shot { V from{}, to{}; double fov = 68.; };
     struct Pose
     {
@@ -130,13 +130,21 @@ namespace GolaVarn
         switch (beats.last)
         {
         case 0:
-            return {{-60.+4.*drift,-177.,39.}, Mix(plaza,face,.45), 74.};
+            // La torre della Fiamma si trova a sud del polso. Restiamo sul
+            // lato orientale della piazza anche nel successivo primo piano.
+            return {{97.-4.*drift,-173.,48.}, Mix(plaza,face,.37), 73.};
         case 1:
             return {head.Point({-40.+8.*drift,-81.,-4.}), head.Point({0.,-11.,11.}), 65.};
         case 2:
             return {mount+V{4.6-.81*drift,-8.8,-.4}, mount+V{-.62,0.,-.12}, 46.};
         case 3:
-            return {{plaza.x-36.,plaza.y-49.+3.*drift,Limit(plaza.z-9.,25.,42.)}, plaza+V{0.,-3.,-4.}, 65.};
+        {
+            // Le dita si chiudono verso il basso. Seguiamo la presa con
+            // l'asse ottico e teniamo stabile il carrello sopra le case.
+            const double curl = Ease(.02,.48,since);
+            const V focus = plaza+V{0.,-1.2,-6.7-3.25*curl};
+            return {{58.-4.*drift,-150.+2.*drift,63.-2.*drift}, focus, 69.};
+        }
         case 4:
             return {{-5.+5.*drift,-91.,34.}, Mix(V{11., -21., 53.}, r.part[Rib].p, .46*(1.-Ease(1.,2.1,since))), 59.};
         case 5:
@@ -204,7 +212,10 @@ namespace GolaVarn
         const double climb = Ease(.0,.92,beats.Age(5,t));
         const V restR = chest.Point({23.,-17.,14.});
         const V restL = chest.Point({-23.,-17.,14.});
-        const V goalR{14.+4.*fist, -89.+5.*fist+9.*climb, ground.plaza+8.83+18.*sweep+14.5*fist+15.*climb};
+        // La mano aperta sfiora i tetti. Le punte restano dalla parte
+        // della piazza, senza passare attraverso i campanili del Tempio.
+        const double bed = ground.roofs > ground.plaza ? ground.roofs : ground.plaza;
+        const V goalR{14.+4.*fist, -85.8+5.*fist+9.*climb, bed+8.83+18.*sweep+14.5*fist+15.*climb};
         const V goalL{-43.,-27.,ground.left+10.79};
         const V wristR = Mix(restR, goalR, unfold) + V{0.,0.,(22.-12.*relax)*liftHand};
         const V wristL = Mix(restL, goalL, unfold) + V{0.,0.,(18.-10.*relax)*liftHand};
