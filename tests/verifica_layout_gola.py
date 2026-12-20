@@ -18,7 +18,7 @@ for fragment in ['W * 0.4f', '23 + 23 * MzTitolo.Num() + 19 * MzDettaglio.Num()'
 gm = (src / 'GolaGameMode.cpp').read_text(encoding='utf-8')
 acts = re.findall(r'TEXT\("(ATTO [^"]+)"\)', gm)
 assert len(acts) == 10
-title, sub = [re.search(r'TEXT\("(' + s + r'[^"]*)"\)', gm)[1] for s in ('Trova la Chiave del Piano', 'La porta uno dei mostri')]
+title, sub = [re.search(r'TEXT\("(' + s + r'[^"]*)"\)', gm)[1] for s in ('Trova la Chiave del Piano', 'Il mostro con la chiave')]
 area, saved = "AREA 1 — l'accampamento", "Salvato (automatico)."
 # Misure nominali del font locale, senza kerning o arrotondamento del rasterizzatore.
 font = args.font.read_bytes()
@@ -69,14 +69,15 @@ def check(w,h,zoom,act,states,extra=1.0,show=False):
     details = wrap(sub,.95*s*extra,limit)
     y = (146 + (28*(1+(states-1)//3) if states else 0))*s
     box_top = y - 6*s
-    box_h = (23 + 23*len(titles) + 19*len(details))*s
+    sub_step = max(19*s,height*.95*s+2)
+    box_h = (23 + 23*len(titles))*s + sub_step*len(details)
     if states>3:
         y = max(y-12*s,min(y,h-205*s-box_h))
         box_top = y-6*s
         assert box_top >= 180*s
     box_end = box_top + box_h
     qy = y+box_h
-    last = y+(15+23*len(titles)+19*(len(details)-1))*s
+    last = y+(17+21*len(titles))*s+sub_step*(len(details)-1)
     assert last+height*.95*s+1.5 <= box_end < qy
     assert box_end <= h-209*s, (w,h,zoom,states,box_end,h-209*s)
     box_right = 50*s + max(width(line)*size*extra for lines,size in [(titles,s),(details,.95*s)] for line in lines)
@@ -108,9 +109,9 @@ def check(w,h,zoom,act,states,extra=1.0,show=False):
     if show:
         print(f'  Obiettivo da {box_top:.1f} a {box_end:.1f}, prima missione successiva y={qy:.1f}')
         for i,line in enumerate(details):
-            print(f'  y={last+(i+1-len(details))*19*s:.1f}  {line}')
+            print(f'  y={last+(i+1-len(details))*sub_step:.1f}  {line}')
     return len(details),key_end,start,ly,end,len(shown)
-print("OK git apply --check. Modello Roboto Regular 10 pt, 96 dpi. Coordinate in pixel, ombra 1.5 px.")
+print("Controlli statici. Modello Roboto Regular 10 pt, 96 dpi. Coordinate in pixel, ombra 1.5 px.")
 print("Prima, a 960x540, stima larghezza indizio e atto (limite colonna 384 px)")
 print(round(width(sub)*.95*.8625,1),round(width(acts[0])*.95*.8625,1))
 print("Dopo, a 960x540, scala normale e nessun comando al centro")

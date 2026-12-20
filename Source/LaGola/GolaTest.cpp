@@ -1,3 +1,4 @@
+#include "ContentStreaming.h"
 #include "GolaTraccia.h"
 #include "GolaNinna.h"
 #include "GolaAudio.h"
@@ -47,6 +48,7 @@
 #include "NavigationSystem.h"
 #include "NavigationPath.h"
 #include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
 #include "Components/StaticMeshComponent.h"
 #include "Materials/MaterialInterface.h"
 #include "Materials/Material.h"
@@ -114,6 +116,90 @@ static FAutoConsoleCommandWithWorld GolaCollaudoCmd(TEXT("gola.Collaudo"), TEXT(
 namespace {
 	struct FTestState { int32 Phase = 0; FString Npc; FVector Pos; float Yaw = 0; float Stam = 0; int32 Pot = 0, Acq = 0; float HP = 0; TWeakObjectPtr<AGolaFoe> Foe; float FoeHP = 0; TWeakObjectPtr<AGolaChest> Chest; int32 Ok = 0, Ko = 0; int32 Acq2 = 0; float Z0 = 0, Z1 = 0; FString Txt; };
 	FTestState GT; float P_SeteStart = 0.f;
+}
+
+// -fotozonapiano: una parete può separare la camera a distanza fissa dal soggetto.
+// Alcune piante inseriscono A/L fra gli arredi senza registrarli come gruppo.
+static AActor* GolaFotoArredoZona(const AGolaGameMode& MzGM, bool bMzLume, bool bMzGruppo, const FVector& MzPunto)
+{
+    const FName MzNome(bMzLume ? TEXT("SM_LumeCenere") : TEXT("SM_AltareCenere"));
+    const FName MzKit(bMzLume ? TEXT("SM_CandleHolder_Iron") : TEXT("SM_Alter"));
+    for (AActor* MzAttore : MzGM.FloorActors)
+    {
+        if (!IsValid(MzAttore) || MzAttore->IsHidden()) continue;
+        if (bMzGruppo && FVector::DistSquared2D(MzAttore->GetActorLocation(), MzPunto) > 25.) continue;
+        const AStaticMeshActor* MzStatico = Cast<AStaticMeshActor>(MzAttore);
+        if (!MzStatico || !MzStatico->GetStaticMeshComponent()) continue;
+        const UStaticMesh* MzMesh = MzStatico->GetStaticMeshComponent()->GetStaticMesh();
+        if (MzMesh && (MzMesh->GetFName() == MzNome || MzMesh->GetFName() == MzKit)) return MzAttore;
+    }
+    return nullptr;
+}
+
+static bool GolaFotoOcchiPiano(AGolaGameMode& MzGM, const UCharacterMovementComponent* MzMovimento,
+    const FVector& MzBase, float MzYaw, bool bMzQuotaFissa, bool bMzAffaccio, AActor* MzArredo,
+    FVector& MzCamera, FRotator& MzSguardo)
+{
+    UWorld* MzMondo = MzGM.GetWorld();
+    if (!MzMondo || !MzMovimento || MzBase.ContainsNaN() || !FMath::IsFinite(MzYaw)
+        || MzBase.GetAbsMax() > 1.e7 || !FMath::IsFinite(MzGM.Tile) || MzGM.Tile < 1.f || MzGM.MapN <= 0) return false;
+
+    const FVector MzMira = MzBase + FVector(0., 0., 105.);
+    const FCollisionShape MzIngombro = FCollisionShape::MakeCapsule(35.f, 84.f);
+    const FCollisionShape MzLente = FCollisionShape::MakeSphere(18.f);
+    FCollisionQueryParams MzVista;
+    // Si può guardare il lume stesso. Il suo ingombro resta attivo per i piedi e il corpo.
+    if (MzArredo) MzVista.AddIgnoredActor(MzArredo);
+    FCollisionQueryParams MzDettaglio = MzVista;
+    MzDettaglio.bTraceComplex = true;
+    // Il parapetto invisibile degli affacci blocca Visibility, ma lascia passare Camera.
+    const ECollisionChannel MzCanale = bMzAffaccio ? ECC_Camera : ECC_Visibility;
+
+    // Prima la direzione richiesta, poi angoli alternati fino al lato opposto.
+    // Per un singolo arredo si parte più vicini, così è leggibile a 960x540.
+    const double MzDistanze[] = {900., 650., 460., 330., 240.};
+    for (int32 MzIndice = 0; MzIndice < 24; ++MzIndice)
+    {
+        const int32 MzDelta = ((MzIndice + 1) / 2) * (MzIndice % 2 ? 15 : -15);
+        const FVector MzDir = FRotator(0., FRotator::NormalizeAxis(MzYaw) + MzDelta, 0.).Vector();
+        for (const double MzDistanza : MzDistanze)
+        {
+            if (MzArredo && MzDistanza > 460.) continue;
+            FVector MzPiede = MzBase - MzDir * MzDistanza;
+            // Le tane a quota esplicita possono trovarsi fuori dalla griglia del piano.
+            const FIntPoint MzCella(FMath::RoundToInt(MzPiede.X / MzGM.Tile) + MzGM.MapN / 2,
+                FMath::RoundToInt(MzPiede.Y / MzGM.Tile) + MzGM.MapN / 2);
+            if (MzGM.IsVoid(MzCella)) continue;
+            const bool bMzInMappa = MzGM.Walk(MzCella);
+            if (!bMzInMappa && !bMzQuotaFissa) continue;
+            if (!bMzQuotaFissa) MzPiede.Z = GolaRilievoQuota(MzPiede.X, MzPiede.Y);
+            const FVector MzSonda(0., 0., 70.);
+            FHitResult MzSuolo;
+            if (!MzMondo->LineTraceSingleByChannel(MzSuolo, MzPiede + MzSonda, MzPiede - MzSonda, ECC_Pawn)
+                || !MzSuolo.IsValidBlockingHit() || !MzMovimento->IsWalkable(MzSuolo)
+                || FMath::Abs(MzSuolo.ImpactPoint.Z - MzPiede.Z) > 40.) continue;
+            if (!bMzInMappa && (!MzSuolo.GetActor() || !MzSuolo.GetActor()->ActorHasTag(TEXT("StanzaBoss")))) continue;
+
+            const FVector MzOcchi = MzSuolo.ImpactPoint + FVector(0., 0., 170.);
+            const FRotator MzVerso = (MzMira - MzOcchi).Rotation();
+            if (FMath::Abs(MzVerso.Pitch) > 35.) continue;
+            if (MzMondo->OverlapBlockingTestByChannel(MzSuolo.ImpactPoint + FVector(0., 0., 100.),
+                    FQuat::Identity, ECC_Pawn, MzIngombro)
+                || MzMondo->OverlapBlockingTestByChannel(MzOcchi, FQuat::Identity, MzCanale, MzLente)
+                || MzMondo->SweepTestByChannel(MzOcchi, MzMira, FQuat::Identity, MzCanale, MzLente, MzVista)
+                || MzMondo->LineTraceTestByChannel(MzOcchi, MzMira, MzCanale, MzDettaglio)) continue;
+
+            // Evita anche la fessura fra due muri che lascerebbe libero solo il centro.
+            const FVector MzLato(-MzDir.Y * 55., MzDir.X * 55., 0.);
+            if (MzMondo->LineTraceTestByChannel(MzOcchi, MzMira + MzLato, MzCanale, MzDettaglio)
+                || MzMondo->LineTraceTestByChannel(MzOcchi, MzMira - MzLato, MzCanale, MzDettaglio)) continue;
+
+            MzCamera = MzOcchi;
+            MzSguardo = MzVerso;
+            return true;
+        }
+    }
+    return false;
 }
 
 // ---------------- FOTO: giro di inquadrature salvate in Saved/Foto (per controllare la grafica senza guardare a mano) ----------------
@@ -312,24 +398,93 @@ void AGolaCharacter::PhotoTick(float Dt) {
 	// alcuni senza texture, un cilindro immobile che era un cittadino". Il registro scrive mesh, materiali e scala di ognuno ([FOLLA]).
 	// (21 nov) -foto -fotozona=X,Y[,Altezza]: una zona della citta dall'alto (zona_1), di sbieco (zona_2) e ad altezza d'occhi da sud (zona_3): per capire percorsi e blocchi
 	{ static FString MzZona; static bool bMzZ = FParse::Value(FCommandLine::Get(), TEXT("fotozona="), MzZona, false);   /* false: non fermarsi alla virgola */
-	  if (bMzZ && GM) { TArray<FString> MzZs; MzZona.ParseIntoArray(MzZs, TEXT(";")); if (MzZs.Num() == 0) MzZs.Add(MzZona); const int32 MzZi = FMath::Clamp((FMath::Max(PhotoStep, 1) - 1) / 3, 0, MzZs.Num() - 1); const int32 MzSub = PhotoStep <= 0 ? 0 : (PhotoStep - 1) % 3 + 1;   /* (22 nov) piu zone: X,Y,H;X2,Y2,H2 */ TArray<FString> MzP; MzZs[MzZi].ParseIntoArray(MzP, TEXT(",")); float Zx = MzP.Num() > 0 ? FCString::Atof(*MzP[0]) : 0.f, Zy = MzP.Num() > 1 ? FCString::Atof(*MzP[1]) : 0.f; const float Zh = MzP.Num() > 2 ? FCString::Atof(*MzP[2]) : 6000.f;
+	  if (bMzZ && GM) { TArray<FString> MzZs; MzZona.ParseIntoArray(MzZs, TEXT(";")); if (MzZs.Num() == 0) MzZs.Add(MzZona); const int32 MzZi = FMath::Clamp((FMath::Max(PhotoStep, 1) - 1) / 3, 0, MzZs.Num() - 1); const int32 MzSub = PhotoStep <= 0 ? 0 : (PhotoStep - 1) % 3 + 1;   /* (22 nov) piu zone: X,Y,H;X2,Y2,H2 */
 		  int32 MzPiano = 0; FParse::Value(FCommandLine::Get(), TEXT("fotozonapiano="), MzPiano);   /* (22 nov) -fotozonapiano=N: le zone in un piano del dungeon; come X si puo dare un simbolo della pianta (C, ~, *) */
-		  if (MzPiano > 0 && MzP.Num() > 0 && !MzP[0].IsNumeric() && MzP[0] != TEXT("EID")) { extern void GolaSezioniGruppi(TCHAR, float, TArray<FVector2D>&, TArray<float>&); TArray<FVector2D> MzG; TArray<float> MzRg; GolaSezioniGruppi(MzP[0][0], 400.f, MzG, MzRg); if (MzG.Num()) { Zx = MzG[0].X; Zy = MzG[0].Y; } }
+		  // Nel dungeon X,Y,H,,Yaw mantiene la quota automatica e la direzione richiesta.
+		  TArray<FString> MzP; MzZs[MzZi].ParseIntoArray(MzP, TEXT(","), MzPiano <= 0); float Zx = MzP.Num() > 0 ? FCString::Atof(*MzP[0]) : 0.f, Zy = MzP.Num() > 1 ? FCString::Atof(*MzP[1]) : 0.f; const float Zh = MzP.Num() > 2 && !MzP[2].IsEmpty() ? FCString::Atof(*MzP[2]) : 6000.f;
+		  bool bMzCentroZona = false;
+		  if (MzPiano > 0 && MzP.Num() > 0 && !MzP[0].IsEmpty() && !MzP[0].IsNumeric() && MzP[0] != TEXT("EID")) { extern void GolaSezioniGruppi(TCHAR, float, TArray<FVector2D>&, TArray<float>&); TArray<FVector2D> MzG; TArray<float> MzRg; GolaSezioniGruppi(MzP[0][0], 400.f, MzG, MzRg); if (MzG.Num()) { bMzCentroZona = true; Zx = MzG[0].X; Zy = MzG[0].Y; } }
 		  if (MzPiano > 0 && MzP.Num() > 0 && MzP[0] == TEXT("AFF") && GM->BuchiVuoto.Num()) { const FVector2D MzBc = GM->BuchiVuoto[0].GetCenter(); const FVector MzAw = GM->TileToWorld(FIntPoint(FMath::FloorToInt(MzBc.X), FMath::FloorToInt(MzBc.Y))); Zx = MzAw.X; Zy = MzAw.Y; }   /* (24 nov) X=AFF: il primo affaccio del piano */
 		  if (MzP.Num() > 0 && MzP[0] == TEXT("EID")) { extern FVector GEidolonPrimo; Zx = GEidolonPrimo.X; Zy = GEidolonPrimo.Y; }   /* (18 dic) il primo modello di Simone del piano (le posizioni cambiano a ogni partita) */
 		if (PhotoStep > 3 * MzZs.Num()) { PhotoStep = -1; UE_LOG(LogTemp, Warning, TEXT("[FOTO] FINE")); PC->ConsoleCommand(TEXT("quit")); return; }
 		bGodMode = true;
-		if (!bPhotoPrepared) { bPhotoPrepared = true; extern float GolaRilievoQuota(float X, float Y); extern float GolaTerrenoAltezza(float X, float Y); const float Zt = MzP.Num() > 3 && !MzP[3].IsEmpty() ? FCString::Atof(*MzP[3]) : (MzPiano > 0 ? GolaRilievoQuota(Zx, Zy) : GolaTerrenoAltezza(Zx, Zy));   /* (18 dic) 4o valore: quota del suolo data a mano (le tane non hanno la quota del rilievo) */
+		if (!bPhotoPrepared) { bPhotoPrepared = true;
+			AActor* MzArredoZona = nullptr;
+			if (PhotoStep > 0 && MzPiano > 0 && MzP.Num() && (MzP[0] == TEXT("L") || MzP[0] == TEXT("A")))
+			{
+				MzArredoZona = GolaFotoArredoZona(*GM, MzP[0] == TEXT("L"), bMzCentroZona, FVector(Zx, Zy, 0.));
+				if (!bMzCentroZona)
+				{
+					if (!MzArredoZona)
+					{
+						UE_LOG(LogTemp, Warning, TEXT("[ZONA_OCCHI] KO zona=%d arredo %s assente"), MzZi + 1, *MzP[0]);
+						PhotoStep = (MzZi + 1) * 3 + 1;
+						PhotoT = 0.f;
+						bPhotoPrepared = false;
+						return;
+					}
+					const FVector MzPosArredo = MzArredoZona->GetActorLocation();
+					Zx = static_cast<float>(MzPosArredo.X);
+					Zy = static_cast<float>(MzPosArredo.Y);
+					UE_LOG(LogTemp, Display, TEXT("[ZONA_OCCHI] zona=%d arredo=%s senza gruppo"), MzZi + 1, *GetNameSafe(MzArredoZona));
+				}
+			}
+			extern float GolaRilievoQuota(float X, float Y); extern float GolaTerrenoAltezza(float X, float Y); const float Zt = MzP.Num() > 3 && !MzP[3].IsEmpty() ? FCString::Atof(*MzP[3]) : (MzPiano > 0 ? GolaRilievoQuota(Zx, Zy) : GolaTerrenoAltezza(Zx, Zy));   /* (18 dic) 4o valore: quota del suolo data a mano (le tane non hanno la quota del rilievo) */
 			if (PhotoStep == 0) { if (UIState == 2) CloseCreator(true); else if (UIState != 3) StartPlay(); GM->CloseMenu(); if (MzPiano > 0) GM->EnterFloor(MzPiano); else if (GM->CurrentFloor > 0) GM->EnterCity(); }
 			else if (MzSub == 1) { FreeCam(FVector(Zx, Zy, Zt + Zh), FRotator(-89.f, 0.f, 0.f)); FString MzCmd; if (FParse::Value(FCommandLine::Get(), TEXT("fotocmd="), MzCmd, false)) { TArray<FString> MzCs; MzCmd.ParseIntoArray(MzCs, TEXT(";")); for (const FString& Cc : MzCs) PC->ConsoleCommand(Cc.Replace(TEXT("_"), TEXT(" "))); } }   /* -fotocmd=showflag.fog_0;r.X_1 : comandi prima degli scatti */
 			else if (MzSub == 2) { const FVector C(Zx - Zh * 0.5f, Zy - Zh * 0.5f, Zt + Zh * 0.45f); FreeCam(C, (FVector(Zx, Zy, Zt) - C).Rotation()); }
-			else { const float MzDist = MzPiano > 0 ? 900.f : 2500.f; const float MzYaw = MzP.Num() > 4 ? FCString::Atof(*MzP[4]) : 90.f;   /* (18 dic) 5o valore: direzione dello sguardo ad altezza d'occhi */
-				const FVector MzDir = FRotator(0.f, MzYaw, 0.f).Vector(); const FVector C(Zx - MzDir.X * MzDist, Zy - MzDir.Y * MzDist, (MzPiano > 0 ? Zt : GolaTerrenoAltezza(Zx - MzDir.X * MzDist, Zy - MzDir.Y * MzDist)) + 170.f); FreeCam(C, FRotator(MzPiano > 0 ? 8.f : -3.f, MzYaw, 0.f)); } }
+			else if (MzPiano > 0)
+			{
+				const float MzYawOcchi = MzP.Num() > 4 && !MzP[4].IsEmpty() ? FCString::Atof(*MzP[4]) : 90.f;
+				const bool bMzQuotaOcchi = MzP.Num() > 3 && !MzP[3].IsEmpty();
+				const bool bMzVistaAffaccio = MzP.Num() > 0 && MzP[0] == TEXT("AFF");
+				FVector MzCameraZona;
+				FRotator MzSguardoZona;
+				if (!GolaFotoOcchiPiano(*GM, GetCharacterMovement(), FVector(Zx, Zy, Zt), MzYawOcchi,
+					bMzQuotaOcchi, bMzVistaAffaccio, MzArredoZona, MzCameraZona, MzSguardoZona))
+				{
+					UE_LOG(LogTemp, Warning, TEXT("[ZONA_OCCHI] KO zona=%d nessuna visuale libera per (%.0f,%.0f,%.0f)"), MzZi + 1, Zx, Zy, Zt);
+					// Mai salvare la vista obliqua precedente sotto il nome dello scatto a terra.
+					++PhotoStep;
+					PhotoT = 0.f;
+					bPhotoPrepared = false;
+					return;
+				}
+				FreeCam(MzCameraZona, MzSguardoZona);
+				UE_LOG(LogTemp, Display, TEXT("[ZONA_OCCHI] OK zona=%d camera=%s mira=%s yawRichiesto=%.1f yaw=%.1f pitch=%.1f"),
+					MzZi + 1, *MzCameraZona.ToCompactString(), *FVector(Zx, Zy, Zt + 105.).ToCompactString(),
+					MzYawOcchi, MzSguardoZona.Yaw, MzSguardoZona.Pitch);
+			}
+			else
+			{
+				const float MzDist = 2500.f;
+				const float MzYaw = MzP.Num() > 4 ? FCString::Atof(*MzP[4]) : 90.f;
+				const FVector MzDir = FRotator(0.f, MzYaw, 0.f).Vector();
+				const FVector C(Zx - MzDir.X * MzDist, Zy - MzDir.Y * MzDist,
+					GolaTerrenoAltezza(Zx - MzDir.X * MzDist, Zy - MzDir.Y * MzDist) + 170.f);
+				FreeCam(C, FRotator(-3.f, MzYaw, 0.f));
+			}
+		}
 		const float Attesa = PhotoStep == 0 ? 10.f : 3.f;
 		if (PhotoStep > 0 && PhotoT >= Attesa && PhotoT - Dt < Attesa) { if (PC->PlayerCameraManager) for (int32 Mk = 0; Mk < 4; Mk++) { const FVector MzC = PC->PlayerCameraManager->GetCameraLocation(); const FVector MzF = (PC->PlayerCameraManager->GetCameraRotation() + FRotator(-3.f - Mk * 4.f, 0.f, 0.f)).Vector(); FHitResult MzH; FCollisionQueryParams MzQ; MzQ.bTraceComplex = true;
 			if (GetWorld()->LineTraceSingleByChannel(MzH, MzC, MzC + MzF * 30000.f, ECC_Visibility, MzQ) && MzH.GetComponent()) { const UStaticMeshComponent* MzS = Cast<UStaticMeshComponent>(MzH.GetComponent()); UE_LOG(LogTemp, Warning, TEXT("[ZONA] foto %d raggio %d: %s / %s / %s a %.0f m, quota %.0f"), PhotoStep, Mk, *GetNameSafe(MzH.GetActor()), *MzH.GetComponent()->GetName(), MzS && MzS->GetStaticMesh() ? *MzS->GetStaticMesh()->GetName() : TEXT("-"), MzH.Distance / 100.f, MzH.ImpactPoint.Z); } else UE_LOG(LogTemp, Warning, TEXT("[ZONA] foto %d raggio %d: niente"), PhotoStep, Mk); }
 			Shot(*(MzZs.Num() > 1 ? FString::Printf(TEXT("zona%d_%d"), MzZi + 1, MzSub) : FString::Printf(TEXT("zona_%d"), MzSub))); }
-		if (PhotoT >= Attesa + 0.6f) { PhotoStep++; PhotoT = 0.f; bPhotoPrepared = false; }
+		// Il primo scatto resta disponibile. Il confronto usa la stessa camera.
+		const bool bMzDoppiaZona = PhotoStep > 0 && MzPiano > 0 && MzSub == 1
+			&& FParse::Param(FCommandLine::Get(), TEXT("fotocarico"));
+		const float MzUltimoScatto = Attesa + (bMzDoppiaZona ? 7.f : 0.f);
+		if (bMzDoppiaZona)
+		{
+			const bool bMzPrimoScatto = PhotoT >= Attesa && PhotoT - Dt < Attesa;
+			const bool bMzRiscontro = PhotoT >= MzUltimoScatto && PhotoT - Dt < MzUltimoScatto;
+			if (bMzPrimoScatto || bMzRiscontro)
+				UE_LOG(LogTemp, Display, TEXT("[ZONA_CARICO] zona=%d t=%.2f richieste=%d camera=%s"),
+					MzZi + 1, PhotoT, IStreamingManager::Get().GetNumWantingResources(),
+					PC->PlayerCameraManager ? *PC->PlayerCameraManager->GetCameraLocation().ToCompactString() : TEXT("assente"));
+			if (bMzRiscontro && !bMzPrimoScatto)
+				Shot(*FString::Printf(TEXT("zona%d_1_dopo"), MzZi + 1));
+		}
+		if (PhotoT >= MzUltimoScatto + 0.6f) { PhotoStep++; PhotoT = 0.f; bPhotoPrepared = false; }
 		return; } }
 	// (23 nov) -foto -fotomostro=Nome1,Nome2: ogni creatura di /Game/LaGola/Nemici nel camerino, con i suoi materiali: di fronte (Idle), di lato (Walk), da vicino e mentre attacca
 	{ static FString MzMo; static bool bMzMo = FParse::Value(FCommandLine::Get(), TEXT("fotomostro="), MzMo, false); static TWeakObjectPtr<ASkeletalMeshActor> MzMa; static TWeakObjectPtr<AGolaFoe> MzFo; static TArray<FString> MzNomi;

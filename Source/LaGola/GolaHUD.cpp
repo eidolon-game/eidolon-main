@@ -22,6 +22,11 @@
 #include "GolaAtelier.h"
 #include "EngineUtils.h"
 #include "Engine/Canvas.h"
+#include "Engine/World.h"
+#include "CollisionQueryParams.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Font.h"
 #include "Engine/Engine.h"
 #include "CanvasItem.h"
@@ -1628,15 +1633,20 @@ void AGolaHUD::DrawObjective(float W, float H) {
 	for (const FString& MzRiga : MzTitolo) MzTestoW = FMath::Max(MzTestoW, TxtW(MzRiga, FM(), 1.f));
 	for (const FString& MzRiga : MzDettaglio) MzTestoW = FMath::Max(MzTestoW, TxtW(MzRiga, FS(), 0.95f));
 	const float BW = MzTestoW + 36 * S;
-	const float MzBoxH = (23 + 23 * MzTitolo.Num() + 19 * MzDettaglio.Num()) * S;
+	// Il passo deve contenere anche gli accenti e l'ombra di 1,5 px già usata da Txt.
+	float MzCampioneW = 0.f, MzCampioneH = 0.f;
+	GetTextSize(TEXT("Àgj"), MzCampioneW, MzCampioneH, FS(), 0.95f * S);
+	const float MzPassoSub = FMath::Max(19 * S, MzCampioneH + 2.f);
+	const float MzBoxH = (23 + 23 * MzTitolo.Num() + 19 * MzDettaglio.Num()) * S
+		+ (MzPassoSub - 19 * S) * MzDettaglio.Num();
 	// Con due file di stati recupera al massimo 12 unità dal margine sopra il pannello.
 	const float Y = MzNSt > 3 ? FMath::Clamp(H - 205 * S - MzBoxH, MzBaseY - 12 * S, MzBaseY) : MzBaseY;
 	DrawRect(FLinearColor(0, 0, 0, 0.55f), X - 8 * S, Y - 6 * S, BW, MzBoxH);
 	DrawRect(CGold, X - 8 * S, Y - 6 * S, 3 * S, MzBoxH);
 	Txt(TEXT("OBIETTIVO"), X + 4 * S, Y, FS(), 0.9f, CGold);
-	float MzRigaY = Y + 15 * S;
-	for (const FString& MzRiga : MzTitolo) { Txt(MzRiga, X + 4 * S, MzRigaY, FM(), 1.f, FLinearColor::White); MzRigaY += 23 * S; }
-	for (const FString& MzRiga : MzDettaglio) { Txt(MzRiga, X + 4 * S, MzRigaY, FS(), 0.95f, CText); MzRigaY += 19 * S; }
+	float MzRigaY = Y + 17 * S;
+	for (const FString& MzRiga : MzTitolo) { Txt(MzRiga, X + 4 * S, MzRigaY, FM(), 1.f, FLinearColor::White); MzRigaY += 21 * S; }
+	for (const FString& MzRiga : MzDettaglio) { Txt(MzRiga, X + 4 * S, MzRigaY, FS(), 0.95f, CText); MzRigaY += MzPassoSub; }
 	{ float QY = Y + MzBoxH; for (const FGolaQuest& Q : GM->Quests) { int32 H2 = Q.Have; if (Q.Type == 2) { int32 Tot = 0; for (auto& Kv : GM->Materials) Tot += Kv.Value; H2 = FMath::Min(Tot, Q.Need); }
 		Txt(FString::Printf(TEXT("%s  %d/%d%s"), *Q.Title, FMath::Min(H2, Q.Need), Q.Need, H2 >= Q.Need ? TEXT("  — consegna alla Gilda") : TEXT("")), X + 4 * S, QY, FS(), 0.9f, H2 >= Q.Need ? CGold : FLinearColor(0.85f, 0.8f, 0.7f)); QY += 17 * S; }
 	  { extern TArray<FString> GolaStorieObiettivi(AGolaGameMode*); for (const FString& MzLt : GolaStorieObiettivi(GM)) { Txt(MzLt, X + 4 * S, QY, FS(), 0.9f, FLinearColor(0.72f, 0.86f, 0.95f)); QY += 17 * S; } }   /* (21 nov) storie in corso */ }
@@ -1859,6 +1869,51 @@ static void GolaVistaPersonaggio(AGolaCharacter* P, APlayerController* PC, bool 
 	PC->SetControlRotation(FMath::Lerp(GVpRot0, Dest, Al));
 }
 
+// Un solo candidato per mostro. La visuale può essere quella di una camera esterna.
+struct FGolaHudMostro {
+	AGolaFoe* Nemico;
+	FVector Punto, Schermo;
+	double DistanzaCamera2;
+	bool Agganciato, Barra, Nome;
+	const TCHAR* Segno;
+};
+
+static void GolaHudCandidati(UCanvas* Tela, AGolaCharacter* Giocatore, const FVector& Camera,
+	float Larghezza, float Altezza, bool NelPiano, TArray<FGolaHudMostro, TInlineAllocator<24>>& Lista) {
+	UWorld* Mondo = Giocatore->GetWorld();
+	const FVector Origine = Giocatore->GetActorLocation();
+	const float Ora = Mondo->GetTimeSeconds();
+	const float Tolleranza = FMath::Clamp(2.f * Mondo->GetDeltaSeconds(), 0.15f, 0.5f);
+	for (TActorIterator<AGolaFoe> It(Mondo); It; ++It) {
+		AGolaFoe* Nemico = *It;
+		if (Nemico->bDead || Nemico->IsHidden()) continue;
+		const bool Agganciato = Giocatore->LockTarget.Get() == Nemico;
+		const double D2 = FVector::DistSquared(Origine, Nemico->GetActorLocation());
+		if (!Agganciato && (!NelPiano || Nemico->bBoss || D2 > 2200.f * 2200.f)) continue;
+		const bool Allerta = Nemico->Aware == EGolaAware::Allerta;
+		const bool Sospetto = Nemico->Aware == EGolaAware::Sospetto || Nemico->Aware == EGolaAware::Caccia;
+		const TCHAR* Segno = NelPiano && !Nemico->bBoss && D2 <= 2200.f * 2200.f ? (Allerta ? TEXT("!") : Sospetto ? TEXT("?") : nullptr) : nullptr;
+		const bool Barra = NelPiano && !Nemico->bBoss && Nemico->MaxHP > 0 && D2 <= 1600.f * 1600.f && (Nemico->HP < Nemico->MaxHP || Allerta);
+		if (!Agganciato && !Barra && !Segno) continue;
+
+		// Il corpo statico del ratto è molto più basso della capsula. L'anello a terra non conta.
+		const UPrimitiveComponent* Corpo = Nemico->bRigged ? static_cast<UPrimitiveComponent*>(Nemico->GetMesh()) : Nemico->Body;
+		if (!Corpo || !Corpo->IsVisible() || Corpo->bHiddenInGame) continue;
+		const float Ultimo = Corpo->GetLastRenderTimeOnScreen();
+		if (Ultimo < 0.f || Ora - Ultimo > Tolleranza) continue;
+		const FVector Punto = Nemico->bRigged ? Nemico->GetActorLocation() : Corpo->Bounds.Origin;
+		const FVector Schermo = Tela->Project(Punto);
+		if (Schermo.Z <= 0 || Schermo.X < 0 || Schermo.X >= Larghezza || Schermo.Y < 0 || Schermo.Y >= Altezza) continue;
+		Lista.Add(FGolaHudMostro{Nemico, Punto, Schermo, FVector::DistSquared(Camera, Punto),
+			Agganciato, Barra, Barra && D2 < 900.f * 900.f, Segno});
+	}
+	Lista.Sort([](const FGolaHudMostro& A, const FGolaHudMostro& B) {
+		if (A.Agganciato != B.Agganciato) return A.Agganciato;
+		if (A.DistanzaCamera2 != B.DistanzaCamera2) return A.DistanzaCamera2 < B.DistanzaCamera2;
+		return A.Nemico->GetUniqueID() < B.Nemico->GetUniqueID();
+	});
+}
+
 void AGolaHUD::DrawPlay(float W, float H) {
 	// Il diario riusa la pausa. Uscendo si torna allo stesso punto, senza inoltrare i tasti al gioco.
 	if (GM->MenuKind == 3) {
@@ -1932,21 +1987,7 @@ void AGolaHUD::DrawPlay(float W, float H) {
 	  if (!Doni.IsEmpty()) Txt(Doni, X, (GM->CurrentFloor > 0 ? 116 : 76) * S, FS(), 0.9f, FLinearColor(0.75f, 0.7f, 0.8f)); }
 	if (!GM->InDialogue() && !P->bSkillsOpen) DrawObjective(W, H);
 
-	// percezione dei mostri: "?" sospetta, "!" ti ha visto
-	if (GM->CurrentFloor > 0) for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) { AGolaFoe* F = *It; if (F->bDead || F->bBoss || FVector::Dist(F->GetActorLocation(), P->GetActorLocation()) > 2200.f) continue;
-		const TCHAR* Ic = F->Aware == EGolaAware::Allerta ? TEXT("!") : (F->Aware == EGolaAware::Sospetto || F->Aware == EGolaAware::Caccia) ? TEXT("?") : nullptr; if (!Ic) continue;
-		const FVector Sc = Canvas->Project(F->GetActorLocation() + FVector(0, 0, 150.f * F->GetActorScale3D().Z)); if (Sc.Z <= 0.f) continue;
-		Txt(Ic, Sc.X, Sc.Y, FM(), 1.4f, F->Aware == EGolaAware::Allerta ? FLinearColor(1.f, 0.2f, 0.1f) : FLinearColor(1.f, 0.85f, 0.2f), 1); }
-	// barre della vita sopra i mostri feriti o in allerta, e numeri dei danni
-	if (GM->CurrentFloor > 0) for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) { AGolaFoe* F = *It; if (F->bDead || F->bBoss || F->MaxHP <= 0) continue; const float D = FVector::Dist(F->GetActorLocation(), P->GetActorLocation()); if (D > 1600.f || (F->HP >= F->MaxHP && F->Aware != EGolaAware::Allerta)) continue;
-		const FVector Sc = Canvas->Project(F->GetActorLocation() + FVector(0, 0, 125.f * F->GetActorScale3D().Z)); if (Sc.Z <= 0.f) continue; const float FBW = 70 * S;
-		DrawRect(FLinearColor(0, 0, 0, 0.6f), Sc.X - FBW * 0.5f - 1, Sc.Y - 1, FBW + 2, 7 * S + 2); DrawRect(FLinearColor(0.75f, 0.12f, 0.08f), Sc.X - FBW * 0.5f, Sc.Y, FBW * FMath::Clamp(F->HP / F->MaxHP, 0.f, 1.f), 7 * S);
-		{ extern float GolaPosturaFrazione(AGolaFoe* F); extern bool GolaPosturaRotta(AGolaFoe* F);   /* (18 nov) la POSTURA sotto la vita: dorata, rossa quando sta per rompersi */
-		  const float MzPo = GolaPosturaFrazione(F); const bool MzRo = GolaPosturaRotta(F);
-		  if (MzPo > 0.02f || MzRo) { const float MzW = FBW * (MzRo ? 1.f : MzPo); DrawRect(FLinearColor(0, 0, 0, 0.6f), Sc.X - FBW * 0.5f - 1, Sc.Y + 8 * S, FBW + 2, 4 * S + 2);
-			DrawRect(MzRo ? FLinearColor(1.f, 1.f, 1.f) : FMath::Lerp(FLinearColor(1.f, 0.75f, 0.2f), FLinearColor(1.f, 0.15f, 0.05f), MzPo * MzPo), Sc.X - MzW * 0.5f, Sc.Y + 9 * S, MzW, 4 * S); }
-		  if (MzRo && FMath::Fmod(GetWorld()->GetTimeSeconds(), 0.5f) < 0.33f) Txt(TEXT("ESECUZIONE"), Sc.X, Sc.Y - 34 * S, FM(), 1.f, FLinearColor(1.f, 0.85f, 0.3f), 1); }
-		if (D < 900.f) Txt(F->Def.Name, Sc.X, Sc.Y - 17 * S, FS(), 0.85f, CText, 1); }
+	// Numeri dei danni
 	{ const float Tn = GetWorld()->GetTimeSeconds(); for (int i = P->Pops.Num() - 1; i >= 0; i--) { const AGolaCharacter::FPop& Pp = P->Pops[i]; const float Age = Tn - Pp.T; if (Age > 1.1f || Age < 0.f) { P->Pops.RemoveAt(i); continue; }
 		const FVector Sc = Canvas->Project(Pp.Loc + FVector(0, 0, Age * 90.f)); if (Sc.Z <= 0.f) continue; const float A = FMath::Clamp(1.3f - Age * 1.2f, 0.f, 1.f);
 		if (Pp.bCoin) { Txt(FString::Printf(TEXT("+%.0f monete"), Pp.Amount), Sc.X, Sc.Y, FM(), 1.0f, FLinearColor(1.f, 0.82f, 0.25f, A), 1); continue; }
@@ -1970,6 +2011,7 @@ void AGolaHUD::DrawPlay(float W, float H) {
 	// ora del giorno e stato (in basso a destra, piccolo)
 	Txt(FString::Printf(TEXT("Giorno %d   %02d:%02d%s"), GM->World.Day, (int)GM->World.Hour, (int)(FMath::Fmod(GM->World.Hour, 1.f) * 60), GM->World.Wanted > 0 ? *FString::Printf(TEXT("   ·   RICERCATO (taglia %.0f)"), GM->World.Taglia) : TEXT("")), W - 20 * S, H - 26 * S, FS(), 0.9f, GM->World.Wanted > 0 ? FLinearColor(1.f, 0.35f, 0.25f) : CDim, 2);
 	if (GM->bInPrison) Txt(FString::Printf(TEXT("IN CELLA — %.0f s"), GM->World.PrisonT), W * 0.5f, H * 0.42f, FM(), 1.4f, FLinearColor(0.9f, 0.5f, 0.3f), 1);
+	TArray<FBox2D, TInlineAllocator<20>> MzOccupati;
 	// Registro sotto la minimappa. Lascia libero il comando d'interazione anche prima che appaia.
 	{
 		const float Tn = GetWorld()->GetTimeSeconds(), LX = W - 20 * S;
@@ -1990,6 +2032,7 @@ void AGolaHUD::DrawPlay(float W, float H) {
 			if (MzRighe.IsEmpty() || LY + MzRighe.Num() * MzPasso > MzFondoRegistro + 0.01f) continue;
 			const float A = FMath::Clamp(7.f - Age, 0.f, 1.f);
 			for (const FString& MzRiga : MzRighe) {
+				MzOccupati.Emplace(FVector2D(LX - TxtW(MzRiga, FS(), MzScala), LY), FVector2D(LX, LY + MzPasso));
 				Txt(MzRiga, LX, LY, FS(), MzScala, FLinearColor(0.85f, 0.83f, 0.78f, A), 2);
 				LY += MzPasso;
 			}
@@ -2002,8 +2045,100 @@ void AGolaHUD::DrawPlay(float W, float H) {
 		FString Pr;
 		if (AGolaChest* Ch = P->NearChest()) Pr = Ch->bBig ? FString::Printf(TEXT("%s apri la cassa    %s calciala    %s colpiscila"), *K(TEXT("usa")), *K(TEXT("schiva")), *K(TEXT("attacca"))) : FString::Printf(TEXT("%s apri il forziere"), *K(TEXT("usa")));
 		else if (FInteractable* I = GM->FocusInteractable(P)) Pr = FString::Printf(TEXT("%s  %s"), *K(TEXT("usa")), *I->Label);
-		if (!Pr.IsEmpty()) { const float TW = TxtW(Pr, FM(), 1.f) + 40 * S; Box(W * 0.5f - TW * 0.5f, H * 0.66f, TW, 34 * S, FLinearColor(0, 0, 0, 0.6f), CEdge); Txt(Pr, W * 0.5f, H * 0.66f + 7 * S, FM(), 1.f, FLinearColor::White, 1); }
+		if (!Pr.IsEmpty()) { const float TW = TxtW(Pr, FM(), 1.f) + 40 * S;
+			MzOccupati.Emplace(FVector2D(W * 0.5f - TW * 0.5f, H * 0.66f), FVector2D(W * 0.5f + TW * 0.5f, H * 0.66f + 34 * S));
+			Box(W * 0.5f - TW * 0.5f, H * 0.66f, TW, 34 * S, FLinearColor(0, 0, 0, 0.6f), CEdge); Txt(Pr, W * 0.5f, H * 0.66f + 7 * S, FM(), 1.f, FLinearColor::White, 1); }
 	}
+	// Una sola verifica per corpo, condivisa da segno, nome, vita, postura e aggancio.
+	if (!bPauseOpen && !bDebugOpen && !GM->InDialogue() && GM->MenuKind == 0 &&
+		(GM->CurrentFloor > 0 || P->LockTarget.IsValid())) {
+		extern float GolaPosturaFrazione(AGolaFoe* F);
+		extern bool GolaPosturaRotta(AGolaFoe* F);
+		FVector MzCamera;
+		FRotator MzVista;
+		PC->GetPlayerViewPoint(MzCamera, MzVista);
+		TArray<FGolaHudMostro, TInlineAllocator<24>> MzLista;
+		GolaHudCandidati(Canvas, P, MzCamera, W, H, GM->CurrentFloor > 0, MzLista);
+		// Riserva gli angoli dell'HUD e lo spazio dei sottotitoli. Nessun dato resta tra due fotogrammi.
+		int32 MzStati = 0;
+		for (int32 MzI = 0; MzI < 6; ++MzI) if (P->Stato[MzI] >= 1.f) ++MzStati;
+		const float MzFineObiettivo = (230 + 28 * ((MzStati + 2) / 3) + 17 * GM->Quests.Num()) * S;
+		MzOccupati.Emplace(FVector2D(0, 0), FVector2D(W * 0.4f + 52 * S, MzFineObiettivo));
+		MzOccupati.Emplace(FVector2D(W - 232 * S, 0), FVector2D(W, 266 * S));
+		MzOccupati.Emplace(FVector2D(0, H - 211 * S), FVector2D(245 * S, H));
+		const float MzLimiteY = H * 0.70f;
+		TArray<FVector2D, TInlineAllocator<8>> MzCentri;
+		int32 MzRaggi = 0;
+		for (const FGolaHudMostro& MzC : MzLista) {
+			if (MzRaggi >= 12 || MzCentri.Num() >= 8) break;
+			// Corpi allineati: quello già visibile davanti ha precedenza su quello dietro.
+			const FVector2D MzCentro(MzC.Schermo.X, MzC.Schermo.Y);
+			if (MzCentri.ContainsByPredicate([&](const FVector2D& MzAltro) {
+				return (MzAltro - MzCentro).SizeSquared() < FMath::Square(16 * S);
+			})) continue;
+			AGolaFoe* MzF = MzC.Nemico;
+			FCollisionQueryParams MzQuery(SCENE_QUERY_STAT(GolaHudMostri), false, P);
+			MzQuery.AddIgnoredActor(MzF);
+			++MzRaggi;
+			if (GetWorld()->LineTraceTestByChannel(MzCamera, MzC.Punto, ECC_Visibility, MzQuery)) continue;
+
+			const float MzCX = static_cast<float>(MzC.Schermo.X), MzCY = static_cast<float>(MzC.Schermo.Y);
+			if (MzC.Agganciato) {
+				const float MzR = 14 * S;
+				const FBox2D MzMirino(FVector2D(MzCX - MzR, MzCY - MzR), FVector2D(MzCX + MzR, MzCY + MzR));
+				if (!MzOccupati.ContainsByPredicate([&](const FBox2D& MzZona) { return MzZona.Intersect(MzMirino); })) {
+					DrawRect(CGold, MzCX - MzR, MzCY - 1, 2 * MzR, 2);
+					DrawRect(CGold, MzCX - 1, MzCY - MzR, 2, 2 * MzR);
+					MzOccupati.Add(MzMirino);
+				}
+			}
+			if (!MzC.Barra && !MzC.Segno) continue;
+			const bool bMzRotta = MzC.Barra && GolaPosturaRotta(MzF);
+			const float MzPostura = bMzRotta ? 1.f : MzC.Barra ? GolaPosturaFrazione(MzF) : 0.f;
+			const float MzBarW = 70 * S;
+			const float MzBarH = !MzC.Barra ? 0.f : (MzPostura > 0.02f ? 14 : 8) * S;
+			const float MzNomeW = MzC.Nome ? TxtW(MzF->Def.Name, FS(), 0.85f) : 0.f;
+			const float MzSegnoW = MzC.Segno ? 18 * S : 0.f;
+			const float MzRigaH = (MzC.Segno ? 23 : MzC.Nome ? 18 : 0) * S;
+			const float MzEsecH = bMzRotta ? 21 * S : 0.f;
+			const float MzEsecW = bMzRotta ? TxtW(TEXT("ESECUZIONE"), FM(), 1.f) : 0.f;
+			const float MzMezza = 0.5f * FMath::Max3(MzC.Barra ? MzBarW : 0.f, MzNomeW + MzSegnoW, MzEsecW) + 4 * S;
+			const float MzAltezza = MzEsecH + MzRigaH + MzBarH + 8 * S;
+			if (2 * MzMezza >= W || MzAltezza >= MzLimiteY) continue;
+			const float MzSopra = MzF->bRigged ? MzF->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() * 1.15f
+				: static_cast<float>(MzF->Body->Bounds.BoxExtent.Z) + 6.f;
+			const FVector MzTesta = Canvas->Project(MzC.Punto + FVector(0, 0, MzSopra));
+			const float MzAncora = MzTesta.Z > 0 ? FMath::Min(MzCY, static_cast<float>(MzTesta.Y)) : MzCY;
+			const float MzFine = FMath::Min(MzAncora, MzCY - (MzC.Agganciato ? 18 : 4) * S);
+			const float MzX = FMath::Clamp(MzCX, MzMezza, W - MzMezza);
+			// Prova vicino alla testa, appena più in basso se sfiora un pannello, poi sopra il gruppo.
+			// In primo piano, se la testa è fuori campo, usa lo spazio sotto il punto visibile.
+			const float MzBase = FMath::Max(0.f, MzFine - MzAltezza);
+			const float MzQuote[] = { MzBase, MzBase + 10 * S,
+				MzFine < MzAltezza ? MzCY + 18 * S : MzBase - MzAltezza - 2 * S };
+			for (float MzY : MzQuote) {
+				if (MzY < 0.f || MzY + MzAltezza > MzLimiteY) continue;
+				const FBox2D MzBox(FVector2D(MzX - MzMezza, MzY), FVector2D(MzX + MzMezza, MzY + MzAltezza));
+				if (MzOccupati.ContainsByPredicate([&](const FBox2D& MzAltro) { return MzAltro.Intersect(MzBox); })) continue;
+				MzOccupati.Add(MzBox);
+				MzCentri.Add(MzCentro);
+				const float MzTestoY = MzY + 4 * S + MzEsecH;
+				if (bMzRotta && FMath::Fmod(GetWorld()->GetTimeSeconds(), 0.5f) < 0.33f)
+					Txt(TEXT("ESECUZIONE"), MzX, MzY + 4 * S, FM(), 1.f, CGold, 1);
+				if (MzC.Segno) Txt(MzC.Segno, MzX - MzNomeW * 0.5f, MzTestoY, FM(), 1.15f,
+					MzF->Aware == EGolaAware::Allerta ? FLinearColor(1.f, 0.2f, 0.1f) : FLinearColor(1.f, 0.85f, 0.2f), 1);
+				if (MzC.Nome) Txt(MzF->Def.Name, MzX + MzSegnoW * 0.5f, MzTestoY + (MzC.Segno ? 3 * S : 0.f), FS(), 0.85f, CText, 1);
+				if (MzC.Barra) {
+					const float MzBarX = MzX - MzBarW * 0.5f, MzBarY = MzTestoY + MzRigaH;
+					DrawRect(FLinearColor(0, 0, 0, 0.65f), MzBarX - 1, MzBarY - 1, MzBarW + 2, MzBarH + 2);
+					DrawRect(FLinearColor(0.75f, 0.12f, 0.08f), MzBarX, MzBarY, MzBarW * FMath::Clamp(MzF->HP / MzF->MaxHP, 0.f, 1.f), 7 * S);
+					if (MzPostura > 0.02f) DrawRect(bMzRotta ? FLinearColor::White : CGold, MzBarX, MzBarY + 9 * S, MzBarW * MzPostura, 4 * S);
+				}
+				break;
+			}
+		}
+	}
+
 	// messaggi: sottotitolo in basso al centro
 	{ float Y = (!GM->BossBarName.IsEmpty() || P->LockTarget.IsValid()) ? H * 0.715f : H * 0.76f;   /* (1 dic) con la barra del nemico in basso i messaggi salgono: si sovrapponevano al suo nome */
 	  extern int32 GolaArenaFase(); const bool bMzArena = GolaArenaFase() >= 2;
@@ -2060,7 +2195,6 @@ void AGolaHUD::DrawPlay(float W, float H) {
 			Txt(FString::Printf(TEXT("%s  %.0f s"), AGolaCharacter::NomeModo(P->ModoAtt), FMath::Max(0.f, P->ModoT)), MzBX, MzMY - 15 * S, FS(), 0.8f, FLinearColor(0.85f, 0.6f, 1.f)); }
 		else { DrawRect(FLinearColor(0.55f, 0.3f, 0.85f, P->BarraModo >= 100.f ? MzLamp : 0.8f), MzBX, MzMY, MzBW * P->BarraModo / 100.f, MzBH);
 			Txt(P->ModoScelto >= 0 ? FString::Printf(TEXT("Modalità: %s%s"), AGolaCharacter::NomeModo(P->ModoScelto), P->BarraModo >= 100.f ? TEXT("  (T / L3+R3)") : TEXT("")) : FString(TEXT("Modalità da sbloccare")), MzBX, MzMY - 15 * S, FS(), 0.75f, CDim); } }
-	if (P->LockTarget.IsValid()) { const FVector Sc = Canvas->Project(P->LockTarget->GetActorLocation() + FVector(0, 0, 40)); if (Sc.Z > 0.f) { const float R = 14 * S; DrawRect(CGold, Sc.X - R, Sc.Y - 1, 2 * R, 2); DrawRect(CGold, Sc.X - 1, Sc.Y - R, 2, 2 * R); } }
 	if (bDebugOpen) {}
 	else if (!bPauseOpen && !GM->InDialogue() && JP({ EKeys::F10 })) { bDebugOpen = true; DebugSel = 0; DebugFloor = FMath::Max(1, GM->CurrentFloor); if (!GM->bPaused) GM->TogglePause(); }
 }
