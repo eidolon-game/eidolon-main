@@ -7,6 +7,50 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "GolaGameMode.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+
+// Solo su richiesta, una volta alla costruzione. Include i bracieri del kit
+// istanziato che un raycast per collisione non intercetterebbe.
+static void GolaDiagnosiArrediCripte09(UWorld* MzMondo, const TArray<AActor*>& MzAttori)
+{
+	const AGolaGameMode* MzGM = MzMondo->GetAuthGameMode<AGolaGameMode>();
+	if (!MzGM) return;
+	const FVector MzIngresso = MzGM->TileToWorld(MzGM->StairsUp);
+	int32 MzTotale = 0;
+	for (AActor* MzAttore : MzAttori)
+	{
+		if (!IsValid(MzAttore) || MzAttore->IsHidden()) continue;
+		TInlineComponentArray<UStaticMeshComponent*> MzParti;
+		MzAttore->GetComponents(MzParti);
+		for (UStaticMeshComponent* MzParte : MzParti)
+		{
+			if (!IsValid(MzParte) || !MzParte->IsVisible()) continue;
+			const UStaticMesh* MzMesh = MzParte->GetStaticMesh();
+			if (!IsValid(MzMesh)) continue;
+			const FBox MzLocale = MzMesh->GetBoundingBox();
+			if (!MzLocale.IsValid) continue;
+			UInstancedStaticMeshComponent* MzGruppo = Cast<UInstancedStaticMeshComponent>(MzParte);
+			const int32 MzN = MzGruppo ? MzGruppo->GetInstanceCount() : 1;
+			for (int32 MzI = 0; MzI < MzN; ++MzI)
+			{
+				FTransform MzPosa = MzParte->GetComponentTransform();
+				if (MzGruppo && !MzGruppo->GetInstanceTransform(MzI, MzPosa, true)) continue;
+				const FBox MzBox = MzLocale.TransformBy(MzPosa);
+				const FVector MzCentro = MzBox.GetCenter();
+				if (FVector::DistSquared2D(MzCentro, MzIngresso) > 2000. * 2000. ||
+					MzBox.Max.Z < 55. || MzBox.Min.Z > 380. || MzBox.GetSize().Z > 400.) continue;
+				++MzTotale;
+				if (MzTotale <= 60)
+					UE_LOG(LogTemp, Log, TEXT("[CRIPTE09] arredo=%s istanza=%d min=%s max=%s"),
+						*MzMesh->GetName(), MzGruppo ? MzI : INDEX_NONE, *MzBox.Min.ToString(), *MzBox.Max.ToString());
+			}
+		}
+	}
+	UE_LOG(LogTemp, Log, TEXT("[CRIPTE09] ingresso=%s candidati=%d limite=60"), *MzIngresso.ToString(), MzTotale);
+}
 
 void GolaRocceAiCubi(UWorld* W, TArray<AActor*>& FloorActors, UStaticMesh* Cubo, const TSet<AActor*>& Escludi, int32 Piano)
 {
@@ -17,6 +61,8 @@ void GolaRocceAiCubi(UWorld* W, TArray<AActor*>& FloorActors, UStaticMesh* Cubo,
 	extern UStaticMesh* GolaNuovoModello(const TCHAR*, const TCHAR*);
 	UStaticMesh* Crosta = Piano >= 1 && Piano <= 10 ? GolaNuovoModello(TEXT("Natura"), TEXT("N01_flora_A")) : nullptr;
 	UStaticMesh* Sale = Crosta ? GolaNuovoModello(TEXT("Oggetti"), TEXT("Sale_nero")) : nullptr;
+	if (Piano == 1 && FParse::Param(FCommandLine::Get(), TEXT("diagcripte09")))
+		GolaDiagnosiArrediCripte09(W, FloorActors);
 	if (!Crosta && !Massi.Num()) return;
 	TArray<AActor*> Nuovi; int32 Fatti = 0;
 	for (AActor* A : FloorActors) {
