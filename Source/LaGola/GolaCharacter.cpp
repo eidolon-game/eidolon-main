@@ -1,5 +1,6 @@
 #include "GolaCharacter.h"
 #include "GolaTraccia.h"
+#include "GolaTam.h"
 #include "GolaBodyScale.h"
 #include "Engine/OverlapResult.h"
 #include "GolaAnimInstance.h"
@@ -9,6 +10,7 @@
 #include "GolaProf.h"
 #include "GolaFoe.h"
 #include "GolaGameMode.h"
+#include "GolaBakunawa.h"
 #include "GolaScudoCenere.h"
 #include "GolaChest.h"
 #include "GolaFamiliar.h"
@@ -764,21 +766,128 @@ static void GolaPreparaSinistra(AGolaCharacter* P, const FGolaArmaDef* D)
 	}
 }
 
+// hand_r e hand_l sono i polsi. Si ricava il centro di presa nel mondo
+// dalle ossa della mano corrente, anche quando il corpo cambia scala.
+namespace GolaPalmo
+{
+	static bool Centro(const USkeletalMeshComponent* Corpo, bool Sinistra, FVector& Punto)
+	{
+		static const FName Dx[] = {
+			TEXT("metacarpal1_R"), TEXT("metacarpal4_R"), TEXT("finger2-1_R"), TEXT("finger3-1_R"),
+			TEXT("finger4-1_R"), TEXT("finger5-1_R"), TEXT("finger1-2_R")
+		};
+		static const FName Sx[] = {
+			TEXT("metacarpal1_L"), TEXT("metacarpal4_L"), TEXT("finger2-1_L"), TEXT("finger3-1_L"),
+			TEXT("finger4-1_L"), TEXT("finger5-1_L"), TEXT("finger1-2_L")
+		};
+		const FName* Nomi = Sinistra ? Sx : Dx;
+		FVector Ossa[UE_ARRAY_COUNT(Dx)];
+		for (int32 I = 0; I < int32(UE_ARRAY_COUNT(Ossa)); ++I)
+		{
+			if (Corpo->GetBoneIndex(Nomi[I]) == INDEX_NONE) return false;
+			Ossa[I] = Corpo->GetBoneLocation(Nomi[I]);
+			if (Ossa[I].ContainsNaN()) return false;
+		}
+		const FVector Base = (Ossa[0] + Ossa[1]) * 0.5;
+		const FVector Nocche = (Ossa[2] + Ossa[3] + Ossa[4] + Ossa[5]) * 0.25;
+		const FVector Larghezza = Ossa[5] - Ossa[2];
+		const FVector Normale = FVector::CrossProduct(Larghezza, Nocche - Base).GetSafeNormal();
+		if (Normale.IsNearlyZero()) return false;
+		// Il pollice indica il lato interno del palmo. Limita la profondità
+		// alla mezza larghezza della mano quando il pollice si apre.
+		const FVector Mezzo = (Base + Nocche) * 0.5;
+		const double Limite = Larghezza.Size() * 0.5;
+		const double Profondita = FVector::DotProduct(Ossa[6] - Mezzo, Normale);
+		Punto = Mezzo + Normale * FMath::Clamp(Profondita, -Limite, Limite);
+		return true;
+	}
+
+	static FVector CentroManico(FName Modello)
+	{
+		// Centimetri locali della mesh, dai manici in weapons.py. Archi:
+		// il pivot è sulla corda. Sulle pistole è alla base della canna.
+		static const TMap<FName, FVector> Centri = {
+			{ TEXT("SM_W_Arco_Corto"), FVector(0,14,0) },
+			{ TEXT("SM_W_Arco_della_Nebbia"), FVector(0,16,0) },
+			{ TEXT("SM_W_Arco_di_Spine"), FVector(0,17,0) },
+			{ TEXT("SM_W_Arco_del_Tuono"), FVector(0,17,0) },
+			{ TEXT("SM_W_Arco_di_Nerys"), FVector(0,22,0) },
+			{ TEXT("SM_W_Arco_del_Leshy"), FVector(0,20,0) },
+			{ TEXT("SM_W_Arco_del_Patto"), FVector(0,22,0) },
+			{ TEXT("SM_W_Rosa_di_Fata"), FVector(0,-6,-4) },
+			{ TEXT("SM_W_Canto_di_Nerys"), FVector(0,-6,-4) },
+			{ TEXT("SM_W_Archibugio_Runico"), FVector(0,-1.62,0) },
+			{ TEXT("SM_W_Spada_Corta"), FVector(0,0,-1.5) },
+			{ TEXT("SM_W_Lama_di_Brace"), FVector(0,0,-1.5) },
+			{ TEXT("SM_W_Lama_del_Sale"), FVector(0,0,-1.5) },
+			{ TEXT("SM_W_Spada_dei_Nomi"), FVector(0,0,-1.5) },
+			{ TEXT("SM_W_Giudizio_delle_Bestie"), FVector(0,0,-6.5) },
+			{ TEXT("SM_W_Mazza_di_Ferro"), FVector(0,0,-1.5) },
+			{ TEXT("SM_valdris_recruit_sword"), FVector(0,0,1.5) }
+		};
+		if (const FVector* CentroLocale = Centri.Find(Modello)) return *CentroLocale;
+		// Pugnale, lama gemella, aste e balestra di Cenere hanno già la presa all'origine.
+		return FVector::ZeroVector;
+	}
+
+	static void Allinea(AGolaCharacter* P, UStaticMeshComponent* Arma, bool Sinistra, const FRotator& Rotazione)
+	{
+		const USkeletalMeshComponent* Corpo = P->GetMesh();
+		if (!Arma->GetStaticMesh() || !Corpo || !Corpo->GetSkeletalMeshAsset()) return;
+		const FName Polso = Arma->GetAttachSocketName();
+		if (Arma->GetAttachParent() != Corpo || Corpo->GetBoneIndex(Polso) == INDEX_NONE) return;
+		const FTransform Mano = Corpo->GetSocketTransform(Polso);
+		static const bool Prova = FParse::Param(FCommandLine::Get(), TEXT("provaprese"));
+		static double Prossima[2] = {};
+		const int32 Lato = Sinistra ? 1 : 0;
+		const bool Registra = Prova && Arma->IsVisible() && !Arma->bHiddenInGame
+			&& FPlatformTime::Seconds() >= Prossima[Lato];
+		if (Registra) Prossima[Lato] = FPlatformTime::Seconds() + 0.4;
+
+		// Stessa regolazione manuale del corpo, assoluta: mai sommarla alla
+		// posizione del fotogramma precedente, neppure con due armi uguali.
+		static const IConsoleVariable* VarX = IConsoleManager::Get().FindConsoleVariable(TEXT("gola.ArmaX"));
+		static const IConsoleVariable* VarZ = IConsoleManager::Get().FindConsoleVariable(TEXT("gola.ArmaZ"));
+		FVector Posizione = FVector(VarX ? VarX->GetFloat() : 0.f, 0.f, VarZ ? VarZ->GetFloat() : 0.f)
+			/ GolaUnitaCorpo(Corpo);
+		FVector Palmo = FVector::ZeroVector;
+		const bool Valido = Centro(Corpo, Sinistra, Palmo);
+		const FVector Manico = CentroManico(Arma->GetStaticMesh()->GetFName());
+		if (Valido)
+		{
+			const FQuat Orientamento = Mano.GetRotation() * Rotazione.Quaternion();
+			const FVector Delta = Orientamento.RotateVector(Manico * Arma->GetComponentScale());
+			Posizione += Mano.InverseTransformPosition(Palmo - Delta);
+		}
+		if (!Arma->GetRelativeLocation().Equals(Posizione, 0.00001)
+			|| !Arma->GetRelativeRotation().Equals(Rotazione, 0.01f))
+			Arma->SetRelativeLocationAndRotation(Posizione, Rotazione);
+		if (!Registra) return;
+		if (!Valido)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[PALMO_PRESE] %s ossa insufficienti, presa originale"), *Polso.ToString());
+			return;
+		}
+		const FVector Presa = Arma->GetComponentTransform().TransformPosition(Manico);
+		UE_LOG(LogTemp, Log, TEXT("[PALMO_PRESE] %s modello=%s mano=%d polso_palmo_cm=%.3f palmo_presa_cm=%.3f"),
+			*Polso.ToString(), *GetNameSafe(Arma->GetStaticMesh()), P->ManoSx,
+			FVector::Dist(Mano.GetLocation(), Palmo), FVector::Dist(Palmo, Presa));
+	}
+}
+
 static void GolaMostraPrese(AGolaCharacter* P)
 {
 	P->WeaponMesh->SetVisibility(P->ManoSx != 3 && P->WeaponMesh->GetStaticMesh() != nullptr);
+	const FRotator MzDx = P->WeaponMesh->GetRelativeRotation();
+	GolaPalmo::Allinea(P, P->WeaponMesh, false, MzDx);
 	if (P->ShieldMesh->ComponentHasTag(GolaTagCoppia))
 	{
-		const FRotator MzDx = P->WeaponMesh->GetRelativeRotation();
-		const FVector MzOffset = P->WeaponMesh->GetRelativeLocation();
-		const FRotator MzRot(MzDx.Pitch, -MzDx.Yaw, -MzDx.Roll);
-		const FVector MzPos(MzOffset.X, -MzOffset.Y, MzOffset.Z);
-		if (!P->ShieldMesh->GetRelativeRotation().Equals(MzRot, 0.01f)
-			|| !P->ShieldMesh->GetRelativeLocation().Equals(MzPos, 0.01f))
-			P->ShieldMesh->SetRelativeLocationAndRotation(MzPos, MzRot);
 		P->ShieldMesh->SetVisibility(P->ManoSx == 0 && P->ShieldMesh->GetStaticMesh() != nullptr);
+		const FRotator MzRot(MzDx.Pitch, -MzDx.Yaw, -MzDx.Roll);
+		GolaPalmo::Allinea(P, P->ShieldMesh, true, MzRot);
 	}
 	else P->ShieldMesh->SetVisibility(P->ManoSx == 1 && P->ShieldMesh->GetStaticMesh() != nullptr);
+	GolaScudoCenere::AggiornaPresa(P->ShieldMesh);
 }
 
 void AGolaCharacter::AdeguaStileAllArma() {
@@ -1206,7 +1315,7 @@ void AGolaCharacter::ApplyLacerCap() { const float Cap = MaxHP * (1.f - Lacer / 
 int32 AGolaCharacter::LacerLevel() const { return Lacer >= 90 ? 5 : Lacer >= 70 ? 4 : Lacer >= 50 ? 3 : Lacer >= 30 ? 2 : Lacer >= 15 ? 1 : 0; }
 FString AGolaCharacter::VuotoLevelName() const { return Vuoto >= 100 ? TEXT("Consumato") : Vuoto >= 75 ? TEXT("Erosione") : Vuoto >= 50 ? TEXT("Crepe") : Vuoto >= 25 ? TEXT("Sussurri") : TEXT("Lucido"); }
 float AGolaCharacter::DamageMul() const { float M = 1.f; if (Vuoto >= 75) M *= HasPerk("voce_del_fondo") ? 1.5f : 1.25f; if (bAvatar) M *= 2.f; if (Cls == EGolaClass::Spadaccino && HasPerk("filo_vivo")) M *= 1.15f; return M; }
-void AGolaCharacter::AddVuoto(float A) { if (A > 0 && HasPerk("mente_chiusa")) A *= 0.75f; const float Res = 1.f - 0.04f * StatSpirito - (LacerLevel() >= 4 ? 0.3f : 0.f); Vuoto = FMath::Clamp(Vuoto + A * FMath::Max(0.2f, Res), 0.f, 100.f); }
+void AGolaCharacter::AddVuoto(float A) { if (A > 0.f) A = GolaBakunawa::Vuoto(this, A); if (A > 0 && HasPerk("mente_chiusa")) A *= 0.75f; const float Res = 1.f - 0.04f * StatSpirito - (LacerLevel() >= 4 ? 0.3f : 0.f); Vuoto = FMath::Clamp(Vuoto + A * FMath::Max(0.2f, Res), 0.f, 100.f); }
 void AGolaCharacter::RestAtFire() { Sete = 100.f; bSecondLifeUsed = false; Vuoto = FMath::Max(0.f, Vuoto - 60.f); HP = MaxHP * (1.f - Lacer / 200.f); Stamina = MaxStamina; WeaponWHP = 100; Ammo = MaxAmmo; Say(TEXT("Il fuoco ti scalda. Il Vuoto si ritira.")); }
 void AGolaCharacter::Say(const FString& S) { LastMsg = S; LastMsgT = 3.5f + S.Len() / 25.f; UE_LOG(LogTemp, Log, TEXT("[Gola] %s"), *S); }
 
@@ -1276,6 +1385,14 @@ void AGolaCharacter::Tick(float Dt) {
 #endif
 	 GOLA_PROF("Personaggio"); GolaCameraOcclusione(this); { extern void GolaArenaTick(AGolaCharacter*, float); GolaArenaTick(this, Dt); extern void GolaMusicaTick(AGolaCharacter*, float); GolaMusicaTick(this, Dt); extern void GolaMagiaTick(AGolaCharacter*, float); GolaMagiaTick(this, Dt); }   /* (27 nov) arena dei padroni (GolaArena.cpp) */ { extern void GolaOsservatoreTick(UWorld*, APlayerController*, float); static float MzOssT = 0.f; MzOssT += Dt; GolaOsservatoreTick(GetWorld(), Cast<APlayerController>(GetController()), MzOssT); }   /* (20 nov) scatti e popping: Saved/osservatore.txt */
 	Super::Tick(Dt);
+#if !UE_BUILD_SHIPPING
+	static const bool bMzProvaDiscesa = FParse::Param(FCommandLine::Get(), TEXT("provadiscesa"));
+	if (bMzProvaDiscesa)
+	{
+		extern void GolaTracciaDiscesa(AGolaCharacter*, float);
+		GolaTracciaDiscesa(this, Dt);
+	}
+#endif
 	UpdatePlayerAnim(Dt); AuraTick(Dt); AdeguaStileAllArma(); GolaArmaVfxTick(this, Dt); StatiTick(Dt); GolaEbbrezzaTick(this);
 	GolaFameTick(this, Dt);   /* (19 nov) la Fame si spegne se non attacchi */
 	if (GolaPicchiata) { GolaPicchiataT -= Dt;   /* PICCHIATA: all'atterraggio colpisce tutto attorno */
@@ -1695,6 +1812,7 @@ int32 AGolaCharacter::CuraDi(const FString& N) {
 	if (N == TEXT("Antidoto")) return 0; if (N == TEXT("Unguento di malva")) return 1; if (N == TEXT("Sale")) return 2;
 	if (N == TEXT("Ambra isolante")) return 3; if (N == TEXT("Lacrima d'ombra")) return 4; if (N == TEXT("Candela benedetta")) return 5; return -1; }
 FString AGolaCharacter::DescOggetto(const FString& N) {
+	if (GolaTam::Oggetto(N)) return GolaTam::Descrizione(N);
 	if (N == TEXT("Erbe")) return TEXT("Erbe amare della Gola. Ridanno vita.");
 	if (N == TEXT("Acqua benedetta")) return TEXT("Toglie la sete e allontana il Vuoto.");
 	switch (CuraDi(N)) {
@@ -1714,9 +1832,11 @@ FString AGolaCharacter::DescOggetto(const FString& N) {
 	return TEXT("Materiale della Gola: serve alla forgia, alle missioni della Gilda o si vende.");
 }
 int32 AGolaCharacter::QuantiOggetti(const FString& N) const {
+	if (GolaTam::Oggetto(N)) return GolaTam::Quantita(this, N);
 	if (N == TEXT("Erbe")) return Potions; if (N == TEXT("Acqua benedetta")) return AcquaBenedetta;
 	if (const AGolaGameMode* G = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) return G->Materials.FindRef(N); return 0; }
 bool AGolaCharacter::UsaOggetto(const FString& N) {
+	if (GolaTam::Oggetto(N)) return GolaTam::Usa(this, N);
 	if (N.IsEmpty() || QuantiOggetti(N) <= 0) { if (!N.IsEmpty()) Say(FString::Printf(TEXT("Niente %s."), *N)); return false; }
 	if (N == TEXT("Erbe")) { PotionPressed(); return true; }
 	if (N == TEXT("Acqua benedetta")) { Drink(); AccumulaStato(5, 0.f); Stato[5] = FMath::Max(0.f, Stato[5] - 35.f); return true; }
@@ -1739,6 +1859,7 @@ bool AGolaCharacter::UsaOggetto(const FString& N) {
 	Say(FString::Printf(TEXT("%s: %s passato."), *N, NomeStato(C))); return true;
 }
 bool AGolaCharacter::ButtaOggetto(const FString& N) {
+	if (GolaTam::Oggetto(N)) return false;
 	if (QuantiOggetti(N) <= 0) return false;
 	if (N == TEXT("Erbe")) Potions--; else if (N == TEXT("Acqua benedetta")) AcquaBenedetta--;
 	else if (AGolaGameMode* G = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) { G->Materials.FindOrAdd(N)--; if (G->Materials.FindRef(N) <= 0) G->Materials.Remove(N); }

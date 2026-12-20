@@ -14,6 +14,11 @@
 #include "Components/StaticMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "UnrealClient.h"
+#include "ContentStreaming.h"
+#include "UObject/UObjectGlobals.h"
+#if WITH_EDITOR
+#include "AssetCompilingManager.h"
+#endif
 
 void GolaPgPezziDi(AGolaCharacter*, TArray<USkeletalMeshComponent*>&);
 bool GolaPgAttivo();
@@ -174,6 +179,138 @@ static bool GolaProvaPreseAtelier(AGolaCharacter* P, int32& Errori)
     return true;
 }
 
+// Solo le viste 00 e 31. Il primo fotogramma resta documentato anche a freddo.
+struct FGolaFotoIngressoAtelier
+{
+    double Inizio = 0., StabileDa = -1., RichiestaDa = 0.;
+    uint64 UltimoFrame = 0;
+    int32 FrameStabili = 0;
+    FString InCorso;
+
+    void Scatta(int32 Vista, bool bIngresso)
+    {
+        const FString Nome = FString::Printf(TEXT("atelier_%02d%s.png"), Vista, bIngresso ? TEXT("_ingresso") : TEXT(""));
+        RichiestaDa = FPlatformTime::Seconds();
+        if (bIngresso)
+        {
+            Inizio = RichiestaDa;
+            StabileDa = -1.;
+            UltimoFrame = GFrameCounter;
+            FrameStabili = 0;
+        }
+        FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / Nome, false, false);
+        InCorso = FScreenshotRequest::GetFilename();
+        UE_LOG(LogTemp, Display, TEXT("[ATELIER_FOTO] vista=%02d file=%s frame=%llu"), Vista, *Nome, GFrameCounter);
+    }
+
+    bool Occupata(int32& Errori)
+    {
+        if (!FScreenshotRequest::IsScreenshotRequested()) { InCorso.Reset(); return false; }
+        // Non annullare una richiesta di altre prove o di una delle prese.
+        if (!InCorso.IsEmpty() && FScreenshotRequest::GetFilename() == InCorso
+            && FPlatformTime::Seconds() - RichiestaDa >= 30.)
+        {
+            ++Errori;
+            UE_LOG(LogTemp, Error, TEXT("[ATELIER_FOTO] KO richiesta scaduta file=%s"), *FPaths::GetCleanFilename(InCorso));
+            FScreenshotRequest::Reset();
+            GAreScreenMessagesEnabled = GScreenMessagesRestoreState;
+            InCorso.Reset();
+        }
+        return true;
+    }
+
+    bool SecondoScatto(AGolaCharacter* P, int32 Vista, int32& Errori)
+    {
+        const double Ora = FPlatformTime::Seconds();
+        const double Trascorsi = Ora - Inizio;
+        const bool bPg = GolaPgInPreparazione(P);
+        int32 Compilazioni = 0;
+#if WITH_EDITOR
+        // Comprende anche le mappe shader ancora in fase di finalizzazione.
+        Compilazioni = FAssetCompilingManager::Get().GetNumRemainingAssets();
+#endif
+        const int32 Richieste = IStreamingManager::Get().GetNumWantingResources();
+        const AGolaGameMode* Mondo = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(P));
+        const bool bVista = GolaPgAttivo() && GolaAtelier::Attivo(P->Look)
+            && (Vista == 0 ? P->bCreatorOpen : (!P->bCreatorOpen && Mondo && Mondo->CurrentFloor == 1));
+        if (GFrameCounter > UltimoFrame + 1)
+        {
+            StabileDa = -1.;
+            FrameStabili = 0;
+        }
+        if (!bVista || bPg || Compilazioni != 0 || Richieste != 0)
+        {
+            StabileDa = -1.;
+            FrameStabili = 0;
+        }
+        else if (GFrameCounter != UltimoFrame)
+        {
+            if (StabileDa < 0.) StabileDa = Ora;
+            ++FrameStabili;
+        }
+        UltimoFrame = GFrameCounter;
+        const double Stabili = StabileDa < 0. ? 0. : Ora - StabileDa;
+        const bool bScaduto = Trascorsi >= 120.;
+        const bool bPronto = !bScaduto && Trascorsi >= (Vista == 0 ? 2.8 : 5.) && Stabili >= 1.5 && FrameStabili >= 30;
+        if (!bPronto && !bScaduto) return false;
+        // Il conteggio dei pacchetti include anche il precaricamento fuori vista.
+        UE_LOG(LogTemp, Display, TEXT("[ATELIER_FOTO] vista=%02d stato=%s attesa=%.2f stabile=%.2f frame_stabili=%d vista_ok=%d pg_attesa=%d compilazioni=%d richieste=%d pacchetti=%d"),
+            Vista, bPronto ? TEXT("PRONTO") : TEXT("NON_PRONTO"), Trascorsi, Stabili, FrameStabili,
+            int32(bVista), int32(bPg), Compilazioni, Richieste, GetNumAsyncPackages());
+        if (!bPronto)
+        {
+            ++Errori;
+            UE_LOG(LogTemp, Error, TEXT("[ATELIER_FOTO] vista=%02d KO limite 120 s, secondo scatto solo diagnostico"), Vista);
+        }
+        return true;
+    }
+};
+
+// In atelier_31 i detriti hanno già avuto il tempo di cadere e rotolare.
+// Proietta anche quelli oltre i 20 m del primo rilievo, senza tracce di collisione.
+static void GolaDiagnosiPreseCripte14(const AGolaGameMode* GM, APlayerController* PC)
+{
+    if (!GM || !PC) return;
+    int32 Lx = 0, Ly = 0;
+    PC->GetViewportSize(Lx, Ly);
+    int32 Detriti = 0, Scoperti = 0;
+    for (AActor* Oggetto : GM->FloorActors)
+    {
+        if (!IsValid(Oggetto) || Oggetto->IsHidden()) continue;
+        const UStaticMeshComponent* Radice = Cast<UStaticMeshComponent>(Oggetto->GetRootComponent());
+        if (!Radice || !Radice->GetStaticMesh()) continue;
+        const UStaticMesh* Forma = Radice->GetStaticMesh();
+        if (Forma != GM->CubeMesh && Forma != GM->SphereMesh) continue;
+        const bool bDetrito = Oggetto->ActorHasTag(TEXT("prop"));
+        if (!bDetrito && (!Radice->IsVisible() || Radice->Bounds.BoxExtent.GetMax() > 150.)) continue;
+        const FVector Centro = Radice->Bounds.Origin;
+        FVector2D Pixel(-1., -1.);
+        const bool bDavanti = PC->ProjectWorldLocationToScreen(Centro, Pixel);
+        const bool bInCampo = bDavanti && Pixel.X >= 0 && Pixel.X < Lx && Pixel.Y >= 0 && Pixel.Y < Ly;
+        if (!bDetrito && !bInCampo) continue;
+        const UStaticMesh* Figlio = nullptr;
+        for (const USceneComponent* Parte : Radice->GetAttachChildren())
+        {
+            const UStaticMeshComponent* Vista = Cast<UStaticMeshComponent>(Parte);
+            if (Vista && Vista->IsRegistered() && Vista->IsVisible() && Vista->GetStaticMesh())
+            {
+                Figlio = Vista->GetStaticMesh();
+                break;
+            }
+        }
+        if (bDetrito)
+        {
+            ++Detriti;
+            if (Radice->IsVisible() || !Figlio) ++Scoperti;
+        }
+        UE_LOG(LogTemp, Log, TEXT("[CRIPTE14] id=%u forma=%s prop=%d fisica=%d centro=%s in_campo=%d pixel=%.1f,%.1f radice_visibile=%d figlio=%s"),
+            Oggetto->GetUniqueID(), *Forma->GetName(), int32(bDetrito), int32(Radice->IsSimulatingPhysics()),
+            *Centro.ToString(), int32(bInCampo), Pixel.X, Pixel.Y, int32(Radice->IsVisible()),
+            Figlio ? *Figlio->GetName() : TEXT("-"));
+    }
+    UE_LOG(LogTemp, Log, TEXT("[CRIPTE14] atelier_31 vista=%dx%d detriti=%d scoperti=%d"), Lx, Ly, Detriti, Scoperti);
+}
+
 // Solo -provaatelier. Il test serializza in memoria e non apre lo slot del giocatore.
 void GolaProvaAtelier(AGolaCharacter* P, float Dt)
 {
@@ -182,7 +319,8 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
     static bool bFoto = false;
     static const EGolaSpecie Origini[] = { EGolaSpecie::Umano, EGolaSpecie::Elfo, EGolaSpecie::ElfoScuro,
         EGolaSpecie::Orco, EGolaSpecie::Nano, EGolaSpecie::Demone };
-    if (Passo > 32 || FScreenshotRequest::IsScreenshotRequested()) return;
+    static FGolaFotoIngressoAtelier Doppia;
+    if (Passo > 32 || Doppia.Occupata(Errori)) return;
     Attesa -= Dt;
     if (Attesa > 0) return;
     if (Passo < 0)
@@ -194,9 +332,11 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
     }
     if (bFoto)
     {
+        const bool bDoppia = Passo == 0 || Passo == 31;
+        if (bDoppia && !Doppia.SecondoScatto(P, Passo, Errori)) return;
         // Solo i ritratti. Lascia disegnare almeno un frame dopo la compilazione.
         static double InizioShader = -1.;
-        if (Passo < 30 && GolaPgInPreparazione(P))
+        if (!bDoppia && Passo < 30 && GolaPgInPreparazione(P))
         {
             const double Ora = FPlatformTime::Seconds();
             if (InizioShader < 0.) InizioShader = Ora;
@@ -218,11 +358,17 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
             const int32 Piano = Mondo ? Mondo->CurrentFloor : -1;
             const bool bArrivato = Piano == Passo - 30 && !P->bCreatorOpen && GolaAtelier::Attivo(P->Look);
             if (!bArrivato) ++Errori;
+            if (Passo == 31 && Piano == 1 && FParse::Param(FCommandLine::Get(), TEXT("diagcripte09")))
+                GolaDiagnosiPreseCripte14(Mondo, Cast<APlayerController>(P->GetController()));
             UE_LOG(LogTemp, Log, TEXT("[PROVA_ATELIER] arrivo=%s piano=%d %s"),
                 Passo == 30 ? TEXT("Soglia") : TEXT("Cripte"), Piano, bArrivato ? TEXT("OK") : TEXT("KO"));
         }
-        const FString Nome = FString::Printf(TEXT("atelier_%02d.png"), Passo);
-        FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / Nome, false, false);
+        if (bDoppia) Doppia.Scatta(Passo, false);
+        else
+        {
+            const FString Nome = FString::Printf(TEXT("atelier_%02d.png"), Passo);
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / Nome, false, false);
+        }
         bFoto = false;
         ++Passo;
         Attesa = 0.45f;
@@ -239,7 +385,8 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
                 return;
             }
             GM->EnterFloor(1);
-            Attesa = 5.f;
+            Doppia.Scatta(Passo, true);
+            Attesa = 0.f;
             bFoto = true;
             return;
         }
@@ -303,6 +450,11 @@ void GolaProvaAtelier(AGolaCharacter* P, float Dt)
     UE_LOG(LogTemp, Warning, TEXT("[PROVA_ATELIER] %02d %s parti=%d forme=%d attive=%d"), Passo, bOk ? TEXT("OK") : TEXT("KO"), Parti.Num(), Forme, Attive);
     bFoto = (Passo % 5 == 0 || Passo == 27);
     Attesa = bFoto ? 2.8f : .32f;
+    if (Passo == 0)
+    {
+        Doppia.Scatta(Passo, true);
+        Attesa = 0.f;
+    }
     if (!bFoto) ++Passo;
 }
 #endif

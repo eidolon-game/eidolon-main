@@ -1,7 +1,9 @@
 #include "GolaFoe.h"
+#include "GolaBakunawa.h"
 #include "GolaProf.h"
 #include "GolaCharacter.h"
 #include "GolaGameMode.h"
+#include "GolaCustodia.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -224,6 +226,8 @@ static UStaticMesh* MeshFor(const FString& Name) {
 	return nullptr;
 }
 static FString CreatureFor(const FString& Name) {
+	if (Name == TEXT("Abel, la voce nel buio")) return TEXT("Camazotz_di_Xibalba");
+	if (Name == TEXT("Mangialune")) return TEXT("Bakunawa_Mangialune");
 	// IL VELLUTO e LA CASA DEL PECCATO: modelli propri (succubi, regine, le trenta cortigiane, il marito)
 	if (Name == TEXT("Succube")) return TEXT("Succube"); if (Name == TEXT("Succube Padrona")) return TEXT("Succube_Padrona"); if (Name == TEXT("Matrona del Velluto")) return TEXT("Matrona_Velluto");
 	if (Name == TEXT("Marito")) return TEXT("Marito"); if (Name.StartsWith(TEXT("Cortigiana "))) return TEXT("Cortigiana_") + Name.Mid(11);
@@ -231,7 +235,7 @@ static FString CreatureFor(const FString& Name) {
 		{ TEXT("Brezza"), TEXT("Regina_Vento") }, { TEXT("Aurora"), TEXT("Regina_Sacro") }, { TEXT("Notturna"), TEXT("Regina_Vuoto") }, { TEXT("Morrigan"), TEXT("Morrigan") } };
 	  if (Name.Contains(TEXT("Regina"))) for (int32 q = 0; q < 9; q++) if (Name.StartsWith(Q[q][0])) return Q[q][1]; }
 	static const TMap<FString, FString> M = {
-		{TEXT("Incappucciato della Setta"),TEXT("Cittadino_3")}, {TEXT("Il Campanaro"),TEXT("Cittadino_3")}, {TEXT("La Badessa Velata"),TEXT("Cittadino_3")}, {TEXT("Nyx"),TEXT("Yuki_Onna")}, {TEXT("Nyx, Madre della Notte"),TEXT("Yuki_Onna")}, {TEXT("Erebo"),TEXT("Il_Patto")}, {TEXT("Mira"),TEXT("Cittadino_4")}, {TEXT("Abel"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, Signore dello Xilabà"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, l'Ultimo Pugnale"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Servo di Abel"),TEXT("Cittadino_3")}, {TEXT("Rahu"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu, il Divoratore di Soli"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu dell'Eclissi"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Erebo, l'Oscurità"),TEXT("Il_Patto")}, {TEXT("Erebo senza Notte"),TEXT("Il_Patto")}, {TEXT("Popolano infuriato"),TEXT("Cittadino_1")}, {TEXT("Avventore ubriaco"),TEXT("Cittadino_6")}, {TEXT("Avventuriero di spada"),TEXT("Cittadino_2")}, {TEXT("Mago avventuriero"),TEXT("Cittadino_5")}, {TEXT("Arciere avventuriero"),TEXT("Cittadino_4")},   // segnaposto finché non ci sono i modelli
+		{TEXT("Incappucciato della Setta"),TEXT("Cittadino_3")}, {TEXT("Il Campanaro"),TEXT("Cittadino_3")}, {TEXT("La Badessa Velata"),TEXT("Cittadino_3")}, {TEXT("Nyx"),TEXT("Yuki_Onna")}, {TEXT("Nyx, Madre della Notte"),TEXT("Yuki_Onna")}, {TEXT("Erebo"),TEXT("Il_Patto")}, {TEXT("Mira"),TEXT("Cittadino_4")}, {TEXT("Abel"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, Signore dello Xilabà"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, l'Ultimo Pugnale"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Eva, serva di Abel"),TEXT("Cittadino_2")}, {TEXT("Isaia, servo di Abel"),TEXT("Cittadino_1")}, {TEXT("Servo di Abel"),TEXT("Cittadino_3")}, {TEXT("Rahu"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu, il Divoratore di Soli"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu dell'Eclissi"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Erebo, l'Oscurità"),TEXT("Il_Patto")}, {TEXT("Erebo senza Notte"),TEXT("Il_Patto")}, {TEXT("Popolano infuriato"),TEXT("Cittadino_1")}, {TEXT("Avventore ubriaco"),TEXT("Cittadino_6")}, {TEXT("Avventuriero di spada"),TEXT("Cittadino_2")}, {TEXT("Mago avventuriero"),TEXT("Cittadino_5")}, {TEXT("Arciere avventuriero"),TEXT("Cittadino_4")},   // segnaposto finché non ci sono i modelli
 		{TEXT("Goblin"),TEXT("Goblin")}, {TEXT("Hobgoblin"),TEXT("Hobgoblin")}, {TEXT("Re dei Goblin"),TEXT("Re_dei_Goblin")}, {TEXT("Berretto Rosso"),TEXT("Berretto_Rosso")},
 		{TEXT("Ghoul"),TEXT("Ghoul")}, {TEXT("Ghoul Anziano"),TEXT("Ghoul_Anziano")}, {TEXT("Scheletro di sale"),TEXT("Scheletro_Sale")}, {TEXT("Capitano d'Ossa"),TEXT("Capitano_Ossa")},
 		{TEXT("Gashadokuro"),TEXT("Gashadokuro")}, {TEXT("Re delle Ossa Cave"),TEXT("Re_delle_Ossa_Cave")}, {TEXT("Esploratore Smarrito"),TEXT("Esploratore_Smarrito")}, {TEXT("Soldato di Aurenne"),TEXT("Soldato_Aurenne")},
@@ -258,6 +262,12 @@ static FString CreatureFor(const FString& Name) {
 	if (const FString* F = M.Find(Name)) return *F;
 	// fallback: "Nome del Mostro" -> "Nome_del_Mostro" (se l'asset non esiste resta la static mesh)
 	FString A = Name.Replace(TEXT(" "), TEXT("_")).Replace(TEXT("'"), TEXT("")).Replace(TEXT("-"), TEXT("_")); return A;
+}
+// Il nome del modello base serve anche per Abel, il cui Def.Name non e' Camazotz.
+static const TCHAR* GfBaseCamazotzBakunawa(const FString& Modello) {
+	if (Modello == TEXT("Camazotz_di_Xibalba") || Modello == TEXT("Camazotz")) return TEXT("Camazotz");
+	if (Modello == TEXT("Bakunawa_Mangialune") || Modello == TEXT("Bakunawa")) return TEXT("Bakunawa");
+	return nullptr;
 }
 // Una sola clip nel primo rig del Mimic. Il modello si abilita solo se il morso e lo scheletro coincidono.
 static bool GfMimicVivo(const AGolaFoe* F) {
@@ -294,6 +304,16 @@ void AGolaFoe::PlayAnim(const FString& Act, bool bLoop, float Lock, float Strike
 		return;
 	}
 	const TCHAR* MzClip = bMzMorso ? TEXT("Morso") : *Act;
+	// Alcuni rig di Nemici hanno solo i nomi originali. Cerca sempre sul corpo effettivamente caricato.
+	if (GfBaseCamazotzBakunawa(CreatureAsset) && !GfClipEsiste(this, *Act)) {
+		if (Act == TEXT("Command")) {
+			if (GfClipEsiste(this, TEXT("Roar"))) MzClip = TEXT("Roar");
+			else return;  // il serpente privo di urlo conserva la posa corrente
+		}
+		else if (Act == TEXT("Hurt")) MzClip = TEXT("Hit");
+		else if (Act == TEXT("Attack") || Act == TEXT("Attack2"))
+			MzClip = GfClipEsiste(this, TEXT("Attack1")) ? TEXT("Attack1") : (Act == TEXT("Attack") ? TEXT("Attack2") : TEXT("Attack"));
+	}
 	// Balzo delle bestie senza Jump: usa un attacco dello stesso rig al contatto di GfFirmaColpo.
 	if (!bMzMorso && Def.Fam == EGolaFam::Bestia && Act == TEXT("Jump") && !GfClipEsiste(this, TEXT("Jump"))) {
 		MzClip = GfClipEsiste(this, TEXT("Attack2")) ? TEXT("Attack2") : TEXT("Attack");
@@ -336,6 +356,7 @@ static const TCHAR* GfClipAttacco(const AGolaFoe* F, int32 Atk, bool bHeavy) {
 	if (GfMimicVivo(F)) return TEXT("Attack");   /* chiusura della mandibola al fotogramma 14 su 1-31 */
 	const bool bGrande = F->Def.Attacks.IsValidIndex(Atk) && (F->Def.Attacks[Atk].Kind == EGolaAtk::Imparabile || F->Def.Attacks[Atk].Kind == EGolaAtk::Onda);
 	if (bGrande && GfClipEsiste(F, TEXT("Special"))) return TEXT("Special");
+	if (bGrande && GfBaseCamazotzBakunawa(F->CreatureAsset) && GfClipEsiste(F, TEXT("Attack2"))) return TEXT("Attack2");
 	static const TCHAR* MzN[4] = { TEXT("Attack"), TEXT("Attack1"), TEXT("Attack2"), TEXT("Attack3") };
 	const int32 MzS = bHeavy ? 2 : 0; for (int32 i = 0; i < 4; i++) { const TCHAR* C = MzN[(MzS + FMath::Max(0, Atk) + i) % 4]; if (GfClipEsiste(F, C)) return C; }
 	return bHeavy ? TEXT("Attack2") : TEXT("Attack"); }
@@ -379,7 +400,11 @@ void AGolaFoe::Build() {
 		USkeletalMesh* SKf = Def.Name == TEXT("Mimic") && CreatureAsset == TEXT("Mimic") ? GfCaricaMimic() : nullptr;
 		if (SKf) CreatureRoot = TEXT("/Game/Eidolon/Vivi");
 		else SKf = LoadSK(CreatureAsset);
-		if (!SKf && CreatureAsset != CreatureFor(Def.Name)) { CreatureAsset = CreatureFor(Def.Name); SKf = LoadSK(CreatureAsset); }   // forma evoluta senza asset: usa quella base
+		if (!SKf) {
+			const TCHAR* MzBase = GfBaseCamazotzBakunawa(CreatureAsset);
+			const FString MzRiserva = MzBase ? FString(MzBase) : CreatureFor(Def.Name);
+			if (CreatureAsset != MzRiserva) { CreatureAsset = MzRiserva; SKf = LoadSK(CreatureAsset); }
+		}
 		// RICOSTRUZIONE a metà partita (diventa élite mangiando, nuovo re della banda): se il modello è già quello non si tocca.
 		// Reimpostarlo e riavviare l'animazione dentro il Tick del mostro faceva crashare Unreal (partita automatica dell'8 nov: Eat -> Build -> PlayAnim, accesso a 0xffffffffffffffff)
 		const bool bGiaFatto = SKf && bRigged && GetMesh()->GetSkeletalMeshAsset() == SKf;
@@ -408,7 +433,11 @@ void AGolaFoe::Build() {
 			Body->SetVisibility(false); Head->SetVisibility(false); bRigged = true; CurAnim.Empty(); PlayAnim(TEXT("Idle"), true);
 		}
 	}
-	if (!bRigged && !bRattoVero) if (UStaticMesh* SM = MeshFor(BossName.IsEmpty() ? Def.Name : (bEvolved ? BossName : Def.Name))) { Body->SetStaticMesh(SM); Body->SetRelativeScale3D(FVector(0.6f)); /* FBX da Blender già in cm */ Body->SetRelativeLocation(FVector(0,0,-90)); Head->SetVisibility(false); }
+	if (!bRigged && !bRattoVero) {
+		const TCHAR* MzBase = GfBaseCamazotzBakunawa(CreatureAsset);
+		const FString MzNomeStatico = MzBase ? FString(MzBase) : (bEvolved && !BossName.IsEmpty() ? BossName : Def.Name);
+		if (UStaticMesh* SM = MeshFor(MzNomeStatico)) { Body->SetStaticMesh(SM); Body->SetRelativeScale3D(FVector(0.6f)); /* FBX da Blender già in cm */ Body->SetRelativeLocation(FVector(0,0,-90)); Head->SetVisibility(false); }
+	}
 	const bool bVelluto = CreatureAsset.StartsWith(TEXT("Succube")) || CreatureAsset.StartsWith(TEXT("Regina_")) || CreatureAsset.StartsWith(TEXT("Cortigiana_")) || CreatureAsset == TEXT("Morrigan") || CreatureAsset == TEXT("Marito") || CreatureAsset == TEXT("Matrona_Velluto");
 	if (bRigged && !GfMimicVivo(this)) if (AGolaGameMode* GMt = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) {
 		AGolaGameMode::TexturizeCreature(GetMesh(), GMt->BaseMat, Def.Tint, bVelluto); }   // trama vera su pelle, ossa, stracci (anche sui modelli provvisori: prendono la tinta del mostro)
@@ -556,6 +585,7 @@ void AGolaFoe::Land(AGolaCharacter* P) {
 	if (Def.Name.StartsWith(TEXT("Camazotz")) || BossName.StartsWith(TEXT("Camazotz"))) { if (P->HP < P->MaxHP * 0.15f && Dist <= A.Range + 60.f) { A.Damage = P->MaxHP * 3.f; A.Kind = EGolaAtk::Imparabile; if (auto* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GM->Msg(TEXT("Camazotz ti trova nel buio. Una sola falciata.")); } }
 	if (Def.Name == TEXT("Qalupalik") && A.Kind == EGolaAtk::Carica && Dist < 600.f) { P->LaunchCharacter((GetActorLocation() - P->GetActorLocation()).GetSafeNormal2D() * 900.f, true, false); if (auto* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GM->Msg(TEXT("Unghie verdi ti afferrano: la Qalupalik ti trascina verso il ghiaccio!")); }
 	if ((Def.Name.StartsWith(TEXT("Nuckelavee")) || BossName.StartsWith(TEXT("Nuckelavee"))) && A.Kind == EGolaAtk::Onda && Dist <= A.Range * 2.f) P->Vuoto = FMath::Min(100.f, P->Vuoto + 6.f);   // fiato di Grigiore
+	if (bBoss && Floor == 70 && A.Kind == EGolaAtk::Onda) GolaBakunawa::Onda(this, A.Range * 2.f);
 	if (A.Kind == EGolaAtk::Onda) { if (auto* GMv = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GMv->SpawnVFX(TEXT("Onda_Urto"), GetActorLocation() - FVector(0, 0, 80), FRotator::ZeroRotator, 0.4f, A.Range * 2.f / 100.f, 0.5f); if ((bBoss || bMini) && Def.Fam == EGolaFam::Demone) if (auto* GMm = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GMm->SpawnVFX(TEXT("Meteora"), P->GetActorLocation() - FVector(0, 0, 80), FRotator::ZeroRotator, 0.6f, 1.4f, 0.6f, 30.f); if (Dist <= A.Range * 2.f) P->ReceiveHit(this, A, GetActorLocation()); return; }
 	if (A.Kind == EGolaAtk::Carica && (Def.Name.Contains(TEXT("Succub")) || Def.Name == TEXT("Matrona del Velluto"))) {   // le succubi ti saltano addosso, ogni volta in modo diverso
 		AGolaGameMode* GMs = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)); const FVector Dir = (P->GetActorLocation() - GetActorLocation()).GetSafeNormal2D(); const int32 V = FMath::RandRange(0, 3);
@@ -598,6 +628,7 @@ void GolaBossVelocita(class AGolaFoe* F);   /* GolaBossVita.cpp: il padrone è p
 
 void GolaBossFirmaTick(AGolaFoe* F, float Dt);   /* GolaBossFirme.cpp */
 void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
+	if (!bDead && bBoss && Floor == 70 && GolaBakunawa::Attendi(this)) { Super::Tick(Dt); return; }
 	if (GfRattoMesh && Body && Body->GetStaticMesh() == GfRattoMesh && Body->IsVisible()) {   /* il ratto vero: animazione procedurale */
 		const float MzV = GetVelocity().Size2D(); const float MzT = GetWorld()->GetTimeSeconds() + (GetUniqueID() % 97) * 0.173f; float MzP = 0.f, MzR = 0.f, MzZ = 0.f, MzX = 0.f;
 		if (bDead) { MzR = 165.f; MzZ = 14.f; }
@@ -651,9 +682,16 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 			if (DP < 260.f && GM) { bOfferta = true; OfferT = 0.f; GM->VellutoOffri(this); } }
 		else if (GM) { OfferT += Dt; if (DP > 900.f) GM->VellutoRifiuto(this); }
 		return; }
+	const bool bMzTreguaDorn = bGuard && GolaCustodiaTregua(Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)));
+	if (bMzTreguaDorn && bHostile)
+	{
+		bHostile = false;
+		Stagger(0.f);
+		PatrolT = 0.f;
+	}
 	if (bGuard && !bHostile) {   // guardia: pattuglia; se sei ricercato ti raggiunge e ti ferma
 		AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)); const float DP = FVector::Dist(P->GetActorLocation(), GetActorLocation());
-		if (GM && GM->World.Wanted >= 2 && !GM->bInPrison) { if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToActor(P, 120.f); if (DP < 220.f) GM->GuardReached(this); }
+		if (GM && !bMzTreguaDorn && GM->World.Wanted >= 2 && !GM->bInPrison) { PatrolT = 0.f; if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToActor(P, 120.f); if (DP < 220.f) GM->GuardReached(this); }
 		else { PatrolT -= Dt; if (PatrolT <= 0) { PatrolT = FMath::FRandRange(6.f, 12.f); if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToLocation(FVector(FMath::FRandRange(-2000.f, 2000.f), FMath::FRandRange(-1500.f, 1200.f), 0), 80.f); } }
 		return;
 	}
@@ -841,6 +879,7 @@ void AGolaFoe::HurtBy(AGolaFoe* Other, float Dmg) {
 	if (Def.bPack && Other) for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) if (It->Def.Name == Def.Name && !It->bDead && FVector::Dist(It->GetActorLocation(), GetActorLocation()) < 1200.f) { It->LastAttacker = Other; It->Grudge = 10.f; }  // il branco risponde
 }
 void AGolaFoe::FellOutOfWorld(const UDamageType& DmgType) {
+	if (!bDead && bBoss && Floor == 70 && GolaBakunawa::Recupera(this)) return;
 	// un padrone che cade fuori dal mondo (comparso mentre il pavimento caricava ancora) spariva per sempre: niente padrone = tana che non si chiude.
 	// Collaudo dell'8 nov: "Nuckelavee: mai comparso" al primo caricamento del suo modello. Ora torna su una casella calpestabile.
 	if (!bDead && (bBoss || bMini || NemesisIdx >= 0 || bCarriesKey)) if (AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GM->CurrentFloor > 0) {

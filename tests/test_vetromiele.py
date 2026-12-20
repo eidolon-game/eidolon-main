@@ -32,7 +32,7 @@ def openings(w, d, floors):
 def measured(source, plan):
     name, angle, cx, cy, _, _ = plan
     a = math.radians(float(angle))
-    path, = list(source.glob("*_"+name[:15]+"*.gltf"))
+    path, = (f for f in source.glob("*.gltf") if f.stem[3:].replace("-", "_") == name)
     doc = json.loads(path.read_bytes())
     buf = path.with_suffix(".bin").read_bytes()
     primitives = doc["meshes"][0]["primitives"]

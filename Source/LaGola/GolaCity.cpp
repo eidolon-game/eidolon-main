@@ -7,6 +7,8 @@
 //  - Si possono colpire e uccidere: un testimone chiama la Vigilanza (AddCrime), le guardie ti attaccano.
 // ============================================================================
 #include "GolaGameMode.h"
+#include "GolaCustodia.h"
+#include "GolaFollaAspetti.h"
 #include "GolaMemoria.h"
 #include "GolaAnimInstance.h"
 #include "GolaCharacter.h"
@@ -445,37 +447,33 @@ void AGolaGameMode::BuildCrowd() {
 	// corpi animati riciclati (livelli 0 e 1), assegnati a chi si vede di più
 	const int32 CorpiUsati = FMath::Min(CrowdPoolN, GolaMemoriaRidotta() ? 24 : 52);   /* (13 nov) 52: col raggio adattivo servono un po piu corpi perche le piazze non sembrino vuote ai bordi */   // (12 nov) 70 corpi animati erano troppi: folla fitta e pochi fotogrammi
 	static IConsoleVariable* MzCvUm = IConsoleManager::Get().RegisterConsoleVariable(TEXT("gola.FollaUmani"), 1, TEXT("1 = folla di personaggi MakeHuman (pelle e occhi veri), 0 = vecchi cittadini"), ECVF_Default);
-	TArray<FString> MzCorpiUmani;
-	if (MzCvUm->GetInt() != 0 && FPackageName::DoesPackageExist(TEXT("/Game/LaGola/NPC/Umani/Anim2/A_Umano_CivWalk")))
-	{
-		// Se un lotto e' incompleto, continuare con i corpi installati senza interrompere la creazione della folla.
-		for (const TCHAR* MzTipoUmano : { TEXT("Umano_01_UomoAdulto"), TEXT("Umano_02_DonnaAdulta"), TEXT("Umano_03_UomoAnziano"),
-			TEXT("Umano_04_DonnaAnziana"), TEXT("Umano_05_Ragazzo"), TEXT("Umano_06_Ragazza") })
-		{
-			if (FPackageName::DoesPackageExist(FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s"), MzTipoUmano)))
-				MzCorpiUmani.Add(FString(MzTipoUmano));
-		}
+	UGolaFollaAspetti* MzAspetti = FindComponentByClass<UGolaFollaAspetti>();
+	if (!MzAspetti) {
+		MzAspetti = NewObject<UGolaFollaAspetti>(this);
+		MzAspetti->RegisterComponent();
 	}
-	for (int32 k = 0; k < CorpiUsati; k++) {
-		/* (21 nov) Brendon: "tutti grigi, senza occhi, senza pupille". I vecchi Cittadino_1..6 erano modelli fatti a mano (pelle grigia, facce vuote).
-		   Ora la folla usa i personaggi MakeHuman (pelle vera, occhi, abiti medievali: Tools/Blender/npc_genera.bat) con le animazioni Mixamo riadattate
-		   (gola_civ_mixamo_imp.py + gola_civ_mixamo_rt.py -> /Game/LaGola/NPC/Umani/Anim2). gola.FollaUmani 0 = vecchi cittadini. */
-		const bool bUmano = !MzCorpiUmani.IsEmpty();
-		const FString As = bUmano ? MzCorpiUmani[k % MzCorpiUmani.Num()] : FString::Printf(TEXT("Cittadino_%d"), 1 + k % 6);
-		USkeletalMesh* SK = bUmano ? LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s.SK_%s"), *As, *As)) : LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/SK_%s.SK_%s"), *As, *As, *As)); if (!SK) break;
-		if (bUmano) if (USkeleton* MzSk = SK->GetSkeleton()) { static TSet<TWeakObjectPtr<USkeleton>> MzFatti; if (!MzFatti.Contains(MzSk)) { MzFatti.Add(MzSk);
-			/* le animazioni riadattate da Mixamo portano le traslazioni delle ossa di un altro corpo (col MetaHuman il bacino finiva decine di metri sotto terra):
-			   lo scheletro prende le lunghezze delle ossa dal modello e dalle animazioni solo le rotazioni */
-			for (int32 Bi = 0; Bi < MzSk->GetReferenceSkeleton().GetNum(); Bi++) MzSk->SetBoneTranslationRetargetingMode(Bi, EBoneTranslationRetargetingMode::Skeleton); } }
-		ASkeletalMeshActor* SA = GetWorld()->SpawnActor<ASkeletalMeshActor>(FVector(0, 0, -5000), FRotator::ZeroRotator); if (!SA) continue;
-		USkeletalMeshComponent* SMC = SA->GetSkeletalMeshComponent(); SMC->SetSkeletalMesh(SK); if (bUmano) { SMC->SetAnimationMode(EAnimationMode::AnimationBlueprint); SMC->SetAnimInstanceClass(UGolaAnimInstance::StaticClass()); } else SMC->SetAnimationMode(EAnimationMode::AnimationSingleNode);   /* MakeHuman: animazioni che si fondono e bacino fermo */ SMC->SetCollisionEnabled(ECollisionEnabled::NoCollision); SMC->SetCanEverAffectNavigation(false);
-		SMC->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;   // fuori schermo niente calcolo delle ossa
-		SA->SetActorHiddenInGame(true); GolaGroundRig(SA, 0.f); FloorActors.Add(SA);
-		{ // pelle, capelli, vestiti con le trame vere (prima i corpi della folla restavano col materiale grezzo dell'import: omini grigi)
-		  static const FLinearColor Panni[] = { FLinearColor(0.35f, 0.22f, 0.12f), FLinearColor(0.18f, 0.25f, 0.33f), FLinearColor(0.4f, 0.12f, 0.1f), FLinearColor(0.25f, 0.3f, 0.16f), FLinearColor(0.45f, 0.38f, 0.26f), FLinearColor(0.28f, 0.2f, 0.3f), FLinearColor(0.15f, 0.15f, 0.17f) };
-		  if (!bUmano) TintByName(SMC, BaseMat, 9173u + k * 131u, Panni[k % UE_ARRAY_COUNT(Panni)]); }   /* i MakeHuman tengono i loro materiali veri */
-		FGolaCrowdBody B; B.A = SA; B.Asset = As; CrowdPool.Add(B);
-		Interactables.Add({SA, FString::Printf(TEXT("folla:%d"), k), TEXT("Parla")});
+	MzAspetti->Prepara(MzCvUm->GetInt() != 0);
+	if (MzAspetti->Modelli.IsEmpty()) {
+		UE_LOG(LogTemp, Warning, TEXT("[Gola] folla senza modelli con riposo e camminata compatibili"));
+		return;
+	}
+	for (FGolaCrowdAgent& MzPersona : Crowd) MzPersona.Look = MzAspetti->Scegli(MzPersona);
+	// Un fallimento transitorio non deve lasciare buchi negli indici "folla:N".
+	for (int32 k = 0; k < 2 * CorpiUsati && CrowdPool.Num() < CorpiUsati; ++k) {
+		const FGolaModelloFolla& MzModello = MzAspetti->Modelli[CrowdPool.Num() % MzAspetti->Modelli.Num()];
+		ASkeletalMeshActor* SA = GetWorld()->SpawnActor<ASkeletalMeshActor>(FVector(0, 0, -5000), FRotator::ZeroRotator);
+		if (!SA) continue;
+		SA->SetActorHiddenInGame(true);
+		USkeletalMeshComponent* SMC = SA->GetSkeletalMeshComponent();
+		SMC->SetSkeletalMesh(MzModello.Corpo.Get());
+		SMC->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		SMC->SetCanEverAffectNavigation(false);
+		SMC->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+		GolaGroundRig(SA, 0.f);
+		FloorActors.Add(SA);
+		FGolaCrowdBody B; B.A = SA; B.Asset = MzModello.Nome;
+		const int32 MzIndice = CrowdPool.Add(B);
+		Interactables.Add({SA, FString::Printf(TEXT("folla:%d"), MzIndice), TEXT("Parla")});
 	}
 	UE_LOG(LogTemp, Log, TEXT("[Gola] folla: %d abitanti (%d con routine precise), %d corpi"), Crowd.Num(), Crowd.FilterByPredicate([](const FGolaCrowdAgent& A) { return A.bPrecise; }).Num(), CrowdPool.Num());
 }
@@ -493,7 +491,10 @@ FString AGolaGameMode::CrowdWhere(const FGolaCrowdAgent& A, float H, float* Next
 }
 
 void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
-	if (Crowd.Num() == 0 || !P) return; const float Dt0 = Dt;
+	if (Crowd.Num() == 0 || !P) return;
+	const UGolaFollaAspetti* MzAspetti = FindComponentByClass<UGolaFollaAspetti>();
+	if (!MzAspetti || MzAspetti->Modelli.IsEmpty()) return;
+	const float Dt0 = Dt;
 	CrowdMid = 4500.f; CrowdFar = 4500.f;   // (12 nov) i corpi solo entro 45 m; oltre la gente sfuma nella nebbia (prima 80 m di corpi e sagome fino a 150 m)
 	const float H = World.Hour; const FVector PL = P->GetActorLocation();
 	// 1) simulazione leggera di tutti: dove dovrebbe essere ognuno, e un passo lungo le strade (prima in X lungo la via, poi in Y)
@@ -562,8 +563,10 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 			const int32 MzIndice = (MzOrd + MzTurno) % CrowdPool.Num();
 			const FGolaCrowdBody& MzSlot = CrowdPool[MzIndice];
 			const AActor* MzAttore = MzSlot.A.Get();
-			if (!MzAttore) {
-				if (MzSlot.Agent < 0) MzRiservati.Add(MzIndice);
+			// I caduti sono sganciati dall'agente ma restano a terra, anche dietro la camera.
+			if (!MzAttore || (MzSlot.Agent < 0 && !MzAttore->IsHidden()) ||
+				(MzSlot.Agent >= 0 && (!Crowd.IsValidIndex(MzSlot.Agent) || Crowd[MzSlot.Agent].bDead))) {
+				MzRiservati.Add(MzIndice);
 				continue;
 			}
 			if (MzAttore->IsHidden()) continue;
@@ -580,11 +583,10 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 						&& MzSchermato(MzCentro - MzAlto, MzUscita)) continue;
 				}
 			}
-			if (MzSlot.Agent < 0) MzRiservati.Add(MzIndice);
-			else MzCorpiInVista.Add(MzSlot.Agent);
+			MzCorpiInVista.Add(MzSlot.Agent);
 		}
 		const int32 MzPosti = CrowdPool.Num() - MzRiservati.Num();
-		for (const FGolaCrowdBody& B : CrowdPool) if (B.Agent >= 0) { const FGolaCrowdAgent& A = Crowd[B.Agent]; if (A.bDead) continue;
+		for (const FGolaCrowdBody& B : CrowdPool) if (Crowd.IsValidIndex(B.Agent) && B.A.IsValid()) { const FGolaCrowdAgent& A = Crowd[B.Agent]; if (A.bDead) continue;
 			const float D2 = FVector::DistSquared2D(A.Pos, CamL); const bool bVisto = MzCorpiInVista.Contains(B.Agent) || (InVista(A.Pos) && D2 < RLasc2);
 			if (bVisto || (!A.bInside && D2 < RLasc2)) Want.Add(B.Agent); }   // chi e entrato in casa resta finche non ti giri
 		if (Crowd.IsValidIndex(ThiefAgent) && !Crowd[ThiefAgent].bDead && Want.Num() < MzPosti) Want.Add(ThiefAgent);   /* il ladro ha sempre il suo corpo: deve poterti venire incontro anche davanti agli occhi */
@@ -619,24 +621,40 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 			for (int32 Wi : Want) { const FGolaCrowdAgent& Aw = Crowd[Wi]; if (MzCorpiInVista.Contains(Wi) || InVista(Aw.Pos)) continue; const float Dw = FVector::DistSquared2D(Aw.Pos, CamL); if (Dw > Ld) { Ld = Dw; Lontano = Wi; } }
 			if (Lontano >= 0 && C.Key < Ld * 0.5f) { Want.Remove(Lontano); Want.Add(C.Value); } else break; }
 		(void)Imp;   // (12 nov) niente più sagome a cilindro: lampeggiavano
-		for (FGolaCrowdBody& B : CrowdPool) if (B.Agent >= 0 && !Want.Contains(B.Agent)) { Crowd[B.Agent].Body = -1; B.Agent = -1; if (B.Spada.IsValid()) { B.Spada->Destroy(); B.Spada = nullptr; } if (AActor* X = B.A.Get()) X->SetActorHiddenInGame(true); }
-		for (int32 Ai : Want) {
-			if (Crowd[Ai].Body >= 0) continue;
+		for (FGolaCrowdBody& B : CrowdPool) {
+			if (!Crowd.IsValidIndex(B.Agent) || Crowd[B.Agent].bDead || !B.A.IsValid() ||
+				Want.Contains(B.Agent) || MzCorpiInVista.Contains(B.Agent)) continue;
+			Crowd[B.Agent].Body = -1;
+			B.Agent = -1;
+			if (B.Spada.IsValid()) { B.Spada->Destroy(); B.Spada.Reset(); }
+			B.A->SetActorHiddenInGame(true);
+		}
+		// Prima tutti gli abbinamenti esatti. Solo dopo si rivestono i posti rimasti liberi.
+		for (int32 MzPasso = 0; MzPasso < 2; ++MzPasso) for (int32 Ai : Want) {
+			FGolaCrowdAgent& MzPersona = Crowd[Ai];
+			if (MzPersona.Body >= 0 || MzPersona.bDead || MzPersona.bArmed ||
+				!MzAspetti->Modelli.IsValidIndex(MzPersona.Look)) continue;
+			const FGolaModelloFolla& MzModello = MzAspetti->Modelli[MzPersona.Look];
 			for (int32 b = 0; b < CrowdPool.Num(); ++b) {
 				if (CrowdPool[b].Agent >= 0 || MzRiservati.Contains(b)) continue;
-				AActor* X = CrowdPool[b].A.Get();
-				if (!X) continue;
+				ASkeletalMeshActor* X = Cast<ASkeletalMeshActor>(CrowdPool[b].A.Get());
+				if (!X || !X->IsHidden() || !X->GetActorRotation().Equals(FRotator(0.f, X->GetActorRotation().Yaw, 0.f))) continue;
+				const bool MzUguale = X->GetSkeletalMeshComponent()->GetSkeletalMeshAsset() == MzModello.Corpo.Get();
+				if (MzUguale != (MzPasso == 0)) continue;
+				if (!MzAspetti->Vesti(CrowdPool[b], MzPersona, BaseMat)) continue;
+				const FVector MzVerso = MzPersona.Goal - MzPersona.Pos;
+				const float MzYaw = MzVerso.SizeSquared2D() > 1.f ? static_cast<float>(MzVerso.Rotation().Yaw - 90.f)
+					: static_cast<float>(MzPersona.Seed0 % 360u);
+				X->SetActorRotation(FRotator(0.f, MzYaw, 0.f));
+				X->SetActorLocation(FVector(MzPersona.Pos.X, MzPersona.Pos.Y, X->GetActorLocation().Z));
 				CrowdPool[b].Agent = Ai;
-				Crowd[Ai].Body = b;
-				// Al riuso non ereditare i 90 gradi di inclinazione del caduto.
-				X->SetActorRotation(FRotator(0.f, X->GetActorRotation().Yaw, 0.f));
-				X->SetActorLocation(FVector(Crowd[Ai].Pos.X, Crowd[Ai].Pos.Y, X->GetActorLocation().Z));
+				MzPersona.Body = b;
 				X->SetActorHiddenInGame(false);
 				break;
 			}
 		}
 		// livello 1: oltre 30 m l'animazione si aggiorna meno spesso (come l'Animation Budget Allocator / URO)
-		for (FGolaCrowdBody& B : CrowdPool) if (B.Agent >= 0) if (ASkeletalMeshActor* SA = Cast<ASkeletalMeshActor>(B.A.Get())) {
+		for (FGolaCrowdBody& B : CrowdPool) if (Crowd.IsValidIndex(B.Agent) && !Crowd[B.Agent].bDead) if (ASkeletalMeshActor* SA = Cast<ASkeletalMeshActor>(B.A.Get())) {
 			const float Dd2 = FVector::DistSquared2D(Crowd[B.Agent].Pos, PL); const bool bLod1 = Dd2 > 2000.f * 2000.f; USkeletalMeshComponent* K = SA->GetSkeletalMeshComponent();
 				K->SetComponentTickInterval(bLod1 ? 0.1f : 0.f); const bool bOmbra = Dd2 < 1800.f * 1800.f; if (K->CastShadow != bOmbra) K->SetCastShadow(bOmbra); }   // ombre solo per chi è vicino
 		// livello 2: sagome lontane (una sola chiamata di disegno per tutte)
@@ -650,7 +668,7 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 	}
 	// 2b) le guardie in mezzo alla folla: se sei ricercato e ti vedono, diventano guardie vere (ti attaccano se hai fatto violenza, altrimenti ti arrestano)
 	CityViolenceT = FMath::Max(0.f, CityViolenceT - Dt); GuardWakeT -= Dt;
-	if (World.Wanted >= 2 && GuardWakeT <= 0.f) { GuardWakeT = 1.f; int32 Armed = 0; for (const FGolaCrowdAgent& A : Crowd) if (A.bArmed) Armed++;
+	if (World.Wanted >= 2 && !GolaCustodiaTregua(this) && GuardWakeT <= 0.f) { GuardWakeT = 1.f; int32 Armed = 0; for (const FGolaCrowdAgent& A : Crowd) if (A.bArmed) Armed++;
 		for (int32 i = 0; i < Crowd.Num() && Armed < 8; i++) { FGolaCrowdAgent& A = Crowd[i];
 			if (A.bDead || A.bArmed || A.Body < 0 || !(A.Role.Contains(TEXT("Guardia")) || A.Role == TEXT("Capitano della Vigilanza") || A.Role == TEXT("Recluta"))) continue;
 			if (FVector::DistSquared2D(A.Pos, PL) > 3000.f * 3000.f) continue;
@@ -665,7 +683,7 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 	ThiefTick(Dt, P); RissaTick(Dt, P);
 	// 3) i corpi seguono il loro abitante; i colpi del giocatore li feriscono
 	for (int32 b = 0; b < CrowdPool.Num(); b++) {
-		FGolaCrowdBody& B = CrowdPool[b]; ASkeletalMeshActor* SA = Cast<ASkeletalMeshActor>(B.A.Get()); if (!SA || B.Agent < 0) continue; FGolaCrowdAgent& A = Crowd[B.Agent];
+		FGolaCrowdBody& B = CrowdPool[b]; ASkeletalMeshActor* SA = Cast<ASkeletalMeshActor>(B.A.Get()); if (!SA || !Crowd.IsValidIndex(B.Agent) || Crowd[B.Agent].bDead) continue; FGolaCrowdAgent& A = Crowd[B.Agent];
 		const FVector Old = SA->GetActorLocation(); const FVector To = A.Pos - Old;
 		SA->SetActorLocation(FVector(A.Pos.X, A.Pos.Y, Old.Z > -1000.f ? Old.Z : 0.f)); { extern float GolaTerrenoAltezza(float X, float Y); GolaGroundRig(SA, GolaTerrenoAltezza(A.Pos.X, A.Pos.Y)); }   /* (14 nov) la folla cammina sul terreno a conca */
 		if (To.SizeSquared2D() > 1.f) SA->SetActorRotation(FMath::RInterpTo(SA->GetActorRotation(), FRotator(0.f, To.Rotation().Yaw - 90.f, 0.f), Dt, 8.f));
@@ -686,18 +704,8 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 				Sw->SetActorScale3D(FVector(0.06f, 0.06f, 0.85f));   // misura vera nel mondo (85 cm): prima prendeva la scala dell'osso e diventava grande mezzo schermo
 				Sw->SetActorLocation(K->GetSocketLocation(Osso) + K->GetSocketRotation(Osso).RotateVector(FVector(0, 0, 38.f))); B.Spada = Sw; } }
 		else if (!bDuello && B.Spada.IsValid()) { B.Spada->Destroy(); B.Spada = nullptr; }
-		const TCHAR* Act = A.FleeT > 0.f ? TEXT("Run") : A.bMoving ? TEXT("Walk") : bDuello ? ((b + (int32)(GetWorld()->GetTimeSeconds() / 2.5f)) % 2 ? TEXT("Attack") : TEXT("Attack2")) : bTiro ? TEXT("Attack2") : TEXT("Idle");
-		static TSet<FString> MzAnimMancanti; const bool bMzUm = B.Asset.StartsWith(TEXT("Umano_"));
-		const FString MzAct = !bMzUm ? FString(Act) : FCString::Strcmp(Act, TEXT("Idle")) == 0 ? FString::Printf(TEXT("CivIdle%s"), (b % 4) == 0 ? TEXT("") : *FString::FromInt(1 + b % 4)) : FCString::Strcmp(Act, TEXT("Walk")) == 0 ? FString(TEXT("CivWalk")) : FCString::Strcmp(Act, TEXT("Run")) == 0 ? FString(TEXT("CivRun")) : FString(Act);
-		const FString MzAk = bMzUm ? FString::Printf(TEXT("/Game/LaGola/NPC/Umani/Anim2/A_Umano_%s"), *MzAct) : FString::Printf(TEXT("/Game/LaGola/Creatures/%s/A_%s_%s"), *B.Asset, *B.Asset, Act);   /* (20 nov) animazione mancante: si cercava a ogni fotogramma (caricamento sincrono = scatto) */
-		if (B.Anim != Act && MzAnimMancanti.Contains(MzAk)) B.Anim = Act;
-		if (B.Anim != Act) { if (!FPackageName::DoesPackageExist(MzAk)) MzAnimMancanti.Add(MzAk); }
-		if (B.Anim != Act && !MzAnimMancanti.Contains(MzAk)) if (UAnimSequence* S = LoadObject<UAnimSequence>(nullptr, *(MzAk + TEXT(".") + FPackageName::GetShortName(MzAk)))) {
-#if WITH_EDITOR
-			S->WaitOnExistingCompression(true); if (!S->IsCompressedDataValid()) continue;   // animazione ancora in compressione (gioco lanciato dall'editor): crash come per i mostri
-#endif
-			S->AddToRoot();   // mai liberata dal garbage collector mentre la folla la usa
-			if (bMzUm) GolaAnimGioca(SA->GetSkeletalMeshComponent(), S, true, 0.25f, true); else SA->GetSkeletalMeshComponent()->PlayAnimation(S, true); B.Anim = Act; }
+		const TCHAR* Act = A.FleeT > 0.f ? TEXT("Run") : A.bMoving ? TEXT("Walk") : bDuello ? ((A.Seed0 + static_cast<uint32>(GetWorld()->GetTimeSeconds() / 2.5f)) % 2u ? TEXT("Attack") : TEXT("Attack2")) : bTiro ? TEXT("Attack2") : TEXT("Idle");
+		if (B.Anim != Act) MzAspetti->Anima(B, A, SA->GetSkeletalMeshComponent(), Act);
 		if (bAssegnato) for (FInteractable& I : Interactables) if (I.Actor == SA) { I.Label = B.Agent == ThiefAgent ? FString::Printf(TEXT("AFFERRA IL LADRO — %s"), *A.Name) : FString::Printf(TEXT("Parla — %s (%s)"), *A.Name, *A.Role); break; }   // le etichette 4 volte al secondo, non a ogni fotogramma
 		// colpito: il giocatore sta attaccando e l'abitante è davanti a lui, vicino
 		if (P->bAttacking && A.HitCd <= 0.f) { const FVector D = A.Pos - PL; if (D.Size2D() < 230.f && FVector::DotProduct(D.GetSafeNormal2D(), P->GetActorForwardVector()) > 0.4f) CrowdHurt(B.Agent, 22.f, P); }
@@ -775,11 +783,11 @@ void AGolaGameMode::EsecuzioneTick(float Dt, AGolaCharacter* P) {
 		const int32 Ac = EsecSeme % UE_ARRAY_COUNT(Accuse), Nm = (EsecSeme / 7) % UE_ARRAY_COUNT(Nomi);
 		const bool bVicino = FVector::DistSquared2D(P->GetActorLocation(), C) < 4500.f * 4500.f; const FString Pz = PiazzeNomi.IsValidIndex(EsecPiazza) ? PiazzeNomi[EsecPiazza] : FString(TEXT("piazza"));
 		auto Una = [&](int32 Passo, float T, const FString& Line) { if (EsecPasso == Passo && EsecFase >= T) { EsecPasso++; if (bVicino) Msg(Line); } };   // da lontano senti solo la campana
-		if (EsecPasso == 0) { EsecPasso++; Msg(bVicino ? TEXT("Una campana suona a morto. La gente si raduna attorno a un palo. Il boia aspetta, col cappuccio nero; accanto, un Lume del Concilio con la torcia della Fiamma.") : FString::Printf(TEXT("Da lontano, la campana a morto: in %s stanno per bruciare qualcuno."), *Pz)); }
-		Una(1, 5.f, FString::Printf(TEXT("Il banditore srotola la pergamena: «Cittadini di Soglia! %s, %s, è condannato al rogo, secondo la legge del Re e la volontà del Concilio.»"), Nomi[Nm], Accuse[Ac]));
+		if (EsecPasso == 0) { GolaCustodiaRogo(this, false); EsecPasso++; Msg(bVicino ? TEXT("Una campana suona a morto. La gente si raduna attorno a un palo. Il boia aspetta, col cappuccio nero; accanto, un Lume del Concilio con la torcia della Fiamma.") : FString::Printf(TEXT("Da lontano, la campana a morto: in %s stanno per bruciare qualcuno."), *Pz)); }
+		Una(1, 5.f, FString::Printf(TEXT("Il banditore srotola la pergamena: «Cittadini di Soglia! %s, %s, è condannato al rogo, secondo la legge del Re e la volontà del Concilio.»"), Flags.Contains(TEXT("cust_aldo_in_piazza")) ? TEXT("Padre Aldo") : Nomi[Nm], Flags.Contains(TEXT("cust_aldo_in_piazza")) ? TEXT("per aver aperto la sacrestia") : Accuse[Ac]));
 		Una(2, 10.f, TEXT("Il Lume del Concilio alza la torcia: «Fiamma che vegli, prendi ciò che è sporco e rendilo cenere pulita.» La folla risponde: «Che arda e sia perdonato.»"));
 		Una(3, 13.f, TEXT("Il Lume passa la torcia accesa al boia. «Che serva da esempio.»"));
-		if (EsecPasso == 4 && EsecFase >= 16.f) { EsecPasso++; SpawnVFX(TEXT("Colonna_Fuoco"), C + FVector(0, 0, 40), FRotator::ZeroRotator, 0.6f, 1.6f, 14.f); GolaSfx(this, TEXT("Esplosione"), C, 0.5f, 0.6f);
+		if (EsecPasso == 4 && EsecFase >= 16.f) { GolaCustodiaRogo(this, true); EsecPasso++; SpawnVFX(TEXT("Colonna_Fuoco"), C + FVector(0, 0, 40), FRotator::ZeroRotator, 0.6f, 1.6f, 14.f); GolaSfx(this, TEXT("Esplosione"), C, 0.5f, 0.6f);
 			if (AActor* V = EsecVittima.Get()) V->SetActorHiddenInGame(true); if (bVicino) Msg(TEXT("Le fiamme salgono. La folla resta in silenzio. Qualcuno si copre gli occhi, qualcuno no.")); }
 		Una(5, 30.f, TEXT("Del palo resta un moncone nero. La folla si disperde senza parlare."));
 		if (EsecFase >= 34.f) { for (const TWeakObjectPtr<AActor>& W : EsecAttori) if (AActor* A = W.Get()) if (A != EsecPalo.Get()) A->Destroy(); EsecAttori.Empty(); EsecT = FMath::FRandRange(420.f, 900.f); EsecPasso = 0; }   // il palo bruciato resta

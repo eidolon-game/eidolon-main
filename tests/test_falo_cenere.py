@@ -120,15 +120,80 @@ class Falo(unittest.TestCase):
                 self.assertGreater(min(q[2] for q in BASES)+sway,12.)
                 self.assertLess(97.+max(q[2] for q in BASES)+sway,173.)
 
+    def test_fuoco_dopo_import_e_prima_dell_import(self):
+        names = ('CaricaFuoco(TEXT("M_GolaFaloAmbra"))',
+                 'CaricaFuoco(TEXT("M_GolaFaloCenere"))',
+                 'GolaCeri::Materiale(Fuoco,')
+        pos = [CPP.index(t) for t in names]
+        self.assertEqual(pos, sorted(pos))
+        self.assertIn('FMath::IsFinite(Prova)', CPP)
+        self.assertIn('FMath::Clamp(Prova,.18f,2.f)', CPP)
+        self.assertIn('clamp(Vigore,.18,2.)', FX["LUCE"])
+        self.assertIn('abs(dot(Normale, Occhio))', FX["LUCE"])
+
+    def test_andamento_ambra_e_centro(self):
+        # Campionare il contributo emesso prima di esposizione e tonemapping.
+        src = FX["LUCE"]
+        palette = {
+            k:tuple(float(x) for x in components.split(","))
+            for k,components in re.findall(r"float3 (\w+) = float3\(([\d.,]+)\)",src)
+        }
+        def smooth(a,b,t):
+            z = min(1.,max(0.,(t-a)/(b-a)))
+            return z*z*(3.-2.*z)
+        def mix(a,b,x):
+            return tuple(i*(1.-x)+j*x for i,j in zip(a,b))
+        def value(t,f,phase,clock):
+            lift = .057*math.sin(clock*6.4+1.7*phase)+.027*math.cos(clock*13.2-phase)
+            v = min(1.,max(0.,t+lift*(1.-t)))
+            core = smooth(.055,.275,v)*(1.-smooth(.285,.55,v))*smooth(.42,.99,f)
+            vein = .5+.5*math.sin(14.*t-clock*8.9+phase+.7*math.sin(clock*4.3+phase*3.1))
+            out = mix(palette["radice"],palette["oro"],smooth(.03,.24,v))
+            out = mix(out,palette["bordo"],smooth(.34,.98,t))
+            out = mix(palette["bordo"],out,.19+.81*smooth(.035,.82,f))
+            out = mix(out,palette["sale"],core*(.54+.46*vein))
+            gain = .92+.11*math.sin(clock*7.9+phase*1.6)+.06*math.sin(clock*13.9-phase)
+            return tuple(x*gain for x in out)
+        for i in range(len(BASES)):
+            phase = math.tau*((.373+.61803399*i)%1.)
+            for frame in range(90):
+                sec = frame/30.
+                center = value(.29,1.,phase,sec)
+                rim = value(.29,0.,phase,sec)
+                self.assertGreater(center[1],3.*rim[1])
+                self.assertGreater(center[1],4.*value(1.,1.,phase,sec)[1])
+                for step in range(21):
+                    r,g,b = value(step/20.,.99,phase,sec)
+                    self.assertTrue(.5<=r<3.76 and r>g>b>0. and b<.252)
+
+    def test_tre_ingressi_luce_del_solo_falo(self):
+        class Node(dict):
+            def set_editor_property(self,key,val):
+                self[key] = val
+        class API:
+            MaterialExpressionCameraVectorWS = "view"
+            MaterialExpressionPixelNormalWS = "normal"
+            MaterialExpressionScalarParameter = "gain"
+            def create_material_expression(self, obj, kind, x, y):
+                return Node(kind=kind)
+        data = dict(FX["ingressi"](API(),API(),object()))
+        self.assertEqual([x["kind"] for x in data.values()],["view","normal","gain"])
+        self.assertEqual(data["Vigore"]["default_value"],1.0)
+        self.assertEqual(data["Vigore"]["parameter_name"],"Vigore")
+        for key in data:
+            self.assertIn(key,FX["LUCE"])
+            self.assertNotIn(key,FX["MOVIMENTO"])
+            self.assertNotIn(key,FX["VISIBILE"])
+
     @unittest.skipUnless(os.getenv("GOLA_DXC"), "compilatore shader DirectX locale")
     def test_hlsl(self):
         vertex = ("float3 move(float2 Dati, float Tempo) {"+FX["MOVIMENTO"] +
                   "}\nfloat4 main(float3 Q : POSITION, float2 uv : TEXCOORD0) : SV_Position "
                   "{return float4(Q + move(uv,Q.x),1.0);}")
-        pixel = ("float3 col(float2 Dati, float Tempo) {"+FX["LUCE"] +
+        pixel = ("float3 col(float2 Dati, float Tempo, float3 Occhio, float3 Normale, float Vigore) {"+FX["LUCE"] +
                  "}\nfloat vis(float Distanza, float2 Dati, float Tempo) {"+FX["VISIBILE"] +
                  "}\nfloat4 main(float4 Q : SV_Position, float2 uv : TEXCOORD0) : SV_Target "
-                 "{return float4(col(uv,Q.x),vis(Q.y,uv,Q.x));}")
+                 "{return float4(col(uv,Q.x,Q.xyz,Q.yzx,Q.z),vis(Q.y,uv,Q.x));}")
         with tempfile.TemporaryDirectory() as temp:
             for profile,source in (("vs_6_0",vertex),("ps_6_0",pixel)):
                 f = Path(temp)/(profile+".hlsl")

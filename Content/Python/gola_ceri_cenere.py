@@ -34,7 +34,7 @@ def prepare():
     return costruisci(NAME, "CERI", LUCE, MOVIMENTO, VISIBILE)
 
 
-def costruisci(nome, etichetta, luce, movimento, maschera, maschera_mobile=False):
+def costruisci(nome, etichetta, luce, movimento, maschera, maschera_mobile=False, ingressi_luce=None):
     import unreal as ue
     lib = ue.EditorAssetLibrary
     mel = ue.MaterialEditingLibrary
@@ -81,7 +81,8 @@ def costruisci(nome, etichetta, luce, movimento, maschera, maschera_mobile=False
             raise RuntimeError("Uscita omessa "+str(pin))
 
     moving = (("Dati", uv), ("Tempo", clock))
-    wire(luce, pins[0], -380, moving, ue.CustomMaterialOutputType.CMOT_FLOAT3)
+    extra = ingressi_luce(ue, mel, m) if ingressi_luce else ()
+    wire(luce, pins[0], -380, moving+extra, ue.CustomMaterialOutputType.CMOT_FLOAT3)
     wire(movimento, pins[1], -110, moving, ue.CustomMaterialOutputType.CMOT_FLOAT3)
     visibility = (("Distanza", distance),) + (moving if maschera_mobile else ())
     wire(maschera, pins[2], 200, visibility, ue.CustomMaterialOutputType.CMOT_FLOAT1)

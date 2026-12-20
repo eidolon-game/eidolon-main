@@ -24,12 +24,37 @@ struct FGolaAppearance {
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Genitali = 0;                           // 0 nessuno, 1, 2 (come Cyberpunk: scelta libera, indipendente dal corpo)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) float GenitaliDim = .5f;                     // slider 0..1, range ampio
 	// --- corpo (0..1, 0.5 = medio) stile Aion 2 ---
-	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Altezza = .5f, Corporatura = .5f, Muscoli = .5f, Grasso = .4f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Spalle = .5f, Torace = .5f, Seno = .5f, Vita = .5f, Fianchi = .5f, Glutei = .5f;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Braccia = .5f, Mani = .5f, Gambe = .5f, Cosce = .5f, Polpacci = .5f, Piedi = .5f, Collo = .5f, Testa = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Altezza = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Corporatura = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Muscoli = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Grasso = .4f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Spalle = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Torace = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Seno = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Vita = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Fianchi = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Glutei = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Braccia = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Mani = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Gambe = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Cosce = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Polpacci = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Piedi = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Collo = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Testa = .5f;
 	// --- volto ---
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 VoltoBase = 0;                          // preset 0..9
-	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Mascella = .5f, Zigomi = .5f, Mento = .5f, Naso = .5f, NasoLargo = .5f, Occhi = .5f, OcchiDist = .5f, Bocca = .5f, Labbra = .5f, Orecchie = .5f, Fronte = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Mascella = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Zigomi = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Mento = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Naso = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float NasoLargo = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Occhi = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float OcchiDist = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Bocca = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Labbra = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Orecchie = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Fronte = .5f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) TMap<FString, float> Tratti;                 // (24 nov) tratti in piu del volto (GolaPgTratti) e TipoPelle
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) float Eta = .3f;                              // rughe
 	// --- colori e dettagli ---
@@ -39,10 +64,14 @@ struct FGolaAppearance {
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) FLinearColor CapelliColore = FLinearColor(0.1f, 0.08f, 0.06f);
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Barba = 0;                              // 0 niente .. 6
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Sopracciglia = 0;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Cicatrici = 0, Tatuaggi = 0, Trucco = 0, Piercing = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Cicatrici = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Tatuaggi = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Trucco = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Piercing = 0;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 TrattoSpecie = 0;                       // orecchie elfiche / zanne orchesche / corna demoniache / ali di fata: variante
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) int32 Corna = 0;                              // 0 nessuna .. 7 stili (per ogni specie; i demoni le hanno di default)
-	UPROPERTY(EditAnywhere, BlueprintReadWrite) float CornaLung = .5f, CornaCurva = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float CornaLung = .5f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite) float CornaCurva = .5f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) FLinearColor CornaColore = FLinearColor(0.15f, 0.1f, 0.08f);
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) bool bEterocromia = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite) FLinearColor OcchioDestro = FLinearColor(0.3f, 0.25f, 0.15f);
