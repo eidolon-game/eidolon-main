@@ -403,10 +403,15 @@ void GolaIndizioDialogo(AGolaGameMode* GM, const FString& K, AGolaCharacter* P)
         }
     }
     if (GM->Flags.Contains(GolaNinna::FlagVerso(6))) return;
+    // Il premio della resa resta quello scelto al piano 69 anche se cambia il karma.
+    // Una partita precedente senza scelta registrata può recuperare il verso uscendo.
     const bool bMorrigan = GM->CurrentFloor == 69 && GM->Flags.Contains(TEXT("velluto_vinto"))
+        && !GM->Flags.Contains(TEXT("velluto_corone"))
+        && (GM->Flags.Contains(TEXT("morrigan_risparmiata")) || GM->World.Onore >= 0.f)
         && (K == TEXT("stairs_down") || K == TEXT("stairs_up") || K == TEXT("return") || K == TEXT("morrigan_risparmiata"));
     // Questo evento va passato solo dopo la liberazione effettiva, mai alla semplice rivolta.
-    const bool bYsmera = K == TEXT("ysmera_liberata") && GM->World.Onore < 0.f;
+    const bool bYsmera = K == TEXT("ysmera_liberata") && GM->World.Onore < 0.f
+        && GM->CurrentFloor == 0 && GM->Flags.Contains(TEXT("ysmera_liberata"));
     if (bMorrigan || bYsmera)
     {
         GM->Flags.Add(GolaNinna::FlagVerso(6));

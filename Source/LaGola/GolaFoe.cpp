@@ -331,6 +331,7 @@ static bool GfClipEsiste(const AGolaFoe* F, const TCHAR* Act) {
 	static TMap<FString, bool> MzC; const FString K = F->CreatureRoot + TEXT("/") + F->CreatureAsset + TEXT("/") + Act;
 	if (const bool* B = MzC.Find(K)) return *B;
 	const bool bOk = FPackageName::DoesPackageExist(FString::Printf(TEXT("%s/%s/A_%s_%s"), *F->CreatureRoot, *F->CreatureAsset, *F->CreatureAsset, Act)); MzC.Add(K, bOk); return bOk; }
+extern bool GolaMiraTiro(AGolaFoe* Mira, int32 IndiceAttacco);
 static const TCHAR* GfClipAttacco(const AGolaFoe* F, int32 Atk, bool bHeavy) {
 	if (GfMimicVivo(F)) return TEXT("Attack");   /* chiusura della mandibola al fotogramma 14 su 1-31 */
 	const bool bGrande = F->Def.Attacks.IsValidIndex(Atk) && (F->Def.Attacks[Atk].Kind == EGolaAtk::Imparabile || F->Def.Attacks[Atk].Kind == EGolaAtk::Onda);
@@ -344,7 +345,9 @@ void AGolaFoe::UpdateAnim(float Dt) {
 	AnimLock = FMath::Max(0.f, AnimLock - Dt);
 	if (bDead) { if (CurAnim != TEXT("Death")) PlayAnim(TEXT("Death"), false, 99.f); return; }
 	if (StaggerT > 0) { if (CurAnim != TEXT("Hurt") && CurAnim != TEXT("Hit")) PlayAnim(GolaFoeClipFerita(this), false, 0.4f); return; }
-	if (Windup > 0 && CurAtk >= 0 && !CurAnim.StartsWith(TEXT("Attack")) && CurAnim != TEXT("Special")) { const bool bHeavy = Def.Attacks.IsValidIndex(CurAtk) && Def.Attacks[CurAtk].Kind != EGolaAtk::Normale; PlayAnim(GfClipAttacco(this, CurAtk, bHeavy), false, 0.9f, Windup); if (bHeavy && (bBoss || bMini || Def.Scale > 1.5f)) GolaSfx(this, TEXT("Ruggito"), GetActorLocation(), bBoss ? 1.1f : 0.7f, bBoss ? 0.8f : 1.f); return; }
+	if (Windup > 0 && CurAtk >= 0 && !CurAnim.StartsWith(TEXT("Attack")) && CurAnim != TEXT("Special")) {
+		if (Def.Name == TEXT("Mira") && GolaMiraTiro(this, CurAtk)) return;
+		const bool bHeavy = Def.Attacks.IsValidIndex(CurAtk) && Def.Attacks[CurAtk].Kind != EGolaAtk::Normale; PlayAnim(GfClipAttacco(this, CurAtk, bHeavy), false, 0.9f, Windup); if (bHeavy && (bBoss || bMini || Def.Scale > 1.5f)) GolaSfx(this, TEXT("Ruggito"), GetActorLocation(), bBoss ? 1.1f : 0.7f, bBoss ? 0.8f : 1.f); return; }
 	const float Spd = GetVelocity().Size2D();
 	{ const float Corsa = FMath::Max(300.f, Def.Speed * 0.95f);   /* (13 nov) andature: la corsa parte quando va davvero di corsa (relativa alla sua velocità), e il passo segue la velocità */
 	  PlayAnim(Spd > Corsa ? TEXT("Run") : Spd > 15.f ? TEXT("Walk") : TEXT("Idle"), true);

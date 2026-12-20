@@ -33,6 +33,8 @@ bool GolaVarnCrea(AGolaGameMode* GM, const FVector& Base);
 bool GolaVarnPosa(AGolaGameMode* GM, const FVector& Base);
 void GolaVarnFine(AGolaGameMode* GM);
 
+extern AActor* GolaMiraFondo(AGolaGameMode* GM, const FVector& Suolo, bool bRipresa);
+extern void GolaMiraSaluto(AGolaGameMode* GM, AGolaCharacter* P);
 extern bool GolaArenaAttiva();
 extern bool GolaStanzaBossDentro(const FVector& L);
 
@@ -128,6 +130,7 @@ namespace GolaEpilogo
 	}
 }
 
+extern bool GolaMiraArco(AGolaFoe* Mira);
 #include "GolaFinaleZero.inl"
 
 void AGolaGameMode::FinaleScegli(int32 Idx)
@@ -199,6 +202,8 @@ void AGolaGameMode::FinaleChiudi()
 	FinServi.Empty();
 	FinAbel.Reset();
 	FinDuelloMira.Reset();
+	FinMiraA.Reset();
+	bFinMira = false;
 	FinFase = 0;
 	FinPasso = 0;
 	QteKind = -1;
@@ -293,11 +298,13 @@ void AGolaGameMode::EnterFinale() {
     }
 	if (APointLight* L = GetWorld()->SpawnActor<APointLight>(GOF + FVector(0, 0, 900), FRotator::ZeroRotator)) { L->PointLightComponent->SetIntensity(GolaEpilogo::Canto(this) ? 3400.f : 9000.f); L->PointLightComponent->SetAttenuationRadius(5000.f); L->PointLightComponent->SetLightColor(FLinearColor(1.f, 0.85f, 0.75f)); Add(L); }
 	bFinMira = World.Onore >= 0.f && !Flags.Contains(TEXT("mira_morta"));   // Mira è qui: Abel l'ha portata giù con sé
-	if (bFinMira) FinMiraA = Add(Prop(CylMesh, GOF + FVector(300, 450, 30), FVector(0.5f, 1.6f, 0.4f), FLinearColor(0.55f, 0.3f, 0.3f), false));   // Mira a terra
+	const bool bMzGiaFerita = Flags.Contains(TEXT("mira_pugnalata"));
+	if (bFinMira && !Flags.Contains(TEXT("fin_villaggio")))
+		GolaMiraFondo(this, GOF + FVector(180.f, 540.f, 0.f), bMzGiaFerita);
 	if (!P->SetActorLocation(GOF + FVector(0, -1600, 120))) { EnterCity(); return; }
 	ShowArea(TEXT("PIANO 101 — IL FONDO"), TEXT("sale bianco, una culla vuota, e tuo fratello"));
 	Msg(TEXT("In fondo alla Gola non c'è il Cuore del Patto. C'è una culla. E in piedi accanto alla culla, alto come un uomo, c'è Abel."));
-	if (bFinMira) { Flags.Add(TEXT("mira_pugnalata")); Msg(TEXT("Mira è lì. Ti vede, prova a chiamarti. Abel le si avvicina senza fretta e la pugnala, una volta, sotto le costole. «Lei voleva la zuppa. Io volevo il mondo.»")); }
+	if (bFinMira && !bMzGiaFerita) { Flags.Add(TEXT("mira_pugnalata")); Msg(TEXT("Mira è lì. Ti vede, prova a chiamarti. Abel le si avvicina senza fretta e la pugnala, una volta, sotto le costole. «Lei voleva la zuppa. Io volevo il mondo.»")); }
 	if (!FinaleAbel(GOF + FVector(0, 300, 160), false)) { Msg(TEXT("Impossibile iniziare il duello.")); EnterCity(); return; }
 	Flags.Add(TEXT("fin_iniziato"));
 	if (TracciaDa == 100) GolaTraccia(TEXT("uscita_giocata 100"));
@@ -314,6 +321,7 @@ void AGolaGameMode::EnterFinale() {
 }
 
 void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
+	if (GolaFinaleZero::PrimaDelDuello(this, P, Dt)) return;
 	if (FinFase == 6 && !bPaused && !InDialogue() && P && P->HP > 0.f)
 	{
 		AGolaFoe* MzMira = FinDuelloMira.Get();
@@ -525,6 +533,13 @@ void AGolaGameMode::FinaleFine(AGolaCharacter* P)
 		if (!FinAbel.IsValid() || !FinAbel->bDead) return;
 		GolaTraccia(TEXT("abel_sconfitto"));
 	}
+	const bool bMzSaluto = Flags.Contains(TEXT("mira_pugnalata")) && !Flags.Contains(TEXT("mira_morta")) &&
+		!bMzBevi && !Flags.Contains(TEXT("fin_cenere"));
+	if (bMzSaluto)
+	{
+		if (!bMzCanto) GolaMiraFondo(this, GOG + FVector(340, 620, 0), true);
+		GolaMiraSaluto(this, P);
+	}
 	FinFase = 5;
 	FinPasso = 3;
 	Flags.Add(TEXT("finale_fatto"));
@@ -537,7 +552,7 @@ void AGolaGameMode::FinaleFine(AGolaCharacter* P)
 		const bool bMzNyx = Flags.Contains(TEXT("ninna_nyx"));
 		const bool bMzSacro = World.Onore >= 20.f, bMzVuoto = World.Onore <= -20.f;
 		Msg(TEXT("Abel si sbriciola in sale nero nella culla. Sotto di te Varn dorme ancora."));
-		if (bFinMira) Msg(TEXT("Porti Mira fino al bordo dell'Argano. Alla promessa della zuppa risponde con un ultimo sorriso."));
+		if (bMzSaluto) Msg(TEXT("Porti Mira fino al bordo dell'Argano. Alla promessa della zuppa risponde con un ultimo sorriso."));
 		if (bMzNyx && bMzVuoto)
 		{
 			Flags.Add(TEXT("esito_guerra"));
@@ -577,12 +592,29 @@ void AGolaGameMode::FinaleFine(AGolaCharacter* P)
 		Flags.Add(bMzCenere ? TEXT("esito_cenere") : TEXT("esito_promessa"));
 		MzTitolo = bMzCenere ? TEXT("Cenere") : TEXT("La prossima volta");
 		MzVoce = bMzCenere ? TEXT("Abel si scioglie nel sale. La Gola si chiude. A casa restano due scodelle fredde e il silenzio di Soglia.")
-			: TEXT("Abel si sbriciola. Mira ti chiede della zuppa. Le prometti che la finirete. Sorride e chiude gli occhi fra le tue braccia.");
+			: bMzSaluto
+			? TEXT("Abel si sbriciola. Mira sorride e chiude gli occhi fra le tue braccia.")
+			: TEXT("Abel si sbriciola nel sale. Il Tempio è freddo. A casa il posto di Mira resta vuoto.");
 		if (Flags.Contains(TEXT("eva_salva"))) Msg(TEXT("Sui gradini del Tempio Eva ti aspetta ancora."));
 	}
 	UE_LOG(LogTemp, Display, TEXT("[EPILOGO] concluso sonno=%d"), bMzCanto ? 1 : 0);
 	ShowArea(MzTitolo, TEXT("FINE"));
 	GolaEpilogo::Dialogo(this, TEXT("fin_epilogo"), *MzTitolo, *MzVoce, TEXT("Ritorna a Soglia"));
+	if (bMzSaluto)
+	{
+		FGolaNode Saluto;
+		Saluto.Speaker = TEXT("Mira");
+		Saluto.Line = Flags.Contains(TEXT("mira_ricetta_perfetta"))
+			? TEXT("«Sale nero, miele e fungo lucente. Te li ricordi ancora? Quando torniamo a casa la finiamo, vero?»")
+			: MiraUltimeParole();
+		FGolaChoice Risposta;
+		Risposta.Text = TEXT("Sì. Stavolta la finiamo insieme.");
+		Risposta.Next = 1;
+		Saluto.Choices.Add(Risposta);
+		CurDlg.Nodes.Insert(Saluto, 0);
+		UE_LOG(LogTemp, Display, TEXT("[MIRA_FONDO] promessa ricetta=%d"),
+			Flags.Contains(TEXT("mira_ricetta_perfetta")) ? 1 : 0);
+	}
 	SaveGame(TEXT("finale_fatto"));
 	GolaTraccia(TEXT("fine finale_fatto"));
 }

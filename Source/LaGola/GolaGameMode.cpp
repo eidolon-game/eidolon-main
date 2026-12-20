@@ -672,6 +672,9 @@ if (FParse::Param(FCommandLine::Get(), TEXT("diagpiazza"))) {   /* (19 nov) diag
 }
 
 static bool GArrivoCorde = false;   /* (22 nov) risalito con la corda dal piano 1: si arriva alla balza delle corde (GolaMolo.cpp) */
+extern void GolaYsmeraCrea(AGolaGameMode* GM);
+extern bool GolaYsmeraUsa(AGolaGameMode* GM, const FString& K, AGolaCharacter* P);
+
 void AGolaGameMode::EnterCity() {
 	TracciaDa = 0; BoccaDescent = 0.f;
 	bRimescolaVaganti = true;   /* (13 nov) al prossimo ingresso nel dungeon i padroni vaganti cambiano piano */
@@ -682,6 +685,7 @@ void AGolaGameMode::EnterCity() {
 	if (RitoVitaSalvata > 0.f) if (AGolaCharacter* Pr = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) { Pr->MaxHP = RitoVitaSalvata; RitoVitaSalvata = 0.f; }
 	StartAmbient(TEXT("Soglia"), nullptr);
 	GolaMood(GetWorld(), 0);
+	GolaYsmeraCrea(this);
 	GolaMisuraMemoria(TEXT("citta"), 0, FloorActors.Num());
 }
 
@@ -2030,8 +2034,17 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 			USkeletalMesh* SK = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/SK_%s.SK_%s"), F.Asset, F.Asset, F.Asset));
 			AActor* Who = nullptr;
 			if (SK) if (ASkeletalMeshActor* SA = GetWorld()->SpawnActor<ASkeletalMeshActor>(O + F.At, FRotator(0, F.Yaw, 0))) {
+				const double MzAltezzaFamiliare = SK->GetImportedBounds().BoxExtent.Z * 2.;
+				if (MzAltezzaFamiliare >= 1. && MzAltezzaFamiliare <= 2.5) SA->SetActorScale3D(FVector(100.));
 				SA->GetSkeletalMeshComponent()->SetSkeletalMesh(SK); SA->GetSkeletalMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision); SA->GetSkeletalMeshComponent()->SetAnimationMode(EAnimationMode::AnimationSingleNode); GolaGroundRig(SA, 0.f);
-				if (UAnimSequence* An = LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/A_%s_Idle.A_%s_Idle"), F.Asset, F.Asset, F.Asset))) SA->GetSkeletalMeshComponent()->PlayAnimation(An, true);
+				if (UAnimSequence* An = LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/A_%s_Idle.A_%s_Idle"), F.Asset, F.Asset, F.Asset)))
+				{
+#if WITH_EDITOR
+					An->WaitOnExistingCompression(true);
+					if (An->IsCompressedDataValid())
+#endif
+					{ if (An->GetSkeleton() == SK->GetSkeleton()) SA->GetSkeletalMeshComponent()->PlayAnimation(An, true); }
+				}
 				if (bMorto) { SA->SetActorRotation(FRotator(0, F.Yaw, 90)); SA->GetSkeletalMeshComponent()->Stop(); Box(F.At + FVector(30, 0, 1), FVector(260, 180, 2), FLinearColor(0.25f, 0.01f, 0.01f), false); Box(F.At + FVector(260, -120, 1), FVector(120, 40, 2), FLinearColor(0.22f, 0.01f, 0.01f), false); }   // il fatto
 				InteriorActors.Add(SA); FloorActors.Add(SA); Who = SA; }
 			if (!Who) Who = Box(F.At + FVector(0, 0, 85), FVector(45, 45, 170), FLinearColor(0.5f, 0.4f, 0.35f));
@@ -2045,7 +2058,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 	for (int i = -1; i <= 1; i++) { APointLight* L = GetWorld()->SpawnActor<APointLight>(O + FVector(i * (bGuild || bInn ? W / 4.f : 360.f), 0, Hh - 70), FRotator::ZeroRotator); L->PointLightComponent->SetIntensity(bSmith && i == -1 ? 9000 : bInn ? 2600 : bGuild ? 5200 : bTemple ? 1800 : 4200); L->PointLightComponent->SetLightColor(bSmith && i == -1 ? FLinearColor(1.f, 0.4f, 0.12f) : bGuild ? FLinearColor(0.95f, 0.88f, 0.75f) : LC); L->PointLightComponent->SetAttenuationRadius(900.f); InteriorActors.Add(L); }
 	P->SetActorLocation(O + FVector(0, -D / 2 + 150, 100)); if (APlayerController* PC = Cast<APlayerController>(P->GetController())) PC->SetControlRotation(FRotator(-12, 90, 0));
 	ShowArea(Label.ToUpper(), bGuild ? TEXT("parla con Orwen al bancone") : bHome ? TEXT("una casa di Soglia") : TEXT("il bancone è in fondo alla sala"));
-	if (Kind == TEXT("piacere") && !Flags.Contains(TEXT("massacro_velluto")) && !(Flags.Contains(TEXT("mira_morta")) && !Flags.Contains(TEXT("mira_trovata")))) {   // (la sera della furia per Mira la Casa è un'altra cosa)   // le succubi che hai vinto al piano 69 lavorano qui: si vedono, ammiccano, non combattono
+	if (Kind == TEXT("piacere") && !Flags.Contains(TEXT("massacro_velluto")) && !(!Flags.Contains(TEXT("finale_fatto")) && Flags.Contains(TEXT("mira_morta")) && !Flags.Contains(TEXT("mira_trovata")))) {   // (la sera della furia per Mira la Casa è un'altra cosa)   // le succubi che hai vinto al piano 69 lavorano qui: si vedono, ammiccano, non combattono
 		const int32 NS = FMath::Min(Rep.FindRef(TEXT("succubi_bordello")), 8); const FGolaMobDef* Ds = Mobs.FindByPredicate([](const FGolaMobDef& M) { return M.Name == TEXT("Succube"); });
 		for (int32 k = 0; Ds && k < NS; k++) { const FVector At = O + FVector(-W / 2 + 300 + (k % 4) * ((W - 600) / 3.f), (k < 4 ? -D / 2 + 520.f : -D / 2 + 760.f), 110.f);
 			AGolaFoe* Sf = GetWorld()->SpawnActorDeferred<AGolaFoe>(AGolaFoe::StaticClass(), FTransform(FRotator(0, -90, 0), At)); if (!Sf) break;
@@ -2055,7 +2068,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 		MoglieInterno(O, W, D);
 		CortigianeInterno(O, W, D);   // trenta cortigiane diverse tra cui scegliere
 		if (NS > 0 && !Flags.Contains(TEXT("peccato_visto"))) { Flags.Add(TEXT("peccato_visto")); Msg(FString::Printf(TEXT("Alla Casa del Peccato ti riconoscono subito: %d succubi del piano 69 ti salutano dai divanetti."), Rep.FindRef(TEXT("succubi_bordello")))); } }
-	if (Kind == TEXT("piacere") && Flags.Contains(TEXT("mira_morta")) && !Flags.Contains(TEXT("mira_trovata"))) { Flags.Add(TEXT("mira_trovata"));   // il karma negativo arriva fin qui
+	if (Kind == TEXT("piacere") && !Flags.Contains(TEXT("finale_fatto")) && Flags.Contains(TEXT("mira_morta")) && !Flags.Contains(TEXT("mira_trovata"))) { Flags.Add(TEXT("mira_trovata"));   // il karma negativo arriva fin qui
 		FTimerHandle Tm; GetWorldTimerManager().SetTimer(Tm, [this]() { Msg(TEXT("La padrona ti ferma sulla porta, senza trucco. «Sei il fratello? ...È di sopra. Stanotte. La cenere bianca, troppa. Abbiamo provato a svegliarla.» Non dice altro. Non serve.")); }, 1.2f, false);
 		// LA FURIA: il cliente che era con lei è ancora qui. Lo cerchi. Poi non ti fermi più. Dopo, la Vigilanza ti dà la caccia.
 		FTimerHandle Tf; GetWorldTimerManager().SetTimer(Tf, [this, O]() {
@@ -2071,7 +2084,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 			Flags.Add(TEXT("massacro_velluto")); CityChaos = FMath::Max(CityChaos, 1); AddOnore(-25.f, TEXT("il massacro della Casa del Peccato")); AddCrime(TEXT("omicidio plurimo"), 4, true, Pf->GetActorLocation()); World.Wanted = 4; CityViolenceT = 300.f;   // le guardie ti danno la caccia: quelle in strada ti attaccano a vista   // la città comincia a scivolare nel caos
 		}, 6.f, false); }
 	if (Kind == TEXT("casa_mia")) { Flags.Remove(TEXT("visita_casa_dovuta")); VisitaGiorno = (DeepestFloor / 5 + 1) * 5;   // visita fatta: la prossima al prossimo traguardo (ogni 5 piani)
-		if (!Flags.Contains(TEXT("mira_cucina_fatta")) && FamStage() == 0 && FamPath == 0) { FTimerHandle Tc; GetWorldTimerManager().SetTimer(Tc, [this]() { if (InteriorKind == TEXT("casa_mia")) CuocaInizia(); }, 1.5f, false); } }
+		if (FamilyPresent(TEXT("fam_sorella")) && !Flags.Contains(TEXT("mira_cucina_fatta")) && FamStage() == 0 && FamPath == 0) { FTimerHandle Tc; GetWorldTimerManager().SetTimer(Tc, [this]() { if (InteriorKind == TEXT("casa_mia") && FamilyPresent(TEXT("fam_sorella"))) CuocaInizia(); }, 1.5f, false); } }
 	GolaIndiziPiano(this);
 	GolaMood(GetWorld(), -1);
 }
@@ -2088,6 +2101,7 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 	FInteractable* Best = FocusInteractable(P);
 	if (!Best) return;
 	const FString K = Best->Kind;
+	if (GolaYsmeraUsa(this, K, P)) return;
 	if (bLoreOn && GolaIndizioUsa(this, K, P)) return;
 	if (bLoreOn) GolaIndizioDialogo(this, K, P);
 	if (ZeroInvito(K)) return;
