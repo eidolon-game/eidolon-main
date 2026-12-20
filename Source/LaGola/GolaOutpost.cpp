@@ -39,6 +39,7 @@ namespace {
 
 int32 AGolaGameMode::AvampostoDi(int32 PianoDopo) { return PianoDopo == 21 ? 1 : PianoDopo == 41 ? 2 : PianoDopo == 61 ? 3 : PianoDopo == 81 ? 4 : 0; }
 
+extern void GolaNerysCampo(AGolaGameMode* GM);
 void AGolaGameMode::EnterAvamposto(int32 N) {
 	AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)); if (!P || N < 1 || N > 4) return;
 	if (InInterior()) ExitInterior();
@@ -111,6 +112,7 @@ void AGolaGameMode::EnterAvamposto(int32 N) {
 	{
 		if (TracciaDa == CurrentFloor) GolaTraccia(FString::Printf(TEXT("uscita_giocata %d"), CurrentFloor));
 		GolaTraccia(FString::Printf(TEXT("avamposto %d"), CurrentFloor));
+		if (N == 4) GolaNerysCampo(this);
 	}
 	TracciaDa = 0;
 	ShowArea(A.Nome, A.Sotto); Msg(A.Ciao); GolaSfx2D(this, TEXT("Porta"), 0.8f, 0.7f);

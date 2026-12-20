@@ -130,7 +130,12 @@ namespace GolaEpilogo
 	}
 }
 
+extern bool GolaVarnCamera(AGolaGameMode* GM, FVector Base, bool bDeciso);
+extern void GolaVarnBattito(AGolaGameMode* GM);
 extern bool GolaMiraArco(AGolaFoe* Mira);
+extern bool GolaNerysAttende(const AGolaGameMode* GM);
+extern bool GolaNerysBalza(AGolaGameMode* GM, AGolaCharacter* P);
+extern void GolaNerysChiudi(AGolaGameMode* GM);
 #include "GolaFinaleZero.inl"
 
 void AGolaGameMode::FinaleScegli(int32 Idx)
@@ -139,6 +144,15 @@ void AGolaGameMode::FinaleScegli(int32 Idx)
 	const FString MzId = CurDlg.Id;
 	DlgNode = -1;
 	if (!MzP || MzP->HP <= 0.f || GolaEpilogo::Canto(this) || Idx < 0 || Idx > 1) return;
+	if (MzId == TEXT("fin_nerys_mappa"))
+	{
+		if (Idx == 0 && FinFase == 3 && FinPasso == 8 && QteOk >= QteN && GolaNerysAttende(this))
+		{
+			Flags.Add(TEXT("nerys_mappa"));
+			UE_LOG(LogTemp, Display, TEXT("[NERYS] mappa ricevuta"));
+		}
+		return;
+	}
 	if (MzId == TEXT("fin_offerta") && FinFase == 1 && FinPasso == 3)
 	{
 		if (Idx == 1 && GolaEpilogo::Offerta(this))
@@ -195,6 +209,7 @@ AGolaFoe* AGolaGameMode::FinaleAbel(const FVector& At, bool bUltimo) {
 
 void AGolaGameMode::FinaleChiudi()
 {
+	if (FinFase == 3 && FinPasso == 8) GolaNerysChiudi(this);
 	if (FinFase == 3 || FinGigante.Num()) GolaVarnFine(this);
 	for (auto& MzPezzo : FinGigante) if (AActor* MzParte = MzPezzo.Get()) MzParte->Destroy();
 	FinGigante.Empty();
@@ -272,7 +287,7 @@ void AGolaGameMode::EnterFinale() {
 	auto Add = [&](AActor* X) { if (X) InteriorActors.Add(X); return X; };
 	// il fondo: un cerchio di sale bianco, e al centro la culla
 	Add(Prop(CylMesh, GOF + FVector(0, 0, -50), FVector(60.f, 60.f, 1.f), FLinearColor(0.85f, 0.83f, 0.78f)));
-	for (int32 k = 0; k < 28; k++) { const float A = k / 28.f * 2.f * PI; Add(Prop(CubeMesh, GOF + FVector(FMath::Cos(A) * 2900.f, FMath::Sin(A) * 2900.f, 400), FVector(6.5f, 1.f, 9.f), FLinearColor(0.7f, 0.68f, 0.62f)))->SetActorRotation(FRotator(0, FMath::RadiansToDegrees(A) + 90.f, 0)); }
+	for (int32 k = 0; k < 28; k++) { const float A = k / 28.f * 2.f * PI; if (AActor* MzParete = Add(Prop(CubeMesh, GOF + FVector(FMath::Cos(A) * 2900.f, FMath::Sin(A) * 2900.f, 400), FVector(6.5f, 1.f, 9.f), FLinearColor(0.7f, 0.68f, 0.62f)))) MzParete->SetActorRotation(FRotator(0, FMath::RadiansToDegrees(A) + 90.f, 0)); }
 	// Il volume di collisione resta semplice anche con il modello dettagliato.
     extern UStaticMesh* GolaNuovoModello(const TCHAR*, const TCHAR*);
     const FVector MzBaseCulla = GOF + FVector(0, 600, 0);
@@ -425,6 +440,12 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 		}
 		break; }
 	case 3: {   // FASE 2: il gigante esce dalla Gola. Tasti a tempo
+		if (FinPasso == 8)
+		{
+			GolaNerysChiudi(this);
+			FinaleDentro(P);
+			break;
+		}
 		const float Su = FMath::Clamp(FinT / 8.f, 0.f, 1.f); const float Z = -15000.f + 15000.f * FMath::InterpEaseOut(0.f, 1.f, Su, 2.f) + (QteOk >= QteN ? -15000.f * FMath::Clamp((FinT - FinCadeT) / 5.f, 0.f, 1.f) : 0.f);
 		if (!GolaVarnPosa(this, GolaVoragine + FVector(0, 0, Z)))
 			for (int32 i = 0; i < FinGigante.Num(); i++) if (AActor* X = FinGigante[i].Get()) X->SetActorLocation(GolaVoragine + FVector(0, 0, Z) + FinGiganteOff[i]);
@@ -434,6 +455,17 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 				for (auto& W : FinGigante) if (AActor* X = W.Get()) X->Destroy();
 				FinGigante.Empty();
 				FinGiganteOff.Empty();
+				if (GolaNerysAttende(this) && !Flags.Contains(TEXT("nerys_mappa")))
+				{
+					FinPasso = 8;
+					P->DlgSel = 0;
+					DlgNpc.Empty();
+					if (!GolaNerysBalza(this, P)) UE_LOG(LogTemp, Warning, TEXT("[NERYS] ripiego dialogo senza inquadratura"));
+					GolaEpilogo::Dialogo(this, TEXT("fin_nerys_mappa"), TEXT("Nerys"),
+						TEXT("Disegnavo per la setta. Questa carta è per te. Ho segnato un varco che recide la vena alle tue spalle. Le altre due portano al cuore."),
+						TEXT("Prendi la mappa ed entra"), TEXT("Entra senza la mappa"));
+					break;
+				}
 				FinaleDentro(P); } break; }
 		if (QteKind < 0) { QteKind = FMath::RandRange(0, 2); QteMax = FMath::Lerp(1.9f, 1.1f, QteOk / (float)FMath::Max(1, QteN - 1)); QteT = QteMax;
 			static const TCHAR* Cosa[] = { TEXT("La mano del gigante cala sulla piazza."), TEXT("Il gigante spalanca la bocca: dentro c'è la Gola."), TEXT("Abel lancia pugnali dalla spalla."), TEXT("Il gigante ti afferra per una gamba."), TEXT("Una costola si stacca e cade."), TEXT("Ti arrampichi sul braccio, verso la gola."), TEXT("L'occhio rosso è a un passo.") };
@@ -441,7 +473,8 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 		QteT -= Dt;
 		if (QteT <= 0.f) { QteKind = -1; P->HP = FMath::Max(1.f, P->HP - P->MaxHP * 0.12f); P->Kick(18.f, 0.25f); Msg(TEXT("Troppo lento: il colpo ti prende in pieno.")); }
 		break; }
-	case 4: {   // FASE 3: dentro il gigante. Squarcia, poi fuoco
+	case 4: {   // Dentro il gigante
+		GolaVarnBattito(this);
 		if (FinPasso == 1 && FinT > 3.f)
 		{
 			if (Flags.Contains(TEXT("fin_alleanza")) && Flags.Contains(TEXT("fin_abel_caduto"))) { FinaleFine(P); break; }
@@ -477,30 +510,85 @@ void AGolaGameMode::FinaleDentro(AGolaCharacter* P) {
 	InteriorKind = TEXT("finale_gigante"); InteriorReturn = GOG; FinFase = 4; FinT = 0.f; FinPasso = 0; FinSquarci = 0;
 	auto Add = [&](AActor* X) { if (X) InteriorActors.Add(X); return X; };
 	const FLinearColor Carne(0.42f, 0.16f, 0.14f), Vena(0.55f, 0.08f, 0.1f);
-	Add(Prop(CylMesh, GOG + FVector(0, 0, -50), FVector(40.f, 40.f, 1.f), Carne));
-	for (int32 k = 0; k < 16; k++) { const float A = k / 16.f * 2.f * PI; Add(Prop(CylMesh, GOG + FVector(FMath::Cos(A) * 1900.f, FMath::Sin(A) * 1900.f, 600), FVector(2.4f, 2.4f, 12.f), FLinearColor(0.85f, 0.8f, 0.7f)))->SetActorRotation(FRotator(0, 0, 25.f)); }   // le costole
+	auto MzRientra = [&]() {
+		UE_LOG(LogTemp, Warning, TEXT("[CUORE] ingresso incompleto, ripresa all'Argano"));
+		EnterCity();
+		Msg(TEXT("Il passaggio si è chiuso. Torna all’Argano per rientrare."));
+	};
+	if (!CylMesh || !Add(Prop(CylMesh, GOG + FVector(0, 0, -50), FVector(40.f, 40.f, 1.f), Carne)))
+	{
+		MzRientra();
+		return;
+	}
 	const bool bMzDeciso = Flags.Contains(TEXT("fin_bevi")) || Flags.Contains(TEXT("fin_brucia"));
+	const bool bMzMappa = Flags.Contains(TEXT("nerys_mappa")) && GolaNerysAttende(this);
 	if (bMzDeciso) { FinSquarci = 3; FinPasso = 1; }
-	for (int32 v = 0; !bMzDeciso && v < 3; v++) { const float A = v / 3.f * 2.f * PI + 0.5f; const FVector Vp = GOG + FVector(FMath::Cos(A) * 1300.f, FMath::Sin(A) * 1300.f, 120);
-		AActor* X = Add(Prop(CylMesh, Vp, FVector(1.f, 1.f, 3.f), Vena)); if (X) Interactables.Add({X, TEXT("fin_squarcia"), TEXT("Squarcia la vena del gigante")}); }
-	AActor* Cuore = Add(Prop(SphereMesh, GOG + FVector(0, 900, 200), FVector(4.f, 4.f, 4.f), FLinearColor(0.7f, 0.12f, 0.1f))); if (Cuore) Interactables.Add({Cuore, TEXT("fin_fuoco"), TEXT("Cuore di Varn")});
+	else if (bMzMappa) FinSquarci = 1;
+	auto MzRipiego = [&]() {
+		if (!SphereMesh) return false;
+		for (int32 k = 0; k < 16; k++)
+		{
+			const float A = k / 16.f * 2.f * PI;
+			AActor* MzCostola = Add(Prop(CylMesh, GOG + FVector(FMath::Cos(A) * 1900.f, FMath::Sin(A) * 1900.f, 600),
+				FVector(2.4f, 2.4f, 12.f), FLinearColor(0.85f, 0.8f, 0.7f)));
+			if (IsValid(MzCostola)) MzCostola->SetActorRotation(FRotator(0, 0, 25.f));
+		}
+		for (int32 v = 0; !bMzDeciso && v < 3 - FinSquarci; v++)
+		{
+			const float A = v / 3.f * 2.f * PI + 0.5f;
+			const FVector Vp = GOG + FVector(FMath::Cos(A) * 1300.f, FMath::Sin(A) * 1300.f, 120);
+			AActor* X = Add(Prop(CylMesh, Vp, FVector(1.f, 1.f, 3.f), Vena));
+			if (!IsValid(X)) return false;
+			Interactables.Add({X, TEXT("fin_squarcia"), TEXT("Squarcia la vena del gigante")});
+		}
+		AActor* Cuore = Add(Prop(SphereMesh, GOG + FVector(0, 900, 200), FVector(4.f, 4.f, 4.f), FLinearColor(0.7f, 0.12f, 0.1f)));
+		if (!IsValid(Cuore)) return false;
+		Interactables.Add({Cuore, TEXT("fin_fuoco"), TEXT("Cuore di Varn")});
+		return true;
+	};
+	if (!GolaVarnCamera(this, GOG, bMzDeciso) && !MzRipiego()) { MzRientra(); return; }
 	if (APointLight* L = GetWorld()->SpawnActor<APointLight>(GOG + FVector(0, 0, 700), FRotator::ZeroRotator)) { L->PointLightComponent->SetIntensity(5000.f); L->PointLightComponent->SetAttenuationRadius(3000.f); L->PointLightComponent->SetLightColor(FLinearColor(1.f, 0.4f, 0.3f)); Add(L); }
-	if (!P->SetActorLocation(GOG + FVector(0, -1200, 120))) { EnterCity(); return; }
+	const FVector MzIngresso = GOG + FVector(0, -690, 120);
+	if (!P->SetActorLocationAndRotation(MzIngresso, FRotator(0, 90, 0), false, nullptr, ETeleportType::TeleportPhysics)
+		|| !P->GetActorLocation().Equals(MzIngresso, 1.f))
+	{
+		MzRientra();
+		return;
+	}
+	P->GetCharacterMovement()->StopMovementImmediately();
+	if (AController* MzRegia = P->GetController()) MzRegia->SetControlRotation(FRotator(-9.f, 90.f, 0.f));
+	UE_LOG(LogTemp, Display, TEXT("[CUORE] ingresso=%s deciso=%d vene=%d"), *MzIngresso.ToString(), bMzDeciso ? 1 : 0, FinSquarci);
 	GolaTraccia(TEXT("finale_gigante"));
 	P->HP = FMath::Max(P->HP, P->MaxHP * 0.5f);
 	if (bMzDeciso) { ShowArea(TEXT("DENTRO IL GIGANTE"), TEXT("Il cuore ha già scelto un ritmo.")); return; }
 	SaveGame(TEXT("fin_dentro"));
+	if (bMzMappa)
+	{
+		ShowArea(TEXT("LA MAPPA DI NERYS"), TEXT("Apri le due vene davanti a te"));
+		Msg(TEXT("Una croce segna il ramo già interrotto dietro l’ingresso. Le due vene laterali pulsano ancora."));
+		return;
+	}
 	ShowArea(TEXT("DENTRO IL GIGANTE"), TEXT("Apri le tre vene, poi raggiungi il cuore"));
 	Msg(TEXT("Scivoli giù per la sua gola. Dentro è caldo, e batte. Tre vene grosse come tronchi portano il sangue al cuore."));
 }
 
 bool AGolaGameMode::FinaleInteract(const FString& K, AGolaCharacter* P) {
 	if (FinFase != 4 || !P || P->HP <= 0.f || InDialogue()) return false;
-	if (K == TEXT("fin_squarcia")) { for (int32 i = Interactables.Num() - 1; i >= 0; i--) if (Interactables[i].Kind == K && Interactables[i].Actor && FVector::DistSquared2D(Interactables[i].Actor->GetActorLocation(), P->GetActorLocation()) < 400.f * 400.f) {
-			SpawnVFX(TEXT("Sangue"), Interactables[i].Actor->GetActorLocation(), FRotator::ZeroRotator, 1.f, 3.f, 1.f); Interactables[i].Actor->SetActorHiddenInGame(true); Interactables.RemoveAt(i); FinSquarci++; if (FinSquarci == 3) GolaTraccia(TEXT("vene 3/3"));
+	if (K == TEXT("fin_squarcia")) {
+		const FInteractable* MzVena = FocusInteractable(P);
+		if (FinPasso != 0 || FinSquarci >= 3 || !MzVena || MzVena->Kind != K ||
+			!IsValid(MzVena->Actor) || MzVena->Actor->IsHidden()) return true;
+		for (int32 i = Interactables.Num() - 1; i >= 0; i--) if (&Interactables[i] == MzVena) {
+			SpawnVFX(TEXT("Sangue"), Interactables[i].Actor->GetActorLocation(), FRotator::ZeroRotator, 1.f, 3.f, 1.f); Interactables[i].Actor->SetActorEnableCollision(false);
+			Interactables[i].Actor->SetActorHiddenInGame(true);
+			Interactables.RemoveAt(i);
+			FocusActor.Reset();
+			FinSquarci++; if (FinSquarci == 3) GolaTraccia(TEXT("vene 3/3"));
 			Msg(FinSquarci < 3 ? FString::Printf(TEXT("Squarci la vena: il gigante sussulta. (%d/3)"), FinSquarci) : FString(TEXT("Anche l'ultima vena è aperta. Il cuore batte a vuoto. Ora scegli il destino del cuore."))); return true; }
 		return true; }
 	if (K == TEXT("fin_fuoco")) {
+		const FInteractable* MzPunto = FocusInteractable(P);
+		if (!MzPunto || MzPunto->Kind != K || !IsValid(MzPunto->Actor) || MzPunto->Actor->IsHidden()) return true;
 		if (FinSquarci < 3) { Msg(TEXT("Il cuore è troppo pieno di sangue per bruciare. Squarcia prima le vene.")); return true; }
 		if (FinPasso != 0) return true;
 		if (Flags.Contains(TEXT("fin_alleanza")) && World.Onore < 0.f)

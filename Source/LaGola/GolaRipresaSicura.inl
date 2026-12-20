@@ -105,6 +105,8 @@ namespace GolaRipresa
             if (!FMath::IsFinite(V)) return false;
         // Non imporre lunghezze moderne agli array dei vecchi salvataggi.
         const auto Ha = [&D](const TCHAR* Chiave) { return D.Flags.Contains(Chiave); };
+        const int32 EsitiNerys = int32(Ha(TEXT("nerys_libera"))) + int32(Ha(TEXT("nerys_uccisa"))) + int32(Ha(TEXT("nerys_denunciata")));
+        if (EsitiNerys > 1 || (Ha(TEXT("nerys_mappa")) && !Ha(TEXT("nerys_libera")))) return false;
         const bool bNyx = Ha(TEXT("ninna_nyx")), bErebo = Ha(TEXT("ninna_erebo"));
         const bool bBevi = Ha(TEXT("fin_bevi")), bBrucia = Ha(TEXT("fin_brucia"));
         const bool bDentro = Ha(TEXT("fin_dentro")), bAvvio = Ha(TEXT("fin_iniziato"));
