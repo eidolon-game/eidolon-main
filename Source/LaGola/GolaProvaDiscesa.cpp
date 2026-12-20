@@ -37,6 +37,7 @@ namespace GolaBancoDiscesa
         float Tempo = 0.f, Attesa = 0.f, Pausa = 0.f, NavT = 0.f, Fermo = 0.f, Stabile = 0.f;
         double Cammino = 0.0;
         FVector Ultima = FVector::ZeroVector, Riferimento = FVector::ZeroVector;
+        FVector Atteso = FVector::ZeroVector;
         FVector Via = FVector::ZeroVector;
         bool Azione = false, MovimentoRichiesto = false;
         int32 Deviazioni = 0;
@@ -206,9 +207,33 @@ void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia,
     if (S.Fase == EFase::Arrivo || S.Fase == EFase::Stabilita)
     {
         if (Piano == 0 && S.Fase == EFase::Arrivo && !bDentro) return;
-        if (Piano != 1 || GM->DeepestFloor != 1 || bDentro || GM->MenuKind || GM->InDialogue()
-            || !GM->IsWalkableWorld(Pos) || FVector::Dist2D(Pos, GM->TileToWorld(GM->StairsUp)) > 200.)
-            return Stop(TEXT("ko_arrivo"));
+        const FVector Scala = GM->TileToWorld(GM->StairsUp);
+        if (S.Fase == EFase::Arrivo)
+        {
+            // Riproduce il criterio di EnterFloor dalla griglia, senza usare Pos come bersaglio.
+            S.Atteso = Scala;
+            int32 Migliore = -1;
+            for (int32 Raggio = 0; Raggio < 8; ++Raggio)
+            {
+                const FVector Asse = FRotator(0., Raggio * 45., 0.).Vector();
+                int32 Tratto = 0;
+                for (int32 Passo = 1; Passo <= 8 && GM->IsWalkableWorld(Scala + Asse * GM->Tile * Passo); ++Passo) ++Tratto;
+                if (Tratto <= Migliore) continue;
+                Migliore = Tratto;
+                S.Atteso = Tratto < 2 ? Scala : Scala + Asse * GM->Tile * FMath::Min(2.f, Tratto - .5f);
+            }
+        }
+        const double Scarto = FVector::Dist2D(Pos, S.Atteso);
+        const bool bCalpestabile = GM->IsWalkableWorld(Pos);
+        const bool bErrore = Piano != 1 || GM->DeepestFloor != 1 || bDentro || GM->MenuKind || GM->InDialogue()
+            || !bCalpestabile || S.Atteso.ContainsNaN() || Scarto > 100.;
+        if (S.Fase == EFase::Arrivo || bErrore)
+        {
+            UE_LOG(LogTemp, Display, TEXT("[ESITO_ARRIVO] piano=%d profondo=%d dentro=%d menu=%d dialogo=%d cammino=%d scala=%s atteso=%s reale=%s dallaScala=%.1f scarto=%.1f"),
+                Piano, GM->DeepestFloor, int32(bDentro), int32(GM->MenuKind), int32(GM->InDialogue()), int32(bCalpestabile),
+                *Scala.ToString(), *S.Atteso.ToString(), *Pos.ToString(), FVector::Dist2D(Pos, Scala), Scarto);
+        }
+        if (bErrore) return Stop(TEXT("ko_arrivo"));
         if (S.Fase == EFase::Arrivo)
         {
             S.Nota(TEXT("piano1"), Pos, Piano);
@@ -216,11 +241,16 @@ void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia,
             return;
         }
         // Un solo frame lungo dopo il caricamento non basta per attestare l'appoggio.
-        const double Quota = Pos.Z - GM->TileToWorld(GM->StairsUp).Z;
+        const double Quota = Pos.Z - GolaRilievoQuota(float(Pos.X), float(Pos.Y));
         const bool bAppoggio = P->GetCharacterMovement()->IsMovingOnGround() && Quota > 20. && Quota < 200.;
         S.Stabile = bAppoggio ? S.Stabile + FMath::Min(Dt, 0.2f) : 0.f;
         if (S.Stabile >= 1.f) return Stop(TEXT("stabile"));
-        if (S.Attesa > 8.f) return Stop(TEXT("ko_appoggio"));
+        if (S.Attesa > 8.f)
+        {
+            UE_LOG(LogTemp, Warning, TEXT("[ESITO_ARRIVO] quota=%.1f aTerra=%d stabile=%.3f"), Quota,
+                int32(P->GetCharacterMovement()->IsMovingOnGround()), S.Stabile);
+            return Stop(TEXT("ko_appoggio"));
+        }
         return;
     }
 
