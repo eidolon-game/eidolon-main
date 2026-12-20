@@ -17,6 +17,7 @@
 #include "Engine/PointLight.h"
 #include "Components/PointLightComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -294,7 +295,21 @@ void AGolaGameMode::EnterFinale() {
 	// Il volume di collisione resta semplice anche con il modello dettagliato.
     extern UStaticMesh* GolaNuovoModello(const TCHAR*, const TCHAR*);
     const FVector MzBaseCulla = GOF + FVector(0, 600, 0);
+    // Dal punto di ingresso la camera è a 26 m. A qualità bassa il limite dei piccoli oggetti è 24 m.
+    // La culla resta visibile in tutto il Fondo senza alterare la distanza degli altri arredi.
+    auto MzCullaInSala = [](AActor* MzParte, const TCHAR* MzTipo)
+    {
+        if (!IsValid(MzParte)) return;
+        if (UStaticMeshComponent* MzCorpoCulla = MzParte->FindComponentByClass<UStaticMeshComponent>())
+        {
+            const float MzPrima = MzCorpoCulla->LDMaxDrawDistance;
+            MzCorpoCulla->bNeverDistanceCull = true;
+            MzCorpoCulla->SetCullDistance(0.f);
+            UE_LOG(LogTemp, Display, TEXT("[CULLA_VISTA] tipo=%s prima=%.1f dopo=%.1f"), MzTipo, MzPrima, MzCorpoCulla->LDMaxDrawDistance);
+        }
+    };
     AActor* MzBloccoCulla = Add(Prop(CubeMesh, MzBaseCulla + FVector(0,0,25), FVector(.9,.6,.5), FLinearColor(.42f,.28f,.16f)));
+    MzCullaInSala(MzBloccoCulla, TEXT("blocco"));
     if (UStaticMesh* MzCulla = GolaNuovoModello(TEXT("Oggetti"), TEXT("CullaCenere")))
     {
         const FBox MzLimiti = MzCulla->GetBoundingBox();
@@ -309,6 +324,7 @@ void AGolaGameMode::EnterFinale() {
             if (AActor* MzVista = Add(Prop(MzCulla, MzOrigine, FVector(MzScala), FLinearColor(1,1,1,0), false)))
             {
                 MzVista->SetActorRotation(MzRotazione);
+                MzCullaInSala(MzVista, TEXT("modello"));
                 if (MzBloccoCulla) MzBloccoCulla->SetActorHiddenInGame(true);
                 UE_LOG(LogTemp, Log, TEXT("[FINALE] CullaCenere altezza=50 cm"));
             }
