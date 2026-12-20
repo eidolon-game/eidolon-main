@@ -25,7 +25,7 @@ foreach ($passo in 1,2) {
         $parametri+=@(('"{0}\LaGola.uproject"' -f $root),'-game')
         $parametri+="-DisablePlugins=$(Get-Content "$PSScriptRoot\plugin_spenti.txt" -First 1)"
     }
-    $parametri+=@('-unattended','-nosplash','-nosound','-RenderOffscreen','-dx12','-novideo','-NoLiveCoding','-NoPythonPipInstall','-AssetGatherAll=false','-ResX=960','-ResY=540','-partita','-partitadio',"-partitainizio=$Piano","-partitapiani=$Piano","-partitasec=$Secondi","-provaripresa=$turno",'-verificapiano','-ExecCmds="scalability 0,t.MaxFPS 30,r.Streaming.PoolSize 400"',('-abslog="{0}"' -f $log))
+    $parametri+=@('-unattended','-nosplash','-nosound','-RenderOffscreen','-dx12','-novideo','-NoLiveCoding','-NoPythonPipInstall','-AssetGatherAll=false','-ResX=960','-ResY=540','-partita','-provaarchivio','-partitadio',"-partitainizio=$Piano","-partitapiani=$Piano","-partitasec=$Secondi","-provaripresa=$turno",'-verificapiano','-ExecCmds="scalability 0,t.MaxFPS 30,r.Streaming.PoolSize 400"',('-abslog="{0}"' -f $log))
     if ($Ridotta -and $editor) {
         . "$PSScriptRoot\profilo_ram.ps1"
         $parametri = @($parametri | Where-Object {$_ -notmatch '^-(DisablePlugins|ExecCmds|AssetGatherAll|NoLiveCoding|NoPythonPipInstall)'})
@@ -43,6 +43,7 @@ foreach ($passo in 1,2) {
     }
     $righe=Get-Content $log
     if ($proc.ExitCode -ne 0 -or !($righe -match '\[PARTITA\] .*FINE: piano raggiunto') -or ($righe -match 'Fatal error:|Unhandled Exception|Assertion failed:')) {throw "Partita incompleta, vedere $log"}
+    if (!($righe -match '\[ARCHIVIO\] memoria=PASS') -or ($righe -match '\[ARCHIVIO\] memoria=KO')) {throw "Controllo archivio fallito o assente, vedere $log"}
     if ($passo -eq 1 -and !($righe -match "\[RIPRESA\] id=$turno scrittura")) {throw 'Scrittura non richiesta'}
     if ($passo -eq 2 -and !($righe -match "\[RIPRESA\] id=$turno letto=1 .*profondo=\d+ checkpoint=\d+ verifica=1")) {throw 'Ripresa non verificata'}
     $righe -match '\[RIPRESA\]|\[PARTITA\] .*FINE:'
