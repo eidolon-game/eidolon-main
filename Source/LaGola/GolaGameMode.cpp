@@ -1,6 +1,6 @@
+#include "GolaGameMode.h"
 #include "GolaTraccia.h"
 #include "GolaNinna.h"
-#include "GolaGameMode.h"
 #include "GolaMemoria.h"
 #include "GolaEsterniCenere.h"
 float GolaTerrenoAltezza(float X, float Y);   /* GolaTerreno.cpp */

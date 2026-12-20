@@ -4,8 +4,8 @@
 //  Comandi umani: frecce / WASD / croce del controller per muoversi nei menù, Invio / A per confermare,
 //  Esc / B per tornare indietro, mouse opzionale. Le scritte dei tasti seguono il dispositivo usato per ultimo.
 // =====================================================================================
-#include "GolaTraccia.h"
 #include "GolaHUD.h"
+#include "GolaTraccia.h"
 #include "GolaProf.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "ImageUtils.h"
