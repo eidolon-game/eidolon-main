@@ -761,21 +761,128 @@ static void GolaPreparaSinistra(AGolaCharacter* P, const FGolaArmaDef* D)
 	}
 }
 
+// hand_r e hand_l sono i polsi. Si ricava il centro di presa nel mondo
+// dalle ossa della mano corrente, anche quando il corpo cambia scala.
+namespace GolaPalmo
+{
+	static bool Centro(const USkeletalMeshComponent* Corpo, bool Sinistra, FVector& Punto)
+	{
+		static const FName Dx[] = {
+			TEXT("metacarpal1_R"), TEXT("metacarpal4_R"), TEXT("finger2-1_R"), TEXT("finger3-1_R"),
+			TEXT("finger4-1_R"), TEXT("finger5-1_R"), TEXT("finger1-2_R")
+		};
+		static const FName Sx[] = {
+			TEXT("metacarpal1_L"), TEXT("metacarpal4_L"), TEXT("finger2-1_L"), TEXT("finger3-1_L"),
+			TEXT("finger4-1_L"), TEXT("finger5-1_L"), TEXT("finger1-2_L")
+		};
+		const FName* Nomi = Sinistra ? Sx : Dx;
+		FVector Ossa[UE_ARRAY_COUNT(Dx)];
+		for (int32 I = 0; I < int32(UE_ARRAY_COUNT(Ossa)); ++I)
+		{
+			if (Corpo->GetBoneIndex(Nomi[I]) == INDEX_NONE) return false;
+			Ossa[I] = Corpo->GetBoneLocation(Nomi[I]);
+			if (Ossa[I].ContainsNaN()) return false;
+		}
+		const FVector Base = (Ossa[0] + Ossa[1]) * 0.5;
+		const FVector Nocche = (Ossa[2] + Ossa[3] + Ossa[4] + Ossa[5]) * 0.25;
+		const FVector Larghezza = Ossa[5] - Ossa[2];
+		const FVector Normale = FVector::CrossProduct(Larghezza, Nocche - Base).GetSafeNormal();
+		if (Normale.IsNearlyZero()) return false;
+		// Il pollice indica il lato interno del palmo. Limita la profondità
+		// alla mezza larghezza della mano quando il pollice si apre.
+		const FVector Mezzo = (Base + Nocche) * 0.5;
+		const double Limite = Larghezza.Size() * 0.5;
+		const double Profondita = FVector::DotProduct(Ossa[6] - Mezzo, Normale);
+		Punto = Mezzo + Normale * FMath::Clamp(Profondita, -Limite, Limite);
+		return true;
+	}
+
+	static FVector CentroManico(FName Modello)
+	{
+		// Centimetri locali della mesh, dai manici in weapons.py. Archi:
+		// il pivot è sulla corda. Sulle pistole è alla base della canna.
+		static const TMap<FName, FVector> Centri = {
+			{ TEXT("SM_W_Arco_Corto"), FVector(0,14,0) },
+			{ TEXT("SM_W_Arco_della_Nebbia"), FVector(0,16,0) },
+			{ TEXT("SM_W_Arco_di_Spine"), FVector(0,17,0) },
+			{ TEXT("SM_W_Arco_del_Tuono"), FVector(0,17,0) },
+			{ TEXT("SM_W_Arco_di_Nerys"), FVector(0,22,0) },
+			{ TEXT("SM_W_Arco_del_Leshy"), FVector(0,20,0) },
+			{ TEXT("SM_W_Arco_del_Patto"), FVector(0,22,0) },
+			{ TEXT("SM_W_Rosa_di_Fata"), FVector(0,-6,-4) },
+			{ TEXT("SM_W_Canto_di_Nerys"), FVector(0,-6,-4) },
+			{ TEXT("SM_W_Archibugio_Runico"), FVector(0,-1.62,0) },
+			{ TEXT("SM_W_Spada_Corta"), FVector(0,0,-1.5) },
+			{ TEXT("SM_W_Lama_di_Brace"), FVector(0,0,-1.5) },
+			{ TEXT("SM_W_Lama_del_Sale"), FVector(0,0,-1.5) },
+			{ TEXT("SM_W_Spada_dei_Nomi"), FVector(0,0,-1.5) },
+			{ TEXT("SM_W_Giudizio_delle_Bestie"), FVector(0,0,-6.5) },
+			{ TEXT("SM_W_Mazza_di_Ferro"), FVector(0,0,-1.5) },
+			{ TEXT("SM_valdris_recruit_sword"), FVector(0,0,1.5) }
+		};
+		if (const FVector* CentroLocale = Centri.Find(Modello)) return *CentroLocale;
+		// Pugnale, lama gemella, aste e balestra di Cenere hanno già la presa all'origine.
+		return FVector::ZeroVector;
+	}
+
+	static void Allinea(AGolaCharacter* P, UStaticMeshComponent* Arma, bool Sinistra, const FRotator& Rotazione)
+	{
+		const USkeletalMeshComponent* Corpo = P->GetMesh();
+		if (!Arma->GetStaticMesh() || !Corpo || !Corpo->GetSkeletalMeshAsset()) return;
+		const FName Polso = Arma->GetAttachSocketName();
+		if (Arma->GetAttachParent() != Corpo || Corpo->GetBoneIndex(Polso) == INDEX_NONE) return;
+		const FTransform Mano = Corpo->GetSocketTransform(Polso);
+		static const bool Prova = FParse::Param(FCommandLine::Get(), TEXT("provaprese"));
+		static double Prossima[2] = {};
+		const int32 Lato = Sinistra ? 1 : 0;
+		const bool Registra = Prova && Arma->IsVisible() && !Arma->bHiddenInGame
+			&& FPlatformTime::Seconds() >= Prossima[Lato];
+		if (Registra) Prossima[Lato] = FPlatformTime::Seconds() + 0.4;
+
+		// Stessa regolazione manuale del corpo, assoluta: mai sommarla alla
+		// posizione del fotogramma precedente, neppure con due armi uguali.
+		static const IConsoleVariable* VarX = IConsoleManager::Get().FindConsoleVariable(TEXT("gola.ArmaX"));
+		static const IConsoleVariable* VarZ = IConsoleManager::Get().FindConsoleVariable(TEXT("gola.ArmaZ"));
+		FVector Posizione = FVector(VarX ? VarX->GetFloat() : 0.f, 0.f, VarZ ? VarZ->GetFloat() : 0.f)
+			/ GolaUnitaCorpo(Corpo);
+		FVector Palmo = FVector::ZeroVector;
+		const bool Valido = Centro(Corpo, Sinistra, Palmo);
+		const FVector Manico = CentroManico(Arma->GetStaticMesh()->GetFName());
+		if (Valido)
+		{
+			const FQuat Orientamento = Mano.GetRotation() * Rotazione.Quaternion();
+			const FVector Delta = Orientamento.RotateVector(Manico * Arma->GetComponentScale());
+			Posizione += Mano.InverseTransformPosition(Palmo - Delta);
+		}
+		if (!Arma->GetRelativeLocation().Equals(Posizione, 0.00001)
+			|| !Arma->GetRelativeRotation().Equals(Rotazione, 0.01f))
+			Arma->SetRelativeLocationAndRotation(Posizione, Rotazione);
+		if (!Registra) return;
+		if (!Valido)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[PALMO_PRESE] %s ossa insufficienti, presa originale"), *Polso.ToString());
+			return;
+		}
+		const FVector Presa = Arma->GetComponentTransform().TransformPosition(Manico);
+		UE_LOG(LogTemp, Log, TEXT("[PALMO_PRESE] %s modello=%s mano=%d polso_palmo_cm=%.3f palmo_presa_cm=%.3f"),
+			*Polso.ToString(), *GetNameSafe(Arma->GetStaticMesh()), P->ManoSx,
+			FVector::Dist(Mano.GetLocation(), Palmo), FVector::Dist(Palmo, Presa));
+	}
+}
+
 static void GolaMostraPrese(AGolaCharacter* P)
 {
 	P->WeaponMesh->SetVisibility(P->ManoSx != 3 && P->WeaponMesh->GetStaticMesh() != nullptr);
+	const FRotator MzDx = P->WeaponMesh->GetRelativeRotation();
+	GolaPalmo::Allinea(P, P->WeaponMesh, false, MzDx);
 	if (P->ShieldMesh->ComponentHasTag(GolaTagCoppia))
 	{
-		const FRotator MzDx = P->WeaponMesh->GetRelativeRotation();
-		const FVector MzOffset = P->WeaponMesh->GetRelativeLocation();
-		const FRotator MzRot(MzDx.Pitch, -MzDx.Yaw, -MzDx.Roll);
-		const FVector MzPos(MzOffset.X, -MzOffset.Y, MzOffset.Z);
-		if (!P->ShieldMesh->GetRelativeRotation().Equals(MzRot, 0.01f)
-			|| !P->ShieldMesh->GetRelativeLocation().Equals(MzPos, 0.01f))
-			P->ShieldMesh->SetRelativeLocationAndRotation(MzPos, MzRot);
 		P->ShieldMesh->SetVisibility(P->ManoSx == 0 && P->ShieldMesh->GetStaticMesh() != nullptr);
+		const FRotator MzRot(MzDx.Pitch, -MzDx.Yaw, -MzDx.Roll);
+		GolaPalmo::Allinea(P, P->ShieldMesh, true, MzRot);
 	}
 	else P->ShieldMesh->SetVisibility(P->ManoSx == 1 && P->ShieldMesh->GetStaticMesh() != nullptr);
+	GolaScudoCenere::AggiornaPresa(P->ShieldMesh);
 }
 
 void AGolaCharacter::AdeguaStileAllArma() {

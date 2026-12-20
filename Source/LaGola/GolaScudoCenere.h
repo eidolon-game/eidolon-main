@@ -8,6 +8,8 @@
 
 namespace GolaScudoCenere
 {
+	void AggiornaPresa(UStaticMeshComponent* Disco);
+
 	// Solo al montaggio dello scudo. La stessa componente ospita anche le armi doppie.
 	inline bool ApplicaLegno(UStaticMeshComponent* ManoSinistra)
 	{
