@@ -1,5 +1,6 @@
 #include "GolaGameMode.h"
 #include "GolaTraccia.h"
+#include "GolaDubbio.h"
 #include "GolaNinna.h"
 #include "GolaMemoria.h"
 #include "GolaEsterniCenere.h"
@@ -1550,6 +1551,7 @@ void AGolaGameMode::EnterFloor(int32 F) {
 	SpawnNemeses(F); PrincipeSpawn(F);
 	if (F % 10 == 0) { const int32 B = MajorBrainOf(F); if (B >= 0 && Brains[B].bAlive && Brains[B].Floor != F) Msg(FString::Printf(TEXT("La tana è vuota: %s è a caccia nel blocco. Aprila con la Chiave del Piano e tornerà — oppure trovalo prima tu (Bussola di Sangue: B)."), *Bosses[B].Name)); }
 	else if (F % 5 == 0) { const int32 B = MiniBrainOf(F); if (B >= 0 && Brains[B].bAlive) Msg(TEXT("Qualcosa di grosso si aggira su questo piano.")); }
+	GolaDubbioPiano(this);
 }
 
 void AGolaGameMode::SpawnMob(int32 F, bool bNearPlayer) {
@@ -2064,7 +2066,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 				InteriorActors.Add(SA); FloorActors.Add(SA); Who = SA; }
 			if (!Who) Who = Box(F.At + FVector(0, 0, 85), FVector(45, 45, 170), FLinearColor(0.5f, 0.4f, 0.35f));
 			Interactables.Add({Who, F.Id, F.Label}); }
-		AActor* Crib = Box(FVector(-300, 260, 35), FVector(90, 60, 50), Plank); const bool bMzCullaVuota = FamPath == 2 || Flags.Contains(TEXT("mira_morta")) || Flags.Contains(TEXT("finale_fatto"));
+		AActor* Crib = Box(FVector(-300, 260, 35), FVector(90, 60, 50), Plank); const bool bMzCullaVuota = Flags.Contains(TEXT("fam_indagine")) || FamPath == 2 || Flags.Contains(TEXT("finale_fatto"));
 		if (!bMzCullaVuota && DeepestFloor >= 1) Box(FVector(-300, 260, 66), FVector(30, 30, 18), FLinearColor(0.9f, 0.85f, 0.75f), false);   // culla e fagottino (vuota se Abel è sparito)
 		Interactables.Add({Crib, TEXT("fam_neonato"), bMzCullaVuota ? TEXT("La culla di Abel") : (DeepestFloor < 1 ? TEXT("La vecchia culla, vuota") : TEXT("Il tuo fratellino (Abel), nella culla"))}); }
 	if (!bTemple) for (int i = 0; i < 5; i++) if (UStaticMesh* CM = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/LaGola/Env/SM_Cassa_Piccola.SM_Cassa_Piccola"))) Add(Prop(CM, O + FVector(R.FRandRange(-W / 2 + 80, W / 2 - 80), -D / 2 + 90 + R.FRandRange(0, 60), 0), FVector(1.f), FLinearColor(1, 1, 1, 0)));
@@ -2084,7 +2086,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 		CortigianeInterno(O, W, D);   // trenta cortigiane diverse tra cui scegliere
 		if (NS > 0 && !Flags.Contains(TEXT("peccato_visto"))) { Flags.Add(TEXT("peccato_visto")); Msg(FString::Printf(TEXT("Alla Casa del Peccato ti riconoscono subito: %d succubi del piano 69 ti salutano dai divanetti."), Rep.FindRef(TEXT("succubi_bordello")))); } }
 	if (Kind == TEXT("piacere") && !Flags.Contains(TEXT("finale_fatto")) && Flags.Contains(TEXT("mira_morta")) && !Flags.Contains(TEXT("mira_trovata"))) { Flags.Add(TEXT("mira_trovata"));   // il karma negativo arriva fin qui
-		FTimerHandle Tm; GetWorldTimerManager().SetTimer(Tm, [this]() { Msg(TEXT("La padrona ti ferma sulla porta, senza trucco. «Sei il fratello? ...È di sopra. Stanotte. La cenere bianca, troppa. Abbiamo provato a svegliarla.» Non dice altro. Non serve.")); }, 1.2f, false);
+		FTimerHandle Tm; GetWorldTimerManager().SetTimer(Tm, [this]() { if (InteriorKind == TEXT("piacere")) Msg(GolaDubbioTenutaria(this)); }, 1.2f, false);
 		// LA FURIA: il cliente che era con lei è ancora qui. Lo cerchi. Poi non ti fermi più. Dopo, la Vigilanza ti dà la caccia.
 		FTimerHandle Tf; GetWorldTimerManager().SetTimer(Tf, [this, O]() {
 			AGolaCharacter* Pf = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)); if (!Pf || InteriorKind != TEXT("piacere")) return;
@@ -2099,7 +2101,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 			Flags.Add(TEXT("massacro_velluto")); CityChaos = FMath::Max(CityChaos, 1); AddOnore(-25.f, TEXT("il massacro della Casa del Peccato")); AddCrime(TEXT("omicidio plurimo"), 4, true, Pf->GetActorLocation()); World.Wanted = 4; CityViolenceT = 300.f;   // le guardie ti danno la caccia: quelle in strada ti attaccano a vista   // la città comincia a scivolare nel caos
 		}, 6.f, false); }
 	if (Kind == TEXT("casa_mia")) { Flags.Remove(TEXT("visita_casa_dovuta")); VisitaGiorno = (DeepestFloor / 5 + 1) * 5;   // visita fatta: la prossima al prossimo traguardo (ogni 5 piani)
-		if (FamilyPresent(TEXT("fam_sorella")) && !Flags.Contains(TEXT("mira_cucina_fatta")) && FamStage() == 0 && FamPath == 0) { FTimerHandle Tc; GetWorldTimerManager().SetTimer(Tc, [this]() { if (InteriorKind == TEXT("casa_mia") && FamilyPresent(TEXT("fam_sorella"))) CuocaInizia(); }, 1.5f, false); } }
+		if (!GolaDubbioVisita(this) && FamilyPresent(TEXT("fam_sorella")) && !Flags.Contains(TEXT("mira_cucina_fatta")) && FamStage() == 0 && FamPath == 0) { FTimerHandle Tc; GetWorldTimerManager().SetTimer(Tc, [this]() { if (InteriorKind == TEXT("casa_mia") && FamilyPresent(TEXT("fam_sorella"))) CuocaInizia(); }, 1.5f, false); } }
 	GolaIndiziPiano(this);
 	GolaMood(GetWorld(), -1);
 }
@@ -2197,7 +2199,7 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 	if (K.StartsWith(TEXT("fogne_esci:"))) { InteriorReturn = TombinoCitta(FCString::Atoi(*K.Mid(11)) - 1) + FVector(0, -180, 100); ExitInterior(); Msg(TEXT("Risali all'aria aperta. Puzzi di sale e di fogna.")); return; }
 	if (K == TEXT("fogne_quest")) { SewerQuestTalk(P); return; }
 	if (K.StartsWith(TEXT("fogne_cassa:"))) { if (Flags.Contains(K)) { Msg(TEXT("Vuota. L'hai già aperta.")); return; } Flags.Add(K); const int32 G = FMath::RandRange(15, 60); P->Monete += G; Msg(FString::Printf(TEXT("Nella cassa marcia: %d monete bagnate."), G)); return; }
-	if (K == TEXT("fogne_grata")) { if (Flags.Contains(TEXT("grata_fogne"))) { Msg(TEXT("Sotto la grata non c'è più niente.")); return; } Flags.Add(TEXT("grata_fogne")); P->Monete += 120; Msg(TEXT("Infili il braccio tra le sbarre: un anello d'oro incrostato di sale. Lo venderai bene. (+120 monete)")); return; }
+	if (K == TEXT("fogne_grata")) { if (GolaDubbioGrata(this)) return; if (Flags.Contains(TEXT("grata_fogne"))) { Msg(TEXT("Sotto la grata non c'è più niente.")); return; } Flags.Add(TEXT("grata_fogne")); P->Monete += 120; Msg(TEXT("Infili il braccio tra le sbarre: un anello d'oro incrostato di sale. Lo venderai bene. (+120 monete)")); return; }
 	if (K.StartsWith(TEXT("scud:"))) { ScuderiaAzione(K.Mid(5), P); return; }
 	if (K.StartsWith(TEXT("baba:"))) { BabaBuy(FCString::Atoi(*K.Mid(5)), P); return; }
 	if (K == TEXT("letto")) { World.Hour = 7.f; World.Day++; P->HP = P->MaxHP; SaveGame(TEXT("letto")); return; }
@@ -2553,6 +2555,12 @@ bool AGolaGameMode::CurrentObjective(AGolaCharacter* P, FString& Text, FVector& 
 		}
 		if (FinFase == 2)
 		{
+			if (FinPasso == 1)
+			{
+				Text = Flags.Contains(TEXT("fam_dubbio_papa")) ? TEXT("Raggiungi Eva al Tempio") : TEXT("Corri da Isaia a casa");
+				Where = FinIsaiaPos;
+				return true;
+			}
 			Text = Flags.Contains(TEXT("fin_alleanza")) ? TEXT("Spezza la difesa della Gilda") : TEXT("Difendi Soglia");
 			for (const auto& MzNemico : FinServi)
 				if (MzNemico.IsValid() && !MzNemico->bDead) { Where = MzNemico->GetActorLocation(); return true; }
@@ -2981,6 +2989,7 @@ bool AGolaGameMode::LoadGame() {
         Brains[MzIndice].KillsBlock = S->BossKills[MzIndice];
 	if (S->BossStato.Num() == 0) for (FBossBrain& B : Brains) B.Cristalli = 3;   // salvataggio vecchio: cristalli al loro posto
 	MediaMostri = S->MediaMostri > 1.f ? S->MediaMostri : 200.f; MediaN = 10;
+	GolaDubbioInizio(this);
 	GolaTracciaInizio(true);
 	return true;
 }

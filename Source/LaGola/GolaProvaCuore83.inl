@@ -28,6 +28,7 @@ struct FGolaProvaCuore83
 		if (Mappa && Rifiuto) { Errore = TEXT("Scelte mappa incompatibili"); return; }
 		for (auto It = GM->Flags.CreateIterator(); It; ++It)
 			if (It->StartsWith(TEXT("fin_")) || It->StartsWith(TEXT("esito_")) || It->StartsWith(TEXT("nerys_")) ||
+				*It == TEXT("fam_strage_a") || *It == TEXT("fam_strage_b") ||
 				*It == TEXT("finale_fatto") || *It == TEXT("zero_mira") || *It == TEXT("mira_morta") ||
 				*It == TEXT("mira_pugnalata") || *It == TEXT("ninna_nyx") || *It == TEXT("ninna_erebo")) It.RemoveCurrent();
 		GM->World.Onore = Bevi ? -25.f : 25.f;
@@ -94,7 +95,6 @@ struct FGolaProvaCuore83
 			if (GM->FinFase == 2 && GM->CurrentFloor == 0)
 			{
 				GM->FinServiTot = FMath::Min(GM->FinServiTot, 6);
-				GM->Flags.Add(TEXT("isaia_sacrificio"));
 				Avanti(3);
 			}
 			break;

@@ -153,7 +153,7 @@ class FasiRipresa(unittest.TestCase):
         qte = self.avanza(self.o.Stato(), *self.o.ORDINARIO, "villaggio_superato")
         self.assertEqual(qte.fase, "qte")
         self.assertIn('SaveGame(TEXT("uscita"))', self.hud)
-        fine_villaggio = self.tick.split("if (Restano <= 0)")[1].split("case 3:")[0]
+        fine_villaggio = self.tick.split("if (FinUccisi >= FinServiTot && !bMzAttendi)")[1].split("case 3:")[0]
         self.assertIn("FinFase = 3", fine_villaggio)
         self.assertTrue(("Flags.Add(" in fine_villaggio or "S->FinFase" in self.g)
                         and re.search(r"qte|gigante|FinFase\s*=\s*3", self.ripresa + self.entra, re.I),

@@ -6,6 +6,7 @@
 // =====================================================================================
 #include "GolaHUD.h"
 #include "GolaTraccia.h"
+#include "GolaDubbio.h"
 #include "GolaProf.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "ImageUtils.h"
@@ -502,6 +503,7 @@ void AGolaHUD::DrawCreator(float W, float H)
         Vista = INDEX_NONE;
         TrascinaFd.Empty();
         P->CloseCreator(true);
+        GolaDubbioInizio(GM);
         GM->SaveGame(TEXT("nuovo portatore"));
         if (!P->bCreatorFromMirror)
         {

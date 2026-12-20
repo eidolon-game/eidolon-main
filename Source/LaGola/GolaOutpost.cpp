@@ -3,6 +3,7 @@
 // un fabbro che ripara, la cucina, un baule, la bacheca, avventurieri con cui parlare, e due uscite: scendi al piano dopo o torna a Soglia.
 // Si raggiungono dalla porta d'uscita del piano del padrone, e dall'Argano (scegliendo il piano 21, 41, 61, 81) una volta scoperti.
 #include "GolaTraccia.h"
+#include "GolaDubbio.h"
 #include "GolaGameMode.h"
 #include "GolaCharacter.h"
 #include "Kismet/GameplayStatics.h"
@@ -116,6 +117,7 @@ void AGolaGameMode::EnterAvamposto(int32 N) {
 	}
 	TracciaDa = 0;
 	ShowArea(A.Nome, A.Sotto); Msg(A.Ciao); GolaSfx2D(this, TEXT("Porta"), 0.8f, 0.7f);
+	GolaDubbioPiano(this);
 	SaveGame(TEXT("avamposto"));
 }
 
