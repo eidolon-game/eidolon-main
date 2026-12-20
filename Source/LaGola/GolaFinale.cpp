@@ -4,8 +4,7 @@
 //  FASE 1 (piano 101): lo scontro con Abel. A un terzo della vita rivela la verità: la parte finale della Gola è un GIGANTE
 //    addormentato, e lui lo sta risvegliando per dominare il mondo. Ha infettato tutto il villaggio: sono suoi servi. Abel sale.
 //  IL VILLAGGIO: torni a Soglia e tutti, abitanti e NPC, ti attaccano. Devi sconfiggerli tutti.
-//    Col karma positivo: tuo padre Isaia si sacrifica per salvare tua madre Eva dalla folla. Provi a salvarlo, ma sono troppi
-//    e non fai in tempo. Eva si salva.
+//    Il superstite dipende dall'indagine. Tra i servi può tornare soltanto la prima vittima.
 //  FASE 2 (fuori): Abel tira fuori il gigante dalla Gola. Scontro a TASTI A TEMPO (quick time event): devi ucciderlo.
 //  FASE 3 (fuori, dentro il gigante): gli entri dentro, lo squarci da dentro, gli dai fuoco. Abel esce fuori: lo finisci, e muore.
 //  Poi, se Mira è stata pugnalata, muore tra le tue braccia ricordandoti la zuppa.
@@ -28,6 +27,7 @@ namespace {
 
 #include "GolaTraccia.h"
 #include "GolaNinna.h"
+#include "GolaFamigliaFinale.inl"
 
 bool GolaVarnCrea(AGolaGameMode* GM, const FVector& Base);
 bool GolaVarnPosa(AGolaGameMode* GM, const FVector& Base);
@@ -312,7 +312,7 @@ void AGolaGameMode::EnterFinale() {
         }
     }
 	if (APointLight* L = GetWorld()->SpawnActor<APointLight>(GOF + FVector(0, 0, 900), FRotator::ZeroRotator)) { L->PointLightComponent->SetIntensity(GolaEpilogo::Canto(this) ? 3400.f : 9000.f); L->PointLightComponent->SetAttenuationRadius(5000.f); L->PointLightComponent->SetLightColor(FLinearColor(1.f, 0.85f, 0.75f)); Add(L); }
-	bFinMira = World.Onore >= 0.f && !Flags.Contains(TEXT("mira_morta"));   // Mira è qui: Abel l'ha portata giù con sé
+	bFinMira = (FamPath == 2 || World.Onore >= 0.f) && !GolaFamigliaFinale::Strage(this) && !Flags.Contains(TEXT("mira_morta"));   // Mira è qui: Abel l'ha portata giù con sé
 	const bool bMzGiaFerita = Flags.Contains(TEXT("mira_pugnalata"));
 	if (bFinMira && !Flags.Contains(TEXT("fin_villaggio")))
 		GolaMiraFondo(this, GOF + FVector(180.f, 540.f, 0.f), bMzGiaFerita);
@@ -320,6 +320,7 @@ void AGolaGameMode::EnterFinale() {
 	ShowArea(TEXT("PIANO 101 — IL FONDO"), TEXT("sale bianco, una culla vuota, e tuo fratello"));
 	Msg(TEXT("In fondo alla Gola non c'è il Cuore del Patto. C'è una culla. E in piedi accanto alla culla, alto come un uomo, c'è Abel."));
 	if (bFinMira && !bMzGiaFerita) { Flags.Add(TEXT("mira_pugnalata")); Msg(TEXT("Mira è lì. Ti vede, prova a chiamarti. Abel le si avvicina senza fretta e la pugnala, una volta, sotto le costole. «Lei voleva la zuppa. Io volevo il mondo.»")); }
+	GolaFamigliaFinale::Fondo(this, GOF + FVector(-260., 500., 0.));
 	if (!FinaleAbel(GOF + FVector(0, 300, 160), false)) { Msg(TEXT("Impossibile iniziare il duello.")); EnterCity(); return; }
 	Flags.Add(TEXT("fin_iniziato"));
 	if (TracciaDa == 100) GolaTraccia(TEXT("uscita_giocata 100"));
@@ -388,7 +389,7 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 			Msg(TEXT("«Il villaggio è già mio. Li ho toccati uno a uno, negli angoli che nessuno spazza. Vai a casa, fratello. Ti stanno aspettando.»")); }
 		if (FinPasso == 1 && FinT > 6.f) {   // Abel sale nel buio; tu torni a Soglia, e Soglia è sua
 			if (A) A->Destroy(); FinAbel = nullptr; ActiveBoss = nullptr; BossBarName.Empty();
-			ExitInterior(); EnterCity(); FinFase = 2; FinT = 0.f; FinPasso = 0; FinUccisi = 0; FinServi.Empty();
+			ExitInterior(); EnterCity(); FinFase = 2; FinT = 0.f; FinPasso = 0; FinUccisi = 0; FinServi.Empty(); FinOndaT = .50f;
 			FinServiTot = 0; for (const FGolaCrowdAgent& Ag : Crowd) if (!Ag.bDead) FinServiTot++;
 			for (FGolaCrowdAgent& Ag : Crowd) { Ag.bInside = true; if (CrowdPool.IsValidIndex(Ag.Body)) { if (AActor* X = CrowdPool[Ag.Body].A.Get()) X->SetActorHiddenInGame(true); CrowdPool[Ag.Body].Agent = -1; } Ag.Body = -1; }   // nessuno vive più la sua vita
 			const bool bMzAlleato = Flags.Contains(TEXT("fin_alleanza"));
@@ -406,32 +407,60 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 	case 2: {   // IL VILLAGGIO: arrivano a ondate, fino all'ultimo
 		int32 Vivi = 0; for (int32 i = FinServi.Num() - 1; i >= 0; i--) { AGolaFoe* F = FinServi[i].Get(); if (!F || F->bDead) { FinServi.RemoveAt(i); if (F && F->bDead) FinUccisi++; continue; } Vivi++; }
 		const int32 Restano = FMath::Max(0, FinServiTot - FinUccisi);
-		FinOndaT -= Dt;
-		if (FinOndaT <= 0.f && Vivi < 14 && Restano - Vivi > 0) { FinOndaT = 1.5f;
-			const int32 N = FMath::Min(4, Restano - Vivi);
-			for (int32 k = 0; k < N; k++) { const FVector At = P->GetActorLocation() + FRotator(0, FMath::FRandRange(0.f, 360.f), 0).Vector() * FMath::FRandRange(1300.f, 2000.f) + FVector(0, 0, 120);
-				FGolaMobDef G; G.Name = Flags.Contains(TEXT("fin_alleanza")) ? TEXT("Avventuriero di spada") : TEXT("Servo di Abel"); G.Fam = EGolaFam::Errante; G.HP = 70; G.Speed = 360; G.Scale = 1.f; G.Tint = FLinearColor(0.2f, 0.2f, 0.22f); G.XP = 4;
+		auto MzOndata = [&](int32 N, bool bCasa) -> int32
+		{
+			if (N <= 0 || Vivi >= 14) return 0;
+			TArray<FTransform> Uscite;
+			GolaVarchiServi(this, P, N, bCasa, Uscite);
+			int32 Creati = 0;
+			for (const FTransform& Uscita : Uscite)
+			{
+				if (Creati >= N || Vivi >= 14) break;
+				AGolaFoe* F = GetWorld()->SpawnActorDeferred<AGolaFoe>(AGolaFoe::StaticClass(), Uscita, nullptr, nullptr,
+					ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding);
+				if (!F) continue;
+				FGolaMobDef G;
+				G.Name = Flags.Contains(TEXT("fin_alleanza")) ? TEXT("Avventuriero di spada") : TEXT("Servo di Abel");
+				const auto MzRialzato = GolaFamigliaFinale::Rialzato(this);
+				if (MzRialzato == GolaFamigliaFinale::EGenitore::Eva) G.Name = TEXT("Eva, serva di Abel");
+				if (MzRialzato == GolaFamigliaFinale::EGenitore::Isaia) G.Name = TEXT("Isaia, servo di Abel");
+				G.Fam = EGolaFam::Errante; G.HP = 70; G.Speed = 360; G.Scale = 1.f;
+				G.Tint = FLinearColor(0.2f, 0.2f, 0.22f); G.XP = 4;
 				G.Attacks = { FinAtk(EGolaAtk::Normale, 9, 0.45f, 130, 1.f) };
-				AGolaFoe* F = GetWorld()->SpawnActorDeferred<AGolaFoe>(AGolaFoe::StaticClass(), FTransform(At), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn); if (!F) continue;
-				F->Init(G, 101, false); F->bHostile = true; F->Aware = EGolaAware::Allerta; F->FinishSpawning(FTransform(At)); FloorActors.Add(F); FinServi.Add(F); } }
-		// col karma positivo: Isaia si sacrifica per Eva. Provi a salvarlo, ma sono troppi
-		if (!Flags.Contains(TEXT("fin_alleanza")) && World.Onore >= 0.f && !Flags.Contains(TEXT("isaia_sacrificio")) && FinUccisi >= FinServiTot / 3) {
-			if (FinPasso == 0) { FinPasso = 1; FinT = 0.f; FinIsaiaPos = CityPlace(TEXT("casa_mia"));
-				Msg(TEXT("Un urlo dalla casa: è Eva. La folla le è addosso. Isaia le si para davanti con un attizzatoio: «Corri, Eva! CORRI!» Raggiungili!"));
-				for (int32 k = 0; k < 10; k++) { const FVector At = FinIsaiaPos + FRotator(0, k * 36.f, 0).Vector() * 500.f + FVector(0, 0, 120);   // troppa gente tra te e loro
-					FGolaMobDef G; G.Name = Flags.Contains(TEXT("fin_alleanza")) ? TEXT("Avventuriero di spada") : TEXT("Servo di Abel"); G.Fam = EGolaFam::Errante; G.HP = 70; G.Speed = 360; G.Scale = 1.f; G.Tint = FLinearColor(0.2f, 0.2f, 0.22f); G.XP = 4; G.Attacks = { FinAtk(EGolaAtk::Normale, 9, 0.45f, 130, 1.f) };
-					AGolaFoe* F = GetWorld()->SpawnActorDeferred<AGolaFoe>(AGolaFoe::StaticClass(), FTransform(At), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn); if (!F) continue;
-					F->Init(G, 101, false); F->bHostile = true; F->Aware = EGolaAware::Allerta; F->FinishSpawning(FTransform(At)); FloorActors.Add(F); FinServi.Add(F); FinServiTot++; } }
-			if (FinPasso == 1 && (FinT > 14.f || FVector::Dist2D(P->GetActorLocation(), FinIsaiaPos) < 500.f)) {   // non fai in tempo: quando arrivi, è già finita
-				FinPasso = 2; Flags.Add(TEXT("isaia_sacrificio")); Flags.Add(TEXT("eva_salva")); Flags.Add(TEXT("fam_morto_papa"));
-				Msg(TEXT("Arrivi tardi. Erano troppi. Isaia è a terra sulla soglia di casa, l'attizzatoio ancora in mano. Ha tenuto la porta il tempo che serviva: Eva è scappata dal retro, verso la chiesa."));
-				Msg(TEXT("Sul suo viso non c'è paura. C'è una specie di sollievo. Come uno che finalmente ha fatto la cosa giusta.")); } }
-		// col karma negativo nessuno si para davanti a nessuno: anche loro sono di Abel
-		if (!Flags.Contains(TEXT("fin_alleanza")) && World.Onore < 0.f && !Flags.Contains(TEXT("fam_servi")) && FinUccisi >= FinServiTot / 3) { Flags.Add(TEXT("fam_servi")); Flags.Add(TEXT("fam_morto_papa"));
-			Msg(TEXT("Tra la folla riconosci due facce. Isaia ed Eva camminano tenendosi per mano, gli occhi bianchi di sale. Non ti chiamano. Ti vengono incontro come tutti gli altri."));
-			Msg(TEXT("Non c'è niente da salvare. Li abbatti come gli altri, e la folla si richiude sopra di loro.")); }
-		if (!Flags.Contains(TEXT("fin_alleanza")) && FinUccisi % 25 == 0 && FinUccisi > 0 && FinUccisi != FinUltimoAvviso) { FinUltimoAvviso = FinUccisi; Msg(FString::Printf(TEXT("Servi di Abel rimasti: %d"), Restano)); }
-		if (Restano <= 0) {   // il villaggio è caduto: dalla Gola sale il gigante
+				F->Init(G, 101, false);
+				F->bHostile = true;
+				F->Aware = EGolaAware::Allerta;
+				F->Indole = 0;
+				F->bRinforziFatti = true;
+				F->LastKnown = P->GetActorLocation();
+				F->Suspicion = 1.f;
+				F->FinishSpawning(Uscita);
+				if (!IsValid(F) || F->IsActorBeingDestroyed()) continue;
+				GolaRiscontroServo(F, Uscita, bCasa);
+				if (MzRialzato != GolaFamigliaFinale::EGenitore::Assente)
+				{
+					Flags.Add(TEXT("fam_servi"));
+					UE_LOG(LogTemp, Display, TEXT("[GENITORE] tra i servi id=%s nome=%s"), *F->GetName(), *G.Name);
+				}
+				FloorActors.Add(F);
+				FinServi.Add(F);
+				if (bCasa) ++FinServiTot;
+				++Vivi;
+				++Creati;
+			}
+			return Creati;
+		};
+		FinOndaT -= Dt;
+		if (FinOndaT <= 0.f && Vivi < 14 && Restano > Vivi)
+		{
+			const int32 N = FMath::Min3(4, Restano - Vivi, 14 - Vivi);
+			FinOndaT = MzOndata(N, false) > 0 ? 1.5f : .35f;
+		}
+		bool bMzCasa = false;
+		const bool bMzAttendi = GolaFamigliaFinale::Casa(this, P, Restano, bMzCasa);
+		if (bMzCasa) MzOndata(10, true);
+		if (!Flags.Contains(TEXT("fin_alleanza")) && FinUccisi % 25 == 0 && FinUccisi > 0 && FinUccisi != FinUltimoAvviso) { FinUltimoAvviso = FinUccisi; Msg(FString::Printf(TEXT("Servi di Abel rimasti: %d"), FinServiTot - FinUccisi)); }
+		if (FinUccisi >= FinServiTot && !bMzAttendi) {   // il villaggio è caduto: dalla Gola sale il gigante
 			GolaTraccia(TEXT("soglia_servi_superata"));
 			FinFase = 3; FinT = 0.f; FinPasso = 0; QteOk = 0; QteKind = -1;
 			Flags.Add(TEXT("fin_qte"));
@@ -628,6 +657,7 @@ void AGolaGameMode::FinaleFine(AGolaCharacter* P)
 		if (!bMzCanto) GolaMiraFondo(this, GOG + FVector(340, 620, 0), true);
 		GolaMiraSaluto(this, P);
 	}
+	GolaFamigliaFinale::Addio(this, (bMzCanto ? GOF : GOG) + FVector(-260., 500., 0.), bMzCanto);
 	FinFase = 5;
 	FinPasso = 3;
 	Flags.Add(TEXT("finale_fatto"));
@@ -683,7 +713,10 @@ void AGolaGameMode::FinaleFine(AGolaCharacter* P)
 			: bMzSaluto
 			? TEXT("Abel si sbriciola. Mira sorride e chiude gli occhi fra le tue braccia.")
 			: TEXT("Abel si sbriciola nel sale. Il Tempio è freddo. A casa il posto di Mira resta vuoto.");
-		if (Flags.Contains(TEXT("eva_salva"))) Msg(TEXT("Sui gradini del Tempio Eva ti aspetta ancora."));
+		if (!bMzCenere && Flags.Contains(TEXT("eva_salva")) && GolaFamigliaFinale::Vivo(this) == GolaFamigliaFinale::EGenitore::Eva)
+			MzVoce += TEXT(" Con Eva prepari la zuppa. È perfetta. Lei assaggia e piange. «Manca qualcosa.»");
+		else if (!bMzCenere && Flags.Contains(TEXT("isaia_sacrificio")))
+			MzVoce += TEXT(" Prepari la zuppa da solo. Metti in tavola due scodelle in più. Manca qualcosa.");
 	}
 	UE_LOG(LogTemp, Display, TEXT("[EPILOGO] concluso sonno=%d"), bMzCanto ? 1 : 0);
 	ShowArea(MzTitolo, TEXT("FINE"));
@@ -702,6 +735,17 @@ void AGolaGameMode::FinaleFine(AGolaCharacter* P)
 		CurDlg.Nodes.Insert(Saluto, 0);
 		UE_LOG(LogTemp, Display, TEXT("[MIRA_FONDO] promessa ricetta=%d"),
 			Flags.Contains(TEXT("mira_ricetta_perfetta")) ? 1 : 0);
+	}
+	if (Flags.Contains(TEXT("fin_addio_genitore")))
+	{
+		FGolaNode Addio;
+		Addio.Speaker = Flags.Contains(TEXT("fam_dubbio_papa")) ? TEXT("Isaia") : TEXT("Eva");
+		Addio.Line = TEXT("Tu… te lo ricordavi? Quando è nato?");
+		FGolaChoice Silenzio;
+		Silenzio.Text = TEXT("La voce si spegne prima che tu possa rispondere.");
+		Silenzio.Next = 1;
+		Addio.Choices.Add(Silenzio);
+		CurDlg.Nodes.Insert(Addio, 0);
 	}
 	SaveGame(TEXT("finale_fatto"));
 	GolaTraccia(TEXT("fine finale_fatto"));

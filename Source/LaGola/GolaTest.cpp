@@ -1,5 +1,6 @@
 #include "ContentStreaming.h"
 #include "GolaTraccia.h"
+#include "GolaDubbio.h"
 #include "GolaNinna.h"
 #include "GolaAudio.h"
 #include "Engine/SkeletalMesh.h"
@@ -1316,18 +1317,49 @@ void AGolaCharacter::TestTick(float Dt) {
 			const int32 M0 = Monete; GM->SewerQuestTalk(this); const bool bStart = GM->SewerQuest == 1; GM->SewerRats = GM->SewerRatsNeed - 1; GM->SewerFoeDied(One); const bool bDone = GM->SewerQuest == 2; GM->SewerQuestTalk(this); const bool bPaid = Monete == M0 + 80 && GM->SewerQuest == 3;
 			const bool bIn = GM->InteriorKind == TEXT("fogne"); GM->ExitInterior(); Monete = M0; GM->SewerQuest = 0; GM->SewerRats = 0;
 			Res(TEXT("Fogne e caccia ai ratti del sale"), bIn && Rats >= 10 && King == 1 && bStart && bDone && bPaid, FString::Printf(TEXT("ratti %d, re %d, missione %d/%d/%d"), Rats, King, bStart, bDone, bPaid)); Next(); } break;
-	// --- famiglia: karma negativo -> la casa marcisce fino al fatto; karma positivo -> Abel e Mira spariscono ---
-	case 67: if (Once(0, 0.f) && GM) { const float On0 = GM->World.Onore; const int32 Df0 = GM->DeepestFloor; const TSet<FString> F0 = GM->Flags; const int32 D0 = GM->World.Day;
-			{ GM->FamDegrado = 0; GM->FamPath = 0; GM->FamPositive = 0; GM->Flags.Remove(TEXT("abel_visto")); GM->Flags.Remove(TEXT("fam_fatto")); GM->DeepestFloor = 0; const bool bMzVuota = GM->FamilyLine(TEXT("fam_neonato")).Contains(TEXT("vuota")); GM->DeepestFloor = 1; const bool bMzAbel = GM->FamilyLine(TEXT("fam_neonato")).Contains(TEXT("Abel")) && GM->FamilyLine(TEXT("fam_mamma")).Contains(TEXT("fratello"));   /* (1 dic) il fratello che stamattina non c era */
-			  Res(TEXT("Abel compare dopo la prima discesa"), bMzVuota && bMzAbel, FString::Printf(TEXT("culla vuota prima %d, Abel dopo %d"), (int32)bMzVuota, (int32)bMzAbel)); GM->Flags.Remove(TEXT("abel_visto")); GM->DeepestFloor = Df0; }
-			GM->FamDegrado = 0; GM->FamPath = 0; GM->FamPositive = 0; GM->World.Onore = -30.f;
-			for (int32 d = 0; d < 13; d++) { GM->DaysAwayToday = true; GM->FamilyDay(); }
-			const bool bFatto = GM->Flags.Contains(TEXT("fam_fatto")) && GM->Flags.Contains(TEXT("mira_strada")) && GM->FamStage() == 4;
-			const bool bSangue = GM->FamilyLine(TEXT("fam_mamma")).Contains(TEXT("sangue")) || GM->FamilyLine(TEXT("fam_papa")).Contains(TEXT("sangue"));
-			GM->Flags = F0; GM->FamDegrado = 0; GM->FamPath = 0; GM->World.Onore = 30.f; GM->DeepestFloor = 30;
-			GM->FamilyDay(); const bool bPio = GM->FamPath == 2 && GM->FamPositive == 1; GM->DeepestFloor += 3; GM->FamilyDay(); const bool bMira = GM->FamPositive == 2 && !GM->FamilyPresent(TEXT("fam_sorella"));
-			GM->World.Onore = On0; GM->DeepestFloor = Df0; GM->World.Day = D0; GM->FamDegrado = 0; GM->FamPath = 0; GM->FamPositive = 0;
-			Res(TEXT("Famiglia: degrado e scomparse"), bFatto && bSangue && bPio && bMira, FString::Printf(TEXT("fatto %d, sangue %d, Abel %d, Mira %d"), bFatto, bSangue, bPio, bMira)); Next(); } break;
+	// La visita varia con il genitore. Il solo tempo lontano non anticipa la notte.
+	case 67: if (Once(0, 0.f) && GM)
+		{
+			const auto MzFlags = GM->Flags;
+			const float MzOnore = GM->World.Onore, MzDegrado = GM->FamDegrado;
+			const int32 MzPrima = GM->DeepestFloor, MzVia = GM->FamPath, MzStadio = GM->FamPositive;
+			const bool MzFuori = GM->DaysAwayToday;
+			GM->Flags.Empty();
+			GM->FamDegrado = 0.f;
+			GM->FamPath = GM->FamPositive = GM->DeepestFloor = 0;
+			const bool MzVuota = GM->FamilyLine(TEXT("fam_neonato")).Contains(TEXT("vuota"));
+			GM->DeepestFloor = 1;
+			const bool MzAbel = GM->FamilyLine(TEXT("fam_neonato")).Contains(TEXT("Abel")) &&
+				GM->FamilyLine(TEXT("fam_mamma")).Contains(TEXT("fratello"));
+			Res(TEXT("Abel compare dopo la prima discesa"), MzVuota && MzAbel, FString::Printf(TEXT("prima %d dopo %d"), int32(MzVuota), int32(MzAbel)));
+			GM->DeepestFloor = 49;
+			GM->World.Onore = -30.f;
+			for (int32 MzD = 0; MzD < 13; ++MzD) { GM->DaysAwayToday = true; GM->FamilyDay(); }
+			const bool MzNienteStrage = GM->FamDegrado > 0.f && !GM->Flags.Contains(TEXT("fam_fatto")) &&
+				!GM->Flags.Contains(TEXT("mira_morta")) && !GM->Flags.Contains(TEXT("fam_indagine"));
+			GM->FamDegrado = 0.f;
+			GM->FamPath = 0;
+			GM->World.Onore = 30.f;
+			GM->FamilyDay();
+			const bool MzResta = GM->FamPath == 0 && GM->FamilyPresent(TEXT("fam_sorella"));
+			GM->Flags.Add(TEXT("fam_morta_mamma"));
+			GM->Flags.Add(TEXT("fam_sparito_papa"));
+			GM->Flags.Add(TEXT("fam_fatto"));
+			GolaDubbioInizio(GM);
+			GolaDubbioInizio(GM);
+			const bool MzRecupero = GM->Flags.Contains(TEXT("fam_dubbio_papa")) && !GM->Flags.Contains(TEXT("fam_dubbio_mamma")) &&
+				GM->Flags.Contains(TEXT("fam_morto_mamma")) && !GM->FamilyPresent(TEXT("fam_papa"));
+			GM->Flags = MzFlags;
+			GM->DeepestFloor = MzPrima;
+			GM->World.Onore = MzOnore;
+			GM->FamDegrado = MzDegrado;
+			GM->FamPath = MzVia;
+			GM->FamPositive = MzStadio;
+			GM->DaysAwayToday = MzFuori;
+			Res(TEXT("Famiglia prima di Hafgufa e ripresa"), MzNienteStrage && MzResta && MzRecupero,
+				FString::Printf(TEXT("nessuna strage %d Mira %d ripresa %d"), int32(MzNienteStrage), int32(MzResta), int32(MzRecupero)));
+			Next();
+		} break;
 	// --- Mira: il minigioco della zuppa porta alla promessa; poi ti chiede sempre e tu sei sempre impegnato ---
 	case 68: if (Once(0, 0.f) && GM) { const TSet<FString> F0 = GM->Flags; GM->Flags.Remove(TEXT("mira_cucina_fatta")); GM->Flags.Remove(TEXT("promessa_mira_ricetta")); GM->FamPath = 0; GM->FamDegrado = 0; GM->MiraChieste = 0;
 			GM->MiraOpen(); const bool bMini = GM->MenuKind == 7; GM->CuocaPunti = 20; GM->CuocaFine(); const bool bPromChoice = GM->InDialogue() && GM->CurDlg.Nodes[GM->DlgNode].Choices.Num() == 2;

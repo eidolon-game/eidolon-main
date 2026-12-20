@@ -7,39 +7,43 @@
 #include "GolaGameMode.h"
 #include "GolaCharacter.h"
 #include "Kismet/GameplayStatics.h"
+#include "GolaDubbio.h"
+#include "GolaDubbio.inl"
 
 int32 AGolaGameMode::FamStage() const {
-	if (FamPath == 2) return FamPositive;   // 1 Abel sparito, 2 anche Mira sparita
-	return FamDegrado >= 80.f ? 4 : FamDegrado >= 60.f ? 3 : FamDegrado >= 40.f ? 2 : FamDegrado >= 20.f ? 1 : 0;
+	if (FamPath == 2) return FamPositive;
+	if (Flags.Contains(TEXT("fam_fatto"))) return 4;
+	return FamDegrado >= 60.f ? 3 : FamDegrado >= 40.f ? 2 : FamDegrado >= 20.f ? 1 : 0;
 }
 
-// un passo avanti nella Gola (un piano nuovo raggiunto): mentre scendi la casa resta a se stessa. Non conta i giorni.
+// EnterFloor chiama FamilyDay prima di aggiornare DeepestFloor. Qui cambia solo il clima in casa.
+// Le conseguenze irreversibili dipendono dal traguardo effettivo, in GolaDubbioPiano.
 void AGolaGameMode::FamilyDay() {
-	if (Flags.Contains(TEXT("fam_niente")) || Flags.Contains(TEXT("finale_fatto")) || Flags.Contains(TEXT("zero_mira"))) return;
-	const bool bAway = true; DaysAwayToday = false;
-	const float On = World.Onore;
-	if (FamPath != 2) {
-		float D = bAway ? (On < -20.f ? 7.f : On < -5.f ? 4.f : On < 5.f ? 1.f : 0.f) : (On > 5.f ? -3.f : 0.f);
-		{ const float Lg = (FamLegame.FindRef(TEXT("mamma")) + FamLegame.FindRef(TEXT("papa")) + MiraLegame) / 3.f; if (D > 0.f) D *= FMath::Clamp(1.f - Lg / 150.f, 0.35f, 1.2f); }   // il legame frena il degrado (non lo ferma)
-		FamDegrado = FMath::Clamp(FamDegrado + D, 0.f, 100.f);
-		if (FamDegrado >= 20.f) FamPath = 1;
-		// il fatto: una volta sola
-		if (FamDegrado >= 80.f && !Flags.Contains(TEXT("fam_fatto"))) { Flags.Add(TEXT("fam_fatto")); const bool bMammaMorta = FMath::RandBool();
-			Flags.Add(bMammaMorta ? TEXT("fam_morta_mamma") : TEXT("fam_morto_papa")); Flags.Add(bMammaMorta ? TEXT("fam_sparito_papa") : TEXT("fam_sparita_mamma")); }
-		// Mira: cenere bianca, poi la strada
-		if (FamDegrado >= 50.f) Flags.Add(TEXT("mira_cenere")); if (FamDegrado >= 75.f) Flags.Add(TEXT("mira_strada"));
-		if (FamDegrado >= 95.f && !Flags.Contains(TEXT("mira_morta"))) Flags.Add(TEXT("mira_morta"));   // karma negativo: Mira muore di overdose di cenere bianca, alla Casa del Velluto
-	}
-	// strada del karma positivo: chi scende in fondo con il cuore pulito perde i fratelli più piccoli
-	if (FamPath != 1 && On >= 20.f && DeepestFloor >= 30) {
-		if (FamPositive == 0) { FamPath = 2; FamPositive = 1; FamPosDay = DeepestFloor; }
-		else if (FamPositive == 1 && DeepestFloor >= FamPosDay + 3) FamPositive = 2;   // tre piani dopo, sparisce anche Mira
-	}
+	if (!GolaDubbio::Attiva(this)) return;
+	DaysAwayToday = false;
+	if (Flags.Contains(TEXT("fam_indagine")) || FamPath == 2 || World.Onore >= 0.f) return;
+	const float Passo = World.Onore < -20.f ? 7.f : World.Onore < -5.f ? 4.f : 1.f;
+	const float Legame = (FamLegame.FindRef(TEXT("mamma")) + FamLegame.FindRef(TEXT("papa")) + MiraLegame) / 3.f;
+	FamDegrado = FMath::Clamp(FamDegrado + Passo * FMath::Clamp(1.f - Legame / 150.f, 0.35f, 1.2f), 0.f, 100.f);
+	if (FamDegrado >= 20.f) FamPath = 1;
 }
 
 FString AGolaGameMode::FamilyLine(const FString& Who) const {
 	if (Who == TEXT("fam_neonato") && Flags.Contains(TEXT("finale_fatto")))
 		return TEXT("La culla è vuota. Sul legno è rimasto un segno di gesso.");
+	if (Who == TEXT("fam_mamma") && (Flags.Contains(TEXT("fam_morto_mamma")) || Flags.Contains(TEXT("fam_morta_mamma"))))
+		return TEXT("Eva è a terra. Non respira. Il sangue arriva fino alla culla.");
+	if (Who == TEXT("fam_papa") && Flags.Contains(TEXT("fam_morto_papa")))
+		return TEXT("Isaia è a terra, contro il tavolo. Non si muove. Il sangue è già scuro.");
+	if (Who == TEXT("fam_neonato") && Flags.Contains(TEXT("fam_indagine")))
+		return TEXT("La culla è vuota. La coperta è ancora tiepida, e sa di sale.");
+	if (Who == TEXT("fam_sorella") && Flags.Contains(TEXT("mira_morta")))
+		return TEXT("Il letto di Mira è fatto. Nessuno ci dorme più.");
+	if (DeepestFloor >= 1 && !Flags.Contains(TEXT("fam_indagine")) && !Flags.Contains(TEXT("fam_visita_due"))
+		&& !Flags.Contains(TEXT("fam_conf_latte")) && !Flags.Contains(TEXT("finale_fatto"))
+		&& ((Who == TEXT("fam_papa") && Flags.Contains(TEXT("fam_dubbio_papa")))
+			|| (Who == TEXT("fam_mamma") && Flags.Contains(TEXT("fam_dubbio_mamma")))))
+		return TEXT("Ti guarda a lungo mentre tieni in braccio tuo fratello Abel. «Ti somiglia, vero?»");
 	const int32 St = FamStage(); const bool bNight = World.Hour > 21.f || World.Hour < 6.f;
 	/* (30 nov, spunto di Brendon) IL FRATELLO CHE STAMATTINA NON C'ERA: prima della prima discesa la culla e vuota da anni;
 	   al primo ritorno dalla Gola dentro c'e Abel e in casa tutti lo trattano come se ci fosse sempre stato. Tu non lo ricordi. */
@@ -51,28 +55,25 @@ FString AGolaGameMode::FamilyLine(const FString& Who) const {
 		if (Who == TEXT("fam_sorella")) return TEXT("Mira: «Ma che ti prende? Abel c'è sempre stato. La Gola ti ha già fritto il cervello?»"); }
 	if (FamPath == 2) {
 		if (Who == TEXT("fam_neonato")) return TEXT("La culla è vuota. La coperta è ancora tiepida, e sa di sale.");
-		if (Who == TEXT("fam_sorella")) return TEXT("Mira non c'è.");
+		if (Who == TEXT("fam_sorella")) return St >= 2 ? TEXT("Mira è partita con il suo arco.")
+			: TEXT("Mira stringe l’arco. «Non dovevi cercarlo da solo. Abel è anche mio fratello.»");
 		if (Who == TEXT("fam_mamma")) return St >= 2 ? TEXT("Mamma: «Prima Abel, ora Mira. Dimmi che la trovi. Dimmelo e basta, anche se non è vero.»") : TEXT("Mamma: «Abel... era nella culla. Ho chiuso gli occhi un momento. Un momento solo.»");
 		return St >= 2 ? TEXT("Papà: «Ho girato tutta la città. Nessuno ha visto Mira. Nessuno. Come se non fosse mai esistita.»") : TEXT("Papà: «La porta era chiusa da dentro. Chi entra in una casa senza aprire la porta?»");
 	}
-	const bool bMortaM = Flags.Contains(TEXT("fam_morta_mamma")), bMortoP = Flags.Contains(TEXT("fam_morto_papa"));
 	if (Who == TEXT("fam_mamma")) {
-		if (bMortaM) return TEXT("Mamma è a terra. Non respira. C'è sangue sul pavimento, fino alla porta.");
 		if (Flags.Contains(TEXT("fam_sparita_mamma"))) return TEXT("Mamma non c'è. Il suo scialle è rimasto sulla sedia.");
 		switch (St) { case 0: return bNight ? TEXT("Mamma: «Sei tornato. Ti ho lasciato la zuppa sul fuoco.»") : TEXT("Mamma: «Mangia qualcosa prima di andare. E non scendere da solo.»");
 			case 1: return TEXT("Mamma: «Non c'è più niente in dispensa. Tuo padre dice che ci pensa lui. Lo dice da una settimana.»");
 			case 2: return TEXT("Mamma: «Non guardarmi così. Abbiamo litigato, succede. Tu non ci sei mai, cosa ne sai.»");
 			default: return TEXT("Mamma tiene la manica abbassata sul polso. «Sono caduta. Sono caduta, va bene?»"); } }
 	if (Who == TEXT("fam_papa")) {
-		if (bMortoP) return TEXT("Papà è a terra, contro il tavolo. Non si muove. Il sangue è già scuro.");
 		if (Flags.Contains(TEXT("fam_sparito_papa"))) return TEXT("Papà non c'è. La sua giacca manca dal chiodo.");
 		switch (St) { case 0: return TEXT("Papà: «La lama tienila affilata e la testa fredda. La Gola punisce chi ha fretta.»");
 			case 1: return TEXT("Papà ha l'alito che sa di grappa. «Il lavoro? Il lavoro è finito. Come tutto, qui.»");
 			case 2: return TEXT("Papà: «Tua madre mi guarda come se fossi un estraneo. Forse lo sono.»");
 			default: return TEXT("Papà non ti guarda. Ha le nocche spaccate. «Fuori da casa mia, se sei venuto a fare la predica.»"); } }
 	if (Who == TEXT("fam_sorella")) {
-		if (Flags.Contains(TEXT("mira_morta"))) return TEXT("Il letto di Mira è fatto. Nessuno ci dorme più. Sul cuscino, un po' di polvere bianca che nessuno ha avuto il coraggio di spazzare via.");
-		if (Flags.Contains(TEXT("mira_strada"))) return TEXT("Mira non dorme più qui. Una vicina dice di averla vista nei bassifondi, di notte, davanti alla Casa del Velluto.");
+		if (Flags.Contains(TEXT("mira_strada"))) return TEXT("Mira non dorme più qui. Una vicina dice di averla vista nei bassifondi, di notte, davanti alla Casa del Peccato.");
 		if (Flags.Contains(TEXT("mira_cenere"))) return TEXT("Mira ha le pupille enormi e le dita sporche di polvere bianca. «Sto bene. Sto benissimo. Hai qualche moneta?»");
 		return St >= 1 ? TEXT("Mira: «Qui non si respira. Esco. Non aspettarmi.»") : TEXT("Mira: «Quando mi porti con te? So tirare con l'arco meglio di te, e lo sai.»");
 	}
@@ -83,10 +84,9 @@ FString AGolaGameMode::FamilyLine(const FString& Who) const {
 bool AGolaGameMode::FamilyPresent(const FString& Who) const {
 	if (Who == TEXT("fam_sorella") && (Flags.Contains(TEXT("mira_morta")) ||
 		Flags.Contains(TEXT("mira_pugnalata")) || Flags.Contains(TEXT("zero_mira")))) return false;
-	if (FamPath == 2) { if (Who == TEXT("fam_neonato")) return true; /* la culla resta: è vuota */ if (Who == TEXT("fam_sorella")) return FamPositive < 2; return true; }
-	if (Who == TEXT("fam_sorella")) return !Flags.Contains(TEXT("mira_strada"));
-	if (Who == TEXT("fam_mamma")) return !Flags.Contains(TEXT("fam_sparita_mamma"));
-	if (Who == TEXT("fam_papa")) return !Flags.Contains(TEXT("fam_sparito_papa"));
+	if (Who == TEXT("fam_mamma") && Flags.Contains(TEXT("fam_sparita_mamma"))) return false;
+	if (Who == TEXT("fam_papa") && Flags.Contains(TEXT("fam_sparito_papa"))) return false;
+	if (Who == TEXT("fam_sorella")) return FamPath == 2 ? FamPositive < 2 : !Flags.Contains(TEXT("mira_strada"));
 	return true;
 }
 
@@ -172,9 +172,11 @@ void AGolaGameMode::MiraChoose(const FString& F) {
 //  e il legame frena il degrado della casa. Col karma negativo le stesse opzioni rispondono sempre peggio.
 // ============================================================================
 void AGolaGameMode::FamTalk(const FString& Who) {
-	if (!FamilyPresent(Who) || (Who == TEXT("fam_mamma") && Flags.Contains(TEXT("fam_morta_mamma"))) || (Who == TEXT("fam_papa") && Flags.Contains(TEXT("fam_morto_papa")))) { Msg(FamilyLine(Who)); return; }
+	if (Flags.Contains(TEXT("fam_indagine")) || !FamilyPresent(Who)) { Msg(FamilyLine(Who)); return; }
 	const FString Nm = Who == TEXT("fam_mamma") ? TEXT("Mamma") : TEXT("Papà"); const FString K = Who.Mid(4);
 	TArray<FGolaChoice> C;
+	if (GolaDubbio::PuoIndagare(this) && Who == (GolaDubbio::Papa(this) ? TEXT("fam_papa") : TEXT("fam_mamma")))
+		C.Add(Ch(TEXT("Parliamo di Abel."), TEXT("famd_dub_apri")));
 	C.Add(Ch(TEXT("Come state?"), TEXT("famd_") + K + TEXT("_come")));
 	C.Add(Ch(TEXT("Ti racconto della Gola"), TEXT("famd_") + K + TEXT("_racconta")));
 	C.Add(Ch(TEXT("Ti do una mano in casa (passa un'ora)"), TEXT("famd_") + K + TEXT("_aiuta")));
@@ -183,6 +185,7 @@ void AGolaGameMode::FamTalk(const FString& Who) {
 	FGolaNode N; N.Speaker = Nm; N.Line = FamilyLine(Who); N.Choices = C; CurDlg = FGolaDialogue(); CurDlg.Id = TEXT("famiglia"); CurDlg.Nodes.Add(N); DlgNode = 0;
 }
 void AGolaGameMode::FamChoose(const FString& F) {
+	if (F.StartsWith(TEXT("famd_dub_"))) { GolaDubbio::Scelta(this, F); return; }
 	AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)); FString K, Act; F.Mid(5).Split(TEXT("_"), &K, &Act);
 	const bool bM = K == TEXT("mamma"); const FString Nm = bM ? TEXT("Mamma") : TEXT("Papà"); float& L = FamLegame.FindOrAdd(K); const int32 St = FamStage(); const bool bBad = World.Onore < -5.f;
 	auto Say = [&](const TCHAR* Line) { FGolaNode N; N.Speaker = Nm; N.Line = Line; N.Choices.Add(Ch(TEXT("..."), TEXT(""))); CurDlg = FGolaDialogue(); CurDlg.Id = TEXT("famiglia"); CurDlg.Nodes.Add(N); DlgNode = 0; };
