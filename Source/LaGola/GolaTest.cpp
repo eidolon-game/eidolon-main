@@ -113,8 +113,9 @@ void GolaOsservatoreTick(UWorld* W, APlayerController* PC, float T) { static con
 static FAutoConsoleCommandWithWorld GolaCollaudoCmd(TEXT("gola.Collaudo"), TEXT("Prova automatica di tutti i comandi e sistemi"),
 	FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* W) { if (AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(W, 0))) { if (P->UIState != 3) P->StartPlay(); P->StartSelfTest(); } }));
 
+#include "GolaProvaCuore83.inl"
 namespace {
-	struct FTestState { int32 Phase = 0; FString Npc; FVector Pos; float Yaw = 0; float Stam = 0; int32 Pot = 0, Acq = 0; float HP = 0; TWeakObjectPtr<AGolaFoe> Foe; float FoeHP = 0; TWeakObjectPtr<AGolaChest> Chest; int32 Ok = 0, Ko = 0; int32 Acq2 = 0; float Z0 = 0, Z1 = 0; FString Txt; };
+	struct FTestState { FGolaProvaCuore83 Cuore; int32 Phase = 0; FString Npc; FVector Pos; float Yaw = 0; float Stam = 0; int32 Pot = 0, Acq = 0; float HP = 0; TWeakObjectPtr<AGolaFoe> Foe; float FoeHP = 0; TWeakObjectPtr<AGolaChest> Chest; int32 Ok = 0, Ko = 0; int32 Acq2 = 0; float Z0 = 0, Z1 = 0; FString Txt; };
 	FTestState GT; float P_SeteStart = 0.f;
 }
 
@@ -953,7 +954,10 @@ void AGolaCharacter::TestTick(float Dt) {
 	  static int32 UltimoPasso = -1, UltimaFase = -1; static double InizioPasso = 0.0; const double Ora = FPlatformTime::Seconds();
 	  if (TestStep != UltimoPasso) { UltimoPasso = TestStep; UltimaFase = Ph; InizioPasso = Ora; UE_LOG(LogTemp, Warning, TEXT("[TEST] passo %d"), TestStep); }
 	  else if (Ph != UltimaFase) { UltimaFase = Ph; InizioPasso = Ora; }   // ogni fase che avanza conta come progresso (la prova dei padroni ne fa 20 di fila nello stesso passo)
-	  else if (Ora - InizioPasso > 120.0) { Res(FString::Printf(TEXT("Passo %d bloccato"), TestStep), false, FString::Printf(TEXT("fermo da 120 s alla fase %d, piano %d"), Ph, GM ? GM->CurrentFloor : -1)); bGodMode = false; if (GM) { GM->CloseMenu(); if (GM->InInterior()) GM->ExitInterior(); } Next(); return; } }
+	  else if (Ora - InizioPasso > 120.0) { Res(FString::Printf(TEXT("Passo %d bloccato"), TestStep), false, FString::Printf(TEXT("fermo da 120 s alla fase %d, piano %d"), Ph, GM ? GM->CurrentFloor : -1)); if (TestStep == 83 && Ph > 0 && GM) GT.Cuore.Chiudi(GM, this);
+		else { bGodMode = false; if (GM) { GM->CloseMenu(); if (GM->InInterior()) GM->ExitInterior(); } }
+		const bool bMzSoloCuore = TestStep == 83 && FParse::Param(FCommandLine::Get(), TEXT("solofinale"));
+		Next(); if (bMzSoloCuore) TestStep = 10000; return; } }
 	  { static float VidT = 0.f; static int32 VidN = 0; VidT -= GetWorld()->GetDeltaSeconds(); if (VidT <= 0.f && VidN < 20000 && !FParse::Param(FCommandLine::Get(), TEXT("novideo"))) { VidT = 2.f;   /* (25 nov) era 0,1 s: una foto a fotogramma, il collaudo andava a 2 fps */ FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Video") / TEXT("collaudo") / FString::Printf(TEXT("f%05d_passo%03d.png"), VidN++, TestStep), true, false); } }   /* (Brendon, 13 nov) "fai un video di tutta la prova e analizzalo": un fotogramma al secondo */
 	switch (TestStep) {
 	case 0: if (Once(0, 1.5f)) {
@@ -1503,21 +1507,41 @@ void AGolaCharacter::TestTick(float Dt) {
 			GM->World.Day = D0; GM->World.Hour = H0;
 			Res(TEXT("Giorno della Fiamma"), Tempio > Feriale * 3 && Tempio > 60, FString::Printf(TEXT("a messa alle 10: festa %d, giorno feriale %d"), Tempio, Feriale)); Next(); } break;
 	// --- FINALE: piano 101 con Abel -> il villaggio dei servi -> il gigante a tasti a tempo -> dentro il gigante -> Abel muore ---
-	case 83: if (Once(0, 0.f) && GM) { GolaTracciaAiuto(); bGodMode = true; GM->Flags.Remove(TEXT("finale_fatto")); GM->EnterFloor(101); GT.Txt = FString::Printf(TEXT("piano %d, Abel %d"), GM->CurrentFloor, GM->FinAbel.IsValid()); }
-		if (Once(1, 1.5f) && GM) { if (AGolaFoe* A = GM->FinAbel.Get()) A->HP = A->MaxHP * 0.3f; }
-		if (Once(2, 9.5f) && GM) { GT.Acq = GM->FinFase == 2 && GM->CurrentFloor == 0 ? 1 : 0; GT.Txt += FString::Printf(TEXT("; villaggio %d (servi %d)"), GT.Acq, GM->FinServiTot); GM->FinServiTot = FMath::Min(GM->FinServiTot, GM->FinUccisi + 6); GM->Flags.Add(TEXT("isaia_sacrificio")); }   // per il collaudo bastano pochi servi
-		if (Once(3, 12.0f) && GM) { GT.Pot = GM->FinServi.Num(); for (const TWeakObjectPtr<AGolaFoe>& W : GM->FinServi) if (AGolaFoe* F = W.Get()) if (!F->bDead) DealDamage(F, 1e7f, false); }
-		if (Once(4, 16.0f) && GM) { for (const TWeakObjectPtr<AGolaFoe>& W : GM->FinServi) if (AGolaFoe* F = W.Get()) if (!F->bDead) DealDamage(F, 1e7f, false); }
-		if (Once(5, 20.0f) && GM) { GT.Acq2 = GM->FinFase == 3 ? 1 : 0; GT.Txt += FString::Printf(TEXT("; gigante %d (pezzi %d), servi apparsi %d"), GT.Acq2, GM->FinGigante.Num(), GT.Pot); }
-		if (TestStep == 83 && GM && GM->FinFase == 3 && GM->QteAttivo() && GM->QteT < GM->QteMax - 0.3f) GM->QtePremi(GM->QteKind, this);   // il collaudo preme sempre il tasto giusto
-		if (Once(6, 45.0f) && GM) { GT.HP = GM->FinFase == 4 ? 1.f : 0.f; GT.Txt += FString::Printf(TEXT("; tasti a tempo %d/%d, dentro %d"), GM->QteOk, GM->QteN, GM->FinFase == 4);
-			for (int32 i = GM->Interactables.Num() - 1; i >= 0; i--) if (GM->Interactables.IsValidIndex(i) && GM->Interactables[i].Kind == TEXT("fin_squarcia") && GM->Interactables[i].Actor) { SetActorLocation(GM->Interactables[i].Actor->GetActorLocation() + FVector(-120, 0, 60)); GM->FinaleInteract(TEXT("fin_squarcia"), this); }
-			GM->FinaleInteract(TEXT("fin_fuoco"), this); if (GM->InDialogue() && GM->CurDlg.Id == TEXT("fin_cuore")) GM->Choose(0); GT.Yaw = (float)GM->FinSquarci; }
-		if (Once(7, 50.0f) && GM) { GT.Z0 = GM->FinAbel.IsValid() ? 1.f : 0.f; if (AGolaFoe* A = GM->FinAbel.Get()) DealDamage(A, 1e8f, false); }
-		if (Once(8, 53.0f) && GM) { const bool bFine = GM->Flags.Contains(TEXT("finale_fatto"));
-			Res(TEXT("Finale: Abel, villaggio, gigante, dentro"), GT.Acq == 1 && GT.Acq2 == 1 && GT.HP > 0.f && GT.Yaw >= 3.f && GT.Z0 > 0.f && bFine, FString::Printf(TEXT("%s; vene squarciate %.0f, Abel esce %d, fine %d"), *GT.Txt, GT.Yaw, GT.Z0 > 0.f, bFine));
-			GM->FinaleChiudi();
-			for (const TCHAR* MzTestFlag : { TEXT("fin_iniziato"), TEXT("fin_villaggio"), TEXT("fin_qte"), TEXT("fin_dentro"), TEXT("fin_brucia"), TEXT("fin_cenere"), TEXT("finale_fatto") }) GM->Flags.Remove(MzTestFlag); if (GM->InInterior()) GM->ExitInterior(); GM->EnterCity(); bGodMode = false; Next(); } break;
+	case 83:
+	{
+		extern void GolaFotoVarn(AGolaGameMode*);
+		GolaFotoVarn(GM);
+		FGolaProvaCuore83& Prova = GT.Cuore;
+		if (Ph == 0)
+		{
+			if (!GM || FString(AGolaGameMode::SaveSlot()) != TEXT("LaGola_collaudo") ||
+				!FParse::Param(FCommandLine::Get(), TEXT("collaudo")) || GM->InDialogue() || GM->FinFase != 0)
+			{
+				Res(TEXT("Finale assistito"), false, TEXT("Richiesta scena libera con slot di collaudo"));
+				Next();
+				if (FParse::Param(FCommandLine::Get(), TEXT("solofinale"))) TestStep = 10000;
+				break;
+			}
+			GolaTracciaAiuto();
+			Prova.Inizia(GM, this);
+			Ph = 1;
+		}
+		if (!GM) { Res(TEXT("Finale assistito"), false, TEXT("Mondo assente")); bGodMode = Prova.Invulnerabile; Next(); break; }
+		const bool bMzTerminata = Prova.Avanzamento(GM, this, Ph, TestT,
+			[this](AGolaFoe* MzNemico, float MzDanno) { DealDamage(MzNemico, MzDanno, false); });
+		if (bMzTerminata || TestT >= 86.f || !Prova.Errore.IsEmpty())
+		{
+			const bool bMzOk = bMzTerminata && Prova.Errore.IsEmpty();
+			if (bMzOk) UE_LOG(LogTemp, Display, TEXT("[CUORE83] esito=%s"), Prova.Bevi ? TEXT("esito_tredicesimo") : TEXT("esito_promessa"));
+			Res(TEXT("Finale: Abel, villaggio, gigante, cuore (assistito)"), bMzOk,
+				FString::Printf(TEXT("fase %d, tasti %d/%d, vene %d, mappa %d, %s"), Ph, GM->QteOk, GM->QteN, Prova.Tagli,
+					Prova.Mappa, bMzOk ? TEXT("epilogo verificato") : Prova.Errore.IsEmpty() ? TEXT("tempo esaurito") : *Prova.Errore));
+			Prova.Chiudi(GM, this);
+			Next();
+			if (FParse::Param(FCommandLine::Get(), TEXT("solofinale"))) TestStep = 10000;
+		}
+		break;
+	}
 	// --- STATI ALTERATI: il veleno toglie vita, l'Antidoto lo toglie; luce e buio si ribaltano col karma ---
 	case 84: if (Once(0, 0.f)) { bGodMode = false; for (float& V : Stato) V = 0.f; HP = MaxHP; GT.HP = HP; AccumulaStato(0, 70.f); GT.Txt = FString::Printf(TEXT("veleno %.0f"), Stato[0]); }
 		if (Once(1, 2.5f) && GM) { const float Perso = GT.HP - HP; GM->Materials.FindOrAdd(TEXT("Antidoto")) += 1; const int32 Prima = GM->Materials.FindRef(TEXT("Antidoto")); const bool bUso = UsaOggetto(TEXT("Antidoto"));
