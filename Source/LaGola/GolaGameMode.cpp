@@ -1,4 +1,5 @@
 #include "GolaGameMode.h"
+#include "GolaBakunawa.h"
 #include "GolaTraccia.h"
 #include "GolaDubbio.h"
 #include "GolaTam.h"
@@ -283,7 +284,7 @@ void AGolaGameMode::BuildDB() {
 			TEXT("Soldato di Domani"), TEXT("Sirena Rovescia"), TEXT("Berretto Rosso"), TEXT("Esploratore Smarrito"), TEXT("Granchio di Soffitto") };
 		for (auto& M : Mobs) if (M.Clan.IsEmpty()) for (const TCHAR* N : Furbi) if (M.Name == N) { M.Wits = 3; break; }
 	}
-	for (int32 i = 0; i < Bosses.Num(); i++) { FBossBrain B; B.Index = i; B.Floor = B.LairFloor = Bosses[i].LairFloor; Brains.Add(B); }
+	for (int32 i = 0; i < Bosses.Num(); i++) { FBossBrain B; B.Index = i; B.Floor = B.LairFloor = Bosses[i].LairFloor; GolaBakunawa::Fissa(B); Brains.Add(B); }
 }
 
 // ---------------- Lifecycle ----------------
@@ -1532,6 +1533,7 @@ void AGolaGameMode::EnterFloor(int32 F) {
 	const int32 N = F == 69 ? FMath::Clamp(FMath::RoundToInt(Calp / 55.f * 0.25f), 40, 90) : FMath::Clamp(FMath::RoundToInt(Calp / 55.f * (1.f + F / 120.f)), 34, 520);   /* il Velluto è affollato ma non troppo: con 886 succubi Unreal si piantava (ognuna ha i suoi gruppetti) */ for (int i = 0; i < N; i++) SpawnMob(F, false);   // il Velluto è affollato
 	UE_LOG(LogTemp, Log, TEXT("[Gola] piano %d: %d caselle calpestabili, %d mostri"), F, Calp, N);
 	if (F != 69) { MediaMostri = (MediaMostri * MediaN + N) / (MediaN + 1); MediaN = FMath::Min(MediaN + 1, 50); }   // la soglia della caccia dei padroni: 12 piani di mostri, in media
+	for (FBossBrain& MzBak : Brains) GolaBakunawa::Fissa(MzBak);
 	BossSestoPiano(F); BossTanaCristalli(F);   // il padrone al sesto piano del blocco (regola di Brendon) e i cristalli di minerale nella tana
 	MedicoGolaSpawn(F);   // a volte un medico della peste in una zona tranquilla (1 su 5, 1 su 50 nei piani dei padroni)
 	if (F == 69) {   // il VELLUTO: la tana delle succubi ha il suo bancone, si beve anche qui (richiesta di Brendon)
@@ -1546,6 +1548,7 @@ void AGolaGameMode::EnterFloor(int32 F) {
 		if (Can.Num()) { AGolaFoe* Pc = Can[FMath::RandRange(0, Top - 1)]; Pc->bCarriesKey = true; Pc->bPortaChiave = true;
 			Pc->MaxHP *= 3.f; Pc->HP = Pc->MaxHP; for (auto& A : Pc->Def.Attacks) A.Damage *= 1.3f; Pc->Def.Scale *= 1.25f; Pc->Def.Aura = FLinearColor(1.f, 0.78f, 0.22f); Pc->Ricostruisci(); } }
 	PianoMappaEIndizi();
+	GolaBakunawa::Piano(this);
 	if (bRimescolaVaganti && F > 0) { bRimescolaVaganti = false; RimescolaVaganti(); }   /* (13 nov) a ogni ingresso nel dungeon */
 	for (int b = 0; b < Brains.Num(); b++) if (Brains[b].bAlive && Brains[b].Floor == F && !Brains[b].bTraveling) SpawnBossActor(b);
 	for (int b = 0; b < Brains.Num(); b++) if (Brains[b].bAlive && Brains[b].bVagante && F == Brains[b].LairFloor && Brains[b].Floor != F)
@@ -1598,7 +1601,7 @@ void AGolaGameMode::SpawnBossActor(int32 B) {
 	Foe->InitBoss(D, CurrentFloor);
 	Foe->FinishSpawning(FTransform(MzSpL)); if (!D.bMini) BossApplicaStadi(Foe, B); ActiveBoss = Foe; BossBarName = Foe->BossName + Foe->BossTitolo;   // gli stadi (fino a 3 evoluzioni) dopo la nascita: Build fuori dal Tick
 	Msg(FString::Printf(TEXT("%s%s è qui."), *Foe->BossName, *Foe->BossTitolo));
-	if (!D.bMini && T == Lair && Brains[B].Stadio() > 0) {   // tornato nella tana già evoluto: lo trovi chino sui resti, a mangiare
+	if (!D.bMini && D.LairFloor != 70 && T == Lair && Brains[B].Stadio() > 0) {   // tornato nella tana già evoluto: lo trovi chino sui resti, a mangiare
 		for (int32 k = 0; k < 3; k++) { const FVector Rl = TileToWorld(T, 0) + FVector(FMath::FRandRange(-260.f, 260.f), FMath::FRandRange(-260.f, 260.f), 2.f);
 			Prop(CubeMesh, Rl, FVector(FMath::FRandRange(1.f, 1.8f), FMath::FRandRange(0.6f, 1.2f), 0.04f), FLinearColor(0.3f, 0.02f, 0.02f), false); Prop(SphereMesh, Rl + FVector(0, 0, 20), FVector(0.45f, 0.35f, 0.3f), FLinearColor(0.78f, 0.74f, 0.66f), false); }
 		Msg(FString::Printf(TEXT("%s è chino sui resti di qualcosa. Mastica. Ti sente, e alza la testa."), *Foe->BossName)); }
@@ -1722,6 +1725,7 @@ void AGolaGameMode::OnFoeDied(AGolaFoe* F) {
             Msg(FString::Printf(TEXT("%s è caduto. Le scale sono aperte."), *F->BossName));
         }
         World.BossesDead++; AddOnore(F->bBoss ? 6 : 3, TEXT("padrone della Gola abbattuto")); const bool bErrante = F->bBoss && CurrentFloor % 10 != 0; { FString K = F->BossName; K.RemoveFromStart(TEXT("Il ")); K.RemoveFromStart(TEXT("La ")); int32 Sp = -1; if (K.FindChar(TEXT(' '), Sp)) K = K.Left(Sp); Flags.Add(TEXT("ucciso_") + K); } if (bErrante) { Flags.Add(TEXT("preda_errante")); AddOnore(3, TEXT("preda errante: abbattuto fuori dalla sua tana")); Msg(TEXT("Preso fuori dalla tana: la sua tana resterà aperta e la ricompensa della gilda è doppia.")); } if (F->BossName.StartsWith(TEXT("Il Patto"))) { FTimerHandle T; GetWorldTimerManager().SetTimer(T, [this]{ OpenDecision(TEXT("patto")); }, 4.f, false); } for (auto& N : Npcs) FGolaNpcBrain::Event(N, "boss_ucciso", 1, F->BossName, View()); SpreadRumor(TEXT("gilda"), TEXT("bene_boss")); if (AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) { P->GuildPoints += (F->bBoss ? 400 : 150) * (bErrante ? 2 : 1); CheckRank(P); } }
+	if (CurrentFloor == 70 && F->bBoss) GolaBakunawa::Vittoria(this, F);
 }
 void AGolaGameMode::OnPlayerDied(AGolaCharacter* P) {
 	BossSconfittaTua(P);   /* (13 nov) non più punti di evoluzione per le tue morti: se stavi combattendo un padrone, diventa vagante (GolaBossVita.cpp) */
@@ -2121,6 +2125,7 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 	FInteractable* Best = FocusInteractable(P);
 	if (!Best) return;
 	const FString K = Best->Kind;
+	if (GolaBakunawa::Usa(this, K, P)) return;
 	if (GolaNerysUsa(this, K, P)) return;
 	if (GolaYsmeraUsa(this, K, P)) return;
 	if (bLoreOn && GolaIndizioUsa(this, K, P)) return;
@@ -2230,6 +2235,7 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 			P->SetActorLocation(MzC + FVector(0.f, -1550.f, P->GetSimpleCollisionHalfHeight() + 10.f), false, nullptr, ETeleportType::TeleportPhysics); P->SetActorRotation(FRotator(0.f, 90.f, 0.f));
 			if (APlayerController* MzPc = Cast<APlayerController>(P->GetController())) MzPc->SetControlRotation(FRotator(-8.f, 90.f, 0.f));
 			if (ActiveBoss && !ActiveBoss->bDead && ActiveBoss->bBoss) { ActiveBoss->SetActorLocation(MzC + FVector(0.f, 650.f, 200.f), false, nullptr, ETeleportType::TeleportPhysics); P->LockTarget = ActiveBoss; IntroFloor = -1; }
+			GolaBakunawa::Ingresso(this, P, MzC);
 			Msg(FString::Printf(TEXT("Entri nella tana di %s."), *Bosses[MzLb].Name)); } }
 		{ const int32 LB = MajorBrainOf(CurrentFloor); if (LB >= 0 && Brains[LB].bAlive && Brains[LB].Floor != CurrentFloor) {   // RICHIAMO: la tana aperta richiama il padrone, niente caccia obbligata
 			FBossBrain& B = Brains[LB]; B.bRoaming = false; B.bTraveling = true; B.Dest = CurrentFloor; B.TravelT = 6.f; B.Restless = 0;
@@ -2346,6 +2352,7 @@ void AGolaGameMode::Choose(int32 Idx) {
 	if (!InDialogue()) return; const FGolaNode& Nd = CurDlg.Nodes[DlgNode];
 	if (Nd.Choices.Num() == 0) { DlgNode = -1; return; }
 	if (Idx < 0 || Idx >= Nd.Choices.Num()) return;
+	if (GolaBakunawa::Scelta(this, Idx)) return;
 	if (GolaNerysScelta(this, Idx)) return;
 	const FGolaChoice Ch = Nd.Choices[Idx];
 	if (CurDlg.Id == TEXT("zero_ascolto")) { if (FadeNeroT <= 0.f) DlgNode = -1; return; }
@@ -2993,6 +3000,7 @@ bool AGolaGameMode::LoadGame() {
     for (int32 MzIndice = 0; MzIndice < Brains.Num() && MzIndice < S->BossKills.Num(); ++MzIndice)
         Brains[MzIndice].KillsBlock = S->BossKills[MzIndice];
 	if (S->BossStato.Num() == 0) for (FBossBrain& B : Brains) B.Cristalli = 3;   // salvataggio vecchio: cristalli al loro posto
+	for (FBossBrain& MzBak : Brains) GolaBakunawa::Fissa(MzBak);
 	MediaMostri = S->MediaMostri > 1.f ? S->MediaMostri : 200.f; MediaN = 10;
 	GolaDubbioInizio(this);
 	GolaTam::Aggiorna(this);

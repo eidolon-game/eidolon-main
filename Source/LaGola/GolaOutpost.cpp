@@ -5,6 +5,7 @@
 #include "GolaTraccia.h"
 #include "GolaDubbio.h"
 #include "GolaGameMode.h"
+#include "GolaBakunawa.h"
 #include "GolaCharacter.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/PointLight.h"
@@ -114,6 +115,7 @@ void AGolaGameMode::EnterAvamposto(int32 N) {
 		if (TracciaDa == CurrentFloor) GolaTraccia(FString::Printf(TEXT("uscita_giocata %d"), CurrentFloor));
 		GolaTraccia(FString::Printf(TEXT("avamposto %d"), CurrentFloor));
 		if (N == 4) GolaNerysCampo(this);
+		if (N == 4) GolaBakunawa::Campo(this);
 	}
 	TracciaDa = 0;
 	ShowArea(A.Nome, A.Sotto); Msg(A.Ciao); GolaSfx2D(this, TEXT("Porta"), 0.8f, 0.7f);

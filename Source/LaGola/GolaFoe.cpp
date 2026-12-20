@@ -1,4 +1,5 @@
 #include "GolaFoe.h"
+#include "GolaBakunawa.h"
 #include "GolaProf.h"
 #include "GolaCharacter.h"
 #include "GolaGameMode.h"
@@ -556,6 +557,7 @@ void AGolaFoe::Land(AGolaCharacter* P) {
 	if (Def.Name.StartsWith(TEXT("Camazotz")) || BossName.StartsWith(TEXT("Camazotz"))) { if (P->HP < P->MaxHP * 0.15f && Dist <= A.Range + 60.f) { A.Damage = P->MaxHP * 3.f; A.Kind = EGolaAtk::Imparabile; if (auto* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GM->Msg(TEXT("Camazotz ti trova nel buio. Una sola falciata.")); } }
 	if (Def.Name == TEXT("Qalupalik") && A.Kind == EGolaAtk::Carica && Dist < 600.f) { P->LaunchCharacter((GetActorLocation() - P->GetActorLocation()).GetSafeNormal2D() * 900.f, true, false); if (auto* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GM->Msg(TEXT("Unghie verdi ti afferrano: la Qalupalik ti trascina verso il ghiaccio!")); }
 	if ((Def.Name.StartsWith(TEXT("Nuckelavee")) || BossName.StartsWith(TEXT("Nuckelavee"))) && A.Kind == EGolaAtk::Onda && Dist <= A.Range * 2.f) P->Vuoto = FMath::Min(100.f, P->Vuoto + 6.f);   // fiato di Grigiore
+	if (bBoss && Floor == 70 && A.Kind == EGolaAtk::Onda) GolaBakunawa::Onda(this, A.Range * 2.f);
 	if (A.Kind == EGolaAtk::Onda) { if (auto* GMv = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GMv->SpawnVFX(TEXT("Onda_Urto"), GetActorLocation() - FVector(0, 0, 80), FRotator::ZeroRotator, 0.4f, A.Range * 2.f / 100.f, 0.5f); if ((bBoss || bMini) && Def.Fam == EGolaFam::Demone) if (auto* GMm = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GMm->SpawnVFX(TEXT("Meteora"), P->GetActorLocation() - FVector(0, 0, 80), FRotator::ZeroRotator, 0.6f, 1.4f, 0.6f, 30.f); if (Dist <= A.Range * 2.f) P->ReceiveHit(this, A, GetActorLocation()); return; }
 	if (A.Kind == EGolaAtk::Carica && (Def.Name.Contains(TEXT("Succub")) || Def.Name == TEXT("Matrona del Velluto"))) {   // le succubi ti saltano addosso, ogni volta in modo diverso
 		AGolaGameMode* GMs = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)); const FVector Dir = (P->GetActorLocation() - GetActorLocation()).GetSafeNormal2D(); const int32 V = FMath::RandRange(0, 3);
@@ -598,6 +600,7 @@ void GolaBossVelocita(class AGolaFoe* F);   /* GolaBossVita.cpp: il padrone è p
 
 void GolaBossFirmaTick(AGolaFoe* F, float Dt);   /* GolaBossFirme.cpp */
 void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
+	if (!bDead && bBoss && Floor == 70 && GolaBakunawa::Attendi(this)) { Super::Tick(Dt); return; }
 	if (GfRattoMesh && Body && Body->GetStaticMesh() == GfRattoMesh && Body->IsVisible()) {   /* il ratto vero: animazione procedurale */
 		const float MzV = GetVelocity().Size2D(); const float MzT = GetWorld()->GetTimeSeconds() + (GetUniqueID() % 97) * 0.173f; float MzP = 0.f, MzR = 0.f, MzZ = 0.f, MzX = 0.f;
 		if (bDead) { MzR = 165.f; MzZ = 14.f; }
@@ -841,6 +844,7 @@ void AGolaFoe::HurtBy(AGolaFoe* Other, float Dmg) {
 	if (Def.bPack && Other) for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) if (It->Def.Name == Def.Name && !It->bDead && FVector::Dist(It->GetActorLocation(), GetActorLocation()) < 1200.f) { It->LastAttacker = Other; It->Grudge = 10.f; }  // il branco risponde
 }
 void AGolaFoe::FellOutOfWorld(const UDamageType& DmgType) {
+	if (!bDead && bBoss && Floor == 70 && GolaBakunawa::Recupera(this)) return;
 	// un padrone che cade fuori dal mondo (comparso mentre il pavimento caricava ancora) spariva per sempre: niente padrone = tana che non si chiude.
 	// Collaudo dell'8 nov: "Nuckelavee: mai comparso" al primo caricamento del suo modello. Ora torna su una casella calpestabile.
 	if (!bDead && (bBoss || bMini || NemesisIdx >= 0 || bCarriesKey)) if (AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GM->CurrentFloor > 0) {
