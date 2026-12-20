@@ -44,20 +44,26 @@ float GolaStagnoQuota(float X, float Y, float H, float HCentro)
 
 void GolaStagnoCostruisci(UWorld* W, TArray<AActor*>& FA)
 {
-	if (!W) return;
+	if (!IsValid(W)) return;
 	GolaTerrenoAltezza(GsgC.X, GsgC.Y);   /* fissa la quota del ripiano (GsgBase) se il terreno non l'ha ancora chiesta */
-	const float Zw = GolaStagnoLivello(); UObject* Outer = W->GetWorldSettings(); int32 Pezzi = 0;
+	const float Zw = GolaStagnoLivello(); UObject* Outer = W->GetWorldSettings();
+	if (!IsValid(Outer)) return;
+	int32 Pezzi = 0;
 	auto Pezzo = [&](UStaticMesh* M, const FTransform& T, UMaterialInterface* Mat, bool bCol, bool bOmbra) -> AStaticMeshActor* {
 		if (!M) return nullptr; AStaticMeshActor* A = W->SpawnActor<AStaticMeshActor>(T.GetLocation(), T.Rotator()); if (!A) return nullptr;
 		UStaticMeshComponent* C = A->GetStaticMeshComponent(); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(M); A->SetActorScale3D(T.GetScale3D());
 		if (Mat) for (int32 i = 0; i < C->GetNumMaterials(); i++) C->SetMaterial(i, Mat);
 		C->SetCollisionEnabled(bCol ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision); C->SetCastShadow(bOmbra); C->SetCanEverAffectNavigation(bCol);
 		A->Tags.Add(TEXT("GolaNoTerreno")); FA.Add(A); Pezzi++; return A; };
-	static UStaticMesh* Disco = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
-	static UStaticMesh* Cubo = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
-	static UMaterialInterface* MAcqua = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/Env/M_GolaAcqua.M_GolaAcqua"));
+	// Dopo ClearFloor le risorse della visita precedente possono essere state raccolte.
+	UStaticMesh* Disco = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+	UStaticMesh* Cubo = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+	UMaterialInterface* MAcqua = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/Env/M_GolaAcqua.M_GolaAcqua"));
 	// 1) l'acqua: un disco largo più della conca, a quota fissa; la riva del terreno lo taglia
-	if (Disco && MAcqua) { UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(MAcqua, Outer);
+	UMaterialInstanceDynamic* MStagno = IsValid(Disco) && IsValid(MAcqua)
+		? UMaterialInstanceDynamic::Create(MAcqua, Outer) : nullptr;
+	if (IsValid(MStagno)) {
+		UMaterialInstanceDynamic* M = MStagno;
 		M->SetVectorParameterValue(TEXT("ColoreFondo"), FLinearColor(0.012f, 0.03f, 0.028f)); M->SetVectorParameterValue(TEXT("ColoreRiva"), FLinearColor(0.07f, 0.1f, 0.07f));
 		M->SetScalarParameterValue(TEXT("Opacita"), 0.9f); M->SetScalarParameterValue(TEXT("Onde"), 0.35f);
 		const float Rd = GsgR * 1.32f; Pezzo(Disco, FTransform(FRotator::ZeroRotator, FVector(GsgC.X, GsgC.Y, Zw), FVector(Rd / 50.f, Rd / 50.f, 0.01f)), M, false, false); }
