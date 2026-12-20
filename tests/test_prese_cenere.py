@@ -41,6 +41,22 @@ class Prese(unittest.TestCase):
             two = t in {"Ascia","Lancia","Arco","Balestra","Bastone","Spadone","PistolaPesante","DoppieLame","DoppiePistole"}
             self.assertEqual(hand, "0" if two and request!="3" else request, name)
 
+    def test_guardiano_con_due_pacchetti(self):
+        # La presa 17 riproduce la coesistenza della vecchia spada e di quella importata.
+        name, expected = cases[17][:2]
+        self.assertEqual((name, expected), ("Spada Corta del Guardiano", "SM_W_Spada_Corta"))
+        family = fbx[items[name]]
+        lookup = source.split("static UStaticMesh* GolaCercaArma(", 1)[1].split("\n}", 1)[0]
+        paths = {"+ Chiave)": "SM_W_" + name.replace(" ", "_"),
+                 "+ *MzPresaComune)": "SM_W_" + family,
+                 "/Meshes/SM_": "SM_" + family}
+        ordered = [paths[key] for key in sorted(paths, key=lookup.index)]
+        exact, legacy = paths["+ Chiave)"], paths["/Meshes/SM_"]
+        for installed, result in (({legacy, expected}, expected), ({legacy}, legacy),
+                                  ({exact, expected, legacy}, exact), (set(), None)):
+            self.assertEqual(next((m for m in ordered if m in installed), None), result)
+        self.assertEqual(cases[19][:2], ("Lama del Discensore", "SM_valdris_recruit_sword"))
+
     def test_coppia(self):
         self.assertIn("MzSx->SetStaticMesh(P->WeaponMesh->GetStaticMesh())",source)
         self.assertIn("MzSx->ComponentTags.Remove(GolaTagCoppia)",source)

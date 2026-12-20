@@ -664,9 +664,8 @@ static UStaticMesh* GolaCercaArma(const FString& Nome, const TCHAR* Ripiego)
 	{
 		if (UStaticMesh* Specifica = GolaCaricaPresa(TEXT("/Game/LaGola/Weapons/SM_W_") + Chiave)) return Specifica;
 	}
-	// La variante generica di famiglia serve solo in assenza del pezzo esatto.
-	UStaticMesh* MzGenerico = Ripiego ? GolaCaricaPresa(FString(TEXT("/Game/LaGola/Meshes/SM_")) + Ripiego) : nullptr;
-	if (MzGenerico || !Ripiego) return MzGenerico;
+	// Il pezzo di famiglia precede il vecchio modello generico, anche quando coesistono.
+	if (!Ripiego) return nullptr;
 	static const TMap<FString, FString> MzFamiglie = {
 		{ TEXT("Spada"), TEXT("Lama_del_Sale") },
 		{ TEXT("Spada_Corta"), TEXT("Spada_Corta") },
@@ -688,9 +687,14 @@ static UStaticMesh* GolaCercaArma(const FString& Nome, const TCHAR* Ripiego)
 	};
 	const FString MzTipo(Ripiego);
 	if (const FString* MzOggetto = MzCenere.Find(MzTipo))
-		return GolaNuovoModello(TEXT("Oggetti"), **MzOggetto);
-	const FString* MzPresaComune = MzFamiglie.Find(MzTipo);
-	return MzPresaComune ? GolaCaricaPresa(TEXT("/Game/LaGola/Weapons/SM_W_") + *MzPresaComune) : nullptr;
+	{
+		if (UStaticMesh* MzArte = GolaNuovoModello(TEXT("Oggetti"), **MzOggetto)) return MzArte;
+	}
+	if (const FString* MzPresaComune = MzFamiglie.Find(MzTipo))
+	{
+		if (UStaticMesh* MzFamiglia = GolaCaricaPresa(TEXT("/Game/LaGola/Weapons/SM_W_") + *MzPresaComune)) return MzFamiglia;
+	}
+	return GolaCaricaPresa(FString(TEXT("/Game/LaGola/Meshes/SM_")) + MzTipo);
 }
 
 static void GolaModelloEquipaggiato(UStaticMeshComponent* Mano, UStaticMesh* Modello,

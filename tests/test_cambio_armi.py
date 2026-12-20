@@ -94,9 +94,13 @@ class CambioArmi(unittest.TestCase):
         self.assertLess(search.index("return Specifica;"), search.index("/Meshes/SM_"))
         self.assertIn("/Weapons/SM_W_", search)
         self.assertIn("FPackageName::DoesPackageExist", CHAR)
-        self.assertIn("MzGenerico = Ripiego ?", search)
-        self.assertIn("if (MzGenerico || !Ripiego) return MzGenerico;", search)
-        self.assertIn("return MzPresaComune ?", search)
+        order = ["return Specifica;", "if (!Ripiego) return nullptr;", "return MzArte;",
+                 "return MzFamiglia;", "/Meshes/SM_"]
+        positions = [search.index(step) for step in order]
+        self.assertEqual(positions, sorted(positions))
+        self.assertEqual(search.count("/Meshes/SM_"), 1)
+        self.assertIn('if (UStaticMesh* MzFamiglia = GolaCaricaPresa(TEXT("/Game/LaGola/Weapons/SM_W_") + *MzPresaComune)) return MzFamiglia;', search)
+        self.assertIn('if (UStaticMesh* MzArte = GolaNuovoModello(TEXT("Oggetti"), **MzOggetto)) return MzArte;', search)
         self.assertIn("UStaticMesh* MzModello = nullptr;", SYNC)
         self.assertNotIn("if (!Ar) return;", SYNC)
         self.assertNotIn("WeaponMesh->SetStaticMesh(Cube", CHAR)
