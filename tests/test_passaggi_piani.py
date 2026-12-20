@@ -127,21 +127,127 @@ class Passaggi(unittest.TestCase):
                 self.assertIn("!P->bHasFloorKey", guardia)
                 self.assertTrue(blocco(ramo, guardia).endswith("return;"))
         in_ordine(self.scale, "CurrentFloor>0&&!P->bHasFloorKey&&!(CurrentFloor%10==0&&bLairOpen)",
-                  "Brains[B].bAlive&&Brains[B].Floor==CurrentFloor&&ActiveBoss&&!ActiveBoss->bDead)",
+                  "if(CurrentFloor>0&&CurrentFloor%10==0)", "MajorBrainOf(CurrentFloor)",
+                  "if(!bLairOpen||!Brains.IsValidIndex(MzGuardiano)||Brains[MzGuardiano].bAlive)",
                   "return;", "bPortaAperta")
-        in_ordine(self.tana, "P->bHasFloorKey=false;", "bLairOpen=true;", "GolaStanzaBoss(")
+        in_ordine(self.tana, "GolaStanzaBoss(", "if(!P->SetActorLocation(", "return;",
+                  "P->bHasFloorKey=false;", "bLairOpen=true;", 'TEXT("tana_aperta%d")')
+
+    def test_scala_padrone_anche_assente(self):
+        # Valuta le clausole effettive del C++ senza eseguire codice dai sorgenti.
+        piano = blocco(self.scale, "if(CurrentFloor>0&&CurrentFloor%10==0)")
+        cond = piano.split("if(", 1)[1].split("){", 1)[0].split("||")
+        self.assertTrue(blocco(piano, "if(").endswith("return;"))
+        for aperta in (False, True):
+            for indice in (False, True):
+                for vivo in (False, True):
+                    valori = {"!bLairOpen": not aperta, "!Brains.IsValidIndex(MzGuardiano)": not indice,
+                              "Brains[MzGuardiano].bAlive": vivo}
+                    bloccata = any(valori[c] for c in cond)
+                    self.assertEqual(bloccata, not (aperta and indice and not vivo))
+        self.assertNotIn("ActiveBoss", piano)
+
+    def test_richiamo_con_e_senza_timer(self):
+        tick = blocco(self.gm, "AGolaGameMode::WorldTick(")
+        in_ordine(tick, "B.bVagante)continue;", "if(B.bTraveling)", "B.Floor=B.Dest;",
+                  "if(B.Floor==CurrentFloor){SpawnBossActor(b);")
+        condizione = "if(MzRichiamo.Floor!=CurrentFloor||MzRichiamo.bTraveling)"
+        self.assertIn(condizione, self.tana)
+        richiamo = blocco(self.tana, condizione)
+        in_ordine(richiamo, "MzRichiamo.Dest=CurrentFloor;", "if(MzRichiamo.bVagante)",
+                  "MzRichiamo.bTraveling=false;", "MzRichiamo.Floor=CurrentFloor;",
+                  "SpawnBossActor(MzLb);", "else{", "MzRichiamo.bTraveling=true;", "MzRichiamo.TravelT=6.f;")
+        self.assertEqual(self.tana.count("SpawnBossActor("), 1)
+        self.assertNotRegex(self.tana, r"bVagante=|bAlive=|bEvolved=")
+        in_ordine(self.ingresso, "Brains[b].Floor==F&&!Brains[b].bTraveling)SpawnBossActor(b);")
+        in_ordine(self.tana, "ActiveBoss->BrainIdx==MzLb", "P->LockTarget=ActiveBoss;",
+                  "GolaBakunawa::Ingresso(this,P,MzC);")
+
+    def test_transiti_non_sovrapponibili(self):
+        in_ordine(self.azioni, 'if((PortaApreT>0.f||BoccaDescent>0.f)&&',
+                  '(K=="stairs_down"||K=="stairs_up"||K=="return"||K=="lair_door"))return;',
+                  'if(K=="lair_door")', 'if(K=="stairs_down")', 'if(K=="bocca")',
+                  'if(BoccaDescent>0.f)return;', 'BoccaDescent=6.f;', 'if(K=="stairs_up")')
+        in_ordine(self.scale, "TracciaDa=CurrentFloor;", "EnterAvamposto(Av);return;", "EnterFloor(CurrentFloor+1);")
+        in_ordine(self.azioni, "TracciaDa=-AvampostoN*20;", "ExitInterior();EnterFloor(F);")
+        in_ordine(self.ingresso, "F==FMath::Abs(TracciaDa)+1", 'TEXT("uscita_giocata%d")',
+                  'TEXT("discesa_avamposto%d")', "TracciaDa=0;")
+
+    def test_patto_e_duello(self):
+        in_ordine(self.gancio, 'GolaSetteVersi(this)&&(Flags.Contains(TEXT("ninna_nyx"))!=',
+                  'Flags.Contains(TEXT("ninna_erebo")))', 'Flags.Contains(TEXT("coppia_morta"))',
+                  '!Flags.Contains(TEXT("ninna_nyx"))&&!Flags.Contains(TEXT("ninna_erebo"))',
+                  'if((!bMzSconfitti&&!bMzPatto)||!bLairOpen||!Brains.IsValidIndex(MzPadrone)||',
+                  'Brains[MzPadrone].bAlive', 'return;', 'BoccaDescent=6.f;')
+        canto = blocco(compatto(sorgente("GolaFinale.cpp")), "boolGolaConfermaCanto(")
+        in_ordine(canto, "GM->Flags.Add(Patto);", "GM->Brains[Indice].bAlive=false;",
+                  "GM->CoppiaErebo.Reset();", "GM->CoppiaNyx.Reset();", "GolaTraccia(Patto);")
+
+    def test_accesso_fisico_avamposti(self):
+        # Percorso conservativo sui centri liberi. Non cammina dentro il modello S o R.
+        self.assertIn("InitCapsuleSize(38.f,92.f)", compatto(sorgente("GolaCharacter.cpp")))
+        focus = blocco(self.gm, "AGolaGameMode::FocusInteractable(")
+        in_ordine(focus, "Dist>340.f", "FMath::Abs(D.Z)>300.f", "CD<300.f")
+        av = compatto(self.av)
+        in_ordine(av, "AT=200.f", "case'S':", "FVector(2.2f,0.4f,1.2f)",
+                  "case'R':", "FVector(0.8f,0.8f,1.4f)")
+        self.assertIn("InteriorReturn+FVector(-800,400,0)", compatto(sorgente("GolaNerys.cpp")))
+        self.assertIn("InteriorReturn+FVector((I+2)*200,600,0)", compatto(sorgente("GolaBakunawa.cpp")))
+        for n, righe in enumerate(mappe(self.av), 1):
+            with self.subTest(avamposto=n):
+                for c in "SR":
+                    self.assertIsNotNone(self.avvicinamento(righe, c, n))
+                chiusa = [r.replace(".", "#") for r in righe]
+                # Lo scalo del 40 ha S già accanto a P. R deve invece essere irraggiungibile.
+                self.assertIsNone(self.avvicinamento(chiusa, "R", n))
+
+    @staticmethod
+    def avvicinamento(righe, meta, numero):
+        celle = {(x,y): c for y,r in enumerate(righe) for x,c in enumerate(r)}
+        p, fine = [next(xy for xy,c in celle.items() if c == segno) for segno in ("P",meta)]
+        libere = {xy for xy,c in celle.items() if c in ".P"}
+        # Esclude anche pontile e segno di pesca generati dal primo quadrato 3x3.
+        lago = next(((x,y) for y in range(13,0,-1) for x in range(1,23)
+                     if all(celle.get((x+i,y+j)) == "." for i in (-1,0,1) for j in (-1,0,1))), None)
+        if lago:
+            libere.difference_update((lago[0],lago[1]-k) for k in (1,2))
+        # Il banco del mercante sporge di 160 cm, più 38 cm di capsula.
+        # Per gli altri arredi le semidimensioni orizzontali sono inferiori.
+        altri = {xy for xy,c in celle.items() if c in "FMBTCG1234SR" and c != meta}
+        if lago:
+            altri.add((lago[0],lago[1]-1.9))
+        if numero == 4:
+            altri.add((9,10))  # Nerys
+            altri.update((x,11) for x in range(15,19))  # quattro ospiti possibili all'80
+            libere.difference_update(altri)
+        coda = deque([(p,0)])
+        libere.discard(p)
+        while coda:
+            (x,y),d = coda.popleft()
+            if abs(x-fine[0])+abs(y-fine[1]) == 1 and all(
+                    ((x-a)**2+(y-b)**2)*200**2 >= 300**2 for a,b in altri):
+                return d
+            for q in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+                if q in libere:
+                    libere.remove(q)
+                    coda.append((q,d+1))
+        return None
+
 
     def test_corda_e_porta(self):
         in_ordine(self.geom, "BkD=FMath::Clamp((F-1)/10,0,9);",
                   "bScendiCorda=!bLairFloor&&F<BoccaStart&&(BkD==1||BkD==3||BkD==4||BkD==7)",
                   "elsebScendiCorda=false;", "bPortaAperta=false;")
-        in_ordine(self.scale, "if(CurrentFloor>0&&bPortaAperta)",
-                  "if(CurrentFloor>0&&!ExitLeaf.IsValid()&&bScendiCorda){PortaApertaECorda();return;}",
-                  "if(CurrentFloor>0&&ExitLeaf.IsValid())", "PortaApreT=PortaDurata;")
+        apertura = blocco(self.scale, "if(CurrentFloor>0&&!bPortaAperta)")
+        in_ordine(apertura, "if(bScendiCorda||!ExitLeaf.IsValid()){PortaApertaECorda();return;}",
+                  "PortaApreT=PortaDurata;", "DisableMovement();")
+        self.assertTrue(apertura.endswith("return;"))
+        self.assertNotRegex(apertura, r"EnterFloor|EnterAvamposto|Checkpoint=")
         in_ordine(self.tick, "if(PortaApreT<=0.f)", "PortaApertaECorda();")
         in_ordine(blocco(self.gm, "AGolaGameMode::PortaApertaECorda()"), "bPortaAperta=true;")
         in_ordine(self.azioni, 'if(K=="stairs_up")', "if(CurrentFloor>BoccaStart)", "return;",
-                  "if(CurrentFloor<=1)", "EnterCity();return;", "EnterFloor(CurrentFloor-1);")
+                  "if(CurrentFloor<=1)", "EnterCity();", "bMzRientro&&bArrivoVerificato&&CurrentFloor==0",
+                  'GolaPassoPiano(1,0,TEXT("corda"));', 'SaveGame(TEXT("Cordadirisalita"));', "return;}", "EnterFloor(CurrentFloor-1);")
 
     def test_avamposti(self):
         self.assertEqual(fermate(self.av), [(21, 1), (41, 2), (61, 3), (81, 4)])
@@ -152,9 +258,10 @@ class Passaggi(unittest.TestCase):
                   "case'S':Punto(", 'TEXT("avamposto_scendi")', "case'R':Punto(",
                   'TEXT("avamposto_ritorno")', "P->SetActorLocation(Arrivo)")
         ramo = "if(constint32Av=AvampostoDi(CurrentFloor+1)){EnterAvamposto(Av);return;}"
-        aperta = blocco(self.scale, "if(CurrentFloor>0&&bPortaAperta)")
-        in_ordine(aperta, ramo, "EnterFloor(CurrentFloor+1);")
-        in_ordine(self.scale, aperta, ramo, "EnterFloor(CurrentFloor+1);")
+        apertura = blocco(self.scale, "if(CurrentFloor>0&&!bPortaAperta)")
+        in_ordine(self.scale, apertura, "Checkpoint=CurrentFloor+1;", "TracciaDa=CurrentFloor;",
+                  ramo, "EnterFloor(CurrentFloor+1);")
+        self.assertEqual(self.scale.count("EnterFloor("), 1)
         in_ordine(self.azioni, 'if(K==TEXT("avamposto_scendi")){constint32F=AvampostoN*20+1;',
                   "ExitInterior();EnterFloor(F);return;", 'if(K==TEXT("avamposto_ritorno"))',
                   "ExitInterior();EnterCity();return;")
@@ -265,7 +372,8 @@ class Passaggi(unittest.TestCase):
     def test_finale_dedicato(self):
         in_ordine(self.finale, "ClearFloor();CurrentFloor=101;", 'InteriorKind=TEXT("finale_fondo");',
                   "FinFase=1;", "FinaleAbel(")
-        in_ordine(self.scale, "if(CurrentFloor+1>100){EnterFinale();return;}")
+        self.assertNotIn("EnterFinale(", self.scale)
+        in_ordine(self.scale, "if(CurrentFloor>=BoccaStart)return;", "EnterFloor(CurrentFloor+1);")
 
     def test_100_101_dal_gancio(self):
         # Una chiamata in stairs_down o nel collaudo non prova il percorso del gancio.

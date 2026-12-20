@@ -213,6 +213,7 @@ void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia,
             // Riproduce il criterio di EnterFloor dalla griglia, senza usare Pos come bersaglio.
             S.Atteso = Scala;
             int32 Migliore = -1;
+            int32 Preferito = INDEX_NONE;
             for (int32 Raggio = 0; Raggio < 8; ++Raggio)
             {
                 const FVector Asse = FRotator(0., Raggio * 45., 0.).Vector();
@@ -220,8 +221,30 @@ void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia,
                 for (int32 Passo = 1; Passo <= 8 && GM->IsWalkableWorld(Scala + Asse * GM->Tile * Passo); ++Passo) ++Tratto;
                 if (Tratto <= Migliore) continue;
                 Migliore = Tratto;
+                Preferito = Raggio;
                 S.Atteso = Tratto < 2 ? Scala : Scala + Asse * GM->Tile * FMath::Min(2.f, Tratto - .5f);
             }
+            // Se il tragitto principale era ostruito, verifica soltanto le alternative di EnterFloor.
+            // AppoggioScelto è il risultato dello sweep prima di muovere la capsula.
+            const FVector Scelta = GM->AppoggioScelto;
+            bool bAmmessa = FVector::Dist2D(Scelta, S.Atteso) < 1. || FVector::Dist2D(Scelta, Scala) < 1.;
+            for (int32 I = 0; I < 8 && !bAmmessa; ++I)
+            {
+                const FVector Asse = FRotator(0., I * 45., 0.).Vector();
+                if (I % 2 == 0 || (Migliore >= 1 && I == Preferito))
+                    bAmmessa = FVector::Dist2D(Scelta, Scala + Asse * GM->Tile) < 1.;
+            }
+            if (!GM->bArrivoVerificato || !bAmmessa || Scelta.ContainsNaN() || !GM->IsWalkableWorld(Scelta))
+            {
+                UE_LOG(LogTemp, Warning, TEXT("[ESITO_ARRIVO] verificato=%d ammesso=%d scelta=%s previsto=%s"),
+                    int32(GM->bArrivoVerificato), int32(bAmmessa), *Scelta.ToString(), *S.Atteso.ToString());
+                return Stop(TEXT("ko_appoggio"));
+            }
+            if (FVector::Dist2D(Scelta, S.Atteso) >= 1.)
+            {
+                UE_LOG(LogTemp, Display, TEXT("[ESITO_ARRIVO] alternativo=%s previsto=%s"), *Scelta.ToString(), *S.Atteso.ToString());
+            }
+            S.Atteso = Scelta;
         }
         const double Scarto = FVector::Dist2D(Pos, S.Atteso);
         const bool bCalpestabile = GM->IsWalkableWorld(Pos);

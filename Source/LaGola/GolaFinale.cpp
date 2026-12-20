@@ -17,6 +17,9 @@
 #include "Engine/PointLight.h"
 #include "Components/PointLightComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/SkeletalMesh.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 namespace {
@@ -315,13 +318,22 @@ void AGolaGameMode::EnterFinale() {
 	bFinMira = (FamPath == 2 || World.Onore >= 0.f) && !GolaFamigliaFinale::Strage(this) && !Flags.Contains(TEXT("mira_morta"));   // Mira è qui: Abel l'ha portata giù con sé
 	const bool bMzGiaFerita = Flags.Contains(TEXT("mira_pugnalata"));
 	if (bFinMira && !Flags.Contains(TEXT("fin_villaggio")))
-		GolaMiraFondo(this, GOF + FVector(180.f, 540.f, 0.f), bMzGiaFerita);
-	if (!P->SetActorLocation(GOF + FVector(0, -1600, 120))) { EnterCity(); return; }
+		GolaMiraFondo(this, GOF + FVector(350.f, 470.f, 0.f), bMzGiaFerita);
+	// Ingresso obliquo a 19 m da Abel, con la culla di lato rispetto al duello.
+    const FVector MzIngresso = GOF + FVector(-1140., -1220., 120.);
+    const FVector MzDuello = GOF + FVector(0., 300., 160.);
+    if (!P->SetActorLocation(MzIngresso)) { EnterCity(); return; }
+    const double MzYaw = (MzDuello - MzIngresso).Rotation().Yaw;
+    P->SetActorRotation(FRotator(0., MzYaw, 0.));
+    if (AController* MzOcchi = P->GetController())
+        MzOcchi->SetControlRotation(FRotator(-6.5, MzYaw, 0.));
+    UE_LOG(LogTemp, Display, TEXT("[FONDO] ingresso=%s asse=%.2f distanza=%.1f"),
+        *MzIngresso.ToString(), MzYaw, FVector::Dist2D(MzIngresso, MzDuello));
 	ShowArea(TEXT("PIANO 101 — IL FONDO"), TEXT("sale bianco, una culla vuota, e tuo fratello"));
 	Msg(TEXT("In fondo alla Gola non c'è il Cuore del Patto. C'è una culla. E in piedi accanto alla culla, alto come un uomo, c'è Abel."));
 	if (bFinMira && !bMzGiaFerita) { Flags.Add(TEXT("mira_pugnalata")); Msg(TEXT("Mira è lì. Ti vede, prova a chiamarti. Abel le si avvicina senza fretta e la pugnala, una volta, sotto le costole. «Lei voleva la zuppa. Io volevo il mondo.»")); }
 	GolaFamigliaFinale::Fondo(this, GOF + FVector(-260., 500., 0.));
-	if (!FinaleAbel(GOF + FVector(0, 300, 160), false)) { Msg(TEXT("Impossibile iniziare il duello.")); EnterCity(); return; }
+	if (!FinaleAbel(MzDuello, false)) { Msg(TEXT("Impossibile iniziare il duello.")); EnterCity(); return; }
 	Flags.Add(TEXT("fin_iniziato"));
 	if (TracciaDa == 100) GolaTraccia(TEXT("uscita_giocata 100"));
 	TracciaDa = 0;
@@ -439,6 +451,7 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 				GolaRiscontroServo(F, Uscita, bCasa);
 				if (MzRialzato != GolaFamigliaFinale::EGenitore::Assente)
 				{
+					GolaFamigliaFinale::AspettoRialzato(F, MzRialzato);
 					Flags.Add(TEXT("fam_servi"));
 					UE_LOG(LogTemp, Display, TEXT("[GENITORE] tra i servi id=%s nome=%s"), *F->GetName(), *G.Name);
 				}

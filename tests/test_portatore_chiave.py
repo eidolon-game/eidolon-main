@@ -34,7 +34,7 @@ class PortatoreChiave(unittest.TestCase):
         premio = funzione("GolaGameMode.cpp", "AGolaGameMode::OnKill")
         self.assertIn("else if (bKeyOnMob && !KeyDrop.IsValid())", premio)
         raccolta = funzione("GolaGameMode.cpp", "AGolaGameMode::CoinsTick")
-        self.assertRegex(raccolta, r"KeyDrop.Get\(\).*?Dist2D\(.*?bHasFloorKey = true; K->Destroy\(\); KeyDrop = nullptr;")
+        self.assertRegex(raccolta, r"KeyDrop.Get\(\).*?Dist2D\(.*?bHasFloorKey = true; GolaTraccia\(FString::Printf\(TEXT\(\"chiave %d\"\), CurrentFloor\)\); \} K->Destroy\(\); KeyDrop = nullptr;")
 
 
 if __name__ == "__main__":

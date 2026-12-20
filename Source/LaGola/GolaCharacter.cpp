@@ -1300,15 +1300,30 @@ void AGolaCharacter::Die() {
 	if (bGodMode) { HP = FMath::Max(HP, MaxHP * 0.25f); return; }   // invincibile (menu di prova, collaudi): nessuna morte, nemmeno dai danni nel tempo (luce/ombra, veleno) che non passano da TakeHit
 	if (HasPerk("seconda_vita") && !bSecondLifeUsed) { bSecondLifeUsed = true; HP = 1.f; IFrames = 1.5f; Say(TEXT("SECONDA VITA: qualcosa ti trattiene a 1 HP.")); return; }
 	Lacer = FMath::Min(100.f, Lacer + 5.f); ApplyLacerCap(); DeathFx = 4.f;   // schermata "sei caduto" disegnata dal HUD
-	if (auto* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GM->OnPlayerDied(this);
-	HP = MaxHP * 0.6f; Stamina = MaxStamina; Vuoto = FMath::Max(0.f, Vuoto - 30.f);
+	extern bool GolaArenaAttiva();
+    AGolaGameMode* MzMondo = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this));
+    const bool bMzCaduto = MzMondo && MzMondo->CurrentFloor >= 1 && MzMondo->CurrentFloor <= 100 &&
+        MzMondo->FinFase == 0 && !GolaArenaAttiva() && !FParse::Param(FCommandLine::Get(), TEXT("collaudo"));
+    if (MzMondo) MzMondo->OnPlayerDied(this);
+    HP = MaxHP * 0.6f; Stamina = MaxStamina; Vuoto = FMath::Max(0.f, Vuoto - 30.f);
 	Sete = 100.f; AcquaBenedetta = FMath::Max(AcquaBenedetta, 1); bAttacking = false; bRolling = false; bStaggered = false; PlayerAnimLock = 0.f; PlayerAnimCur.Empty(); if (GetMesh()) GolaAnimRate(GetMesh(), 1.f);   // risvegliandoti non resti sdraiato con l'animazione di morte (bug segnalato) e non muori subito di nuovo di sete
+    if (bMzCaduto && HP > 0.f && MzMondo->CurrentFloor == 0 && MzMondo->bArrivoVerificato)
+    {
+        UE_LOG(LogTemp, Display, TEXT("[RISVEGLIO] vita=%.1f massimo=%.1f monete=%d lacerazione=%.1f"), HP, MaxHP, Monete, Lacer);
+        MzMondo->SaveGame(TEXT("Risveglio a Soglia"));
+    }
 }
 
 // ---------------- Progression ----------------
+// Il rito non deve cancellare gli aumenti permanenti maturati durante il piano.
+static void GolaAvanzaVitaRito(AGolaCharacter* P, float Delta)
+{
+    AGolaGameMode* Mondo = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(P));
+    if (Mondo && Mondo->RitoVitaSalvata > 0.f) Mondo->RitoVitaSalvata += Delta;
+}
 void AGolaCharacter::AddXP(int32 Amount) {
 	XP += Amount;
-	while (XP >= Level * 100) { XP -= Level * 100; Level++; FreePoints += 2; PerkPoints += 1; MaxHP += 6; MaxStamina += 4; GolaSfx2D(this, TEXT("Livello"), 0.8f); Say(FString::Printf(TEXT("Livello %d! +2 punti attributo, +1 punto abilità (K)"), Level)); }
+	while (XP >= Level * 100) { XP -= Level * 100; Level++; FreePoints += 2; PerkPoints += 1; MaxHP += 6; GolaAvanzaVitaRito(this, 6.f); MaxStamina += 4; GolaSfx2D(this, TEXT("Livello"), 0.8f); Say(FString::Printf(TEXT("Livello %d! +2 punti attributo, +1 punto abilità (K)"), Level)); }
 	ApplyLacerCap();
 }
 void AGolaCharacter::ApplyLacerCap() { const float Cap = MaxHP * (1.f - Lacer / 200.f); HP = FMath::Min(HP, Cap); }
@@ -1551,7 +1566,7 @@ bool AGolaCharacter::SpendAttr(int32 TreeIdx) {   // alla Cyberpunk: i punti att
 	int32* V = A == "Forza" ? &StatForza : A == "Destrezza" ? &StatDestrezza : A == "Vita" ? &StatVita : A == "Spirito" ? &StatSpirito : &StatStamina;
 	if (*V >= FGolaSkillDB::MaxAttr) { Say(FString::Printf(TEXT("%s è già al massimo (%d)."), *FGolaSkillDB::AttrNome(T), FGolaSkillDB::MaxAttr)); return false; }
 	(*V)++; FreePoints--;
-	if (A == "Forza") { MaxHP += 2.f; HP += 2.f; } else if (A == "Vita") { MaxHP += 5.f; HP += 5.f; } else if (A == "Stamina") { MaxStamina += 3.f; Stamina += 3.f; }
+	if (A == "Forza") { MaxHP += 2.f; GolaAvanzaVitaRito(this, 2.f); HP += 2.f; } else if (A == "Vita") { MaxHP += 5.f; GolaAvanzaVitaRito(this, 5.f); HP += 5.f; } else if (A == "Stamina") { MaxStamina += 3.f; Stamina += 3.f; }
 	for (int32 t = 1; t <= 4; t++) if (*V == FGolaSkillDB::TierReq(t)) Say(FString::Printf(TEXT("%s %d: si apre la fascia %d dell'albero %s."), *FGolaSkillDB::AttrNome(T), *V, t, *FGolaSkillDB::TreeName(T)));
 	GolaSfx2D(this, TEXT("Livello"), 0.5f); return true;
 }

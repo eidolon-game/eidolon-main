@@ -66,13 +66,13 @@ class PrimaMissione(unittest.TestCase):
                   'if(K=="stairs_down"&&CurrentFloor==0&&DeepestFloor>1', 'PianoMissione()', 'OpenMenu(6);return;}',
                   'if(K=="stairs_down"){if(CurrentFloor>0&&!P->bHasFloorKey')
         scale = blocco(self.azioni, 'if(K=="stairs_down")')
-        self.assertTrue(scale.endswith('if(constint32Av=AvampostoDi(CurrentFloor+1)){EnterAvamposto(Av);return;}EnterFloor(CurrentFloor+1);return;'))
+        self.assertTrue(scale.endswith('if(constint32Av=AvampostoDi(CurrentFloor+1)){EnterAvamposto(Av);return;}constint32MzPartenza=CurrentFloor;EnterFloor(CurrentFloor+1);if(bArrivoVerificato&&CurrentFloor==MzPartenza+1&&(MzPartenza==0||MzPartenza==1))GolaPassoPiano(MzPartenza,CurrentFloor,MzPartenza==0?TEXT("gabbia"):TEXT("uscita"));return;'))
         self.assertNotIn(1, dict(fermate(sorgente("GolaOutpost.cpp"))))
         in_ordine(blocco(self.gm, "AGolaGameMode::EnterFloor("), 'CurrentFloor=F;',
                   'DeepestFloor=FMath::Max(DeepestFloor,F);', 'BuildFloorGeometry(F);',
                   'P->SetActorLocation(TileToWorld(StairsUp,140));', 'P->bHasFloorKey=false;')
-        in_ordine(self.azioni, 'if(K=="stairs_up")', 'if(CurrentFloor<=1){GArrivoCorde=true;EnterCity();return;}',
-                  'if(K=="return"){SaveGame(TEXT("PietradelRitorno"));EnterCity();')
+        in_ordine(self.azioni, 'if(K=="stairs_up")', 'if(CurrentFloor<=1){constboolbMzRientro=CurrentFloor==1;GArrivoCorde=true;EnterCity();', 'if(bMzRientro&&bArrivoVerificato&&CurrentFloor==0){GolaPassoPiano(1,0,TEXT("corda"));SaveGame(TEXT("Cordadirisalita"));}return;}',
+                  'if(K=="return"){constint32MzOrigine=CurrentFloor;SaveGame(TEXT("PietradelRitorno"));EnterCity();if(MzOrigine==1&&bArrivoVerificato&&CurrentFloor==0)GolaPassoPiano(1,0,TEXT("pietra"));')
         in_ordine(blocco(self.gm, "AGolaGameMode::EnterCity()"), 'CurrentFloor=0;', 'BuildCity();')
 
     def test_culla_e_domanda_per_persona(self):

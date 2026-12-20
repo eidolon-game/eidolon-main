@@ -287,10 +287,12 @@ void GolaIndiziPiano(AGolaGameMode* GM)
     {
         for (FInteractable& Cartello : GM->Interactables)
         {
-            if (Cartello.Kind == TEXT("luogo:servizio") && Cartello.Label.StartsWith(TEXT("Cappella dei Sette Ceri"))
-                && !Cartello.Label.Contains(TEXT("Sette ceri, sette versi")))
+            if (Cartello.Kind == TEXT("luogo:servizio") && IsValid(Cartello.Actor)
+                && Cartello.Label.StartsWith(TEXT("Cappella dei Sette Ceri — ")))
             {
-                Cartello.Label += TEXT(" Sotto le candele leggi «Sette ceri, sette versi. Chi li canta tutti fa dormire il pozzo.»");
+                // Il nome prima del trattino resta quello della mappa. La seconda riga si legge sul posto.
+                Cartello.Kind = TEXT("ninna:ceri");
+                Cartello.Label += TEXT("\nSotto le candele leggi «Sette ceri, sette versi. Chi li canta tutti fa dormire il pozzo.»");
             }
         }
         return;
@@ -312,7 +314,8 @@ bool GolaIndizioUsa(AGolaGameMode* GM, const FString& K, AGolaCharacter* P)
     const bool bPagina = K.StartsWith(TEXT("pagina:"));
     const bool bCanto = K.StartsWith(TEXT("lore:verso:"));
     const bool bTobia = K == TEXT("ninna:tobia");
-    if (!bPagina && !bCanto && !bTobia) return false;
+    const bool bCeri = K == TEXT("ninna:ceri");
+    if (!bPagina && !bCanto && !bTobia && !bCeri) return false;
     if (GM->InDialogue() || GM->FinFase != 0) return true;
 
     // È il bersaglio appena scelto da Interact. Non si aggiungono elementi mentre Best è in uso.
@@ -326,6 +329,15 @@ bool GolaIndizioUsa(AGolaGameMode* GM, const FString& K, AGolaCharacter* P)
         }
     }
     if (!Scelto) return true;
+    if (bCeri)
+    {
+        if (GM->CurrentFloor != 0 || GM->InInterior()) return true;
+        // E / A conserva la descrizione del servizio. L'iscrizione resta leggibile anche dopo il messaggio.
+        FString Cartello, Descrizione;
+        if (Scelto->Label.Split(TEXT("\n"), &Cartello, nullptr) && Cartello.Split(TEXT(" — "), nullptr, &Descrizione))
+            GM->Msg(Descrizione);
+        return true;
+    }
     if (bTobia)
     {
         if (GM->CurrentFloor != 0 || GM->InteriorKind != TEXT("inn")) return true;

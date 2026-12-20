@@ -11,3 +11,7 @@ void GolaTraccia(const FString& Evento);
 
 // Chiamare prima dell'effetto. Il totale compare dal prossimo evento reale.
 void GolaTracciaAiuto();
+
+// Nel registro del motore, senza modificare il formato della traccia di percorso.
+void GolaPassoPiano(int32 Da, int32 A, const TCHAR* Via);
+void GolaPassoInterrotto();

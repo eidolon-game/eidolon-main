@@ -1,4 +1,5 @@
 #include "GolaDialogue.h"
+#include "GolaContratto.h"
 
 static FGolaChoice C(const TCHAR* T, int32 Next, const TCHAR* Race = TEXT(""), int32 Rep = 0, const TCHAR* Flag = TEXT(""), const TCHAR* Req = TEXT("")) { FGolaChoice c; c.Text = T; c.Next = Next; c.RepRace = Race; c.RepDelta = Rep; c.Flag = Flag; c.RequireFlag = Req; return c; }
 static FGolaNode N(const TCHAR* S, const TCHAR* L, TArray<FGolaChoice> Ch = {}) { FGolaNode n; n.Speaker = S; n.Line = L; n.Choices = Ch; return n; }
@@ -36,6 +37,23 @@ FGolaDialogue FGolaDialogueDB::Get(const FString& Id, const TSet<FString>& F, in
 			N(TEXT("Brannock"), TEXT("Perché quando la guerra finisce, uno dei due ha ancora bisogno di un fabbro. E io sarò lì. Non è cinismo, ragazzo. È sopravvivenza. I nani vivono poco, come voi. Per colpa vostra, dicono gli elfi."), { C(TEXT("Ci credi?"), 2), C(TEXT("Lasciamo perdere."), -1) }),
 			N(TEXT("Brannock"), TEXT("Credo nell'acciaio. Ma ho visto il Re delle Ossa, una volta, al piano dieci. Aveva una corona umana. Fai tu."), { C(TEXT("Grazie, Brannock."), -1, TEXT("Nani"), 2), C(TEXT("Quella salamandra nella forgia... la vendi?"), 3, TEXT("Nani"), 0, TEXT("fam_salamandra"), TEXT("exam_done_once")) }),
 			N(TEXT("Brannock"), TEXT("Non si vende. Ma hai passato l'esame della Gilda, quindi non sei del tutto inutile. Prendila. Morde. Ogni tanto si mette davanti ai colpi: non chiedermi perché."), {}),
+		};
+	} else if (Id == TEXT("brannoc_banco") && GolaContrattoRitorno(F, Floor)) {
+		D.Nodes = {
+			N(TEXT("Brannock"), TEXT("Dimmi. Ferro o carta?"), {
+				C(TEXT("Usa la fucina."), -1, TEXT(""), 0, TEXT("t4_banco")),
+				C(TEXT("Torno più tardi."), -1)
+			})
+		};
+	} else if (Id == TEXT("brannoc_contratto") && GolaContrattoRitorno(F, Floor)) {
+		const bool bGiaVisto = F.Contains(TEXT("contratto_campana")) || F.Contains(TEXT("patto_contratto"));
+		FString Riga = bGiaVisto ? TEXT("Brannock riapre il contratto in nanico.") : TEXT("Brannock srotola il contratto in nanico.");
+		if (F.Contains(TEXT("patto_incisione"))) Riga += TEXT(" Riconosci i segni dell’incisione col re.");
+		else if (F.Contains(TEXT("patto_statua"))) Riga += TEXT(" Pensi alla mano sulla spalla di Ardovan.");
+		D.Nodes = {
+			N(TEXT("Brannock"), *Riga, { C(TEXT("Leggimelo."), -1, TEXT(""), 0, TEXT("t4_leggi")), C(TEXT("Non ora."), -1) }),
+			N(TEXT("Brannock traduce"), TEXT("«Per il re degli uomini, una campana d’ossidiana senza batacchio.» Più sotto, due parole. «Un fagotto.»"),
+				{ C(TEXT("Restituisci il contratto."), -1, TEXT(""), 0, TEXT("t4_letto")) }),
 		};
 	} else if (Id == "gilda") {
 		D.Nodes = {

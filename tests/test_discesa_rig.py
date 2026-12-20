@@ -112,7 +112,7 @@ class Simulatore:
         self.creati.append(n)
         rig = Scheletro()
         self.oggetti[f"{d}/SK_{n}"] = Corpo(rig)
-        for key in imp.RUOLI:
+        for key in getattr(self, "azioni", imp.RUOLI):
             if key == "Walk" and self.errore == "assente":
                 continue
             c = Clip(rig, "Armature_"+key)
@@ -254,6 +254,98 @@ class Discesa(unittest.TestCase):
         self.assertEqual(rig["Rahu"], "Surtr_dalla_Fiamma_Nera")
         self.assertEqual(rig["Matrona del Velluto"], "Matrona_Velluto")
         self.assertNotIn("Matrona_del_Velluto", nomi)
+
+
+class Patto(unittest.TestCase):
+    def test_ouroboros_due_passaggi(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/"tests") as temp:
+            root = Path(temp).resolve()
+            (root/"Content").mkdir()
+            ue = Simulatore(root)
+            ue.azioni = imp.RUOLI | {"Command", "Eat"}
+            nomi = imp.PATTO["ouroboros"]
+            for nome in nomi:
+                corpo = b"Kaydara FBX Binary  \0\x1a\0LimbNode Cluster Skin " + nome.encode()
+                clip = b"".join(b"Armature|"+x.encode()+b"\0\x01AnimStack" for x in sorted(ue.azioni))
+                (root/f"SK_{nome}.fbx").write_bytes(corpo + clip)
+            m = root/"simulazione.json"
+            inv.scrivi(m, imp.piano(root, "ouroboros", nomi))
+            with patch.object(imp, "verifica_disco"):
+                for _ in range(2):
+                    imp.esegui(ue, root, m, root, "ouroboros")
+            self.assertEqual(ue.creati, list(nomi))
+            self.assertEqual(len(ue.salvati), 2)
+            self.assertEqual(len(ue.oggetti), 20)
+            for nome in nomi:
+                dest = f"{imp.cr.RADICE}/{nome}"
+                self.assertIn(f"{dest}/A_{nome}_Command", ue.oggetti)
+
+    def test_regina_e_forme_reali(self):
+        nomi, boss, rig, _ = inv.catalogo(BASE, [], vr)
+        self.assertEqual(nomi["Morrigan"], {"Morrigan, la Regina del Velluto"})
+        self.assertEqual(rig["Morrigan, la Regina del Velluto"], "Morrigan")
+        for piano, modelli in [(5, ("Annis_Faccia_Blu", "Annis_dalle_Mille_Dita")),
+                               (10, ("Gashadokuro", "Re_delle_Ossa_Cave")),
+                               (80, imp.PATTO["ouroboros"]), (95, imp.PATTO["prima_gola"])]:
+            effettivi = tuple(rig.get(b["nome"], b["nome"].replace(" ", "_"))
+                              for b in boss if b["piano"] == piano)
+            self.assertEqual(effettivi, modelli)
+
+    def test_gruppi_chiusi(self):
+        for nome, gruppo in imp.PATTO.items():
+            self.assertEqual(imp.selezione(nome, gruppo), gruppo)
+            with self.assertRaises(ValueError):
+                imp.selezione(nome, gruppo[:-1])
+            with self.assertRaises(ValueError):
+                imp.selezione(nome, ("Gashadokuro",))
+        self.assertFalse(imp.PADRONI_PATTO.intersection(imp.cr.NOMI))
+        for gruppo in imp.PRIMI.values():
+            self.assertFalse(imp.PADRONI_PATTO.intersection(gruppo))
+
+    def test_comando_richiesto(self):
+        with patch.object(imp.cr, "leggi_fbx", return_value={"clip": sorted(imp.RUOLI)}), \
+             patch.object(Path, "resolve", lambda p, **kw: p):
+            with self.assertRaisesRegex(ValueError, "Command"):
+                imp.piano(ROOT, "morrigan", ["Morrigan"])
+
+    def controlla(self, problema="", esito="rig"):
+        nome = "Re_delle_Ossa_Cave"
+        def verifica(path, classe):
+            self.assertTrue(path.startswith("LaGola/Nemici/" + nome + "/A_" + nome + "_"))
+            a = path.split("_")[-1]
+            if a == "Command" and problema == a:
+                return {"stato": "assente"}
+            if a == problema:
+                return {"stato": "ok", "scheletro": "diverso"}
+            if a not in imp.RUOLI | {"Command"}:
+                return {"stato": "assente"}
+            return {"stato": "ok", "scheletro": "giusto"}
+        dati = {nome: dict(clip=list(imp.RUOLI), stato="completo", scheletro="giusto")}
+        v = dict(codice=nome, esito=esito, tipo="boss evoluto", scheletro="giusto",
+                 corpo=vr.percorso(nome, "Nemici"))
+        return inv.controlla_scelta(v, dati, SimpleNamespace(controlla=verifica), vr, imp)
+
+    def test_prefisso_reale_e_ruoli(self):
+        self.assertTrue(self.controlla()["ok"])
+        for key in ["Hurt", "Command", "Attack2", "Special", "Hit", "Attack1"]:
+            self.assertIn(key, self.controlla(key)["problemi"])
+        for esito in ("rig base", "statico", "primitive"):
+            self.assertFalse(self.controlla(esito=esito)["ok"])
+
+    def test_mimic(self):
+        for scheletro in ("altro", "cassa"):
+            arch = SimpleNamespace(controlla=lambda *args: dict(stato="ok", scheletro=scheletro))
+            v = dict(codice="Mimic", esito="rig Mimic", corpo=vr.MIMIC, scheletro="cassa")
+            r = inv.controlla_scelta(v, {}, arch, vr, imp)
+            self.assertEqual(r["ok"], scheletro == "cassa")
+
+    def test_gruppo_parziale_escluso(self):
+        voci = {n: dict(azione="candidato") for n in imp.PADRONI_PATTO}
+        voci["Ouroboros_Spezzato"]["azione"] = "verifica"
+        r = inv.rapporto_patto([], [], voci, SimpleNamespace(prove={}), vr, imp)
+        self.assertNotIn("ouroboros", r["gruppi"])
+        self.assertIn("ouroboros", r["esclusioni"])
+        self.assertEqual(list(r["gruppi"]), ["morrigan", "prima_gola"])
 
 
 if __name__ == "__main__":

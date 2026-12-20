@@ -64,8 +64,14 @@ def catalogo(progetto, raw, vr):
     for nome, ident in re.findall(r'TEXT\("([^"]+)"\)\)\s*return TEXT\("([^"]+)"\)', blocco):
         nomi[ident].add(nome)
         rig[nome] = ident
+    velluto = (src / "GolaVelluto.cpp").read_text(encoding="utf-8-sig")
+    titoli = re.findall(r'\{\s*TEXT\("([^"]*Regina[^"]*)"\),\s*FLinearColor', velluto)
+    if 'Def.Name == TEXT("Regina delle Succubi")' not in foe or 'CreatureAsset = CreatureFor(BossName)' not in foe:
+        raise ValueError("Verificare il modello delle regine in GolaFoe")
     for nome, ident in re.findall(r'\{\s*TEXT\("([^"]+)"\),\s*TEXT\("([^"]+)"\)\s*\}', blocco):
-        nomi[ident].add(nome + " Regina")
+        titolo, = [t for t in titoli if t.startswith(nome)]
+        nomi[ident].add(titolo)
+        rig[titolo] = ident
     for ident in raw:
         if ident.startswith("Cortigiana_") and "Cortigiana_" in blocco:
             nomi[ident].add(ident.replace("_", " ", 1))
@@ -118,12 +124,25 @@ def pacchetto(arch, vr, ident, clip, necessari):
     return dict(stato="assente", prove=prove)
 
 
-def inventario(progetto, cartella, content, vr, imp):
+def inventario(progetto, cartella, content, vr, imp, patto=False):
     raw = {p.stem[3:]: p for p in sorted(cartella.glob("SK_*.fbx"))}
     if not raw or len({n.lower() for n in raw}) != len(raw):
         raise ValueError("Origine vuota o nomi ambigui")
     nomi, boss, rig, statici = catalogo(progetto, raw, vr)
     arch = vr.Archivio(content)
+    if patto:
+        src = progetto / "Source" / "LaGola"
+        game, chest = [(src / f).read_text(encoding="utf-8-sig") for f in ("GolaGameMode.cpp", "GolaChest.cpp")]
+        cripte = vr.catalogo(game, chest)
+        regina, = nomi["Morrigan"]
+        successivi = [dict(nome=regina, base="Regina delle Succubi", tipo="regina", piano=69, forma="?")]
+        successivi += [v for v in boss if v["piano"] in (80, 95)]
+        for voce in cripte + successivi:
+            vr.risolvi(voce, rig, statici, arch)
+        if {v["codice"] for v in successivi} != imp.PADRONI_PATTO:
+            raise ValueError("Le destinazioni dei padroni del Patto sono cambiate")
+        richiesti = {v["codice"] for v in cripte + successivi}
+        raw = {n: p for n, p in raw.items() if n in richiesti}
     voci = {}
     for ident, path in raw.items():
         if not re.fullmatch(r"[A-Za-z0-9_]+", ident) or path.resolve().parent != cartella.resolve():
@@ -133,9 +152,10 @@ def inventario(progetto, cartella, content, vr, imp):
             v["clip"] = indice(path)
         except (ValueError, struct.error) as e:
             v.update(clip=[], errore=str(e))
-        v["ruoli_fbx_assenti"] = sorted(imp.RUOLI.difference(v["clip"]))
+        necessari = imp.ruoli(ident)
+        v["ruoli_fbx_assenti"] = sorted(necessari.difference(v["clip"]))
         v["destinazione"] = f"{imp.cr.RADICE}/{ident}"
-        v.update(pacchetto(arch, vr, ident, v["clip"], imp.RUOLI))
+        v.update(pacchetto(arch, vr, ident, v["clip"], necessari))
         dest = content / "LaGola" / "Creatures" / ident
         if v["stato"] != "assente":
             v["azione"] = "conserva" if v["stato"] == "completo" else "verifica"
@@ -148,6 +168,8 @@ def inventario(progetto, cartella, content, vr, imp):
         else:
             v["azione"] = "candidato"
 
+    if patto:
+        return rapporto_patto(cripte, successivi, voci, arch, vr, imp)
     for voce in boss:
         vr.risolvi(voce, rig, statici, arch)
     speciali = [vr.risolvi(dict(nome=n, base=n, tipo="speciale", forma="?"), rig, statici, arch)
@@ -173,6 +195,67 @@ def inventario(progetto, cartella, content, vr, imp):
                 gruppi=gruppi, boss=boss, speciali=speciali, senza_fbx=mancanti, inventario=voci)
 
 
+def controlla_scelta(voce, voci, arch, vr, imp):
+    """Un ripiego valido non dimostra che la forma richiesta sia installata."""
+    ident = voce["codice"]
+    corpo = voce["corpo"]
+    if voce["esito"] == "rig Mimic":
+        morso = arch.controlla(vr.MORSO, "AnimSequence")
+        ok = morso["stato"] == "ok" and morso.get("scheletro") == voce["scheletro"]
+        return dict(ok=ok, clip=["Morso"] if ok else [], percorso=vr.MORSO)
+    if voce["esito"] == "ratto procedurale":
+        return dict(ok=False, motivo="Ratto statico prioritario, controllare separatamente il rig con rattivecchi")
+    if voce["esito"] != "rig":
+        return dict(ok=False, motivo="Forma dedicata non caricata", clip=[])
+    if not corpo.endswith(f"/SK_{ident}") or ident not in voci:
+        return dict(ok=False, motivo="Corpo o FBX non riscontrato")
+    dati = voci[ident]
+    necessari = imp.ruoli(ident)
+    if voce["tipo"].startswith(("boss", "miniboss")):
+        necessari = necessari | {"Command"}
+    # Anche una clip opzionale già presente può avere precedenza nel gioco.
+    cartella = corpo.rsplit("/", 1)[0]
+    presenti, problemi = [], {}
+    opzionali = {"Attack1", "Attack3", "Hit", "Special", "Jump", "Command"}
+    for azione in sorted(set(dati["clip"]) | necessari | opzionali):
+        path = f"{cartella}/A_{ident}_{azione}"
+        p = arch.controlla(path, "AnimSequence")
+        if p["stato"] == "assente" and azione not in necessari and azione not in dati["clip"]:
+            continue
+        if p["stato"] != "ok":
+            problemi[azione] = p["stato"]
+        elif p["scheletro"] != voce["scheletro"]:
+            problemi[azione] = "scheletro diverso"
+        else:
+            presenti.append(azione)
+    ok = not problemi and dati["stato"] == "completo" and dati["scheletro"] == voce["scheletro"]
+    return dict(ok=ok, clip=presenti, problemi=problemi, necessari=sorted(necessari))
+
+
+def rapporto_patto(cripte, successivi, voci, arch, vr, imp):
+    for voce in cripte + successivi:
+        voce["verifica"] = controlla_scelta(voce, voci, arch, vr, imp)
+    lacune = [v["nome"] for v in cripte if not v["verifica"]["ok"]]
+    corpi = defaultdict(list)
+    for voce in cripte:
+        if voce["scheletro"]:
+            corpi[voce["corpo"]].append(voce["nome"])
+    condivisi = {k: v for k, v in corpi.items() if len(v) > 1}
+    gruppi, esclusioni = {}, {}
+    for gruppo, lista in imp.PATTO.items():
+        azioni = {n: voci.get(n, {}).get("azione", "FBX assente") for n in lista}
+        if all(a == "candidato" for a in azioni.values()):
+            gruppi[gruppo] = list(lista)
+        else:
+            esclusioni[gruppo] = azioni
+    risolti = [v for v in cripte if v["verifica"]["ok"]]
+    return dict(sintesi=dict(cripte=len(cripte), confermati=len(risolti), lacune=lacune,
+                             clip=sum(len(v["verifica"]["clip"]) for v in risolti),
+                             forme_condivise=condivisi, gruppi=list(gruppi)),
+                cripte=cripte, successivi=successivi, gruppi=gruppi, esclusioni=esclusioni,
+                inventario=voci, pacchetti=arch.prove)
+
+
 def scrivi(path, dati):
     with path.open("x", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, indent=2)
@@ -185,6 +268,8 @@ def main():
     parser.add_argument("--fbx", type=Path, required=True)
     parser.add_argument("--content", type=Path, required=True)
     parser.add_argument("--rapporto", type=Path)
+    parser.add_argument("--patto", action="store_true",
+                        help="Controlla le Cripte e propone solo Morrigan, Ouroboros e Prima Gola")
     parser.add_argument("--gruppo")
     parser.add_argument("--manifest", type=Path)
     a = parser.parse_args()
@@ -195,7 +280,7 @@ def main():
                      str(progetto / "Content/Python"), str(progetto / "Tools")]
     import verifica_rig_cripte as vr
     import gola_discesa_rig as imp
-    rapporto = inventario(progetto, a.fbx.resolve(strict=True), a.content.resolve(strict=True), vr, imp)
+    rapporto = inventario(progetto, a.fbx.resolve(strict=True), a.content.resolve(strict=True), vr, imp, a.patto)
     print(json.dumps(rapporto["sintesi"], ensure_ascii=False))
     if a.gruppo:
         if a.gruppo not in rapporto["gruppi"]:

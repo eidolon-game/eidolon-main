@@ -6,6 +6,7 @@
 #include "GolaGameMode.h"
 #include "GolaCharacter.h"
 #include "GolaFoe.h"
+#include "GolaPatto.h"
 #include "GolaGear.h"
 #include "GolaNinna.h"
 #include "AIController.h"
@@ -179,6 +180,7 @@ void AGolaGameMode::VellutoArresa(AGolaFoe* F) {
 			if (World.Onore >= 0.f)
 			{
 				Flags.Add(TEXT("morrigan_risparmiata"));
+				GolaPatto::Morrigan(this);
 				GolaIndizioDialogo(this, TEXT("morrigan_risparmiata"), P);
 				UE_LOG(LogTemp, Display, TEXT("[REGINE] resa=verso"));
 			}

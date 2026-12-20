@@ -19,6 +19,8 @@ namespace GolaTracciaInterna
         int64 ByteScritti = 0;
         int32 Sequenza = 0;
         int32 Aiuti = 0;
+        int32 PassiPiano = 0;
+        bool bPrimaChiusa = false;
         bool bAttiva = false;
     };
 
@@ -168,6 +170,7 @@ void GolaTracciaInizio(bool bRipresa)
     Stato.Inizio = FPlatformTime::Seconds();
     Stato.bAttiva = true;
     if (FParse::Param(FCommandLine::Get(), TEXT("partitadio"))) GolaTracciaAiuto();
+    Stato.bPrimaChiusa = bRipresa;
     Scrivi(Avvio(bRipresa));
 }
 
@@ -195,4 +198,25 @@ void GolaTraccia(const FString& Evento)
         return;
     }
     Scrivi(Evento);
+    if (Evento == TEXT("chiave 1")) GolaPassoPiano(1, 1, TEXT("chiave"));
+}
+
+void GolaPassoInterrotto()
+{
+    GolaTracciaInterna::Stato.bPrimaChiusa = true;
+}
+
+void GolaPassoPiano(int32 Da, int32 A, const TCHAR* Via)
+{
+    check(IsInGameThread());
+    auto& S = GolaTracciaInterna::Stato;
+    if (!S.bAttiva || S.bPrimaChiusa) return;
+    const bool bInizio = S.PassiPiano == 0 && Da == 0 && A == 1;
+    const bool bChiave = S.PassiPiano == 1 && Da == 1 && A == 1;
+    const bool bFine = Da == 1 && ((A == 0 && S.PassiPiano > 0) || (A == 2 && S.PassiPiano == 2));
+    if (!bInizio && !bChiave && !bFine) { S.bPrimaChiusa = true; return; }
+    ++S.PassiPiano;
+    UE_LOG(LogTemp, Display, TEXT("[PASSO_PIANO] id=%s seq=%d aiuti=%d da=%d a=%d via=%s"),
+        *S.Id, S.PassiPiano, S.Aiuti, Da, A, Via);
+    S.bPrimaChiusa = bFine;
 }

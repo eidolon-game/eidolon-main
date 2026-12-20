@@ -171,7 +171,14 @@ void AGolaGameMode::BuildBorgo(TSet<FIntPoint>& Used, TFunctionRef<void(FVector,
 		for (int32 t = 0; t < 4; t++) { const FVector K = C + FVector((t & 1) ? 780.f : -780.f, (t & 2) ? 780.f : -780.f, 0); Tree(K, R.FRandRange(0.9f, 1.15f), false); Add(ILegno, K + FVector(0, (t & 2) ? -170.f : 170.f, 25), FVector(1.6f, 0.4f, 0.45f)); }   // alberi agli angoli e panche sotto
 		for (int32 l = 0; l < 2; l++) { const FVector Lp = C + FVector(l ? 520.f : -520.f, 0, 0); if (Lampione) Prop(Lampione, Lp, FVector(1), FLinearColor(1, 1, 1, 0)); else Prop(CylMesh, Lp + FVector(0, 0, 160), FVector(0.15f, 0.15f, 3.2f), FLinearColor(0.15f, 0.15f, 0.15f)); }
 		switch (Pz.Tipo) {
-		case 0: { Add(IPietra, C + FVector(0, 0, 60), FVector(2.4f, 2.4f, 1.2f)); if (Statua) Prop(Statua, C + FVector(0, 0, 120), FVector(1.4f), FLinearColor(1, 1, 1, 0)); else Prop(CylMesh, C + FVector(0, 0, 300), FVector(0.8f, 0.8f, 3.6f), FLinearColor(0.6f, 0.6f, 0.58f));   // statua del primo Re
+		case 0: { Add(IPietra, C + FVector(0, 0, 60), FVector(2.4f, 2.4f, 1.2f));
+            extern float GolaTerrenoAltezza(float, float);
+            extern AActor* GolaStatuaArdovan(AGolaGameMode*, const FVector&);
+            const FVector PiediRe = C + FVector(0., 0., GolaTerrenoAltezza(C.X, C.Y) + 120.);
+            if (!GolaStatuaArdovan(this, PiediRe))
+            {
+                if (Statua) Prop(Statua, C + FVector(0, 0, 120), FVector(1.4f), FLinearColor(1, 1, 1, 0)); else Prop(CylMesh, C + FVector(0, 0, 300), FVector(0.8f, 0.8f, 3.6f), FLinearColor(0.6f, 0.6f, 0.58f));
+            }
 			Add(ILegno, C + FVector(-600, 450, 160), FVector(0.25f, 0.25f, 3.2f)); Add(ILegno, C + FVector(-480, 450, 160), FVector(0.25f, 0.25f, 3.2f)); Add(ILegno, C + FVector(-540, 450, 330), FVector(1.6f, 0.25f, 0.25f));   // la forca, vuota
 			Cartello(C + FVector(0, -300, 0), TEXT("luogo:statua"), TEXT("Statua di Re Ardovan I, che accese la Fiamma")); break; }
 		case 1: { for (int32 k = 0; k < 4; k++) Add(IPietra, C + FVector((k & 1) ? 450.f : -450.f, (k & 2) ? 350.f : -350.f, 200), FVector(0.5f, 0.5f, 4.f)); Add(ILegno, C + FVector(0, 0, 420), FVector(10.f, 8.f, 0.3f));   // loggia del mercato coperto
@@ -193,8 +200,8 @@ void AGolaGameMode::BuildBorgo(TSet<FIntPoint>& Used, TFunctionRef<void(FVector,
 		case 4: Add(IPietra, C + FVector(0, 0, 160), FVector(4.f, 4.f, 3.2f)); Add(IPietra, C + FVector(250, 250, 400), FVector(1.6f, 1.6f, 8.f)); Add(ILegno, C + FVector(-500, -350, 60), FVector(0.3f, 4.f, 1.2f)); break;   // posto di guardia con torretta e sbarra
 		default: HouseInst(IStalla, MStalla, C, FVector(1.6f, 1.4f, 1.6f), 90.f); for (int32 k = 0; k < 5; k++) Add(ITronco, C + FVector(-500, -400 + k * 70, 30 + (k % 2) * 60), FVector(0.3f, 0.3f, 3.f)); break;
 		}
-		Cartello(C + FVector(0, -1000.f, 0), FString(TEXT("luogo:servizio")), FString::Printf(TEXT("%s — %s"), Sv.Nome, Sv.Desc));
-		CityDoors.Add(FString(Sv.Nome), C + FVector(0, -900.f, 0));
+		Cartello(C + (Sv.Tipo == 3 ? FVector(120, -510, 0) : FVector(0, -1000.f, 0)), FString(TEXT("luogo:servizio")), FString::Printf(TEXT("%s — %s"), Sv.Nome, Sv.Desc));
+		CityDoors.Add(FString(Sv.Nome), C + (Sv.Tipo == 3 ? FVector(0, -630, 0) : FVector(0, -900.f, 0)));
 	}
 	// ---- 3) LA GOLA AL CENTRO (come Orth attorno all'Abisso): la voragine, l'orlo, le piattaforme sul vuoto, gli argani dei Discensori
 	const FVector GC = GolaVoragine; const float RG = GolaRaggio; const float RMura = 19500.f;

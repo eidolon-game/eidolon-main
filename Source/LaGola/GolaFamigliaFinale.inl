@@ -37,6 +37,37 @@ namespace GolaFamigliaFinale
 		return EGenitore::Assente;
 	}
 
+	// Dopo BeginPlay il Servo ha gia' il corpo e le animazioni. Ripristina
+	// solo l'aspetto domestico della prima vittima, lasciando intatta la capsula.
+	static void AspettoRialzato(AGolaFoe* Servo, EGenitore Chi)
+	{
+		if (Chi == EGenitore::Assente || !IsValid(Servo)) return;
+		USkeletalMeshComponent* Figura = Servo->GetMesh();
+		const UCapsuleComponent* Capsula = Servo->GetCapsuleComponent();
+		const USkeletalMesh* Corpo = IsValid(Figura) ? Figura->GetSkeletalMeshAsset() : nullptr;
+		const TCHAR* Atteso = Chi == EGenitore::Isaia
+			? TEXT("/Game/LaGola/Creatures/Cittadino_1/SK_Cittadino_1.SK_Cittadino_1")
+			: TEXT("/Game/LaGola/Creatures/Cittadino_2/SK_Cittadino_2.SK_Cittadino_2");
+		if (!Servo->bRigged || !IsValid(Capsula) || !IsValid(Corpo) || Corpo->GetPathName() != Atteso)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[GENITORE_ASPETTO] modello diverso per %s, atteso %s, trovato %s"),
+				*Servo->GetName(), Atteso, *GetPathNameSafe(Corpo));
+			return;
+		}
+
+		const FBoxSphereBounds Limiti = Corpo->GetImportedBounds();
+		const double Altezza = 2. * Limiti.BoxExtent.Z;
+		const double Scala = Altezza >= 1. && Altezza <= 2.5 ? 100. : 1.;
+		// Stessa base dei piedi di GolaGroundRig, qui relativa alla capsula.
+		FVector Posizione = Figura->GetRelativeLocation();
+		Posizione.Z = -Capsula->GetUnscaledCapsuleHalfHeight() - (Limiti.Origin.Z - Limiti.BoxExtent.Z) * Scala;
+		Figura->SetRelativeScale3D(FVector(Scala));
+		Figura->SetRelativeLocation(Posizione);
+		Figura->EmptyOverrideMaterials();
+		UE_LOG(LogTemp, Display, TEXT("[GENITORE_ASPETTO] id=%s corpo=%s altezza_cm=%.2f materiali=%d"),
+			*Servo->GetName(), *Corpo->GetName(), Altezza * Scala, Figura->GetNumMaterials());
+	}
+
 	static void Fondo(AGolaGameMode* GM, const FVector& Punto)
 	{
 		const EGenitore Chi = Vivo(GM);

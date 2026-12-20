@@ -6,6 +6,19 @@ import re
 import gola_cripte_rig as cr
 
 RUOLI = cr.RUOLI | {"Hurt"}
+PATTO = {
+    "ouroboros": ("Ouroboros_di_Cenere", "Ouroboros_Spezzato"),
+    "morrigan": ("Morrigan",),
+    "prima_gola": ("La_Prima_Gola", "La_Prima_Gola_Sazia"),
+}
+PADRONI_PATTO = frozenset(n for gruppo in PATTO.values() for n in gruppo)
+
+
+def ruoli(nome):
+    # GolaFoe usa Command sia nel combattimento sia nella trasformazione.
+    return RUOLI | {"Command"} if nome in PADRONI_PATTO else RUOLI
+
+
 PRIMI = {
     "bakunawa": ("Bakunawa", "Bakunawa_Mangialune"),
     "camazotz": ("Camazotz", "Camazotz_di_Xibalba"),
@@ -21,7 +34,10 @@ def selezione(gruppo, nomi):
         raise ValueError("Occorrono uno o due modelli distinti")
     if any(not re.fullmatch(r"[A-Za-z0-9_]+", n) for n in nomi):
         raise ValueError("Identificativo non valido")
-    if gruppo in PRIMI:
+    if gruppo in PATTO:
+        if nomi != PATTO[gruppo]:
+            raise ValueError("Gruppo del Patto incompleto o in ordine errato")
+    elif gruppo in PRIMI:
         if nomi != tuple(n for n in PRIMI[gruppo] if n in nomi):
             raise ValueError("Modelli estranei al gruppo")
     elif gruppo != "singolo_" + nomi[0] or len(nomi) != 1 or any(nomi[0] in g for g in PRIMI.values()):
@@ -37,8 +53,9 @@ def sorgenti(cartella, nomi):
         if f.resolve(strict=True).parent != root:
             raise ValueError(f"Sorgente esterna per {nome}")
         voce = cr.leggi_fbx(f)
-        if not RUOLI.issubset(voce["clip"]):
-            raise ValueError(f"Ruoli assenti per {nome}: {sorted(RUOLI-set(voce['clip']))}")
+        mancanti = ruoli(nome).difference(voce["clip"])
+        if mancanti:
+            raise ValueError(f"Ruoli assenti per {nome}: {sorted(mancanti)}")
         dati[nome] = voce
     if len({v["sha256"] for v in dati.values()}) != len(dati):
         raise ValueError("Due forme con lo stesso FBX")

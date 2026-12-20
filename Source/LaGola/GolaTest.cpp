@@ -2367,6 +2367,53 @@ void AGolaCharacter::PartitaTick(float Dt) {
         {
             StuckN++;
             Note(FString::Printf(TEXT("BLOCCATO a (%.0f,%.0f,%.0f) verso (%.0f,%.0f) — %s [%s]"), GetActorLocation().X, GetActorLocation().Y, GetActorLocation().Z, Goal.X, Goal.Y, GM->KeyDrop.IsValid() ? TEXT("chiave") : bHasFloorKey ? TEXT("scale") : TEXT("nemico"), *PathInfo));
+            // Un solo sondaggio diagnostico per blocco, anche davanti a un nemico.
+            // La guida effettiva puo' essere diversa dalla meta e da Wp.
+            FHitResult MzUrto;
+            {
+                const UCapsuleComponent* QaCap = GetCapsuleComponent();
+                const FVector QaQui = QaCap->GetComponentLocation();
+                const FVector QaPasso = Dist < 300.f ? Goal : Wp;
+                const double QaLungo = Steer.Size2D();
+                const double QaSonda = FMath::Min(120., QaLungo);
+                const ECollisionChannel QaCanale = QaCap->GetCollisionObjectType();
+                const bool bQaDirezione = QaSonda > KINDA_SMALL_NUMBER && !Steer.ContainsNaN();
+                FCollisionQueryParams QaFiltro;
+                QaFiltro.AddIgnoredActor(this);
+                const bool bQaHit = bQaDirezione && GetWorld()->SweepSingleByChannel(
+                    MzUrto, QaQui, QaQui + Steer.GetSafeNormal2D() * QaSonda, QaCap->GetComponentQuat(),
+                    QaCanale, FCollisionShape::MakeCapsule(QaCap->GetScaledCapsuleRadius(), QaCap->GetScaledCapsuleHalfHeight()),
+                    QaFiltro, FCollisionResponseParams(QaCap->GetCollisionResponseToChannels()));
+                const AActor* QaAttore = bQaHit ? MzUrto.GetActor() : nullptr;
+                const UPrimitiveComponent* QaParte = bQaHit ? MzUrto.GetComponent() : nullptr;
+                const UObject* QaMesh = nullptr;
+                if (const UStaticMeshComponent* QaStatica = Cast<UStaticMeshComponent>(QaParte))
+                    QaMesh = QaStatica->GetStaticMesh();
+                else if (const USkeletalMeshComponent* QaCorpo = Cast<USkeletalMeshComponent>(QaParte))
+                    QaMesh = QaCorpo->GetSkeletalMeshAsset();
+                // Se e' stata colpita la capsula, distingui il modello del personaggio dalla superficie.
+                const ACharacter* QaPersona = Cast<ACharacter>(QaAttore);
+                const USkeletalMesh* QaModello = QaPersona && QaPersona->GetMesh() ? QaPersona->GetMesh()->GetSkeletalMeshAsset() : nullptr;
+                auto QaCasella = [GM](const FVector& QaPunto) -> FString
+                {
+                    if (GM->CurrentFloor <= 0 || GM->InInterior() || GM->Tile <= 0.f || GM->MapN <= 0 ||
+                        GM->Map.Num() != GM->MapN * GM->MapN || QaPunto.ContainsNaN()) return TEXT("nd");
+                    const FIntPoint QaCella(int32(FMath::RoundToInt(QaPunto.X / GM->Tile)) + GM->MapN / 2,
+                                            int32(FMath::RoundToInt(QaPunto.Y / GM->Tile)) + GM->MapN / 2);
+                    return FString::Printf(TEXT("%d,%d,%d"), QaCella.X, QaCella.Y, int32(GM->Walk(QaCella)));
+                };
+                const TCHAR* QaEsito = !bQaDirezione ? TEXT("senza_direzione") : !bQaHit ? TEXT("nessuno") :
+                    MzUrto.bStartPenetrating ? TEXT("sovrapposizione") : TEXT("bloccante");
+                const TCHAR* QaGuida = Dist < 300.f ? TEXT("meta") : MzAggiroScale.IsEmpty() ? TEXT("wp") : TEXT("deviazione");
+                UE_LOG(LogTemp, Display, TEXT("[INCAGLIO] id=%d t=%.1f piano=%d esito=%s canale=%d sonda_cm=%.2f urto_cm=%.2f ")
+                    TEXT("guida=%s passo=(%.1f,%.1f) passo_cm=%.2f meta_cm=%.2f celle=%s/%s/%s nav=[%s] aggiorna_s=%.2f ")
+                    TEXT("attore=%s uid=%u componente=%s item=%d mesh=%s modello=%s normale_z=%.2f"),
+                    StuckN, PartitaT, GM->CurrentFloor, QaEsito, int32(QaCanale), QaSonda, bQaHit ? MzUrto.Distance : -1.f,
+                    QaGuida, QaPasso.X, QaPasso.Y, QaLungo, Dist, *QaCasella(QaQui), *QaCasella(QaPasso), *QaCasella(Goal),
+                    *PathInfo, PathT, *GetNameSafe(QaAttore), QaAttore ? uint32(QaAttore->GetUniqueID()) : 0u,
+                    *GetNameSafe(QaParte), bQaHit ? MzUrto.Item : INDEX_NONE, *GetPathNameSafe(QaMesh),
+                    *GetPathNameSafe(QaModello), bQaHit ? MzUrto.ImpactNormal.Z : 0.);
+            }
             StuckT = 0.f;
             if (Foe && !GM->KeyDrop.IsValid() && !bHasFloorKey) Skip.Add(Foe, PartitaT + 30.f);
             MzAggiroScale.Reset();
@@ -2381,9 +2428,6 @@ void AGolaCharacter::PartitaTick(float Dt) {
                 const FCollisionShape MzCapsula = FCollisionShape::MakeCapsule(GetCapsuleComponent()->GetScaledCapsuleRadius(), MzAltezza);
                 FCollisionQueryParams MzFiltro;
                 MzFiltro.AddIgnoredActor(this);
-                FHitResult MzUrto;
-                GetWorld()->SweepSingleByChannel(MzUrto, MzPartenza, MzPartenza + MzAvanti * 120.,
-                    FQuat::Identity, ECC_Pawn, MzCapsula, MzFiltro);
                 // Walk indica solo che la casella appartiene al percorso. Controlla
                 // anche appoggio, pendenza e ingombro reale ogni 40 cm.
                 auto MzTratto = [&](FVector& MzDa, const FVector& MzDelta) -> bool

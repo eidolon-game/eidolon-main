@@ -5,6 +5,11 @@
 class AGolaGameMode;
 class AGolaCharacter;
 
+namespace GolaNinna
+{
+    void Lettura(AGolaGameMode*, const TCHAR*, const FString&, const FString&);
+}
+
 // Diario: indici 0..18, poi 19 per il foglio strappato (da mostrare fra 17 e 18).
 int32 GolaPagineTotali();
 FString GolaPagina(int32 I);

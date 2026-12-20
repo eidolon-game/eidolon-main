@@ -82,12 +82,20 @@ struct FGolaProvaCuore83
 		if (!Errore.IsEmpty()) return false;
 		auto Avanti = [&](int32 Parte) { Fase = Parte; Da = Ora; };
 		const float Attesa = Ora - Da;
+        extern bool GolaFotoVarnRichiesta(AGolaGameMode*, int32);
+        auto MzScatto = [&](int32 Indice, const TCHAR* Motivo)
+        {
+            if (!Foto || GolaFotoVarnRichiesta(GM, Indice)) return true;
+            if (Attesa > 12.f) Errore = Motivo;
+            return false;
+        };
 		switch (Fase)
 		{
 		case 1:
 			if (Ora >= 1.5f && GM->FinT >= 1.25f && GM->CurrentFloor == 101 && GM->FinFase == 1 && GM->FinAbel.IsValid())
 			{
-				GM->FinAbel->HP = GM->FinAbel->MaxHP * .3f;
+				if (!MzScatto(0, TEXT("Abel e culla non inquadrati a dissolvenza conclusa"))) break;
+                GM->FinAbel->HP = GM->FinAbel->MaxHP * .3f;
 				Avanti(2);
 			}
 			break;
@@ -101,8 +109,16 @@ struct FGolaProvaCuore83
 		case 3:
 			if (GM->FinFase == 3 && GM->FinUccisi > 0) { Avanti(4); break; }
 			if (GM->FinFase == 2 && Attesa >= 1.f)
-				for (const auto& Servo : GM->FinServi)
+            {
+                if (GM->FinServi.IsEmpty() && GM->FinUccisi == 0)
+                {
+                    if (Attesa > 15.f) Errore = TEXT("Nessun Servo comparso a Soglia");
+                    break;
+                }
+                if (!MzScatto(1, TEXT("Prima ondata non inquadrata"))) break;
+                for (const auto& Servo : GM->FinServi)
 					if (AGolaFoe* F = Servo.Get(); F && !F->bDead) Colpisci(F, 1.e7f);
+            }
 			break;
 		case 4:
 			if (GM->FinFase == 3 && GM->QteAttivo() && GM->QteT > 0.f &&
@@ -130,7 +146,8 @@ struct FGolaProvaCuore83
 		case 6:
 			if (GM->FinFase == 4 && Attesa >= 1.6f && GM->FinT >= 1.25f)
 			{
-				if (GM->QteN != 7 || GM->QteOk != 7 || GM->FinSquarci != int32(Mappa) ||
+				if (!MzScatto(13, TEXT("Camera del cuore non inquadrata"))) break;
+                if (GM->QteN != 7 || GM->QteOk != 7 || GM->FinSquarci != int32(Mappa) ||
 					GM->Flags.Contains(TEXT("nerys_mappa")) != Mappa) Errore = TEXT("Ingresso incoerente");
 				else Avanti(7);
 			}
