@@ -19,9 +19,13 @@ extern bool GolaArenaAttiva();
 extern bool GolaStanzaBossDentro(const FVector& L);
 extern FVector GolaStanzaBoss(AGolaGameMode* GM, const FString& Nome, int32 Piano);
 
+extern bool GolaRestiElia(AGolaGameMode*, const FVector&);
+extern AActor* GolaLunaBakunawa(AGolaGameMode*, const FVector&);
+
 namespace GolaBakunawa
 {
     constexpr int32 Numero = 4;
+    static constexpr float QuotaAsse = 5.f;
     static const TCHAR* const Nomi[Numero] = { TEXT("Ada"), TEXT("Nilo"), TEXT("Vera"), TEXT("Ivo") };
     static const FName Incontro(TEXT("Bakunawa.Incontro"));
     static const FName Attesa(TEXT("Bakunawa.Attesa"));
@@ -133,7 +137,9 @@ namespace GolaBakunawa
         F->bInEvoluzione = true;
         F->GetCharacterMovement()->StopMovementImmediately();
         const FVector Cielo = Centro + FVector(0, 670, 590);
-        if (AActor* Disco = GM->Prop(GM->SphereMesh, Cielo, FVector(3.8f), FLinearColor(.75f,.84f,1.f), false))
+        AActor* Disco = GolaLunaBakunawa(GM, Cielo);
+        if (!Disco) Disco = GM->Prop(GM->SphereMesh, Cielo, FVector(3.8f), FLinearColor(.75f,.84f,1.f), false);
+        if (Disco)
         {
             Disco->Tags.Add(Luna);
             Luce(Disco, 1800.f, 750.f);
@@ -141,7 +147,10 @@ namespace GolaBakunawa
         TArray<TWeakObjectPtr<AActor>> Raggi;
         for (int32 I = 0; I < Numero; ++I)
         {
-            const FVector AiPiedi = Centro + FVector((I - 1.5f) * 235.f, 50, 5);
+            // A sinistra i due diretti a ovest, a destra quelli diretti a est.
+            // Le identità e i bersagli di Bordo (anche per Onda) restano gli stessi.
+            const int32 PostoAsse = (I + Numero - 1) % Numero;
+            const FVector AiPiedi = Centro + FVector((PostoAsse - 1.5f) * 235.f, 50, QuotaAsse);
             Figura(GM, I, AiPiedi, -90.f, false, false);
             const FVector Da = AiPiedi + FVector(0,0,105);
             const FVector D = Cielo - Da;
@@ -184,26 +193,82 @@ namespace GolaBakunawa
         return true;
     }
 
+    struct FTrattoSpire
+    {
+        TWeakObjectPtr<AActor> Corpo;
+        FVector Da = FVector::ZeroVector;
+        FVector A = FVector::ZeroVector;
+        FQuat Inizio = FQuat::Identity;
+        FQuat Fine = FQuat::Identity;
+    };
+
+    struct FUscitaSpire
+    {
+        FTrattoSpire Tratti[Numero];
+        float Tempo = 0.f;
+    };
+
+    // Nessun timer di risveglio. Solo il Tick di questo specifico padrone può concludere il movimento.
+    static TMap<TWeakObjectPtr<AGolaFoe>, FUscitaSpire> UsciteSpire;
+    static constexpr float DurataSpire = 2.4f;
+
     static void Libera(AGolaGameMode* GM, AGolaFoe* F);
+
+    static void AvanzaSpire(AGolaGameMode* GM, AGolaFoe* F, FUscitaSpire& Uscita)
+    {
+        if (GM->ActiveBoss != F || F->bDead || !GM->Brains[F->BrainIdx].bAlive ||
+            !GM->bLairOpen || GM->InDialogue() || GM->MenuKind > 0 || !F->Tags.Contains(Incontro)) return;
+        const AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(GM, 0));
+        if (!IsValid(P) || P->HP <= 0.f || P->UIState != 3 || !GolaStanzaBossDentro(P->GetActorLocation())) return;
+
+        // Un fotogramma molto lungo non deve trasformare la liberazione in un salto.
+        const float DtSpire = FMath::Clamp(GM->GetWorld()->GetDeltaSeconds(), 0.f, .05f);
+        Uscita.Tempo = FMath::Min(DurataSpire, Uscita.Tempo + DtSpire);
+        const float T = Uscita.Tempo / DurataSpire;
+        const float U = T * T * (3.f - 2.f * T);
+        const float Arco = 4.f * U * (1.f - U);
+        for (const FTrattoSpire& Tratto : Uscita.Tratti)
+        {
+            AActor* Corpo = Tratto.Corpo.Get();
+            if (!Corpo || Corpo->Tags.Contains(TEXT("Bakunawa.Rientro"))) continue;
+            // Una curva verso l'esterno evita il drago. Il breve sollevamento supera la pedana.
+            const float Lato = Tratto.A.X < Tratto.Da.X ? -1.f : 1.f;
+            const FVector Pos = FMath::Lerp(Tratto.Da, Tratto.A, U) + FVector(Lato * 135.f, 0.f, 38.f) * Arco;
+            const FQuat Rot = FQuat::Slerp(Tratto.Inizio, Tratto.Fine, U);
+            Corpo->SetActorLocationAndRotation(Pos, Rot);
+        }
+        if (Uscita.Tempo < DurataSpire) return;
+        UsciteSpire.Remove(TWeakObjectPtr<AGolaFoe>(F));
+        F->bInEvoluzione = false;
+        F->Freeze(.8f);
+    }
 
     bool Attendi(AGolaFoe* F)
     {
         AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(F));
-        if (!Drago(GM, F)) return false;
+        FUscitaSpire* Uscita = UsciteSpire.Find(TWeakObjectPtr<AGolaFoe>(F));
+        if (!Drago(GM, F)) return Uscita != nullptr;
         if (!GolaStanzaBossDentro(F->GetActorLocation()) || F->GetActorLocation().Z < CentroTana(GM).Z - 450.f)
             Recupera(F);
+        if (Uscita)
+        {
+            AvanzaSpire(GM, F, *Uscita);
+            return true;
+        }
         if (F->Tags.Contains(Attesa))
         {
             if (GM->InDialogue() && (GM->CurDlg.Id == TEXT("bak_ingresso") || GM->CurDlg.Id == TEXT("bak_lanterna"))) return true;
             // Una chiusura esterna del dialogo non deve lasciare il padrone invulnerabile.
             Libera(GM, F);
+            return true;
         }
         return !GM->bLairOpen;
     }
 
     void Onda(AGolaFoe* F, float Raggio)
     {
-        if (!F->Tags.Contains(Incontro) || F->Tags.Contains(Attesa)) return;
+        if (!F->Tags.Contains(Incontro) || F->Tags.Contains(Attesa) ||
+            UsciteSpire.Contains(TWeakObjectPtr<AGolaFoe>(F))) return;
         AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(F));
         if (!Drago(GM, F) || F->bDead) return;
         const FVector Centro = CentroTana(GM);
@@ -218,22 +283,36 @@ namespace GolaBakunawa
 
     static void Libera(AGolaGameMode* GM, AGolaFoe* F)
     {
+        if (!Drago(GM, F) || F->bDead || GM->ActiveBoss != F || !F->Tags.Contains(Attesa)) return;
+        const TWeakObjectPtr<AGolaFoe> Chiave(F);
+        if (UsciteSpire.Contains(Chiave)) return;
         const FVector C = CentroTana(GM);
+        FUscitaSpire& Uscita = UsciteSpire.Add(Chiave);
+        FName Segni[Numero];
+        for (int32 I = 0; I < Numero; ++I) Segni[I] = FName(*Segno(I, TEXT("corpo")));
         for (AActor* A : GM->FloorActors)
         {
-            if (!IsValid(A)) continue;
-            if (A->Tags.Contains(Filo)) A->SetActorHiddenInGame(true);
+            if (!IsValid(A) || A->Tags.Contains(TEXT("Bakunawa.Rientro"))) continue;
+            if (A->Tags.Contains(Filo)) { A->SetActorHiddenInGame(true); continue; }
             for (int32 I = 0; I < Numero; ++I)
             {
-                if (!A->Tags.Contains(FName(*Segno(I, TEXT("corpo"))))) continue;
+                if (!A->Tags.Contains(Segni[I])) continue;
+                FTrattoSpire& Tratto = Uscita.Tratti[I];
+                if (Tratto.Corpo.IsValid()) break;
                 const FVector Posto = Bordo(C, I);
-                A->SetActorLocationAndRotation(FVector(Posto.X, Posto.Y, A->GetActorLocation().Z), (C - Posto).Rotation());
+                Tratto.Corpo = A;
+                Tratto.Da = A->GetActorLocation();
+                Tratto.Inizio = A->GetActorQuat();
+                // L'asse è 5 cm sopra il suolo, il bordo è a quota C.Z.
+                // Conserva l'offset del rig o quello del modello di riserva.
+                Tratto.A = FVector(Posto.X, Posto.Y, Tratto.Da.Z - QuotaAsse);
+                Tratto.Fine = (C - Posto).Rotation().Quaternion();
                 A->Tags.AddUnique(FName(TEXT("Bakunawa.Spire")));
+                break;
             }
         }
+        // Spegne subito i richiami dei fili anche se il giocatore ha saltato il dialogo.
         F->Tags.Remove(Attesa);
-        F->bInEvoluzione = false;
-        F->Freeze(.8f);
     }
 
     static void Resti(AGolaGameMode* GM, const FVector& Suolo)
@@ -252,6 +331,7 @@ namespace GolaBakunawa
                 }
             }
         }
+        if (GolaRestiElia(GM, Suolo)) return;
         GM->Prop(GM->CubeMesh, Suolo + FVector(16,-35,7), FVector(.15,.09,.015), FLinearColor(.95f,.77f,.3f), false);
         for (int32 I : {-1, 1})
             GM->Prop(GM->CylMesh, Suolo + FVector(42 + 8*I,-30,6), FVector(.02,.02,.12), FLinearColor(.4f,.24f,.1f), false);
@@ -285,6 +365,9 @@ namespace GolaBakunawa
 
     void Piano(AGolaGameMode* GM)
     {
+        // ClearFloor distrugge il vecchio padrone prima del nuovo Piano, anche tornando al 70.
+        for (auto ItSpire = UsciteSpire.CreateIterator(); ItSpire; ++ItSpire)
+            if (!ItSpire.Key().IsValid()) ItSpire.RemoveCurrent();
         if (!GM || GM->InInterior() || GolaArenaAttiva()) return;
         if (GM->CurrentFloor >= 81 && GM->CurrentFloor <= 90 && GM->Flags.Contains(TEXT("bak_ventre")))
         {

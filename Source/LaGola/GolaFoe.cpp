@@ -226,6 +226,8 @@ static UStaticMesh* MeshFor(const FString& Name) {
 	return nullptr;
 }
 static FString CreatureFor(const FString& Name) {
+	if (Name == TEXT("Abel, la voce nel buio")) return TEXT("Camazotz_di_Xibalba");
+	if (Name == TEXT("Mangialune")) return TEXT("Bakunawa_Mangialune");
 	// IL VELLUTO e LA CASA DEL PECCATO: modelli propri (succubi, regine, le trenta cortigiane, il marito)
 	if (Name == TEXT("Succube")) return TEXT("Succube"); if (Name == TEXT("Succube Padrona")) return TEXT("Succube_Padrona"); if (Name == TEXT("Matrona del Velluto")) return TEXT("Matrona_Velluto");
 	if (Name == TEXT("Marito")) return TEXT("Marito"); if (Name.StartsWith(TEXT("Cortigiana "))) return TEXT("Cortigiana_") + Name.Mid(11);
@@ -260,6 +262,12 @@ static FString CreatureFor(const FString& Name) {
 	if (const FString* F = M.Find(Name)) return *F;
 	// fallback: "Nome del Mostro" -> "Nome_del_Mostro" (se l'asset non esiste resta la static mesh)
 	FString A = Name.Replace(TEXT(" "), TEXT("_")).Replace(TEXT("'"), TEXT("")).Replace(TEXT("-"), TEXT("_")); return A;
+}
+// Il nome del modello base serve anche per Abel, il cui Def.Name non e' Camazotz.
+static const TCHAR* GfBaseCamazotzBakunawa(const FString& Modello) {
+	if (Modello == TEXT("Camazotz_di_Xibalba") || Modello == TEXT("Camazotz")) return TEXT("Camazotz");
+	if (Modello == TEXT("Bakunawa_Mangialune") || Modello == TEXT("Bakunawa")) return TEXT("Bakunawa");
+	return nullptr;
 }
 // Una sola clip nel primo rig del Mimic. Il modello si abilita solo se il morso e lo scheletro coincidono.
 static bool GfMimicVivo(const AGolaFoe* F) {
@@ -296,6 +304,16 @@ void AGolaFoe::PlayAnim(const FString& Act, bool bLoop, float Lock, float Strike
 		return;
 	}
 	const TCHAR* MzClip = bMzMorso ? TEXT("Morso") : *Act;
+	// Alcuni rig di Nemici hanno solo i nomi originali. Cerca sempre sul corpo effettivamente caricato.
+	if (GfBaseCamazotzBakunawa(CreatureAsset) && !GfClipEsiste(this, *Act)) {
+		if (Act == TEXT("Command")) {
+			if (GfClipEsiste(this, TEXT("Roar"))) MzClip = TEXT("Roar");
+			else return;  // il serpente privo di urlo conserva la posa corrente
+		}
+		else if (Act == TEXT("Hurt")) MzClip = TEXT("Hit");
+		else if (Act == TEXT("Attack") || Act == TEXT("Attack2"))
+			MzClip = GfClipEsiste(this, TEXT("Attack1")) ? TEXT("Attack1") : (Act == TEXT("Attack") ? TEXT("Attack2") : TEXT("Attack"));
+	}
 	// Balzo delle bestie senza Jump: usa un attacco dello stesso rig al contatto di GfFirmaColpo.
 	if (!bMzMorso && Def.Fam == EGolaFam::Bestia && Act == TEXT("Jump") && !GfClipEsiste(this, TEXT("Jump"))) {
 		MzClip = GfClipEsiste(this, TEXT("Attack2")) ? TEXT("Attack2") : TEXT("Attack");
@@ -338,6 +356,7 @@ static const TCHAR* GfClipAttacco(const AGolaFoe* F, int32 Atk, bool bHeavy) {
 	if (GfMimicVivo(F)) return TEXT("Attack");   /* chiusura della mandibola al fotogramma 14 su 1-31 */
 	const bool bGrande = F->Def.Attacks.IsValidIndex(Atk) && (F->Def.Attacks[Atk].Kind == EGolaAtk::Imparabile || F->Def.Attacks[Atk].Kind == EGolaAtk::Onda);
 	if (bGrande && GfClipEsiste(F, TEXT("Special"))) return TEXT("Special");
+	if (bGrande && GfBaseCamazotzBakunawa(F->CreatureAsset) && GfClipEsiste(F, TEXT("Attack2"))) return TEXT("Attack2");
 	static const TCHAR* MzN[4] = { TEXT("Attack"), TEXT("Attack1"), TEXT("Attack2"), TEXT("Attack3") };
 	const int32 MzS = bHeavy ? 2 : 0; for (int32 i = 0; i < 4; i++) { const TCHAR* C = MzN[(MzS + FMath::Max(0, Atk) + i) % 4]; if (GfClipEsiste(F, C)) return C; }
 	return bHeavy ? TEXT("Attack2") : TEXT("Attack"); }
@@ -381,7 +400,11 @@ void AGolaFoe::Build() {
 		USkeletalMesh* SKf = Def.Name == TEXT("Mimic") && CreatureAsset == TEXT("Mimic") ? GfCaricaMimic() : nullptr;
 		if (SKf) CreatureRoot = TEXT("/Game/Eidolon/Vivi");
 		else SKf = LoadSK(CreatureAsset);
-		if (!SKf && CreatureAsset != CreatureFor(Def.Name)) { CreatureAsset = CreatureFor(Def.Name); SKf = LoadSK(CreatureAsset); }   // forma evoluta senza asset: usa quella base
+		if (!SKf) {
+			const TCHAR* MzBase = GfBaseCamazotzBakunawa(CreatureAsset);
+			const FString MzRiserva = MzBase ? FString(MzBase) : CreatureFor(Def.Name);
+			if (CreatureAsset != MzRiserva) { CreatureAsset = MzRiserva; SKf = LoadSK(CreatureAsset); }
+		}
 		// RICOSTRUZIONE a metà partita (diventa élite mangiando, nuovo re della banda): se il modello è già quello non si tocca.
 		// Reimpostarlo e riavviare l'animazione dentro il Tick del mostro faceva crashare Unreal (partita automatica dell'8 nov: Eat -> Build -> PlayAnim, accesso a 0xffffffffffffffff)
 		const bool bGiaFatto = SKf && bRigged && GetMesh()->GetSkeletalMeshAsset() == SKf;
@@ -410,7 +433,11 @@ void AGolaFoe::Build() {
 			Body->SetVisibility(false); Head->SetVisibility(false); bRigged = true; CurAnim.Empty(); PlayAnim(TEXT("Idle"), true);
 		}
 	}
-	if (!bRigged && !bRattoVero) if (UStaticMesh* SM = MeshFor(BossName.IsEmpty() ? Def.Name : (bEvolved ? BossName : Def.Name))) { Body->SetStaticMesh(SM); Body->SetRelativeScale3D(FVector(0.6f)); /* FBX da Blender già in cm */ Body->SetRelativeLocation(FVector(0,0,-90)); Head->SetVisibility(false); }
+	if (!bRigged && !bRattoVero) {
+		const TCHAR* MzBase = GfBaseCamazotzBakunawa(CreatureAsset);
+		const FString MzNomeStatico = MzBase ? FString(MzBase) : (bEvolved && !BossName.IsEmpty() ? BossName : Def.Name);
+		if (UStaticMesh* SM = MeshFor(MzNomeStatico)) { Body->SetStaticMesh(SM); Body->SetRelativeScale3D(FVector(0.6f)); /* FBX da Blender già in cm */ Body->SetRelativeLocation(FVector(0,0,-90)); Head->SetVisibility(false); }
+	}
 	const bool bVelluto = CreatureAsset.StartsWith(TEXT("Succube")) || CreatureAsset.StartsWith(TEXT("Regina_")) || CreatureAsset.StartsWith(TEXT("Cortigiana_")) || CreatureAsset == TEXT("Morrigan") || CreatureAsset == TEXT("Marito") || CreatureAsset == TEXT("Matrona_Velluto");
 	if (bRigged && !GfMimicVivo(this)) if (AGolaGameMode* GMt = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) {
 		AGolaGameMode::TexturizeCreature(GetMesh(), GMt->BaseMat, Def.Tint, bVelluto); }   // trama vera su pelle, ossa, stracci (anche sui modelli provvisori: prendono la tinta del mostro)
