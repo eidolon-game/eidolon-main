@@ -91,7 +91,15 @@ def camminata(c, testo):
         raise ValueError("evento dopo FINE")
     if m := re.fullmatch(r"(\d+) tappe, parto da \(-?\d+,-?\d+\)", testo):
         c["totale"] = int(m[1])
-    elif re.fullmatch(r"ARRIVATO a .+ in \d+ s", testo):
+    elif m := re.fullmatch(r"Porta della Corte, passaggio ([123])/3 a \((-?[0-9]{1,8}),(-?[0-9]{1,8})\)", testo):
+        if (c["ultima"] != "castello" or c["raggiunte"] + c["saltate"] != c["totale"] - 1
+                or int(m[1]) != len(c["corte"]) + 1):
+            raise ValueError("passaggio della Corte fuori ordine")
+        c["corte"].append([int(m[2]), int(m[3])])
+    elif m := re.fullmatch(r"ARRIVATO a (.+) in \d+ s", testo):
+        if c["corte"] and (len(c["corte"]) != 3 or m[1] != "di nuovo in piazza (falò)"):
+            raise ValueError("ritorno dalla Corte incompleto")
+        c["ultima"] = m[1]
         c["raggiunte"] += 1
     elif re.fullmatch(r"NON ARRIVO a .+: dopo \d+ s .+m", testo):
         c["saltate"] += 1
@@ -125,7 +133,7 @@ def analizza(righe, sintetico=False):
     nuovi = {esito: gruppo() for esito in ESITI}
     simulati = {esito: gruppo() for esito in ESITI}
     cam = dict(stato="incompleta", totale=None, raggiunte=0, blocchi=0, ostacoli=0,
-               saltate=0, pendenti=None, limite=False, fine=None)
+               saltate=0, pendenti=None, limite=False, fine=None, corte=[], ultima=None)
     errori, visti, inizi = gruppo(), Counter(), set()
     dettagli = {k: gruppo() for k in ("OSS_SCATTO", "OSS_FOTO", "OSS_GIRO", "OSS_BASE")}
     globale = None

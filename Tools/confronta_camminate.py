@@ -40,6 +40,7 @@ class Prova:
     arrivi: list = field(default_factory=list)
     saltate: list = field(default_factory=list)
     punti: list = field(default_factory=list)
+    corte: list = field(default_factory=list)
     misura: dict = field(default_factory=dict)
     foto: int = 0
     scaduta: bool = False
@@ -51,7 +52,7 @@ class Prova:
     def sintesi(self):
         return dict(sessione=self.sessione, motore=self.motore, hardware=self.hardware,
                     limite_s=self.limite, partenza_cm=self.partenza, tappe=self.tappe,
-                    arrivi_s=self.arrivi, saltate=self.saltate,
+                    arrivi_s=self.arrivi, saltate=self.saltate, corte=self.corte,
                     scaduta=self.scaduta, campioni=len(self.punti), prima_foto=self.foto,
                     misura=self.misura, errori=self.errori, avvisi=self.avvisi)
 
@@ -151,7 +152,14 @@ def evento(p, tipo, s, n):
             if not p.punti and dist(xy, p.partenza) > RAGGIO_CM:
                 p.errori["primo campione lontano dalla partenza"] = n
             p.punti.append((indice, xy, metri, n))
+        elif m := re.fullmatch(r"Porta della Corte, passaggio ([123])/3 a \((-?[0-9]{1,8}),(-?[0-9]{1,8})\)", s):
+            if meta != FALO or int(m[1]) != len(p.corte) + 1:
+                p.errori.setdefault("passaggio della Corte fuori ordine", n)
+            else:
+                p.corte.append((int(m[2]), int(m[3])))
         elif m := ARRIVO.fullmatch(s):
+            if p.corte and len(p.corte) != 3:
+                p.errori.setdefault("ritorno dalla Corte incompleto", n)
             if m[1] != meta or int(m[2]) > 150:
                 p.errori.setdefault("arrivo fuori ordine o oltre limite", n)
             if not p.punti or p.punti[-1][0] != indice:
@@ -239,6 +247,8 @@ def confronta(prima, dopo, prestazioni=True, tratto=False):
     if a.partenza and b.partenza and dist(a.partenza, b.partenza) > RAGGIO_CM:
         motivi.append("partenze diverse")
     massimo = 0.
+    if len(a.corte) != len(b.corte) or any(dist(x, y) > RAGGIO_CM for x, y in zip(a.corte, b.corte)):
+        motivi.append("passaggi della Corte diversi")
     if len(a.punti) != len(b.punti):
         motivi.append("numero di campioni diverso")
     for (ia, xa, ma, na), (ib, xb, mb, nb) in zip(a.punti, b.punti):

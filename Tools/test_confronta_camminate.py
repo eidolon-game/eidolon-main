@@ -58,6 +58,19 @@ class Confronto(unittest.TestCase):
         self.assertTrue(risultato["motivi"])
         self.assertNotIn("delta_dopo_meno_prima", risultato)
 
+    def test_corte(self):
+        def con_via(s, ordine=(1,2,3), x=-4117):
+            riga = next(l for l in s.splitlines() if "ARRIVATO a di nuovo in piazza" in l)
+            titolo = riga.split("ARRIVATO")[0]
+            via = [titolo + f"Porta della Corte, passaggio {i}/3 a ({x},24932)" for i in ordine]
+            return s.replace(riga, "\n".join(via + [riga]))
+        a = con_via(self.a)
+        self.assertTrue(coppia(a, con_via(self.b))["valido"])
+        for b in (self.b, con_via(self.b,(2,1,3)), con_via(self.b,(1,2)), con_via(self.b,x=-2000)):
+            r = coppia(a,b)
+            self.assertFalse(r["valido"])
+            self.assertNotIn("delta_dopo_meno_prima",r)
+
     def test_richiesta_immagini(self):
         self.scarta(self.b.replace("Log file closed,", "[OSS_FOTO] frame=2 richiesta=oss_000_2.png\nLog file closed,"))
 
