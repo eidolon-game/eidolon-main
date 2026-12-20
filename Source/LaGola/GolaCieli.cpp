@@ -138,6 +138,8 @@ void GolaCieloStrato(UWorld* W, int32 F, bool bAperto)
 // la cupola segue la camera: lontano dall'origine (Cripte grandi, interni a X = 200000) la camera finiva fuori dalla sfera e il cielo era nero
 void GolaCieloSegui(UWorld* W)
 {
+	extern void GolaFinestreVespro(UWorld* Mondo);
+	GolaFinestreVespro(W);
 	AStaticMeshActor* A = GcCupola.Get(); if (!W || !A || A->GetWorld() != W || A->IsHidden()) return;
 	if (APlayerController* PC = W->GetFirstPlayerController()) if (PC->PlayerCameraManager) A->SetActorLocation(PC->PlayerCameraManager->GetCameraLocation());
 }
