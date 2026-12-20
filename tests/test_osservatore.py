@@ -88,6 +88,19 @@ class Osservatore(unittest.TestCase):
                 self.assertEqual(dati["stato"], "incompleto")
                 self.assertIsNone(dati["gola_misura"])
 
+    def test_corte(self):
+        castello = C + "ARRIVATO a castello in 75 s"
+        fine = [C + "ARRIVATO a di nuovo in piazza (falò) in 108 s",
+                C + "FINE: tappe raggiunte 2 su 2, blocchi 0, saltate 0, pendenti 0"]
+        via = [C + f"Porta della Corte, passaggio {i}/3 a (-4117,24932)" for i in (1, 2, 3)]
+        rapporto = vo.analizza([PARTENZA, castello] + via + fine)
+        self.assertEqual(rapporto["stato"], "letto")
+        self.assertEqual(rapporto["camminata"]["raggiunte"], 2)
+        self.assertEqual(rapporto["camminata"]["corte"][0], [-4117,24932])
+        for errore in (via[:2], via[1:], via[::-1], via + via[:1], [via[0]+" extra"]):
+            self.assertEqual(vo.analizza([PARTENZA, castello] + errore + fine)["stato"], "incompleto")
+        self.assertEqual(vo.analizza([PARTENZA, ARRIVO] + via + fine)["stato"], "incompleto")
+
     def test_camminata_attuale(self):
         dati = vo.analizza([PARTENZA, ARRIVO, C + "ostacolo verso piazza a (0,0): lo aggiro",
                             C + "BLOCCATO DAVVERO verso piazza a (0,0,0): 6 tentativi di aggirare",
