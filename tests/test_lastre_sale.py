@@ -17,6 +17,15 @@ import gola_lastre_sale as g
 
 
 class Pavimento(unittest.TestCase):
+    def test_aggancio_solo_alla_creazione(self):
+        cpp = (ROOT / "Source/LaGola/GolaGameMode.cpp").read_text(encoding="utf-8-sig")
+        inst = cpp.split("auto Inst = [&]")[1].split("C->AddInstance(bKitFab")[0]
+        self.assertEqual(cpp.count("GolaRivestiLastre(C, F, Tile);"), 1)
+        self.assertIn("if (bMzModuli && bPavK && F >= 1 && F <= 10)", inst)
+        self.assertLess(inst.index("C->SetStaticMesh(M)"), inst.index("GolaRivestiLastre("))
+        self.assertLess(inst.rindex("C->SetMaterial("), inst.index("GolaRivestiLastre("))
+        self.assertTrue(inst.strip().split("GolaRivestiLastre(C, F, Tile);")[1].split("if (bKitGS")[0].split() == ["}", "}"])
+
     def test_solo_modulo_delle_cripte(self):
         cpp = (ROOT / "Source/LaGola/GolaLastreSale.cpp").read_text(encoding="utf-8-sig")
         for testo in ("Piano < 1", "Piano > 10", "FMath::IsFinite", "SM_B01_04_A.SM_B01_04_A",

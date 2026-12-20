@@ -972,7 +972,13 @@ void AGolaGameMode::BuildFloorGeometry(int32 F) {
 				 UMaterialInterface* Tp = GcmPBR(KitActor, SuoloB[FMath::Clamp((F - 1) / 10, 0, 9)], 300.f, TintaS); if (!Tp) Tp = TexMatFor(KitActor, Floor, FVector(4, 4, 0.2f));
 				 if (Tp) for (int32 i = 0; i < C->GetNumMaterials(); i++) C->SetMaterial(i, Tp); }   /* pavimento rovinato: texture del bioma */
 			 if (M == BraceFloor && BaseMat) { UMaterialInstanceDynamic* Mb = UMaterialInstanceDynamic::Create(BaseMat, KitActor); Mb->SetVectorParameterValue("Color", FLinearColor(0.32f, 0.07f, 0.02f)); for (int32 i = 0; i < C->GetNumMaterials(); i++) C->SetMaterial(i, Mb); }   // (13 nov) le braci accecavano lo schermo: brace scura
-			 if (M == KFloor && F == 69 && BaseMat) { UMaterialInstanceDynamic* Mq = UMaterialInstanceDynamic::Create(BaseMat, KitActor); Mq->SetVectorParameterValue("Color", FLinearColor(0.32f, 0.015f, 0.04f)); for (int32 i = 0; i < C->GetNumMaterials(); i++) C->SetMaterial(i, Mq); } }   // il Velluto: moquette rossa (non il pavimento abbagliante del sole nero)   // pareti: mattoni nelle cripte di sale e nel tempo, roccia viva altrove (prima: intonaco liscio)
+			 if (M == KFloor && F == 69 && BaseMat) { UMaterialInstanceDynamic* Mq = UMaterialInstanceDynamic::Create(BaseMat, KitActor); Mq->SetVectorParameterValue("Color", FLinearColor(0.32f, 0.015f, 0.04f)); for (int32 i = 0; i < C->GetNumMaterials(); i++) C->SetMaterial(i, Mq); }   // il Velluto: moquette rossa (non il pavimento abbagliante del sole nero)   // pareti: mattoni nelle cripte di sale e nel tempo, roccia viva altrove (prima: intonaco liscio)
+			 if (bMzModuli && bPavK && F >= 1 && F <= 10)
+			 {
+				 extern bool GolaRivestiLastre(UHierarchicalInstancedStaticMeshComponent*, int32, float);
+				 GolaRivestiLastre(C, F, Tile);
+			 }
+		}
 		if (bKitGS && bMuroK && GolaRilievoAmpiezza() > 0.f) { FTransform MzT = T; const FVector MzL = T.GetLocation(); MzT.SetLocation(MzL - FVector(0, 0, 130.f)); MzT.SetScale3D(FVector(1.f, 1.f, (GolaRilievoSoffitto(MzL.X, MzL.Y) + 330.f) / 420.f)); C->AddInstance(Adatta(M, true) * MzT); return; }   /* (14 nov) muri affondati nel terreno e alti fino al soffitto variabile */
 		C->AddInstance(bKitFab && (bMuroK || bPavK) ? Adatta(M, bMuroK) * T : T);
 	};
