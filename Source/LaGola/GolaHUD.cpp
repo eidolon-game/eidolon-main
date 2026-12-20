@@ -7,6 +7,7 @@
 #include "GolaHUD.h"
 #include "GolaTraccia.h"
 #include "GolaDubbio.h"
+#include "GolaTam.h"
 #include "GolaProf.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "ImageUtils.h"
@@ -2349,6 +2350,7 @@ void AGolaHUD::DrawOggetti(float W, float H) {
 	auto Add = [&](const FString& N) { const int32 Q = P->QuantiOggetti(N); if (Q <= 0) return; Nomi.Add(N); Num.Add(Q);
 		const int32 C = AGolaCharacter::CuraDi(N); Col.Add(C >= 0 ? AGolaCharacter::ColoreStato(C) : AGolaCharacter::EPolvere(N) ? FLinearColor(0.75f, 0.8f, 0.95f) : N == TEXT("Erbe") ? FLinearColor(0.45f, 0.85f, 0.4f) : N == TEXT("Acqua benedetta") ? FLinearColor(0.5f, 0.75f, 1.f) : N.StartsWith(TEXT("Pesce")) ? FLinearColor(0.55f, 0.7f, 0.8f) : FLinearColor(0.78f, 0.7f, 0.55f)); };
 	Add(TEXT("Erbe")); Add(TEXT("Acqua benedetta"));
+	Add(GolaTam::Clessidra); Add(GolaTam::Ciondolo);
 	for (const TCHAR* C : { TEXT("Polvere riparatrice"), TEXT("Polvere di potenziamento"), TEXT("Polvere d'ABS"), TEXT("Olio d'arma"), TEXT("Cote") }) Add(C);
 	for (const TCHAR* C : { TEXT("Antidoto"), TEXT("Unguento di malva"), TEXT("Sale"), TEXT("Ambra isolante"), TEXT("Lacrima d'ombra"), TEXT("Candela benedetta") }) Add(C);
 	{ TArray<FString> Ks; GM->Materials.GetKeys(Ks); Ks.Sort(); for (const FString& K : Ks) if (AGolaCharacter::CuraDi(K) < 0 && !AGolaCharacter::EPolvere(K)) Add(K); }
@@ -2363,7 +2365,7 @@ void AGolaHUD::DrawOggetti(float W, float H) {
 	for (int32 a = 0; a < 3; a++) { const float AX = PX + 150 * S + a * 80 * S; const FString& N = P->Attivi[a]; const int32 Q = N.IsEmpty() ? -1 : P->QuantiOggetti(N);
 		const int32 C = AGolaCharacter::CuraDi(N); IconaDC(Q > 0 ? N : FString(), C >= 0 ? AGolaCharacter::ColoreStato(C) : FLinearColor(0.45f, 0.85f, 0.4f), AX, AY - 12 * S, 64 * S, OggAttSel == a, Q > 0 ? Q : -1);
 		Txt(FString::Printf(TEXT("%d"), a + 1), AX + 4 * S, AY - 10 * S, FS(), 0.8f, CGold);
-		if (In(AX, AY - 12 * S, 64 * S, 64 * S) && Click()) { if (OggSel >= 0 && Nomi.IsValidIndex(OggSel)) P->Attivi[a] = P->Attivi[a] == Nomi[OggSel] ? FString() : Nomi[OggSel]; } }
+		if (In(AX, AY - 12 * S, 64 * S, 64 * S) && Click()) { if (OggSel >= 0 && Nomi.IsValidIndex(OggSel) && Nomi[OggSel] != GolaTam::Ciondolo) P->Attivi[a] = P->Attivi[a] == Nomi[OggSel] ? FString() : Nomi[OggSel]; } }
 	// griglia
 	const int32 Cols = 8, Rows = 4; const float GX = PX + 22 * S, GY = AY + 72 * S; bool bHov = false;
 	if (Nomi.Num()) { if (Right()) OggSel = FMath::Min(Nomi.Num() - 1, OggSel + 1); if (Left()) OggSel = FMath::Max(0, OggSel - 1); if (Down()) OggSel = FMath::Min(Nomi.Num() - 1, OggSel + Cols); if (Up()) OggSel = FMath::Max(0, OggSel - Cols); }
@@ -2383,10 +2385,10 @@ void AGolaHUD::DrawOggetti(float W, float H) {
 	Txt(TEXT("Conferma: usa   ·   F / ◻: metti o togli da ACTIVE ITEM   ·   Canc / △: nel cestino (due volte)   ·   Indietro: chiudi"), PX + PW * 0.5f, PY + PH - 26 * S, FS(), 0.85f, CDim, 1);
 	if (Nomi.IsValidIndex(OggSel)) { const FString N = Nomi[OggSel];
 		if (Confirm() || Hit >= 0) P->UsaOggetto(N);
-		if (JP({ EKeys::F, EKeys::Gamepad_FaceButton_Left })) { int32 Gia = -1; for (int32 a = 0; a < 3; a++) if (P->Attivi[a] == N) Gia = a;
+		if (N != GolaTam::Ciondolo && JP({ EKeys::F, EKeys::Gamepad_FaceButton_Left })) { int32 Gia = -1; for (int32 a = 0; a < 3; a++) if (P->Attivi[a] == N) Gia = a;
 			if (Gia >= 0) P->Attivi[Gia].Empty(); else { int32 Lib = 0; for (int32 a = 2; a >= 0; a--) if (P->Attivi[a].IsEmpty()) Lib = a; P->Attivi[Lib] = N; } }
 		const bool bTr = JP({ EKeys::Delete, EKeys::BackSpace, EKeys::Gamepad_FaceButton_Top }) || (In(TX, DY, 74 * S, 70 * S) && Click());
-		if (bTr) { if (ButtaT > 0.f && ButtaNome == N) { P->ButtaOggetto(N); ButtaT = 0.f; GM->Msg(FString::Printf(TEXT("Buttato: %s"), *N)); } else { ButtaT = 1.5f; ButtaNome = N; } } }
+		if (bTr && !GolaTam::Oggetto(N)) { if (ButtaT > 0.f && ButtaNome == N) { P->ButtaOggetto(N); ButtaT = 0.f; GM->Msg(FString::Printf(TEXT("Buttato: %s"), *N)); } else { ButtaT = 1.5f; ButtaNome = N; } } }
 	BarraSchede(W, 14); if (SchedaInput(14)) return;
 	if (Back()) GM->CloseMenu();
 }
