@@ -2184,7 +2184,7 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 	if (K == TEXT("fogne_grata")) { if (Flags.Contains(TEXT("grata_fogne"))) { Msg(TEXT("Sotto la grata non c'è più niente.")); return; } Flags.Add(TEXT("grata_fogne")); P->Monete += 120; Msg(TEXT("Infili il braccio tra le sbarre: un anello d'oro incrostato di sale. Lo venderai bene. (+120 monete)")); return; }
 	if (K.StartsWith(TEXT("scud:"))) { ScuderiaAzione(K.Mid(5), P); return; }
 	if (K.StartsWith(TEXT("baba:"))) { BabaBuy(FCString::Atoi(*K.Mid(5)), P); return; }
-	if (K == TEXT("letto")) { World.Hour = 7.f; World.Day++; P->HP = P->MaxHP; SaveGame(TEXT("letto")); Msg(TEXT("Hai dormito a casa tua. Partita salvata.")); return; }
+	if (K == TEXT("letto")) { World.Hour = 7.f; World.Day++; P->HP = P->MaxHP; SaveGame(TEXT("letto")); return; }
 	if (K == TEXT("baule")) { BauleTab = 0; OpenMenu(12); return; }   // deposito
 	if (K.StartsWith(TEXT("avventore:"))) { const FString Chi = K.Mid(10);   // (13 nov) le persone dentro gli edifici
 		static const TMap<FString, TArray<FString>> Mie = {
@@ -2865,12 +2865,14 @@ void AGolaGameMode::EcologyTick(float Dt, AGolaCharacter* P) {
 // ============================================================================
 //  SALVATAGGIO
 // ============================================================================
+#include "GolaRipresaSicura.inl"
+
 void AGolaGameMode::SaveGame(const FString& Why) {
 	AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)); if (!P) return;
 	UGolaSaveGame* S = Cast<UGolaSaveGame>(UGameplayStatics::CreateSaveGameObject(UGolaSaveGame::StaticClass())); if (!S) return;
 	S->Look = P->Look; S->Cls = (uint8)P->Cls; S->HP = P->HP; S->MaxHP = P->MaxHP; S->Stamina = P->Stamina; S->MaxStamina = P->MaxStamina; S->Vuoto = P->Vuoto; S->Lacer = P->Lacer; S->Sete = P->Sete;
 	S->Level = P->Level; S->XP = P->XP; S->StatVita = P->StatVita; S->StatStamina = P->StatStamina; S->StatForza = P->StatForza; S->StatDestrezza = P->StatDestrezza; S->StatSpirito = P->StatSpirito; S->FreePoints = P->FreePoints; S->PerkPoints = P->PerkPoints; S->Perks = P->Perks.Array();
-	S->Rank = (uint8)P->Rank; S->GuildPoints = P->GuildPoints; S->Potions = P->Potions; S->AcquaBenedetta = P->AcquaBenedetta; S->bHasCompass = P->bHasCompass; S->Monete = P->Monete; S->MountsOwned = P->MountsOwned; S->MountKind = P->MountKind; S->BountyNeed = BountyNeed; S->BountyHave = BountyHave; S->BountyFloor = BountyFloor; S->BountyPay = BountyPay; S->BountyPts = BountyPts; S->BountyText = BountyText; S->QuestsSer = SerializeQuests(); S->Familiar = P->Familiar ? (int32)P->Familiar->Kind : -1;
+	S->Rank = (uint8)P->Rank; S->GuildPoints = P->GuildPoints; S->Potions = P->Potions; S->AcquaBenedetta = P->AcquaBenedetta; S->bHasCompass = P->bHasCompass; S->Monete = P->Monete; S->MountsOwned = P->MountsOwned; S->MountKind = P->MountKind; S->BountyNeed = BountyNeed; S->BountyHave = BountyHave; S->BountyFloor = BountyFloor; S->BountyPay = BountyPay; S->BountyPts = BountyPts; S->BountyText = BountyText; S->QuestsSer = SerializeQuests(); S->Familiar = IsValid(P->Familiar) ? (int32)P->Familiar->Kind : -1;
 	S->Attivi = { P->Attivi[0], P->Attivi[1], P->Attivi[2] }; S->Stati.Empty(); for (float V : P->Stato) S->Stati.Add(V);
 	S->Armi = P->Armi; S->ArmaSel = P->ArmaSel; S->Indossa = P->Indossa; S->ArmatureBorsa = P->ArmatureBorsa; S->Borsa = P->Borsa; S->Pg = P->Pg; S->BauleArmi = BauleArmi; S->BauleAcc = BauleAcc; S->PuntiPesca = PuntiPesca; S->ReStagno = ReStagno; S->Esche = Esche; S->RegistroPesca = RegistroPesca;
 	S->WeaponName = P->Weapon.Name; S->WStats = P->WStats; S->WeaponLevel = P->WeaponLevel; S->WeaponABS = P->WeaponABS; S->WeaponWHP = P->WeaponWHP;
@@ -2878,44 +2880,86 @@ void AGolaGameMode::SaveGame(const FString& Why) {
 	for (auto& B : Brains) { S->BossAlive.Add(B.bAlive); S->BossKills.Add(B.KillsBlock);
 		S->BossStato.Add((B.bEvolved ? 1 : 0) | (B.bEvoMostri ? 2 : 0) | (B.bEvoMinerali ? 4 : 0) | (B.bInTana ? 8 : 0) | (B.bCaccia ? 16 : 0) | (FMath::Clamp(B.Sesto, 0, 15) << 8) | (FMath::Clamp(B.Cristalli, 0, 15) << 12) | (FMath::Clamp(B.Umani, 0, 0x7FFF) << 16) | (FMath::Clamp(B.StadioVisto, 0, 3) << 5) | (B.bVagante ? 128 : 0)); }
 	S->MediaMostri = MediaMostri; S->SavedAt = FDateTime::Now();
-	{ /* (25 nov) copia di sicurezza: la prima volta che una sessione sta per riscrivere il salvataggio vero, quello vecchio finisce in Saved/SaveGames/Copie col suo orario (si tengono le ultime 12). Cosi nessuna prova e nessun avvio con -salta puo piu far perdere una partita. */
-		static bool bSvCopiato = false; if (!bSvCopiato && FCString::Strcmp(SaveSlot(), TEXT("LaGola_0")) == 0) { bSvCopiato = true; IFileManager& SvFm = IFileManager::Get(); const FString SvDir = FPaths::ProjectSavedDir() / TEXT("SaveGames"); const FString SvFile = SvDir / TEXT("LaGola_0.sav");
-			if (SvFm.FileExists(*SvFile)) { const FString SvCopie = SvDir / TEXT("Copie"); SvFm.MakeDirectory(*SvCopie, true); SvFm.Copy(*(SvCopie / (TEXT("LaGola_0_") + SvFm.GetTimeStamp(*SvFile).ToString(TEXT("%Y%m%d_%H%M%S")) + TEXT(".sav"))), *SvFile);
-				TArray<FString> SvVecchie; SvFm.FindFiles(SvVecchie, *(SvCopie / TEXT("LaGola_0_*.sav")), true, false); SvVecchie.Sort(); while (SvVecchie.Num() > 12) { SvFm.Delete(*(SvCopie / SvVecchie[0])); SvVecchie.RemoveAt(0); } } } }
-	if (UGameplayStatics::SaveGameToSlot(S, SaveSlot(), 0)) Msg(FString::Printf(TEXT("Salvato (%s)."), *Why));
+    const FString MzSlot(SaveSlot());
+    if (!GolaRipresa::Valido(*S))
+    {
+        Msg(TEXT("Salvataggio annullato. I dati della partita non sono validi."));
+        return;
+    }
+    TArray<uint8> MzNuovi;
+    if (!UGameplayStatics::SaveGameToMemory(S, MzNuovi) || !GolaRipresa::Decodifica(MzNuovi))
+    {
+        Msg(TEXT("Salvataggio annullato. Impossibile verificare i nuovi dati."));
+        return;
+    }
+    if (!GolaRipresa::Preparato(MzSlot))
+    {
+        Msg(TEXT("Salvataggio personale protetto. Verifica del file o copia di sicurezza non riuscita."));
+        return;
+    }
+    if (!UGameplayStatics::SaveDataToSlot(MzNuovi, MzSlot, 0))
+    {
+        if (MzSlot == GolaRipresa::Personale) GolaRipresa::bPersonaleProtetto = true;
+        Msg(TEXT("Scrittura del salvataggio non riuscita."));
+        return;
+    }
+    Msg(FString::Printf(TEXT("Salvato (%s)."), *Why));
 }
 const TCHAR* AGolaGameMode::SaveSlot() {
-#if !UE_BUILD_SHIPPING
-    static const FString ProvaSlot = [] {
-        int32 ProvaId = 0;
-        if (FParse::Param(FCommandLine::Get(), TEXT("partita")) &&
-            FParse::Value(FCommandLine::Get(), TEXT("provaripresa="), ProvaId) && ProvaId > 0)
-            return FString::Printf(TEXT("LaGola_QA_%d"), ProvaId);
-        return FString();
-    }();
-    if (!ProvaSlot.IsEmpty()) return *ProvaSlot;
-#endif
-	/* (25 nov) i giri automatici dei piani (-annotastrati) e la camminata NON erano in questo elenco: dal 24 nov sera ogni giro ha riscritto il salvataggio vero (LaGola_0) con un personaggio a caso. Ora qualunque prova automatica usa il posto di prova. */
-	static const bool bTest = [] { const TCHAR* SvCl = FCommandLine::Get(); static const TCHAR* SvProve[] = { TEXT("provaatelier"), TEXT("collaudo"), TEXT("partita"), TEXT("foto"), TEXT("camminata"), TEXT("annotastrati"), TEXT("girodecine"), TEXT("fotogiro"), TEXT("triangoli"), TEXT("osserva"), TEXT("hitches"), TEXT("novideo"), TEXT("nomostri") }; for (const TCHAR* SvP : SvProve) if (FParse::Param(SvCl, SvP)) return true; int32 SvN = 0; return FParse::Value(SvCl, TEXT("girostrati="), SvN); }();
-	return bTest ? TEXT("LaGola_collaudo") : TEXT("LaGola_0");
+    static const FString MzSlot = GolaRipresa::ScegliSlot(FCommandLine::Get());
+    static const bool bMzConProva = FParse::Param(FCommandLine::Get(), TEXT("provaarchivio"));
+    if (bMzConProva)
+    {
+        static const bool bMzEsito = []() {
+            const bool bOk = GolaRipresa::ProvaInMemoria();
+            UE_LOG(LogTemp, Display, TEXT("[ARCHIVIO] memoria=%s"), bOk ? TEXT("PASS") : TEXT("KO"));
+            return bOk;
+        }();
+        if (!bMzEsito) return GolaRipresa::Collaudo;
+    }
+    return *MzSlot;
 }
 bool AGolaGameMode::LoadGame() {
-	if (!UGameplayStatics::DoesSaveGameExist(SaveSlot(), 0)) return false;
-	UGolaSaveGame* S = Cast<UGolaSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlot(), 0)); if (!S) return false;
-	AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)); if (!P) return false;
+    TArray<uint8> MzDati;
+    UGolaSaveGame* S = nullptr;
+    const GolaRipresa::ELettura MzLettura = GolaRipresa::Leggi(SaveSlot(), MzDati, S);
+    if (MzLettura == GolaRipresa::ELettura::Assente) return false;
+    if (MzLettura != GolaRipresa::ELettura::Valida || !S)
+    {
+        Msg(TEXT("Salvataggio illeggibile o incompatibile. Caricamento annullato."));
+        return false;
+    }
+    AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+    if (!IsValid(P)) return false;
+    // Preparare il famiglio prima di sostituire quello attuale. SetFamiliar
+    // applica anche gli effetti di un nuovo patto e presume uno spawn riuscito.
+    AGolaFamiliar* MzFamiglio = nullptr;
+    if (S->Familiar >= 0)
+    {
+        MzFamiglio = GetWorld()->SpawnActor<AGolaFamiliar>(P->GetActorLocation() + FVector(0, 0, 150), FRotator::ZeroRotator);
+        if (!IsValid(MzFamiglio)) { Msg(TEXT("Impossibile ripristinare il famiglio.")); return false; }
+        MzFamiglio->Init(static_cast<EFamiliarKind>(S->Familiar), P);
+    }
+    if (IsValid(P->Familiar)) P->Familiar->Destroy();
+    P->Familiar = MzFamiglio;
+    // SetClass ignora la classe caricata se sono rimaste armi della sessione precedente.
+    P->Armi.Reset();
+    P->ArmaSel = -1;
 	P->Look = S->Look; P->bCreatorOpen = false; P->ApplyLook(); P->SetClass((EGolaClass)S->Cls); P->HP = S->HP; P->MaxHP = S->MaxHP; P->Stamina = S->Stamina; P->MaxStamina = S->MaxStamina; P->Vuoto = S->Vuoto; P->Lacer = S->Lacer; P->Sete = S->Sete;
 	P->Level = S->Level; P->XP = S->XP; P->StatVita = S->StatVita; P->StatStamina = S->StatStamina; P->StatForza = S->StatForza; P->StatDestrezza = S->StatDestrezza; P->StatSpirito = S->StatSpirito; P->FreePoints = S->FreePoints; P->PerkPoints = S->PerkPoints; P->Perks = TSet<FString>(S->Perks);
-	if (P->StatVita + P->StatStamina + P->StatForza + P->StatDestrezza + P->StatSpirito == 0) { P->StatVita = P->StatStamina = P->StatForza = P->StatDestrezza = P->StatSpirito = 3; }   // salvataggi di prima degli attributi alla Cyberpunk: tutti partono da 3
-	P->Rank = (EGuildRank)S->Rank; P->GuildPoints = S->GuildPoints; P->Potions = S->Potions; P->AcquaBenedetta = S->AcquaBenedetta; P->bHasCompass = S->bHasCompass; P->Monete = S->Monete; P->MountsOwned = S->MountsOwned; P->MountKind = S->MountKind; BountyNeed = S->BountyNeed; BountyHave = S->BountyHave; BountyFloor = S->BountyFloor; BountyPay = S->BountyPay; BountyPts = S->BountyPts; BountyText = S->BountyText; LoadQuests(S->QuestsSer); if (S->Familiar >= 0) P->SetFamiliar((uint8)S->Familiar);
+	if (!P->StatVita && !P->StatStamina && !P->StatForza && !P->StatDestrezza && !P->StatSpirito) { P->StatVita = P->StatStamina = P->StatForza = P->StatDestrezza = P->StatSpirito = 3; }   // salvataggi di prima degli attributi alla Cyberpunk: tutti partono da 3
+	P->Rank = (EGuildRank)S->Rank; P->GuildPoints = S->GuildPoints; P->Potions = S->Potions; P->AcquaBenedetta = S->AcquaBenedetta; P->bHasCompass = S->bHasCompass; P->Monete = S->Monete; P->MountsOwned = S->MountsOwned; P->MountKind = S->MountKind; BountyNeed = S->BountyNeed; BountyHave = S->BountyHave; BountyFloor = S->BountyFloor; BountyPay = S->BountyPay; BountyPts = S->BountyPts; BountyText = S->BountyText; LoadQuests(S->QuestsSer);
 	for (int32 a = 0; a < 3; a++) P->Attivi[a] = S->Attivi.IsValidIndex(a) ? S->Attivi[a] : FString(); for (int32 i = 0; i < 6; i++) P->Stato[i] = S->Stati.IsValidIndex(i) ? S->Stati[i] : 0.f; P->VoltoKarma = -999.f;
-	if (S->Indossa.Num()) P->Indossa = S->Indossa; P->ArmatureBorsa = S->ArmatureBorsa; P->Borsa = S->Borsa; BauleArmi = S->BauleArmi; BauleAcc = S->BauleAcc; if (S->Pg.Ab.Num()) P->Pg = S->Pg; P->Pg.Init(); PuntiPesca = S->PuntiPesca; ReStagno = S->ReStagno; Esche = S->Esche; RegistroPesca = S->RegistroPesca;
+	if (S->Indossa.Num()) P->Indossa = S->Indossa; P->ArmatureBorsa = S->ArmatureBorsa; P->Borsa = S->Borsa; BauleArmi = S->BauleArmi; BauleAcc = S->BauleAcc; P->Pg = S->Pg; P->Pg.Init(); PuntiPesca = S->PuntiPesca; ReStagno = S->ReStagno; Esche = S->Esche; RegistroPesca = S->RegistroPesca;
 	if (S->Armi.Num()) { P->Armi = S->Armi; P->ArmaSel = FMath::Clamp(S->ArmaSel, 0, P->Armi.Num() - 1); }
 	if (!S->WeaponName.IsEmpty()) { P->EquipWeapon(S->WeaponName); P->WStats = S->WStats; P->Weapon.Attack = S->WStats.Attacco; } P->WeaponLevel = S->WeaponLevel; P->WeaponABS = S->WeaponABS; P->WeaponWHP = S->WeaponWHP;
 	World = S->World; if (S->Npcs.Num()) Npcs = S->Npcs; BestiaryKills = S->BestiaryKills; BestiaryInfo = S->BestiaryInfo; BestiaryCombos = S->BestiaryCombos; FamDegrado = S->FamDegrado; PrincipeFloor = S->PrincipeFloor; CityChaos = S->CityChaos; FamLegame = S->FamLegame; MiraChieste = S->MiraChieste; VisitaGiorno = S->VisitaGiorno; MiraLegame = S->MiraLegame; MiraFatte = S->MiraFatte; FamPath = S->FamPath; FamPositive = S->FamPositive; FamPosDay = S->FamPosDay; SewerQuest = S->SewerQuest; SewerRats = S->SewerRats; Stalla = S->Stalla; Puledri = S->Puledri; StallaSel = S->StallaSel; StallaBox = FMath::Max(4, S->StallaBox); Flags = TSet<FString>(S->Flags); Rep = S->Rep; Materials = S->Materials; Checkpoint = S->Checkpoint; DeepestFloor = S->DeepestFloor; SaleCollected = S->SaleCollected;
 	for (int32 i = 0; i < Brains.Num() && i < S->BossAlive.Num(); i++) Brains[i].bAlive = S->BossAlive[i];
 	for (int32 i = 0; i < Brains.Num() && i < S->BossStato.Num(); i++) { const int32 V = S->BossStato[i]; FBossBrain& B = Brains[i];   // padroni: stadi, tana, comparse al sesto piano, cristalli, umani
 		B.bEvolved = (V & 1) != 0; B.bEvoMostri = (V & 2) != 0; B.bEvoMinerali = (V & 4) != 0; B.bInTana = (V & 8) != 0; B.bCaccia = false; B.Sesto = (V >> 8) & 15; B.Cristalli = (V >> 12) & 15; B.Umani = (V >> 16) & 0x7FFF; B.StadioVisto = (V >> 5) & 3; B.bVagante = (V & 128) != 0;
-		if (B.bEvoMinerali) B.ElemMin = BossElemMinerale(i); if (S->BossKills.IsValidIndex(i)) B.KillsBlock = S->BossKills[i]; }
+		if (B.bEvoMinerali) B.ElemMin = BossElemMinerale(i); }
+    for (int32 MzIndice = 0; MzIndice < Brains.Num() && MzIndice < S->BossKills.Num(); ++MzIndice)
+        Brains[MzIndice].KillsBlock = S->BossKills[MzIndice];
 	if (S->BossStato.Num() == 0) for (FBossBrain& B : Brains) B.Cristalli = 3;   // salvataggio vecchio: cristalli al loro posto
 	MediaMostri = S->MediaMostri > 1.f ? S->MediaMostri : 200.f; MediaN = 10;
 	GolaTracciaInizio(true);
