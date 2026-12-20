@@ -31,10 +31,14 @@ VISIBILE = "return 1.0 - smoothstep(4900.0, 5500.0, Distanza);"
 
 
 def prepare():
+    return costruisci(NAME, "CERI", LUCE, MOVIMENTO, VISIBILE)
+
+
+def costruisci(nome, etichetta, luce, movimento, maschera, maschera_mobile=False):
     import unreal as ue
     lib = ue.EditorAssetLibrary
     mel = ue.MaterialEditingLibrary
-    source = DST+"/"+NAME
+    source = DST+"/"+nome
     outputs = ue.MaterialProperty
     pins = (outputs.MP_EMISSIVE_COLOR, outputs.MP_WORLD_POSITION_OFFSET, outputs.MP_OPACITY_MASK)
     if lib.does_asset_exist(source):
@@ -42,10 +46,10 @@ def prepare():
         if not isinstance(existing, ue.Material) or not all(
                 mel.get_material_property_input_node(existing, pin) for pin in pins):
             raise RuntimeError(f"Materiale incompleto, conservato {source}")
-        ue.log_warning("[CERI] PASS materiale esistente")
+        ue.log_warning(f"[{etichetta}] PASS materiale esistente")
         return existing
 
-    m = ue.AssetToolsHelpers.get_asset_tools().create_asset(NAME, DST, ue.Material, ue.MaterialFactoryNew())
+    m = ue.AssetToolsHelpers.get_asset_tools().create_asset(nome, DST, ue.Material, ue.MaterialFactoryNew())
     if not m:
         raise RuntimeError("Creazione della fiammella fallita")
     m.set_editor_property("shading_model", ue.MaterialShadingModel.MSM_UNLIT)
@@ -77,15 +81,16 @@ def prepare():
             raise RuntimeError("Uscita omessa "+str(pin))
 
     moving = (("Dati", uv), ("Tempo", clock))
-    wire(LUCE, pins[0], -380, moving, ue.CustomMaterialOutputType.CMOT_FLOAT3)
-    wire(MOVIMENTO, pins[1], -110, moving, ue.CustomMaterialOutputType.CMOT_FLOAT3)
-    wire(VISIBILE, pins[2], 200, (("Distanza", distance),), ue.CustomMaterialOutputType.CMOT_FLOAT1)
+    wire(luce, pins[0], -380, moving, ue.CustomMaterialOutputType.CMOT_FLOAT3)
+    wire(movimento, pins[1], -110, moving, ue.CustomMaterialOutputType.CMOT_FLOAT3)
+    visibility = (("Distanza", distance),) + (moving if maschera_mobile else ())
+    wire(maschera, pins[2], 200, visibility, ue.CustomMaterialOutputType.CMOT_FLOAT1)
     if not all(mel.get_material_property_input_node(m, pin) for pin in pins):
         raise RuntimeError("Materiale delle candele incompleto")
     mel.recompile_material(m)
     if not lib.save_loaded_asset(m, only_if_is_dirty=False):
         raise RuntimeError("Errore di salvataggio della fiammella")
-    ue.log_warning("[CERI] PASS materiale creato")
+    ue.log_warning(f"[{etichetta}] PASS materiale creato")
     return m
 
 

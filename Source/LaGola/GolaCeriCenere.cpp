@@ -9,7 +9,7 @@
 
 namespace GolaCeri
 {
-    static UMaterialInterface* Materiale(AActor* Host, UMaterialInterface* Base, bool& bAnimata)
+    UMaterialInterface* Materiale(AActor* Host, UMaterialInterface* Base, bool& bAnimata)
     {
         const TCHAR* Pacchetto = TEXT("/Game/LaGola/Materiali/M_GolaFiammella");
         if (FPackageName::DoesPackageExist(Pacchetto))
