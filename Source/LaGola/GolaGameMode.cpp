@@ -2699,6 +2699,17 @@ static FString NpcUmano(const FGolaNpcState& N)
 		return FPackageName::DoesPackageExist(FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s"), *MzOut)) ? MzOut : FString(); }
 	return FPackageName::DoesPackageExist(FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s"), **F)) ? *F : FString();
 }
+// Il luogo resta lo stesso tra due aggiornamenti della routine e dopo una ripresa.
+// Usa lo stesso punto per la figura, il suo corpo agganciato e l'interazione.
+static FVector GolaPostoNpc(const AGolaGameMode* MzModo, const FString& MzId, const FString& MzLuogo) {
+	if (MzLuogo != TEXT("casa") && MzLuogo != TEXT("piazza")) return MzModo->PlaceLoc(MzLuogo);
+	extern float GolaTerrenoAltezza(float X, float Y);
+	FRandomStream MzPosto(static_cast<int32>(GetTypeHash(MzId)));
+	const bool bMzCasa = MzLuogo == TEXT("casa");
+	const float MzX = bMzCasa ? MzPosto.FRandRange(-1800.f, 1800.f) : MzPosto.FRandRange(-500.f, 500.f);
+	const float MzY = bMzCasa ? -1200.f : MzPosto.FRandRange(-500.f, 200.f);
+	return FVector(MzX, MzY, GolaTerrenoAltezza(MzX, MzY));
+}
 void AGolaGameMode::BuildNpcFigures() {
 	NpcRigs.Empty(); NpcAnim.Empty(); GNpcMH.Empty();
 	for (auto& N : Npcs) {
@@ -2709,7 +2720,7 @@ void AGolaGameMode::BuildNpcFigures() {
 		USkeletalMesh* SK = !Mh.IsEmpty() ? LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/NPC/Umani/SK_%s.SK_%s"), *Mh, *Mh)) : As.IsEmpty() ? nullptr : LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/SK_%s.SK_%s"), *As, *As, *As));
 		AActor* A = nullptr;
 		if (SK) {
-			A = Prop(CylMesh, PlaceLoc(N.Place) + FVector(0, 0, 90), FVector(0.5f, 0.5f, 1.8f), Col);   // il cilindro (alto 180) poggia a terra, non a metà sotto
+			A = Prop(CylMesh, GolaPostoNpc(this, N.Id, N.Place) + FVector(0, 0, 90), FVector(0.5f, 0.5f, 1.8f), Col);   // il cilindro (alto 180) poggia a terra, non a metà sotto
 			if (UStaticMeshComponent* C = A->FindComponentByClass<UStaticMeshComponent>()) C->SetVisibility(false);
 			ASkeletalMeshActor* SA = GetWorld()->SpawnActor<ASkeletalMeshActor>(A->GetActorLocation() - FVector(0, 0, 90), FRotator(0, FMath::FRandRange(0.f, 360.f), 0));
 			if (SA) {
@@ -2719,7 +2730,7 @@ void AGolaGameMode::BuildNpcFigures() {
 				SA->GetSkeletalMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 				if (!Mh.IsEmpty() && (N.Specie == EGolaSpecie::Nano || N.Specie == EGolaSpecie::Fata)) SA->SetActorScale3D(FVector(N.Specie == EGolaSpecie::Nano ? 0.74f : 0.86f));   /* nani e fate più bassi */
 				GolaGroundRig(SA, A->GetActorLocation().Z - 90.f);   // piedi a terra: alcuni NPC erano mezzi dentro il pavimento
-				SA->AttachToActor(A, FAttachmentTransformRules::KeepWorldTransform); FloorActors.Add(SA); NpcRigs.Add(N.Id, SA); NpcPlay(N.Id, TEXT("Idle"));
+				SA->Tags.Add(TEXT("GolaNoTerreno")); SA->AttachToActor(A, FAttachmentTransformRules::KeepWorldTransform); FloorActors.Add(SA); NpcRigs.Add(N.Id, SA); NpcPlay(N.Id, TEXT("Idle"));
 				{ const uint32 Hs = GetTypeHash(N.Id); if (Mh.IsEmpty()) TintByName(SA->GetSkeletalMeshComponent(), BaseMat, Hs, FLinearColor::MakeFromHSV8((uint8)(Hs % 255), 150, 120)); }
 				// aura discreta: ogni personaggio di Soglia ha la sua tinta (sempre la stessa per lo stesso NPC)
 				if (UPointLightComponent* Au = NewObject<UPointLightComponent>(SA)) {
@@ -2731,14 +2742,16 @@ void AGolaGameMode::BuildNpcFigures() {
 		} else {
 			// 2) vecchie statue statiche come riserva
 			const FString MeshName = N.Id == "sela" ? TEXT("NPC_Sela") : N.Id == "ghorza" ? TEXT("NPC_Ghorza") : N.Id == "brannoc" || N.Id == "hilde" ? TEXT("NPC_Brannoc") : N.Id == "orwen" ? TEXT("NPC_Orwen") : N.Id == "maud" || N.Id == "ysolde" || N.Id == "vedova_irma" || N.Id == "nerys" ? TEXT("NPC_Maud") : N.Id == "tam" ? TEXT("Esploratore_Smarrito") : N.Id == "dorn" ? TEXT("Soldato_Aurenne") : TEXT("NPC_Oste");
-			UStaticMesh* SM = GolaMesh(*MeshName); A = Prop(SM ? SM : CylMesh, PlaceLoc(N.Place), SM ? FVector(N.Id == "hilde" ? 0.9f : 1.f) : FVector(0.5f, 0.5f, 1.8f), Col);
+			UStaticMesh* SM = GolaMesh(*MeshName); A = Prop(SM ? SM : CylMesh, GolaPostoNpc(this, N.Id, N.Place), SM ? FVector(N.Id == "hilde" ? 0.9f : 1.f) : FVector(0.5f, 0.5f, 1.8f), Col);
 		}
-		A->Tags.Add("npc"); A->Tags.Add(*N.Id); NpcActors.Add(N.Id, A); Interactables.Add({A, TEXT("npc_") + N.Id, N.Name + TEXT(" — ") + N.Role});
+		A->Tags.Add("npc"); A->Tags.Add(*N.Id); A->Tags.Add(TEXT("GolaNoTerreno")); NpcActors.Add(N.Id, A); Interactables.Add({A, TEXT("npc_") + N.Id, N.Name + TEXT(" — ") + N.Role});
 	}
 }
 void AGolaGameMode::UpdateNpcFigures() {
 	for (auto& N : Npcs) if (AActor** A = NpcActors.Find(N.Id)) if (*A) {
-		const FVector Want = PlaceLoc(N.Place) + FVector(0, 0, 90); if (FVector::Dist((*A)->GetActorLocation(), Want) > 400.f) (*A)->SetActorLocation(Want + FVector(FMath::FRandRange(-120.f, 120.f), FMath::FRandRange(-120.f, 120.f), 0));
+		const bool bMzRig = NpcRigs.Contains(N.Id);
+		const FVector Want = GolaPostoNpc(this, N.Id, N.Place) + FVector(0, 0, bMzRig ? 90.f : 0.f);
+		if (!(*A)->GetActorLocation().Equals(Want, 1.f)) (*A)->SetActorLocation(Want);
 		const bool bHide = !N.bAlive || N.Place == "assente"; (*A)->SetActorHiddenInGame(bHide); (*A)->SetActorEnableCollision(!bHide);
 		if (AActor** R = NpcRigs.Find(N.Id)) if (*R) {
 			(*R)->SetActorHiddenInGame(bHide);

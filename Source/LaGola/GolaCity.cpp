@@ -536,15 +536,28 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 		// dentro ci stanno solo quelli che hanno un corpo), chi ha il corpo LO TIENE, e un nuovo arrivato lo prende solo se è molto più vicino del più lontano.
 		// (20 nov) Brendon: "gli omini spariscono, ricompaiono". L'osservatore li ha contati: decine al minuto, anche a 8-12 m, con salti di 20-37 m
 		// (un corpo passato a un altro abitante davanti alla camera). Regola degli open world: CHI SI VEDE NON CAMBIA MAI.
-		// - un corpo si toglie solo se l'abitante non e inquadrato (alle spalle o di lato) o e oltre 45 m;
-		// - un corpo nuovo si da solo a chi non e inquadrato o e lontano (oltre 35 m, nella foschia): non si "accende" nessuno davanti agli occhi;
+		// - un corpo si toglie solo se l'abitante non e inquadrato (alle spalle o di lato) o se coperto oltre 50 m;
+		// - un corpo nuovo si da solo a chi non e inquadrato o e coperto: non si "accende" nessuno davanti agli occhi;
 		// - i corpi si preparano anche per chi ti sta alle spalle: girandoti la gente c'e gia.
 		auto InVista = [&](const FVector& Pp) { const FVector D = Pp - CamL; const float L = D.Size2D(); return L < 250.f || FVector::DotProduct(D / FMath::Max(L, 1.f), Fw) > 0.2f; };
+		int32 MzRaggi = 24;
+		FCollisionQueryParams MzQuery;
+		MzQuery.AddIgnoredActor(P);
+		// Niente riuso al limite dei 50 m finche' il corpo e' in vista.
+		// Verifiche a rotazione, almeno 18 dei 24 raggi restano per i nuovi ingressi.
+		const int32 MzTurno = FMath::FloorToInt(GetWorld()->GetTimeSeconds() * 4.f);
+		auto MzSchermato = [&](const FVector& MzFine, const FCollisionQueryParams& MzFiltro) {
+			--MzRaggi;
+			FHitResult MzHit;
+			return GetWorld()->LineTraceSingleByChannel(MzHit, CamL, MzFine, ECC_Visibility, MzFiltro)
+				&& !MzHit.bStartPenetrating && MzHit.Distance > 30.f && MzHit.Distance + 120.f < FVector::Dist(CamL, MzFine);
+		};
 		const float RLasc2 = (CrowdFar + 500.f) * (CrowdFar + 500.f);
 		// La simulazione ha gia' mosso A.Pos, il corpo e' ancora nella posizione precedente.
 		// Riservare i caduti e trattenere i vivi anche durante il passaggio del limite.
 		TSet<int32> MzRiservati, MzCorpiInVista;
-		for (int32 MzIndice = 0; MzIndice < CrowdPool.Num(); ++MzIndice) {
+		for (int32 MzOrd = 0; MzOrd < CrowdPool.Num(); ++MzOrd) {
+			const int32 MzIndice = (MzOrd + MzTurno) % CrowdPool.Num();
 			const FGolaCrowdBody& MzSlot = CrowdPool[MzIndice];
 			const AActor* MzAttore = MzSlot.A.Get();
 			if (!MzAttore) {
@@ -553,7 +566,18 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 			}
 			if (MzAttore->IsHidden()) continue;
 			const FVector MzPosCorpo = MzAttore->GetActorLocation();
-			if (!InVista(MzPosCorpo) || FVector::DistSquared2D(MzPosCorpo, CamL) >= RLasc2) continue;
+			if (!InVista(MzPosCorpo)) continue;
+			if (FVector::DistSquared2D(MzPosCorpo, CamL) >= RLasc2 && MzRaggi >= 21) {
+				const USkeletalMeshComponent* MzPelle = MzAttore->FindComponentByClass<USkeletalMeshComponent>();
+				if (MzPelle && GetWorld()->GetTimeSeconds() - MzPelle->GetLastRenderTimeOnScreen() > 0.55f) {
+					FCollisionQueryParams MzUscita(MzQuery);
+					MzUscita.AddIgnoredActor(MzAttore);
+					const FVector MzCentro = MzPelle->Bounds.Origin;
+					const FVector MzAlto(0, 0, MzPelle->Bounds.BoxExtent.Z);
+					if (MzSchermato(MzCentro, MzUscita) && MzSchermato(MzCentro + MzAlto, MzUscita)
+						&& MzSchermato(MzCentro - MzAlto, MzUscita)) continue;
+				}
+			}
 			if (MzSlot.Agent < 0) MzRiservati.Add(MzIndice);
 			else MzCorpiInVista.Add(MzSlot.Agent);
 		}
@@ -565,9 +589,7 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 		TArray<TPair<float, int32>> Cand;
 		// Partenza fissa: spostare il cursore dentro l'indice saltava abitanti.
 		const int32 MzInizio = CrowdRayCursor;
-		int32 MzRaggi = 24;
-		FCollisionQueryParams MzQuery;
-		MzQuery.AddIgnoredActor(P);
+
 		for (int32 n = 0; n < Crowd.Num(); ++n) {
 			const int32 i = (MzInizio + n) % Crowd.Num();
 			const FGolaCrowdAgent& A = Crowd[i];
@@ -581,8 +603,7 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 				extern float GolaTerrenoAltezza(float X, float Y);
 				const FVector MzBase(A.Pos.X, A.Pos.Y, GolaTerrenoAltezza(A.Pos.X, A.Pos.Y));
 				auto MzCoperto = [&](float MzQuota) {
-					--MzRaggi;
-					return GetWorld()->LineTraceTestByChannel(CamL, MzBase + FVector(0, 0, MzQuota), ECC_Visibility, MzQuery);
+					return MzSchermato(MzBase + FVector(0, 0, MzQuota), MzQuery);
 				};
 				// Una finestra puo' lasciare visibile il busto anche se copre testa e piedi.
 				if (!MzCoperto(185.f) || !MzCoperto(20.f) || !MzCoperto(110.f)) continue;
