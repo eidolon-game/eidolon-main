@@ -49,26 +49,52 @@ namespace GolaVieServi
             ECC_Pawn, FCollisionShape::MakeCapsule(65.f,86.f), Filtro);
     }
 
-    static bool TrattoDiretto(UWorld* Mondo, const FVector& Da, const FVector& A, const FCollisionQueryParams& Filtro)
+    struct FScarti
+    {
+        int32 SenzaTerra = 0, InVista = 0, Distante = 0, Suolo = 0, Pendio = 0, Ostacolo = 0;
+    };
+
+    static bool TrattoDiretto(UWorld* Mondo, const FVector& Da, const FVector& A,
+        const FCollisionQueryParams& Filtro, FScarti& Scarti)
     {
         const double D = FVector::Dist2D(Da,A);
-        if (D > 2050.) return false;
-        // Brevi tratti sullo stesso ripiano. Una semplice linea libera all'altezza
-        // degli occhi da sola farebbe passare un candidato al di là di un salto.
-        const int32 Passi = FMath::Max(1, FMath::CeilToInt32(D / 220.));
+        if (D > 2050.) { ++Scarti.Distante; return false; }
+        // Una rampa fra due ripiani non segue la retta che unisce i piedi.
+        // Si campiona il suolo vicino alla quota della strada, poi si controlla
+        // l'intero volume attraversato. Mai riempire un vuoto con la quota teorica.
+        const int32 Passi = FMath::Max(1, FMath::CeilToInt32(D / 105.));
         FVector Ultimo = Da;
         for (int32 I = 1; I <= Passi; ++I)
         {
             FVector Prossimo = FMath::Lerp(Da,A,static_cast<double>(I)/Passi);
+            const double Piano = GolaTerrenoAltezza(static_cast<float>(Prossimo.X),static_cast<float>(Prossimo.Y));
+            if (!FMath::IsFinite(Piano)) { ++Scarti.Suolo; return false; }
+            Prossimo.Z = Piano;
             FHitResult Suolo;
-            if (!Mondo->LineTraceSingleByChannel(Suolo,Prossimo+FVector(0.,0.,50.),Prossimo-FVector(0.,0.,190.),
-                ECC_Pawn,Filtro) || Suolo.bStartPenetrating || Suolo.ImpactNormal.Z < .84 ||
-                !Suolo.GetComponent() || Suolo.GetComponent()->GetCollisionObjectType() != ECC_WorldStatic ||
-                FMath::Abs(Suolo.ImpactPoint.Z+90.-Prossimo.Z) > 75.) return false;
-            Prossimo.Z = Suolo.ImpactPoint.Z + 92.;
-            if (FMath::Abs(Prossimo.Z-Ultimo.Z) > 92. ||
-                Mondo->SweepTestByChannel(Ultimo,Prossimo,FQuat::Identity,ECC_Pawn,
-                    FCollisionShape::MakeCapsule(40.f,66.f),Filtro)) return false;
+            if (!Mondo->LineTraceSingleByChannel(Suolo,Prossimo+FVector(0.,0.,148.),Prossimo-FVector(0.,0.,104.),
+                ECC_Pawn,Filtro) || Suolo.bStartPenetrating || !Suolo.GetComponent() ||
+                Suolo.GetComponent()->GetCollisionObjectType() != ECC_WorldStatic ||
+                FMath::Abs(Suolo.ImpactPoint.Z-Piano) > 68.)
+            {
+                ++Scarti.Suolo;
+                return false;
+            }
+            if (Suolo.ImpactNormal.Z < .84) { ++Scarti.Pendio; return false; }
+            Prossimo.Z = Suolo.ImpactPoint.Z + 92. + 40.*(1./Suolo.ImpactNormal.Z-1.);
+            if (FMath::Abs(Prossimo.Z-Ultimo.Z) > 70. || (I == Passi && FMath::Abs(Prossimo.Z-A.Z) > 55.))
+            {
+                ++Scarti.Pendio;
+                return false;
+            }
+            // I piedi sono appena stati verificati. Si lascia spazio alla pendenza
+            // sotto le ginocchia e si include la testa in tutta la spazzata.
+            const FVector Rialzo(0.,0.,14.);
+            if (Mondo->SweepTestByChannel(Ultimo+Rialzo,Prossimo+Rialzo,FQuat::Identity,ECC_Pawn,
+                FCollisionShape::MakeCapsule(40.f,76.f),Filtro))
+            {
+                ++Scarti.Ostacolo;
+                return false;
+            }
             Ultimo = Prossimo;
         }
         return true;
@@ -106,11 +132,17 @@ void GolaVarchiServi(AGolaGameMode* GM, AGolaCharacter* P, int32 Numero, bool bC
     UNavigationSystemV1* Nav = UNavigationSystemV1::GetCurrent(Mondo);
     const ANavigationData* Dati = Nav ? Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate) : nullptr;
     FNavLocation Arrivo;
-    const bool bRete = Dati && Nav->ProjectPointToNavigation(Eroe,Arrivo,FVector(160.,160.,190.),Dati);
+    const bool bRete = Dati && Nav->ProjectPointToNavigation(Eroe-FVector(0.,0.,90.),Arrivo,
+        FVector(140.,140.,145.),Dati) && FVector::Dist2D(Eroe,Arrivo.Location) <= 135. &&
+        FMath::Abs(Arrivo.Location.Z+90.-Eroe.Z) <= 65.;
     const bool bDiagnosi = Diagnosi();
     int32 Percorsi = 0, Diretti = 0, Verifiche = 0;
-    // Limiti condivisi dall'intera ondata, anche quando il vicolo è occupato.
-    for (int32 I=0; I<64 && Uscite.Num()<Limite && Verifiche<28; ++I)
+    FScarti Scarti;
+    struct FCandidato { FVector Pos; double Costo; };
+    TArray<FCandidato,TInlineAllocator<28>> Candidati;
+    // Raccogliere anche dai fianchi della piazza prima di spendere tutti i
+    // tentativi sulle prime sei strade in forte discesa dietro la telecamera.
+    for (int32 I=0; I<64 && Verifiche<28; ++I)
     {
         const Punto Ipotesi = Proposta(Origine,Pozzo,Regia.Yaw*Radiani,I,Seme,bCasa);
         FVector V(Ipotesi.x,Ipotesi.y,Eroe.Z);
@@ -118,48 +150,70 @@ void GolaVarchiServi(AGolaGameMode* GM, AGolaCharacter* P, int32 Numero, bool bC
             FVector::Dist2D(V,Eroe)<1000. || GolaStagnoDentro(static_cast<float>(V.X),static_cast<float>(V.Y),120.f))
             continue;
         bool bVicino = false;
-        for (const FTransform& Altra : Uscite)
-            if (FVector::Dist2D(V,Altra.GetLocation()) < 205.) { bVicino = true; break; }
+        for (const FCandidato& Alt : Candidati)
+            if (FVector::Dist2D(V,Alt.Pos) < 70.) { bVicino = true; break; }
         if (bVicino) continue;
         for (const TWeakObjectPtr<AGolaFoe>& Altro : GM->FinServi)
             if (Altro.IsValid() && FVector::Dist2D(V,Altro->GetActorLocation()) < 205.) { bVicino = true; break; }
         if (bVicino) continue;
         ++Verifiche;
-        if (!Appoggio(Mondo,V,Filtro)) continue;
+        if (!Appoggio(Mondo,V,Filtro)) { ++Scarti.SenzaTerra; continue; }
         const FVector Delta = V-Occhio;
         const double DistanzaVista = Delta.Size();
         if (!Fuori(DistanzaVista,FVector::DotProduct(Delta,Asse),Angolo) ||
-            !Fuori(DistanzaVista,FVector::DotProduct(Delta,ProssimoAsse),Angolo)) continue;
+            !Fuori(DistanzaVista,FVector::DotProduct(Delta,ProssimoAsse),Angolo))
+        {
+            ++Scarti.InVista;
+            continue;
+        }
+        const double Costo = FMath::Abs(V.Z-Eroe.Z) + .04*FVector::Dist2D(V,Eroe);
+        Candidati.Add(FCandidato{V,Costo});
+    }
 
-        bool bPercorribile = false;
+    Candidati.Sort([](const FCandidato& Sinistra, const FCandidato& Destra) {
+        return Sinistra.Costo < Destra.Costo;
+    });
+    for (const FCandidato& Posto : Candidati)
+    {
+        if (Uscite.Num() >= Limite) break;
+        const FVector& V = Posto.Pos;
+        bool bVicino = false;
+        for (const FTransform& Altra : Uscite)
+            if (FVector::Dist2D(V,Altra.GetLocation()) < 205.) { bVicino = true; break; }
+        if (bVicino) continue;
+        bool bVia = false;
         FNavLocation Via;
         const bool bPuntoInRete = bRete &&
             Nav->ProjectPointToNavigation(V-FVector(0.,0.,90.),Via,FVector(65.,65.,90.),Dati) &&
             FVector::Dist2D(V,Via.Location) <= 45. && FMath::Abs(Via.Location.Z+90.-V.Z) <= 55.;
-        if (bPuntoInRete)
+        if (bPuntoInRete && Percorsi < Limite+3)
         {
-            if (Percorsi >= Limite+3) break;
             ++Percorsi;
             FPathFindingQuery Percorso(static_cast<const UObject*>(GM),*Dati,Via.Location,Arrivo.Location);
             Percorso.SetAllowPartialPaths(false);
-            bPercorribile = Nav->TestPathSync(Percorso);
+            bVia = Nav->TestPathSync(Percorso);
         }
-        else if (Diretti < Limite+2)
+        if (!bVia)
         {
+            if (Diretti >= Limite+4) continue;
             ++Diretti;
-            bPercorribile = TrattoDiretto(Mondo,V,Eroe,Passaggio);
+            if (!TrattoDiretto(Mondo,V,Eroe,Passaggio,Scarti)) continue;
         }
-        if (!bPercorribile) continue;
         Uscite.Emplace(FRotator(0.,(Eroe-V).Rotation().Yaw,0.),V);
         if (bDiagnosi)
+        {
+            const FVector Delta = V-Occhio;
+            const double DistanzaVista = Delta.Size();
             UE_LOG(LogTemp,Display,TEXT("[VARCHI] frame=%llu casa=%d x=%.1f y=%.1f z=%.1f distanza_cm=%.0f via=%d margine_cm=%.1f"),
-                GFrameCounter,bCasa?1:0,V.X,V.Y,V.Z,FVector::Dist2D(V,Eroe),bPuntoInRete?1:0,
+                GFrameCounter,bCasa?1:0,V.X,V.Y,V.Z,FVector::Dist2D(V,Eroe),bVia?1:0,
                 DistanzaVista*std::cos(Angolo+std::asin(175./DistanzaVista)) -
                 FMath::Max(FVector::DotProduct(Delta,Asse),FVector::DotProduct(Delta,ProssimoAsse)));
+        }
     }
     if (bDiagnosi)
-        UE_LOG(LogTemp,Display,TEXT("[VARCHI] richiesti=%d disponibili=%d appoggi=%d percorsi=%d diretti=%d"),
-            Limite,Uscite.Num(),Verifiche,Percorsi,Diretti);
+        UE_LOG(LogTemp,Display,TEXT("[VARCHI] richiesti=%d disponibili=%d appoggi=%d percorsi=%d diretti=%d rete=%d senza_terra=%d vista=%d distanti=%d suolo=%d pendio=%d ostacoli=%d"),
+            Limite,Uscite.Num(),Verifiche,Percorsi,Diretti,bRete?1:0,Scarti.SenzaTerra,Scarti.InVista,
+            Scarti.Distante,Scarti.Suolo,Scarti.Pendio,Scarti.Ostacolo);
 }
 
 // Chiamare dopo FinishSpawning. Lo stesso nome e il frame compaiono in OSS_VIS.
