@@ -45,6 +45,7 @@ foreach ($passo in 1,2) {
     if ($proc.ExitCode -ne 0 -or !($righe -match '\[PARTITA\] .*FINE: piano raggiunto') -or ($righe -match 'Fatal error:|Unhandled Exception|Assertion failed:')) {throw "Partita incompleta, vedere $log"}
     if (!($righe -match '\[ARCHIVIO\] memoria=PASS') -or ($righe -match '\[ARCHIVIO\] memoria=KO')) {throw "Controllo archivio fallito o assente, vedere $log"}
     if ($passo -eq 1 -and !($righe -match "\[RIPRESA\] id=$turno scrittura")) {throw 'Scrittura non richiesta'}
+    if ($passo -eq 1 -and !($righe -match "\[ARCHIVIO_TEST\] salvato=LaGola_QA_$turno byte=[1-9]\d*")) {throw 'Scrittura QA non confermata'}
     if ($passo -eq 2 -and !($righe -match "\[RIPRESA\] id=$turno letto=1 .*profondo=\d+ checkpoint=\d+ verifica=1")) {throw 'Ripresa non verificata'}
     $righe -match '\[RIPRESA\]|\[PARTITA\] .*FINE:'
 }

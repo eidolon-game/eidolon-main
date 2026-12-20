@@ -13,6 +13,7 @@ namespace GolaRipresa
     constexpr const TCHAR* Collaudo = TEXT("LaGola_collaudo");
     static bool bPersonaleProtetto = false;
     static bool bCopiaEseguita = false;
+    static bool bProvaFallita = false;
 
     static FString ScegliSlot(const TCHAR* Riga)
     {
@@ -125,20 +126,25 @@ namespace GolaRipresa
 
     // LoadGameFromSlot può restituire un oggetto parzialmente letto. Usiamo
     // lo stesso archivio di Unreal, limitato alla classe e al formato UE5 del progetto.
-    static UGolaSaveGame* Decodifica(const TArray<uint8>& Dati)
+    static UGolaSaveGame* Decodifica(const TArray<uint8>& Dati, const TCHAR** Motivo = nullptr)
     {
-        if (Dati.IsEmpty() || Dati.Num() > MaxByte) return nullptr;
+        const auto Rifiuta = [Motivo](const TCHAR* Causa) -> UGolaSaveGame*
+        {
+            if (Motivo) *Motivo = Causa;
+            return nullptr;
+        };
+        if (Dati.IsEmpty() || Dati.Num() < 32 || Dati.Num() > MaxByte) return Rifiuta(TEXT("dimensione"));
         FMemoryReader Lettore(Dati, true);
         Lettore.ArMaxSerializeSize = Dati.Num();
         int32 Firma = 0, Formato = 0;
         Lettore << Firma << Formato;
-        if (Lettore.IsError() || Firma != 0x53415647 || Formato != 3) return nullptr;
+        if (Lettore.IsError() || Firma != 0x53415647 || Formato != 3) return Rifiuta(TEXT("firma_formato"));
         FPackageFileVersion Pacchetto;
         FEngineVersion Motore;
         Lettore << Pacchetto;
         Lettore << Motore;
         if (Lettore.IsError() || Motore.GetMajor() != 5 || !GPackageFileUEVersion.IsCompatible(Pacchetto) ||
-            Pacchetto < EUnrealEngineObjectCurrentVersion::INITIAL_VERSION) return nullptr;
+            Pacchetto < EUnrealEngineObjectCurrentVersion::INITIAL_VERSION) return Rifiuta(TEXT("versione"));
         Lettore.SetUEVer(Pacchetto);
         Lettore.SetEngineVer(Motore);
         int32 FormatoVersioni = 0, Numero = 0;
@@ -146,59 +152,125 @@ namespace GolaRipresa
         const int64 Posizione = Lettore.Tell();
         Lettore << Numero;
         if (Lettore.IsError() || FormatoVersioni != int32(ECustomVersionSerializationFormat::Optimized) ||
-            Numero < 0 || Numero > (Lettore.TotalSize() - Lettore.Tell()) / 20) return nullptr;
+            Numero < 0 || Numero > (Lettore.TotalSize() - Lettore.Tell()) / 20) return Rifiuta(TEXT("numero_versioni"));
         Lettore.Seek(Posizione);
         FCustomVersionContainer Versioni;
         Versioni.Serialize(Lettore, ECustomVersionSerializationFormat::Optimized);
-        if (Lettore.IsError()) return nullptr;
+        if (Lettore.IsError()) return Rifiuta(TEXT("lettura_versioni"));
         Lettore.SetCustomVersions(Versioni);
         FString Classe;
         Lettore << Classe;
-        if (Lettore.IsError() || Classe != UGolaSaveGame::StaticClass()->GetPathName() || Lettore.AtEnd()) return nullptr;
+        if (Lettore.IsError() || Classe != UGolaSaveGame::StaticClass()->GetPathName() || Lettore.AtEnd()) return Rifiuta(TEXT("classe"));
         // Il solo terminatore delle proprietà non costituisce una partita.
-        if (Lettore.TotalSize() - Lettore.Tell() <= 9) return nullptr;
+        if (Lettore.TotalSize() - Lettore.Tell() <= 9) return Rifiuta(TEXT("corpo_vuoto"));
         UGolaSaveGame* D = NewObject<UGolaSaveGame>(GetTransientPackage());
         FObjectAndNameAsStringProxyArchive Archivio(Lettore, false);
         D->Serialize(Archivio);
-        if (Archivio.IsError() || Lettore.IsError() || Lettore.Tell() != Lettore.TotalSize()) return nullptr;
-        return Valido(*D) ? D : nullptr;
+        if (Archivio.IsError() || Lettore.IsError()) return Rifiuta(TEXT("proprieta"));
+        if (Lettore.Tell() != Lettore.TotalSize()) return Rifiuta(TEXT("fine_archivio"));
+        return Valido(*D) ? D : Rifiuta(TEXT("stato"));
     }
 
     // Solo su richiesta. Nessun accesso al disco, nemmeno per i casi negativi.
     static bool ProvaInMemoria()
     {
-        if (ScegliSlot(TEXT("-provaarchivio")) != Collaudo ||
-            ScegliSlot(TEXT("-partita -provaripresa=7")) != TEXT("LaGola_QA_7") ||
-            ScegliSlot(TEXT("-partita -provaripresa=7 -provaripresa=8")) != Collaudo ||
-            ScegliSlot(TEXT("-partita -provaripresa=2147483648")) != Collaudo ||
-            ScegliSlot(TEXT("-game")) != Personale) return false;
+        auto Ko = [](const TCHAR* Passaggio)
+        {
+            UE_LOG(LogTemp, Warning, TEXT("[ARCHIVIO_TEST] KO fase=%s"), Passaggio);
+            return false;
+        };
+        if (ScegliSlot(TEXT("-provaarchivio")) != Collaudo) return Ko(TEXT("slot_prova"));
+        if (ScegliSlot(TEXT("-partita -provaripresa=7")) != TEXT("LaGola_QA_7")) return Ko(TEXT("slot_qa"));
+        if (ScegliSlot(TEXT("-partita -provaripresa=7 -provaripresa=8")) != Collaudo) return Ko(TEXT("slot_doppio"));
+        if (ScegliSlot(TEXT("-partita -provaripresa=2147483648")) != Collaudo) return Ko(TEXT("slot_limite"));
+        if (ScegliSlot(TEXT("-game")) != Personale) return Ko(TEXT("slot_normale"));
         UGolaSaveGame* Campione = NewObject<UGolaSaveGame>(GetTransientPackage());
         Campione->Flags = { TEXT("ysmera_liberata"), TEXT("mira_ricetta_perfetta"), TEXT("fin_iniziato"),
                             TEXT("fin_dentro"), TEXT("fin_brucia") };
         Campione->DeepestFloor = 101;
+        // Ogni valore deve differire dal predefinito per rilevare omissioni di UHT.
+        Campione->MaxHP = 173.f;
+        Campione->Stamina = 74.f;
+        Campione->MaxStamina = 132.f;
+        Campione->Vuoto = 19.f;
+        Campione->Lacer = 6.f;
+        Campione->Sete = 7.f;
+        Campione->XP = 8;
+        Campione->StatVita = 9;
+        Campione->StatStamina = 10;
+        Campione->StatForza = 11;
+        Campione->StatDestrezza = 12;
+        Campione->StatSpirito = 13;
+        Campione->FreePoints = 14;
+        Campione->PerkPoints = 15;
+        Campione->Potions = 16;
+        Campione->AcquaBenedetta = 17;
+        Campione->MountsOwned = 18;
+        Campione->MountKind = 1;
+        Campione->BountyHave = 20;
+        Campione->BountyFloor = 21;
+        Campione->BountyPay = 22;
+        Campione->BountyPts = 23;
+        Campione->WeaponABS = 24;
+        Campione->ReStagno = 25;
+        Campione->SaleCollected = 27;
         Campione->Checkpoint = 100;
         Campione->Familiar = int32(EFamiliarKind::Corvo);
         Campione->Monete = 723;
+        if (!Valido(*Campione)) return Ko(TEXT("campione"));
         TArray<uint8> Dati;
-        if (!UGameplayStatics::SaveGameToMemory(Campione, Dati) || Dati.Num() < 32) return false;
-        const UGolaSaveGame* Letto = Decodifica(Dati);
-        if (!Letto || Letto->Monete != Campione->Monete || Letto->Flags != Campione->Flags ||
-            Letto->Familiar != Campione->Familiar || Letto->DeepestFloor != 101 || Letto->Checkpoint != 100) return false;
+        if (!UGameplayStatics::SaveGameToMemory(Campione, Dati) || Dati.Num() < 32) return Ko(TEXT("scrittura"));
+        const TCHAR* Motivo = TEXT("lettura");
+        const UGolaSaveGame* Letto = Decodifica(Dati, &Motivo);
+        if (!Letto) return Ko(Motivo);
+        if (Letto->Monete != Campione->Monete) return Ko(TEXT("monete"));
+        if (Letto->Flags != Campione->Flags) return Ko(TEXT("scelte"));
+        if (Letto->Familiar != Campione->Familiar) return Ko(TEXT("famiglio"));
+        if (Letto->DeepestFloor != 101 || Letto->Checkpoint != 100) return Ko(TEXT("piano"));
+        if (Letto->MaxHP != Campione->MaxHP) return Ko(TEXT("MaxHP"));
+        if (Letto->Stamina != Campione->Stamina) return Ko(TEXT("Stamina"));
+        if (Letto->MaxStamina != Campione->MaxStamina) return Ko(TEXT("MaxStamina"));
+        if (Letto->Vuoto != Campione->Vuoto) return Ko(TEXT("Vuoto"));
+        if (Letto->Lacer != Campione->Lacer) return Ko(TEXT("Lacer"));
+        if (Letto->Sete != Campione->Sete) return Ko(TEXT("Sete"));
+        if (Letto->XP != Campione->XP) return Ko(TEXT("XP"));
+        if (Letto->StatVita != Campione->StatVita) return Ko(TEXT("StatVita"));
+        if (Letto->StatStamina != Campione->StatStamina) return Ko(TEXT("StatStamina"));
+        if (Letto->StatForza != Campione->StatForza) return Ko(TEXT("StatForza"));
+        if (Letto->StatDestrezza != Campione->StatDestrezza) return Ko(TEXT("StatDestrezza"));
+        if (Letto->StatSpirito != Campione->StatSpirito) return Ko(TEXT("StatSpirito"));
+        if (Letto->FreePoints != Campione->FreePoints) return Ko(TEXT("FreePoints"));
+        if (Letto->PerkPoints != Campione->PerkPoints) return Ko(TEXT("PerkPoints"));
+        if (Letto->Potions != Campione->Potions) return Ko(TEXT("Potions"));
+        if (Letto->AcquaBenedetta != Campione->AcquaBenedetta) return Ko(TEXT("AcquaBenedetta"));
+        if (Letto->MountsOwned != Campione->MountsOwned) return Ko(TEXT("MountsOwned"));
+        if (Letto->MountKind != Campione->MountKind) return Ko(TEXT("MountKind"));
+        if (Letto->BountyHave != Campione->BountyHave) return Ko(TEXT("BountyHave"));
+        if (Letto->BountyFloor != Campione->BountyFloor) return Ko(TEXT("BountyFloor"));
+        if (Letto->BountyPay != Campione->BountyPay) return Ko(TEXT("BountyPay"));
+        if (Letto->BountyPts != Campione->BountyPts) return Ko(TEXT("BountyPts"));
+        if (Letto->WeaponABS != Campione->WeaponABS) return Ko(TEXT("WeaponABS"));
+        if (Letto->ReStagno != Campione->ReStagno) return Ko(TEXT("ReStagno"));
+        if (Letto->SaleCollected != Campione->SaleCollected) return Ko(TEXT("SaleCollected"));
         Dati.Add(1);
-        if (Decodifica(Dati)) return false;
+        if (Decodifica(Dati)) return Ko(TEXT("coda_accettata"));
         Dati.SetNum(Dati.Num() - 2);
-        if (Decodifica(Dati)) return false;
+        if (Decodifica(Dati)) return Ko(TEXT("tronco_accettato"));
         Dati.SetNum(8);
-        if (Decodifica(Dati)) return false;
+        if (Decodifica(Dati)) return Ko(TEXT("prefisso_accettato"));
         Campione->Flags.Add(TEXT("fin_bevi"));
         Dati.Reset();
-        return UGameplayStatics::SaveGameToMemory(Campione, Dati) && !Decodifica(Dati);
+        if (!UGameplayStatics::SaveGameToMemory(Campione, Dati)) return Ko(TEXT("scrittura_conflitto"));
+        if (Decodifica(Dati, &Motivo)) return Ko(TEXT("conflitto_accettato"));
+        if (FCString::Strcmp(Motivo, TEXT("stato")) != 0) return Ko(Motivo);
+        return true;
     }
 
     enum class ELettura { Assente, Valida, Errore };
 
     static ELettura Leggi(const FString& Slot, TArray<uint8>& Dati, UGolaSaveGame*& Risultato)
     {
+        if (bProvaFallita) return ELettura::Errore;
         const FString File = FPaths::ProjectSavedDir() / TEXT("SaveGames") / (Slot + TEXT(".sav"));
         const int64 Misura = IFileManager::Get().FileSize(*File);
         const bool bEsiste = UGameplayStatics::DoesSaveGameExist(Slot, 0);
@@ -215,6 +287,7 @@ namespace GolaRipresa
 
     static bool Preparato(const FString& Slot)
     {
+        if (bProvaFallita) return false;
         if (Slot != Personale) return true;
         if (bPersonaleProtetto) return false;
         TArray<uint8> Vecchi;
