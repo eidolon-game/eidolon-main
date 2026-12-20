@@ -633,7 +633,17 @@ void AGolaGameMode::BuildCity() {
 	          MzCorniceSpecchio->GetStaticMeshComponent()->SetMaterial(0, MzLegnoSpecchio);
 	      }
 	  }
-	  AActor* Mirror = Prop(CubeMesh, FVector(594, -300, 100), FVector(0.06f, 1.1f, 1.8f), FLinearColor(0.022f, 0.024f, 0.028f));   /* (21 nov) vetro scuro: col colore chiaro prendeva la texture di pietra (TexMatFor) e sembrava una lastra di muro in cornice */ Interactables.Add({Mirror, TEXT("specchio"), TEXT("Specchio — Cambia aspetto")}); }
+	  AActor* Mirror = Prop(CubeMesh, FVector(594, -300, 100), FVector(0.06f, 1.1f, 1.8f), FLinearColor(0.022f, 0.024f, 0.028f));
+	  // Cristallo argentato solo sulla lastra. Il materiale dedicato evita la pietra automatica di TexMatFor.
+	  if (UStaticMeshComponent* MzLastraSpecchio = Mirror ? Mirror->FindComponentByClass<UStaticMeshComponent>() : nullptr)
+	  {
+	      if (UMaterialInstanceDynamic* MzVetroSpecchio = SkinMID(MzLastraSpecchio, BaseMat, TEXT("Cristallo"), FLinearColor(0.36f, 0.44f, 0.50f), 0.45f))
+	      {
+	          MzVetroSpecchio->SetScalarParameterValue(TEXT("Spec"), 0.70f);
+	          MzLastraSpecchio->SetMaterial(0, MzVetroSpecchio);
+	      }
+	  }
+	  Interactables.Add({Mirror, TEXT("specchio"), TEXT("Specchio — Cambia aspetto")}); }
 	MzLuceCitta(FVector(0,-400,160), 6000.f, FLinearColor(1.f,0.6f,0.25f));
 	// mura e torri
 	/* (13 nov) mura con QUATTRO PORTE: prima erano quattro muri pieni e dalla piazza non si usciva (Brendon: "dalla Gilda alla Gola a piedi non ci arrivi"). Varco di 9 m al centro di ogni lato, con due pilastri */

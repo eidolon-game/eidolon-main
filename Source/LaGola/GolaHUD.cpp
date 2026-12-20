@@ -11,6 +11,11 @@
 #include "ImageUtils.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#if !UE_BUILD_SHIPPING
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "UnrealClient.h"
+#endif
 #include "Misc/ScopeExit.h"
 #include "GolaCharacter.h"
 #include "GolaGameMode.h"
@@ -1615,6 +1620,24 @@ static TArray<FString> GolaHudRighe(const AHUD& Hud, const FString& Testo, UFont
 	return Righe;
 }
 
+// Solo durante la richiesta di presa_00.png ... presa_19.png. I parametri restano attivi anche nelle Cripte.
+static bool GolaHudFotoPresa() {
+#if UE_BUILD_SHIPPING
+	return false;
+#else
+	if (!FScreenshotRequest::IsScreenshotRequested()) return false;
+	const TCHAR* MzArgs = FCommandLine::Get();
+	if (!FParse::Param(MzArgs, TEXT("provaatelier")) || !FParse::Param(MzArgs, TEXT("provaprese"))
+		|| !FParse::Param(MzArgs, TEXT("fotoprese"))) return false;
+	const FString& MzFoto = FScreenshotRequest::GetFilename();
+	const FString MzPrefisso = FPaths::ProjectSavedDir() / TEXT("Foto") / TEXT("presa_");
+	const int32 MzIndice = MzPrefisso.Len();
+	return MzFoto.Len() == MzIndice + 6 && MzFoto.StartsWith(MzPrefisso, ESearchCase::CaseSensitive)
+		&& (MzFoto[MzIndice] == TEXT('0') || MzFoto[MzIndice] == TEXT('1')) && FChar::IsDigit(MzFoto[MzIndice + 1])
+		&& MzFoto.EndsWith(TEXT(".png"), ESearchCase::CaseSensitive);
+#endif
+}
+
 void AGolaHUD::DrawObjective(float W, float H) {
 	FString T, Sub; FVector Where;
 	if (GolaHudNinnaAlFondo(GM)) {
@@ -1650,7 +1673,7 @@ void AGolaHUD::DrawObjective(float W, float H) {
 	{ float QY = Y + MzBoxH; for (const FGolaQuest& Q : GM->Quests) { int32 H2 = Q.Have; if (Q.Type == 2) { int32 Tot = 0; for (auto& Kv : GM->Materials) Tot += Kv.Value; H2 = FMath::Min(Tot, Q.Need); }
 		Txt(FString::Printf(TEXT("%s  %d/%d%s"), *Q.Title, FMath::Min(H2, Q.Need), Q.Need, H2 >= Q.Need ? TEXT("  — consegna alla Gilda") : TEXT("")), X + 4 * S, QY, FS(), 0.9f, H2 >= Q.Need ? CGold : FLinearColor(0.85f, 0.8f, 0.7f)); QY += 17 * S; }
 	  { extern TArray<FString> GolaStorieObiettivi(AGolaGameMode*); for (const FString& MzLt : GolaStorieObiettivi(GM)) { Txt(MzLt, X + 4 * S, QY, FS(), 0.9f, FLinearColor(0.72f, 0.86f, 0.95f)); QY += 17 * S; } }   /* (21 nov) storie in corso */ }
-	if (Where.IsZero()) return;
+	if (Where.IsZero() || GolaHudFotoPresa()) return;
 	// segnalino nel mondo (o freccia sul bordo se è fuori dallo schermo)
 	const FVector Pt = Where + FVector(0, 0, 230.f); const float Dist = FVector::Dist(Pt, P->GetActorLocation()) / 100.f;
 	if (Dist < 3.f) return;
@@ -2068,7 +2091,8 @@ void AGolaHUD::DrawPlay(float W, float H) {
 		if (GolaPosturaRotta(GM->ActiveBoss)) Txt(TEXT("POSTURA ROTTA — ESECUZIONE"), W * 0.5f, H - 120 * S, FM(), 1.1f, FLinearColor(1.f, 0.85f, 0.3f), 1); } }
 
 	// titolo del luogo
-	if (GM->AreaT > 0.f) { const float A = FMath::Clamp(FMath::Min(GM->AreaT, 5.f - GM->AreaT) * 1.2f, 0.f, 1.f);
+	const bool bMzFotoPresa = GolaHudFotoPresa();
+	if (!bMzFotoPresa && GM->AreaT > 0.f) { const float A = FMath::Clamp(FMath::Min(GM->AreaT, 5.f - GM->AreaT) * 1.2f, 0.f, 1.f);
 		Txt(GM->AreaTitle, W * 0.5f, H * 0.2f, FL(), 1.5f, FLinearColor(CGold.R, CGold.G, CGold.B, A), 1);
 		DrawRect(FLinearColor(CGold.R, CGold.G, CGold.B, A * 0.6f), W * 0.5f - 120 * S, H * 0.2f + 64 * S, 240 * S, 1);
 		Txt(GM->AreaSub, W * 0.5f, H * 0.2f + 72 * S, FM(), 1.05f, FLinearColor(CText.R, CText.G, CText.B, A), 1); }
@@ -2113,7 +2137,7 @@ void AGolaHUD::DrawPlay(float W, float H) {
 		FString Pr;
 		if (AGolaChest* Ch = P->NearChest()) Pr = Ch->bBig ? FString::Printf(TEXT("%s apri la cassa    %s calciala    %s colpiscila"), *K(TEXT("usa")), *K(TEXT("schiva")), *K(TEXT("attacca"))) : FString::Printf(TEXT("%s apri il forziere"), *K(TEXT("usa")));
 		else if (FInteractable* I = GM->FocusInteractable(P)) Pr = FString::Printf(TEXT("%s  %s"), *K(TEXT("usa")), *I->Label);
-		if (!Pr.IsEmpty()) { const float TW = TxtW(Pr, FM(), 1.f) + 40 * S;
+		if (!bMzFotoPresa && !Pr.IsEmpty()) { const float TW = TxtW(Pr, FM(), 1.f) + 40 * S;
 			MzOccupati.Emplace(FVector2D(W * 0.5f - TW * 0.5f, H * 0.66f), FVector2D(W * 0.5f + TW * 0.5f, H * 0.66f + 34 * S));
 			Box(W * 0.5f - TW * 0.5f, H * 0.66f, TW, 34 * S, FLinearColor(0, 0, 0, 0.6f), CEdge); Txt(Pr, W * 0.5f, H * 0.66f + 7 * S, FM(), 1.f, FLinearColor::White, 1); }
 	}
@@ -2208,7 +2232,7 @@ void AGolaHUD::DrawPlay(float W, float H) {
 	}
 
 	// messaggi: sottotitolo in basso al centro
-	{ float Y = (!GM->BossBarName.IsEmpty() || P->LockTarget.IsValid()) ? H * 0.715f : H * 0.76f;   /* (1 dic) con la barra del nemico in basso i messaggi salgono: si sovrapponevano al suo nome */
+	if (!bMzFotoPresa) { float Y = (!GM->BossBarName.IsEmpty() || P->LockTarget.IsValid()) ? H * 0.715f : H * 0.76f;   /* (1 dic) con la barra del nemico in basso i messaggi salgono: si sovrapponevano al suo nome */
 	  extern int32 GolaArenaFase(); const bool bMzArena = GolaArenaFase() >= 2;
 	  if (GM->WorldMsgT > 0 && !GM->InDialogue() && !bMzArena) { const float A = FMath::Clamp(GM->WorldMsgT, 0.f, 1.f); const float WW = FMath::Min(W * 0.5f, TxtW(GM->WorldMsg, FM(), 1.f) + 40 * S);
 		DrawRect(FLinearColor(0, 0, 0, 0.5f * A), W * 0.5f - WW * 0.5f, Y - 6 * S, WW, 34 * S); const float MzHw = Wrap(GM->WorldMsg, W * 0.5f, Y, W * 0.48f, FM(), 1.f, FLinearColor(1.f, 0.95f, 0.85f, A), 24 * S, 1); Y += FMath::Max(40 * S, MzHw + 16 * S); }
