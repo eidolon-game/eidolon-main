@@ -1,4 +1,5 @@
 #include "GolaGameMode.h"
+#include "GolaCustodia.h"
 #include "GolaBakunawa.h"
 #include "GolaTraccia.h"
 #include "GolaDubbio.h"
@@ -1858,11 +1859,18 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 			Interactables.Add({ Bt, FString::Printf(TEXT("bevi:%d"), Bv), FString::Printf(TEXT("Bevi — %s"), Bv == 0 ? TEXT("Birra del Mulo (5)") : Bv == 1 ? TEXT("Grappa di sale nero (12)") : TEXT("Vino delle cave (15)")) }); }
 		// chi lavora qui sta dietro al bancone (figura riggata con l'animazione di riposo)
 		const FString Host = bGuild ? TEXT("orwen") : bSmith ? TEXT("brannoc") : bInn ? TEXT("oste") : bTemple ? TEXT("padre_aldo") : TEXT("maud"); const FString As = NpcRigAsset(Host);
-		if (USkeletalMesh* SK = As.IsEmpty() ? nullptr : LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/SK_%s.SK_%s"), *As, *As, *As)))
+		if (USkeletalMesh* SK = (As.IsEmpty() || (bTemple && Flags.Contains(TEXT("cust_aldo_morto")))) ? nullptr : LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/SK_%s.SK_%s"), *As, *As, *As)))
 			if (ASkeletalMeshActor* SA = GetWorld()->SpawnActor<ASkeletalMeshActor>(O + FVector(0, D / 2 - 90, 0), FRotator(0, 180.f, 0))) {   // il corpo di Blender guarda verso +Y ruotato di -90: 180 lo gira verso la porta
 				SA->GetSkeletalMeshComponent()->SetSkeletalMesh(SK); SA->GetSkeletalMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision); SA->GetSkeletalMeshComponent()->SetAnimationMode(EAnimationMode::AnimationSingleNode);
 				GolaGroundRig(SA, 0.f); TintByName(SA->GetSkeletalMeshComponent(), BaseMat, GetTypeHash(Host), FLinearColor::MakeFromHSV8((uint8)(GetTypeHash(Host) % 255), 150, 120));
-				if (UAnimSequence* An = LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/A_%s_Idle.A_%s_Idle"), *As, *As, *As))) SA->GetSkeletalMeshComponent()->PlayAnimation(An, true);
+				if (UAnimSequence* An = LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Creatures/%s/A_%s_Idle.A_%s_Idle"), *As, *As, *As)))
+				{
+#if WITH_EDITOR
+					An->WaitOnExistingCompression(true);
+					if (An->IsCompressedDataValid())
+#endif
+					SA->GetSkeletalMeshComponent()->PlayAnimation(An, true);
+				}
 				InteriorActors.Add(SA); FloorActors.Add(SA); } }
 	else { AActor* Bed = Box(FVector(-350, 250, 30), FVector(200, 110, 60), FLinearColor(0.45f, 0.3f, 0.25f)); Interactables.Add({Bed, Kind, Label}); }
 	// (12 nov) ARREDO FOTOGRAFICO (Poly Haven CC0): oggetti veri per ogni edificio; se un modello non è importato quel pezzo non compare
@@ -1923,7 +1931,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 		Persona(Cit[4], FVector(W / 2 - 350.f, 0, 0), -90.f, TEXT("Talk"), TEXT("Un mercante di sale")); }
 	  if (bGuild) { Persona(Cit[0], FVector(-W / 2 + 380.f, -420.f, 0), 60.f, TEXT("Idle"), TEXT("Una Discensore di rango E"));   /* lontana dalla bacheca: davanti copriva la E */
 		Persona(Cit[2], FVector(330.f, -250.f, 0), 40.f, TEXT("Talk"), TEXT("Un Discensore ferito")); Persona(Cit[5], FVector(450.f, -230.f, 0), 220.f, TEXT("Talk"), TEXT("Una cartografa"));
-		Persona(TEXT("NPC_Capitano_Dorn"), FVector(-300.f, -D / 2 + 300.f, 0), 70.f, TEXT("Idle"), TEXT("Capitano Dorn")); }
+		if (!Flags.Contains(TEXT("cust_dorn_morto"))) Persona(TEXT("NPC_Capitano_Dorn"), FVector(-300.f, -D / 2 + 300.f, 0), 70.f, TEXT("Idle"), TEXT("Capitano Dorn")); }
 	  if (bTemple) for (int32 r2 = 0; r2 < 4; r2++) Persona(Cit[(r2 * 2) % 6], FVector((r2 % 2 ? 1.f : -1.f) * (150.f + (r2 % 3) * 60.f), -D / 2 + 700.f + (2 + r2 * 2) * 135.f - 20.f, 0), 90.f, TEXT("Sit"), r2 == 1 ? TEXT("Una vedova in preghiera") : TEXT("Un devoto della Fiamma"));
 	  if (bSmith) Persona(Cit[3], FVector(-200.f, 60.f, 0), 120.f, TEXT("Work"), TEXT("L'apprendista di Brannock"));
 	  if (bShop) { Persona(Cit[1], FVector(-150.f, -150.f, 0), 80.f, TEXT("Talk"), TEXT("Una madre con la febbre in casa")); Persona(TEXT("NPC_Sela"), FVector(W / 2 - 260.f, -D / 2 + 260.f, 0), 135.f, TEXT("Idle"), TEXT("Sela")); } }
@@ -2109,6 +2117,7 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 		}, 6.f, false); }
 	if (Kind == TEXT("casa_mia")) { Flags.Remove(TEXT("visita_casa_dovuta")); VisitaGiorno = (DeepestFloor / 5 + 1) * 5;   // visita fatta: la prossima al prossimo traguardo (ogni 5 piani)
 		if (!GolaDubbioVisita(this) && FamilyPresent(TEXT("fam_sorella")) && !Flags.Contains(TEXT("mira_cucina_fatta")) && FamStage() == 0 && FamPath == 0) { FTimerHandle Tc; GetWorldTimerManager().SetTimer(Tc, [this]() { if (InteriorKind == TEXT("casa_mia") && FamilyPresent(TEXT("fam_sorella"))) CuocaInizia(); }, 1.5f, false); } }
+	GolaCustodiaLuoghi(this, O);
 	GolaIndiziPiano(this);
 	GolaMood(GetWorld(), -1);
 }
@@ -2125,6 +2134,7 @@ void AGolaGameMode::Interact(AGolaCharacter* P) {
 	FInteractable* Best = FocusInteractable(P);
 	if (!Best) return;
 	const FString K = Best->Kind;
+	if (GolaCustodiaPassaggio(this, P, K)) return;
 	if (GolaBakunawa::Usa(this, K, P)) return;
 	if (GolaNerysUsa(this, K, P)) return;
 	if (GolaYsmeraUsa(this, K, P)) return;
@@ -2352,6 +2362,30 @@ void AGolaGameMode::Choose(int32 Idx) {
 	if (!InDialogue()) return; const FGolaNode& Nd = CurDlg.Nodes[DlgNode];
 	if (Nd.Choices.Num() == 0) { DlgNode = -1; return; }
 	if (Idx < 0 || Idx >= Nd.Choices.Num()) return;
+	if (CurDlg.Id == TEXT("cust_posta"))
+	{
+		DlgNode = -1;
+		if (Idx == 0)
+		{
+			extern bool GolaDepositaPosta(AGolaGameMode*, bool);
+			GolaDepositaPosta(this, true);
+		}
+		else if (Idx == 1) StartDialogue(TEXT("gilda"));
+		return;
+	}
+	if (GolaCustodiaScegli(this, Idx)) return;
+	if (GolaCustodiaConferma(this, Idx))
+	{
+		if (InteriorKind == TEXT("custodia")) GolaCustodiaAggiorna(this);
+		if (InteriorKind == TEXT("bisca") && Flags.Contains(TEXT("cust_vendita")))
+			for (FInteractable& Punto : Interactables)
+				if (Punto.Kind == TEXT("cust_garin"))
+				{
+					Punto.Kind = TEXT("avventore:Garin");
+					Punto.Label = TEXT("Parla a Garin");
+				}
+		return;
+	}
 	if (GolaBakunawa::Scelta(this, Idx)) return;
 	if (GolaNerysScelta(this, Idx)) return;
 	const FGolaChoice Ch = Nd.Choices[Idx];
@@ -2551,6 +2585,23 @@ FInteractable* AGolaGameMode::FocusInteractable(AGolaCharacter* P) {
 bool AGolaGameMode::CurrentObjective(AGolaCharacter* P, FString& Text, FVector& Where, FString& Sub) {
 	Where = FVector::ZeroVector; Sub.Empty(); if (!P) return false;
 	auto Find = [&](const TCHAR* Kind) -> AActor* { for (auto& I : Interactables) if (I.Actor && I.Kind == Kind) return I.Actor; return nullptr; };
+	if (InteriorKind == TEXT("custodia") && !FinFase)
+	{
+		const bool MzLetto = Flags.Contains(TEXT("cust_registro"));
+		AActor* MzPunto = MzLetto ? nullptr : Find(TEXT("cust_registro"));
+		if (MzPunto) Text = TEXT("Leggi il Registro della Fiamma");
+		else
+		{
+			MzPunto = Find(TEXT("cust_risali"));
+			Text = TEXT("Risali in sacrestia");
+			if (Flags.Contains(TEXT("cust_furto")) && !Flags.Contains(TEXT("cust_vendita")))
+				Sub = TEXT("Garin compra la cenere alla bisca");
+			else if (MzLetto && !Flags.Contains(TEXT("cust_dorn_morto")) && !Flags.Contains(TEXT("cust_dorn_patto")))
+				Sub = TEXT("Mostra il registro a Dorn");
+		}
+		if (IsValid(MzPunto)) Where = MzPunto->GetActorLocation();
+		return true;
+	}
 	if (FinFase > 0)
 	{
 		if (FinFase == 4 && InteriorKind == TEXT("finale_gigante") && FinPasso == 0)
@@ -2723,6 +2774,7 @@ void AGolaGameMode::AddCrime(const FString& Kind, int32 Sev, bool bWit, const FV
 	SpreadRumor(TEXT("piazza"), TEXT("male_") + Kind);
 }
 void AGolaGameMode::SlowWorldTick() {
+	GolaCustodiaGuardie(this);
 	const FGolaWorldView V = View();
 	for (auto& N : Npcs) FGolaNpcBrain::SlowTick(N, V, 10.f);   // 10 s reali = 10 minuti di gioco
 	// voci: un evento raggiunge gli amici (Social > 0.5) con un ritardo di mezza giornata
@@ -2733,7 +2785,7 @@ void AGolaGameMode::SlowWorldTick() {
 		GolaTam::Aggiorna(this);
 		UpdateNpcFigures();
 		// Vigilanza: le guardie ti cercano se sei ricercato
-		if (World.Wanted >= 2 && Guards.Num() < 2 + World.Wanted) { GuardSpawnT -= 10.f; if (GuardSpawnT <= 0) { GuardSpawnT = 20.f; FGolaMobDef G; G.Name = TEXT("Guardia della Vigilanza"); G.Fam = EGolaFam::Bestia; G.HP = 90; G.Speed = 420; G.Scale = 1.f; G.Tint = FLinearColor(0.35f, 0.35f, 0.4f); G.XP = 20; G.Attacks = { FGolaAttackDef{} }; G.Attacks[0].Damage = 12; G.Attacks[0].Range = 150; G.Attacks[0].Windup = 0.5f; G.Attacks[0].Cooldown = 1.2f; AGolaFoe* F = GetWorld()->SpawnActorDeferred<AGolaFoe>(AGolaFoe::StaticClass(), FTransform(FVector(-2000, 900, 120))); F->Init(G, 3, false); F->bGuard = true; F->bHostile = false; F->FinishSpawning(FTransform(FVector(-2000, 900, 120))); FloorActors.Add(F); Guards.Add(F); } }
+		if (World.Wanted >= 2 && !GolaCustodiaTregua(this) && Guards.Num() < 2 + World.Wanted) { GuardSpawnT -= 10.f; if (GuardSpawnT <= 0) { GuardSpawnT = 20.f; FGolaMobDef G; G.Name = TEXT("Guardia della Vigilanza"); G.Fam = EGolaFam::Bestia; G.HP = 90; G.Speed = 420; G.Scale = 1.f; G.Tint = FLinearColor(0.35f, 0.35f, 0.4f); G.XP = 20; G.Attacks = { FGolaAttackDef{} }; G.Attacks[0].Damage = 12; G.Attacks[0].Range = 150; G.Attacks[0].Windup = 0.5f; G.Attacks[0].Cooldown = 1.2f; AGolaFoe* F = GetWorld()->SpawnActorDeferred<AGolaFoe>(AGolaFoe::StaticClass(), FTransform(FVector(-2000, 900, 120))); F->Init(G, 3, false); F->bGuard = true; F->bHostile = false; F->FinishSpawning(FTransform(FVector(-2000, 900, 120))); FloorActors.Add(F); Guards.Add(F); } }
 		Guards.RemoveAll([](AGolaFoe* F) { return !IsValid(F) || F->bDead; });
 	}
 	// legami: se la persona amata soffre, il Vuoto sale; se è felice, il Grigiore rallenta
@@ -2750,6 +2802,7 @@ void AGolaGameMode::GuardReached(AGolaFoe* Guard) {
 }
 void AGolaGameMode::GoToPrison() { bInPrison = true; World.PrisonT = 45.f; World.Prigionie++; if (AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) { P->SetActorLocation(FVector(-2200, 1000, 120)); } for (AGolaFoe* G : Guards) if (IsValid(G)) G->bHostile = false; Msg(TEXT("Cella della Torre. Il tempo passa. (45 secondi)")); AddOnore(2, TEXT("ha pagato il suo debito")); }
 void AGolaGameMode::TalkToNpc(const FString& Id) {
+	if (GolaCustodiaParla(this, Id)) return;
 	if (GolaTam::Parla(this, Id)) return;
 	FGolaNpcState* N = NpcById(Id); if (!N) return; const FGolaWorldView V = View(); FString Why;
 	if (!FGolaNpcBrain::WillTalk(*N, V, Why)) { Msg(Why); return; }
@@ -2907,6 +2960,7 @@ void AGolaGameMode::EcologyTick(float Dt, AGolaCharacter* P) {
 void AGolaGameMode::SaveGame(const FString& Why) {
 	AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)); if (!P) return;
 	// Le scelte costruite nel passo 83 vivono solo in memoria, anche durante i cambi di scena.
+	if (FParse::Param(FCommandLine::Get(), TEXT("collaudo")) && FParse::Param(FCommandLine::Get(), TEXT("provacustodia"))) return;
 	if (P->TestStep == 83 && FParse::Param(FCommandLine::Get(), TEXT("collaudo"))) return;
 	UGolaSaveGame* S = Cast<UGolaSaveGame>(UGameplayStatics::CreateSaveGameObject(UGolaSaveGame::StaticClass())); if (!S) return;
 	S->Look = P->Look; S->Cls = (uint8)P->Cls; S->HP = P->HP; S->MaxHP = P->MaxHP; S->Stamina = P->Stamina; S->MaxStamina = P->MaxStamina; S->Vuoto = P->Vuoto; S->Lacer = P->Lacer; S->Sete = P->Sete;

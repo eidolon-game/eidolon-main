@@ -3,6 +3,7 @@
 #include "GolaProf.h"
 #include "GolaCharacter.h"
 #include "GolaGameMode.h"
+#include "GolaCustodia.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -654,9 +655,16 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 			if (DP < 260.f && GM) { bOfferta = true; OfferT = 0.f; GM->VellutoOffri(this); } }
 		else if (GM) { OfferT += Dt; if (DP > 900.f) GM->VellutoRifiuto(this); }
 		return; }
+	const bool bMzTreguaDorn = bGuard && GolaCustodiaTregua(Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)));
+	if (bMzTreguaDorn && bHostile)
+	{
+		bHostile = false;
+		Stagger(0.f);
+		PatrolT = 0.f;
+	}
 	if (bGuard && !bHostile) {   // guardia: pattuglia; se sei ricercato ti raggiunge e ti ferma
 		AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)); const float DP = FVector::Dist(P->GetActorLocation(), GetActorLocation());
-		if (GM && GM->World.Wanted >= 2 && !GM->bInPrison) { if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToActor(P, 120.f); if (DP < 220.f) GM->GuardReached(this); }
+		if (GM && !bMzTreguaDorn && GM->World.Wanted >= 2 && !GM->bInPrison) { PatrolT = 0.f; if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToActor(P, 120.f); if (DP < 220.f) GM->GuardReached(this); }
 		else { PatrolT -= Dt; if (PatrolT <= 0) { PatrolT = FMath::FRandRange(6.f, 12.f); if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToLocation(FVector(FMath::FRandRange(-2000.f, 2000.f), FMath::FRandRange(-1500.f, 1200.f), 0), 80.f); } }
 		return;
 	}

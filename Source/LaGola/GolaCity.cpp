@@ -7,6 +7,7 @@
 //  - Si possono colpire e uccidere: un testimone chiama la Vigilanza (AddCrime), le guardie ti attaccano.
 // ============================================================================
 #include "GolaGameMode.h"
+#include "GolaCustodia.h"
 #include "GolaMemoria.h"
 #include "GolaAnimInstance.h"
 #include "GolaCharacter.h"
@@ -621,7 +622,7 @@ void AGolaGameMode::CrowdTick(float Dt, AGolaCharacter* P) {
 	}
 	// 2b) le guardie in mezzo alla folla: se sei ricercato e ti vedono, diventano guardie vere (ti attaccano se hai fatto violenza, altrimenti ti arrestano)
 	CityViolenceT = FMath::Max(0.f, CityViolenceT - Dt); GuardWakeT -= Dt;
-	if (World.Wanted >= 2 && GuardWakeT <= 0.f) { GuardWakeT = 1.f; int32 Armed = 0; for (const FGolaCrowdAgent& A : Crowd) if (A.bArmed) Armed++;
+	if (World.Wanted >= 2 && !GolaCustodiaTregua(this) && GuardWakeT <= 0.f) { GuardWakeT = 1.f; int32 Armed = 0; for (const FGolaCrowdAgent& A : Crowd) if (A.bArmed) Armed++;
 		for (int32 i = 0; i < Crowd.Num() && Armed < 8; i++) { FGolaCrowdAgent& A = Crowd[i];
 			if (A.bDead || A.bArmed || A.Body < 0 || !(A.Role.Contains(TEXT("Guardia")) || A.Role == TEXT("Capitano della Vigilanza") || A.Role == TEXT("Recluta"))) continue;
 			if (FVector::DistSquared2D(A.Pos, PL) > 3000.f * 3000.f) continue;
@@ -746,11 +747,11 @@ void AGolaGameMode::EsecuzioneTick(float Dt, AGolaCharacter* P) {
 		const int32 Ac = EsecSeme % UE_ARRAY_COUNT(Accuse), Nm = (EsecSeme / 7) % UE_ARRAY_COUNT(Nomi);
 		const bool bVicino = FVector::DistSquared2D(P->GetActorLocation(), C) < 4500.f * 4500.f; const FString Pz = PiazzeNomi.IsValidIndex(EsecPiazza) ? PiazzeNomi[EsecPiazza] : FString(TEXT("piazza"));
 		auto Una = [&](int32 Passo, float T, const FString& Line) { if (EsecPasso == Passo && EsecFase >= T) { EsecPasso++; if (bVicino) Msg(Line); } };   // da lontano senti solo la campana
-		if (EsecPasso == 0) { EsecPasso++; Msg(bVicino ? TEXT("Una campana suona a morto. La gente si raduna attorno a un palo. Il boia aspetta, col cappuccio nero; accanto, un Lume del Concilio con la torcia della Fiamma.") : FString::Printf(TEXT("Da lontano, la campana a morto: in %s stanno per bruciare qualcuno."), *Pz)); }
-		Una(1, 5.f, FString::Printf(TEXT("Il banditore srotola la pergamena: «Cittadini di Soglia! %s, %s, è condannato al rogo, secondo la legge del Re e la volontà del Concilio.»"), Nomi[Nm], Accuse[Ac]));
+		if (EsecPasso == 0) { GolaCustodiaRogo(this, false); EsecPasso++; Msg(bVicino ? TEXT("Una campana suona a morto. La gente si raduna attorno a un palo. Il boia aspetta, col cappuccio nero; accanto, un Lume del Concilio con la torcia della Fiamma.") : FString::Printf(TEXT("Da lontano, la campana a morto: in %s stanno per bruciare qualcuno."), *Pz)); }
+		Una(1, 5.f, FString::Printf(TEXT("Il banditore srotola la pergamena: «Cittadini di Soglia! %s, %s, è condannato al rogo, secondo la legge del Re e la volontà del Concilio.»"), Flags.Contains(TEXT("cust_aldo_in_piazza")) ? TEXT("Padre Aldo") : Nomi[Nm], Flags.Contains(TEXT("cust_aldo_in_piazza")) ? TEXT("per aver aperto la sacrestia") : Accuse[Ac]));
 		Una(2, 10.f, TEXT("Il Lume del Concilio alza la torcia: «Fiamma che vegli, prendi ciò che è sporco e rendilo cenere pulita.» La folla risponde: «Che arda e sia perdonato.»"));
 		Una(3, 13.f, TEXT("Il Lume passa la torcia accesa al boia. «Che serva da esempio.»"));
-		if (EsecPasso == 4 && EsecFase >= 16.f) { EsecPasso++; SpawnVFX(TEXT("Colonna_Fuoco"), C + FVector(0, 0, 40), FRotator::ZeroRotator, 0.6f, 1.6f, 14.f); GolaSfx(this, TEXT("Esplosione"), C, 0.5f, 0.6f);
+		if (EsecPasso == 4 && EsecFase >= 16.f) { GolaCustodiaRogo(this, true); EsecPasso++; SpawnVFX(TEXT("Colonna_Fuoco"), C + FVector(0, 0, 40), FRotator::ZeroRotator, 0.6f, 1.6f, 14.f); GolaSfx(this, TEXT("Esplosione"), C, 0.5f, 0.6f);
 			if (AActor* V = EsecVittima.Get()) V->SetActorHiddenInGame(true); if (bVicino) Msg(TEXT("Le fiamme salgono. La folla resta in silenzio. Qualcuno si copre gli occhi, qualcuno no.")); }
 		Una(5, 30.f, TEXT("Del palo resta un moncone nero. La folla si disperde senza parlare."));
 		if (EsecFase >= 34.f) { for (const TWeakObjectPtr<AActor>& W : EsecAttori) if (AActor* A = W.Get()) if (A != EsecPalo.Get()) A->Destroy(); EsecAttori.Empty(); EsecT = FMath::FRandRange(420.f, 900.f); EsecPasso = 0; }   // il palo bruciato resta

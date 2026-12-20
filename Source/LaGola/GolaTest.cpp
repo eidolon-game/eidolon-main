@@ -1533,7 +1533,15 @@ void AGolaCharacter::TestTick(float Dt) {
 			for (FGolaRissa& Rs : GM->Risse) Rs.T = 1000.f; GM->RissaTick(0.f, this); GM->World.Wanted = 0; GM->CityViolenceT = 0.f;
 			Res(TEXT("Risse in città"), bScappa && bPugni && bArco, FString::Printf(TEXT("chi scappa %d, chi reagisce a pugni %d, arciere con frecce e pugnale %d"), bScappa, bPugni, bArco)); Next(); } break;
 	// --- GIORNO DELLA FIAMMA: alle dieci la gente va a messa ---
-	case 82: if (Once(0, 0.f) && GM) { const int32 D0 = GM->World.Day; const float H0 = GM->World.Hour; GM->World.Day = 14; int32 Tempio = 0, Feriale = 0;
+	case 82:
+		if (FParse::Param(FCommandLine::Get(), TEXT("collaudo")) && FParse::Param(FCommandLine::Get(), TEXT("provacustodia")))
+		{
+			extern bool GolaProvaCustodia(AGolaGameMode*, AGolaCharacter*);
+			Res(TEXT("Sala della Custodia"), GolaProvaCustodia(GM,this), TEXT("Percorso assistito e ritorno"));
+			TestStep = 10000;
+			break;
+		}
+		if (Once(0, 0.f) && GM) { const int32 D0 = GM->World.Day; const float H0 = GM->World.Hour; GM->World.Day = 14; int32 Tempio = 0, Feriale = 0;
 			for (const FGolaCrowdAgent& A : GM->Crowd) if (!A.bDead && GM->CrowdWhere(A, 10.f) == TEXT("temple")) Tempio++;
 			GM->World.Day = 15; for (const FGolaCrowdAgent& A : GM->Crowd) if (!A.bDead && GM->CrowdWhere(A, 10.f) == TEXT("temple")) Feriale++;
 			GM->World.Day = D0; GM->World.Hour = H0;

@@ -613,3 +613,36 @@ void GsAutoGioca(AGolaGameMode* GM, FGsStoria& S, int32 Scelta)
 		if (GsFase(GM, S.Id) == Fz && !GM->Flags.Contains(S.Id + TEXT("_fine"))) { UE_LOG(LogTemp, Warning, TEXT("[PROVASTORIA] %s: la fase %d non cambia dopo il dialogo (scelta %d)"), *S.Id, Fz, Scelta); return; } }
 }
 void GsAutoGiocaEsterna(AGolaGameMode* GM, const FString& Id, int32 Scelta) { if (FGsStoria* S = GsTrova(Id)) GsAutoGioca(GM, *S, Scelta); }
+
+// La lettera attiva puo arrivare anche dopo la morte di Dorn.
+// La Gilda custodisce il plico, senza decidere il destino del disertore.
+bool GolaDepositaPosta(AGolaGameMode* GM, bool bConferma)
+{
+    if (!IsValid(GM) || GM->InteriorKind != TEXT("guild") || GM->CurrentFloor != 0 || GM->FinFase ||
+        !GM->Flags.Contains(TEXT("cust_dorn_morto")) || GM->Flags.Contains(TEXT("posta_4_fine")) ||
+        GsFase(GM, TEXT("posta_4")) != 1 || GM->Materials.FindRef(TEXT("Lettera per Dorn")) < 1) return false;
+    FGsStoria* Storia = GsTrova(TEXT("posta_4"));
+    AGolaCharacter* Protagonista = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(GM, 0));
+    if (!Storia || !IsValid(Protagonista) || Protagonista->HP <= 0.f) return false;
+    const FInteractable* Banco = GM->FocusInteractable(Protagonista);
+    if (!Banco || Banco->Kind != TEXT("guild") || !GM->InteriorActors.Contains(Banco->Actor)) return false;
+    if (bConferma)
+    {
+        GsAzioni(GM, *Storia, TEXT("materiale \"Lettera per Dorn\" -1 fine posta_4_deposito"));
+        GM->SaveGame(TEXT("La lettera del disertore"));
+        GM->Msg(TEXT("Orwen ripone la lettera sigillata tra le carte del capitano."));
+        return true;
+    }
+    GM->DlgNpc.Empty();
+    GM->CurDlg = FGolaDialogue();
+    GM->CurDlg.Id = TEXT("cust_posta");
+    FGolaNode& Nodo = GM->CurDlg.Nodes.AddDefaulted_GetRef();
+    Nodo.Speaker = TEXT("Orwen");
+    Nodo.Line = TEXT("Il capitano non tornerà. Posso conservare la lettera per lui.");
+    Nodo.Choices.AddDefaulted_GetRef().Text = TEXT("Affida la lettera alla Gilda.");
+    Nodo.Choices.AddDefaulted_GetRef().Text = TEXT("Parla della Gilda.");
+    Nodo.Choices.AddDefaulted_GetRef().Text = TEXT("Tienila ancora.");
+    GM->DlgNode = 0;
+    Protagonista->DlgSel = 0;
+    return true;
+}
