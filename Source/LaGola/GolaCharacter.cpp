@@ -1079,6 +1079,14 @@ void AGolaCharacter::Tick(float Dt) {
 #endif
 	 GOLA_PROF("Personaggio"); GolaCameraOcclusione(this); GolaArmaVfxTick(this, Dt); { extern void GolaArenaTick(AGolaCharacter*, float); GolaArenaTick(this, Dt); extern void GolaMusicaTick(AGolaCharacter*, float); GolaMusicaTick(this, Dt); extern void GolaMagiaTick(AGolaCharacter*, float); GolaMagiaTick(this, Dt); }   /* (27 nov) arena dei padroni (GolaArena.cpp) */ { extern void GolaOsservatoreTick(UWorld*, APlayerController*, float); static float MzOssT = 0.f; MzOssT += Dt; GolaOsservatoreTick(GetWorld(), Cast<APlayerController>(GetController()), MzOssT); }   /* (20 nov) scatti e popping: Saved/osservatore.txt */
 	Super::Tick(Dt);
+#if !UE_BUILD_SHIPPING
+	static const bool bMzProvaDiscesa = FParse::Param(FCommandLine::Get(), TEXT("provadiscesa"));
+	if (bMzProvaDiscesa)
+	{
+		extern void GolaTracciaDiscesa(AGolaCharacter*, float);
+		GolaTracciaDiscesa(this, Dt);
+	}
+#endif
 	UpdatePlayerAnim(Dt); AuraTick(Dt); AdeguaStileAllArma(); StatiTick(Dt); GolaEbbrezzaTick(this);
 	GolaFameTick(this, Dt);   /* (19 nov) la Fame si spegne se non attacchi */
 	if (GolaPicchiata) { GolaPicchiataT -= Dt;   /* PICCHIATA: all'atterraggio colpisce tutto attorno */
