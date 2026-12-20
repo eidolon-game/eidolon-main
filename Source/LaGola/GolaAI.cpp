@@ -480,7 +480,7 @@ void AGolaFoe::BossPhaseTick(AGolaCharacter* P) {
 		{ TEXT("Kraken"), TEXT("Altre braccia emergono dal mare sopra di te."), TEXT("Il Kraken apre l'occhio. È dorato. Ti vede.") },
 		{ TEXT("Hafgufa"), TEXT("Il profumo si fa più dolce. Le gambe vogliono andare verso la bocca."), TEXT("L'isola si capovolge: era un dorso.") },
 		{ TEXT("Camazotz"), TEXT("Le torce si spengono una alla volta."), TEXT("Camazotz smette di volare. Cammina. È peggio.") },
-		{ TEXT("Bakunawa"), TEXT("La luna nella sua gola si incrina."), TEXT("Bakunawa inghiotte l'ultima luce. Resta solo il Vuoto.") },
+		{ TEXT("Bakunawa"), TEXT("La luna nella sua gola si incrina."), TEXT("Bakunawa stringe la luna. La luce rubata pulsa sotto le squame.") },
 		{ TEXT("Cronomante"), TEXT("«Ho visto questo momento mille volte. Muori sempre qui.»"), TEXT("«...Non in questa. Perché non in questa?»") },
 		{ TEXT("Ouroboros"), TEXT("Il serpente si morde la coda: le sue ferite ricominciano."), TEXT("L'anello si spezza. Il tempo scorre in avanti, e fa male.") },
 		{ TEXT("Lingua"), TEXT("La Lingua ha sentito il tuo sapore. Lo vuole ancora."), TEXT("La Gola intera deglutisce attorno a te.") },

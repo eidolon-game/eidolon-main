@@ -10,6 +10,7 @@
 #include "GolaProf.h"
 #include "GolaFoe.h"
 #include "GolaGameMode.h"
+#include "GolaBakunawa.h"
 #include "GolaChest.h"
 #include "GolaFamiliar.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -1009,7 +1010,7 @@ void AGolaCharacter::ApplyLacerCap() { const float Cap = MaxHP * (1.f - Lacer / 
 int32 AGolaCharacter::LacerLevel() const { return Lacer >= 90 ? 5 : Lacer >= 70 ? 4 : Lacer >= 50 ? 3 : Lacer >= 30 ? 2 : Lacer >= 15 ? 1 : 0; }
 FString AGolaCharacter::VuotoLevelName() const { return Vuoto >= 100 ? TEXT("Consumato") : Vuoto >= 75 ? TEXT("Erosione") : Vuoto >= 50 ? TEXT("Crepe") : Vuoto >= 25 ? TEXT("Sussurri") : TEXT("Lucido"); }
 float AGolaCharacter::DamageMul() const { float M = 1.f; if (Vuoto >= 75) M *= HasPerk("voce_del_fondo") ? 1.5f : 1.25f; if (bAvatar) M *= 2.f; if (Cls == EGolaClass::Spadaccino && HasPerk("filo_vivo")) M *= 1.15f; return M; }
-void AGolaCharacter::AddVuoto(float A) { if (A > 0 && HasPerk("mente_chiusa")) A *= 0.75f; const float Res = 1.f - 0.04f * StatSpirito - (LacerLevel() >= 4 ? 0.3f : 0.f); Vuoto = FMath::Clamp(Vuoto + A * FMath::Max(0.2f, Res), 0.f, 100.f); }
+void AGolaCharacter::AddVuoto(float A) { if (A > 0.f) A = GolaBakunawa::Vuoto(this, A); if (A > 0 && HasPerk("mente_chiusa")) A *= 0.75f; const float Res = 1.f - 0.04f * StatSpirito - (LacerLevel() >= 4 ? 0.3f : 0.f); Vuoto = FMath::Clamp(Vuoto + A * FMath::Max(0.2f, Res), 0.f, 100.f); }
 void AGolaCharacter::RestAtFire() { Sete = 100.f; bSecondLifeUsed = false; Vuoto = FMath::Max(0.f, Vuoto - 60.f); HP = MaxHP * (1.f - Lacer / 200.f); Stamina = MaxStamina; WeaponWHP = 100; Ammo = MaxAmmo; Say(TEXT("Il fuoco ti scalda. Il Vuoto si ritira.")); }
 void AGolaCharacter::Say(const FString& S) { LastMsg = S; LastMsgT = 3.5f + S.Len() / 25.f; UE_LOG(LogTemp, Log, TEXT("[Gola] %s"), *S); }
 
