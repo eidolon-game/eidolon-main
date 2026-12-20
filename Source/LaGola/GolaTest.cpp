@@ -1,5 +1,8 @@
 #include "ContentStreaming.h"
 #include "GolaTraccia.h"
+#if !UE_BUILD_SHIPPING
+#include "GolaSave.h"
+#endif
 #include "GolaDubbio.h"
 #include "GolaNinna.h"
 #include "GolaAudio.h"
@@ -2214,6 +2217,92 @@ void AGolaCharacter::PartitaTick(float Dt) {
 	// -partitasec=1200 -partitapiani=30: partite lunghe per stanare i crash (8 nov: tre crash trovati così)
 	// -partitainizio=21 -partitadio: si parte da un piano profondo, invulnerabili, e ogni 75 s si scende comunque: si attraversano i biomi in cerca di crash
 	static float DurataSec = 180.f; static int32 PianoMax = 6, PianoInizio = 1; static bool bDio = false, bParam = false;
+#if !UE_BUILD_SHIPPING
+    // La gabbia ha già portato il personaggio sul piano. Non rigenerarlo.
+    extern bool GolaDiscesaEstesaPronta(const AGolaCharacter*);
+    if (!bInit && GolaDiscesaEstesaPronta(this))
+    {
+        bInit = true;
+        bParam = true;
+        Log.Empty();
+        Kills0 = GM->Kills;
+        LastPos = GetActorLocation();
+        DurataSec = 310.f;
+        Note(TEXT("proseguo sul piano esistente"));
+        return;
+    }
+    // La prova termina alla prima morte, senza usare il rientro automatico della partita lunga.
+    if (GolaDiscesaEstesaPronta(this) && (HP <= 0.f || DeathFx > 0.f || bGodMode || GM->CurrentFloor != 1))
+        return;
+#endif
+#if !UE_BUILD_SHIPPING
+    // Prova assistita isolata. La morte è indotta, il risveglio e la lettura sono quelli del gioco.
+    if (FParse::Param(FCommandLine::Get(), TEXT("provarisveglio")))
+    {
+        PartitaT = -1.f; // non far ripartire il cammino né il salvataggio di fine partita
+        const TCHAR* MzRigaRito = FCommandLine::Get();
+        int32 MzIdRito = 0;
+        const bool bMzLeggiRito = FParse::Param(MzRigaRito, TEXT("rileggipartita"));
+        auto MzEsciRito = [&](const TCHAR* EsitoRito)
+        {
+            UE_LOG(LogTemp, Display, TEXT("[RITO_QA] id=%d fase=%s piano=%d vita=%.4f massimo=%.4f intero=%.4f monete=%d lacerazione=%.4f"),
+                MzIdRito, EsitoRito, GM->CurrentFloor, HP, MaxHP, GM->RitoVitaSalvata, Monete, Lacer);
+        };
+        auto MzFermaRito = [&](const TCHAR* EsitoRito)
+        {
+            MzEsciRito(EsitoRito);
+            FPlatformMisc::RequestExit(false);
+        };
+        if (!FParse::Param(MzRigaRito, TEXT("partita")) || !FParse::Param(MzRigaRito, TEXT("unattended")) ||
+            !FParse::Param(MzRigaRito, TEXT("novideo")) || FParse::Param(MzRigaRito, TEXT("partitadio")) ||
+            FParse::Param(MzRigaRito, TEXT("camminata")) || FParse::Param(MzRigaRito, TEXT("provadiscesa")) ||
+            !FParse::Value(MzRigaRito, TEXT("provaripresa="), MzIdRito) || MzIdRito <= 0 ||
+            bGodMode || GM->CurrentFloor != 0 || GM->FinFase || GM->InInterior() ||
+            FString(AGolaGameMode::SaveSlot()) != FString::Printf(TEXT("LaGola_QA_%d"), MzIdRito))
+            return MzFermaRito(TEXT("ko_profilo"));
+
+        const FString MzSegnoRito = FString::Printf(TEXT("qa_dopo_rito_%d"), MzIdRito);
+        auto MzRitoIntegro = [&]()
+        {
+            return GM->CurrentFloor == 0 && GM->DeepestFloor == 1 && GM->Flags.Contains(MzSegnoRito) &&
+                GM->RitoVitaSalvata == 0.f && GM->RitoPianoPenale == -1 && Monete == 5 &&
+                FMath::IsNearlyEqual(Lacer, 5.f) && FMath::IsNearlyEqual(MaxHP, 100.f) &&
+                FMath::IsNearlyEqual(HP, 60.f, .001f);
+        };
+        if (bMzLeggiRito)
+        {
+            // Prima di EnterFloor o di un nuovo rito. Nessuna correzione dei valori letti.
+            if (!GM->LoadGame() || !MzRitoIntegro()) return MzFermaRito(TEXT("ko_lettura"));
+            GolaTracciaAiuto();
+            return MzFermaRito(TEXT("letto"));
+        }
+        if (UGameplayStatics::DoesSaveGameExist(AGolaGameMode::SaveSlot(), 0))
+            return MzFermaRito(TEXT("ko_slot_occupato"));
+        GolaTracciaAiuto();
+        Monete = 9;
+        Lacer = 0.f;
+        HP = MaxHP = 100.f;
+        GM->RitoPianoPenale = 1;
+        GM->EnterFloor(1);
+        if (!GM->bArrivoVerificato || GM->CurrentFloor != 1 || GM->RitoPianoPenale != -1 ||
+            MaxHP != 50.f || HP != 50.f || GM->RitoVitaSalvata != 100.f)
+            return MzFermaRito(TEXT("ko_rito"));
+        // Un salvataggio automatico all'ingresso non può avere questo segno.
+        GM->Flags.Add(MzSegnoRito);
+        MzEsciRito(TEXT("prima"));
+        HP = 0.f;
+        Die();
+        if (!GM->bArrivoVerificato || DeathFx <= 0.f || !MzRitoIntegro())
+            return MzFermaRito(TEXT("ko_ritorno"));
+        const UGolaSaveGame* MzRitoDisco = Cast<UGolaSaveGame>(
+            UGameplayStatics::LoadGameFromSlot(AGolaGameMode::SaveSlot(), 0));
+        if (!IsValid(MzRitoDisco) || !MzRitoDisco->Flags.Contains(MzSegnoRito) ||
+            MzRitoDisco->HP != HP || MzRitoDisco->MaxHP != MaxHP || MzRitoDisco->Monete != Monete ||
+            MzRitoDisco->Lacer != Lacer)
+            return MzFermaRito(TEXT("ko_scrittura"));
+        return MzFermaRito(TEXT("salvato"));
+    }
+#endif
 	if (!bParam) { bParam = true; FParse::Value(FCommandLine::Get(), TEXT("partitasec="), DurataSec); FParse::Value(FCommandLine::Get(), TEXT("partitapiani="), PianoMax); FParse::Value(FCommandLine::Get(), TEXT("partitainizio="), PianoInizio);
 		PianoInizio = FMath::Clamp(PianoInizio, 1, 100); if (PianoMax < PianoInizio) PianoMax = 100; bDio = FParse::Param(FCommandLine::Get(), TEXT("partitadio")); UE_LOG(LogTemp, Warning, TEXT("[PARTITA] durata %.0f s, piani %d-%d%s"), DurataSec, PianoInizio, PianoMax, bDio ? TEXT(", invulnerabile") : TEXT("")); }
 	#if !UE_BUILD_SHIPPING

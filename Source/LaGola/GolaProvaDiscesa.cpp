@@ -27,12 +27,16 @@ namespace GolaBancoDiscesa
         PortaCasa, DentroCasa, Cucina, UscitaCasa, FuoriCasa, Molo, Gabbia, Arrivo, Stabilita
     };
 
+    static TWeakObjectPtr<AGolaCharacter> GEstesa;
     struct FProva
     {
         FString Id;
         TWeakObjectPtr<AGolaCharacter> Persona;
         EFase Fase = EFase::PortaGilda;
         bool Fine = false;
+        bool Estesa = false;
+        float TempoPiano = 0.f;
+        float Assestamento = 0.f;
         int32 Numero = 0, Mosse = 0, Tasti = 0, Interazioni = 0, Cucina = -1, Tappa = 0;
         float Tempo = 0.f, Attesa = 0.f, Pausa = 0.f, NavT = 0.f, Fermo = 0.f, Stabile = 0.f;
         double Cammino = 0.0;
@@ -129,6 +133,13 @@ namespace GolaBancoDiscesa
     };
 }
 
+extern int32 GolaPassiDiscesaEstesa();
+
+bool GolaDiscesaEstesaPronta(const AGolaCharacter* P)
+{
+    return P && GolaBancoDiscesa::GEstesa.Get() == P;
+}
+
 void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia, int32 Aiuti)
 {
     using namespace GolaBancoDiscesa;
@@ -141,10 +152,23 @@ void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia,
     UEnhancedPlayerInput* Input = PC ? Cast<UEnhancedPlayerInput>(PC->PlayerInput) : nullptr;
     const FVector Pos = P->GetActorLocation();
     const int32 Piano = GM ? GM->CurrentFloor : -1;
+    const bool bProsegui = FParse::Param(Riga, TEXT("discesaestesa"));
+    auto Rapporto = [&](const TCHAR* Esito)
+    {
+        UE_LOG(LogTemp, Display, TEXT("[DISCESA_ESTESA] id=%s evento=%s piano=%d aiuti=%d"),
+            *S.Id, Esito, Piano, Aiuti);
+    };
     auto Stop = [&](const TCHAR* Motivo)
     {
         S.Fine = true;
-        S.Nota(Motivo, Pos.ContainsNaN() ? FVector::ZeroVector : Pos, Piano);
+        // Anche un profilo misto rifiutato non deve avviare il bot nello stesso Tick.
+        if (bProsegui) P->PartitaT = -1.f;
+        if (S.Estesa)
+        {
+            GEstesa.Reset();
+            Rapporto(Motivo);
+        }
+        else S.Nota(Motivo, Pos.ContainsNaN() ? FVector::ZeroVector : Pos, Piano);
         if (FParse::Param(Riga, TEXT("salta")) && FParse::Param(Riga, TEXT("unattended")) && FParse::Param(Riga, TEXT("chiudidiscesa"))
             && FString(AGolaGameMode::SaveSlot()) == TEXT("LaGola_collaudo"))
             FPlatformMisc::RequestExit(false);
@@ -154,13 +178,24 @@ void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia,
         || IdTraccia.Len() != 32 || IdTraccia != S.Id)
         return Stop(TEXT("ko_slot_o_traccia"));
     if (!GM || !Input || !PC->IsLocalController() || PC->GetPawn() != P || P->UIState != 3 || P->TestStep >= 0
-        || P->PartitaT >= 0.f || !P->IA_Move || !P->IA_Interact || Pos.ContainsNaN()
+        || (!S.Estesa && P->PartitaT >= 0.f) || !P->IA_Move || !P->IA_Interact || Pos.ContainsNaN()
         || !FMath::IsFinite(Dt) || Dt < 0.f || P->HP <= 0.f || P->bSkillsOpen
         || P->IA_Move->ValueType != EInputActionValueType::Axis2D
         || P->IA_Interact->ValueType != EInputActionValueType::Boolean)
         return Stop(TEXT("ko_controllo"));
+    if (bProsegui && (!FParse::Param(Riga, TEXT("unattended")) || !FParse::Param(Riga, TEXT("chiudidiscesa"))
+        || !FParse::Param(Riga, TEXT("novideo")) || P->bGodMode || P->DeathFx > 0.f))
+        return Stop(TEXT("ko_vincoli"));
     if (!S.Numero)
     {
+        if (bProsegui)
+        {
+            for (const TCHAR* Chiave : {TEXT("provaripresa="), TEXT("partitadio="), TEXT("partitainizio="),
+                TEXT("partitapiani="), TEXT("partitasec="), TEXT("girostrati="), TEXT("arena="), TEXT("provastoria=")})
+                if (FCString::Strifind(Riga, Chiave)) return Stop(TEXT("ko_parametri"));
+            for (const TCHAR* ModoExtra : {TEXT("girodecine"), TEXT("provaripresa"), TEXT("provarisveglio"), TEXT("annotastrati")})
+                if (FParse::Param(Riga, ModoExtra)) return Stop(TEXT("ko_parametri"));
+        }
         for (const TCHAR* Modo : {TEXT("collaudo"), TEXT("partita"), TEXT("camminata"), TEXT("foto"),
              TEXT("rileggipartita"), TEXT("partitadio"), TEXT("guidata"), TEXT("provaatelier"),
              TEXT("arena"), TEXT("nomostri"), TEXT("provastoria"), TEXT("atelier")})
@@ -176,6 +211,32 @@ void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia,
         return;
     }
     if (S.Persona.Get() != P || Aiuti != 1) return Stop(TEXT("ko_sessione_o_aiuti"));
+    if (S.Estesa)
+    {
+        const int32 Passi = GolaPassiDiscesaEstesa();
+        S.TempoPiano += Dt;
+        if (S.TempoPiano > 300.f) return Stop(TEXT("ko_tempo"));
+        if (Piano == 1)
+        {
+            if ((Passi != 1 && Passi != 2) || S.Assestamento > 0.f || P->PartitaT < 0.f ||
+                GM->InInterior() || GM->DeepestFloor != 1 || !GM->bArrivoVerificato)
+                return Stop(TEXT("ko_percorso"));
+            return; // il normale PartitaTick sceglie i comandi
+        }
+        P->PartitaT = -1.f;
+        if (Piano != 2 || Passi != 3 || GM->DeepestFloor != 2 || !GM->bArrivoVerificato ||
+            GM->InInterior() || GM->InDialogue() || GM->MenuKind || P->bHasFloorKey ||
+            !GM->IsWalkableWorld(Pos) || GM->AppoggioScelto.ContainsNaN() ||
+            FVector::Dist2D(Pos, GM->AppoggioScelto) > 100.)
+            return Stop(TEXT("ko_secondo"));
+        S.Assestamento += Dt;
+        const double Altezza = Pos.Z - GolaRilievoQuota(float(Pos.X), float(Pos.Y));
+        const bool bFermo = P->GetCharacterMovement()->IsMovingOnGround() && Altezza > 20. && Altezza < 200.;
+        S.Stabile = bFermo ? S.Stabile + FMath::Min(Dt, .2f) : 0.f;
+        if (S.Assestamento > 8.f) return Stop(TEXT("ko_appoggio_due"));
+        if (S.Stabile >= 1.f) return Stop(TEXT("arrivo"));
+        return;
+    }
     S.Tempo += Dt;
     S.Attesa += Dt;
     S.Pausa -= Dt;
@@ -267,7 +328,18 @@ void GolaProvaDiscesaTick(AGolaCharacter* P, float Dt, const FString& IdTraccia,
         const double Quota = Pos.Z - GolaRilievoQuota(float(Pos.X), float(Pos.Y));
         const bool bAppoggio = P->GetCharacterMovement()->IsMovingOnGround() && Quota > 20. && Quota < 200.;
         S.Stabile = bAppoggio ? S.Stabile + FMath::Min(Dt, 0.2f) : 0.f;
-        if (S.Stabile >= 1.f) return Stop(TEXT("stabile"));
+        if (S.Stabile >= 1.f)
+        {
+            if (!bProsegui) return Stop(TEXT("stabile"));
+            if (P->bHasFloorKey || GolaPassiDiscesaEstesa() != 1) return Stop(TEXT("ko_passaggio"));
+            S.Nota(TEXT("stabile"), Pos, Piano);
+            S.Stabile = 0.f;
+            S.Estesa = true;
+            GEstesa = P;
+            Rapporto(TEXT("avvio"));
+            P->PartitaT = 0.f;
+            return;
+        }
         if (S.Attesa > 8.f)
         {
             UE_LOG(LogTemp, Warning, TEXT("[ESITO_ARRIVO] quota=%.1f aTerra=%d stabile=%.3f"), Quota,

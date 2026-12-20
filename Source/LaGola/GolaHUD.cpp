@@ -143,7 +143,8 @@ FString AGolaHUD::K(const TCHAR* Act) const {
 
 // ================================================================ DRAW
 static bool GolaHudDuelloAbel(const AGolaGameMode* Mondo) {
-	return Mondo && Mondo->CurrentFloor == 101 && Mondo->FinFase == 1;
+	// La sala delle vene usa lo stesso quadro compatto del duello anche prima del ritorno di Abel.
+	return Mondo && ((Mondo->CurrentFloor == 101 && Mondo->FinFase == 1) || Mondo->FinFase == 4);
 }
 
 static bool GolaHudNinnaAlFondo(const AGolaGameMode* Mondo) {
@@ -185,12 +186,6 @@ void AGolaHUD::DrawHUD() { GOLA_PROF("HUD");
 		case 2: DrawCreator(W, H); break;
 		default: DrawPlay(W, H); break;
 	}
-	if (GM->QteAttivo() && !GolaHudNinnaAlFondo(GM)) {   // TASTI A TEMPO (il gigante): il tasto giusto, grande, e il tempo che resta
-		const float Fr = FMath::Clamp(GM->QteT / FMath::Max(0.01f, GM->QteMax), 0.f, 1.f);
-		DrawRect(FLinearColor(0, 0, 0, 0.55f), W * 0.3f, H * 0.36f, W * 0.4f, H * 0.16f);
-		Txt(AGolaGameMode::QteTesto(GM->QteKind), W * 0.5f, H * 0.39f, FL(), 1.6f, FLinearColor(1.f, 0.85f, 0.3f), 1);
-		DrawRect(FLinearColor(0.15f, 0.15f, 0.15f, 0.9f), W * 0.33f, H * 0.47f, W * 0.34f, H * 0.018f); DrawRect(FLinearColor(1.f, 0.3f + 0.5f * Fr, 0.1f, 1.f), W * 0.33f, H * 0.47f, W * 0.34f * Fr, H * 0.018f);
-		Txt(FString::Printf(TEXT("%d / %d"), GM->QteOk, GM->QteN), W * 0.5f, H * 0.5f, FS(), 1.f, FLinearColor::White, 1); }
 	if (GM->CutLine >= 0) {   // CUTSCENE: bande nere e una frase alla volta
 		DrawRect(FLinearColor::Black, 0, 0, W, H * 0.12f); DrawRect(FLinearColor::Black, 0, H * 0.88f, W, H * 0.12f);
 		const bool bTitolo = GM->CutLine == 6; const float A = FMath::Clamp(GM->CutT / 0.8f, 0.f, 1.f);
@@ -1668,8 +1663,9 @@ void AGolaHUD::DrawObjective(float W, float H) {
 		const FVector MzDelta = Where - P->GetActorLocation();
 		const bool bMzDirezione = !Where.IsZero() && MzDelta.Size2D() >= 300.f;
 		if (bMzDirezione) T += FString::Printf(TEXT("    %.0f m"), MzDelta.Size2D() / 100.);
-		const float MzL = TxtW(T, FM(), 1.f) + (bMzDirezione ? 54 : 24) * S;
-		Box(18 * S, MzYAbel, MzL, 32 * S, CPanel, CEdge);
+		const float MzL = FMath::Max(TxtW(T, FM(), 1.f) + (bMzDirezione ? 54 : 24) * S, TxtW(Sub, FS(), 1.f) + 24 * S);
+		Box(18 * S, MzYAbel, MzL, (Sub.IsEmpty() ? 32 : 54) * S, CPanel, CEdge);
+		if (!Sub.IsEmpty()) Txt(Sub, 30 * S, MzYAbel + 29 * S, FS(), 1.f, CText);
 		Txt(T, 30 * S, MzYAbel + 5 * S, FM(), 1.f, CGold);
 		if (bMzDirezione) {
 			const double MzYaw = PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraRotation().Yaw : PC->GetControlRotation().Yaw;
@@ -1759,6 +1755,10 @@ void AGolaHUD::DrawDialogue(float W, float H) {
 	if (JP({ EKeys::Enter })) { GM->Choose(NC > 0 ? FMath::Clamp(P->DlgSel, 0, NC - 1) : 0); P->DlgSel = 0; return; }
 	const float PW = FMath::Min(W * 0.72f, 980 * S), PX = (W - PW) * 0.5f;
 	float PH = (110 + FMath::Max(1, NC) * 28) * S;
+	if (GM->CurDlg.Id == TEXT("fin_cuore") || GM->CurDlg.Id == TEXT("fin_epilogo")) {
+		const int32 MzRigheFinali = GolaHudRighe(*this, Nd.Line, FS(), 1.2f * S, PW - 48 * S).Num();
+		PH += FMath::Max(0, MzRigheFinali - 1) * 20 * S;
+	}
 	if (GM->CurDlg.Id == TEXT("fin_nerys_mappa")) {
 		// Riserva le righe effettive prima di ridimensionare la carta. Wrap usa lo stesso passo.
 		const int32 MzRigheVoce = GolaHudRighe(*this, Nd.Line, FS(), 1.2f * S, PW - 48 * S).Num();
@@ -1953,6 +1953,7 @@ void AGolaHUD::DrawSkills(float W, float H) {
 void AGolaHUD::TickTips(float Dt) {
 	if (TipT > 0.f) { TipT -= Dt; if (TipT <= 0.f) TipCur.Empty(); return; }
 	if (GolaHudDuelloAbel(GM)) return;
+	if (GM->FinFase == 3 || GM->FinFase == 5) return;
 	auto Tip = [&](const TCHAR* Id, const FString& T, float Dur = 7.f) { if (TipsDone.Contains(Id)) return false; TipsDone.Add(Id); TipCur = T; TipT = Dur; return true; };
 	if (P->PlayT > 1.5f && Tip(TEXT("muovi"), FString::Printf(TEXT("%s per muoverti, %s per guardarti intorno."), *K(TEXT("muovi")), *K(TEXT("camera"))))) return;
 	if (P->PlayT > 10.f && Tip(TEXT("obiettivo"), TEXT("Segui il segnalino dorato: ti porta all'obiettivo scritto in alto a sinistra."))) return;
@@ -2041,6 +2042,30 @@ static void GolaHudCandidati(UCanvas* Tela, AGolaCharacter* Giocatore, const FVe
 	});
 }
 
+// Msg condivide il registro con i passanti. Leggi solo la battuta del gesto attuale,
+// anche se un'altra voce ha preso il posto di WorldMsg. Nessun testo nuovo o timer locale.
+static FString GolaHudVoceVarn(const AGolaGameMode* Mondo, float Ora) {
+	static const TCHAR* const Inizi[] = {
+		TEXT("La mano del gigante"), TEXT("Il gigante spalanca"), TEXT("Abel lancia pugnali"),
+		TEXT("Il gigante ti afferra"), TEXT("Una costola si stacca"), TEXT("Ti arrampichi sul braccio"), TEXT("L'occhio rosso")
+	};
+	const TCHAR* Inizio = nullptr;
+	if (Mondo->QteOk >= Mondo->QteN) Inizio = TEXT("Affondi la lama nell'occhio");
+	else if (Mondo->QteAttivo() && Mondo->QteOk >= 0 && Mondo->QteOk < int32(UE_ARRAY_COUNT(Inizi))) Inizio = Inizi[Mondo->QteOk];
+	else if (Mondo->QteOk == 0 && Mondo->FinT < 8.5f) Inizio = TEXT("Il silenzio dura un respiro");
+	if (!Inizio) {
+		if (Mondo->WorldMsgT > 0.f && (Mondo->WorldMsg.StartsWith(TEXT("Troppo lento:")) ||
+			Mondo->WorldMsg.StartsWith(TEXT("Sbagliato:")) || Mondo->WorldMsg.StartsWith(TEXT("Fatto! (")))) return Mondo->WorldMsg;
+		return FString();
+	}
+	if (Mondo->WorldMsgT > 0.f && Mondo->WorldMsg.StartsWith(Inizio)) return Mondo->WorldMsg;
+	for (int32 J = 0; J < Mondo->Log.Num(); ++J) {
+		if (Mondo->LogT.IsValidIndex(J) && Ora - Mondo->LogT[J] <= Mondo->FinT + 0.1f &&
+			Mondo->Log[J].StartsWith(Inizio)) return Mondo->Log[J];
+	}
+	return FString();
+}
+
 void AGolaHUD::DrawPlay(float W, float H) {
 	// Il diario riusa la pausa. Uscendo si torna allo stesso punto, senza inoltrare i tasti al gioco.
 	if (GM->MenuKind == 3) {
@@ -2073,9 +2098,41 @@ void AGolaHUD::DrawPlay(float W, float H) {
 	  if (bPieno) { GolaVistaPersonaggio(P, PC, false, RealDt); if (GM->MenuKind != 13) DrawRect(FLinearColor(0.012f, 0.01f, 0.012f, 0.93f), 0, 0, W, H);
 		const float MzS0 = S; S = FMath::Min(S, H / 790.f); if (P->bSkillsOpen) DrawSkills(W, H); else DrawGuildMenu(W, H); S = MzS0; return; } }
 
+	const bool bMzScena = GM->FinFase == 3 || GM->FinFase == 5 || (GM->FinFase == 4 && GM->InDialogue());
+	if (GM->FinFase == 3 && GM->FinPasso != 8 && !GM->InDialogue() && !bPauseOpen && !GM->bPaused &&
+		!bControls && !bDebugOpen && GM->MenuKind == 0 && !P->bSkillsOpen && P->HP > 0.f) {
+		// Fascia sotto il volto. Il comando resta fermo anche quando la battuta va a capo.
+		TGuardValue<float> MzScalaVarn(S, FMath::Min3(FMath::Max(S, H / 645.f), W / 970.f, H / 590.f));
+		const float MzL = FMath::Min(W * 0.84f, 880 * S), MzX = (W - MzL) * 0.5f;
+		const FString MzVoce = GolaHudVoceVarn(GM, GetWorld()->GetTimeSeconds());
+		const auto MzRighe = GolaHudRighe(*this, MzVoce, FS(), 1.22f * S, MzL - 40 * S);
+		bool bMzGesto = false;
+		if (GM->QteAttivo() && !GolaHudNinnaAlFondo(GM))
+			bMzGesto = GM->QteKind <= 2 && GM->QteOk >= 0 && GM->QteOk < GM->QteN && GM->QteT > 0.f && GM->QteMax > 0.f;
+		const float MzAlto = (18 + 24 * MzRighe.Num() + (bMzGesto ? 56 : 0)) * S;
+		const float MzY = H - 16 * S - MzAlto;
+		if (bMzGesto || MzRighe.Num()) {
+			Box(MzX, MzY, MzL, MzAlto, FLinearColor(0.012f, 0.014f, 0.017f, 0.92f), CEdge);
+			for (int32 MzJ = 0; MzJ < MzRighe.Num(); ++MzJ)
+				Txt(MzRighe[MzJ], W * 0.5f, MzY + (9 + MzJ * 24) * S, FS(), 1.22f, CText, 1);
+		}
+		if (bMzGesto) {
+			const TCHAR* MzPad[] = { TEXT("ATTACCA!  [RT]"), TEXT("SCHIVA!  [B]"), TEXT("AFFERRA!  [A]") };
+			const float MzFr = FMath::Clamp(GM->QteT / GM->QteMax, 0.f, 1.f);
+			const float MzComandoY = H - 76 * S;
+			Txt(P->bPad ? MzPad[GM->QteKind] : AGolaGameMode::QteTesto(GM->QteKind),
+				MzX + 20 * S, MzComandoY, FM(), 1.35f, CGold);
+			Txt(FString::Printf(TEXT("%d / %d     %.1f s"), GM->QteOk, GM->QteN, FMath::CeilToInt(GM->QteT * 10.f) / 10.),
+				MzX + MzL - 20 * S, MzComandoY + 3 * S, FS(), 1.2f, FLinearColor::White, 2);
+			DrawRect(FLinearColor(0.18f, 0.16f, 0.13f), MzX + 20 * S, H - 40 * S, MzL - 40 * S, 10 * S);
+			DrawRect(MzFr < 0.25f ? FLinearColor(1.f, 0.22f, 0.09f) : CGold, MzX + 20 * S, H - 40 * S, (MzL - 40 * S) * MzFr, 10 * S);
+		}
+	}
 	const bool bMzDuello = GolaHudDuelloAbel(GM);
 	TGuardValue<float> MzScalaDuello(S, bMzDuello && !GM->InDialogue() && !bPauseOpen && GM->MenuKind == 0
 		? FMath::Min3(S, W / 1080.f, H / 625.f) : S);
+	// Nascondi solo il disegno ordinario. Dialoghi, pausa, menu e lettura dei comandi restano comuni.
+	if (!bMzScena) {
 	// vignette del Vuoto
 	if (P->Vuoto >= 25) { const float A = FMath::Clamp((P->Vuoto - 25.f) / 75.f, 0.f, 0.8f); for (int i = 0; i < 8; i++) { const float T = (8 - i) / 8.f * A * 0.35f; const float B = (40 + A * 120) * S * i / 8.f; DrawRect(FLinearColor(0, 0, 0, T), 0, B, W, (40 + A * 120) * S / 8.f); DrawRect(FLinearColor(0, 0, 0, T), 0, H - B - (40 + A * 120) * S / 8.f, W, (40 + A * 120) * S / 8.f); } }
 	// --- barre in alto a sinistra ---
@@ -2177,17 +2234,17 @@ void AGolaHUD::DrawPlay(float W, float H) {
 			MzAltezza += MzCosto;
 		};
 		// In ordine inverso: prima si prenota il posto delle voci che non si possono perdere.
-		if (GM->ShoutT > 0.f) MzBlocco(GM->ShoutMsg, FLinearColor(.8f,.8f,.9f,FMath::Min(1.f, GM->ShoutT)), 1.f);
-		if (P->LastMsgT > 0.f) MzBlocco(P->LastMsg, FLinearColor(1.f,.82f,.45f,FMath::Min(1.f, P->LastMsgT)), 1.05f);
+		if ((GM->FinFase != 4 || GM->FinPasso == 2) && GM->ShoutT > 0.f) MzBlocco(GM->ShoutMsg, FLinearColor(.8f,.8f,.9f,FMath::Min(1.f, GM->ShoutT)), 1.f);
+		if ((GM->FinFase != 4 || GM->FinPasso == 2) && P->LastMsgT > 0.f) MzBlocco(P->LastMsg, FLinearColor(1.f,.82f,.45f,FMath::Min(1.f, P->LastMsgT)), 1.05f);
 		if (GM->WorldMsgT > 0.f) MzBlocco(GM->WorldMsg, FLinearColor(1.f,.95f,.85f,FMath::Min(1.f, GM->WorldMsgT)), 1.15f);
 		MzPrimaArea = MzBlocchi.Num();
 		const float MzAreaA = FMath::Clamp(FMath::Min(GM->AreaT, 5.f - GM->AreaT) * 1.2f, 0.f, 1.f);
-		if (MzAreaA > 0.f) {
+		if (MzAreaA > 0.f && (GM->FinFase != 4 || (GM->FinPasso == 0 && GM->FinSquarci < 3))) {
 			MzBlocco(GM->AreaSub, FLinearColor(CText.R,CText.G,CText.B,MzAreaA), 1.f);
 			MzBlocco(GM->AreaTitle, FLinearColor(CGold.R,CGold.G,CGold.B,MzAreaA), 1.2f);
 		}
 		int32 MzMostrati = 0;
-		for (int32 MzJ = 0; MzJ < GM->Log.Num() && MzMostrati < 3; ++MzJ) {
+		for (int32 MzJ = 0; GM->FinFase != 4 && MzJ < GM->Log.Num() && MzMostrati < 3; ++MzJ) {
 			if (!GM->LogT.IsValidIndex(MzJ)) continue;
 			const float MzEta = MzOra - GM->LogT[MzJ];
 			if (MzEta >= 7.f || (GM->FinPasso == 0 && MzEta > GM->FinT + 0.1f)) continue;
@@ -2241,7 +2298,16 @@ void AGolaHUD::DrawPlay(float W, float H) {
 	// prompt d'interazione (stabile: sempre lo stesso finché resti vicino)
 	if (!GM->InDialogue() && !P->bSkillsOpen && !bPauseOpen) {
 		FString Pr;
-		if (AGolaChest* Ch = P->NearChest()) Pr = Ch->bBig ? FString::Printf(TEXT("%s apri la cassa    %s calciala    %s colpiscila"), *K(TEXT("usa")), *K(TEXT("schiva")), *K(TEXT("attacca"))) : FString::Printf(TEXT("%s apri il forziere"), *K(TEXT("usa")));
+		if (GM->FinFase == 4) {
+			if (GM->FinPasso == 0 && P->HP > 0.f && !GM->bPaused && GM->MenuKind == 0 &&
+				!GM->Flags.Contains(TEXT("fin_bevi")) && !GM->Flags.Contains(TEXT("fin_brucia"))) {
+				const FInteractable* MzI = GM->FocusInteractable(P);
+				if (MzI && IsValid(MzI->Actor) && !MzI->Actor->IsHidden() &&
+					((GM->FinSquarci < 3 && MzI->Kind == TEXT("fin_squarcia")) ||
+					 (GM->FinSquarci == 3 && MzI->Kind == TEXT("fin_fuoco"))))
+					Pr = FString::Printf(TEXT("%s  %s"), *K(TEXT("usa")), *MzI->Label);
+			}
+		} else if (AGolaChest* Ch = P->NearChest()) Pr = Ch->bBig ? FString::Printf(TEXT("%s apri la cassa    %s calciala    %s colpiscila"), *K(TEXT("usa")), *K(TEXT("schiva")), *K(TEXT("attacca"))) : FString::Printf(TEXT("%s apri il forziere"), *K(TEXT("usa")));
 		else if (FInteractable* I = GM->FocusInteractable(P)) {
 			if (I->Kind == TEXT("ninna:ceri")) {
 				// Il testo inciso rimane sul cartello finché è a fuoco, indipendentemente dai messaggi a tempo.
@@ -2261,8 +2327,11 @@ void AGolaHUD::DrawPlay(float W, float H) {
 			} else Pr = FString::Printf(TEXT("%s  %s"), *K(TEXT("usa")), *I->Label);
 		}
 		if (!bMzFotoPresa && !Pr.IsEmpty()) { const float TW = TxtW(Pr, FM(), 1.f) + 40 * S;
-			MzOccupati.Emplace(FVector2D(W * 0.5f - TW * 0.5f, H * 0.66f), FVector2D(W * 0.5f + TW * 0.5f, H * 0.66f + 34 * S));
-			Box(W * 0.5f - TW * 0.5f, H * 0.66f, TW, 34 * S, FLinearColor(0, 0, 0, 0.6f), CEdge); Txt(Pr, W * 0.5f, H * 0.66f + 7 * S, FM(), 1.f, FLinearColor::White, 1); }
+			const float MzPrX = GM->FinFase == 4 ? 18 * S + TW * 0.5f : W * 0.5f;
+			const float MzPrY = GM->FinFase == 4 ? H - 275 * S : H * 0.66f;
+			MzOccupati.Emplace(FVector2D(MzPrX - TW * 0.5f, MzPrY), FVector2D(MzPrX + TW * 0.5f, MzPrY + 34 * S));
+			Box(MzPrX - TW * 0.5f, MzPrY, TW, 34 * S, FLinearColor(0, 0, 0, 0.6f), CEdge);
+			Txt(Pr, MzPrX, MzPrY + 7 * S, FM(), 1.f, FLinearColor::White, 1); }
 	}
 	// Una sola verifica per corpo, condivisa da segno, nome, vita, postura e aggancio.
 	if (!bPauseOpen && !bDebugOpen && !GM->InDialogue() && GM->MenuKind == 0 &&
@@ -2372,6 +2441,7 @@ void AGolaHUD::DrawPlay(float W, float H) {
 	if (P->Familiar) Txt(P->Familiar->Describe(), 22 * S, H - 44 * S, FS(), 0.9f, FLinearColor(0.75f, 0.85f, 0.75f));
 	// mirino in prima persona
 	if (P->bFirstPerson) { DrawRect(FLinearColor::White, W / 2 - 1, H / 2 - 6, 2, 12); DrawRect(FLinearColor::White, W / 2 - 6, H / 2 - 1, 12, 2); }
+	} // fine del disegno ordinario
 	if (P->DeathFx > 0.f) { const float T = 4.f - P->DeathFx; const float A = FMath::Clamp(T < 3.f ? T * 1.5f : (4.f - T), 0.f, 1.f);
 		DrawRect(FLinearColor(0.02f, 0.f, 0.f, 0.85f * A), 0, 0, W, H);
 		Txt(TEXT("SEI CADUTO"), W * 0.5f, H * 0.38f, FL(), 2.2f, FLinearColor(0.75f, 0.08f, 0.06f, A), 1);
@@ -2389,30 +2459,33 @@ void AGolaHUD::DrawPlay(float W, float H) {
 	if (!bDebugOpen && !bPauseOpen && !GM->InDialogue() && GM->MenuKind == 0 && !P->bSkillsOpen) { if (JP({ EKeys::One, EKeys::Gamepad_DPad_Left })) P->UsaOggetto(P->Attivi[0]); if (JP({ EKeys::Two, EKeys::Gamepad_DPad_Up })) P->UsaOggetto(P->Attivi[1]); if (JP({ EKeys::Three, EKeys::Gamepad_DPad_Right })) P->UsaOggetto(P->Attivi[2]);   // ACTIVE ITEM
 		// le tre caselle ACTIVE ITEM in basso a destra, col numero di pezzi e il tasto
 		bool bAlmeno = false; for (const FString& Ai : P->Attivi) if (!Ai.IsEmpty()) bAlmeno = true;
-		if (bAlmeno) { const float Sz = 46 * S, Gx = W - 3 * (Sz + 8 * S) - 22 * S, Gy = H - Sz - 64 * S; static const TCHAR* Tk[3] = { TEXT("1 / ◄"), TEXT("2 / ▲"), TEXT("3 / ►") };
+		if (!bMzScena && bAlmeno) { const float Sz = 46 * S, Gx = W - 3 * (Sz + 8 * S) - 22 * S, Gy = H - Sz - 64 * S; static const TCHAR* Tk[3] = { TEXT("1 / ◄"), TEXT("2 / ▲"), TEXT("3 / ►") };
 			for (int32 a = 0; a < 3; a++) { const FString& N = P->Attivi[a]; const int32 Q = N.IsEmpty() ? 0 : P->QuantiOggetti(N); const int32 C = AGolaCharacter::CuraDi(N);
 				const FLinearColor Cc = C >= 0 ? AGolaCharacter::ColoreStato(C) : AGolaCharacter::EPolvere(N) ? FLinearColor(0.75f, 0.8f, 0.95f) : FLinearColor(0.45f, 0.85f, 0.4f);
 				IconaDC(Q > 0 ? N : FString(), Cc, Gx + a * (Sz + 8 * S), Gy, Sz, false, Q > 0 ? Q : -1); Txt(Tk[a], Gx + a * (Sz + 8 * S) + Sz * 0.5f, Gy + Sz + 2 * S, FS(), 0.7f, CDim, 1); } } }
 	if (!bDebugOpen && !bPauseOpen && !GM->InDialogue() && GM->MenuKind == 0 && JP({ EKeys::K })) { CieloAb = 0; CieloSel = 0; GM->OpenMenu(13); }   // abilità e talenti stile Skyrim
 	if (!bDebugOpen && !bPauseOpen && !GM->InDialogue() && GM->MenuKind == 0 && JP({ EKeys::M })) { MappaZoom = 1.f; MappaPan = FVector2D::ZeroVector; GM->OpenMenu(16); }   // M: la mappa (città o piano)
 	if (GM->MenuKind == 0) ManoDa = -1;   // la manina si svuota quando chiudi il negozio
-	if (GM->MenuKind == 0 && !bPauseOpen) MiniCitta(W, H);   // in città: minimappa ritagliata dalla foto dall'alto
+	if (!bMzScena && GM->FinFase != 4 && GM->MenuKind == 0 && !bPauseOpen) MiniCitta(W, H);   // in città: minimappa ritagliata dalla foto dall'alto
 	if (!bDebugOpen && !bPauseOpen && !GM->InDialogue() && GM->MenuKind == 0 && !P->bSkillsOpen) {   // MOSSA SPECIALE (X o L1+R1) e MODALITÀ (T o L3+R3)
 		if (JP({ EKeys::X })) P->MossaSpeciale(); if (JP({ EKeys::T })) P->AttivaModalita();
 		{ /* (29 nov) pad alla Revengeance: L1 da solo = mossa speciale (al rilascio, se non lo hai usato con Quadrato/Triangolo/Cerchio) */
 		  static bool MzL1Giu = false; extern bool GolaL1ModificatoreUsato(); APlayerController* MzPc = GetOwningPlayerController(); const bool MzL1 = MzPc && MzPc->IsInputKeyDown(EKeys::Gamepad_LeftShoulder);
 		  if (MzL1 && !MzL1Giu) GolaL1ModificatoreUsato(); if (!MzL1 && MzL1Giu && !GolaL1ModificatoreUsato()) P->MossaSpeciale(); MzL1Giu = MzL1; }
-		const float MzBX = 24 * S, MzBW = 210 * S, MzBH = 9 * S, MzBY = H - 194 * S;   /* (28 nov) etichette SOPRA le barre: a destra finivano sotto il sottotitolo */   /* sopra il riquadro SUGGERIMENTO (prima ci finivano sopra) */
-		const bool MzbPronta = P->BarraMossa >= 100.f; const float MzLamp = MzbPronta ? 0.6f + 0.4f * FMath::Abs(FMath::Sin(GetWorld()->GetRealTimeSeconds() * 4.f)) : 1.f;
-		DrawRect(FLinearColor(0, 0, 0, 0.55f), MzBX - 2, MzBY - 2, MzBW + 4, MzBH + 4); DrawRect(FLinearColor(1.f, 0.55f, 0.15f, MzLamp), MzBX, MzBY, MzBW * P->BarraMossa / 100.f, MzBH);
-		Txt(MzbPronta ? TEXT("MOSSA SPECIALE PRONTA  (X / L1)") : TEXT("Mossa speciale"), MzBX, MzBY - 15 * S, FS(), 0.75f, MzbPronta ? CGold : CDim);
-		if (!bMzDuello || P->ModoAtt >= 0 || P->ModoScelto >= 0) {
-		const float MzMY = MzBY + 28 * S; DrawRect(FLinearColor(0, 0, 0, 0.55f), MzBX - 2, MzMY - 2, MzBW + 4, MzBH + 4);
-		if (P->ModoAtt >= 0) { const float MzFr = FMath::Clamp(P->ModoT / FMath::Max(0.1f, P->ModoDur), 0.f, 1.f); const bool MzbUlt = P->ModoT < 2.f && FMath::Frac(GetWorld()->GetRealTimeSeconds() * 3.f) < 0.5f;
-			DrawRect(MzbUlt ? FLinearColor(1.f, 0.2f, 0.2f) : FLinearColor(0.75f, 0.3f, 1.f), MzBX, MzMY, MzBW * MzFr, MzBH);
-			Txt(FString::Printf(TEXT("%s  %.0f s"), AGolaCharacter::NomeModo(P->ModoAtt), FMath::Max(0.f, P->ModoT)), MzBX, MzMY - 15 * S, FS(), 0.8f, FLinearColor(0.85f, 0.6f, 1.f)); }
-		else { DrawRect(FLinearColor(0.55f, 0.3f, 0.85f, P->BarraModo >= 100.f ? MzLamp : 0.8f), MzBX, MzMY, MzBW * P->BarraModo / 100.f, MzBH);
-			Txt(P->ModoScelto >= 0 ? FString::Printf(TEXT("Modalità: %s%s"), AGolaCharacter::NomeModo(P->ModoScelto), P->BarraModo >= 100.f ? TEXT("  (T / L3+R3)") : TEXT("")) : FString(TEXT("Modalità da sbloccare")), MzBX, MzMY - 15 * S, FS(), 0.75f, CDim); } } }
+		if (!bMzScena) {
+			const float MzBX = 24 * S, MzBW = 210 * S, MzBH = 9 * S, MzBY = H - 194 * S;   /* (28 nov) etichette SOPRA le barre: a destra finivano sotto il sottotitolo */   /* sopra il riquadro SUGGERIMENTO (prima ci finivano sopra) */
+			const bool MzbPronta = P->BarraMossa >= 100.f; const float MzLamp = MzbPronta ? 0.6f + 0.4f * FMath::Abs(FMath::Sin(GetWorld()->GetRealTimeSeconds() * 4.f)) : 1.f;
+			DrawRect(FLinearColor(0, 0, 0, 0.55f), MzBX - 2, MzBY - 2, MzBW + 4, MzBH + 4); DrawRect(FLinearColor(1.f, 0.55f, 0.15f, MzLamp), MzBX, MzBY, MzBW * P->BarraMossa / 100.f, MzBH);
+			Txt(MzbPronta ? TEXT("MOSSA SPECIALE PRONTA  (X / L1)") : TEXT("Mossa speciale"), MzBX, MzBY - 15 * S, FS(), 0.75f, MzbPronta ? CGold : CDim);
+			if (!bMzDuello || P->ModoAtt >= 0 || P->ModoScelto >= 0) {
+			const float MzMY = MzBY + 28 * S; DrawRect(FLinearColor(0, 0, 0, 0.55f), MzBX - 2, MzMY - 2, MzBW + 4, MzBH + 4);
+			if (P->ModoAtt >= 0) { const float MzFr = FMath::Clamp(P->ModoT / FMath::Max(0.1f, P->ModoDur), 0.f, 1.f); const bool MzbUlt = P->ModoT < 2.f && FMath::Frac(GetWorld()->GetRealTimeSeconds() * 3.f) < 0.5f;
+				DrawRect(MzbUlt ? FLinearColor(1.f, 0.2f, 0.2f) : FLinearColor(0.75f, 0.3f, 1.f), MzBX, MzMY, MzBW * MzFr, MzBH);
+				Txt(FString::Printf(TEXT("%s  %.0f s"), AGolaCharacter::NomeModo(P->ModoAtt), FMath::Max(0.f, P->ModoT)), MzBX, MzMY - 15 * S, FS(), 0.8f, FLinearColor(0.85f, 0.6f, 1.f)); }
+			else { DrawRect(FLinearColor(0.55f, 0.3f, 0.85f, P->BarraModo >= 100.f ? MzLamp : 0.8f), MzBX, MzMY, MzBW * P->BarraModo / 100.f, MzBH);
+				Txt(P->ModoScelto >= 0 ? FString::Printf(TEXT("Modalità: %s%s"), AGolaCharacter::NomeModo(P->ModoScelto), P->BarraModo >= 100.f ? TEXT("  (T / L3+R3)") : TEXT("")) : FString(TEXT("Modalità da sbloccare")), MzBX, MzMY - 15 * S, FS(), 0.75f, CDim); } }
+		}
+	}
 	if (bDebugOpen) {}
 	else if (!bPauseOpen && !GM->InDialogue() && JP({ EKeys::F10 })) { bDebugOpen = true; DebugSel = 0; DebugFloor = FMath::Max(1, GM->CurrentFloor); if (!GM->bPaused) GM->TogglePause(); }
 }

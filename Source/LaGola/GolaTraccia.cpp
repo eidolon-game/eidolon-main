@@ -142,6 +142,14 @@ namespace GolaTracciaInterna
 }
 
 #if !UE_BUILD_SHIPPING
+// La prova lunga deve leggere i fatti già registrati, senza crearne di nuovi.
+int32 GolaPassiDiscesaEstesa()
+{
+    const auto& S = GolaTracciaInterna::Stato;
+    return S.bAttiva && S.Aiuti == 1 && S.bPrimaChiusa == (S.PassiPiano == 3)
+        ? S.PassiPiano : INDEX_NONE;
+}
+
 class AGolaCharacter;
 extern void GolaProvaDiscesaTick(AGolaCharacter*, float, const FString&, int32);
 void GolaTracciaDiscesa(AGolaCharacter* P, float Dt)

@@ -14,6 +14,7 @@
 #include "GolaFoe.h"
 #include "GolaAudio.h"
 #include "Kismet/GameplayStatics.h"
+#include "Engine/World.h"
 #include "Engine/PointLight.h"
 #include "Components/PointLightComponent.h"
 #include "Engine/StaticMesh.h"
@@ -36,6 +37,7 @@ namespace {
 bool GolaVarnCrea(AGolaGameMode* GM, const FVector& Base);
 bool GolaVarnPosa(AGolaGameMode* GM, const FVector& Base);
 void GolaVarnFine(AGolaGameMode* GM);
+void GolaVarnPrepara(AGolaGameMode* GM);
 
 extern AActor* GolaMiraFondo(AGolaGameMode* GM, const FVector& Suolo, bool bRipresa);
 extern void GolaMiraSaluto(AGolaGameMode* GM, AGolaCharacter* P);
@@ -288,6 +290,7 @@ void AGolaGameMode::EnterFinale() {
 	if (InInterior()) ExitInterior();
 	ClearFloor(); CurrentFloor = 101; DeepestFloor = FMath::Max(DeepestFloor, 101);
 	InteriorKind = TEXT("finale_fondo"); InteriorReturn = GOF; FinFase = 1; FinT = 0.f; FinPasso = 0;
+    GolaVarnPrepara(this);
 	auto Add = [&](AActor* X) { if (X) InteriorActors.Add(X); return X; };
 	// il fondo: un cerchio di sale bianco, e al centro la culla
 	Add(Prop(CylMesh, GOF + FVector(0, 0, -50), FVector(60.f, 60.f, 1.f), FLinearColor(0.85f, 0.83f, 0.78f)));
@@ -536,7 +539,39 @@ void AGolaGameMode::FinaleTick(float Dt, AGolaCharacter* P) {
 		if (FinPasso == 1 && FinT > 3.f)
 		{
 			if (Flags.Contains(TEXT("fin_alleanza")) && Flags.Contains(TEXT("fin_abel_caduto"))) { FinaleFine(P); break; }
-			if (!FinaleAbel(GOG + FVector(0, 350, 160), true)) { FinT = 0.f; break; }
+			// La posizione di chi ha appena usato il cuore può coincidere con il vecchio ingresso.
+			// Cerca il fianco libero a distanza di duello, sul lato del giocatore.
+			const FVector MzCentro = GOG + FVector(0., 900., 0.);
+			const FVector MzQui = P->GetActorLocation();
+			const FVector MzRaggio = (MzQui - MzCentro).GetSafeNormal2D();
+			const FVector MzVerso = MzRaggio.IsNearlyZero() ? FVector(0., -1., 0.) : MzRaggio;
+			const FVector MzLato(-MzVerso.Y, MzVerso.X, 0.);
+			FCollisionQueryParams MzFiltro;
+			MzFiltro.AddIgnoredActor(P);
+			FVector MzVarco = GOG + FVector(0., 350., 160.);
+			bool bMzLibero = false;
+			for (double MzSegno : { -1., 1. })
+			{
+				const FVector MzDa = MzCentro + MzVerso * 350. + MzLato * (MzSegno * 500.) + FVector(0., 0., 160.);
+				if (GetWorld()->OverlapBlockingTestByChannel(MzDa, FQuat::Identity, ECC_Pawn,
+					FCollisionShape::MakeCapsule(68.f, 148.f), MzFiltro)) continue;
+				if (GetWorld()->LineTraceTestByChannel(P->GetPawnViewLocation(), MzDa, ECC_Visibility, MzFiltro)) continue;
+				MzVarco = MzDa;
+				bMzLibero = true;
+				break;
+			}
+			AGolaFoe* MzRiemerso = FinaleAbel(MzVarco, true);
+			if (!MzRiemerso) { FinT = 0.f; break; }
+			const FVector MzAsse = MzRiemerso->GetActorLocation() - MzQui;
+			// Un solo orientamento alla riemersione. Il braccio della camera interna è 115 cm a destra.
+			if (AController* MzSguardo = P->GetController(); MzSguardo && MzAsse.Size2D() > 115.
+				&& FVector::DotProduct(MzSguardo->GetControlRotation().Vector().GetSafeNormal2D(), -MzVerso) >= .6)
+			{
+				const double MzAngolo = FMath::RadiansToDegrees(FMath::Asin(115. / MzAsse.Size2D()));
+				MzSguardo->SetControlRotation(FRotator(-12., MzAsse.Rotation().Yaw - MzAngolo, 0.));
+			}
+			UE_LOG(LogTemp, Display, TEXT("[ABEL_RITORNO] fianco=%d distanza=%.1f corpo=%s rig=%d punto=%s"),
+				bMzLibero, MzAsse.Size2D(), *MzRiemerso->CreatureAsset, MzRiemerso->bRigged, *MzVarco.ToString());
 			FinPasso = 2;
 			GolaTraccia(TEXT("abel_riemerso"));
 			Msg(Flags.Contains(TEXT("fin_bevi")) ? TEXT("Abel risale le vene. «Era MIO!»")
@@ -678,6 +713,13 @@ void AGolaGameMode::FinaleFine(AGolaCharacter* P)
 	{
 		if (!FinAbel.IsValid() || !FinAbel->bDead) return;
 		GolaTraccia(TEXT("abel_sconfitto"));
+		// In assenza di rig non lasciare le forme di collisione davanti al saluto.
+		if (!FinAbel->bRigged)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[ABEL_RITORNO] corpo di ripiego a fine duello"));
+			FinAbel->SetActorEnableCollision(false);
+			FinAbel->SetActorHiddenInGame(true);
+		}
 	}
 	const bool bMzSaluto = Flags.Contains(TEXT("mira_pugnalata")) && !Flags.Contains(TEXT("mira_morta")) &&
 		!bMzBevi && !Flags.Contains(TEXT("fin_cenere"));

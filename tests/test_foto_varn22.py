@@ -84,6 +84,28 @@ class FotoVarn22(unittest.TestCase):
         self.assertIn("Indice >= 0 && Indice <", CPP)
 
 
+def verifica_abel(righe, sessione, w, h):
+    prefisso = f"[ABEL_FOTO] id={sessione} "
+    viste = [r.partition(prefisso)[2].strip() for r in righe if prefisso in r]
+    if len(viste) != 2:
+        raise ValueError("Occorrono le due misure di Abel nella stessa sessione")
+    for indice, misura in zip((0, 15), viste):
+        m = re.fullmatch(rf"indice={indice} rig=1 dentro=1 libero=1 x=(\d+\.\d+) y=(\d+\.\d+)", misura)
+        if not m or not (.05*w < float(m[1]) < .95*w and .08*h < float(m[2]) < .88*h):
+            raise ValueError(f"Rig o centro visibile di Abel non verificato nello scatto {indice}")
+
+
+class RiscontroAbel(unittest.TestCase):
+    def test_due_inquadrature(self):
+        a, b = [f"[ABEL_FOTO] id=ABC indice={i} rig=1 dentro=1 libero=1 x=461.5 y=242.4" for i in (0, 15)]
+        verifica_abel([a, b], "ABC", 960, 540)
+        for negativo in ([], [a], [b,a], [a,a,b], [a,b.replace("ABC","DEF")],
+                         [a,b.replace("rig=1","rig=0")], [a,b.replace("libero=1","libero=0")],
+                         [a,b.replace("dentro=1","dentro=0")], [a,b.replace("461.5","950.0")]):
+            with self.assertRaises(ValueError):
+                verifica_abel(negativo, "ABC", 960, 540)
+
+
 def verifica_reale():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registro", type=Path, required=True)
@@ -103,6 +125,7 @@ def verifica_reale():
                 or any(float(m[2]) < 1.45 or float(m[3]) != 0 for m in misure)):
             raise ValueError("Prova della dissolvenza mancante o fuori sequenza")
         w, h = controlla_file(args.registro.parent.parent / "Foto", nomi)
+        verifica_abel(righe, sessione, w, h)
         quadri = [d for d in dati if d.startswith("culla=")]
         if len(quadri) != 1 or not quadri[0].startswith(f"culla=modello schermo={w}x{h} Abel="):
             raise ValueError("Culla dettagliata non documentata o formato diverso")

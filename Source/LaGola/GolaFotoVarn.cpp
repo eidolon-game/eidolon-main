@@ -7,6 +7,7 @@
 #include "GolaHUD.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "HAL/PlatformTime.h"
 #include "Camera/CameraActor.h"
@@ -207,6 +208,29 @@ namespace GolaFotogrammiVarn
                     *Serie.Id, Nomi[Indice], bRegia ? 1 : 0, Pezzi);
             Serie.Segnalate |= 1u << Indice;
             return;
+        }
+        // La foto resta disponibile anche quando il controllo geometrico fallisce.
+        if (Indice == 0 || Indice == 15)
+        {
+            if (AGolaFoe* Risorto = GM->FinAbel.Get())
+            {
+                const FVector Punto = Risorto->GetActorLocation();
+                FVector2D Pixel(-1., -1.);
+                int32 L = 0, H = 0;
+                PC->GetViewportSize(L, H);
+                const bool bDentro = L > 0 && H > 0 && PC->ProjectWorldLocationToScreen(Punto, Pixel) &&
+                    Pixel.X > L * .05 && Pixel.X < L * .95 && Pixel.Y > H * .08 && Pixel.Y < H * .88;
+                FCollisionQueryParams Filtro;
+                Filtro.AddIgnoredActor(Risorto);
+                Filtro.AddIgnoredActor(P);
+                const bool bLibera = !GM->GetWorld()->LineTraceTestByChannel(
+                    Camera->GetCameraLocation(), Punto, ECC_Visibility, Filtro);
+                const USkeletalMeshComponent* Corpo = Risorto->GetMesh();
+                const bool bRigVisibile = Risorto->bRigged && !Risorto->IsHidden() && Corpo &&
+                    Corpo->IsRegistered() && Corpo->IsVisible() && Corpo->GetSkeletalMeshAsset() != nullptr;
+                UE_LOG(LogTemp, Display, TEXT("[ABEL_FOTO] id=%s indice=%d rig=%d dentro=%d libero=%d x=%.1f y=%.1f"),
+                    *Serie.Id, Indice, bRigVisibile, bDentro, bLibera, Pixel.X, Pixel.Y);
+            }
         }
         const FString Cartella = FPaths::ProjectSavedDir() / TEXT("Foto");
         const FString File = FString::Printf(TEXT("varn_%s_%02d_%s.png"), *Serie.Id, Indice, Nomi[Indice]);
