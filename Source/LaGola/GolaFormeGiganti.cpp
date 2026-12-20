@@ -17,7 +17,57 @@
 UStaticMesh* GolaMeshPH(const FString& Id);   // GolaAssetReali.cpp
 UMaterialInterface* GcmPBR(UObject* Outer, const TCHAR* Id, float Scala, FLinearColor Tinta);   // GolaCittaMateriali.cpp
 
+extern UStaticMesh* GolaNuovoModello(const TCHAR*,const TCHAR*);
+
 namespace {
+// Un solo riferimento lontano, indipendente dalle colonne minori della pianta.
+// Il bordo inferiore del piedistallo resta oltre il limite di gioco anche
+// quando il sorteggio inclina di quindici gradi la direzione dominante.
+static bool GfgCascata(UWorld* W, TArray<AActor*>& FA, const FVector& Asse,
+    float MezzoLato, float Corona, float Yaw, FVector& Fuoco)
+{
+    UStaticMesh* M = GolaNuovoModello(TEXT("Monumenti"),TEXT("M01_A"));
+    if (!IsValid(M) || M->GetStaticMaterials().Num() < 3) return false;
+    for (const FStaticMaterial& Voce : M->GetStaticMaterials())
+        if (!Voce.MaterialInterface) return false;
+    const FBox B = M->GetBoundingBox();
+    if (!B.IsValid || B.GetSize().ContainsNaN()) return false;
+    const FVector Dim = B.GetSize();
+    // L'import può unire la cornice bassa a due nodi oppure ometterla.
+    // La vena principale dev'essere verticale in entrambi i casi.
+    if (Dim.Z < 3800. || Dim.Z > 3960. || Dim.X < 1550. || Dim.X > 2680. ||
+        Dim.Y < 1500. || Dim.Y > 2680. || B.Min.Z > 2. || B.Min.Z < -130.) return false;
+    const double D = .5*(MezzoLato+Corona);
+    const FVector Centro = Asse*D;
+    const double LatoLibero = FMath::Max(FMath::Abs(Centro.X),FMath::Abs(Centro.Y))-MezzoLato;
+    const double Margine = FMath::Min(LatoLibero,Corona-D)-225.;
+    if (Margine < 800.) return false;
+    const double ScalaZ = D*.79/Dim.Z;
+    const double ScalaXY = FMath::Min(ScalaZ,Margine/B.GetExtent().Size2D());
+    if (ScalaXY < ScalaZ*.42) return false;
+    const FVector Scala(ScalaXY,ScalaXY,ScalaZ);
+    const FRotator Rot(0.,Yaw,0.);
+    const FVector Base(B.GetCenter().X,B.GetCenter().Y,0.);
+    const FVector Pos = Centro-Rot.RotateVector(Base*Scala)-FVector(0.,0.,410.);
+    AStaticMeshActor* A = W->SpawnActor<AStaticMeshActor>(Pos,Rot);
+    if (!A) return false;
+    UStaticMeshComponent* Corpi = A->GetStaticMeshComponent();
+    Corpi->SetMobility(EComponentMobility::Movable);
+    Corpi->SetCanEverAffectNavigation(false);
+    Corpi->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Corpi->SetGenerateOverlapEvents(false);
+    Corpi->SetCastShadow(false);
+    Corpi->bNeverDistanceCull = true;
+    if (!Corpi->SetStaticMesh(M)) { A->Destroy(); return false; }
+    A->SetActorScale3D(Scala);
+    A->Tags.Add(TEXT("GolaCascataSale"));
+    FA.Add(A);
+    Fuoco = Centro+FVector(0.,0.,B.Max.Z*ScalaZ*.58-410.);
+    UE_LOG(LogTemp,Log,TEXT("[SALINA] cascata=%s quota=%.0f margine=%.0f mira=%s"),
+        *A->GetName(),B.Max.Z*ScalaZ-410.,Margine,*Fuoco.ToString());
+    return true;
+}
+
 UStaticMesh* GfgMesh(const TCHAR* Path) { UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet); return M; }
 AStaticMeshActor* GfgPezzo(UWorld* W, TArray<AActor*>& FA, UStaticMesh* M, const FVector& Pos, const FRotator& Rot, float AltezzaCm, UMaterialInterface* Mat = nullptr)
 {
@@ -47,7 +97,13 @@ void GolaFormaGigante(UWorld* W, TArray<AActor*>& FA, float RaggioCorona, int32 
 	extern FVector GolaFormaGigantePos; GolaFormaGigantePos = Lontano + FVector(0, 0, Lontano.Size2D() * 0.55f);
 	UObject* Outer = W->GetWorldSettings(); const TCHAR* Cosa = TEXT("");
 	switch (B) {
-	case 0: {   // LA COLONNA DI SALE: rocce bianchissime sovrapposte, cristalli che brillano, una luce fredda
+	case 0: {
+		if (GfgCascata(W, FA, Dir, MezzoLato, RaggioCorona, Yaw, GolaFormaGigantePos))
+		{
+			Cosa = TEXT("cascata di sale");
+			break;
+		}
+		// Se manca il monumento restano i massi del primo allestimento.
 		UStaticMesh* Rc = GolaMeshPH(TEXT("rock_face_01")); if (!Rc) Rc = GolaMeshPH(TEXT("rock_face_02"));
 		if (Rc) { UMaterialInterface* Sl = GcmPBR(Outer, TEXT("old_stone_wall"), 1800.f, FLinearColor(1.6f, 1.6f, 1.65f)); const float Dl = Lontano.Size2D();
 			for (int32 k = 0; k < 6; k++) GfgPezzo(W, FA, Rc, Lontano + FVector(R.FRandRange(-1500.f, 1500.f), R.FRandRange(-1500.f, 1500.f), -2000.f + k * Dl * 0.18f), FRotator(R.FRandRange(-5.f, 5.f), R.FRandRange(0.f, 360.f), 0.f), Dl * (0.33f - k * 0.025f), Sl);
