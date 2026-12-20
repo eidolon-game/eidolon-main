@@ -1961,6 +1961,8 @@ void AGolaGameMode::EnterInterior(const FString& Kind, const FString& Label, AAc
 		for (int t = -1; t <= 1; t += 2) Pz(TEXT("Gend_Bench"), FVector(t * 420.f, -D / 2 + 70, 0), 0.f); }   // panche ai lati della porta, non davanti
 	if (bGuild) { AActor* Bb = Box(FVector(-W / 2 + 30, 120, 200), FVector(12, 300, 200), FLinearColor(0.55f, 0.48f, 0.36f), false);   // bacheca delle missioni
 		Interactables.Add({Bb, TEXT("bacheca"), TEXT("Bacheca delle taglie — Leggi")});
+		extern bool GolaLanternaGilda(AGolaGameMode*, const FVector&);
+		GolaLanternaGilda(this, O + FVector(-W / 2 + 50, 120, 370));
 		for (int i = 0; i < 6; i++) Box(FVector(-W / 2 + 40, 20 + (i % 3) * 90, 160 + (i / 3) * 80), FVector(4, 60, 45), FLinearColor(0.9f, 0.86f, 0.74f), false);
 		// GILDA DEI DISCENSORI: stendardi ai lati del bancone, rastrelliere d'armi, tavolo con la pianta della Gola, panche per chi aspetta
 		for (int t = -1; t <= 1; t += 2) if (!Pz(TEXT("Gend_Banner_1"), FVector(t * 380.f, D / 2 - 40, 0), 0.f, 1.3f)) Box(FVector(t * 380.f, D / 2 - 15, 330), FVector(150, 10, 260), FLinearColor(0.35f, 0.08f, 0.06f), false);
