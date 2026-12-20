@@ -4,6 +4,7 @@
 #include "Engine/StaticMesh.h"
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/CommandLine.h"
 #include "Misc/PackageName.h"
 #include "Misc/Parse.h"
@@ -118,10 +119,30 @@ bool GolaFaloCenere(AActor* Fuoco)
         UE_LOG(LogTemp, Warning,TEXT("[FALO] Verificare assi e ingombro del braciere %s"),*Ingombro.ToString());
         return false;
     }
-    const TCHAR* Pacchetto = TEXT("/Game/LaGola/Materiali/M_GolaFaloCenere");
-    UMaterialInterface* Mat = FPackageName::DoesPackageExist(Pacchetto) ?
-        LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/LaGola/Materiali/M_GolaFaloCenere.M_GolaFaloCenere"),
-                                      nullptr,LOAD_NoWarn | LOAD_Quiet) : nullptr;
+    auto CaricaFuoco = [](const TCHAR* Nome) -> UMaterialInterface*
+    {
+        const FString Pacchetto = FString(TEXT("/Game/LaGola/Materiali/")) + Nome;
+        if (!FPackageName::DoesPackageExist(Pacchetto)) return nullptr;
+        return LoadObject<UMaterialInterface>(nullptr, *(Pacchetto+TEXT(".")+Nome),
+                                              nullptr,LOAD_NoWarn | LOAD_Quiet);
+    };
+    UMaterialInterface* Mat = CaricaFuoco(TEXT("M_GolaFaloAmbra"));
+    const bool bAmbra = Mat != nullptr;
+    float Vigore = 1.f;
+    if (bAmbra)
+    {
+        float Prova = 1.f;
+        if (FParse::Value(FCommandLine::Get(),TEXT("vigorefalo="),Prova) && FMath::IsFinite(Prova))
+        {
+            if (auto* Dinamico = UMaterialInstanceDynamic::Create(Mat, Fuoco))
+            {
+                Vigore = FMath::Clamp(Prova,.18f,2.f);
+                Dinamico->SetScalarParameterValue(TEXT("Vigore"), Vigore);
+                Mat = Dinamico;
+            }
+        }
+    }
+    else Mat = CaricaFuoco(TEXT("M_GolaFaloCenere"));
     const bool bVivo = Mat!=nullptr;
     bool bMovimento = false;
     if (!Mat) Mat = GolaCeri::Materiale(Fuoco,nullptr,bMovimento);
@@ -147,8 +168,8 @@ bool GolaFaloCenere(AActor* Fuoco)
     Fiamme->RegisterComponent();
     if (!Fiamme->IsRegistered()) { Fiamme->DestroyComponent(); return false; }
     Fuoco->Tags.Add(Marchio);
-    UE_LOG(LogTemp, Display, TEXT("[FALO] modello=%s fiamme=9 braci=%d faville=%d triangoli=%d materiale=%s"),
+    UE_LOG(LogTemp, Display, TEXT("[FALO] modello=%s fiamme=9 braci=%d faville=%d triangoli=%d materiale=%s vigore=%.3f"),
            *Modello->GetName(),bVivo?16:0,bVivo?11:0,Geometria.Facce.Num()/3,
-           bVivo?TEXT("bivacco"):(bMovimento?TEXT("cera"):TEXT("fermo")));
+           bAmbra?TEXT("ambra"):(bVivo?TEXT("bivacco"):(bMovimento?TEXT("cera"):TEXT("fermo"))),Vigore);
     return true;
 }

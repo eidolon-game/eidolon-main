@@ -2,7 +2,7 @@
 from pathlib import Path
 import runpy
 
-NAME = "M_GolaFaloCenere"
+NAME = "M_GolaFaloAmbra"
 
 # Dati.x da zero a uno per le fiamme, da 1,2 a 1,9 per le braci e
 # da 2,1 a 2,9 per le faville. La seconda coordinata sfasa il movimento.
@@ -34,13 +34,24 @@ if (Dati.x > 1.05) {
     return lerp(float3(.29,.012,.002),float3(2.82,.361,.019),saturate(calor)*saturate(Dati.x-.84));
 }
 float t = saturate(Dati.x);
-float3 rosso = float3(1.37,.139,.014);
-float3 oro = float3(4.09,1.22,.117);
-float3 sale = float3(5.89,3.83,1.02);
-float3 tinta = lerp(rosso,sale,smoothstep(.02,.29,t));
-tinta = lerp(tinta,oro,smoothstep(.29,.66,t));
-tinta = lerp(tinta,rosso,smoothstep(.66,1.,t));
-return tinta * (.91+.14*sin(Tempo*7.9+g*1.6)+.09*sin(Tempo*13.9-g));
+// Il margine sfiora la luce, al centro della lingua si scorge il nucleo vivo.
+// La posizione del nucleo cambia mentre le braci restano ferme.
+float faccia = saturate(abs(dot(Normale, Occhio)));
+float slancio = .057*sin(Tempo*6.4 + 1.7*g) + .027*cos(Tempo*13.2 - g);
+float v = saturate(t + slancio*(1.-t));
+float nucleo = smoothstep(.055,.275,v)*(1.-smoothstep(.285,.55,v));
+nucleo *= smoothstep(.42,.99,faccia);
+float vena = .5+.5*sin(14.*t-Tempo*8.9+g+.7*sin(Tempo*4.3+g*3.1));
+float picco = smoothstep(.34,.98,t);
+float3 radice = float3(.92,.064,.003);
+float3 bordo = float3(.68,.045,.002);
+float3 oro = float3(2.48,.475,.031);
+float3 sale = float3(3.44,1.305,.23);
+float3 tinta = lerp(radice,oro,smoothstep(.03,.24,v));
+tinta = lerp(tinta,bordo,picco);
+tinta = lerp(bordo,tinta,.19+.81*smoothstep(.035,.82,faccia));
+tinta = lerp(tinta,sale,nucleo*(.54+.46*vena));
+return tinta * clamp(Vigore,.18,2.) * (.92+.11*sin(Tempo*7.9+g*1.6)+.06*sin(Tempo*13.9-g));
 """
 
 VISIBILE = FAVILLA + r"""
@@ -51,10 +62,19 @@ return vita*lontano;
 """
 
 
+def ingressi(ue, mel, materiale):
+    occhio = mel.create_material_expression(materiale, ue.MaterialExpressionCameraVectorWS, -1000, -690)
+    normale = mel.create_material_expression(materiale, ue.MaterialExpressionPixelNormalWS, -1000, -835)
+    vigore = mel.create_material_expression(materiale, ue.MaterialExpressionScalarParameter, -1000, -540)
+    vigore.set_editor_property("parameter_name","Vigore")
+    vigore.set_editor_property("default_value",1.0)
+    return (("Occhio",occhio), ("Normale",normale), ("Vigore",vigore))
+
+
 def prepare():
     base = Path(__file__).with_name("gola_ceri_cenere.py")
     make = runpy.run_path(str(base))["costruisci"]
-    return make(NAME, "FALO", LUCE, MOVIMENTO, VISIBILE, maschera_mobile=True)
+    return make(NAME, "FALO", LUCE, MOVIMENTO, VISIBILE, maschera_mobile=True, ingressi_luce=ingressi)
 
 
 if __name__=="__main__":
