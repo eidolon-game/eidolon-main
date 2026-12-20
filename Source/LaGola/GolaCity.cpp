@@ -409,6 +409,8 @@ void AGolaGameMode::BuildCrowd() {
 			  A.Festa.Add({ 13.f + Sv * 0.5f, TEXT("casa") }); A.Festa.Add({ 16.f + Sv, R.FRand() < 0.5f ? FString(TEXT("piazza:0")) : Svago }); A.Festa.Add({ 20.5f + Sv, TEXT("casa") }); }
 			if (bPrecise && Flags.Contains(TEXT("morto_") + A.Name)) A.bDead = true;   // chi hai ucciso resta morto
 			A.Pos = A.Home; A.HP = A.Role.Contains(TEXT("Guardia")) || A.Role == TEXT("Mercenario") || A.Role == TEXT("Gladiatore") || A.Role == TEXT("Capitano della Vigilanza") ? 120.f : 40.f;
+			// Dal giorno della rivolta Ysmera ha la propria scena nei Bassifondi.
+			if (CityChaos >= 2 && A.Role == TEXT("Regina")) continue;
 			Crowd.Add(A);
 		}
 	};
@@ -431,7 +433,7 @@ void AGolaGameMode::BuildCrowd() {
 		int32 G = 0; for (FGolaCrowdAgent& A : Crowd) {
 			if (A.Role == TEXT("Re")) A.bDead = true;
 			if (A.Role == TEXT("Principe")) A.bDead = true;   // non è morto: è scappato nella Gola
-			if (A.Role == TEXT("Regina")) { A.Home = CityPlace(TEXT("covo")); A.Sched.Empty(); A.Sched.Add({ 0.f, TEXT("casa") }); }   // prigioniera nel covo
+
 			if (A.Role.Contains(TEXT("Guardia")) && (G++ % 2 == 0)) A.bDead = true;
 			if (A.Role == TEXT("Bandito")) { A.Sched.Empty(); A.Sched.Add({ 0.f, TEXT("strada") }); A.Home = CityHomes.Num() ? CityHomes[FMath::RandRange(0, CityHomes.Num() - 1)] : A.Home; }
 		} }
