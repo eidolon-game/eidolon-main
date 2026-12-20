@@ -196,7 +196,17 @@ AGolaFoe::AGolaFoe() {
 	AuraLight->SetRelativeLocation(FVector(0,0,20)); AuraLight->SetIntensity(0.f); AuraLight->SetAttenuationRadius(420.f); AuraLight->SetCastShadows(false); AuraLight->SetVisibility(false);
 }
 
-void AGolaFoe::BeginPlay() { Super::BeginPlay(); GetMesh()->SetCanEverAffectNavigation(false); GetMesh()->bEnableUpdateRateOptimizations = true; Build(); }   /* (14 nov) URO: i mostri lontani o piccoli a schermo animano meno spesso (250 per piano) */
+void AGolaFoe::BeginPlay() { Super::BeginPlay(); GetMesh()->SetCanEverAffectNavigation(false); GetMesh()->bEnableUpdateRateOptimizations = true; Build();
+	if (bBoss && Floor == 101 && Def.Name == TEXT("Abel")) {
+		UNavigationSystemV1* MzNav101 = UNavigationSystemV1::GetCurrent(GetWorld());
+		const ANavigationData* MzRete101 = MzNav101 ? MzNav101->GetDefaultNavDataInstance(FNavigationSystem::DontCreate) : nullptr;
+		const FVector MzBase101 = GetActorLocation() - FVector(0.,0.,GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+		FNavLocation MzPunto101;
+		const bool bMzNav101 = MzRete101 && MzNav101->ProjectPointToNavigation(MzBase101, MzPunto101, FVector(145.,145.,180.), MzRete101)
+			&& FVector::Dist2D(MzBase101, MzPunto101.Location) <= 135. && FMath::Abs(MzPunto101.Location.Z - MzBase101.Z) <= 70.;
+		UE_LOG(LogTemp, Display, TEXT("[ABEL_PASSO] attore=%s base=%s rete=%d appoggio=%d moto=diretto"), *GetName(), *MzBase101.ToString(), int32(MzRete101 != nullptr), int32(bMzNav101));
+	}
+}   /* (14 nov) URO: i mostri lontani o piccoli a schermo animano meno spesso (250 per piano) */
 
 static UStaticMesh* MeshFor(const FString& Name) {
 	static const TMap<FString, FString> M = {
@@ -628,6 +638,17 @@ void GolaBossVelocita(class AGolaFoe* F);   /* GolaBossVita.cpp: il padrone è p
 
 void GolaBossFirmaTick(AGolaFoe* F, float Dt);   /* GolaBossFirme.cpp */
 void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
+	const bool bMzAbel101 = bBoss && Floor == 101 && Def.Name == TEXT("Abel");
+	/* Abel fronteggia il giocatore durante la dissolvenza. Un colpo interrompe subito l'ingresso. */
+	if (bMzAbel101 && !bDead && HP >= MaxHP && GetGameTimeSinceCreation() < 2.8f) {
+		Super::Tick(Dt);
+		if (const APawn* MzEroe101 = UGameplayStatics::GetPlayerPawn(this, 0))
+			SetActorRotation(FRotator(0., (MzEroe101->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0.));
+		StuckPos = GetActorLocation();
+		StuckT = 0.f;
+		UpdateAnim(Dt);
+		return;
+	}
 	if (!bDead && bBoss && Floor == 70 && GolaBakunawa::Attendi(this)) { Super::Tick(Dt); return; }
 	if (GfRattoMesh && Body && Body->GetStaticMesh() == GfRattoMesh && Body->IsVisible()) {   /* il ratto vero: animazione procedurale */
 		const float MzV = GetVelocity().Size2D(); const float MzT = GetWorld()->GetTimeSeconds() + (GetUniqueID() % 97) * 0.173f; float MzP = 0.f, MzR = 0.f, MzZ = 0.f, MzX = 0.f;
@@ -641,9 +662,15 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 	{ extern int32 GolaArenaFase(); if (bBoss && GolaArenaFase() == 2) return; }   /* (28 nov) durante la cinematica dell arena il padrone ruggisce ma non attacca (saltava addosso al protagonista coi comandi bloccati) */
 	if ((bBoss || bMini || Def.Scale > 1.5f) && GetMesh()) if (APlayerController* CPcf = UGameplayStatics::GetPlayerController(this, 0)) if (CPcf->PlayerCameraManager) {   /* (13 nov) la camera dentro un mostro gigante (le ossa di Gashadokuro riempivano lo schermo): il corpo sparisce finché la camera non ne esce */
 		static TSet<TWeakObjectPtr<AGolaFoe>> Nascosti; const FBoxSphereBounds Bc = GetMesh()->Bounds; const FVector Cc = CPcf->PlayerCameraManager->GetCameraLocation();
-		const bool bDentro = FBox(Bc.Origin - Bc.BoxExtent * 0.85f, Bc.Origin + Bc.BoxExtent * 0.85f).IsInside(Cc);
-		if (bDentro && GetMesh()->IsVisible()) { GetMesh()->SetVisibility(false, true); Nascosti.Add(this); }
-		else if (!bDentro && Nascosti.Contains(this)) { Nascosti.Remove(this); GetMesh()->SetVisibility(true, true); } }
+		/* Le ali di Camazotz ampliano i limiti anche dietro la camera. */
+		const bool bDentro = (!bMzAbel101 || FVector::Dist2D(Cc, GetActorLocation()) < GetCapsuleComponent()->GetScaledCapsuleRadius())
+			&& FBox(Bc.Origin - Bc.BoxExtent * 0.85f, Bc.Origin + Bc.BoxExtent * 0.85f).IsInside(Cc);
+		if (bDentro && GetMesh()->IsVisible()) { GetMesh()->SetVisibility(false, true); Nascosti.Add(this);
+			if (bMzAbel101) UE_LOG(LogTemp, Display, TEXT("[ABEL_CAMERA] attore=%s visibile=0 motivo=camera_interna"), *GetName());
+		}
+		else if (!bDentro && Nascosti.Contains(this)) { Nascosti.Remove(this); GetMesh()->SetVisibility(true, true);
+			if (bMzAbel101) UE_LOG(LogTemp, Display, TEXT("[ABEL_CAMERA] attore=%s visibile=1 motivo=camera_uscita"), *GetName());
+		} }
 	UpdateAnim(Dt);
 	if (bDead) { DeadT += Dt; if (!bPoofed && DeadT > (bBoss ? 2.6f : 1.5f)) Poof(); return; }
 	if (AuraLight && BossName.StartsWith(TEXT("Morrigan"))) {   // Morrigan ha tutti gli elementi: la sua aura scorre tra gli otto colori
@@ -700,7 +727,7 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 		const FVector Pp = P->GetActorLocation(); for (int32 k = 0; k < 8; k++) { FVector Tk = Pp + FRotator(0, k * 45.f, 0).Vector() * 300.f; FRotator Rr = GetActorRotation();
 			FHitResult Gs; FCollisionQueryParams Qs; Qs.AddIgnoredActor(this); Qs.AddIgnoredActor(P); if (!GetWorld()->LineTraceSingleByChannel(Gs, Tk + FVector(0, 0, 200), Tk - FVector(0, 0, 600), ECC_WorldStatic, Qs)) continue;
 			Tk.Z = Gs.ImpactPoint.Z + GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 10.f; if (GetWorld()->FindTeleportSpot(this, Tk, Rr) && TeleportTo(Tk, Rr, false, true)) { GetCharacterMovement()->Velocity = FVector::ZeroVector; break; } } }
-	if ((bBoss || bMini) && Aware == EGolaAware::Allerta && Windup <= 0.f && ExhaustT <= 0.f && StaggerT <= 0.f) {   // ANTI-INCASTRO: se vuole avvicinarsi ma non si sposta da 1,5 s, salta in un punto libero verso di te
+	if (!bMzAbel101 && (bBoss || bMini) && Aware == EGolaAware::Allerta && Windup <= 0.f && ExhaustT <= 0.f && StaggerT <= 0.f) {   // ANTI-INCASTRO: se vuole avvicinarsi ma non si sposta da 1,5 s, salta in un punto libero verso di te
 		const float DPst = FVector::Dist2D(GetActorLocation(), P->GetActorLocation()); const float RngSt = Def.Attacks.Num() ? Def.Attacks[0].Range : 200.f;
 		if (DPst > RngSt * 0.85f && DPst < 2500.f && FVector::Dist2D(GetActorLocation(), StuckPos) < 25.f) {   /* solo da vicino: un padrone nato a 300 m "incastrato" saltava accanto a te (sesto piano "a 2 m") */ StuckT += Dt;
 			if (StuckT > 1.5f) { StuckT = 0.f; const FVector DirSt = (GetActorLocation() - P->GetActorLocation()).GetSafeNormal2D(); FVector ToSt = P->GetActorLocation() + DirSt * FMath::Max(120.f, RngSt * 0.6f); ToSt.Z = GetActorLocation().Z;
@@ -812,7 +839,15 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 			if (bRangedRole) { const FVector Away = (GetActorLocation() - P->GetActorLocation()).GetSafeNormal2D(); if (AAIController* AI = Cast<AAIController>(GetController())) { if (Dist < 600.f) AI->MoveToLocation(P->GetActorLocation() + Away * 850.f, 60.f); else if (AtkTimer <= 0 && Dist < 1300.f) { AI->StopMovement(); SetActorRotation(FRotator(0, (P->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0)); StartAttack(P); } } return; }   // arciere: tiene la distanza e tira mentre gli altri ti tengono occupato
 			Side = -P->GetActorForwardVector().GetSafeNormal2D() * Reach * 0.8f + FRotator(0, Ang, 0).Vector() * Reach * 0.25f;   // aggiratore: dietro di te, dove non guardi
 		}
-		if (AAIController* AI = Cast<AAIController>(GetController())) { if (Dist > Reach * 2.5f) AI->MoveToActor(Goal, Reach * 0.6f); else AI->MoveToLocation(Goal->GetActorLocation() + Side, 40.f); }
+		if (bMzAbel101) {
+			/* Il Fondo è fuori dalla città. Anche senza NavMesh, passa dal movimento con collisione.
+			   Se trova un ostacolo devia per mezzo secondo, poi riprende la direzione del bersaglio. */
+			const FVector MzVerso101 = (Goal->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
+			if (StuckT < 0.f) StuckT = FMath::Min(0.f, StuckT + Dt);
+			else if (FVector::Dist2D(GetActorLocation(), StuckPos) >= 20.) { StuckPos = GetActorLocation(); StuckT = 0.f; }
+			else if ((StuckT += Dt) >= .45f) StuckT = -.5f;
+			AddMovementInput(StuckT < 0.f ? MzVerso101.RotateAngleAxis(75., FVector::UpVector) : MzVerso101);
+		} else if (AAIController* AI = Cast<AAIController>(GetController())) { if (Dist > Reach * 2.5f) AI->MoveToActor(Goal, Reach * 0.6f); else AI->MoveToLocation(Goal->GetActorLocation() + Side, 40.f); }
 	} else {
 		SetActorRotation(FRotator(0, (Goal->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0));
 		// BRANCHI (Brendon, 8 nov): i piccoli (goblin) vanno in gruppo. SENZA capo attaccano scoordinati: esitano a caso, si pestano i piedi
