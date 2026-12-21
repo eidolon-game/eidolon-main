@@ -4,6 +4,9 @@
 #include "EidolonArenaEnemy.h"
 #include "EidolonGameMode.h"
 #include "Quest/EidolonFirstDescentInteraction.h"
+#if UE_BUILD_DEVELOPMENT
+#include "Quest/EidolonMinuteRules.h"
+#endif
 #include "EidolonAbyssFloorGameMode.generated.h"
 
 class AStaticMeshActor;
@@ -19,7 +22,11 @@ class EIDOLON_API AEidolonAbyssFloorGameMode : public AEidolonGameMode
     GENERATED_BODY()
 
 public:
+    AEidolonAbyssFloorGameMode();
     virtual void StartPlay() override;
+#if UE_BUILD_DEVELOPMENT
+    virtual void Tick(float DeltaSeconds) override;
+#endif
     virtual void Interact(AEidolonCharacter* Player) override;
     virtual void ReloadCheckpoint() override;
     virtual FString GetPrompt() const override;
@@ -44,6 +51,16 @@ private:
     void SpawnNextCrawler();
     void ConfirmCrawlerDefeat(AEidolonArenaEnemy& Crawler);
     void UpdateGate(int32 Cursor);
+    void SetGateOpen(bool bOpen);
+
+#if UE_BUILD_DEVELOPMENT
+    TOptional<EidolonMinute::Run> Minute;
+    bool bSawJump = false;
+    bool bSawLanding = false;
+    bool bSawDodge = false;
+    void LogMinute(const TCHAR* Event, const AActor& Actor) const;
+    FString MinutePrompt() const;
+#endif
 
     FEidolonFirstDescentInteraction Interactions;
     TWeakObjectPtr<ATargetPoint> Entry;

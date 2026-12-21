@@ -18,6 +18,7 @@
 #include "Engine/TargetPoint.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Internationalization/Culture.h"
 #include "Internationalization/Internationalization.h"
@@ -60,6 +61,23 @@ namespace
         const auto Index = static_cast<std::size_t>(Step);
         return {2, "mq_02", Index, EidolonFirstDescent::Steps[Index]};
     }
+
+#if UE_BUILD_DEVELOPMENT
+    EidolonMinute::Sample MinuteSample(const AEidolonCharacter& Player)
+    {
+        const FVector Location = Player.GetActorLocation();
+        return {Location.X, Location.Y, Player.GetVelocity().Size2D(),
+                Player.GetCharacterMovement()->IsMovingOnGround()};
+    }
+#endif
+}
+
+AEidolonAbyssFloorGameMode::AEidolonAbyssFloorGameMode()
+{
+#if UE_BUILD_DEVELOPMENT
+    PrimaryActorTick.bCanEverTick = true;
+    PrimaryActorTick.bStartWithTickEnabled = false;
+#endif
 }
 
 void AEidolonAbyssFloorGameMode::StartPlay()
@@ -82,9 +100,31 @@ void AEidolonAbyssFloorGameMode::StartPlay()
 #endif
     auto* Campaign = GetCampaign();
     if (!Campaign) return;
+#if UE_BUILD_DEVELOPMENT
+    const auto& Probe = EidolonCampaignProbe::Get();
+    if (Probe.bMinute)
+    {
+        SetGateOpen(false);
+        if (Probe.Slot.IsEmpty() || UGameplayStatics::DoesSaveGameExist(Probe.Slot, 0)
+            || Campaign->CurrentChapter().Id != 1 || Campaign->GetFirstDescentCursor() != 0
+            || !CrawlerTemplate.IsValid())
+        {
+            bFloorBound = false;
+            FloorNotice = FloorText(TEXT("Check the room and use a new QA profile."),
+                                    TEXT("Verifica la sala e usa un nuovo profilo QA."));
+            UE_LOG(LogTemp, Error, TEXT("EIDOLON_MINUTE event=rejected"));
+            return;
+        }
+        Minute.Emplace();
+        SetActorTickEnabled(true);
+    }
+#endif
     if (auto* Sound = LoadObject<USoundWave>(nullptr,
         TEXT("/Game/Eidolon/FirstDescent/Audio/sfx_amb_abyss_floor_01.sfx_amb_abyss_floor_01")))
         UGameplayStatics::SpawnSound2D(this, Sound, 0.4f);
+#if UE_BUILD_DEVELOPMENT
+    if (Minute.IsSet()) return;
+#endif
     if (Campaign->CurrentChapter().Id == 3)
     {
         UpdateGate(Campaign->GetFirstDescentCursor());
@@ -111,6 +151,61 @@ void AEidolonAbyssFloorGameMode::StartPlay()
     }
     if (Cursor == EncounterStep) SpawnNextCrawler();
 }
+
+#if UE_BUILD_DEVELOPMENT
+void AEidolonAbyssFloorGameMode::LogMinute(const TCHAR* Event, const AActor& Actor) const
+{
+    const FVector P = Actor.GetActorLocation();
+    UE_LOG(LogTemp, Display, TEXT("EIDOLON_MINUTE event=%s t=%.4f x=%.2f y=%.2f id=%u"),
+           Event, Minute->Elapsed(), P.X, P.Y, Actor.GetUniqueID());
+}
+
+void AEidolonAbyssFloorGameMode::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (!Minute.IsSet() || !Gate.IsValid()) return;
+    const auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+    if (!IsActivePlayer(Player)) return;
+
+    using EidolonMinute::Phase;
+    const auto Before = Minute->GetPhase();
+    auto Sample = MinuteSample(*Player);
+    if (!bSawJump && Player->GetCharacterMovement()->IsFalling()
+        && !Player->IsDodging() && Player->GetVelocity().Z > 0.)
+    {
+        bSawJump = true;
+        LogMinute(TEXT("jump"), *Player);
+    }
+    if (bSawJump && !bSawLanding && Sample.Grounded)
+    {
+        bSawLanding = true;
+        LogMinute(TEXT("land"), *Player);
+    }
+    if (bSawLanding && !bSawDodge && Player->IsDodging())
+    {
+        bSawDodge = true;
+        LogMinute(TEXT("dodge"), *Player);
+    }
+    // Keep tracking position and play time while the player completes the input sequence.
+    if (Before == Phase::Camera && !bSawDodge) Sample.Grounded = false;
+    Minute->Observe(Sample, DeltaSeconds);
+    if (Before == Minute->GetPhase()) return;
+    switch (Minute->GetPhase())
+    {
+        case Phase::Approach: LogMinute(TEXT("entry"), *Player); break;
+        case Phase::Camera:
+            LogMinute(Before == Phase::Movement ? TEXT("movement_reset") : TEXT("checkpoint"), *Player);
+            break;
+        case Phase::Movement: LogMinute(TEXT("movement"), *Player); break;
+        case Phase::Ready:    LogMinute(TEXT("ready"), *Player); break;
+        case Phase::Complete:
+            LogMinute(TEXT("exit"), *Player);
+            SetActorTickEnabled(false);
+            break;
+        default: break;
+    }
+}
+#endif
 
 bool AEidolonAbyssFloorGameMode::BindFloor()
 {
@@ -188,7 +283,21 @@ void AEidolonAbyssFloorGameMode::SpawnNextCrawler()
         Spawn->GetActorLocation() + FVector(0, 0, 55), Spawn->GetActorRotation(), Params);
     if (IsValid(ActiveCrawler.Get()))
     {
-        ActiveCrawler->Configure(TEXT("first_descent_crawler"), 1);
+        bool bCreditObjective = true;
+#if UE_BUILD_DEVELOPMENT
+        if (Minute.IsSet())
+        {
+            if (!Minute->Spawned(ActiveCrawler->GetUniqueID()))
+            {
+                ActiveCrawler->Destroy();
+                ActiveCrawler = nullptr;
+                return;
+            }
+            bCreditObjective = false;
+            LogMinute(TEXT("spawn"), *ActiveCrawler);
+        }
+#endif
+        ActiveCrawler->Configure(TEXT("first_descent_crawler"), 1, bCreditObjective);
         ActiveCrawler->OnEncounterDefeated.AddUObject(this, &AEidolonAbyssFloorGameMode::ConfirmCrawlerDefeat);
         if (const auto* Model = CrawlerTemplate.Get()) ActiveCrawler->ConfigureModel(*Model);
         FloorNotice.Reset();
@@ -200,6 +309,19 @@ void AEidolonAbyssFloorGameMode::SpawnNextCrawler()
 
 void AEidolonAbyssFloorGameMode::ConfirmCrawlerDefeat(AEidolonArenaEnemy& Crawler)
 {
+#if UE_BUILD_DEVELOPMENT
+    if (Minute.IsSet())
+    {
+        if (ActiveCrawler.Get() == &Crawler && Crawler.HasAuthority() && Crawler.GetWorld() == GetWorld()
+            && Crawler.GetHealth() == 0.f && Minute->Defeated(Crawler.GetUniqueID()))
+        {
+            LogMinute(TEXT("defeat"), Crawler);
+            ActiveCrawler = nullptr;
+            SetGateOpen(true);
+        }
+        return;
+    }
+#endif
     auto* Campaign = GetCampaign();
     if (ActiveCrawler.Get() != &Crawler || !Campaign || Campaign->GetFirstDescentCursor() != EncounterStep) return;
     ActiveCrawler = nullptr;
@@ -216,10 +338,14 @@ void AEidolonAbyssFloorGameMode::ConfirmCrawlerDefeat(AEidolonArenaEnemy& Crawle
 
 void AEidolonAbyssFloorGameMode::UpdateGate(int32 Cursor)
 {
+    const auto* Campaign = GetCampaign();
+    SetGateOpen(Campaign && EidolonFirstDescent::OpenTutorialGate(Campaign->CurrentChapter().Id, Cursor));
+}
+
+void AEidolonAbyssFloorGameMode::SetGateOpen(bool bOpen)
+{
     if (auto* Door = Gate.Get())
     {
-        const auto* Campaign = GetCampaign();
-        const bool bOpen = Campaign && EidolonFirstDescent::OpenTutorialGate(Campaign->CurrentChapter().Id, Cursor);
         Door->SetActorEnableCollision(!bOpen);
         Door->SetActorHiddenInGame(bOpen || Grate.IsValid());
         if (auto* Bars = Grate.Get()) Bars->SetActorHiddenInGame(bOpen);
@@ -234,6 +360,17 @@ void AEidolonAbyssFloorGameMode::Interact(AEidolonCharacter* Player)
     {
         return;
     }
+#if UE_BUILD_DEVELOPMENT
+    if (Minute.IsSet())
+    {
+        if (Minute->CanSpawn(MinuteSample(*Player)))
+            SpawnNextCrawler();
+        else if (Minute->GetPhase() == EidolonMinute::Phase::Ready)
+            FloorNotice = FloorText(TEXT("Step away from the nest, stop and interact again."),
+                                    TEXT("Allontanati dal nido, fermati e interagisci di nuovo."));
+        return;
+    }
+#endif
     if (Campaign->CurrentChapter().Id == 3)
     {
         InteractOnSecondDay(*Campaign, *Player);
@@ -318,6 +455,14 @@ void AEidolonAbyssFloorGameMode::InteractOnSecondDay(UEidolonCampaignSubsystem& 
 
 void AEidolonAbyssFloorGameMode::ReloadCheckpoint()
 {
+#if UE_BUILD_DEVELOPMENT
+    if (EidolonCampaignProbe::Get().bMinute)
+    {
+        // A fresh world resets only this room. No load or progression, even after defeat.
+        if (Minute.IsSet()) UGameplayStatics::OpenLevel(this, AbyssMap);
+        return;
+    }
+#endif
     if (auto* Campaign = GetCampaign())
     {
         if (!Campaign->LoadCampaign())
@@ -328,9 +473,59 @@ void AEidolonAbyssFloorGameMode::ReloadCheckpoint()
     }
 }
 
+#if UE_BUILD_DEVELOPMENT
+FString AEidolonAbyssFloorGameMode::MinutePrompt() const
+{
+    using EidolonMinute::Phase;
+    const auto Current = Minute->GetPhase();
+    if (Current == Phase::Entry || Current == Phase::Approach || Current == Phase::Camera)
+    {
+        if (!bSawJump) return FloorText(TEXT("Move ahead and jump (Space / A)."), TEXT("Avanza e salta (Spazio / A)."));
+        if (!bSawLanding) return FloorText(TEXT("Land on the stone."), TEXT("Atterra sulla pietra."));
+        if (!bSawDodge) return FloorText(TEXT("Dodge forward (Q / B)."), TEXT("Schiva in avanti (Q / B)."));
+        if (Current != Phase::Camera)
+            return FloorText(TEXT("Pass the checkpoint."), TEXT("Supera il punto di controllo."));
+        const auto* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
+        if (!Player) return {};
+        const FVector P = Player->GetActorLocation();
+        const auto* Hint = P.X > 1140. ? FloorText(TEXT("Back to the entrance"), TEXT("Torna all'ingresso"))
+                                      : FloorText(TEXT("Stop at the hall entrance"), TEXT("Fermati all'ingresso"));
+        return FString::Printf(TEXT("%s (%.1f m)"), Hint, FVector(P.X - 1100., P.Y - 500., 0.).Size2D() / 100.);
+    }
+    if (Current == Phase::Movement)
+    {
+        const double Time = Minute->MovementSeconds();
+        if (Time < 15.)
+        {
+            const auto* Hint = Time < 3. ? FloorText(TEXT("Stand still"), TEXT("Resta fermo"))
+                : Time < 9. ? FloorText(TEXT("Walk forward"), TEXT("Cammina in avanti"))
+                : Time < 12. ? FloorText(TEXT("Turn right"), TEXT("Svolta a destra"))
+                : FloorText(TEXT("Slow down and stop"), TEXT("Rallenta e fermati"));
+            const int32 Remaining = FMath::CeilToInt(static_cast<float>(15. - Time));
+            return FString::Printf(TEXT("%s (%d s)"), Hint, Remaining);
+        }
+        return FloorText(TEXT("Step forward and stop."), TEXT("Fai un passo avanti e fermati."));
+    }
+    if (Current == Phase::Ready)
+        return FloorText(TEXT("Wake the Crawler (E / X)."), TEXT("Risveglia lo Strisciante (E / X)."));
+    if (Current == Phase::Encounter)
+    {
+        if (IsValid(ActiveCrawler.Get()) && ActiveCrawler->IsPreparingAttack())
+            return FloorText(TEXT("Incoming strike! Dodge or block."), TEXT("Colpo in arrivo! Schiva o para."));
+        return FloorText(TEXT("Defeat the Crawler."), TEXT("Sconfiggi lo Strisciante."));
+    }
+    if (Current == Phase::Gate)
+        return FloorText(TEXT("Pass through the open gate."), TEXT("Attraversa il cancello aperto."));
+    return FloorText(TEXT("Room cleared. R / Y to play again."), TEXT("Sala superata. R / Y per riprovare."));
+}
+#endif
+
 FString AEidolonAbyssFloorGameMode::GetPrompt() const
 {
     if (!FloorNotice.IsEmpty()) return FloorNotice;
+#if UE_BUILD_DEVELOPMENT
+    if (Minute.IsSet()) return MinutePrompt();
+#endif
     const auto* Campaign = GetCampaign();
     if (Campaign && Campaign->CurrentChapter().Id == 3)
     {
@@ -507,6 +702,20 @@ const AActor* AEidolonAbyssFloorGameMode::FirstDescentDestination() const
 {
     const auto* Campaign = GetCampaign();
     if (!Campaign || !bFloorBound) return nullptr;
+#if UE_BUILD_DEVELOPMENT
+    if (Minute.IsSet())
+    {
+        using EidolonMinute::Phase;
+        switch (Minute->GetPhase())
+        {
+            case Phase::Entry: return Entry.Get();
+            case Phase::Approach: return Checkpoint.Get();
+            case Phase::Encounter: return ActiveCrawler.Get();
+            case Phase::Gate: return Gate.Get();
+            default: return nullptr;
+        }
+    }
+#endif
     if (Campaign->CurrentChapter().Id == 3)
         return Campaign->HasFlag(TEXT("chapter_3_riven_spoken")) ? SurfaceExit.Get() : Riven.Get();
     if (Campaign->CurrentChapter().Id != 2) return nullptr;
