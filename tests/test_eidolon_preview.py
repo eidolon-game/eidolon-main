@@ -66,6 +66,18 @@ class Contract(unittest.TestCase):
             self.assertNotRegex(body, r"(?i)\b(?:Invoke-RestMethod|Invoke-WebRequest|Register-ScheduledTask|"
                                       r"Start-Job|Remove-Item|git push|gh release|git merge)\b")
 
+    def test_isolated_cache_arguments(self):
+        editor = (TOOLS / "PrimaDiscesa.ps1").read_text(encoding="utf-8")
+        cook = (TOOLS / "Confeziona.ps1").read_text(encoding="utf-8")
+        session = (TOOLS / "Sessione.ps1").read_text(encoding="utf-8")
+        self.assertIn("$vars['UE-CmdLineArgs']=$cacheArgs -join ' '", editor)
+        self.assertIn("foreach ($k in $previous.Keys)", editor)
+        self.assertIn("-SkipZenStore", cook)
+        for text in (editor, cook, session):
+            self.assertIn("Get-EidolonCacheArgs", text)
+            self.assertIn("Assert-EidolonCacheLog", text)
+            self.assertNotIn("-ddc=noshared", text.lower())
+
     def test_distinct_packaging_and_launch(self):
         pack = (TOOLS / "Confeziona.ps1").read_text(encoding="utf-8")
         play = (TOOLS / "VerificaPreview.ps1").read_text(encoding="utf-8")
@@ -108,6 +120,27 @@ foreach ($n in '../a','dir/./b','/root','a//b','..\profile','b/..','d:/out','ok:
     Require-Rejection { Assert-EidolonEntry $n }
 }
 """)
+
+    @unittest.skipUnless(WINDOWS and BASE and Path(BASE).drive.upper() == "D:", "Occorre EIDOLON_TEST_ROOT su D")
+    def test_cache_log_must_identify_the_checkout(self):
+        with tempfile.TemporaryDirectory(dir=BASE) as folder:
+            ps(r"""
+$dir=$env:QA_DIRECTORY
+$opt=@(Get-EidolonCacheArgs $dir)
+$expected=$dir.Replace('\','/')+'/Cache'
+if ($opt.Count -ne 4 -or '-DDC-NoDefaultGraph' -notin $opt -or '-NoZenAutoLaunch' -notin $opt -or
+    '-ForceUseProjectForEngineSavedDir' -notin $opt -or !$opt[0].Contains("Type=FileSystem,Path=$expected,") -or
+    $opt[0] -match 'Zen|Shared|Cloud|EditorOverrideSetting|EnvPathOverride') { throw 'Cache errata' }
+$ok="LogDerivedDataCache: EidolonLocal: Using data cache path $expected"+': Writable'
+Assert-EidolonCacheLog $ok $dir
+Assert-EidolonCacheLog ($ok.Replace('/','\')) $dir
+Require-Rejection { Get-EidolonCacheArgs "$dir\spazio qui" }
+Require-Rejection { Get-EidolonCacheArgs "$dir\altro,Cloud" }
+Require-Rejection { Assert-EidolonCacheLog $ok "$dir\altra" }
+Require-Rejection { Assert-EidolonCacheLog ($ok.Replace('Writable','ReadOnly')) $dir }
+Require-Rejection { Assert-EidolonCacheLog ($ok+" LOG LogDerivedDataCache: ZenLocal: Using ZenServer HTTP service") $dir }
+Require-Rejection { Assert-EidolonCacheLog ($ok+" LOG LogDerivedDataCache: Other: Using data cache path C:/DDC") $dir }
+""", QA_DIRECTORY=folder)
 
     def test_process_identity_and_route(self):
         ps(r"""

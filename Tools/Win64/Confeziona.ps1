@@ -52,12 +52,13 @@ function Invoke-EidolonCook {
     $vars = @{
         uebp_LOCAL_ROOT=[IO.Path]::GetDirectoryName($Engine)
         uebp_EngineSavedFolder="$Run\Automation"; uebp_LogFolder="$Run\Logs"; uebp_FinalLogFolder="$Run\Logs"
-        'UE-ZenDataPath'="$Root\Saved\Win64\Zen"; DOTNET_ROOT=[IO.Path]::GetDirectoryName($dotnet)
+        'UE-CmdLineArgs'=''; DOTNET_ROOT=[IO.Path]::GetDirectoryName($dotnet)
         Path=[IO.Path]::GetDirectoryName($dotnet)+';'+$env:Path
     }
     # La directory sempre inclusa /Game/Eidolon conserva le mappe di viaggio
     # e i caricamenti per nome di Kael. Non usare la mappa predefinita del progetto.
-    $cook = '-NoDefaultMaps -ddc=NoShared -NoSound -NoSplash -NoLiveCoding -NoPythonPipInstall' +
+    $cacheArgs = (Get-EidolonCacheArgs "$Root\Saved\Win64") -join ' '
+    $cook = $cacheArgs + ' -SkipZenStore -NoDefaultMaps -NoSound -NoSplash -NoLiveCoding -NoPythonPipInstall' +
         ' -CoreLimit=3 -CookProcessCount=1 -AsyncTextureCompilationMaxConcurrency=1' +
         ' -AsyncStaticMeshCompilationMaxConcurrency=1 -AsyncSkinnedAssetCompilationMaxConcurrency=1'
     $options = @("$uat\AutomationTool.dll",'BuildCookRun',"-project=$Root\LaGola.uproject",
@@ -72,6 +73,13 @@ function Invoke-EidolonCook {
     if ($process.codice -ne 0 -or !(Select-String -Quiet -LiteralPath $log -Pattern 'BUILD SUCCESSFUL') -or
         (Select-String -Quiet -LiteralPath $log -Pattern '(?i)Fatal error:|: Error:|BUILD FAILED|AutomationTool exiting with ExitCode=[1-9]')) {
         throw "Packaging fallito, vedere $log"
+    }
+    # Il registro completo del commandlet contiene anche le righe non mostrate da UAT.
+    $cookLogs = @(Get-ChildItem -LiteralPath "$Run\Logs" -File -Recurse -Filter '*.log' |
+        Select-String -List -SimpleMatch 'EidolonLocal: Using data cache path' | ForEach-Object Path)
+    if (!$cookLogs.Count) { $cookLogs = @($log) }
+    foreach ($cookLog in $cookLogs) {
+        Assert-EidolonCacheLog ([IO.File]::ReadAllText($cookLog)) "$Root\Saved\Win64"
     }
 }
 
@@ -115,7 +123,7 @@ Invoke-EidolonExclusive {
         $step = "Indice$($lists.Count)"
         Assert-EidolonHost 1900 3072 4
         $proc = Invoke-EidolonProcess -Exe "$engine\Binaries\Win64\UnrealPak.exe" -Directory $dir -Logs $run -Step $step -Arguments @(
-            $pak.FullName,'-List','-unattended','-nosound',"-abslog=$run\$step.log","-UserDir=$run\PakUser")
+            $pak.FullName,'-List','-unattended','-nosound','-NoZenAutoLaunch','-ForceUseProjectForEngineSavedDir',"-abslog=$run\$step.log","-UserDir=$run\PakUser")
         if ($proc.codice) { throw "Contenitore illeggibile $($pak.Name)" }
         $lists += "$run\$step.out.log"
     }

@@ -70,7 +70,8 @@ Invoke-EidolonExclusive {
     } else {
         Assert-EidolonHost 3800 6300 8
         $run = New-EidolonOutput $base ($Azione+'_'+[guid]::NewGuid().ToString('N').Substring(0,12))
-        $vars = @{'UE-ZenDataPath'="$base\Zen"; EIDOLON_QA_SALA='0'}
+        $cacheArgs = @(Get-EidolonCacheArgs $base)
+        $vars = @{'UE-CmdLineArgs'=''; EIDOLON_QA_SALA='0'}
         Write-Host "Verifica su Windows $run"
         if ($Azione -eq 'Mappe') {
             # La procedura già in uso scrive prima un indice temporaneo. Non tocca le mappe esistenti.
@@ -78,6 +79,10 @@ Invoke-EidolonExclusive {
             $vars.PYTHONDONTWRITEBYTECODE = '1'
             $vars.PYTHONNOUSERSITE = '1'
             $vars['UE-SharedDataCachePath']='None'
+            $vars['UE-CmdLineArgs']=$cacheArgs -join ' '
+            $vars['UE-CloudDataCacheHost']='None'
+            $logDir = [IO.Directory]::CreateDirectory((Resolve-EidolonPath "$root\Saved\Logs")).FullName
+            $oldLogs = @(Get-ChildItem -LiteralPath $logDir -Filter 'campagna_*.log' -File | ForEach-Object FullName)
             $previous = @{}
             try {
                 foreach ($k in $vars.Keys) {
@@ -88,15 +93,19 @@ Invoke-EidolonExclusive {
             } finally {
                 foreach ($k in $previous.Keys) { [Environment]::SetEnvironmentVariable($k,$previous[$k],'Process') }
             }
+            $newLogs = @(Get-ChildItem -LiteralPath $logDir -Filter 'campagna_*.log' -File |
+                Where-Object { $_.FullName -notin $oldLogs })
+            if ($newLogs.Count -ne 1) { throw 'Occorre il solo registro della generazione corrente' }
+            Assert-EidolonCacheLog ([IO.File]::ReadAllText($newLogs[0].FullName)) $base
             $proof = Invoke-EidolonReader $tool $Python @('--progetto',$root) $run 'Pacchetti'
         } else {
             $log = "$run\Comando.log"
             $plugins = 'PythonScriptPlugin,EditorScriptingUtilities,Cascade,HairStrands,EnhancedInput,ProceduralMeshComponent,InterchangeAssets,Interchange,InterchangeEditor,Niagara,ChaosSolverPlugin,ChaosCloth,AnimationData,ACLPlugin,ControlRig,IKRig,RigLogic,FullBodyIK'
             $options = @("$root\LaGola.uproject",'-run=pythonscript',"-script=$tool",'-nullrhi',
                 '-NoPythonPipInstall','-NoLiveCoding','-nop4','-unattended','-nosound','-nosplash','-nopause',
-                '-AssetGatherAll=false','-ddc=NoShared','-NoEnginePlugins',"-EnablePlugins=$plugins",
+                '-AssetGatherAll=false','-NoEnginePlugins',"-EnablePlugins=$plugins",
                 '-CoreLimit=3','-AsyncTextureCompilationMaxConcurrency=1','-AsyncStaticMeshCompilationMaxConcurrency=1',
-                '-AsyncSkinnedAssetCompilationMaxConcurrency=1',"-abslog=$log")
+                '-AsyncSkinnedAssetCompilationMaxConcurrency=1',"-abslog=$log") + $cacheArgs
             if ($Azione -eq 'Sala') { $vars.EIDOLON_QA_SALA = '1' }
             $before = Get-EidolonHash "$root\Content\Eidolon\Maps\AbyssFloor001.umap"
             $proc = Invoke-EidolonProcess -Exe "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" -Directory $root -Logs $run -Step Lettura -Arguments $options -Variables $vars -Seconds 1200
@@ -106,6 +115,7 @@ Invoke-EidolonExclusive {
                 (Get-EidolonHash "$root\Content\Eidolon\Maps\AbyssFloor001.umap") -cne $before) {
                 throw "Lettura della sala fallita $log"
             }
+            Assert-EidolonCacheLog $data $base
             if ($Azione -eq 'Sala') {
                 $read = [regex]::Matches($data,'EIDOLON_SALA (\{[^\r\n]+\})')
                 if ($read.Count -ne 1) { throw 'Rapporto della sala assente o doppio' }

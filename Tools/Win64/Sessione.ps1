@@ -18,6 +18,32 @@ function Resolve-EidolonPath {
     return $full.TrimEnd('\','/')
 }
 
+# La sola posizione dei dati non sposta l’installazione globale di Zen.
+# La cache appartiene alla copia e non modifica le impostazioni del PC.
+function Get-EidolonCacheArgs {
+    param([string]$Base)
+    $cache = (Resolve-EidolonPath "$Base\Cache").Replace('\','/')
+    # Anche UE-CmdLineArgs e AdditionalCookerOptions devono conservare un unico argomento.
+    if ($cache -cnotmatch '^[dD]:/[A-Za-z0-9._/-]+$') { throw 'Percorso cache non adatto a Unreal' }
+    [void][IO.Directory]::CreateDirectory($cache)
+    # Store esplicito, non ereditato dalle preferenze Editor o dal registro di Windows.
+    $local = "EidolonLocal=(Type=FileSystem,Path=$cache,DeprecationWarning=false,PromptIfMissing=false)"
+    @("-DDC=(ProjectPak,EnginePak=InstalledEnginePak,$local)",'-DDC-NoDefaultGraph',
+        '-NoZenAutoLaunch','-ForceUseProjectForEngineSavedDir')
+}
+
+function Assert-EidolonCacheLog {
+    param([string]$Data,[string]$Base)
+    $cache = (Resolve-EidolonPath "$Base\Cache").Replace('\','/')
+    $observed = $Data.Replace('\','/')
+    $expected = 'EidolonLocal: Using data cache path '+$cache+': Writable'
+    if ($observed -notmatch ('LogDerivedDataCache: (?:Display: )?'+[regex]::Escape($expected)+'\b') -or
+        $observed -match 'LogDerivedDataCache: [^\r\n]*(?:Using ZenServer HTTP service|Using data cache path [^dD]:/)' -or
+        $observed -match 'LogZenServiceInstance: [^\r\n]*(?:Writing|Launching|Auto-launching)') {
+        throw 'Cache locale su D non confermata dal registro di Unreal'
+    }
+}
+
 function Assert-EidolonSeparate {
     param([string]$First,[string]$Second)
     $a = (Resolve-EidolonPath $First) + '\'
@@ -316,7 +342,7 @@ function Get-EidolonLauncher {
 @echo off
 if /i not "%~d0"=="D:" exit /b 2
 cd /d "%~dp0"
-start "" ".\LaGola\Binaries\Win64\LaGola.exe" /Game/Eidolon/Maps/ValdrisPrologue -EidolonAuthoredCampaign -culture=it -dx12 -windowed -ResX=1280 -ResY=720 -nosplash -UserDir="%~dp0Profilo"
+start "" ".\LaGola\Binaries\Win64\LaGola.exe" /Game/Eidolon/Maps/ValdrisPrologue -EidolonAuthoredCampaign -culture=it -dx12 -windowed -NoZenAutoLaunch -ForceUseProjectForEngineSavedDir -ResX=1280 -ResY=720 -nosplash -UserDir="%~dp0Profilo"
 '@
     return ($template -replace '\r?\n',[Environment]::NewLine)
 }
@@ -650,10 +676,12 @@ function Invoke-EidolonPlay {
     $options += @('-EidolonAuthoredCampaign','-EidolonSmokeLog',"-EidolonSmokeProfile=$guid","-EidolonQA=$play",
         '-EidolonMeasure','-culture=it','-dx12','-unattended','-RenderOffscreen','-nosound',
         '-nosplash','-nopause','-NoLiveCoding','-NoPythonPipInstall','-novideo','-windowed',
-        '-ResX=960','-ResY=540','-ddc=NoShared',"-abslog=$log","-UserDir=$user")
+        '-ResX=960','-ResY=540',"-abslog=$log","-UserDir=$user")
+    if ($standalone) { $options += @('-NoZenAutoLaunch','-ForceUseProjectForEngineSavedDir') }
+    else { $options += Get-EidolonCacheArgs $base }
     if ($Serie) { $options += '-EidolonSerie' }
     if ($Gamepad) { $options += '-EidolonGamepadQA' }
-    $vars = @{'UE-ZenDataPath'="$base\Zen"}
+    $vars = @{'UE-CmdLineArgs'=''}
     $report = [ordered]@{
         sha=$Sha; ue='5.9.0'; origine=$mode; profilo=$guid; impronta=$key; programma=$exeHash
         comandi='assistiti'; tasti_pad=$Gamepad.IsPresent; percorso=$Route; lettore=$toolHash
@@ -675,6 +703,7 @@ function Invoke-EidolonPlay {
         elseif ($motion) { $report.movimento = 'FAIL' }
         else { $report.partita = 'FAIL' }
         if ($proc.codice -ne 0 -or $report.avvio -ne 'PASS') { throw 'Uscita irregolare o ingresso non confermato' }
+        if (!$standalone) { Assert-EidolonCacheLog $lines $base }
         $live = Confirm-EidolonRuntime $lines $proc.pid $guid $play
         $report.durata = $live.secondi
         $report.mappe = $live.mappe
