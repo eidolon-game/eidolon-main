@@ -1,0 +1,261 @@
+"""Prove sintetiche Win64. Nessun avvio di Unreal, dell'eseguibile o del packaging.
+
+Per l'estrazione impostare EIDOLON_TEST_ROOT a una cartella temporanea
+già esistente su D, esterna a tutti i checkout. Si usano solo byte di prova.
+"""
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOLS = ROOT / "Tools/Win64"
+DRIVER = ROOT / "Source/Eidolon/Private/WindowsQA/PrimaDiscesaQA.cpp"
+PWSH = shutil.which("pwsh")
+WINDOWS = os.name == "nt" and PWSH is not None
+BASE = os.environ.get("EIDOLON_TEST_ROOT")
+
+
+def ps(code, **env):
+    preamble = """
+$ErrorActionPreference='Stop'
+Set-StrictMode -Version Latest
+. .\\Tools\\Win64\\Sessione.ps1
+function Require-Rejection([scriptblock]$test) {
+    try { & $test | Out-Null } catch { return }
+    throw "Doveva essere respinto $test"
+}
+"""
+    result = subprocess.run(
+        [PWSH, "-NonInteractive", "-NoProfile", "-NoLogo", "-Command", preamble + code],
+        cwd=ROOT, env=dict(os.environ, **env), timeout=80, check=False,
+        text=True, encoding="utf-8", errors="replace", capture_output=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if result.returncode:
+        raise AssertionError(result.stdout + result.stderr)
+    return result.stdout
+
+
+class Contract(unittest.TestCase):
+    def test_driver_only_development(self):
+        source = DRIVER.read_text(encoding="utf-8")
+        self.assertIn("#if PLATFORM_WINDOWS && UE_BUILD_DEVELOPMENT", source)
+        for option in ("EidolonQA=", "unattended", "RenderOffscreen", "NoSound", "-UserDir=",
+                       "EidolonCampaignProbe::Get().Slot.IsEmpty()"):
+            self.assertIn(option, source)
+        self.assertTrue(source.rstrip().endswith("#endif"))
+
+    def test_actual_gameplay_inputs(self):
+        source = DRIVER.read_text(encoding="utf-8")
+        for signal in ("CreateSimulated(", "InjectInputForAction(", "IsFalling()", "IsMovingOnGround()",
+                       "IsDodging()", "OnEncounterDefeated", "HasStrikeRig()", "PD_GATE", "HasVeyrEvidence()"):
+            self.assertIn(signal, source)
+        for bypass in ("->Interact(", "->SetActor", "->Teleport", "->Commit", "->Save", "->Load",
+                       "ApplyDamage(", "LaunchCharacter(", "SpawnActor", "->Destroy(", "SetGamePaused("):
+            self.assertNotIn(bypass, source)
+
+    def test_no_publication(self):
+        for script in TOOLS.glob("*.ps1"):
+            body = script.read_text(encoding="utf-8")
+            self.assertNotRegex(body, r"(?i)\b(?:Invoke-RestMethod|Invoke-WebRequest|Register-ScheduledTask|"
+                                      r"Start-Job|Remove-Item|git push|gh release|git merge)\b")
+
+    def test_distinct_packaging_and_launch(self):
+        pack = (TOOLS / "Confeziona.ps1").read_text(encoding="utf-8")
+        play = (TOOLS / "VerificaPreview.ps1").read_text(encoding="utf-8")
+        self.assertIn("branch --show-current", pack)
+        self.assertIn("Assert-EidolonCheckout", pack)
+        self.assertIn("Assert-EidolonExternal", pack)
+        self.assertIn("avvio_autonomo='NON ESEGUITO'", pack)
+        shared = (TOOLS / "Sessione.ps1").read_text(encoding="utf-8")
+        self.assertIn("Get-EidolonLauncher", pack)
+        self.assertIn("-EidolonAuthoredCampaign", shared)
+        self.assertIn("/Game/Eidolon/Maps/ValdrisPrologue", pack)
+        self.assertNotIn("/Game/LaGola/Maps/", pack)
+        self.assertNotIn("UnrealEditor", play)
+        self.assertIn("Confirm-EidolonArchive", play)
+        self.assertIn("if ($Azione -ne 'Prova') { return }", play)
+        self.assertLess(play.index("Confirm-EidolonExtract"), play.index("Invoke-EidolonPlay"))
+
+
+@unittest.skipUnless(PWSH, "Richiede PowerShell")
+class Receipts(unittest.TestCase):
+    def test_parse_every_script(self):
+        ps(r"""
+foreach ($f in Get-ChildItem Tools\Win64\*.ps1) {
+    $problems=$null
+    $null=[Management.Automation.Language.Parser]::ParseFile($f.FullName,[ref]$null,[ref]$problems)
+    if ($problems.Count) { throw "$($f.Name) $($problems.Message)" }
+}
+""")
+
+    def test_paths(self):
+        ps(r"""
+foreach ($n in 'Gioca-Eidolon.cmd','Eidolon.json','LaGola/Binaries/Win64/LaGola.exe',
+              'LaGola/Content/Paks/LaGola-Windows.pak','Engine/Binaries/ThirdParty/one.dll') {
+    Assert-EidolonEntry $n
+}
+foreach ($n in '../a','dir/./b','/root','a//b','..\profile','b/..','d:/out','ok:stream',
+              'dir/a.','x/nul','con.exe','Logs/a.log','SaveGames/test.sav','p/UnrealEditor.exe',
+              'a/Source/b.cpp','b/.git/config','A/Content_Raw/tex.png','Data/K.glb','a.zip',
+              'Backup/K.fbx','x.pdb','a.pem','a.umap','x/.env','a/Profilo/pref.ini') {
+    Require-Rejection { Assert-EidolonEntry $n }
+}
+""")
+
+    def test_process_identity_and_route(self):
+        ps(r"""
+$guid='F'*32
+$log = @'
+LogInit: Build Configuration: Development
+LogTemp: Display: PD_DRIVER mode=assisted route=Noah pad_buttons=0
+LogTemp: Display: EIDOLON_QA event=start profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF run=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA pid=124 ticks=100
+LogTemp: Display: EIDOLON_QA event=slot occupied=0
+LogTemp: Display: [KAEL] Corpo attivo /Game/Eidolon/Characters/Kael/R03Fit/SK_Kael.SK_Kael, 8 clip
+LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/ValdrisPrologue t=0.1
+LogTemp: Display: PD_SHOT request=Eidolon_Noah_0001_Valdris t=1.6 frame=78
+LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/AbyssFloor001 t=8.5
+LogTemp: Display: PD_INPUT key=SpaceBar t=10.4
+LogTemp: Display: PD_JUMP t=10.5
+LogTemp: Display: PD_LAND t=11.4
+LogTemp: Display: PD_INPUT key=Q t=12.4
+LogTemp: Display: PD_DODGE t=12.5
+LogTemp: Display: PD_ENEMY id=68 t=13.0 x=1500.0 y=500.0 rig=1
+LogTemp: Display: PD_INPUT key=LeftMouseButton t=13.4
+LogTemp: Display: PD_DEFEAT id=68 t=16.0
+LogTemp: Display: PD_ENEMY id=71 t=16.3 x=1600.0 y=500.0 rig=1
+LogTemp: Display: PD_DEFEAT id=71 t=19.0
+LogTemp: Display: PD_GATE t=22.0 x=2056.0 y=500.0 defeated=2
+LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/ValdrisPrologue t=34.0
+LogTemp: Display: EIDOLON_WIN route=Noah result=PASS reason=input_path elapsed=48.000 enemies=2 defeated=2 jump=1 land=1 dodge=1 crossed=1 requests=1
+LogTemp: Display: EIDOLON_QA event=stop profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF run=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA pid=124 ticks=600
+LogExit: Exiting.
+'@
+$r=Confirm-EidolonRuntime $log 124 $guid Noah
+if ($r.nemici -ne 2 -or $r.immagini.Count -ne 1 -or $r.secondi -ne 48) { throw 'Lettura incompleta' }
+Require-Rejection { Confirm-EidolonRuntime $log 122 $guid Noah }
+Require-Rejection { Confirm-EidolonRuntime $log 124 ('B'*32) Noah }
+Require-Rejection { Confirm-EidolonRuntime $log 124 $guid Minuto }
+Require-Rejection { Confirm-EidolonRuntime ($log+$log) 124 $guid Noah }
+Require-Rejection { Confirm-EidolonRuntime ($log+'LoadMap: /Game/LaGola/Maps/Gola') 124 $guid Noah }
+foreach ($edit in @(
+    @('occupied=0','occupied=1'),@('ticks=600','ticks=90'),@('8 clip','7 clip'),
+    @('AbyssFloor001','Arena'),@('requests=1','requests=2'),@('Noah_0001','Gilda_0001'),
+    @('PD_INPUT key=Q','PD_INPUT key=R'),@('PD_DODGE','OTHER'),@('PD_JUMP','PD_LAND'),
+    @('rig=1','rig=0'),@('PD_DEFEAT id=71','PD_DEFEAT id=68'),@('crossed=1','crossed=0'),
+    @('id=71','id=68'),@('LogExit: Exiting.',''),@('result=PASS','result=FAIL'),
+    @('mode=assisted','mode=human'),@('Development','Shipping')
+)) { Require-Rejection { Confirm-EidolonRuntime ($log.Replace($edit[0],$edit[1])) 124 $guid Noah } }
+""")
+
+    @unittest.skipUnless(WINDOWS, "Richiede disco D e Windows")
+    def test_d_and_git_boundaries(self):
+        ps(r"""
+if ((Resolve-EidolonPath 'D:\Test\Eidolon\') -ne 'D:\Test\Eidolon') { throw 'Percorso inatteso' }
+Require-Rejection { Resolve-EidolonPath 'C:\example' }
+Require-Rejection { Resolve-EidolonPath 'relative' }
+Require-Rejection { Resolve-EidolonPath 'D:\name:stream' }
+Require-Rejection { Assert-EidolonExternal $PWD.Path }
+Require-Rejection { Assert-EidolonSeparate 'D:\Test' 'D:\Test\Sub' }
+Assert-EidolonSeparate 'D:\Test' 'D:\Test2'
+Require-Rejection { Assert-EidolonCheckout $PWD.Path ('a'*40) }
+""")
+
+
+@unittest.skipUnless(WINDOWS and BASE, "Impostare EIDOLON_TEST_ROOT esterna su D")
+class LocalData(unittest.TestCase):
+    def setUp(self):
+        path = Path(BASE).resolve(strict=True)
+        self.assertEqual(path.drive.upper(), "D:")
+        self.assertFalse(any((p / ".git").exists() for p in (path, *path.parents)))
+        tmp = tempfile.TemporaryDirectory(prefix="Eidolon_Test_", dir=path)
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name)
+        self.source = self.path / "Confezione"
+        self.source.mkdir()
+        self.target = self.path / "Estratta"
+
+    def prepare(self, extra=None):
+        data = b"SOLO DATI SINTETICI, NON ESEGUIBILI"
+        version = "1" * 40
+        exe = sha256(data).hexdigest()
+        header = dict(sha=version, ue="5.9.0", mappa="/Game/Eidolon/Maps/ValdrisPrologue",
+                      exe_sha256=exe, ingresso="Gioca-Eidolon.cmd")
+        files = {
+            "Gioca-Eidolon.cmd": ps("[Console]::Write((Get-EidolonLauncher))").replace("\n", "\r\n").encode("ascii"),
+            "Eidolon.json": json.dumps(header).encode(),
+            "LaGola/Binaries/Win64/LaGola.exe": data,
+            "LaGola/Content/Paks/LaGola-Windows.pak": data,
+        }
+        archive = self.source / "Eidolon-Win64.zip"
+        with zipfile.ZipFile(archive, "w") as out:
+            for name, value in files.items():
+                out.writestr(name, value)
+            if extra:
+                out.writestr(extra, data)
+        digest = sha256(archive.read_bytes()).hexdigest()
+        (self.source / "input.json").write_bytes(b"{}")
+        receipt = dict(sha=version, ue="5.9.0", compilazione="PASS", packaging="PASS",
+                       zip_sha256=digest, indice_sha256=sha256(b"{}").hexdigest(), exe_sha256=exe,
+                       file={name: sha256(value).hexdigest() for name, value in files.items()})
+        (self.source / "Confezione.json").write_text(json.dumps(receipt), encoding="utf-8")
+        return dict(TEST_SOURCE=str(self.source), TEST_DEST=str(self.target), TEST_SHA=version, TEST_HASH=digest)
+
+    def test_extract_and_detect_mutation(self):
+        ps(r"""
+$a=@{Confezione=$env:TEST_SOURCE;Estrazione=$env:TEST_DEST;Sha=$env:TEST_SHA;ZipSha256=$env:TEST_HASH}
+$check='.\Tools\Win64\VerificaPreview.ps1'
+& $check @a -Azione Estrai
+& $check @a -Azione Verifica
+Require-Rejection { & $check @a -Azione Estrai }
+[IO.File]::AppendAllText("$env:TEST_DEST\Eidolon.json",' ')
+Require-Rejection { & $check @a -Azione Verifica }
+""", **self.prepare())
+
+    def test_bad_zip_hash_and_sha(self):
+        ps(r"""
+Require-Rejection { Confirm-EidolonArchive $env:TEST_SOURCE $env:TEST_SHA ('0'*64) }
+Require-Rejection { Confirm-EidolonArchive $env:TEST_SOURCE ('a'*40) $env:TEST_HASH }
+""", **self.prepare())
+
+    def test_preflight_bad_entry(self):
+        for name in ("../escape", "EIDOLON.json", "LaGola/SaveGames/Other.sav", "unexpected.txt"):
+            with self.subTest(name=name):
+                ps(r"""
+$r=Confirm-EidolonArchive $env:TEST_SOURCE $env:TEST_SHA $env:TEST_HASH
+Require-Rejection { Expand-EidolonArchive "$env:TEST_SOURCE\Eidolon-Win64.zip" $env:TEST_DEST $r }
+""", **self.prepare(name))
+                self.assertFalse(self.target.exists())
+                self.assertFalse((self.path / "escape").exists())
+
+    def test_slot_must_be_only_one(self):
+        profile = "A" * 32
+        save = self.path / "Utente" / "Saved" / "SaveGames"
+        save.mkdir(parents=True)
+        (save / f"EidolonQA_{profile}.sav").write_bytes(b"DATI DI PROVA")
+        ps(r"""
+$hash=Get-EidolonSlotHash "$env:TEST_DIR\Utente" ('A'*32) "$env:TEST_DIR\Prima"
+if ($hash -cne (Get-EidolonHash "$env:TEST_DIR\Prima\EidolonQA_$('A'*32).sav")) { throw 'Copia diversa' }
+Require-Rejection { Get-EidolonSlotHash "$env:TEST_DIR\Utente" ('B'*32) }
+[IO.File]::WriteAllText("$env:TEST_DIR\Utente\Saved\SaveGames\Other.sav",'test')
+Require-Rejection { Get-EidolonSlotHash "$env:TEST_DIR\Utente" ('A'*32) }
+""", TEST_DIR=str(self.path))
+
+    def test_missing_and_truncated_frames(self):
+        folder = self.path / "Saved" / "Screenshots" / "Windows"
+        folder.mkdir(parents=True)
+        (folder / "test.png").write_bytes(bytes.fromhex("89504E470D0A1A0A") + bytes(60))
+        ps(r"""
+Require-Rejection { Confirm-EidolonFrames $env:TEST_DIR @('test') }
+Require-Rejection { Confirm-EidolonFrames $env:TEST_DIR @('other') }
+""", TEST_DIR=str(self.path))
+
+
+if __name__ == "__main__":
+    unittest.main()
