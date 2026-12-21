@@ -9,6 +9,8 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 
+UStaticMesh* GolaNuovoModello(const TCHAR* Gruppo, const TCHAR* Nome);
+
 struct FGolaStanzaT { FString Nome; TArray<int32> Blocchi; TArray<FString> Righe; int32 W = 0, H = 0; };
 static TArray<FGolaStanzaT> GStanze; static bool GStanzeLette = false;
 struct FGolaStanzaArredo { FIntPoint T; TCHAR C; };
@@ -65,18 +67,55 @@ void GolaStanzeArreda(AGolaGameMode* GM, int32 F, FLinearColor Muro) {
 		AActor* X = GM->Prop(M, P - FVector(0, 0, Bb.Min.Z * S), FVector(S), FLinearColor(1, 1, 1, 0), bCol); if (X) X->SetActorRotation(FRotator(0, Yaw, 0)); return X; };
 	UStaticMesh* MAltare = Dg(TEXT("SM_Alter")); UStaticMesh* MBara = Dg(TEXT("SM_Stone_Coffin")); UStaticMesh* MStatua = Dg(TEXT("SM_Statue_Hooded")); UStaticMesh* MBase = Dg(TEXT("SM_Statue_Stand"));
 	UStaticMesh* MCand = Dg(TEXT("SM_CandleHolder_Iron")); UStaticMesh* MCandela[3] = { Dg(TEXT("SM_Candle_Used_A")), Dg(TEXT("SM_Candle_Used_B")), Dg(TEXT("SM_Candle_Used_C")) };
+	// La cappella delle Cripte usa arredi indipendenti dal vecchio kit.
+	// Il modello del lume riusa la luce e la collisione già previste dalla stanza.
+	const bool bCripte = F >= 1 && F <= 10 && !GStanzeArredi.IsEmpty();
+	UStaticMesh* AltareCenere = bCripte ? GolaNuovoModello(TEXT("Oggetti"), TEXT("AltareCenere")) : nullptr;
+	UStaticMesh* CeroCenere = AltareCenere ? GolaNuovoModello(TEXT("Oggetti"), TEXT("CeroCenere")) : nullptr;
+	UStaticMesh* LumeCenere = bCripte ? GolaNuovoModello(TEXT("Oggetti"), TEXT("LumeCenere")) : nullptr;
+	if (LumeCenere) MCand = LumeCenere;
+	int32 AltariPosati = 0, CeriPosati = 0, LumiPosati = 0;
 	for (const FGolaStanzaArredo& A : GStanzeArredi) {
 		if (!GM->Map.IsValidIndex(A.T.Y * GM->MapN + A.T.X) || GM->Map[A.T.Y * GM->MapN + A.T.X] == 0) continue;
 		const FVector P = GM->TileToWorld(A.T, 0.f); N++;
 		switch (A.C) {
 		case TEXT('T'): case TEXT('B'): { if (A.C == TEXT('B') && MBara) { Posa(MBara, P, 95.f, 90.f * FMath::RandRange(0, 3), true); break; }   /* il sarcofago di pietra (prima una cassa grande) */ if (AGolaChest* Ch = GM->GetWorld()->SpawnActor<AGolaChest>(P + FVector(0, 0, A.C == TEXT('B') ? 40 : 30), FRotator(0, FMath::FRandRange(0.f, 360.f), 0))) { Ch->Setup(A.C == TEXT('B'), F, false); GM->FloorActors.Add(Ch); } break; }
 		case TEXT('L'): { if (APointLight* L = GM->GetWorld()->SpawnActor<APointLight>(P + FVector(0, 0, 220), FRotator::ZeroRotator)) { L->PointLightComponent->SetIntensity(1800.f); L->PointLightComponent->SetLightColor(FLinearColor(1.f, 0.62f, 0.3f)); L->PointLightComponent->AttenuationRadius = 900.f; L->PointLightComponent->SetCastShadows(false); GM->FloorActors.Add(L); }
-			if (MCand) Posa(MCand, P, 175.f, FMath::FRandRange(0.f, 360.f), true); else { GM->Prop(GM->CylMesh, P + FVector(0, 0, 60), FVector(0.25f, 0.25f, 1.2f), Muro * 0.6f, true); GM->Prop(GM->SphereMesh, P + FVector(0, 0, 190), FVector(0.3f), FLinearColor(1.f, 0.55f, 0.2f), false); } break; }   // candelabro di ferro (prima un braciere di primitive)
-		case TEXT('A'): if (MAltare) { const float Yw = FMath::FRandRange(-8.f, 8.f) + 90.f * FMath::RandRange(0, 3); Posa(MAltare, P, 110.f, Yw, true); for (int32 k = 0; k < 3; k++) Posa(MCandela[k], P + FVector(FMath::FRandRange(-50.f, 50.f), FMath::FRandRange(-25.f, 25.f), 110.f), FMath::FRandRange(14.f, 26.f), 0.f, false); }
+			if (MCand)
+			{
+				if (Posa(MCand, P, 175.f, FMath::FRandRange(0.f, 360.f), true) && LumeCenere) ++LumiPosati;
+			}
+			else { GM->Prop(GM->CylMesh, P + FVector(0, 0, 60), FVector(0.25f, 0.25f, 1.2f), Muro * 0.6f, true); GM->Prop(GM->SphereMesh, P + FVector(0, 0, 190), FVector(0.3f), FLinearColor(1.f, 0.55f, 0.2f), false); } break; }   // candelabro di ferro (prima un braciere di primitive)
+		case TEXT('A'):
+			if (AltareCenere)
+			{
+				const float AngoloAltare = 90.f * FMath::RandRange(0, 3);
+				if (!Posa(AltareCenere, P, 110.f, AngoloAltare, true)) break;
+				++AltariPosati;
+				// Coordinate locali in cm. I tre ceri seguono la rotazione della mensa.
+				const FVector PuntiCeri[] = {{-54, 9, 110}, {-42, -6, 110}, {56, 13, 110}};
+				for (int32 IndiceCero = 0; IndiceCero < static_cast<int32>(UE_ARRAY_COUNT(PuntiCeri)); ++IndiceCero)
+				{
+					const FVector BaseCero = P + FRotator(0, AngoloAltare, 0).RotateVector(PuntiCeri[IndiceCero]);
+					if (CeroCenere)
+					{
+						if (Posa(CeroCenere, BaseCero, 23.5f, 0.f, false)) ++CeriPosati;
+					}
+					else if (!Posa(MCandela[IndiceCero], BaseCero, 23.5f, 0.f, false))
+						GM->Prop(GM->CylMesh, BaseCero + FVector(0, 0, 11.75), FVector(.08, .08, .235),
+							FLinearColor(.76f, .58f, .34f), false);
+				}
+				break;
+			}
+			if (MAltare) { const float Yw = FMath::FRandRange(-8.f, 8.f) + 90.f * FMath::RandRange(0, 3); Posa(MAltare, P, 110.f, Yw, true); for (int32 k = 0; k < 3; k++) Posa(MCandela[k], P + FVector(FMath::FRandRange(-50.f, 50.f), FMath::FRandRange(-25.f, 25.f), 110.f), FMath::FRandRange(14.f, 26.f), 0.f, false); }
 			else GM->Prop(GM->CubeMesh, P + FVector(0, 0, 50), FVector(1.6f, 0.9f, 1.f), Muro * 0.8f, true); break;   // altare con le candele consumate
 		case TEXT('S'): if (MStatua && MBase) { const float Yw = FMath::FRandRange(0.f, 360.f); AActor* Bs = Posa(MBase, P, 70.f, Yw, true); Posa(MStatua, P + FVector(0, 0, 68.f), 230.f, Yw, true); (void)Bs; }
 			else { GM->Prop(GM->CylMesh, P + FVector(0, 0, 40), FVector(0.7f, 0.7f, 0.8f), Muro * 0.7f, true); GM->Prop(GM->CubeMesh, P + FVector(0, 0, 170), FVector(0.45f, 0.35f, 1.6f), Muro * 0.9f, true); } break;   // statua incappucciata su piedistallo
 		case TEXT('x'): for (int32 k = 0; k < 3; k++) { AActor* M = GM->Prop(GM->CubeMesh, P + FVector(FMath::FRandRange(-90.f, 90.f), FMath::FRandRange(-90.f, 90.f), 15), FVector(FMath::FRandRange(0.2f, 0.5f)), Muro * 0.75f, false); if (M) M->SetActorRotation(FRotator(FMath::FRandRange(0.f, 40.f), FMath::FRandRange(0.f, 360.f), FMath::FRandRange(0.f, 40.f))); } break;   // macerie
 		default: break; } }
+	if (AltariPosati && !CeroCenere)
+		UE_LOG(LogTemp, Warning, TEXT("[CAPPELLA] CeroCenere assente, usati ceri di riserva"));
+	if (bCripte)
+		UE_LOG(LogTemp, Log, TEXT("[CAPPELLA] piano=%d altari=%d ceri=%d lumi=%d"), F, AltariPosati, CeriPosati, LumiPosati);
 	UE_LOG(LogTemp, Warning, TEXT("[STANZE] piano %d: %d arredi delle stanze fatte a mano"), F, N);
 }
