@@ -7,6 +7,10 @@
     Prova -Percorso Noah usa gli input da Valdris fino alla rivelazione.
     Ripetere Prova con -Riprendi <directory QA> per la sola rilettura.
     Le cartelle dei lettori B1, B2 e B3 possono essere checkout separati.
+    Movimento apre solo AbyssFloor001 da profilo vuoto per il confronto
+    di 15 s prima dell'incontro. Non accredita il minuto o la campagna.
+    Rientro prova una sconfitta in combattimento e il ritorno al checkpoint
+    con il comando di gioco. Usare un profilo nuovo, senza -Riprendi.
 #>
 [CmdletBinding()]
 param(
@@ -16,7 +20,7 @@ param(
     [Parameter(Mandatory)][ValidateSet('Risorse','Mappe','Sala','RisorseUE','Prova')][string]$Azione,
     [string]$BuildEditor,[string]$Unreal='D:\UE_5.9\Engine',
     [string]$B1=$Checkout,[string]$B2=$Checkout,[string]$B3=$Checkout,
-    [string]$Python,[ValidateSet('Gilda','Noah','Minuto')][string]$Percorso='Noah',
+    [string]$Python,[ValidateSet('Gilda','Noah','Rientro','Movimento','Minuto')][string]$Percorso='Noah',
     [string]$Riprendi,[switch]$Serie,[switch]$Gamepad,[switch]$Controlla
 )
 $ErrorActionPreference='Stop'

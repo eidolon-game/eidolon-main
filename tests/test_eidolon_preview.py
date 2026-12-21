@@ -154,6 +154,73 @@ foreach ($edit in @(
 )) { Require-Rejection { Confirm-EidolonRuntime ($log.Replace($edit[0],$edit[1])) 124 $guid Noah } }
 """)
 
+    def test_motion_never_credits_an_encounter(self):
+        ps(r"""
+$guid='F'*32
+$log = @'
+LogInit: Build Configuration: Development
+LogTemp: Display: PD_DRIVER mode=assisted route=Movimento pad_buttons=0
+LogTemp: Display: EIDOLON_QA event=start profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF run=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA pid=124 ticks=100
+LogTemp: Display: EIDOLON_QA event=slot occupied=0
+LogTemp: Display: [KAEL] Corpo attivo /Game/Eidolon/Characters/Kael/R03Fit/SK_Kael.SK_Kael, 8 clip
+LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/AbyssFloor001 t=0.1
+LogTemp: Display: PD_SHOT request=Eidolon_Movimento_0001_Abisso t=1.6 frame=78
+LogTemp: Display: PD_JUMP t=2.1
+LogTemp: Display: PD_LAND t=3.0
+LogTemp: Display: PD_DODGE t=4.5
+LogTemp: Display: EIDOLON_MOV15 {"t":0.0}
+LogTemp: Display: PD_MOV_END t=23.0 duration=15.0 wall=15.0
+LogTemp: Display: EIDOLON_WIN route=Movimento result=PASS reason=input_path elapsed=24.000 enemies=0 defeated=0 jump=1 land=1 dodge=1 crossed=0 requests=1
+LogTemp: Display: EIDOLON_QA event=stop profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF run=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA pid=124 ticks=600
+LogExit: Exiting.
+'@
+# Qui si testa solo l'identità della sessione. Misure, camera e clip sono lette da B2.
+$m = Confirm-EidolonRuntime $log 124 $guid Movimento
+if ($m.percorso -cne 'Movimento' -or $m.nemici -ne 0) { throw 'Percorso errato' }
+Require-Rejection { Confirm-EidolonRuntime $log 124 $guid Minuto }
+Require-Rejection { Confirm-EidolonRuntime $log 124 $guid Noah }
+foreach ($edit in @(
+    @('PD_MOV_END','PD_WAIT_ENCOUNTER'),@('PD_DODGE','OTHER'),@('enemies=0','enemies=1'),
+    @('AbyssFloor001','ValdrisPrologue'),@('land=1','land=0'),@('crossed=0','crossed=1')
+)) { Require-Rejection { Confirm-EidolonRuntime ($log.Replace($edit[0],$edit[1])) 124 $guid Movimento } }
+Require-Rejection { Confirm-EidolonRuntime ($log+' EIDOLON_CHECKPOINT operation=written') 124 $guid Movimento }
+Require-Rejection { Confirm-EidolonRuntime ($log+' PD_ENEMY id=99') 124 $guid Movimento }
+""")
+        script = (TOOLS / "Sessione.ps1").read_text(encoding="utf-8")
+        section = script.split("if ($motion) {")[-1].split("} elseif (!$second)")[0]
+        self.assertIn("@('--movimento',$log)", section)
+        self.assertNotIn("$report.partita = 'PASS'", section)
+
+    def test_defeat_is_not_a_process_restart(self):
+        ps(r"""
+$log = @'
+LogTemp: Display: EIDOLON_CHECKPOINT operation=written chapter=2 cursor=0 revision=0
+LogTemp: Display: EIDOLON_CHECKPOINT operation=written chapter=2 cursor=1 revision=0
+LogTemp: Display: EIDOLON_CHECKPOINT operation=written chapter=2 cursor=2 revision=0
+LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/AbyssFloor001 t=3.0
+LogTemp: Display: PD_ENEMY id=42 t=4.0 x=1200.0 y=500.0 rig=1
+LogTemp: Display: PD_DAMAGE hit=1 t=9.0 from=1.000 to=0.333 enemy=42
+LogTemp: Display: PD_DAMAGE hit=2 t=10.0 from=0.333 to=0.000 enemy=42
+LogTemp: Display: PD_DEATH t=10.0 hits=2 chapter=2 cursor=2 gate=closed
+LogTemp: Display: PD_INPUT key=R t=11.6
+LogTemp: Display: EIDOLON_CHECKPOINT operation=loaded chapter=2 cursor=2 revision=0
+LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/AbyssFloor001 t=12.0
+LogTemp: Display: PD_ENEMY id=56 t=13.0 x=1230.0 y=500.0 rig=1
+LogTemp: Display: PD_RETURN t=13.0 x=500.0 y=500.0 z=98.0 hp=1.000 distance=0.00 gate=closed
+LogTemp: Display: PD_CONTROL t=14.0 delta=105.00 v=120.00
+'@
+Confirm-EidolonRecovery $log
+Confirm-EidolonRecovery ($log.Replace('key=R','key=Gamepad_FaceButton_Top'))
+foreach ($edit in @(
+    @('from=0.333','from=0.334'),@('to=0.000','to=0.001'),@('enemy=42','enemy=56'),
+    @('operation=loaded','operation=written'),@('key=R','key=E'),@('hits=2','hits=3'),
+    @('distance=0.00','distance=40.01'),@('gate=closed','gate=open'),@('hp=1.000','hp=0.500'),
+    @('delta=105.00','delta=99.99'),@('v=120.00','v=0.00'),@('PD_CONTROL','PD_GATE')
+)) { Require-Rejection { Confirm-EidolonRecovery ($log.Replace($edit[0],$edit[1])) } }
+Require-Rejection { Confirm-EidolonRecovery ($log+$log) }
+Require-Rejection { Confirm-EidolonRecovery ($log+' PD_GATE t=20') }
+""")
+
     @unittest.skipUnless(WINDOWS, "Richiede disco D e Windows")
     def test_d_and_git_boundaries(self):
         ps(r"""

@@ -398,11 +398,47 @@ function Get-EidolonQaTool {
     return $path
 }
 
+function Confirm-EidolonRecovery {
+    # Controllo nello stesso processo. La ripresa da disco dopo la chiusura resta indipendente.
+    param([string]$Text)
+    $prefix = 'LogTemp: Display: '
+    $writes = [regex]::Matches($Text,$prefix+'EIDOLON_CHECKPOINT operation=(\w+) chapter=(\d+) cursor=(\d+) revision=(\d+)')
+    $events = @($writes | ForEach-Object { ($_.Groups[1..4] | ForEach-Object Value) -join '/' })
+    if (($events -join ',') -cne 'written/2/0/0,written/2/1/0,written/2/2/0,loaded/2/2/0' -or
+        $Text -match 'PD_GATE |PD_DEFEAT |Checkpoint write blocked|checkpoint could not be read') {
+        throw 'Checkpoint di rientro incoerente'
+    }
+    $floor = [regex]::Matches($Text,$prefix+'PD_MAP name=/Game/Eidolon/Maps/AbyssFloor001 ')
+    $enemy = [regex]::Matches($Text,$prefix+'PD_ENEMY id=(\d+) t=[^\r\n]+ rig=1')
+    $hits = [regex]::Matches($Text,$prefix+'PD_DAMAGE hit=(\d+) t=\S+ from=(\d+\.\d+) to=(\d+\.\d+) enemy=(\d+)')
+    $death = [regex]::Matches($Text,$prefix+'PD_DEATH t=\S+ hits=(\d+) chapter=2 cursor=2 gate=closed')
+    $input = [regex]::Matches($Text,$prefix+'PD_INPUT key=(R|Gamepad_FaceButton_Top) t=')
+    $spawn = [regex]::Matches($Text,$prefix+'PD_RETURN t=\S+ x=\S+ y=\S+ z=\S+ hp=1\.000 distance=(\d+\.\d+) gate=closed')
+    $move = [regex]::Matches($Text,$prefix+'PD_CONTROL t=\S+ delta=(\d+\.\d+) v=(\d+\.\d+)')
+    if ($floor.Count -ne 2 -or $enemy.Count -ne 2 -or $hits.Count -lt 2 -or
+        $death.Count -ne 1 -or $input.Count -ne 1 -or $spawn.Count -ne 1 -or $move.Count -ne 1 -or
+        [int]$death[0].Groups[1].Value -ne $hits.Count -or [double]$spawn[0].Groups[1].Value -gt 40 -or
+        [double]$move[0].Groups[1].Value -lt 100 -or [double]$move[0].Groups[2].Value -le 0) { throw 'Sconfitta o nuovo controllo non confermati' }
+    $sequence = @($floor[0],$enemy[0],$hits[0],$hits[-1],$death[0],$input[0],$writes[3],$floor[1],$enemy[1],$spawn[0],$move[0])
+    for ($i=1;$i -lt $sequence.Count;$i++) {
+        if ($sequence[$i].Index -le $sequence[$i-1].Index) { throw 'Eventi di rientro fuori ordine' }
+    }
+    if ($writes[2].Index -ge $enemy[0].Index) { throw 'Checkpoint tardivo' }
+    [double]$hp = 1
+    for ($i=0;$i -lt $hits.Count;$i++) {
+        $h = $hits[$i].Groups
+        if ([int]$h[1].Value -ne ($i+1) -or [double]$h[2].Value -ne $hp -or [double]$h[3].Value -ge $hp -or
+            $h[4].Value -cne $enemy[0].Groups[1].Value) { throw 'Serie dei danni discontinua' }
+        $hp = [double]$h[3].Value
+    }
+    if ($hp -ne 0) { throw 'Salute non esaurita prima del rientro' }
+}
+
 function Confirm-EidolonRuntime {
     # Controllo del processo e delle azioni. La ripresa da disco è una prova separata.
     param([string]$Text,[int]$ProcessId,[string]$Guid,[string]$Route)
     if ($Guid -cnotmatch '^[A-F0-9]{32}$' -or $Guid -eq ('0'*32) -or $ProcessId -le 0 -or
-        $Route -cnotin 'Gilda','Noah','Minuto','RipresaGilda','RipresaNoah') { throw 'Identità QA non valida' }
+        $Route -cnotin 'Gilda','Noah','Rientro','Movimento','Minuto','RipresaGilda','RipresaNoah') { throw 'Identità QA non valida' }
     if ($Text -match '(?i)Fatal error:|: Error:|ensure condition failed|result=FAIL|Game class is .?GolaGameMode|(?:LoadMap:|Bringing World|Browse:|Command Line:).*?/Game/LaGola/Maps/|\[(RIPRESA|PARTITA)\]') {
         throw 'Errore o campagna estranea alla prova'
     }
@@ -431,7 +467,9 @@ function Confirm-EidolonRuntime {
         [int]$slot[0].Groups[1].Value -ne $resume) { throw 'Occupazione dello slot diversa da quella prevista' }
     $expected = switch ($Route) {
         'Minuto' { 'AbyssFloor001' }
+        'Movimento' { 'AbyssFloor001' }
         'Noah' { 'ValdrisPrologue,AbyssFloor001,ValdrisPrologue' }
+        'Rientro' { 'ValdrisPrologue,AbyssFloor001,AbyssFloor001' }
         default { 'ValdrisPrologue' }
     }
     $visited = ($map | ForEach-Object { $_.Groups[1].Value }) -join ','
@@ -469,6 +507,19 @@ function Confirm-EidolonRuntime {
             $Text.IndexOf('PD_WAIT_ENCOUNTER t=') -le $previous -or $Text.IndexOf('PD_WAIT_ENCOUNTER t=') -ge $enemies[0].Index)) {
             throw 'Manca il minuto continuo isolato o è stato accreditato un obiettivo'
         }
+    }
+    if ($Route -ceq 'Movimento') {
+        if ($f[3].Value -cne '0' -or $f[4].Value -cne '0' -or $f[8].Value -cne '0' -or
+            ($f[5].Value+$f[6].Value+$f[7].Value) -cne '111' -or
+            $Text -match 'PD_GATE |PD_ENEMY |EIDOLON_CHECKPOINT |event=completed|PD_WAIT_ENCOUNTER' -or
+            [regex]::Matches($Text, 'LogTemp: Display: PD_MOV_END t=').Count -ne 1 -or
+            $Text -cnotmatch '(?s)PD_JUMP t=.*?PD_LAND t=.*?PD_DODGE t=.*?EIDOLON_MOV15 \{.*?PD_MOV_END t=') {
+            throw 'Ripresa di movimento incompleta o non isolata'
+        }
+    }
+    if ($Route -ceq 'Rientro') {
+        if ($f[3].Value -cne '2' -or $f[4].Value -cne '0' -or $f[8].Value -cne '0') { throw 'Incontro di rientro incoerente' }
+        Confirm-EidolonRecovery $Text
     }
     $shots = @([regex]::Matches($Text, 'LogTemp: Display: PD_SHOT request=(\w+) t=') | ForEach-Object { $_.Groups[1].Value })
     if (!$shots.Count -or $shots.Count -ne [int]$f[9].Value -or @($shots | Sort-Object -Unique).Count -ne $shots.Count) {
@@ -547,19 +598,22 @@ function Invoke-EidolonPlay {
     $second = [bool]$Continue
     $minute = $Route -ceq 'Minuto'
     if ($minute) { throw 'Lo scenario a un solo Strisciante richiede la consegna S1 verificata in #91' }
-    if ($Route -cnotin 'Gilda','Noah' -or $Sha -cnotmatch '^[0-9a-f]{40}$') { throw 'Percorso o SHA errato' }
+    $motion = $Route -ceq 'Movimento'
+    if ($second -and ($Route -ceq 'Rientro' -or $motion)) { throw 'Occorre un profilo nuovo, in un singolo processo' }
+    $map = if ($motion) { '/Game/Eidolon/Maps/AbyssFloor001' } else { '/Game/Eidolon/Maps/ValdrisPrologue' }
+    if ($Route -cnotin 'Gilda','Noah','Rientro','Movimento' -or $Sha -cnotmatch '^[0-9a-f]{40}$') { throw 'Percorso o SHA errato' }
     $prefix = @()
     if ($standalone) {
         Assert-EidolonExternal $base
         Assert-EidolonSeparate $base $project
         $exe = "$project\LaGola\Binaries\Win64\LaGola.exe"
-        $prefix += '/Game/Eidolon/Maps/ValdrisPrologue'
+        $prefix += $map
         $mode = 'Win64'
         $key = $Digest
         $options = @('-CoreLimit=3','-ExecCmds=t.MaxFPS 30')
     } else {
         $exe = "$Engine\Binaries\Win64\UnrealEditor.exe"
-        $prefix += @("$project\LaGola.uproject",'/Game/Eidolon/Maps/ValdrisPrologue','-game')
+        $prefix += @("$project\LaGola.uproject",$map,'-game')
         $mode = 'Editor'
         $key = Get-EidolonHash "$project\Binaries\Win64\UnrealEditor-Eidolon.dll"
         . "$project\Tools\profilo_ram.ps1"
@@ -567,7 +621,7 @@ function Invoke-EidolonPlay {
     }
     $exeHash = Get-EidolonHash $exe
     $qa = Get-EidolonQaTool $Ripresa 'ripresa'
-    $assets = if ($Route -ceq 'Noah') { Get-EidolonQaTool $Risorse 'risorse' }
+    $assets = if ($Route -cin 'Noah','Rientro','Movimento') { Get-EidolonQaTool $Risorse 'risorse' }
     $toolHash = Get-EidolonHash $qa
     $step = if ($second) { 'Secondo' } else { 'Primo' }
     $play = if ($second) { "Ripresa$Route" } else { $Route }
@@ -603,7 +657,8 @@ function Invoke-EidolonPlay {
     $report = [ordered]@{
         sha=$Sha; ue='5.9.0'; origine=$mode; profilo=$guid; impronta=$key; programma=$exeHash
         comandi='assistiti'; tasti_pad=$Gamepad.IsPresent; percorso=$Route; lettore=$toolHash
-        avvio='NON ESEGUITO'; partita='NON ESEGUITO'; ripresa='NON ESEGUITO'
+        avvio='NON ESEGUITO'; partita='NON ESEGUITO'; ripresa='NON ESEGUITO'; rientro='NON ESEGUITO'
+        movimento='NON ESEGUITO'; minuto='NON ESEGUITO'
         audio='muto'; confronto_visivo='NON ESEGUITO'
     }
     try {
@@ -613,9 +668,12 @@ function Invoke-EidolonPlay {
         if (!(Test-Path -LiteralPath $log)) { throw 'Registro assente' }
         $report.registro = Get-EidolonHash $log
         $lines = [IO.File]::ReadAllText($log)
-        if ($lines -match 'LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/ValdrisPrologue ' -and
+        if ($lines -cmatch ("LogTemp: Display: PD_MAP name="+[regex]::Escape($map)+" ") -and
             $lines -match "EIDOLON_QA event=start profile=$guid run=\w+ pid=$($proc.pid) ") { $report.avvio='PASS' }
-        if ($second) { $report.ripresa = 'FAIL' } else { $report.partita = 'FAIL' }
+        if ($Route -ceq 'Rientro') { $report.rientro = 'FAIL' }
+        if ($second) { $report.ripresa = 'FAIL' }
+        elseif ($motion) { $report.movimento = 'FAIL' }
+        else { $report.partita = 'FAIL' }
         if ($proc.codice -ne 0 -or $report.avvio -ne 'PASS') { throw 'Uscita irregolare o ingresso non confermato' }
         $live = Confirm-EidolonRuntime $lines $proc.pid $guid $play
         $report.durata = $live.secondi
@@ -626,13 +684,20 @@ function Invoke-EidolonPlay {
         if (!$standalone -and (Get-EidolonHash "$project\Binaries\Win64\UnrealEditor-Eidolon.dll") -cne $key) {
             throw 'Modulo cambiato durante la prova'
         }
-        if (!$second) {
+        if ($motion) {
+            if ((Test-Path -LiteralPath "$user\Saved\SaveGames") -and
+                @(Get-ChildItem -LiteralPath "$user\Saved\SaveGames" -Recurse -Force -File).Count) { throw 'Slot inatteso nella ripresa della camera' }
+            $report.lettore_risorse = Get-EidolonHash $assets
+            $report.misure = Invoke-EidolonReader $assets $Python @('--movimento',$log) $run 'Movimento'
+            $report.movimento = 'PASS'
+        } elseif (!$second) {
             $report.slot = Get-EidolonSlotHash $user $guid "$run\Prima"
             if ($assets) {
                 $report.lettore_risorse = Get-EidolonHash $assets
                 $report.risorse = Invoke-EidolonReader $assets $Python @('--registro',$log) $run 'Risorse'
             }
             $report.partita = 'PASS'
+            if ($Route -ceq 'Rientro') { $report.rientro = 'PASS' }
         } else {
             $report.slot = Get-EidolonSlotHash $user $guid "$run\Dopo"
             if ($first.pid -eq $proc.pid -or $first.riscontro -ceq $live.esecuzione -or

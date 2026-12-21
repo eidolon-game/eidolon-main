@@ -6,6 +6,10 @@
     estratto, senza Editor. Richiede la directory delle prove, B2, B3 e Python.
     Con -Riprendi <directory QA> apre un nuovo processo con lo stesso slot.
     Le prove usano solo profili separati e non scrivono dentro la preview.
+    Movimento apre solo AbyssFloor001 da profilo vuoto per il confronto
+    di 15 s prima dell'incontro. Non accredita il minuto o la campagna.
+    Rientro prova una sconfitta in combattimento e il ritorno al checkpoint
+    con il comando di gioco. Usare un profilo nuovo, senza -Riprendi.
 #>
 [CmdletBinding()]
 param(
@@ -15,7 +19,7 @@ param(
     [Parameter(Mandatory)][string]$Estrazione,
     [Parameter(Mandatory)][ValidateSet('Estrai','Verifica','Prova')][string]$Azione,
     [string]$Prove,[string]$B2,[string]$B3,[string]$Python,
-    [ValidateSet('Gilda','Noah','Minuto')][string]$Percorso='Noah',
+    [ValidateSet('Gilda','Noah','Rientro','Movimento','Minuto')][string]$Percorso='Noah',
     [string]$Riprendi,[switch]$Serie,[switch]$Gamepad
 )
 $ErrorActionPreference='Stop'

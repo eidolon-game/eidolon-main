@@ -10,6 +10,7 @@
 #include "Engine/GameInstance.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMeshActor.h"
+#include "Engine/TargetPoint.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "EnhancedActionKeyMapping.h"
@@ -115,6 +116,11 @@ namespace PrimaDiscesaQA
         bool bJumpPressed = false, bAirborne = false, bLanded = false, bDodgePressed = false;
         bool bDodged = false, bCrossed = false, bWindup = false, bClosed = false;
         bool bGamepad = false;
+        int32 Hits = 0;
+        float LastHp = 1.f;
+        double DeathAt = -1.;
+        bool bRestart = false, bReturned = false;
+        FVector GroundStart = FVector::ZeroVector, Checkpoint = FVector::ZeroVector;
 
         bool IsResume() const { return Route.StartsWith(TEXT("Ripresa")); }
 
@@ -261,6 +267,66 @@ namespace PrimaDiscesaQA
             return false;
         }
 
+        void Recovery(AEidolonCharacter& Player, const FDrive& Drive)
+        {
+            // Si espone Kael allo Strisciante reale. Nessuna chiamata diretta a danni o ricarica.
+            if (!Gate.IsValid() || !Gate->GetActorEnableCollision() || LastChapter != 2 || LastCursor != 2
+                || Defeated != 0 || !Enemy.IsValid()) return Finish(false, TEXT("checkpoint_state"));
+            const FVector Here = Player.GetActorLocation();
+            const float Fraction = Player.GetHealthFraction();
+            if (bReturned)
+            {
+                if (Player.IsDefeated() || Enemies != 2) return Finish(false, TEXT("second_life"));
+                if (ExitAt < 0.)
+                {
+                    if (GroundStart.IsZero())
+                    {
+                        if (!Player.GetCharacterMovement()->IsMovingOnGround()) return;
+                        if (FVector::Dist2D(Here, Checkpoint) > 40. || Fraction < .999f)
+                            return Finish(false, TEXT("checkpoint_position"));
+                        GroundStart = Here;
+                        Capture(TEXT("Rientro"));
+                        UE_LOG(LogTemp, Display, TEXT("PD_RETURN t=%.4f x=%.2f y=%.2f z=%.2f hp=%.3f distance=%.2f gate=closed"),
+                            Time, Here.X, Here.Y, Here.Z, Fraction, FVector::Dist2D(Here, Checkpoint));
+                    }
+                    const double Moved = Here.X - GroundStart.X;
+                    if (Moved >= 100. && Player.GetCharacterMovement()->IsMovingOnGround() &&
+                        Player.GetLastMovementInputVector().X > 0. && Player.GetVelocity().X > 0.)
+                    {
+                        UE_LOG(LogTemp, Display, TEXT("PD_CONTROL t=%.4f delta=%.2f v=%.2f"), Time, Moved, Player.GetVelocity().X);
+                        Capture(TEXT("Controllo"));
+                        ExitAt = Time + 1.;
+                    }
+                    else Drive.Move(0., 120., 0.);
+                }
+                return;
+            }
+            if (Enemies != 1 || Fraction > LastHp) return Finish(false, TEXT("unexpected_heal"));
+            if (Fraction < LastHp)
+            {
+                ++Hits;
+                UE_LOG(LogTemp, Display, TEXT("PD_DAMAGE hit=%d t=%.4f from=%.3f to=%.3f enemy=%u"),
+                    Hits, Time, LastHp, Fraction, Enemy->GetUniqueID());
+                LastHp = Fraction;
+            }
+            if (Player.IsDefeated())
+            {
+                if (Hits < 2 || Fraction > 0.f) return Finish(false, TEXT("unexpected_death"));
+                if (DeathAt < 0.)
+                {
+                    DeathAt = Time;
+                    Capture(TEXT("Sconfitta"));
+                    UE_LOG(LogTemp, Display, TEXT("PD_DEATH t=%.4f hits=%d chapter=2 cursor=2 gate=closed"), Time, Hits);
+                }
+                if (!bRestart && Time >= DeathAt + 1.5)
+                    bRestart = Press(Drive.PC, bGamepad ? EKeys::Gamepad_FaceButton_Top : EKeys::R, 1.);
+                return;
+            }
+            const FVector Offset = Enemy->GetActorLocation() - Here;
+            const double TargetYaw = Offset.Rotation().Yaw;
+            Drive.Move(TargetYaw, Offset.Size2D() > 118. ? 132. : 0., TargetYaw);
+        }
+
         void Minute(AEidolonCharacter& Player, const FDrive& Drive)
         {
             // Le regole dello scenario e l'attivazione dello Strisciante appartengono al gioco.
@@ -287,7 +353,14 @@ namespace PrimaDiscesaQA
                 Drive.Move(Command.Yaw, Command.Speed, Command.Yaw);
                 if (Elapsed < 15.) return;
                 bWalkingDone = true;
-                UE_LOG(LogTemp, Display, TEXT("PD_WAIT_ENCOUNTER t=%.4f"), Time);
+                if (Route == TEXT("Movimento"))
+                {
+                    UE_LOG(LogTemp, Display, TEXT("PD_MOV_END t=%.4f duration=%.4f wall=%.4f"),
+                        Time, Elapsed, FPlatformTime::Seconds() - WallStart);
+                    Capture(TEXT("Arresto"));
+                    ExitAt = Time + 1.;
+                }
+                else UE_LOG(LogTemp, Display, TEXT("PD_WAIT_ENCOUNTER t=%.4f"), Time);
                 return;
             }
             if (Enemy.IsValid()) Fight(Player, Drive);
@@ -331,7 +404,9 @@ namespace PrimaDiscesaQA
                 Held = FKey();
             }
             const bool bFloor = Mode->IsA<AEidolonAbyssFloorGameMode>();
-            const bool bMinute = Route == TEXT("Minuto");
+            const bool bMovementOnly = Route == TEXT("Movimento");
+            const bool bMinute = Route == TEXT("Minuto") || bMovementOnly;
+            const bool bRecover = Route == TEXT("Rientro");
             if (Scene.Get() != World)
             {
                 const FString Level = World->GetPackage()->GetName();
@@ -345,6 +420,22 @@ namespace PrimaDiscesaQA
                     bStarted = true;
                 }
                 else if (bMinute || IsResume()) return Finish(false, TEXT("travel"));
+                if (bRecover && bRestart)
+                {
+                    if (!bFloor || bReturned || DeathAt < 0.) return Finish(false, TEXT("restart_travel"));
+                    bReturned = true;
+                    Enemy.Reset();
+                    int32 Found = 0;
+                    for (TActorIterator<ATargetPoint> It(World); It; ++It)
+                    {
+                        if (It->ActorHasTag(TEXT("checkpoint_abyss_001")))
+                        {
+                            Checkpoint = It->GetActorLocation();
+                            ++Found;
+                        }
+                    }
+                    if (Found != 1) return Finish(false, TEXT("marker"));
+                }
                 Scene = World;
                 Gate.Reset();
                 if (bFloor)
@@ -361,10 +452,13 @@ namespace PrimaDiscesaQA
             }
             if (Time < Ready) return;
             if (!HasBody(*Player) || HasCube(*Player)) return Finish(false, TEXT("kael"));
-            if (Player->IsDefeated()) return Finish(false, TEXT("defeat"));
+            if (Player->IsDefeated() && !(bRecover && bFloor)) return Finish(false, TEXT("defeat"));
             const FVector Here = Player->GetActorLocation();
             const int32 Chapter = State->CurrentChapter().Id;
             const int32 Cursor = State->GetFirstDescentCursor();
+            if (bMovementOnly && (Chapter != 1 || Cursor != 0 || !bFloor || !Gate.IsValid()
+                || !Gate->GetActorEnableCollision()))
+                return Finish(false, TEXT("motion_state"));
             if (Chapter != LastChapter || Cursor != LastCursor)
             {
                 LastChapter = Chapter;
@@ -418,7 +512,12 @@ namespace PrimaDiscesaQA
                     ObserveEnemy(*It);
                 }
                 if (bFinished) return;
-                if (bMinute && (Enemies > 1 || (!bWalkingDone && Enemies))) return Finish(false, TEXT("spawn"));
+                if (bRecover)
+                {
+                    if (Cursor == 1 && !bRestart && !Enemies) return Approach(*Mode, *Player, Drive, true);
+                    return Recovery(*Player, Drive);
+                }
+                if (bMinute && (Enemies > 1 || ((!bWalkingDone || bMovementOnly) && Enemies))) return Finish(false, TEXT("spawn"));
                 if (!bDodged || Player->IsDodging() || Player->GetCharacterMovement()->IsFalling())
                 {
                     if (!Traverse(*Player, Drive)) return;
@@ -450,7 +549,8 @@ namespace PrimaDiscesaQA
             || FParse::Param(Args, TEXT("EidolonProvaKael")) || FParse::Param(Args, TEXT("EidolonValdrisRegister"))
             || FParse::Param(Args, TEXT("EidolonValdrisResume"))) return;
         if (Route != TEXT("Gilda") && Route != TEXT("RipresaGilda") && Route != TEXT("Noah")
-            && Route != TEXT("RipresaNoah") && Route != TEXT("Minuto")) return;
+            && Route != TEXT("RipresaNoah") && Route != TEXT("Minuto") && Route != TEXT("Rientro")
+            && Route != TEXT("Movimento")) return;
         static FRun Run;
         Run.Route = Route;
         Run.bSeries = FParse::Param(Args, TEXT("EidolonSerie"));
