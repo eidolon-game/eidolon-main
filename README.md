@@ -1,8 +1,29 @@
-# EIDOLON · La Gola
+# Eidolon
 
-La Gola è il gioco predefinito. Soglia si affaccia sull’Abisso. Le stanze disegnate a mano si ricombinano a ogni ingresso e devono lasciare aperto un percorso verso l’uscita. In La Gola il fratello si chiama Abel. Prima Discesa conserva la storia di Eidolon, la città di Valdris e il fratello Noah. L’[accordo dei proprietari](docs/migration/mappa.md) distingue i due percorsi.
+La storia e lo storyboard di **Prima Discesa** sono quelli di Eidolon, con **Valdris e Noah**. La Gola fornisce contributi compatibili e conserva il proprio percorso con Soglia e Abel. Il progetto tecnico `LaGola.uproject` avvia La Gola per impostazione predefinita. I nomi tecnici dei moduli e i dati separati delle due campagne preservano la compatibilità con mappe e salvataggi. Vale l’[accordo sul canone](docs/migration/mappa.md#canone-narrativo-e-stato-tecnico).
 
-Il progetto Windows usa Unreal Engine 5.9 e i moduli C++ LaGola ed Eidolon. I vecchi nomi tecnici nelle mappe e nei salvataggi servono a mantenere compatibili i riferimenti. La Campagna di Prima Discesa conserva un accesso dedicato e dati separati. La presenza dei due moduli nello stesso processo non dimostra che ogni meccanica sia già attiva nella partita principale.
+Agenti e sotto-agenti iniziano da [AGENTS.md](AGENTS.md).
+
+## Come provare l’ultima versione verificata
+
+**[Codice verificato su Windows](https://github.com/eidolon-game/eidolon-main/tree/9e2264bfb41a75fae0e7111890630fccab51d3e8)** · `9e2264bfb41a75fae0e7111890630fccab51d3e8` · **Unreal Engine 5.9.0**. È la revisione del [collaudo mirato del Portatore](https://github.com/eidolon-game/eidolon-main/issues/4#issuecomment-7868171828). Per ripeterlo usare lo SHA indicato, anche se `main` avanza. La [prova con ripresa e Prima Discesa](https://github.com/eidolon-game/eidolon-main/issues/4#issuecomment-7859852919) è documentata separatamente su [`175afeddbc26cd2a82027d4bc359816e9d16e099`](https://github.com/eidolon-game/eidolon-main/tree/175afeddbc26cd2a82027d4bc359816e9d16e099).
+
+**Requisiti.** Windows x64, Visual Studio con C++ e Windows SDK, Python 3, UE 5.9.0, supporto DX12 per il profilo ridotto e deposito artistico autorizzato. Il clone pubblico è incompleto senza le risorse private. Per queste prove serve Unreal. Nessun eseguibile autonomo è attestato.
+
+**Avvio.** Verificare che `git rev-parse HEAD` nella copia pulita restituisca lo SHA scelto. Seguire la [preparazione locale](#preparazione-locale) della stessa revisione. Da PowerShell nella radice, con una sola sessione Unreal alla volta, scegliere il percorso desiderato.
+
+- **Prima Discesa** — Con le mappe già preparate eseguire `.\Tools\prima_discesa.ps1 -Verifica`. Se il controllo riesce, avviare `.\Tools\prima_discesa.ps1 -Ridotta`.
+- **La Gola** — Usare `.\GIOCA_LEGGERO.bat` per il menu. Per provare direttamente il creatore nella revisione più recente, seguire il [ripristino del Portatore](docs/migration/portatore.md#ripristino-del-creatore) e lanciare `.\GIOCA_PORTATORE_RIDOTTO.bat` nello slot di prova.
+
+| Stato della prova | [Portatore · #23](https://github.com/eidolon-game/eidolon-main/pull/23) · `9e2264b` | [Integrazione · #21](https://github.com/eidolon-game/eidolon-main/pull/21) · `175afed` |
+|---|---|---|
+| Compilato | Candidato compilato e provato con lo stesso albero del merge. Ricompilazione dopo il merge non documentata | Sì, entrambe le DLL ricompilate su Windows dopo il merge |
+| Avviato in Unreal | Sì, prova ridotta fuori schermo | Sì, Editor e avvio interattivo di La Gola. 18/18 prove Eidolon in entrambe le lingue |
+| Giocato | Prova automatica breve. 30 profili, Soglia e piano 1, 744 arredi su 744, 9 immagini controllate | Due tratti assistiti da 45 secondi con invulnerabilità in La Gola. Movimento e registrazione a Valdris |
+| Ripreso dal salvataggio | NON ESEGUITO da disco in questa prova. Controllo in memoria | Sì, nuovo processo con due monete in La Gola e ripresa alla Gilda di Valdris al capitolo 2 |
+| Pacchettizzato | NON ESEGUITO | NON ESEGUITO |
+
+**Limiti.** Le prove coprono percorsi specifici. Restano fuori la campagna completa e l’avvio senza Editor. Nel giro di Soglia della #21 il ritorno dal castello alla piazza ha superato il tempo disponibile. Consultare il [registro Windows](docs/migration/prove.md), i [limiti del Portatore](docs/migration/portatore.md#esito-e-limiti-del-collaudo) e la [procedura di build ogni due ore, inattiva](docs/coordinamento/guida.md#finestra-di-build-ogni-due-ore).
 
 ## Un progetto, due percorsi
 
