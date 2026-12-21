@@ -60,6 +60,7 @@ void GolaCieloStrato(UWorld* W, int32 F, bool bAperto)
 	     (scheda in città a ~12 ms: c'è margine). Si accendono solo in città (F <= 0); i piani hanno la cupola fotografica. gola.Nuvole 0 le spegne. */
 	  static TAutoConsoleVariable<int32> CVNuvole(TEXT("gola.Nuvole"), GolaMemoriaRidotta() ? 0 : 1, TEXT("Nuvole volumetriche sopra Soglia (0 spente)"));
 	  static TWeakObjectPtr<AActor> GcNuvole;
+	if (GcNuvole.IsValid() && GcNuvole->GetWorld() != W) GcNuvole.Reset();
 	  const bool bNuv = F <= 0 && CVNuvole.GetValueOnGameThread() != 0;
 	  if (bNuv && !GcNuvole.IsValid()) {
 		if (UMaterialInterface* MzCl = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst.m_SimpleVolumetricCloud_Inst"))) {
@@ -74,28 +75,50 @@ void GolaCieloStrato(UWorld* W, int32 F, bool bAperto)
 	  }
 	  if (GcNuvole.IsValid()) { GcNuvole->SetActorHiddenInGame(!bNuv); if (USceneComponent* R = GcNuvole->GetRootComponent()) R->SetVisibility(bNuv); }
 	}
-	for (TActorIterator<ASkyAtmosphere> It(W); It; ++It) if (USkyAtmosphereComponent* C = It->GetComponent()) C->SetVisibility(!bOn);
-	for (TActorIterator<AExponentialHeightFog> It(W); It; ++It) if (UExponentialHeightFogComponent* C = It->GetComponent()) C->SetFogCutoffDistance(bOn ? 420000.f : 0.f);   /* la nebbia non copre la cupola */
-	if (!bOn) { if (GcCupola.IsValid()) GcCupola->SetActorHiddenInGame(true); return; }
+	// Il cielo di riserva deve sopravvivere a un lotto mancante o incompleto.
+	if (GcCupola.IsValid() && GcCupola->GetWorld() != W)
+	{
+		GcCupola.Reset();
+		GcMid.Reset();
+		GcUltimo = -1;
+	}
+	auto GcScegliSfondo = [W, F](bool bCupolaPronta, const TCHAR* Motivo) {
+		if (GcCupola.IsValid()) GcCupola->SetActorHiddenInGame(!bCupolaPronta);
+		for (TActorIterator<ASkyAtmosphere> It(W); It; ++It)
+			if (USkyAtmosphereComponent* C = It->GetComponent()) C->SetVisibility(!bCupolaPronta);
+		for (TActorIterator<AExponentialHeightFog> It(W); It; ++It)
+			if (UExponentialHeightFogComponent* C = It->GetComponent()) C->SetFogCutoffDistance(bCupolaPronta ? 420000.f : 0.f);
+		if (Motivo)
+		{
+			GcUltimo = -1;
+			UE_LOG(LogTemp, Warning, TEXT("[CIELI] piano=%d atmosfera di riserva, manca %s"), F, Motivo);
+		}
+	};
+	if (!bOn) { GcScegliSfondo(false, nullptr); return; }
 	if (!GcCupola.IsValid()) {
 		UStaticMesh* Sfera = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
-		UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/Cieli/M_GolaCielo.M_GolaCielo"));
-		if (!Sfera || !Mat) { UE_LOG(LogTemp, Warning, TEXT("[Gola] cielo: manca %s"), Sfera ? TEXT("M_GolaCielo (lancia gola_cieli.py)") : TEXT("la sfera")); return; }
+		UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/LaGola/Cieli/M_GolaCielo.M_GolaCielo"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!Sfera || !Mat) { GcScegliSfondo(false, Sfera ? TEXT("M_GolaCielo") : TEXT("sfera")); return; }
 		FActorSpawnParameters Sp; Sp.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-		AStaticMeshActor* A = W->SpawnActor<AStaticMeshActor>(FVector::ZeroVector, FRotator::ZeroRotator, Sp); if (!A) return;
+		AStaticMeshActor* A = W->SpawnActor<AStaticMeshActor>(FVector::ZeroVector, FRotator::ZeroRotator, Sp);
+		if (!A) { GcScegliSfondo(false, TEXT("cupola")); return; }
+		A->SetActorHiddenInGame(true);
 		UStaticMeshComponent* C = A->GetStaticMeshComponent(); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Sfera);
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->bAffectDistanceFieldLighting = false; C->bAffectDynamicIndirectLighting = false;
 		C->SetCanEverAffectNavigation(false); C->LDMaxDrawDistance = 0.f; C->SetCullDistance(0.f); C->bNeverDistanceCull = true; C->SetBoundsScale(1.f);
 		A->SetActorScale3D(FVector(10000.f));   /* sfera base di raggio 50 cm -> 5 km */
-		UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Mat, A); C->SetMaterial(0, M);
+		UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Mat, A);
+		if (!M) { A->Destroy(); GcScegliSfondo(false, TEXT("istanza del cielo")); return; }
+		C->SetMaterial(0, M);
 		GcCupola = A; GcMid = M; GcUltimo = -1;
 	}
-	GcCupola->SetActorHiddenInGame(false);
 	const int32 B = FMath::Clamp((F - 1) / 10, 0, 9); const FGcStrato& S = GcStrati[B];
 	if (UMaterialInstanceDynamic* M = GcMid.Get()) {
 		if (GcUltimo != B) {
-			if (UTexture2D* T = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/LaGola/Cieli/T_Cielo_%s.T_Cielo_%s"), S.Tex, S.Tex))) M->SetTextureParameterValue(TEXT("Cielo"), T);
-			else UE_LOG(LogTemp, Warning, TEXT("[Gola] cielo: manca la foto %s"), S.Tex);
+			UTexture2D* T = LoadObject<UTexture2D>(nullptr, *FString::Printf(
+				TEXT("/Game/LaGola/Cieli/T_Cielo_%s.T_Cielo_%s"), S.Tex, S.Tex), nullptr, LOAD_NoWarn | LOAD_Quiet);
+			if (!T) { GcScegliSfondo(false, S.Tex); return; }
+			M->SetTextureParameterValue(TEXT("Cielo"), T);
 			GcUltimo = B;
 		}
 		const FVector Sd = GolaCieloSoleDir(F);
@@ -107,12 +130,16 @@ void GolaCieloStrato(UWorld* W, int32 F, bool bAperto)
 		for (TActorIterator<ADirectionalLight> It(W); It; ++It) { if (It->GetRootComponent() && It->GetRootComponent()->Mobility != EComponentMobility::Movable) It->GetRootComponent()->SetMobility(EComponentMobility::Movable);
 			It->SetActorRotation((-Sd).Rotation()); }
 	}
+	else { GcScegliSfondo(false, TEXT("materiale dinamico")); return; }
+	GcScegliSfondo(true, nullptr);
 	UE_LOG(LogTemp, Log, TEXT("[Gola] cielo dello strato %d: %s (tipo %.0f)"), B, S.Tex, S.Tipo);
 }
 
 // la cupola segue la camera: lontano dall'origine (Cripte grandi, interni a X = 200000) la camera finiva fuori dalla sfera e il cielo era nero
 void GolaCieloSegui(UWorld* W)
 {
-	AStaticMeshActor* A = GcCupola.Get(); if (!W || !A || A->IsHidden()) return;
+	extern void GolaFinestreVespro(UWorld* Mondo);
+	GolaFinestreVespro(W);
+	AStaticMeshActor* A = GcCupola.Get(); if (!W || !A || A->GetWorld() != W || A->IsHidden()) return;
 	if (APlayerController* PC = W->GetFirstPlayerController()) if (PC->PlayerCameraManager) A->SetActorLocation(PC->PlayerCameraManager->GetCameraLocation());
 }

@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Materials/MaterialInterface.h"
 #include "Materials/Material.h"
 #include "Engine/StaticMesh.h"
@@ -132,4 +133,87 @@ void GolaCittaMateriali(TArray<AActor*>& FloorActors, UObject* Outer)
 		  if (!M || M->GetName().Contains(TEXT("WorldGrid")) || (M->GetMaterial() && M->GetMaterial()->GetName().Contains(TEXT("WorldGrid")))) { MzN++;
 			UE_LOG(LogTemp, Warning, TEXT("[SCACCHI] %s slot %d (%s) in %s a %s"), C->GetStaticMesh() ? *C->GetStaticMesh()->GetName() : TEXT("?"), i, M ? *M->GetName() : TEXT("nessuno"), *A->GetName(), *C->GetComponentLocation().ToCompactString()); } } }
 	  UE_LOG(LogTemp, Log, TEXT("[Gola] pezzi con materiale a scacchi: %d"), MzN); }
+}
+
+// I fusti mantengono le collisioni originali. I dettagli condividono le istanze
+// e si appoggiano ai fusti dopo il passaggio del terreno di Soglia.
+void GolaPiazzaCenere(AActor* Supporto, UStaticMesh* Cubo, UStaticMesh* Cilindro,
+    const TArray<AActor*>& Lampioni, const TArray<AActor*>& Torri)
+{
+    if (!Supporto || !Cubo || !Cilindro) return;
+    USceneComponent* Radice = NewObject<USceneComponent>(Supporto);
+    Supporto->SetRootComponent(Radice);
+    Radice->RegisterComponent();
+    UMaterialInterface* Pietra = GcmPBR(Supporto, TEXT("medieval_blocks_05"), 195.f, FLinearColor(.70f,.67f,.60f));
+    UMaterialInterface* Trave = GcmPBR(Supporto, TEXT("medieval_wood"), 145.f, FLinearColor(.55f,.39f,.28f));
+    UMaterialInterface* Ferro = GcmPBR(Supporto, TEXT("ferro_battuto"), 95.f, FLinearColor(.32f,.28f,.24f));
+    auto Gruppo = [&](UStaticMesh* Forma, UMaterialInterface* Superficie)
+    {
+        auto* Pezzi = NewObject<UInstancedStaticMeshComponent>(Supporto);
+        Pezzi->SetupAttachment(Radice);
+        Pezzi->SetStaticMesh(Forma);
+        Pezzi->SetMaterial(0, Superficie);
+        Pezzi->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Pezzi->SetCanEverAffectNavigation(false);
+        Pezzi->SetCastShadow(false);
+        Pezzi->SetCullDistances(0, 15000);
+        Pezzi->RegisterComponent();
+        return Pezzi;
+    };
+    if (!Pietra || !Trave || !Ferro)
+    {
+        UE_LOG(LogTemp, Warning, TEXT("[PIAZZA] Materiali Cenere incompleti: pietra=%d legno=%d ferro=%d"),
+            Pietra != nullptr, Trave != nullptr, Ferro != nullptr);
+        return;
+    }
+    auto* Basamenti = Gruppo(Cilindro, Pietra);
+    auto* Merli = Gruppo(Cubo, Pietra);
+    auto* Ghiere = Gruppo(Cilindro, Ferro);
+    auto* Ferri = Gruppo(Cubo, Ferro);
+    auto Pezzo = [](UInstancedStaticMeshComponent* GruppoPezzi, FVector Centro, FVector Cm, float Angolo = 0.f)
+    {
+        GruppoPezzi->AddInstance(FTransform(FRotator(0, Angolo, 0), Centro, Cm / 100.), true);
+    };
+    for (AActor* Palo : Lampioni)
+    {
+        if (!IsValid(Palo)) continue;
+        UStaticMeshComponent* Fusto = Palo->FindComponentByClass<UStaticMeshComponent>();
+        if (!Fusto) continue;
+        Fusto->SetMaterial(0, Trave);
+        const FVector Piede = Palo->GetActorLocation() - FVector(0,0,150);
+        Pezzo(Basamenti, Piede + FVector(0,0,14), FVector(30,30,38));
+        Pezzo(Basamenti, Piede + FVector(0,0,36), FVector(25,25,8));
+        for (int32 Quota : {44, 58, 257, 283})
+            Pezzo(Ghiere, Piede + FVector(0,0,Quota), FVector(18,18,6));
+        // La luce esistente resta libera al centro della gabbia, a 320 cm.
+        Pezzo(Ghiere, Piede + FVector(0,0,296), FVector(32,32,8));
+        Pezzo(Ferri, Piede + FVector(0,0,300), FVector(41,41,4));
+        for (int32 LatoX : {-16,16}) for (int32 LatoY : {-16,16})
+            Pezzo(Ferri, Piede + FVector(LatoX,LatoY,322), FVector(3,3,42));
+        Pezzo(Ferri, Piede + FVector(0,0,345), FVector(48,48,5));
+        Pezzo(Ferri, Piede + FVector(0,0,351), FVector(34,34,8));
+        Pezzo(Ghiere, Piede + FVector(0,0,360), FVector(11,11,14));
+    }
+    for (AActor* Torre : Torri)
+    {
+        if (!IsValid(Torre)) continue;
+        UStaticMeshComponent* Corpo = Torre->FindComponentByClass<UStaticMeshComponent>();
+        if (!Corpo) continue;
+        Corpo->SetMaterial(0, Pietra);
+        const FVector BaseTorre = Torre->GetActorLocation() - FVector(0,0,300);
+        Pezzo(Basamenti, BaseTorre + FVector(0,0,5), FVector(262,262,110));
+        Pezzo(Basamenti, BaseTorre + FVector(0,0,565), FVector(253,253,22));
+        Pezzo(Basamenti, BaseTorre + FVector(0,0,589), FVector(268,268,26));
+        for (int32 Indice = 0; Indice < 12; ++Indice)
+        {
+            const float Gradi = Indice * 30.f;
+            const FVector Raggio = FRotator(0,Gradi,0).Vector();
+            Pezzo(Merli, BaseTorre + Raggio * 115 + FVector(0,0,629), FVector(34,42,55), Gradi);
+            if (Indice % 2 == 0)
+                Pezzo(Ferri, BaseTorre + Raggio * 120 + FVector(0,0,433), FVector(4,17,94), Gradi);
+        }
+    }
+    UE_LOG(LogTemp, Log, TEXT("[PIAZZA] Cenere lampioni=%d torri=%d dettagli=%d"),
+        Lampioni.Num(), Torri.Num(), Basamenti->GetInstanceCount() + Merli->GetInstanceCount()
+        + Ghiere->GetInstanceCount() + Ferri->GetInstanceCount());
 }

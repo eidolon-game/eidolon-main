@@ -8,6 +8,7 @@
 //   si rialza evoluto (barra 2); a metà della barra 2, se ne ha un'altra pronta, la fase 3. La volta dopo riparte dall'ultima forma vista.
 // - Niente caccia né sesto piano per Erebo e Nyx (blocco 91-100).
 #include "GolaGameMode.h"
+#include "GolaBakunawa.h"
 #include "GolaCharacter.h"
 #include "GolaFoe.h"
 #include "GolaGear.h"
@@ -158,7 +159,7 @@ void AGolaGameMode::BossTanaCristalli(int32 F) {
    e lui sparisce nel suo blocco GIA' EVOLUTO al livello più alto. A ogni ingresso nel dungeon è in un piano diverso dei suoi 10. */
 void AGolaGameMode::BossSconfittaTua(AGolaCharacter* P) {
 	AGolaFoe* Bf = ActiveBoss; if (!Bf || Bf->bDead || Bf->bMini || !Brains.IsValidIndex(Bf->BrainIdx)) return;
-	FBossBrain& Bv = Brains[Bf->BrainIdx]; if (Bv.bVagante || Bv.LairFloor > 96) { bRimescolaVaganti = true; return; }   // Erebo e Nyx non lasciano la loro tana
+	FBossBrain& Bv = Brains[Bf->BrainIdx]; if (GolaBakunawa::Fissa(Bv)) return; if (Bv.bVagante || Bv.LairFloor > 96) { bRimescolaVaganti = true; return; }   // Erebo e Nyx non lasciano la loro tana
 	const bool bIngaggiato = Bf->HP < Bf->MaxHP * 0.995f || Bf->Barra == 2 || (P && FVector::Dist2D(Bf->GetActorLocation(), P->GetActorLocation()) < 2500.f);
 	if (!bIngaggiato) return;
 	Bv.bVagante = true; Bv.bEvolved = true; Bv.bEvoMostri = true; Bv.bEvoMinerali = true; if (Bv.ElemMin < 0) Bv.ElemMin = BossElemMinerale(Bf->BrainIdx);

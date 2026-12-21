@@ -11,6 +11,8 @@
 #include "Components/InstancedStaticMeshComponent.h"
 
 UStaticMesh* GolaNuovoModello(const TCHAR*, const TCHAR*);
+void GolaFinestreRaccogli(AActor*, const FEsternoCenere&, const FVector&, float, float);
+void GolaFinestrePosa(AActor*);
 #include "Engine/World.h"
 #include "Engine/StaticMesh.h"
 #include "GameFramework/Actor.h"
@@ -124,6 +126,7 @@ bool GcvPosaCenere(AActor* Host, const FEsternoCenere& Ed, const FVector& Punto,
 	const float H = Limiti.GetSize().Z * Scala;
 	GcvBlocchi->AddInstance(FTransform(Strada, Centro + FVector(0, 0, H * .5f - Fondazione * Scala),
 		FVector(L, D, H) / 100.), true);
+	GolaFinestreRaccogli(Host, Ed, Centro, Yaw, Scala);
 	++GcvPosate;
 	return true;
 }
@@ -223,7 +226,10 @@ void GolaCaseVillageRiempi(UWorld* W, TArray<AActor*>& FA, int32 Quante)
 		if (W->OverlapAnyTestByObjectType(FVector(P.X, P.Y, Zc + 520.f), FQuat::Identity, Op, FCollisionShape::MakeBox(FVector(Rv + 80.f, Rv + 80.f, 250.f)), Qp)) { NoFis++; continue; }
 		if (GolaCaseVillagePosa(W, FA, P, Yaw, Seme, 1.f)) { GolaCasaOccupa(P, Yaw, Rv * 2.f, Rv * 2.f); Messe++; } }
 	if (GcvCase[0].Cenere && GcvHost.IsValid())
+	{
+		GolaFinestrePosa(GcvHost.Get());
 		UE_LOG(LogTemp, Log, TEXT("[BORGO] Cenere case=%d modelli=%d istanze=%d singole=%d collisioni=%d"),
 			GcvPosate, GcvIst.Num(), GcvPosate - GcvSingole, GcvSingole, GcvBlocchi ? GcvBlocchi->GetInstanceCount() : 0);
+	}
 	UE_LOG(LogTemp, Log, TEXT("[CASE] riempimento: %d case del villaggio in piu (scartate: strade %d, impronte %d, ostacoli %d)"), Messe, NoStr, NoImp, NoFis); (void)NoAltro;
 }

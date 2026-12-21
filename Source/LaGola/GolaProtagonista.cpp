@@ -9,6 +9,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/Texture2D.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "HAL/IConsoleManager.h"
@@ -230,13 +231,48 @@ void GolaPgPoseTick(AGolaCharacter* P, float Dt)
 	if (Fase == 1) { P->PlayerAnimCur.Empty(); P->PlayerAnimLock = 0.f; P->PlayerAnim(Nm[N], true, 3.f); Fase = 2; T = 0.55f + 0.1f * (N % 3); return; }
 	FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("Foto") / FString::Printf(TEXT("posa_%02d_%s.png"), N, Nm[N]), false, false); Fase = 0; N++; T = 1.f;
 }
-// (25 nov) la spada corta e quella fotogrammetrica Megascans (gola_spada_vera.py): prima era una sbarra grigia senza materiale
-#include "Components/StaticMeshComponent.h"
+// L'impugnatura della spada della recluta comprende l'origine, la punta è su +Z.
+// Conservare la trasformazione della mano e i materiali separati di lama e fornimento.
 void GolaSpadaVera(UStaticMeshComponent* W)
 {
-	if (!W || !W->GetStaticMesh()) return; const FString N = W->GetStaticMesh()->GetName(); if (N != TEXT("SM_Spada_Corta") && N != TEXT("SM_W_Spada_Corta") && N != TEXT("SM_Spada_Vera")) return;
-	UStaticMesh* S = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/LaGola/Weapons/SM_Spada_Vera.SM_Spada_Vera"), nullptr, LOAD_NoWarn | LOAD_Quiet); UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Megascans/3D_Assets/Sword/MI_Sword.MI_Sword"), nullptr, LOAD_NoWarn | LOAD_Quiet);
-	if (!S || !M) return; W->EmptyOverrideMaterials(); W->SetStaticMesh(S); for (int32 i = 0; i < W->GetNumMaterials(); i++) W->SetMaterial(i, M);
+	if (!W) return;
+	// La selezione è già stata verificata dal chiamante. Cenere resta utilizzabile
+	// anche se mancano entrambi i vecchi modelli. Un modello dedicato resta intatto.
+	if (const UStaticMesh* MzAttuale = W->GetStaticMesh())
+	{
+		const FString N = MzAttuale->GetName();
+		if (N != TEXT("SM_Spada_Corta") && N != TEXT("SM_W_Spada_Corta") && N != TEXT("SM_Spada_Vera")) return;
+	}
+
+	UStaticMesh* Recluta = LoadObject<UStaticMesh>(nullptr,
+		TEXT("/Game/Eidolon/Modelli/valdris_recruit_sword/SM_valdris_recruit_sword.SM_valdris_recruit_sword"),
+		nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (Recluta && Recluta->GetStaticMaterials().Num() == 4)
+	{
+		const FBox Limiti = Recluta->GetBoundingBox();
+		bool bCompleta = Limiti.IsValid && Limiti.IsInside(FVector::ZeroVector)
+			&& Limiti.GetSize().X < Limiti.GetSize().Z && Limiti.GetSize().Y < Limiti.GetSize().Z
+			&& Limiti.Min.Z < 0 && Limiti.Min.Z > -15
+			&& Limiti.Max.Z > 85 && Limiti.Max.Z < 95;
+		for (const FStaticMaterial& Parte : Recluta->GetStaticMaterials())
+			if (!Parte.MaterialInterface) bCompleta = false;
+		if (bCompleta)
+		{
+			W->EmptyOverrideMaterials();
+			W->SetStaticMesh(Recluta);
+			UE_LOG(LogTemp, Log, TEXT("[SPADA] Recluta con quattro materiali, altezza %.1f cm"), Limiti.GetSize().Z);
+			return;
+		}
+	}
+
+	// Le copie con il solo kit precedente mantengono lo stesso aspetto.
+	UStaticMesh* S = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/LaGola/Weapons/SM_Spada_Vera.SM_Spada_Vera"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!S) return;
+	UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Megascans/3D_Assets/Sword/MI_Sword.MI_Sword"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!M) return;
+	W->EmptyOverrideMaterials();
+	W->SetStaticMesh(S);
+	for (int32 i = 0; i < W->GetNumMaterials(); i++) W->SetMaterial(i, M);
 }
 // ogni mezzo secondo: se hai cambiato armatura, il protagonista si cambia
 void GolaPgControlla(AGolaCharacter* P, float Dt)

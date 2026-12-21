@@ -1,7 +1,9 @@
 #include "GolaFoe.h"
+#include "GolaBakunawa.h"
 #include "GolaProf.h"
 #include "GolaCharacter.h"
 #include "GolaGameMode.h"
+#include "GolaCustodia.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -194,7 +196,17 @@ AGolaFoe::AGolaFoe() {
 	AuraLight->SetRelativeLocation(FVector(0,0,20)); AuraLight->SetIntensity(0.f); AuraLight->SetAttenuationRadius(420.f); AuraLight->SetCastShadows(false); AuraLight->SetVisibility(false);
 }
 
-void AGolaFoe::BeginPlay() { Super::BeginPlay(); GetMesh()->SetCanEverAffectNavigation(false); GetMesh()->bEnableUpdateRateOptimizations = true; Build(); }   /* (14 nov) URO: i mostri lontani o piccoli a schermo animano meno spesso (250 per piano) */
+void AGolaFoe::BeginPlay() { Super::BeginPlay(); GetMesh()->SetCanEverAffectNavigation(false); GetMesh()->bEnableUpdateRateOptimizations = true; Build();
+	if (bBoss && Floor == 101 && Def.Name == TEXT("Abel")) {
+		UNavigationSystemV1* MzNav101 = UNavigationSystemV1::GetCurrent(GetWorld());
+		const ANavigationData* MzRete101 = MzNav101 ? MzNav101->GetDefaultNavDataInstance(FNavigationSystem::DontCreate) : nullptr;
+		const FVector MzBase101 = GetActorLocation() - FVector(0.,0.,GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+		FNavLocation MzPunto101;
+		const bool bMzNav101 = MzRete101 && MzNav101->ProjectPointToNavigation(MzBase101, MzPunto101, FVector(145.,145.,180.), MzRete101)
+			&& FVector::Dist2D(MzBase101, MzPunto101.Location) <= 135. && FMath::Abs(MzPunto101.Location.Z - MzBase101.Z) <= 70.;
+		UE_LOG(LogTemp, Display, TEXT("[ABEL_PASSO] attore=%s base=%s rete=%d appoggio=%d moto=diretto"), *GetName(), *MzBase101.ToString(), int32(MzRete101 != nullptr), int32(bMzNav101));
+	}
+}   /* (14 nov) URO: i mostri lontani o piccoli a schermo animano meno spesso (250 per piano) */
 
 static UStaticMesh* MeshFor(const FString& Name) {
 	static const TMap<FString, FString> M = {
@@ -224,6 +236,8 @@ static UStaticMesh* MeshFor(const FString& Name) {
 	return nullptr;
 }
 static FString CreatureFor(const FString& Name) {
+	if (Name == TEXT("Abel, la voce nel buio")) return TEXT("Camazotz_di_Xibalba");
+	if (Name == TEXT("Mangialune")) return TEXT("Bakunawa_Mangialune");
 	// IL VELLUTO e LA CASA DEL PECCATO: modelli propri (succubi, regine, le trenta cortigiane, il marito)
 	if (Name == TEXT("Succube")) return TEXT("Succube"); if (Name == TEXT("Succube Padrona")) return TEXT("Succube_Padrona"); if (Name == TEXT("Matrona del Velluto")) return TEXT("Matrona_Velluto");
 	if (Name == TEXT("Marito")) return TEXT("Marito"); if (Name.StartsWith(TEXT("Cortigiana "))) return TEXT("Cortigiana_") + Name.Mid(11);
@@ -231,7 +245,7 @@ static FString CreatureFor(const FString& Name) {
 		{ TEXT("Brezza"), TEXT("Regina_Vento") }, { TEXT("Aurora"), TEXT("Regina_Sacro") }, { TEXT("Notturna"), TEXT("Regina_Vuoto") }, { TEXT("Morrigan"), TEXT("Morrigan") } };
 	  if (Name.Contains(TEXT("Regina"))) for (int32 q = 0; q < 9; q++) if (Name.StartsWith(Q[q][0])) return Q[q][1]; }
 	static const TMap<FString, FString> M = {
-		{TEXT("Incappucciato della Setta"),TEXT("Cittadino_3")}, {TEXT("Il Campanaro"),TEXT("Cittadino_3")}, {TEXT("La Badessa Velata"),TEXT("Cittadino_3")}, {TEXT("Nyx"),TEXT("Yuki_Onna")}, {TEXT("Nyx, Madre della Notte"),TEXT("Yuki_Onna")}, {TEXT("Erebo"),TEXT("Il_Patto")}, {TEXT("Abel"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, Signore dello Xilabà"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, l'Ultimo Pugnale"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Servo di Abel"),TEXT("Cittadino_3")}, {TEXT("Rahu"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu, il Divoratore di Soli"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu dell'Eclissi"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Erebo, l'Oscurità"),TEXT("Il_Patto")}, {TEXT("Erebo senza Notte"),TEXT("Il_Patto")}, {TEXT("Popolano infuriato"),TEXT("Cittadino_1")}, {TEXT("Avventore ubriaco"),TEXT("Cittadino_6")}, {TEXT("Avventuriero di spada"),TEXT("Cittadino_2")}, {TEXT("Mago avventuriero"),TEXT("Cittadino_5")}, {TEXT("Arciere avventuriero"),TEXT("Cittadino_4")},   // segnaposto finché non ci sono i modelli
+		{TEXT("Incappucciato della Setta"),TEXT("Cittadino_3")}, {TEXT("Il Campanaro"),TEXT("Cittadino_3")}, {TEXT("La Badessa Velata"),TEXT("Cittadino_3")}, {TEXT("Nyx"),TEXT("Yuki_Onna")}, {TEXT("Nyx, Madre della Notte"),TEXT("Yuki_Onna")}, {TEXT("Erebo"),TEXT("Il_Patto")}, {TEXT("Mira"),TEXT("Cittadino_4")}, {TEXT("Abel"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, Signore dello Xilabà"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Abel, l'Ultimo Pugnale"),TEXT("Camazotz_di_Xibalba")}, {TEXT("Eva, serva di Abel"),TEXT("Cittadino_2")}, {TEXT("Isaia, servo di Abel"),TEXT("Cittadino_1")}, {TEXT("Servo di Abel"),TEXT("Cittadino_3")}, {TEXT("Rahu"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu, il Divoratore di Soli"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Rahu dell'Eclissi"),TEXT("Surtr_dalla_Fiamma_Nera")}, {TEXT("Erebo, l'Oscurità"),TEXT("Il_Patto")}, {TEXT("Erebo senza Notte"),TEXT("Il_Patto")}, {TEXT("Popolano infuriato"),TEXT("Cittadino_1")}, {TEXT("Avventore ubriaco"),TEXT("Cittadino_6")}, {TEXT("Avventuriero di spada"),TEXT("Cittadino_2")}, {TEXT("Mago avventuriero"),TEXT("Cittadino_5")}, {TEXT("Arciere avventuriero"),TEXT("Cittadino_4")},   // segnaposto finché non ci sono i modelli
 		{TEXT("Goblin"),TEXT("Goblin")}, {TEXT("Hobgoblin"),TEXT("Hobgoblin")}, {TEXT("Re dei Goblin"),TEXT("Re_dei_Goblin")}, {TEXT("Berretto Rosso"),TEXT("Berretto_Rosso")},
 		{TEXT("Ghoul"),TEXT("Ghoul")}, {TEXT("Ghoul Anziano"),TEXT("Ghoul_Anziano")}, {TEXT("Scheletro di sale"),TEXT("Scheletro_Sale")}, {TEXT("Capitano d'Ossa"),TEXT("Capitano_Ossa")},
 		{TEXT("Gashadokuro"),TEXT("Gashadokuro")}, {TEXT("Re delle Ossa Cave"),TEXT("Re_delle_Ossa_Cave")}, {TEXT("Esploratore Smarrito"),TEXT("Esploratore_Smarrito")}, {TEXT("Soldato di Aurenne"),TEXT("Soldato_Aurenne")},
@@ -259,6 +273,12 @@ static FString CreatureFor(const FString& Name) {
 	// fallback: "Nome del Mostro" -> "Nome_del_Mostro" (se l'asset non esiste resta la static mesh)
 	FString A = Name.Replace(TEXT(" "), TEXT("_")).Replace(TEXT("'"), TEXT("")).Replace(TEXT("-"), TEXT("_")); return A;
 }
+// Il nome del modello base serve anche per Abel, il cui Def.Name non e' Camazotz.
+static const TCHAR* GfBaseCamazotzBakunawa(const FString& Modello) {
+	if (Modello == TEXT("Camazotz_di_Xibalba") || Modello == TEXT("Camazotz")) return TEXT("Camazotz");
+	if (Modello == TEXT("Bakunawa_Mangialune") || Modello == TEXT("Bakunawa")) return TEXT("Bakunawa");
+	return nullptr;
+}
 // Una sola clip nel primo rig del Mimic. Il modello si abilita solo se il morso e lo scheletro coincidono.
 static bool GfMimicVivo(const AGolaFoe* F) {
 	return F->CreatureAsset == TEXT("Mimic") && F->CreatureRoot == TEXT("/Game/Eidolon/Vivi");
@@ -276,6 +296,7 @@ static USkeletalMesh* GfCaricaMimic() {
 	return MzRig;
 }
 void GolaCaricaDopo(const FString& Package, TFunction<void(UObject*)> Fine);   /* GolaSentinella.cpp */
+static bool GfClipEsiste(const AGolaFoe* F, const TCHAR* Act);
 void AGolaFoe::PlayAnim(const FString& Act, bool bLoop, float Lock, float StrikeIn) {
 	if (!bRigged || (Act == CurAnim && bLoop)) return;
 	if (AnimLock > 0.f && Lock <= 0.f && Act != TEXT("Death")) return;
@@ -293,6 +314,21 @@ void AGolaFoe::PlayAnim(const FString& Act, bool bLoop, float Lock, float Strike
 		return;
 	}
 	const TCHAR* MzClip = bMzMorso ? TEXT("Morso") : *Act;
+	// Alcuni rig di Nemici hanno solo i nomi originali. Cerca sempre sul corpo effettivamente caricato.
+	if (GfBaseCamazotzBakunawa(CreatureAsset) && !GfClipEsiste(this, *Act)) {
+		if (Act == TEXT("Command")) {
+			if (GfClipEsiste(this, TEXT("Roar"))) MzClip = TEXT("Roar");
+			else return;  // il serpente privo di urlo conserva la posa corrente
+		}
+		else if (Act == TEXT("Hurt")) MzClip = TEXT("Hit");
+		else if (Act == TEXT("Attack") || Act == TEXT("Attack2"))
+			MzClip = GfClipEsiste(this, TEXT("Attack1")) ? TEXT("Attack1") : (Act == TEXT("Attack") ? TEXT("Attack2") : TEXT("Attack"));
+	}
+	// Balzo delle bestie senza Jump: usa un attacco dello stesso rig al contatto di GfFirmaColpo.
+	if (!bMzMorso && Def.Fam == EGolaFam::Bestia && Act == TEXT("Jump") && !GfClipEsiste(this, TEXT("Jump"))) {
+		MzClip = GfClipEsiste(this, TEXT("Attack2")) ? TEXT("Attack2") : TEXT("Attack");
+		if (StrikeIn <= 0.f) StrikeIn = 0.55f;
+	}
 	const FString P = FString::Printf(TEXT("%s/%s/A_%s_%s.A_%s_%s"), *CreatureRoot, *CreatureAsset, *CreatureAsset, MzClip, *CreatureAsset, MzClip);
 
 	if (Act == TEXT("Idle")) for (const TCHAR* MzC : { TEXT("Walk"), TEXT("Run"), TEXT("Attack"), TEXT("Attack2"), TEXT("Attack3"), TEXT("Hurt"), TEXT("Death") }) {
@@ -303,15 +339,20 @@ void AGolaFoe::PlayAnim(const FString& Act, bool bLoop, float Lock, float Strike
 	UAnimSequence* S = Carica(P);
 	if (!S && Act == TEXT("Run")) S = Carica(P.Replace(TEXT("_Run"), TEXT("_Walk")));
 	if (!S) return;
-	if (S->GetSkeleton() && GetMesh()->GetSkeletalMeshAsset()->GetSkeleton() && S->GetSkeleton() != GetMesh()->GetSkeletalMeshAsset()->GetSkeleton()) return;   // scheletro diverso: niente animazione, niente crash
+	if (!S->GetSkeleton() || S->GetPlayLength() <= 0.f || S->GetSkeleton() != GetMesh()->GetSkeletalMeshAsset()->GetSkeleton()) return;   // scheletro diverso: niente animazione, niente crash
 #if WITH_EDITOR
-	if (bMzMorso || Act == TEXT("Idle") || Act == TEXT("Death")) S->WaitOnExistingCompression(true);   // nel gioco lanciato dall'editor le animazioni si comprimono in background: usarne una a metà compressione crashava (8 nov, partita automatica: PlayAnim -> 0xffffffffffffffff)
+	S->WaitOnExistingCompression(true);   // nel gioco lanciato dall'editor le animazioni si comprimono in background: usarne una a metà compressione crashava (8 nov, partita automatica: PlayAnim -> 0xffffffffffffffff)
 	if (!S->IsCompressedDataValid()) return;
 #endif
 	GetMesh()->PlayAnimation(S, bLoop && !bMzMorso); CurAnim = Act; AnimLock = Lock;
 	if (StrikeIn > 0.f) {   // il fendente dell'animazione cade quando finisce il preavviso: si schiva guardando il corpo, non solo il cerchio
-		const float Frac = bMzMorso ? 13.f / 30.f : Act == TEXT("Attack2") ? 0.45f : Act == TEXT("Attack3") ? 0.3f : 0.35f;
+		const float Frac = bMzMorso ? 13.f / 30.f : FCString::Strcmp(MzClip, TEXT("Attack2")) == 0 ? 0.45f : Act == TEXT("Attack3") ? 0.3f : 0.35f;
 		const float Rate = FMath::Clamp(S->GetPlayLength() * Frac / StrikeIn, 0.35f, 2.5f); GetMesh()->SetPlayRate(Rate); AnimLock = FMath::Max(Lock, StrikeIn + 0.25f); }
+	else if (Act == TEXT("Death")) {
+		// Poof nasconde il corpo anche se la clip non e' finita. Conserva la velocita' delle clip brevi.
+		const float MzTempoMorte = FMath::Max(0.1f, (bBoss ? 2.6f : 1.5f) - DeadT);
+		GetMesh()->SetPlayRate(FMath::Clamp(S->GetPlayLength() / MzTempoMorte, 1.f, 2.5f));
+	}
 	else GetMesh()->SetPlayRate(1.f);
 }
 /* (27 nov) ogni attacco la sua clip: i modelli hanno Attack, Attack1, Attack2, Attack3, Special, Roar, Hit, ma si usavano solo Attack e Attack2.
@@ -320,10 +361,12 @@ static bool GfClipEsiste(const AGolaFoe* F, const TCHAR* Act) {
 	static TMap<FString, bool> MzC; const FString K = F->CreatureRoot + TEXT("/") + F->CreatureAsset + TEXT("/") + Act;
 	if (const bool* B = MzC.Find(K)) return *B;
 	const bool bOk = FPackageName::DoesPackageExist(FString::Printf(TEXT("%s/%s/A_%s_%s"), *F->CreatureRoot, *F->CreatureAsset, *F->CreatureAsset, Act)); MzC.Add(K, bOk); return bOk; }
+extern bool GolaMiraTiro(AGolaFoe* Mira, int32 IndiceAttacco);
 static const TCHAR* GfClipAttacco(const AGolaFoe* F, int32 Atk, bool bHeavy) {
 	if (GfMimicVivo(F)) return TEXT("Attack");   /* chiusura della mandibola al fotogramma 14 su 1-31 */
 	const bool bGrande = F->Def.Attacks.IsValidIndex(Atk) && (F->Def.Attacks[Atk].Kind == EGolaAtk::Imparabile || F->Def.Attacks[Atk].Kind == EGolaAtk::Onda);
 	if (bGrande && GfClipEsiste(F, TEXT("Special"))) return TEXT("Special");
+	if (bGrande && GfBaseCamazotzBakunawa(F->CreatureAsset) && GfClipEsiste(F, TEXT("Attack2"))) return TEXT("Attack2");
 	static const TCHAR* MzN[4] = { TEXT("Attack"), TEXT("Attack1"), TEXT("Attack2"), TEXT("Attack3") };
 	const int32 MzS = bHeavy ? 2 : 0; for (int32 i = 0; i < 4; i++) { const TCHAR* C = MzN[(MzS + FMath::Max(0, Atk) + i) % 4]; if (GfClipEsiste(F, C)) return C; }
 	return bHeavy ? TEXT("Attack2") : TEXT("Attack"); }
@@ -333,7 +376,9 @@ void AGolaFoe::UpdateAnim(float Dt) {
 	AnimLock = FMath::Max(0.f, AnimLock - Dt);
 	if (bDead) { if (CurAnim != TEXT("Death")) PlayAnim(TEXT("Death"), false, 99.f); return; }
 	if (StaggerT > 0) { if (CurAnim != TEXT("Hurt") && CurAnim != TEXT("Hit")) PlayAnim(GolaFoeClipFerita(this), false, 0.4f); return; }
-	if (Windup > 0 && CurAtk >= 0 && !CurAnim.StartsWith(TEXT("Attack")) && CurAnim != TEXT("Special")) { const bool bHeavy = Def.Attacks.IsValidIndex(CurAtk) && Def.Attacks[CurAtk].Kind != EGolaAtk::Normale; PlayAnim(GfClipAttacco(this, CurAtk, bHeavy), false, 0.9f, Windup); if (bHeavy && (bBoss || bMini || Def.Scale > 1.5f)) GolaSfx(this, TEXT("Ruggito"), GetActorLocation(), bBoss ? 1.1f : 0.7f, bBoss ? 0.8f : 1.f); return; }
+	if (Windup > 0 && CurAtk >= 0 && !CurAnim.StartsWith(TEXT("Attack")) && CurAnim != TEXT("Special")) {
+		if (Def.Name == TEXT("Mira") && GolaMiraTiro(this, CurAtk)) return;
+		const bool bHeavy = Def.Attacks.IsValidIndex(CurAtk) && Def.Attacks[CurAtk].Kind != EGolaAtk::Normale; PlayAnim(GfClipAttacco(this, CurAtk, bHeavy), false, 0.9f, Windup); if (bHeavy && (bBoss || bMini || Def.Scale > 1.5f)) GolaSfx(this, TEXT("Ruggito"), GetActorLocation(), bBoss ? 1.1f : 0.7f, bBoss ? 0.8f : 1.f); return; }
 	const float Spd = GetVelocity().Size2D();
 	{ const float Corsa = FMath::Max(300.f, Def.Speed * 0.95f);   /* (13 nov) andature: la corsa parte quando va davvero di corsa (relativa alla sua velocità), e il passo segue la velocità */
 	  PlayAnim(Spd > Corsa ? TEXT("Run") : Spd > 15.f ? TEXT("Walk") : TEXT("Idle"), true);
@@ -365,7 +410,11 @@ void AGolaFoe::Build() {
 		USkeletalMesh* SKf = Def.Name == TEXT("Mimic") && CreatureAsset == TEXT("Mimic") ? GfCaricaMimic() : nullptr;
 		if (SKf) CreatureRoot = TEXT("/Game/Eidolon/Vivi");
 		else SKf = LoadSK(CreatureAsset);
-		if (!SKf && CreatureAsset != CreatureFor(Def.Name)) { CreatureAsset = CreatureFor(Def.Name); SKf = LoadSK(CreatureAsset); }   // forma evoluta senza asset: usa quella base
+		if (!SKf) {
+			const TCHAR* MzBase = GfBaseCamazotzBakunawa(CreatureAsset);
+			const FString MzRiserva = MzBase ? FString(MzBase) : CreatureFor(Def.Name);
+			if (CreatureAsset != MzRiserva) { CreatureAsset = MzRiserva; SKf = LoadSK(CreatureAsset); }
+		}
 		// RICOSTRUZIONE a metà partita (diventa élite mangiando, nuovo re della banda): se il modello è già quello non si tocca.
 		// Reimpostarlo e riavviare l'animazione dentro il Tick del mostro faceva crashare Unreal (partita automatica dell'8 nov: Eat -> Build -> PlayAnim, accesso a 0xffffffffffffffff)
 		const bool bGiaFatto = SKf && bRigged && GetMesh()->GetSkeletalMeshAsset() == SKf;
@@ -394,7 +443,11 @@ void AGolaFoe::Build() {
 			Body->SetVisibility(false); Head->SetVisibility(false); bRigged = true; CurAnim.Empty(); PlayAnim(TEXT("Idle"), true);
 		}
 	}
-	if (!bRigged && !bRattoVero) if (UStaticMesh* SM = MeshFor(BossName.IsEmpty() ? Def.Name : (bEvolved ? BossName : Def.Name))) { Body->SetStaticMesh(SM); Body->SetRelativeScale3D(FVector(0.6f)); /* FBX da Blender già in cm */ Body->SetRelativeLocation(FVector(0,0,-90)); Head->SetVisibility(false); }
+	if (!bRigged && !bRattoVero) {
+		const TCHAR* MzBase = GfBaseCamazotzBakunawa(CreatureAsset);
+		const FString MzNomeStatico = MzBase ? FString(MzBase) : (bEvolved && !BossName.IsEmpty() ? BossName : Def.Name);
+		if (UStaticMesh* SM = MeshFor(MzNomeStatico)) { Body->SetStaticMesh(SM); Body->SetRelativeScale3D(FVector(0.6f)); /* FBX da Blender già in cm */ Body->SetRelativeLocation(FVector(0,0,-90)); Head->SetVisibility(false); }
+	}
 	const bool bVelluto = CreatureAsset.StartsWith(TEXT("Succube")) || CreatureAsset.StartsWith(TEXT("Regina_")) || CreatureAsset.StartsWith(TEXT("Cortigiana_")) || CreatureAsset == TEXT("Morrigan") || CreatureAsset == TEXT("Marito") || CreatureAsset == TEXT("Matrona_Velluto");
 	if (bRigged && !GfMimicVivo(this)) if (AGolaGameMode* GMt = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) {
 		AGolaGameMode::TexturizeCreature(GetMesh(), GMt->BaseMat, Def.Tint, bVelluto); }   // trama vera su pelle, ossa, stracci (anche sui modelli provvisori: prendono la tinta del mostro)
@@ -476,7 +529,14 @@ void AGolaFoe::Hurt(float Dmg, AGolaCharacter* By) {
 	if (bPhantom) { bDead = true; Destroy(); return; } // hallucination vanishes
 	if (ExhaustT > 0.f) Dmg *= 1.5f;   // boss esausto: la finestra per punirlo
 	if (bInEvoluzione) return;   // durante la cutscene di evoluzione non si tocca
-	HP -= Dmg; VoiceT = FMath::Min(VoiceT, 1.5f); if (HP > 0) PlayAnim(GolaFoeClipFerita(this), false, 0.35f);
+	HP -= Dmg;
+	if (bBoss && Floor == 101 && Def.Name == TEXT("Abel"))
+	{
+		if (const AGolaGameMode* MzFin = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)))
+			if (MzFin->FinFase == 1 && MzFin->FinPasso != 2 && MzFin->FinAbel.Get() == this)
+				HP = FMath::Max(HP, MaxHP / 3.f);
+	}
+	VoiceT = FMath::Min(VoiceT, 1.5f); if (HP > 0) PlayAnim(GolaFoeClipFerita(this), false, 0.35f);
 	if (bBoss && BrainIdx >= 0) if (AGolaGameMode* GMb = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) {   // FASI DEI PADRONI: 2 barre
 		if (Barra == 1 && HP <= 0.f && GMb->BossFineBarra(this)) return;   /* fine della prima barra: con un evoluzione cutscene e fase 2, altrimenti muore (13 nov) */
 		if (Barra == 2 && !bMetaFatta && HP > 0.f && HP <= MaxHP * 0.5f) { bMetaFatta = true; GMb->BossMetaBarra(this); } }   // metà della seconda: la fase 3
@@ -535,6 +595,7 @@ void AGolaFoe::Land(AGolaCharacter* P) {
 	if (Def.Name.StartsWith(TEXT("Camazotz")) || BossName.StartsWith(TEXT("Camazotz"))) { if (P->HP < P->MaxHP * 0.15f && Dist <= A.Range + 60.f) { A.Damage = P->MaxHP * 3.f; A.Kind = EGolaAtk::Imparabile; if (auto* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GM->Msg(TEXT("Camazotz ti trova nel buio. Una sola falciata.")); } }
 	if (Def.Name == TEXT("Qalupalik") && A.Kind == EGolaAtk::Carica && Dist < 600.f) { P->LaunchCharacter((GetActorLocation() - P->GetActorLocation()).GetSafeNormal2D() * 900.f, true, false); if (auto* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GM->Msg(TEXT("Unghie verdi ti afferrano: la Qalupalik ti trascina verso il ghiaccio!")); }
 	if ((Def.Name.StartsWith(TEXT("Nuckelavee")) || BossName.StartsWith(TEXT("Nuckelavee"))) && A.Kind == EGolaAtk::Onda && Dist <= A.Range * 2.f) P->Vuoto = FMath::Min(100.f, P->Vuoto + 6.f);   // fiato di Grigiore
+	if (bBoss && Floor == 70 && A.Kind == EGolaAtk::Onda) GolaBakunawa::Onda(this, A.Range * 2.f);
 	if (A.Kind == EGolaAtk::Onda) { if (auto* GMv = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GMv->SpawnVFX(TEXT("Onda_Urto"), GetActorLocation() - FVector(0, 0, 80), FRotator::ZeroRotator, 0.4f, A.Range * 2.f / 100.f, 0.5f); if ((bBoss || bMini) && Def.Fam == EGolaFam::Demone) if (auto* GMm = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) GMm->SpawnVFX(TEXT("Meteora"), P->GetActorLocation() - FVector(0, 0, 80), FRotator::ZeroRotator, 0.6f, 1.4f, 0.6f, 30.f); if (Dist <= A.Range * 2.f) P->ReceiveHit(this, A, GetActorLocation()); return; }
 	if (A.Kind == EGolaAtk::Carica && (Def.Name.Contains(TEXT("Succub")) || Def.Name == TEXT("Matrona del Velluto"))) {   // le succubi ti saltano addosso, ogni volta in modo diverso
 		AGolaGameMode* GMs = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)); const FVector Dir = (P->GetActorLocation() - GetActorLocation()).GetSafeNormal2D(); const int32 V = FMath::RandRange(0, 3);
@@ -577,6 +638,18 @@ void GolaBossVelocita(class AGolaFoe* F);   /* GolaBossVita.cpp: il padrone è p
 
 void GolaBossFirmaTick(AGolaFoe* F, float Dt);   /* GolaBossFirme.cpp */
 void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
+	const bool bMzAbel101 = bBoss && Floor == 101 && Def.Name == TEXT("Abel");
+	/* Abel fronteggia il giocatore durante la dissolvenza. Un colpo interrompe subito l'ingresso. */
+	if (bMzAbel101 && !bDead && HP >= MaxHP && GetGameTimeSinceCreation() < 2.8f) {
+		Super::Tick(Dt);
+		if (const APawn* MzEroe101 = UGameplayStatics::GetPlayerPawn(this, 0))
+			SetActorRotation(FRotator(0., (MzEroe101->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0.));
+		StuckPos = GetActorLocation();
+		StuckT = 0.f;
+		UpdateAnim(Dt);
+		return;
+	}
+	if (!bDead && bBoss && Floor == 70 && GolaBakunawa::Attendi(this)) { Super::Tick(Dt); return; }
 	if (GfRattoMesh && Body && Body->GetStaticMesh() == GfRattoMesh && Body->IsVisible()) {   /* il ratto vero: animazione procedurale */
 		const float MzV = GetVelocity().Size2D(); const float MzT = GetWorld()->GetTimeSeconds() + (GetUniqueID() % 97) * 0.173f; float MzP = 0.f, MzR = 0.f, MzZ = 0.f, MzX = 0.f;
 		if (bDead) { MzR = 165.f; MzZ = 14.f; }
@@ -589,9 +662,15 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 	{ extern int32 GolaArenaFase(); if (bBoss && GolaArenaFase() == 2) return; }   /* (28 nov) durante la cinematica dell arena il padrone ruggisce ma non attacca (saltava addosso al protagonista coi comandi bloccati) */
 	if ((bBoss || bMini || Def.Scale > 1.5f) && GetMesh()) if (APlayerController* CPcf = UGameplayStatics::GetPlayerController(this, 0)) if (CPcf->PlayerCameraManager) {   /* (13 nov) la camera dentro un mostro gigante (le ossa di Gashadokuro riempivano lo schermo): il corpo sparisce finché la camera non ne esce */
 		static TSet<TWeakObjectPtr<AGolaFoe>> Nascosti; const FBoxSphereBounds Bc = GetMesh()->Bounds; const FVector Cc = CPcf->PlayerCameraManager->GetCameraLocation();
-		const bool bDentro = FBox(Bc.Origin - Bc.BoxExtent * 0.85f, Bc.Origin + Bc.BoxExtent * 0.85f).IsInside(Cc);
-		if (bDentro && GetMesh()->IsVisible()) { GetMesh()->SetVisibility(false, true); Nascosti.Add(this); }
-		else if (!bDentro && Nascosti.Contains(this)) { Nascosti.Remove(this); GetMesh()->SetVisibility(true, true); } }
+		/* Le ali di Camazotz ampliano i limiti anche dietro la camera. */
+		const bool bDentro = (!bMzAbel101 || FVector::Dist2D(Cc, GetActorLocation()) < GetCapsuleComponent()->GetScaledCapsuleRadius())
+			&& FBox(Bc.Origin - Bc.BoxExtent * 0.85f, Bc.Origin + Bc.BoxExtent * 0.85f).IsInside(Cc);
+		if (bDentro && GetMesh()->IsVisible()) { GetMesh()->SetVisibility(false, true); Nascosti.Add(this);
+			if (bMzAbel101) UE_LOG(LogTemp, Display, TEXT("[ABEL_CAMERA] attore=%s visibile=0 motivo=camera_interna"), *GetName());
+		}
+		else if (!bDentro && Nascosti.Contains(this)) { Nascosti.Remove(this); GetMesh()->SetVisibility(true, true);
+			if (bMzAbel101) UE_LOG(LogTemp, Display, TEXT("[ABEL_CAMERA] attore=%s visibile=1 motivo=camera_uscita"), *GetName());
+		} }
 	UpdateAnim(Dt);
 	if (bDead) { DeadT += Dt; if (!bPoofed && DeadT > (bBoss ? 2.6f : 1.5f)) Poof(); return; }
 	if (AuraLight && BossName.StartsWith(TEXT("Morrigan"))) {   // Morrigan ha tutti gli elementi: la sua aura scorre tra gli otto colori
@@ -630,9 +709,16 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 			if (DP < 260.f && GM) { bOfferta = true; OfferT = 0.f; GM->VellutoOffri(this); } }
 		else if (GM) { OfferT += Dt; if (DP > 900.f) GM->VellutoRifiuto(this); }
 		return; }
+	const bool bMzTreguaDorn = bGuard && GolaCustodiaTregua(Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)));
+	if (bMzTreguaDorn && bHostile)
+	{
+		bHostile = false;
+		Stagger(0.f);
+		PatrolT = 0.f;
+	}
 	if (bGuard && !bHostile) {   // guardia: pattuglia; se sei ricercato ti raggiunge e ti ferma
 		AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this)); const float DP = FVector::Dist(P->GetActorLocation(), GetActorLocation());
-		if (GM && GM->World.Wanted >= 2 && !GM->bInPrison) { if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToActor(P, 120.f); if (DP < 220.f) GM->GuardReached(this); }
+		if (GM && !bMzTreguaDorn && GM->World.Wanted >= 2 && !GM->bInPrison) { PatrolT = 0.f; if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToActor(P, 120.f); if (DP < 220.f) GM->GuardReached(this); }
 		else { PatrolT -= Dt; if (PatrolT <= 0) { PatrolT = FMath::FRandRange(6.f, 12.f); if (AAIController* AI = Cast<AAIController>(GetController())) AI->MoveToLocation(FVector(FMath::FRandRange(-2000.f, 2000.f), FMath::FRandRange(-1500.f, 1200.f), 0), 80.f); } }
 		return;
 	}
@@ -641,7 +727,7 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 		const FVector Pp = P->GetActorLocation(); for (int32 k = 0; k < 8; k++) { FVector Tk = Pp + FRotator(0, k * 45.f, 0).Vector() * 300.f; FRotator Rr = GetActorRotation();
 			FHitResult Gs; FCollisionQueryParams Qs; Qs.AddIgnoredActor(this); Qs.AddIgnoredActor(P); if (!GetWorld()->LineTraceSingleByChannel(Gs, Tk + FVector(0, 0, 200), Tk - FVector(0, 0, 600), ECC_WorldStatic, Qs)) continue;
 			Tk.Z = Gs.ImpactPoint.Z + GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 10.f; if (GetWorld()->FindTeleportSpot(this, Tk, Rr) && TeleportTo(Tk, Rr, false, true)) { GetCharacterMovement()->Velocity = FVector::ZeroVector; break; } } }
-	if ((bBoss || bMini) && Aware == EGolaAware::Allerta && Windup <= 0.f && ExhaustT <= 0.f && StaggerT <= 0.f) {   // ANTI-INCASTRO: se vuole avvicinarsi ma non si sposta da 1,5 s, salta in un punto libero verso di te
+	if (!bMzAbel101 && (bBoss || bMini) && Aware == EGolaAware::Allerta && Windup <= 0.f && ExhaustT <= 0.f && StaggerT <= 0.f) {   // ANTI-INCASTRO: se vuole avvicinarsi ma non si sposta da 1,5 s, salta in un punto libero verso di te
 		const float DPst = FVector::Dist2D(GetActorLocation(), P->GetActorLocation()); const float RngSt = Def.Attacks.Num() ? Def.Attacks[0].Range : 200.f;
 		if (DPst > RngSt * 0.85f && DPst < 2500.f && FVector::Dist2D(GetActorLocation(), StuckPos) < 25.f) {   /* solo da vicino: un padrone nato a 300 m "incastrato" saltava accanto a te (sesto piano "a 2 m") */ StuckT += Dt;
 			if (StuckT > 1.5f) { StuckT = 0.f; const FVector DirSt = (GetActorLocation() - P->GetActorLocation()).GetSafeNormal2D(); FVector ToSt = P->GetActorLocation() + DirSt * FMath::Max(120.f, RngSt * 0.6f); ToSt.Z = GetActorLocation().Z;
@@ -753,7 +839,15 @@ void AGolaFoe::Tick(float Dt) { GOLA_PROF("Mostri");
 			if (bRangedRole) { const FVector Away = (GetActorLocation() - P->GetActorLocation()).GetSafeNormal2D(); if (AAIController* AI = Cast<AAIController>(GetController())) { if (Dist < 600.f) AI->MoveToLocation(P->GetActorLocation() + Away * 850.f, 60.f); else if (AtkTimer <= 0 && Dist < 1300.f) { AI->StopMovement(); SetActorRotation(FRotator(0, (P->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0)); StartAttack(P); } } return; }   // arciere: tiene la distanza e tira mentre gli altri ti tengono occupato
 			Side = -P->GetActorForwardVector().GetSafeNormal2D() * Reach * 0.8f + FRotator(0, Ang, 0).Vector() * Reach * 0.25f;   // aggiratore: dietro di te, dove non guardi
 		}
-		if (AAIController* AI = Cast<AAIController>(GetController())) { if (Dist > Reach * 2.5f) AI->MoveToActor(Goal, Reach * 0.6f); else AI->MoveToLocation(Goal->GetActorLocation() + Side, 40.f); }
+		if (bMzAbel101) {
+			/* Il Fondo è fuori dalla città. Anche senza NavMesh, passa dal movimento con collisione.
+			   Se trova un ostacolo devia per mezzo secondo, poi riprende la direzione del bersaglio. */
+			const FVector MzVerso101 = (Goal->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
+			if (StuckT < 0.f) StuckT = FMath::Min(0.f, StuckT + Dt);
+			else if (FVector::Dist2D(GetActorLocation(), StuckPos) >= 20.) { StuckPos = GetActorLocation(); StuckT = 0.f; }
+			else if ((StuckT += Dt) >= .45f) StuckT = -.5f;
+			AddMovementInput(StuckT < 0.f ? MzVerso101.RotateAngleAxis(75., FVector::UpVector) : MzVerso101);
+		} else if (AAIController* AI = Cast<AAIController>(GetController())) { if (Dist > Reach * 2.5f) AI->MoveToActor(Goal, Reach * 0.6f); else AI->MoveToLocation(Goal->GetActorLocation() + Side, 40.f); }
 	} else {
 		SetActorRotation(FRotator(0, (Goal->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0));
 		// BRANCHI (Brendon, 8 nov): i piccoli (goblin) vanno in gruppo. SENZA capo attaccano scoordinati: esitano a caso, si pestano i piedi
@@ -820,9 +914,10 @@ void AGolaFoe::HurtBy(AGolaFoe* Other, float Dmg) {
 	if (Def.bPack && Other) for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) if (It->Def.Name == Def.Name && !It->bDead && FVector::Dist(It->GetActorLocation(), GetActorLocation()) < 1200.f) { It->LastAttacker = Other; It->Grudge = 10.f; }  // il branco risponde
 }
 void AGolaFoe::FellOutOfWorld(const UDamageType& DmgType) {
+	if (!bDead && bBoss && Floor == 70 && GolaBakunawa::Recupera(this)) return;
 	// un padrone che cade fuori dal mondo (comparso mentre il pavimento caricava ancora) spariva per sempre: niente padrone = tana che non si chiude.
 	// Collaudo dell'8 nov: "Nuckelavee: mai comparso" al primo caricamento del suo modello. Ora torna su una casella calpestabile.
-	if (!bDead && (bBoss || bMini || NemesisIdx >= 0)) if (AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GM->CurrentFloor > 0) {
+	if (!bDead && (bBoss || bMini || NemesisIdx >= 0 || bCarriesKey)) if (AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this))) if (GM->CurrentFloor > 0) {
 		const FVector L = GM->TileToWorld(GM->RandomWalkable(), 220.f); SetActorLocation(L, false, nullptr, ETeleportType::TeleportPhysics);
 		if (GetCharacterMovement()) GetCharacterMovement()->StopMovementImmediately();
 		UE_LOG(LogTemp, Warning, TEXT("[Gola] %s era caduto fuori dal mondo: rimesso nel piano a (%.0f, %.0f)"), *(BossName.IsEmpty() ? Def.Name : BossName), L.X, L.Y); return; }

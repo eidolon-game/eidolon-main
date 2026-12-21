@@ -14,7 +14,15 @@
 USTRUCT(BlueprintType)
 struct FGolaWeaponStats {
 	GENERATED_BODY()
-	UPROPERTY(BlueprintReadOnly) float Attacco = 10, Fuoco = 0, Gelo = 0, Tuono = 0, Sacro = 0, Vuoto = 0, Bestia = 0, Spirito = 0, NonMorto = 0;
+	UPROPERTY(BlueprintReadOnly) float Attacco = 10;
+	UPROPERTY(BlueprintReadOnly) float Fuoco = 0;
+	UPROPERTY(BlueprintReadOnly) float Gelo = 0;
+	UPROPERTY(BlueprintReadOnly) float Tuono = 0;
+	UPROPERTY(BlueprintReadOnly) float Sacro = 0;
+	UPROPERTY(BlueprintReadOnly) float Vuoto = 0;
+	UPROPERTY(BlueprintReadOnly) float Bestia = 0;
+	UPROPERTY(BlueprintReadOnly) float Spirito = 0;
+	UPROPERTY(BlueprintReadOnly) float NonMorto = 0;
 	float Get(const FString& K) const { return K == "Attacco" ? Attacco : K == "Fuoco" ? Fuoco : K == "Gelo" ? Gelo : K == "Tuono" ? Tuono : K == "Sacro" ? Sacro : K == "Vuoto" ? Vuoto : K == "Bestia" ? Bestia : K == "Spirito" ? Spirito : NonMorto; }
 	float& Ref(const FString& K) { return K == "Attacco" ? Attacco : K == "Fuoco" ? Fuoco : K == "Gelo" ? Gelo : K == "Tuono" ? Tuono : K == "Sacro" ? Sacro : K == "Vuoto" ? Vuoto : K == "Bestia" ? Bestia : K == "Spirito" ? Spirito : NonMorto; }
 };

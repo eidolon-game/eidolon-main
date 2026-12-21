@@ -78,9 +78,22 @@ static FVector GtNormale(float X, float Y)
 	return FVector(-Hx, -Hy, 2.f * E).GetSafeNormal();
 }
 
+// Il terreno e i bordi delle vie condividono la stessa proiezione e gli stessi pesi.
+// R = pietra, G = prato, B = variazione di luce diffusa. Nessun campionamento per frame.
+FLinearColor GolaSuoloCenerePesi(float X, float Y)
+{
+	const FVector2D MzP(X, Y);
+	const float MzR = FVector2D::Distance(MzP, GtCentro);
+	const float MzMacchia = FMath::Clamp(0.5f + 0.8f * GtFbm(MzP, 1700.f, 2), 0.f, 1.f);
+	const float MzCampo = FMath::SmoothStep(GtRMura - 2400.f, GtRMura + 2300.f, MzR + 1250.f * (MzMacchia - 0.5f));
+	const float MzBosco = MzCampo * (1.f - FMath::SmoothStep(GtRMura + 7000.f, GtRMura + 10800.f, MzR));
+	const float MzErba = FMath::Lerp(0.035f + 0.24f * MzMacchia, 0.65f + 0.35f * MzMacchia, MzBosco);
+	return FLinearColor(0.f, MzErba, 0.78f + 0.22f * MzMacchia, 1.f);
+}
+
 // una griglia di terreno: celle Passo, triangoli tenuti se Tieni(centro) ; i vertici dentro il buco della Gola vengono spinti sull'orlo
 // (20 nov) anello [RMin, RMax): i vertici fuori vengono spinti sui due cerchi, cosi le sezioni (citta, campagna, monti) si cuciono senza scalini ne fessure
-static void GtGriglia(UProceduralMeshComponent* PM, int32 Sez, float Passo, float Mezzo, float RMin, float RMax, UMaterialInterface* Mat)
+static void GtGriglia(UProceduralMeshComponent* PM, int32 Sez, float Passo, float Mezzo, float RMin, float RMax, UMaterialInterface* Mat, bool bCenere = false)
 {
 	const int32 N = FMath::CeilToInt(2.f * Mezzo / Passo) + 1;
 	TArray<FVector> V; TArray<int32> T; TArray<FVector> Nr; TArray<FVector2D> UV; TArray<FLinearColor> Col; TArray<FProcMeshTangent> Tg;
@@ -90,7 +103,8 @@ static void GtGriglia(UProceduralMeshComponent* PM, int32 Sez, float Passo, floa
 		float X = GtCentro.X - Mezzo + i * Passo, Y = GtCentro.Y - Mezzo + j * Passo;
 		const FVector2D D(X - GtCentro.X, Y - GtCentro.Y); const float R = D.Size();
 		const float Rmn = FMath::Max(RMin, GtRBuco); const float Rc = FMath::Clamp(R, Rmn, RMax); if (Rc != R) { const FVector2D Dn = R > 1.f ? D / R : FVector2D(1.f, 0.f); X = GtCentro.X + Dn.X * Rc; Y = GtCentro.Y + Dn.Y * Rc; }   // orli puliti (Gola, mura, monti), non a scalini
-		Id = V.Add(FVector(X, Y, GolaTerrenoAltezza(X, Y) - 2.f)); Nr.Add(GtNormale(X, Y)); UV.Add(FVector2D(X, Y) / 400.f); Col.Add(FLinearColor::White); Tg.Add(FProcMeshTangent(1.f, 0.f, 0.f));
+		Id = V.Add(FVector(X, Y, GolaTerrenoAltezza(X, Y) - 2.f)); Nr.Add(GtNormale(X, Y)); UV.Add(FVector2D(X, Y) / 400.f);
+		Col.Add(bCenere ? GolaSuoloCenerePesi(X, Y) : FLinearColor::White); Tg.Add(FProcMeshTangent(1.f, 0.f, 0.f));
 		return Id; };
 	for (int32 j = 0; j + 1 < N; j++) for (int32 i = 0; i + 1 < N; i++) {
 		const float Cx = GtCentro.X - Mezzo + (i + 0.5f) * Passo, Cy = GtCentro.Y - Mezzo + (j + 0.5f) * Passo;
@@ -128,29 +142,47 @@ void GolaTerrenoApplica(UWorld* W, TArray<AActor*>& FloorActors, UStaticMesh* Cu
 	AActor* TA = W->SpawnActor<AActor>(FVector::ZeroVector, FRotator::ZeroRotator); if (!TA) return;
 	UProceduralMeshComponent* PM = NewObject<UProceduralMeshComponent>(TA, TEXT("Terreno")); TA->SetRootComponent(PM); PM->bUseAsyncCooking = false; PM->SetCastShadow(true);   /* registrato DOPO le sezioni: prima il navmesh lo ignorava ("Empty bounds") */
 	PM->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics); PM->SetCollisionObjectType(ECC_WorldStatic); PM->SetCollisionResponseToAllChannels(ECR_Block);
+	UMaterialInterface* MzVieCenere = nullptr;
+	static IConsoleVariable* MzCvCenere = IConsoleManager::Get().RegisterConsoleVariable(
+		TEXT("gola.SuoloCenere"), 1, TEXT("Soglia: raccordo in terra, prato e pietra al prossimo ingresso"), ECVF_Default);
 	{ extern UMaterialInterface* GcmPBR(UObject* Outer, const TCHAR* Id, float Scala, FLinearColor Tinta); static IConsoleVariable* MzCvPc = IConsoleManager::Get().RegisterConsoleVariable(TEXT("gola.PratoCitta"), 1, TEXT("1 = suolo della città a prato calpestato (0 = terra battuta)"), ECVF_Default);
 	  if (MzCvPc->GetInt() != 0)
       {
-          if (UMaterialInterface* MzPc = GcmPBR(W, TEXT("aerial_grass_rock"), 340.f, FLinearColor(0.76f, 0.84f, 0.6f))) MatDentro = MzPc;
-          else if (UMaterialInterface* MzTerra = LoadObject<UMaterialInterface>(nullptr,
-              TEXT("/Game/LaGola/Strade/M_Terra.M_Terra"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+          UMaterialInterface* MzPc = GcmPBR(W, TEXT("aerial_grass_rock"), 340.f, FLinearColor(0.76f, 0.84f, 0.6f));
+          if (MzPc) MatDentro = MzPc;
+          else if (MzCvCenere && MzCvCenere->GetInt() != 0)
           {
-              // Il lotto locale contiene terra battuta e selciato anche senza il prato di Poly Haven.
-              MatDentro = MzTerra;
-              MatFuori = MzTerra;
-              UE_LOG(LogTemp, Display, TEXT("[TERRENO] Soglia e campagna usano la terra battuta locale"));
+              // La coppia è indivisibile: con un'importazione interrotta restano le vecchie UV.
+              UMaterialInterface* MzSuolo = LoadObject<UMaterialInterface>(nullptr,
+                  TEXT("/Game/LaGola/Strade/M_SuoloCenere.M_SuoloCenere"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+              if (MzSuolo) MzVieCenere = LoadObject<UMaterialInterface>(nullptr,
+                  TEXT("/Game/LaGola/Strade/M_VieCenere.M_VieCenere"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+              if (MzVieCenere)
+              {
+                  MatDentro = MatFuori = MzSuolo;
+                  UE_LOG(LogTemp, Display, TEXT("[TERRENO] Cenere superficie=%s vie=%s"), *GetNameSafe(MzSuolo), *GetNameSafe(MzVieCenere));
+              }
+          }
+          if (!MzVieCenere && !MzPc)
+          {
+              if (UMaterialInterface* MzTerra = LoadObject<UMaterialInterface>(nullptr,
+                  TEXT("/Game/LaGola/Strade/M_Terra.M_Terra"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+              {
+                  MatDentro = MatFuori = MzTerra;
+                  UE_LOG(LogTemp, Display, TEXT("[TERRENO] Soglia e campagna usano la terra battuta locale"));
+              }
           }
       } }   /* (21 nov) dentro le mura era tutta terra battuta marrone: ora prato calpestato, le strade (pezzi a parte) restano lastricate */
 	auto MzMacro = [](UMaterialInterface* M) { if (UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(M)) D->SetScalarParameterValue(TEXT("Macro"), 0.4f); };   /* (21 nov) seconda scala della texture solo sul terreno (sulle case faceva quadrettoni) */
 	MzMacro(MatDentro);
-	GtGriglia(PM, 0, 200.f, GtRMura + 400.f, 0.f, GtRMura, MatDentro);
+	GtGriglia(PM, 0, 200.f, GtRMura + 400.f, 0.f, GtRMura, MatDentro, MzVieCenere != nullptr);
 	{ extern UMaterialInterface* GcmPBR(UObject* Outer, const TCHAR* Id, float Scala, FLinearColor Tinta); if (UMaterialInterface* MzCamp = GcmPBR(W, TEXT("aerial_grass_rock"), 380.f, FLinearColor(0.72f, 0.9f, 0.58f))) MatFuori = MzCamp; }   /* (20 nov) campagna: prato fotografico con sassi (Poly Haven aerial_grass_rock); il sottobosco forest_floor al sole sembrava sabbia beige */
 	MzMacro(MatFuori);
-	GtGriglia(PM, 1, 400.f, GtROut, GtRMura, GtRMura + 7000.f, MatFuori ? MatFuori : MatDentro);   /* (21 nov) celle da 4 m (erano 7: facce piatte e ombre a spigolo, "piramidi") */
+	GtGriglia(PM, 1, 400.f, GtROut, GtRMura, GtRMura + 7000.f, MatFuori ? MatFuori : MatDentro, MzVieCenere != nullptr);   /* (21 nov) celle da 4 m (erano 7: facce piatte e ombre a spigolo, "piramidi") */
 	{ extern UMaterialInterface* GcmPBR(UObject* Outer, const TCHAR* Id, float Scala, FLinearColor Tinta); UMaterialInterface* MzRoccia = GcmPBR(W, TEXT("rock_wall_10"), 1400.f, FLinearColor(0.62f, 0.6f, 0.56f));
 	  { extern UMaterialInterface* GcmPendio(UObject* Outer, const TCHAR* IdA, float ScA, FLinearColor TintA, const TCHAR* IdB, float ScB, FLinearColor TintB, float Soglia);
 	    if (UMaterialInterface* MzPend = GcmPendio(W, TEXT("aerial_grass_rock"), 420.f, FLinearColor(0.64f, 0.82f, 0.52f), TEXT("rock_wall_10"), 1400.f, FLinearColor(0.62f, 0.6f, 0.56f), 0.66f)) MzRoccia = MzPend; }   /* (21 nov) monti: prato sui pendii dolci, roccia sulle pareti (erano tutti roccia beige) */   /* (14 nov) la corona di montagne: roccia a grande scala, non terra chiara */
-	  GtGriglia(PM, 2, 450.f, GtROut, GtRMura + 7000.f, 1e9f, MzRoccia ? MzRoccia : MatFuori); }
+	  GtGriglia(PM, 2, 450.f, GtROut, GtRMura + 7000.f, 1e9f, MzRoccia ? MzRoccia : MatFuori, MzVieCenere && !MzRoccia); }
 	PM->RegisterComponent(); FNavigationSystem::UpdateComponentData(*PM);
 	for (AActor* A : Suolo) { A->SetActorHiddenInGame(true); A->SetActorEnableCollision(false); }
 	// 3) tutto ciò che stava appoggiato a terra segue il terreno
@@ -207,7 +239,8 @@ void GolaTerrenoApplica(UWorld* W, TArray<AActor*>& FloorActors, UStaticMesh* Cu
 	{ extern void GolaCordeCostruisci(UWorld*, TArray<AActor*>&); GolaCordeCostruisci(W, FloorActors); }
 	{ extern void GolaCaseVillageRiempi(UWorld*, TArray<AActor*>&, int32); GolaCaseVillageRiempi(W, FloorActors, 150); }   /* (22 nov) case vere nei quartieri rimasti a prato (GolaCaseVillage.cpp) */
 	{ extern void GolaBaraccheCostruisci(UWorld*, TArray<AActor*>&); GolaBaraccheCostruisci(W, FloorActors); }
-	{ extern void GolaStradeCostruisci(UWorld*, TArray<AActor*>&); GolaStradeCostruisci(W, FloorActors); }
+	{ extern void GolaStradeCostruisci(UWorld*, TArray<AActor*>&, UMaterialInterface*); GolaStradeCostruisci(W, FloorActors, MzVieCenere); }
+	{ extern void GolaCarriCenere(const TArray<AActor*>&, UProceduralMeshComponent*); GolaCarriCenere(FloorActors, PM); }
 	{ extern void GolaAbissoCostruisci(UWorld*, TArray<AActor*>&); GolaAbissoCostruisci(W, FloorActors); }   /* (22 nov) luci, ponteggi e scala nell abisso (GolaMolo.cpp) */   /* (22 nov) strade a nastro (GolaStrade.cpp) */   /* (22 nov) i Bassifondi sull orlo (GolaBaracche.cpp) */   /* (22 nov) la balza delle corde (GolaMolo.cpp) */   /* (22 nov) il molo dei Discensori (GolaMolo.cpp) */   /* (22 nov) lo stagno del Sale: acqua, riva, pontile (GolaStagno.cpp) */
 	{ /* (21 nov) IL BOSCO. Brendon: "rendi il paesaggio realistico, con sassi, foreste: pensa a un open world". Oltre le mura c'era una piana bruna e vuota.
 	     Abeti fotogrammetrici Poly Haven con Nanite (gola_natura_import.py): macchie fitte dove il rumore e alto, alberi radi altrove, mai sui pendii troppo ripidi;

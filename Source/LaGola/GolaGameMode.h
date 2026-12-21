@@ -175,7 +175,7 @@ public:
 	void EnterInterior(const FString& Kind, const FString& Label, AActor* Door); void ExitInterior();
 	float SunT = 0.f, BarkT = 12.f;
 	int32 BountyNeed = 0, BountyHave = 0, BountyFloor = 1, BountyPay = 0, BountyPts = 0; FString BountyText;   // taglia della bacheca
-	int32 LorePageCount() const; FString LorePage(int32 I) const; static constexpr bool bLoreOn = false;   // diario/lore spento per ora (5 nov: prima il gameplay)
+	int32 LorePageCount() const; FString LorePage(int32 I) const; static constexpr bool bLoreOn = true;
 	// --- GILDA: bacheca con missioni per rango, esami di promozione; NEGOZIO dell'erborista ---
 	float FadeNeroT = 0.f, FadeNeroDur = 1.f; FString FadeNeroTesto; void FadeNero(float Secs, const FString& Testo) { FadeNeroT = FadeNeroDur = FMath::Max(0.5f, Secs); FadeNeroTesto = Testo; }   // dissolvenza in nero disegnata dal HUD
 	int32 CannaLv() const;   // 0 senza canna (allo stagno non si pesca), 1 salice, 2 frassino, 3 osso di drago
@@ -303,6 +303,12 @@ public:
 	int32 FinFase = 0, FinPasso = 0, FinUccisi = 0, FinServiTot = 0, FinUltimoAvviso = -1, FinSquarci = 0; float FinT = 0.f, FinOndaT = 0.f, FinCadeT = 0.f; bool bFinMira = false; FVector FinIsaiaPos = FVector::ZeroVector;
 	TWeakObjectPtr<class AGolaFoe> FinAbel; TWeakObjectPtr<AActor> FinMiraA; TArray<TWeakObjectPtr<class AGolaFoe>> FinServi; TArray<TWeakObjectPtr<AActor>> FinGigante; TArray<FVector> FinGiganteOff;
 	int32 QteKind = -1, QteOk = 0, QteN = 7; float QteT = 0.f, QteMax = 1.f; bool QteAttivo() const { return QteKind >= 0; } static const TCHAR* QteTesto(int32 K) { return K == 0 ? TEXT("ATTACCA!  (clic sinistro)") : K == 1 ? TEXT("SCHIVA!  (spazio)") : TEXT("AFFERRA!  (E)"); }
+	FVector AppoggioScelto = FVector::ZeroVector;
+    bool bArrivoVerificato = false;
+	int32 TracciaDa = 0; // positivo per uscita giocata, negativo per discesa da avamposto
+	TWeakObjectPtr<class AGolaFoe> FinDuelloMira;
+	bool ZeroInvito(const FString& K); void ZeroScegli(int32 Idx);
+	void FinaleScegli(int32 Idx); void FinaleRiprendi(); void FinaleGigante(); void FinaleChiudi();
 	void EnterFinale(); void FinaleTick(float Dt, class AGolaCharacter* P); void QtePremi(int32 K, class AGolaCharacter* P); void FinaleDentro(class AGolaCharacter* P); bool FinaleInteract(const FString& K, class AGolaCharacter* P); void FinaleFine(class AGolaCharacter* P); class AGolaFoe* FinaleAbel(const FVector& At, bool bUltimo);
 	TArray<FGolaRissa> Risse; void RissaSpawn(int32 Ai, class AGolaCharacter* P); void RissaTick(float Dt, class AGolaCharacter* P);
 	TArray<uint8> ZoneMap; TArray<FIntRect> ZoneRects; int32 ZonaAttuale = 0; FString NomeZona(int32 Z) const;   // aree numerate stile Monster Hunter

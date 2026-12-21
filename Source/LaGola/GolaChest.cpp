@@ -1,4 +1,5 @@
 #include "GolaChest.h"
+#include "GolaTraccia.h"
 #include "GolaCharacter.h"
 #include "GolaFoe.h"
 #include "GolaGameMode.h"
@@ -96,7 +97,7 @@ void AGolaChest::Open(AGolaCharacter* P, int32 Mode) {
 	AGolaGameMode* GM = Cast<AGolaGameMode>(UGameplayStatics::GetGameMode(this));
 	if (GM && Content != EChestContent::Mimic) GM->DropCoins(GetActorLocation() + FVector(0, 0, 60), FMath::RandRange(3, 8) + Floor * 2 + (bBig ? 10 : 0));   // ogni cassa ha anche qualche moneta
 	switch (Content) {
-		case EChestContent::Key: P->bHasFloorKey = true; GM->Msg(TEXT("Hai trovato la CHIAVE DEL PIANO. Le scale ora si aprono.")); break;
+		case EChestContent::Key: if (!P->bHasFloorKey) { P->bHasFloorKey = true; GolaTraccia(FString::Printf(TEXT("chiave %d"), GM->CurrentFloor)); } GM->Msg(TEXT("Hai trovato la CHIAVE DEL PIANO. Le scale ora si aprono.")); break;
 		case EChestContent::Materials: { const int32 n = FMath::RandRange(1, 3); GM->Materials.FindOrAdd(TEXT("Sale nero")) += n; GM->Msg(FString::Printf(TEXT("+%d materiali"), n)); break; }
 		case EChestContent::Item:
 			if (Mode == 1 && FMath::FRand() < 0.35f) { GM->Msg(TEXT("Colpendola hai rotto quello che c'era dentro.")); break; }

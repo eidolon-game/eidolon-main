@@ -2,9 +2,13 @@
 // Piano 69: reception all'ingresso, salottini con divanetti, tende di velluto, pali da lap dance su pedane, candele, luce rossa.
 // A Soglia (Casa del Peccato): all'inizio ci lavorano le cortigiane, poi arrivano anche le succubi vinte; si entra gratis, ma la discesa successiva la fai con la vita massima ridotta di un quarto.
 // Torna normale completando un piano o una missione della Gilda che era ancora a zero quando sei passato dal Velluto.
+#include "GolaTraccia.h"
 #include "GolaGameMode.h"
 #include "GolaCharacter.h"
 #include "GolaFoe.h"
+#include "GolaPatto.h"
+#include "GolaGear.h"
+#include "GolaNinna.h"
 #include "AIController.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
@@ -165,8 +169,37 @@ void AGolaGameMode::VellutoArresa(AGolaFoe* F) {
 	bVellutoVinto = true; bVellutoGuerra = false; int32 Altre = 0;
 	int32 Restano = 0;
 	for (TActorIterator<AGolaFoe> It(GetWorld()); It; ++It) if ((It->bSeduce || It->Def.Name.Contains(TEXT("Succub")) || It->Def.Name == TEXT("Matrona del Velluto")) && !It->bArresa && !It->bDead) { It->bArresa = true; It->bHostile = false; It->bSeduce = false; if (FMath::FRand() < 0.55f) Altre++; else Restano++; }
-	N += Altre; ActiveBoss = nullptr; BossBarName.Empty(); Flags.Add(TEXT("velluto_vinto"));
-	if (AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) P->bHasFloorKey = true;
+	N += Altre; ActiveBoss = nullptr; BossBarName.Empty();
+	const bool bMzPrimaResa = !Flags.Contains(TEXT("velluto_vinto"));
+	Flags.Add(TEXT("velluto_vinto"));
+	if (AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) {
+		if (!P->bHasFloorKey) GolaTraccia(FString::Printf(TEXT("chiave %d"), CurrentFloor));
+		P->bHasFloorKey = true;
+		if (bMzPrimaResa && CurrentFloor == 69 && P->HP > 0.f)
+		{
+			if (World.Onore >= 0.f)
+			{
+				Flags.Add(TEXT("morrigan_risparmiata"));
+				GolaPatto::Morrigan(this);
+				GolaIndizioDialogo(this, TEXT("morrigan_risparmiata"), P);
+				UE_LOG(LogTemp, Display, TEXT("[REGINE] resa=verso"));
+			}
+			else
+			{
+				const FGolaAccessorio* MzSole = FGolaGear::Accessorio(TEXT("Pietra del Sole"));
+				const FGolaAccessorio* MzLuna = FGolaGear::Accessorio(TEXT("Pietra della Luna"));
+				if (MzSole && MzLuna && !Flags.Contains(TEXT("velluto_corone")))
+				{
+					P->Borsa.Add(*MzSole);
+					P->Borsa.Add(*MzLuna);
+					Flags.Add(TEXT("velluto_corone"));
+					Msg(TEXT("Prendi dalle corone la Pietra del Sole e la Pietra della Luna. Morrigan tace."));
+					UE_LOG(LogTemp, Display, TEXT("[REGINE] resa=corone gemme=2"));
+				}
+			}
+			SaveGame(TEXT("resa delle regine"));
+		}
+	}
 	Shout(F, TEXT("«Le porte sono aperte, Discensore. Ma passa quando vuoi a trovarci... noi regine non dimentichiamo chi ci ha battute.» *occhiolino*"));
 	Msg(FString::Printf(TEXT("HAI VINTO IL VELLUTO. Le regine e la loro Regina dai capelli neri si inginocchiano, e con loro tutte le succubi: nessuna muore, sono immortali. Si vede che gli piaci. %d si trasferiscono alla Casa del Peccato (ora sono %d), %d restano quaggiù e ti salutano con un occhiolino. Le porte si aprono."), Altre, N, Restano));
 }

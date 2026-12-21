@@ -23,8 +23,13 @@ struct FGolaCavalcatura {
 	GENERATED_BODY()
 	UPROPERTY() FString Nome;
 	UPROPERTY() int32 Razza = 0;
-	UPROPERTY() float Velocita = 50, Resistenza = 50, Coraggio = 50, Carico = 50;   // 0..100
-	UPROPERTY() float Legame = 10, Fame = 0, Salute = 100;                        // 0..100 (Fame 100 = affamato)
+	UPROPERTY() float Velocita = 50;
+	UPROPERTY() float Resistenza = 50;
+	UPROPERTY() float Coraggio = 50;
+	UPROPERTY() float Carico = 50;   // 0..100
+	UPROPERTY() float Legame = 10;
+	UPROPERTY() float Fame = 0;
+	UPROPERTY() float Salute = 100;                        // 0..100 (Fame 100 = affamato)
 	UPROPERTY() int32 Eta = 0;                                                     // giorni
 	UPROPERTY() uint32 Tratti = 0;
 	UPROPERTY() int32 Ferri = 0;                                                   // 0..3 (maniscalco)

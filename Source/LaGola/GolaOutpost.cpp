@@ -2,7 +2,10 @@
 // Ognuno ha la sua scusa per esistere laggiù, un fuoco (riposa e salva), un mercante con oggetti di valore più alto a ogni avamposto,
 // un fabbro che ripara, la cucina, un baule, la bacheca, avventurieri con cui parlare, e due uscite: scendi al piano dopo o torna a Soglia.
 // Si raggiungono dalla porta d'uscita del piano del padrone, e dall'Argano (scegliendo il piano 21, 41, 61, 81) una volta scoperti.
+#include "GolaTraccia.h"
+#include "GolaDubbio.h"
 #include "GolaGameMode.h"
+#include "GolaBakunawa.h"
 #include "GolaCharacter.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/PointLight.h"
@@ -38,6 +41,7 @@ namespace {
 
 int32 AGolaGameMode::AvampostoDi(int32 PianoDopo) { return PianoDopo == 21 ? 1 : PianoDopo == 41 ? 2 : PianoDopo == 61 ? 3 : PianoDopo == 81 ? 4 : 0; }
 
+extern void GolaNerysCampo(AGolaGameMode* GM);
 void AGolaGameMode::EnterAvamposto(int32 N) {
 	AGolaCharacter* P = Cast<AGolaCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)); if (!P || N < 1 || N > 4) return;
 	if (InInterior()) ExitInterior();
@@ -106,7 +110,16 @@ void AGolaGameMode::EnterAvamposto(int32 N) {
 		Add(Prop(CubeMesh, Lc + FVector(0, -260, 10), FVector(0.9f, 2.6f, 0.15f), FLinearColor(0.35f, 0.24f, 0.14f)));      // pontile
 		Luce(Lc + FVector(0, 0, 320), 3500, FLinearColor(0.5f, 0.75f, 1.f), 1400);
 		Punto(Lc - GOA + FVector(0, -380, 40), TEXT("luogo:pesca_av"), TEXT("Laghetto dell'avamposto — pesca (pesci rari)"), FVector(0.4f, 0.4f, 0.8f), FLinearColor(0.4f, 0.3f, 0.2f)); } }
-	P->SetActorLocation(Arrivo); ShowArea(A.Nome, A.Sotto); Msg(A.Ciao); GolaSfx2D(this, TEXT("Porta"), 0.8f, 0.7f);
+	if (P->SetActorLocation(Arrivo))
+	{
+		if (TracciaDa == CurrentFloor) GolaTraccia(FString::Printf(TEXT("uscita_giocata %d"), CurrentFloor));
+		GolaTraccia(FString::Printf(TEXT("avamposto %d"), CurrentFloor));
+		if (N == 4) GolaNerysCampo(this);
+		if (N == 4) GolaBakunawa::Campo(this);
+	}
+	TracciaDa = 0;
+	ShowArea(A.Nome, A.Sotto); Msg(A.Ciao); GolaSfx2D(this, TEXT("Porta"), 0.8f, 0.7f);
+	GolaDubbioPiano(this);
 	SaveGame(TEXT("avamposto"));
 }
 

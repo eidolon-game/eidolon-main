@@ -5,9 +5,13 @@
 //  3) Cimitero: lapide senza nome -> COVO. Scontro, la Badessa Velata. Provi a fermarli ma non ci riesci: la Badessa fugge.
 //     3 indizi nuovi (sempre più vicini a casa tua). Dove faranno il rito non lo sai.
 //  4) Piano 75: lo scopri solo quando ci arrivi. CUTSCENE: il sacrificio di massa (raccontato per allusioni) e l'evocazione di NYX, Madre della Notte. Scontro.
+#include "GolaTraccia.h"
 #include "GolaGameMode.h"
 #include "GolaCharacter.h"
 #include "GolaFoe.h"
+#include "GolaNinna.h"
+#include "GameFramework/PlayerController.h"
+#include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "EngineUtils.h"
 #include "Engine/PointLight.h"
@@ -175,9 +179,83 @@ AGolaFoe* AGolaGameMode::SpawnNyxAt(const FVector& At, int32 Piano) {
 // ---------------------------------------------------------------- EREBO E NYX, PIANO 100
 // Lui l'Oscurità, lei la Notte: amanti, nessun legame di sangue. Il buio della Gola è il loro. Si combattono insieme;
 // quando uno dei due cade, l'altro impazzisce di dolore (più forte, più veloce). Morti entrambi, la luce torna nella Gola. Dopo di loro resta solo il fratello.
+extern bool GolaArenaAttiva();
+extern bool GolaStanzaBossDentro(const FVector& L);
+extern bool GolaConfermaCanto(AGolaGameMode* GM, AGolaCharacter* P, bool bRestaNyx);
+
+namespace {
+	// Stato transitorio sul superstite. Il corpo dell'altra divinità può già essere sparito.
+	const FName GcLuttoVisto(TEXT("Gola.Canto.Lutto"));
+	const FName GcPremutoO(TEXT("Gola.Canto.Tastiera"));
+	const FName GcPremutoPad(TEXT("Gola.Canto.Pad"));
+	const TCHAR* const GcCantaNyx = TEXT("Canta con Nyx e resta con lei  ·  Tieni [O] o [B/Cerchio] per 1 s");
+	const TCHAR* const GcCantaErebo = TEXT("Canta per Erebo e resta con lui  ·  Tieni [O] o [B/Cerchio] per 1 s");
+
+	bool GcPuoCantare(EGolaSesso MzSesso, bool bRestaNyx)
+	{
+		return MzSesso == EGolaSesso::Neutro ||
+			(bRestaNyx ? MzSesso == EGolaSesso::Maschile : MzSesso == EGolaSesso::Femminile);
+	}
+
+	void GcNascondiCanto(AGolaCharacter* P)
+	{
+		if (P && (P->LastMsg == GcCantaNyx || P->LastMsg == GcCantaErebo))
+		{
+			P->LastMsg.Empty();
+			P->LastMsgT = 0.f;
+		}
+	}
+
+	bool GcCantoTick(AGolaGameMode* GM, AGolaCharacter* P, AGolaFoe* MzVivo, bool bRestaNyx)
+	{
+		APlayerController* MzPC = P ? Cast<APlayerController>(P->GetController()) : nullptr;
+		const TCHAR* MzInvito = bRestaNyx ? GcCantaNyx : GcCantaErebo;
+		const bool bMzVisibile = P && P->LastMsg == MzInvito && P->LastMsgT > 0.f;
+		if (!P || !MzPC || P->HP <= 0.f || P->DeathFx > 0.f || P->bAttacking || P->UIState != 3 || P->bCreatorOpen ||
+			GM->bPaused || GM->MenuKind != 0 || GM->InDialogue() || P->bSkillsOpen || GM->QteAttivo() ||
+			GolaArenaAttiva() || !MzVivo->Tags.Contains(GcLuttoVisto) || MzVivo->HP <= 0.f || MzVivo->bInEvoluzione ||
+			!GolaStanzaBossDentro(P->GetActorLocation()) || !GcPuoCantare(P->Look.Sesso, bRestaNyx) ||
+			!GolaSetteVersi(GM) || (!bMzVisibile && P->LastMsgT > 0.f && !P->LastMsg.IsEmpty()))
+		{
+			MzVivo->Tags.Remove(GcPremutoO);
+			MzVivo->Tags.Remove(GcPremutoPad);
+			GcNascondiCanto(P);
+			return false;
+		}
+
+		// Mostra il comando senza reinserirlo nel diario a ogni fotogramma.
+		if (!bMzVisibile) P->LastMsg = MzInvito;
+		P->LastMsgT = 1.1f;
+		auto MzConferma = [&](const FKey& MzTasto, FName MzSegno) {
+			if (!bMzVisibile || MzPC->IsInputKeyDown(EKeys::Gamepad_LeftShoulder) ||
+				!MzPC->IsInputKeyDown(MzTasto))
+			{
+				MzVivo->Tags.Remove(MzSegno);
+				return false;
+			}
+			if (MzPC->WasInputKeyJustPressed(MzTasto)) MzVivo->Tags.AddUnique(MzSegno);
+			return MzVivo->Tags.Contains(MzSegno) && MzPC->GetInputKeyTimeDown(MzTasto) >= 1.f;
+		};
+		if (!MzConferma(EKeys::O, GcPremutoO) && !MzConferma(EKeys::Gamepad_FaceButton_Right, GcPremutoPad))
+			return false;
+
+		// Consumare la pressione prima del congedo. Anche un rifiuto richiede un nuovo gesto.
+		MzVivo->Tags.Remove(GcPremutoO);
+		MzVivo->Tags.Remove(GcPremutoPad);
+		GcNascondiCanto(P);
+		return GolaConfermaCanto(GM, P, bRestaNyx);
+	}
+}
+
 void AGolaGameMode::CoppiaInizia(AGolaFoe* Erebo, const FVector& At) {
+	Flags.Remove(TEXT("duello_nyx")); Flags.Remove(TEXT("duello_erebo"));
 	CoppiaErebo = Erebo; bCoppiaLutto = false;
-	SpawnNyxAt(At + FVector(400, 300, 0), 100);
+	CoppiaNyx.Reset();
+	if (!SpawnNyxAt(At + FVector(400, 300, 0), 100))
+	{
+		Msg(TEXT("Nyx non è apparsa. Torna al piano per riprovare il duello."));
+		return;
+	}
 	Msg(TEXT("Gli dei della Gola sono a casa: un uomo fatto di buio e una donna fatta di notte. Lei gli posa la testa sulla spalla. Lui ti guarda come si guarda una candela da spegnere."));
 	if (Flags.Contains(TEXT("rahu_sconfitto"))) Msg(TEXT("Nyx: «Hai battuto lo straniero che la setta ci aveva portato in casa. Grazie, Portatore. Adesso tocca a te.»"));
 }
@@ -190,15 +268,26 @@ void AGolaGameMode::CoppiaTick(float Dt, AGolaCharacter* P) {
 		if (R->bDead && !Flags.Contains(TEXT("rahu_sconfitto"))) { Flags.Add(TEXT("rahu_sconfitto")); RahuF = nullptr;
 			Msg(TEXT("La testa di Rahu rotola tra i morti della setta, ride, e si scioglie nel sole nero. «Una testa non muore, Portatore. Ci rivedremo alla prossima eclissi.»")); } }
 	if (CurrentFloor != 100) return;
+	if (Flags.Contains(TEXT("ninna_nyx")) || Flags.Contains(TEXT("ninna_erebo"))) return;
 	AGolaFoe* E = CoppiaErebo.Get(); AGolaFoe* N = CoppiaNyx.Get();
 	const bool bE = E && !E->bDead, bN = N && !N->bDead;
 	if (!bCoppiaLutto && (CoppiaErebo.IsValid() || CoppiaNyx.IsValid()) && bE != bN) {   // ne è caduto uno: il lutto
 		bCoppiaLutto = true; AGolaFoe* Viva = bE ? E : N;
+		// Una mancata comparsa o un attore rimosso non valgono come morte.
+		if (E && N && E->bDead != N->bDead && !GolaArenaAttiva()) Viva->Tags.AddUnique(GcLuttoVisto);
 		Viva->Def.Speed *= 1.3f; for (FGolaAttackDef& A : Viva->Def.Attacks) { A.Damage *= 1.5f; A.Cooldown *= 0.75f; } Viva->HP = FMath::Min(Viva->MaxHP, Viva->HP + Viva->MaxHP * 0.3f);
 		if (ActiveBoss != Viva) { ActiveBoss = Viva; BossBarName = Viva->BossName; }
 		Msg(bE ? TEXT("Erebo s'inginocchia accanto a lei. Non urla. Il buio intorno diventa così fitto che senti la sua mano stringerti il cuore. «Tu mi hai tolto la Notte.»")
 			: TEXT("Nyx tiene la testa di Erebo in grembo e canta una ninna nanna senza parole. Poi alza gli occhi su di te, e non sono più occhi. «Ora tocca a te, Portatore.»")); }
-	if (bCoppiaLutto && !bE && !bN && !Flags.Contains(TEXT("coppia_morta"))) {   // morti tutti e due: la Gola torna a vedere
+	if (bCoppiaLutto && bE != bN && !Flags.Contains(TEXT("coppia_morta"))) {
+		// bN identifica Nyx (Sacra). Se rimane Erebo (Vuoto) vale false.
+		if (GcCantoTick(this, P, bN ? N : E, bN)) return;
+	} else if (bCoppiaLutto) {
+		GcNascondiCanto(P);
+	}
+	if ((bCoppiaLutto || (E && N)) && !bE && !bN && !Flags.Contains(TEXT("coppia_morta"))) {   // morti tutti e due: la Gola torna a vedere
+		if (GolaArenaAttiva() || !Flags.Contains(TEXT("duello_nyx")) || !Flags.Contains(TEXT("duello_erebo"))) return;
+		GolaTraccia(TEXT("padroni_sconfitti 100"));
 		Flags.Add(TEXT("coppia_morta")); GolaMoodRefresh();
 		Msg(TEXT("Il buio si strappa come un velo. Per la prima volta la Gola è piena di luce, fino in fondo. E in fondo, da qualche parte, ride un bambino."));
 	}
