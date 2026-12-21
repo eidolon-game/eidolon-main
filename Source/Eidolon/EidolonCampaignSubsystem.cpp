@@ -43,6 +43,9 @@ namespace
     {
 #if UE_BUILD_DEVELOPMENT
         const auto& Probe = EidolonCampaignProbe::Get();
+        // The minute needs a unique QA identity but must never read or write a campaign.
+        static const FString NoSlot;
+        if (Probe.bMinute) return NoSlot;
         if (Probe.Requested) return Probe.Slot; // Invalid profile means no save IO.
 #endif
         static const FString ArenaSlot = TEXT("EidolonCampaign01");

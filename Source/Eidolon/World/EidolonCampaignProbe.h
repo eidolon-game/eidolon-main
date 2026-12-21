@@ -13,6 +13,7 @@ namespace EidolonCampaignProbe
     struct Session
     {
         bool Requested = false;
+        bool bMinute = false;
         FString Profile;
         FString Run;
         FString Slot;
@@ -24,7 +25,9 @@ namespace EidolonCampaignProbe
         {
             Session Result;
             const TCHAR* Args = FCommandLine::Get();
-            Result.Requested = FParse::Param(Args, TEXT("EidolonSmokeLog"))
+            FString Route;
+            Result.bMinute = FParse::Value(Args, TEXT("-EidolonQA="), Route) && Route == TEXT("Minuto");
+            Result.Requested = Result.bMinute || FParse::Param(Args, TEXT("EidolonSmokeLog"))
                 || FCString::Stristr(Args, TEXT("-EidolonSmokeProfile=")) != nullptr;
             if (!Result.Requested || !FParse::Param(Args, TEXT("EidolonAuthoredCampaign"))
                 || !FParse::Param(Args, TEXT("EidolonSmokeLog"))) return Result;
