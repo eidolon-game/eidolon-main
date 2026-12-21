@@ -30,7 +30,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="eidolon-") as work:
         for source in tests:
             binary = Path(work) / (source.stem + (".exe" if os.name == "nt" else ""))
-            run(compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
+            run(compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-ISource/Eidolon",
                 source.relative_to(ROOT), "-o", binary)
             run(binary)
     print(f"PASS: source, layouts, import inputs and {len(tests)} C++17 suites. Unreal not run.")
