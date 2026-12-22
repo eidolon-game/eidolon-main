@@ -3,6 +3,8 @@
     Una sola esecuzione esplicita, senza pubblicazione. Usare un worktree
     staccato, a SHA noto, con le ricevute delle due compilazioni locali.
     La cartella delle uscite deve stare fuori da qualsiasi checkout.
+    -ProvaMinuto <cartella QA_Editor_...> è facoltativo. Aggiunge l'avvio
+    manuale della sala solo dopo la prova assistita sullo stesso candidato.
 #>
 [CmdletBinding()]
 param(
@@ -12,6 +14,7 @@ param(
     [Parameter(Mandatory)][string]$Uscite,
     [Parameter(Mandatory)][string]$BuildEditor,
     [Parameter(Mandatory)][string]$BuildGioco,
+    [string]$ProvaMinuto,
     [string]$Unreal='D:\UE_5.9\Engine',
     [switch]$Controlla
 )
@@ -95,6 +98,8 @@ $branch = git --no-optional-locks -C $root branch --show-current
 if ($LASTEXITCODE -or $branch) { throw 'Per il packaging usare una copia separata in detached HEAD' }
 $editor = Confirm-EidolonBuild $root $Sha $BuildEditor -Editor
 $game = Confirm-EidolonBuild $root $Sha $BuildGioco
+$editorDll = $editor.prodotti['UnrealEditor-Eidolon.dll']
+if ($ProvaMinuto) { $evidence = Get-EidolonMinuteEvidence $root $Sha $ProvaMinuto $editorDll }
 $packages = Get-EidolonPackages $root $depot
 if ($Controlla) {
     Write-Host "Solo controllo, $($packages.Count) pacchetti, $Sha"
@@ -141,19 +146,31 @@ Invoke-EidolonExclusive {
     $launcher = "$dir\Gioca-Eidolon.cmd"
     if (Test-Path -LiteralPath $launcher) { throw 'Avvio già esistente' }
     [IO.File]::WriteAllText($launcher,$launch,[Text.Encoding]::ASCII)
-    Write-EidolonReceipt "$dir\Eidolon.json" ([ordered]@{
+    $identity = [ordered]@{
         sha=$Sha; ue='5.9.0'; target='Win64 Development'; mappa='/Game/Eidolon/Maps/ValdrisPrologue'
         exe_sha256=$game.prodotti['LaGola.exe']; ingresso='Gioca-Eidolon.cmd'; distribuzione='solo locale'
-    })
+    }
+    if ($ProvaMinuto) {
+        if ($evidence -cne (Get-EidolonMinuteEvidence $root $Sha $ProvaMinuto $editorDll)) {
+            throw 'Prova Editor cambiata durante il confezionamento'
+        }
+        $identity.minuto = 'Prova-Minuto.cmd'
+        $manual = Join-Path $dir $identity.minuto
+        if (Test-Path -LiteralPath $manual) { throw 'Avvio della sala già esistente' }
+        [IO.File]::WriteAllText($manual,(Get-EidolonLauncher -Minuto),[Text.Encoding]::ASCII)
+    }
+    Write-EidolonReceipt "$dir\Eidolon.json" $identity
     $files = Get-EidolonFiles $dir
     $zip = "$run\Eidolon-Win64.zip"
     [IO.Compression.ZipFile]::CreateFromDirectory($dir,$zip,[IO.Compression.CompressionLevel]::Fastest,$false)
     $zipHash = Get-EidolonHash $zip
-    Write-EidolonReceipt "$run\Confezione.json" ([ordered]@{
+    $receipt = [ordered]@{
         sha=$Sha; ue='5.9.0'; compilazione='PASS'; packaging='PASS'; zip_sha256=$zipHash
         indice_sha256=(Get-EidolonHash "$run\input.json"); exe_sha256=$game.prodotti['LaGola.exe']
         avvio_autonomo='NON ESEGUITO'; partita='NON ESEGUITO'; ripresa='NON ESEGUITO'
         file=$files
-    })
+    }
+    if ($ProvaMinuto) { $receipt.minuto_editor_sha256=$evidence }
+    Write-EidolonReceipt "$run\Confezione.json" $receipt
     Write-Host "Archivio da verificare $zip, SHA-256 $zipHash"
 }

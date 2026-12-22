@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -260,10 +261,9 @@ foreach ($edit in @(@('61.000','59.000'),@('PD_DEFEAT id=68','PD_DEFEAT id=69'),
 }
 """)
 
-    def test_minute_joins_game_input_and_actor_identity(self):
-        # Sintesi delle due tracce, senza attestare gli appoggi o la qualità delle clip.
-        # B2 controlla a parte l'intero contenuto dei campioni MOV15 nel processo reale.
-        ps(r"""
+    # Sintesi delle due tracce, senza attestare gli appoggi o la qualità delle clip.
+    # B2 controlla a parte l'intero contenuto dei campioni MOV15 nel processo reale.
+    minute_log = r"""
 $samples = (0..150 | ForEach-Object {
     $time = ([double]$_ / 10).ToString('F6', [Globalization.CultureInfo]::InvariantCulture)
     'LogTemp: Display: EIDOLON_MOV15 {"t":'+$time+',"frame":'+($_+50)+'}'
@@ -314,6 +314,10 @@ LogTemp: Display: EIDOLON_QA event=stop profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
 LogExit: Exiting.
 '@
 $log = $log.Replace('SAMPLES',$samples)
+"""
+
+    def test_minute_joins_game_input_and_actor_identity(self):
+        ps(self.minute_log + r"""
 $seen = Confirm-EidolonRuntime $log 124 $guid Minuto
 if ($seen.sala.strisciante -cne '68' -or $seen.sala.campioni -ne 151 -or $seen.sala.secondi_al_varco -ne 73.5) { throw 'Dati incrociati errati' }
 $pad = $log.Replace('pad_buttons=0','pad_buttons=1').Replace('key=SpaceBar','key=Gamepad_FaceButton_Bottom').Replace('key=Q','key=Gamepad_FaceButton_Right').Replace('key=E ','key=Gamepad_FaceButton_Left ').Replace('key=LeftMouseButton','key=Gamepad_RightShoulder')
@@ -398,7 +402,7 @@ class LocalData(unittest.TestCase):
         self.source.mkdir()
         self.target = self.path / "Estratta"
 
-    def prepare(self, extra=None):
+    def prepare(self, extra=None, minute=False, altered=False):
         data = b"SOLO DATI SINTETICI, NON ESEGUIBILI"
         version = "1" * 40
         exe = sha256(data).hexdigest()
@@ -410,6 +414,13 @@ class LocalData(unittest.TestCase):
             "LaGola/Binaries/Win64/LaGola.exe": data,
             "LaGola/Content/Paks/LaGola-Windows.pak": data,
         }
+        if minute:
+            header["minuto"] = "Prova-Minuto.cmd"
+            files["Eidolon.json"] = json.dumps(header).encode()
+            manual = ps("[Console]::Write((Get-EidolonLauncher -Minuto))").replace("\n", "\r\n")
+            if altered:
+                manual = manual.replace("AbyssFloor001", "ValdrisPrologue")
+            files["Prova-Minuto.cmd"] = manual.encode("ascii")
         archive = self.source / "Eidolon-Win64.zip"
         with zipfile.ZipFile(archive, "w") as out:
             for name, value in files.items():
@@ -421,6 +432,8 @@ class LocalData(unittest.TestCase):
         receipt = dict(sha=version, ue="5.9.0", compilazione="PASS", packaging="PASS",
                        zip_sha256=digest, indice_sha256=sha256(b"{}").hexdigest(), exe_sha256=exe,
                        file={name: sha256(value).hexdigest() for name, value in files.items()})
+        if minute:
+            receipt["minuto_editor_sha256"] = sha256(b"PROVA SINTETICA").hexdigest()
         (self.source / "Confezione.json").write_text(json.dumps(receipt), encoding="utf-8")
         return dict(TEST_SOURCE=str(self.source), TEST_DEST=str(self.target), TEST_SHA=version, TEST_HASH=digest)
 
@@ -434,6 +447,104 @@ Require-Rejection { & $check @a -Azione Estrai }
 [IO.File]::AppendAllText("$env:TEST_DEST\Eidolon.json",' ')
 Require-Rejection { & $check @a -Azione Verifica }
 """, **self.prepare())
+
+    def test_player_launch_arguments_and_profiles(self):
+        self.target = self.path / "Eidolon Test (D) !"
+        env = self.prepare(minute=True)
+        ps(r"""
+$a=@{Confezione=$env:TEST_SOURCE;Estrazione=$env:TEST_DEST;Sha=$env:TEST_SHA;ZipSha256=$env:TEST_HASH}
+& .\Tools\Win64\VerificaPreview.ps1 @a -Azione Estrai
+""", **env)
+        # Eseguo solo lo sviluppo degli argomenti. La riga di avvio è sostituita
+        # con echo e l'eseguibile della fixture contiene esclusivamente testo.
+        def arguments(name):
+            batch = (self.target / name).read_text(encoding="ascii")
+            self.assertEqual(batch.count('start "" '), 1)
+            self.assertNotIn("-unattended", batch.lower())
+            self.assertNotIn("-renderoffscreen", batch.lower())
+            self.assertNotIn("-nosound", batch.lower())
+            self.assertNotIn("-muteaudio", batch.lower())
+            with tempfile.TemporaryDirectory(dir=self.path) as scratch:
+                folder = Path(scratch) / self.target.name
+                shutil.copytree(self.target, folder)
+                probe = folder / "Stampa.cmd"
+                probe.write_text(batch.replace('start "" ', "echo ") + "\nexit /b 0\n", encoding="ascii")
+                result = subprocess.run([os.environ["COMSPEC"], "/d", "/v:off", "/c", probe.name],
+                                        check=False, cwd=folder, capture_output=True, timeout=30,
+                                        text=True, creationflags=subprocess.CREATE_NO_WINDOW)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertFalse(result.stderr)
+                line = result.stdout.strip()
+                self.assertTrue(line.startswith(r'".\LaGola\Binaries\Win64\LaGola.exe" /Game/Eidolon/Maps/'), line)
+                self.assertIn(" -EidolonAuthoredCampaign ", line)
+                match = re.search(r'-UserDir="([^"]+)"$', line)
+                self.assertIsNotNone(match, line)
+                relative = Path(match[1]).relative_to(Path(str(folder) + "-Profilo"))
+                return line, relative
+
+        for _ in range(2):
+            line, profile = arguments("Gioca-Eidolon.cmd")
+            self.assertIn("/Game/Eidolon/Maps/ValdrisPrologue ", line)
+            self.assertNotIn("EidolonQA=", line)
+            self.assertNotIn("EidolonSmoke", line)
+            self.assertEqual(profile, Path("Valdris"))
+        guids = set()
+        for _ in range(2):
+            line, profile = arguments("Prova-Minuto.cmd")
+            self.assertIn("/Game/Eidolon/Maps/AbyssFloor001 ", line)
+            self.assertIn("-EidolonQA=Minuto ", line)
+            match = re.search(r"-EidolonSmokeProfile=([a-fA-F0-9]{32}) ", line)
+            self.assertIsNotNone(match, line)
+            self.assertTrue(int(match[1], 16))
+            self.assertEqual(profile, Path("Minuto") / match[1])
+            guids.add(match[1])
+        self.assertEqual(len(guids), 2)
+        profile_path = Path(str(self.target) + "-Profilo") / "Valdris/Saved/Config/Windows"
+        profile_path.mkdir(parents=True)
+        (profile_path / "GameUserSettings.ini").write_bytes(b"TEST")
+        ps(r"""
+$r=Confirm-EidolonArchive $env:TEST_SOURCE $env:TEST_SHA $env:TEST_HASH
+$null=Confirm-EidolonExtract $env:TEST_DEST $r
+$r.Remove('minuto_editor_sha256')
+Require-Rejection { Confirm-EidolonExtract $env:TEST_DEST $r }
+""", **env)
+
+    def test_reject_altered_minute_launch(self):
+        ps(r"""
+$r=Confirm-EidolonArchive $env:TEST_SOURCE $env:TEST_SHA $env:TEST_HASH
+Require-Rejection { Expand-EidolonArchive "$env:TEST_SOURCE\Eidolon-Win64.zip" $env:TEST_DEST $r }
+""", **self.prepare(minute=True, altered=True))
+
+    def test_editor_minute_required_for_extra_entry(self):
+        ps(Receipts.minute_log + r"""
+$root=$env:TEST_DIR
+$dir="$root\Saved\Win64\QA_Editor_$guid"
+$shots="$dir\Utente\Saved\Screenshots\Windows"
+$null=New-Item -ItemType Directory -Path $shots -Force
+[IO.File]::WriteAllText("$dir\Primo.log",$log)
+[IO.File]::WriteAllText("$dir\Movimento.out.log","SINTETICO")
+[IO.File]::WriteAllText("$dir\Risorse.out.log","SINTETICO")
+$name='Eidolon_Minuto_0001_Abisso'
+$shot="$shots\$name.png"
+[IO.File]::WriteAllBytes($shot,[Convert]::FromBase64String('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='))
+$r=[ordered]@{
+    sha='1'*40; ue='5.9.0'; origine='Editor'; percorso='Minuto'; profilo=$guid; pid=124; riscontro='A'*32
+    avvio='PASS'; minuto='PASS'; movimento='PASS'; partita='PASS'; comandi='assistiti'; impronta='2'*64
+    registro=(Get-EidolonHash "$dir\Primo.log"); misure=(Get-EidolonHash "$dir\Movimento.out.log")
+    risorse=(Get-EidolonHash "$dir\Risorse.out.log"); immagini=@{$name=(Get-EidolonHash $shot)}
+}
+Write-EidolonReceipt "$dir\Primo.json" $r
+$actual = Get-EidolonMinuteEvidence $root $r.sha $dir $r.impronta
+if ($actual -cne (Get-EidolonHash "$dir\Primo.json")) { throw 'Impronta errata' }
+Require-Rejection { Get-EidolonMinuteEvidence $root ('0'*40) $dir $r.impronta }
+Require-Rejection { Get-EidolonMinuteEvidence $root $r.sha $dir ('0'*64) }
+Require-Rejection { Get-EidolonMinuteEvidence "$root\Altra" $r.sha $dir $r.impronta }
+[IO.File]::AppendAllText("$dir\Primo.log","alterato")
+Require-Rejection { Get-EidolonMinuteEvidence $root $r.sha $dir $r.impronta }
+[IO.File]::WriteAllText("$dir\Primo.log",$log)
+[IO.File]::AppendAllText($shot,"alterato")
+Require-Rejection { Get-EidolonMinuteEvidence $root $r.sha $dir $r.impronta }
+""", TEST_DIR=str(self.path))
 
     def test_bad_zip_hash_and_sha(self):
         ps(r"""

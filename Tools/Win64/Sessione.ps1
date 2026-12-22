@@ -338,13 +338,60 @@ function Confirm-EidolonArchive {
 }
 
 function Get-EidolonLauncher {
-    $template = @'
+    param([switch]$Minuto)
+    # Il giocatore apre il file dal pacchetto. Nessuna opzione di input assistito.
+    # Il profilo è accanto alla copia estratta, fuori dai file verificati.
+    $common = @'
 @echo off
+setlocal DisableDelayedExpansion
 if /i not "%~d0"=="D:" exit /b 2
-cd /d "%~dp0"
-start "" ".\LaGola\Binaries\Win64\LaGola.exe" /Game/Eidolon/Maps/ValdrisPrologue -EidolonAuthoredCampaign -culture=it -dx12 -windowed -NoZenAutoLaunch -ForceUseProjectForEngineSavedDir -ResX=1280 -ResY=720 -nosplash -UserDir="%~dp0Profilo"
+cd /d "%~dp0" || exit /b 3
+if not exist ".\LaGola\Binaries\Win64\LaGola.exe" exit /b 4
+for %%P in ("%~dp0.") do set "EL_PROFILE=%%~fP-Profilo"
 '@
+    $command = if ($Minuto) {
+        @'
+set "EL_ID="
+for /f "delims=" %%G in ('%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -NonInteractive -Command "[guid]::NewGuid().ToString([string][char]78)"') do set "EL_ID=%%G"
+if "%EL_ID:~31,1%"=="" exit /b 5
+if not "%EL_ID:~32%"=="" exit /b 5
+for /f "delims=0123456789abcdefABCDEF" %%G in ("%EL_ID%") do exit /b 5
+start "" ".\LaGola\Binaries\Win64\LaGola.exe" /Game/Eidolon/Maps/AbyssFloor001 -EidolonAuthoredCampaign -EidolonSmokeLog -EidolonSmokeProfile=%EL_ID% -EidolonQA=Minuto -EidolonMeasure -culture=it -dx12 -windowed -NoZenAutoLaunch -ForceUseProjectForEngineSavedDir -ResX=1280 -ResY=720 -nosplash -UserDir="%EL_PROFILE%\Minuto\%EL_ID%"
+'@
+    } else {
+        @'
+start "" ".\LaGola\Binaries\Win64\LaGola.exe" /Game/Eidolon/Maps/ValdrisPrologue -EidolonAuthoredCampaign -culture=it -dx12 -windowed -NoZenAutoLaunch -ForceUseProjectForEngineSavedDir -ResX=1280 -ResY=720 -nosplash -UserDir="%EL_PROFILE%\Valdris"
+'@
+    }
+    $template = $common + [Environment]::NewLine + $command
     return ($template -replace '\r?\n',[Environment]::NewLine)
+}
+
+function Get-EidolonMinuteEvidence {
+    param([string]$Root,[string]$Sha,[string]$Run,[string]$EditorDll)
+    $dir = Resolve-EidolonPath $Run
+    $folder = Resolve-EidolonPath "$Root\Saved\Win64"
+    if ([IO.Path]::GetDirectoryName($dir) -ne $folder) { throw 'Prova esterna alla copia' }
+    $receipt = Resolve-EidolonPath "$dir\Primo.json"
+    $first = Get-Content -Raw -LiteralPath $receipt -Encoding utf8 | ConvertFrom-Json -AsHashtable
+    if ($first.sha -cne $Sha -or $first.ue -cne '5.9.0' -or $first.impronta -cne $EditorDll -or
+        $first.origine -cne 'Editor' -or $first.percorso -cne 'Minuto' -or $first.comandi -cne 'assistiti' -or
+        $first.avvio -cne 'PASS' -or $first.partita -cne 'PASS' -or $first.minuto -cne 'PASS' -or
+        $first.movimento -cne 'PASS' -or [IO.Path]::GetFileName($dir) -cne ('QA_Editor_'+$first.profilo) -or
+        $first.registro -cne (Get-EidolonHash "$dir\Primo.log") -or
+        $first.misure -cne (Get-EidolonHash "$dir\Movimento.out.log") -or
+        $first.risorse -cne (Get-EidolonHash "$dir\Risorse.out.log")) { throw 'Minuto Editor non verificato per questo candidato' }
+    $live = Confirm-EidolonRuntime ([IO.File]::ReadAllText("$dir\Primo.log")) $first.pid $first.profilo 'Minuto'
+    $frames = Confirm-EidolonFrames "$dir\Utente" $live.immagini
+    if ($live.esecuzione -cne $first.riscontro -or $first.immagini.Count -ne $frames.Count -or
+        ((Test-Path -LiteralPath "$dir\Utente\Saved\SaveGames") -and
+            @(Get-ChildItem -LiteralPath "$dir\Utente\Saved\SaveGames" -Recurse -Force -File).Count)) {
+        throw 'Dati della prova isolata diversi'
+    }
+    foreach ($id in $frames.Keys) {
+        if ($first.immagini[$id] -cne $frames[$id]) { throw "Immagine diversa $id" }
+    }
+    return Get-EidolonHash $receipt
 }
 
 function Confirm-EidolonExtract {
@@ -364,6 +411,15 @@ function Confirm-EidolonExtract {
     }
     $launch = [IO.File]::ReadAllText("$root\Gioca-Eidolon.cmd")
     if ($launch -cne (Get-EidolonLauncher)) { throw 'Launcher non corrispondente' }
+    $manual = 'Prova-Minuto.cmd'
+    $hasRoom = $manual -cin $index.Keys
+    if ($hasRoom -ne $Receipt.Contains('minuto_editor_sha256') -or $hasRoom -ne $meta.Contains('minuto')) {
+        throw 'Accesso alla sala privo di riscontro'
+    }
+    if ($hasRoom -and ($Receipt.minuto_editor_sha256 -cnotmatch '^[a-f0-9]{64}$' -or $meta.minuto -cne $manual -or
+        [IO.File]::ReadAllText("$root\$manual") -cne (Get-EidolonLauncher -Minuto))) {
+        throw 'Avvio manuale del minuto non corrispondente'
+    }
     return $index
 }
 
