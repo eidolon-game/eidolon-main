@@ -1,0 +1,413 @@
+"""World space contacts for two separately bound models."""
+
+import hashlib
+import itertools
+import json
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils.bvhtree import BVHTree
+from scipy.spatial import ConvexHull
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from motion import (
+    BASE,
+    BITE,
+    DODGE,
+    END,
+    HERE,
+    MARKS,
+    START,
+    TAGS,
+    WORK,
+    A,
+    B,
+    Q,
+    check,
+    load,
+    pair,
+    rot,
+    runner,
+    track,
+    yaw,
+)
+
+
+def xyz(obj, graph):
+    verts = obj.evaluated_get(graph).data.vertices
+    x = np.empty(len(verts) * 3, dtype="f")
+    verts.foreach_get("co", x)
+    return x.reshape(-1, 3).astype(float)
+
+
+def faces(obj):
+    return np.array([p.vertices[:] for p in obj.data.polygons])
+
+
+def bvh(x, t):
+    return BVHTree.FromPolygons(x.tolist(), t.tolist(), all_triangles=True)
+
+
+def poses(rig, names):
+    return np.array([rig.pose.bones[n].matrix for n in names])
+
+
+def frame(scene, f):
+    scene.frame_set(int(f), subframe=f % 1)
+
+
+def breakdown():
+    mesh = bpy.data.objects["Crawler"]
+    fs = faces(mesh)
+    matid = np.array([p.material_index for p in mesh.data.polygons])
+    teeth = np.unique(fs[matid == 6])
+    assert mesh.data.materials[6].name == "Worn tooth enamel"
+    labels = np.array(
+        [
+            mesh.vertex_groups[max(v.groups, key=lambda g: g.weight).group].name
+            for v in mesh.data.vertices
+        ]
+    )
+    np.flatnonzero(np.char.startswith(labels, "jaw"))
+    ref = np.array([v.co[:] for v in mesh.data.vertices])
+    toes = [
+        np.flatnonzero((labels == "foot" + tag) & (ref[:, 2] < 1e-4)) for tag in TAGS
+    ]
+    assert set(map(len, toes)) == {24}
+    sections = []
+    for tag in TAGS:
+        indices = np.flatnonzero(
+            np.isin(labels, ["upper" + tag, "shin" + tag, "foot" + tag])
+        )
+        sub = fs[np.isin(fs, indices).all(1)]
+        sections.append((indices, np.searchsorted(indices, sub)))
+    head_idx = np.flatnonzero(np.isin(labels, ["head", "jaw_1", "jaw_-1"]))
+    triangles = fs[np.isin(fs, head_idx).all(1)]
+    head_tri = np.searchsorted(head_idx, triangles)
+    return mesh, fs, teeth, toes, sections, head_idx, head_tri
+
+
+def hits(p, sections, head_idx, head_tri):
+    head = bvh(p[head_idx], head_tri)
+    legs = [bvh(p[idx], t) for idx, t in sections]
+    found = []
+    for j, k in itertools.combinations(range(6), 2):
+        if legs[j].overlap(legs[k]):
+            found.append([TAGS[j], TAGS[k]])
+    for j, leg in enumerate(legs):
+        if leg.overlap(head):
+            found.append([TAGS[j], "head"])
+    return found
+
+
+def support(feet, thorax, res=4):
+    low = feet[:, :, :, 2].min(2) < 0.0005
+    windows = {}
+    marks = np.zeros((len(feet), 6, 3))
+    step_drift = np.zeros((len(feet), 6))
+    for j, tag in enumerate(TAGS):
+        windows[tag] = []
+        for a, b in np.flatnonzero(np.diff(np.r_[False, low[:, j], False])).reshape(
+            -1, 2
+        ):
+            block = feet[a:b, j]
+            series = 1000 * np.linalg.norm(
+                block[:, :, :2] - block[0, :, :2], axis=2
+            ).max(1)
+            step_drift[a:b, j] = series
+            windows[tag].append([a / res, (b - 1) / res, round(float(series.max()), 5)])
+            marks[a:b, j, :2] = block[0, :, :2].mean(0)
+            marks[a:b, j, 2] = 1
+    centers = feet.mean(2)
+    margins = []
+    for i, stance in enumerate(low):
+        eq = ConvexHull(centers[i, stance, :2]).equations
+        margins.append(float(-1000 * (eq @ np.r_[thorax[i, :2], 1]).max()))
+    return windows, marks, step_drift, margins
+
+
+def world(f):
+    r = np.eye(4)
+    r[:3, :3] = rot(yaw(f))
+    k = np.eye(4)
+    k[:3, :3] = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
+    k[:3, 3] = track(f)
+    return r, k
+
+
+def capture(s, r, names, action, offset=0):
+    r.animation_data.action = bpy.data.actions[action]
+    data = []
+    for i in range(8 * END + 1):
+        frame(s, offset + i / 8)
+        data.append(poses(r, names))
+    return np.array(data)
+
+
+def rest(r, names):
+    return np.array([r.data.bones[n].matrix_local for n in names])
+
+
+def extract():
+    path = HERE / "Turn.blend"
+    bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False)
+    r = bpy.data.objects["CrawlerRig"]
+    r.hide_set(False)
+    s = bpy.context.scene
+    assert set(bpy.data.actions.keys()) == {A, B}
+    names = [b.name for b in r.data.bones]
+    assert len(names) == 22
+    ref = rest(r, names)
+    raw = {}
+    qerr = {}
+    hierarchy = [b.parent.name if b.parent else None for b in r.data.bones]
+    assert names[:4] == ["root", "head", "jaw_-1", "jaw_1"]
+    for m, label in zip("AB", [A, B]):
+        action = bpy.data.actions[label]
+        assert len(action.fcurves) == 91 and all(
+            len(c.keyframe_points) == 433
+            and "scale" not in c.data_path
+            and c.data_path not in ("rotation_euler", "location")
+            for c in action.fcurves
+        )
+        quats = np.array(
+            [
+                [
+                    [p.co.y for p in fc.keyframe_points]
+                    for fc in action.fcurves
+                    if fc.data_path == b.path_from_id("rotation_quaternion")
+                ]
+                for b in r.pose.bones
+            ]
+        ).transpose(0, 2, 1)
+        qerr[m] = float(abs(np.linalg.norm(quats, axis=2) - 1).max())
+        assert qerr[m] < 1e-5 and (quats[:, :-1] * quats[:, 1:]).sum(2).min() > 0
+        raw[m] = capture(s, r, names, label)
+    s, r = load()
+    assert np.array_equal(rest(r, names), ref)
+    assert [b.parent.name if b.parent else None for b in r.data.bones] == hierarchy
+    with bpy.data.libraries.load(check(WORK / "Warning.blend", BASE)) as (_, lib):
+        lib.actions = ["B_Crawler_Warning"]
+    src = capture(s, r, names, "B_Crawler_Warning", 64)
+    with bpy.data.libraries.load(str(path)) as (_, lib):
+        lib.actions = [A, B]
+    err = {
+        "A_vs_234_keys_240_hz": float(abs(raw["A"][::2] - src[::2]).max()),
+        "upper_body": float(abs(raw["A"][:, :4] - raw["B"][:, :4]).max()),
+        "before_Q": float(abs(raw["A"][: Q * 8 + 1] - raw["B"][: Q * 8 + 1]).max()),
+        "from_54": float(abs(raw["A"][54 * 8 :] - raw["B"][54 * 8 :]).max()),
+    }
+    # Both A and B use unit quaternions. Retain the sub-key residual against the
+    # unmodified parent rather than assuming the parent's component weights were equal.
+    distance = np.linalg.norm(raw["A"][:, :, :3, 3] - src[:, :, :3, 3], axis=2) * 1000
+    i, j = np.unravel_index(distance.argmax(), distance.shape)
+    residual = {
+        "max_matrix_delta": float(abs(raw["A"] - src).max()),
+        "max_joint_delta_mm": float(distance[i, j]),
+        "at_frame": int(i) / 8,
+        "joint": names[j],
+    }
+    print(residual, flush=True)
+    print(err, flush=True)
+    print("normalized", qerr, flush=True)
+    assert max(err.values()) < 1e-5
+    info = {
+        "blender": bpy.app.version_string,
+        "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "bones": names,
+        "errors": err,
+        "norm_error": qerr,
+        "normalized_vs_234_480_hz": residual,
+        "parents": hierarchy,
+        "reload_hz": 480,
+        "frames": 109,
+        "enamel_and_ground_hz": 480,
+        "bvh_hz": 240,
+        "contact_threshold_mm": 0.5,
+    }
+    cache = {
+        "names": names,
+        "yaw": np.array([np.degrees(yaw(f)) for f in range(END + 1)]),
+        "track": np.array([track(f) for f in range(END + 1)]),
+    }
+    return s, r, raw, ref, info, cache
+
+
+def limbs(s, r, raw, ref, info, cache):
+    names = info["bones"]
+    mesh, _fs, teeth, toes, sections, hi, ht = breakdown()
+    graph = bpy.context.evaluated_depsgraph_get()
+    inv = np.linalg.inv(ref)
+    front = []
+    for m, label in zip("AB", (A, B)):
+        r.animation_data.action = bpy.data.actions[label]
+        skin = []
+        feet = []
+        cross = []
+        floor = []
+        extent = []
+        point = []
+        for i in range(END * 8 + 1):
+            f = i / 8
+            frame(s, f)
+            w, _k = world(f)
+            mat = poses(r, names)
+            p = xyz(mesh, graph) @ w[:3, :3].T
+            if i % 2 == 0:
+                overlaps = hits(p, sections, hi, ht)
+                if overlaps:
+                    cross.append([f, overlaps])
+            skin.append(w @ mat @ inv)
+            feet.append(p[toes])
+            floor.append(float(p[:, 2].min()))
+            direction = -w[:3, 1]
+            extent.append(float((p @ direction).max()))
+            point.append(float((p[teeth] @ direction).max()))
+        feet = np.array(feet)
+        skin = np.array(skin)
+        front.append(np.array(extent))
+        body = (skin[:, 0] @ [0, 0.03, 0.38, 1])[:, :3]
+        windows, marks, drift, margins = support(feet, body, 8)
+        origin = np.array([world(i / 8)[0] for i in range(END * 8 + 1)])
+        error = float(abs(skin - origin[:, None] @ raw[m] @ inv).max())
+        speed = np.linalg.norm(np.diff(feet.mean(2), axis=0), axis=2) * 480
+        planted = marks[:, :, 2].sum(1)
+        cache[m] = skin[::8].astype("f")
+        cache[m + "feet"] = feet[::8].mean(2)
+        cache[m + "marks"] = marks[::8]
+        cache[m + "drift"] = drift[::8].max(1)
+        cache[m + "body"] = body[::8]
+        cache[m + "peak"] = np.maximum.accumulate(drift.max(1))[::8]
+        cache[m + "count"] = planted[::8]
+        info[m] = {
+            "max_reloaded_skin_error": error,
+            "support_frames_and_xy_drift_mm": windows,
+            "drift_max_mm": float(drift.max()),
+            "peak_by_frame_mm": {
+                str(f): round(float(drift[: f * 8 + 1].max()), 5) for f in MARKS
+            },
+            "worst_leg": TAGS[int(np.unravel_index(drift.argmax(), drift.shape)[1])],
+            "worst_frame": int(np.unravel_index(drift.argmax(), drift.shape)[0]) / 8,
+            "worst_by_leg_mm": drift.max(0).round(5).tolist(),
+            "toe_max_speed_m_s": speed.max(0).round(4).tolist(),
+            "thorax_min_margin_mm": round(min(margins), 4),
+            "margin_frame": int(np.argmin(margins)) / 8,
+            "fewest_feet": int(planted.min()),
+            "min_surface_z_mm": min(floor) * 1000,
+            "crossings": cross,
+            "thorax_xyz_m": {str(f): body[8 * f].round(6).tolist() for f in MARKS},
+            "enamel_axial_reach_at_bite_m": point[BITE * 8],
+        }
+        print(
+            m,
+            "max drift, margin, contacts, floor, err",
+            drift.max(),
+            min(margins),
+            planted.min(),
+            min(floor),
+            error,
+            "cross",
+            cross[:4],
+            flush=True,
+        )
+    return np.maximum(*front)
+
+
+def body_test(s, r, info, cache, front):
+    k = pair(s)
+    kn = [b.name for b in k.data.bones]
+    kinv = np.linalg.inv(rest(k, kn))
+    current = k.animation_data.action
+    with bpy.data.libraries.load(check(WORK / "Kael.blend", DODGE)) as (_, lib):
+        lib.actions = [runner.TAKE]
+    original = capture(s, k, kn, runner.TAKE, START)
+    shifted = capture(s, k, kn, current.name)
+    info["kael_shift_error_480_hz"] = float(abs(original - shifted).max())
+    assert info["kael_shift_error_480_hz"] < 1e-5
+    graph = bpy.context.evaluated_depsgraph_get()
+    objs = [o for o in s.objects if o.type == "MESH" and o.find_armature() == k]
+    assert len(objs) == 17
+    sole = bpy.data.objects["Kael | Guardolo"]
+    q = np.array([v.co[:] for v in sole.data.vertices])
+    ids = [
+        np.flatnonzero((q[:, 0] * sign > 0) & (abs(q[:, 2]) < 1e-5)) for sign in (1, -1)
+    ]
+    assert [len(i) for i in ids] == [97, 97]
+    reach = []
+    mats = []
+    feet = []
+    for i in range(END * 8 + 1):
+        f = i / 8
+        frame(s, f)
+        w, h = world(f)
+        direction = -w[:3, 1]
+        axis = h[:3, :3].T @ direction
+        lo = min(float((xyz(o, graph) @ axis).min()) for o in objs)
+        reach.append(float(lo + h[:3, 3] @ direction))
+        if i % 2 == 0:
+            mats.append(h @ poses(k, kn) @ kinv)
+            feet.append(xyz(sole, graph)[ids] @ h[:3, :3].T + h[:3, 3])
+        if i % 240 == 0:
+            print("Kael", f, flush=True)
+    gap = np.array(reach) - front
+    arr = np.array(feet)
+    contacts = {}
+    for j, tag in enumerate("LR"):
+        mask = arr[:, j, :, 2].min(1) < 0.002
+        contacts[tag] = [
+            [a / 4, (b - 1) / 4]
+            for a, b in np.flatnonzero(np.diff(np.r_[False, mask, False])).reshape(
+                -1, 2
+            )
+        ]
+    info["kael"] = {
+        "bones": kn,
+        "f0_on_208": START,
+        "support_240_hz": contacts,
+        "min_sole_mm": float(arr[:, :, :, 2].min() * 1000),
+        "launch_frame": Q,
+        "landing_frame": runner.LAND - START,
+    }
+    info["distance"] = {
+        "approach_axis_test_hz": 480,
+        "lower_bound_min_m": float(gap.min()),
+        "lower_bound_min_frame": int(gap.argmin()) / 8,
+        "lower_bound_at_bite_m": float(gap[BITE * 8]),
+        "radius_at_bite_m": float(np.linalg.norm(track(BITE)[:2])),
+        "f_x_y_z_yaw_deg_gap_m": [
+            [
+                f,
+                *np.round(track(f), 6),
+                round(float(np.degrees(yaw(f))), 4),
+                round(float(gap[f * 8]), 5),
+            ]
+            for f in MARKS
+        ],
+    }
+    print("gap", gap.min(), gap[BITE * 8], "Kael", contacts, flush=True)
+    cache["Knames"] = kn
+    cache["K"] = np.array(mats)[::4].astype("f")
+    cache["gap"] = gap[::8]
+    assert gap.min() > 0
+
+
+def run():
+    s, r, raw, ref, info, cache = extract()
+    front = limbs(s, r, raw, ref, info, cache)
+    body_test(s, r, info, cache, front)
+    np.savez(WORK / "poses.npz", **cache)
+    (HERE / "proof/checks.json").write_text(
+        json.dumps(info, indent=2, allow_nan=False) + "\n"
+    )
+    for m in "AB":
+        t = info[m]
+        assert t["max_reloaded_skin_error"] < 1e-5 and t["fewest_feet"] >= 3
+        assert t["min_surface_z_mm"] > -0.5 and not t["crossings"]
+        assert t["thorax_min_margin_mm"] > 0
+    assert info["B"]["drift_max_mm"] < 2
+
+
+if __name__ == "__main__":
+    run()
