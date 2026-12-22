@@ -2,6 +2,19 @@
 
 La [direzione creativa](creative-direction.md) guida la produzione. I roster nominativi e i conteggi dei livelli seguono il [canone](../narrative/story.md). Usare gli ID dei registri di reparto quando già assegnati.
 
+## Prima Discesa · dopo il minuto
+
+[Inventario riconciliato, fonti, priorità e riserve](abisso-lotto-01.md) · [Lotto 01, sorgenti e galleria](../../../ContentSource/FirstDescentStone/README.md) · [Coordinamento #91](https://github.com/eidolon-game/eidolon-main/issues/91) · [Consegna #108](https://github.com/eidolon-game/eidolon-main/issues/108)
+
+In `abyss_001`, tra cancello e risalita, quattro varianti originali hanno sorgente Blender, export GLB, materiali, collisioni separate e verifica Blender. **Import UE 5.9.0 NON ESEGUITO. Approvati in gioco 0/4.** L’arco d’uscita è indipendente dalla grata del minuto. I vecchi studi e l’involucro della sala restano distinti dai singoli moduli. La tabella di partenza più sotto conserva il quadro storico.
+
+| ID di reparto | Variante | Scena e uso | Triangoli | Prova |
+|---|---|---|---:|---|
+| `env_asset_door_frame` | `SM_A01_Arco` | ch_02_sc_002 · uscita | 13.732 | [Arco](../../../ContentSource/FirstDescentStone/proof/Arco_gioco.jpg) |
+| `env_asset_wall_stone` | `SM_A01_Parete` | ch_02_sc_002 · appoggio | 13.164 | [Parete](../../../ContentSource/FirstDescentStone/proof/Parete_gioco.jpg) |
+| `env_asset_catacomb_pier` | `SM_A01_Pilastro` | ch_02_sc_002 · perimetro | 8.552 | [Pilastro](../../../ContentSource/FirstDescentStone/proof/Pilastro_gioco.jpg) |
+| `env_asset_floor_stone` | `SM_A01_Lastricato` | ch_02_sc_002 · inserto a filo | 5.064 | [Lastricato](../../../ContentSource/FirstDescentStone/proof/Lastricato_gioco.jpg) |
+
 ## Quantità approvate
 
 | Categoria | Quantità e unità |
@@ -56,6 +69,6 @@ Le tre categorie di creature comprendono **325 voci di bestiario**. Ogni voce av
 
 1. **Concept.** Silhouette, scala e riferimenti, turnaround e varianti per gli asset che richiedono modellazione.
 2. **Produzione.** ID, proprietario, sorgente e provenienza, modello o file audio, materiali, rig e animazioni dove pertinenti. Per asset 3D definire unità e pivot, collisioni, LOD e budget in base al ruolo.
-3. **Integrazione.** Importare in UE 5.6, verificare nella scena e nel comportamento previsto, controllare leggibilità, prestazioni e resa IT/EN dove applicabili. Registrare evidenza e stato di approvazione.
+3. **Integrazione.** Importare in UE 5.9.0, verificare nella scena e nel comportamento previsto, controllare leggibilità, prestazioni e resa IT/EN dove applicabili. Registrare evidenza e stato di approvazione.
 
 Prima priorità: turnaround di Kael e Noah, disegni ortografici del Crawler e della spada, kit modulare Casa–Gilda–Catacombe. Poi asset e scene necessari al percorso, con revisioni in 2D prima di produrre nuovi modelli.
