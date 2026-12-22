@@ -1,0 +1,290 @@
+{
+  "before": {
+    "sha256": "c0995c39a53f472b3c8cde27809234e4ab7dbe1f3aeb2a979d3ba313db92bc68",
+    "bytes": 7208452,
+    "triangles": 60960,
+    "vertices": 116769,
+    "primitives": 3,
+    "materials": 3,
+    "perimeter_triangles": 15600,
+    "perimeter_parts": 260,
+    "components": 1016,
+    "paving_parts": 756,
+    "paving_attributes_sha256": "6896e61adb84a823f52c1db132695ec55b9e66f8bed01f71eaaffd0ae33e3351",
+    "images": 3,
+    "texels": 786432,
+    "textures": [
+      {
+        "name": "stone-0.8-0-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 70953,
+        "sha256": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef"
+      },
+      {
+        "name": "stone-0.8-0-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 638606,
+        "sha256": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393"
+      },
+      {
+        "name": "stone-0.8-0-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 208225,
+        "sha256": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93"
+      }
+    ],
+    "bounds_gltf_m": [
+      [
+        -13.28,
+        -0.093947,
+        -18.280001
+      ],
+      [
+        13.28,
+        8.655,
+        18.280001
+      ]
+    ],
+    "paving_triangles": 45360,
+    "reimport": {
+      "visible_percent": {
+        "return": {
+          "perimeter": 23.0,
+          "paving": 29.4,
+          "buildings": 20.8,
+          "sky": 26.8
+        },
+        "court": {
+          "perimeter": 51.15,
+          "paving": 22.93,
+          "buildings": 2.79,
+          "sky": 23.13
+        },
+        "approach": {
+          "perimeter": 70.73,
+          "paving": 8.77,
+          "buildings": 0.0,
+          "sky": 20.5
+        },
+        "detail": {
+          "perimeter": 99.97,
+          "paving": 0.0,
+          "buildings": 0.0,
+          "sky": 0.03
+        }
+      },
+      "blender": "4.3.2",
+      "triangles": 60960,
+      "slots": 3,
+      "components": 1016,
+      "perimeter_parts": 260,
+      "ground_or_contact_chain": 168,
+      "nonadjacent_self_intersections_within_parts": 0,
+      "wall_rays": 6580,
+      "panel_misses": 800,
+      "wall_offset_mm": [
+        208.0,
+        220.0
+      ],
+      "top_heights_m": {
+        "8.655": 52
+      }
+    }
+  },
+  "after": {
+    "sha256": "27d38e0226c6006824476842a50e46ede8736ad38922d93d8b0eecd1a1886741",
+    "bytes": 8437128,
+    "triangles": 59488,
+    "vertices": 122019,
+    "primitives": 4,
+    "materials": 4,
+    "perimeter_triangles": 14128,
+    "perimeter_parts": 652,
+    "components": 1408,
+    "paving_parts": 756,
+    "paving_attributes_sha256": "6896e61adb84a823f52c1db132695ec55b9e66f8bed01f71eaaffd0ae33e3351",
+    "images": 6,
+    "texels": 2359296,
+    "textures": [
+      {
+        "name": "stone-0.8-0-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 70953,
+        "sha256": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef"
+      },
+      {
+        "name": "stone-0.8-0-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 638606,
+        "sha256": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393"
+      },
+      {
+        "name": "stone-0.8-0-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 208225,
+        "sha256": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93"
+      },
+      {
+        "name": "Court09-wall-color",
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 403290,
+        "sha256": "6995f36d4ac448684d296a93c844e62a2ad88a2526fef5ccae805542c83f6b58"
+      },
+      {
+        "name": "Court09-wall-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 441768,
+        "sha256": "8fee15a0d5a14678f16733e6a720087dd6be525732df70a35613914b9ee9021b"
+      },
+      {
+        "name": "Court09-wall-rough-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 224950,
+        "sha256": "8d0d0928e46cd7aab63aee78d0f1f5cea1a6056f15a2726e210ddc857bc8a464"
+      }
+    ],
+    "bounds_gltf_m": [
+      [
+        -13.28,
+        -0.093947,
+        -18.280001
+      ],
+      [
+        13.28,
+        8.655,
+        18.280001
+      ]
+    ],
+    "paving_triangles": 45360,
+    "closed_edges": 21192,
+    "min_band_margin_512_px": 6.91,
+    "basis_checked": true,
+    "reimport": {
+      "visible_percent": {
+        "return": {
+          "perimeter": 22.72,
+          "paving": 29.41,
+          "buildings": 20.8,
+          "sky": 27.08
+        },
+        "court": {
+          "perimeter": 50.68,
+          "paving": 22.96,
+          "buildings": 2.79,
+          "sky": 23.57
+        },
+        "approach": {
+          "perimeter": 70.4,
+          "paving": 8.92,
+          "buildings": 0.0,
+          "sky": 20.67
+        },
+        "detail": {
+          "perimeter": 100.0,
+          "paving": 0.0,
+          "buildings": 0.0,
+          "sky": 0.0
+        }
+      },
+      "blender": "4.3.2",
+      "triangles": 59488,
+      "slots": 4,
+      "components": 1408,
+      "perimeter_parts": 652,
+      "ground_or_contact_chain": 652,
+      "nonadjacent_self_intersections_within_parts": 0,
+      "wall_rays": 6580,
+      "panel_misses": 0,
+      "wall_offset_mm": [
+        47.0,
+        219.0
+      ],
+      "top_heights_m": {
+        "8.345": 24,
+        "8.435": 8,
+        "8.655": 20
+      }
+    }
+  },
+  "delta": {
+    "bytes": 1228676,
+    "triangles": -1472,
+    "vertices": 5250,
+    "materials": 1,
+    "primitives": 1,
+    "images": 3,
+    "texels": 1572864,
+    "perimeter_parts": 392,
+    "paving_triangles": 0
+  },
+  "preserved_original_images": 3,
+  "preserved_other_materials": 3,
+  "same_node_and_scene": true,
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "proof": {
+    "return": {
+      "pixels": [
+        1440,
+        810
+      ],
+      "mean_abs_channel_change": 6.235
+    },
+    "court": {
+      "pixels": [
+        1440,
+        810
+      ],
+      "mean_abs_channel_change": 13.541
+    },
+    "approach": {
+      "pixels": [
+        1440,
+        810
+      ],
+      "mean_abs_channel_change": 19.206
+    },
+    "detail": {
+      "pixels": [
+        1280,
+        720
+      ],
+      "mean_abs_channel_change": 27.818
+    },
+    "clip": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 444,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_read_frames": "48"
+    }
+  }
+}

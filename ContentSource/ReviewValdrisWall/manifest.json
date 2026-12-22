@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "origin": "Original EIDOLON studio assets. All rights reserved.",
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-valdris-wall-09",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/128",
+  "diagnosis": "https://github.com/eidolon-game/eidolon-main/issues/128#issuecomment-7936845096",
+  "status": "Studio Blender in attesa di revisione",
+  "study": 9,
+  "subject": "Prima cinta di Valdris nel perimetro di SM_Descent_Court",
+  "source": {
+    "path": "ContentSource/FirstDescent/SM_Descent_Court.glb",
+    "git_blob": "12a322e0784727fe58fb40085adb0f1d4db91371",
+    "bytes": 7208452,
+    "sha256": "c0995c39a53f472b3c8cde27809234e4ab7dbe1f3aeb2a979d3ba313db92bc68"
+  },
+  "reference_files": [
+    {
+      "path": "ContentSource/FirstDescent/manifest.json",
+      "git_blob": "5827acd0c85a071ad635bdda84bea0a8be2340b0",
+      "bytes": 4516,
+      "sha256": "72092553e2edd9d931f187385b3219fd9c3c0eb3bebfd48b744f50bcdd4bcca5"
+    },
+    {
+      "path": "Studio/Tools/environment/valdris_court.py",
+      "git_blob": "202b442c43dfd21c01c09ac89b8b90b1da7314ac",
+      "bytes": 4460,
+      "sha256": "cf20f99a5f906a9ad3484b31d094fc39ecfe9858b659e1476a3e35a7dac99f19"
+    },
+    {
+      "path": "Studio/Tools/environment/review_first_descent.py",
+      "git_blob": "794dc6fa5baf016f050aadab75930fa8b8016c27",
+      "bytes": 4721,
+      "sha256": "5e94fe16ea3405693def1bd43b9a2035cd20a8afcb61210de0d42d44c75468ed"
+    },
+    {
+      "path": "scripts/create_valdris_prologue.py",
+      "git_blob": "c52a1a15c8e5956c2bdaa36b91465d5d0337dab9",
+      "bytes": 6217,
+      "sha256": "50b1ab17bc6030959e1df58fa39791e88a5823f9bfa6564b554c1deb2642c98f"
+    },
+    {
+      "path": "scripts/first_descent_art.py",
+      "git_blob": "657ab2eae9a870db2247852a541f185ac6dd5030",
+      "bytes": 6468,
+      "sha256": "8d2005adbae78dcce85b0106405129e0f2511f752cee33751b3761884dff0291"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    }
+  ],
+  "context_only": [
+    {
+      "path": "ContentSource/FirstDescent/SM_Descent_Hall.glb",
+      "git_blob": "26ef0caf02ea139bdcc81a157390640f1292c5b3",
+      "bytes": 5626248,
+      "sha256": "4766511fa39e8170a96b3adb41e2033f678b9cf0ce060c98964d3f556cfa25e4"
+    },
+    {
+      "path": "ContentSource/FirstDescent/SM_Descent_Veyr.glb",
+      "git_blob": "c88c2116e07f9653af85f5afcd217b5df9ac20a1",
+      "bytes": 5010228,
+      "sha256": "9adfd48bc9c9d177ce3eb99344ef1c937971c0ea62a3b382fa91abfbef5a7a89"
+    },
+    {
+      "path": "ContentSource/FirstDescent/SM_Descent_Descent.glb",
+      "git_blob": "e3ce322e582ebce34e17e4087efcae67bb34615e",
+      "bytes": 3702668,
+      "sha256": "04306eeb6d2077abff0615a2707078353b106590d52f6e258d2fb95213eb810f"
+    }
+  ],
+  "prior_drafts": "proof/imports.json",
+  "import_sequence": "checkpoint.md",
+  "adapted_glb_tools": "https://github.com/eidolon-game/eidolon-main/tree/255a51649372993940a3aa42aed6482cdc95cb89/ContentSource/ReviewVeyrDoor",
+  "direction_reference": "https://github.com/eidolon-game/eidolon-main/blob/ecc81672d209046dd999cc84a1860a8d53000ad2/docs/game/prima-discesa-regia-cinque-minuti.md",
+  "adapted_code": "https://github.com/eidolon-game/eidolon-main/tree/fb97d0805950ce320ae9d89e30029aa21f6d7930/ContentSource/ReviewGuildStandard",
+  "candidate": {
+    "path": "ContentSource/ReviewValdrisWall/Court.glb",
+    "bytes": 8437128,
+    "sha256": "27d38e0226c6006824476842a50e46ede8736ad38922d93d8b0eecd1a1886741"
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0",
+    "blender": "4.3.2 Cycles CPU",
+    "ffmpeg": "7.1.5"
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "master": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "candidate": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "bytes": 1228676,
+    "triangles": -1472,
+    "vertices": 5250,
+    "materials": 1,
+    "primitives": 1,
+    "images": 3,
+    "texels": 1572864,
+    "perimeter_parts": 392,
+    "paving_triangles": 0
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "Court.glb": {
+      "bytes": 8437128,
+      "sha256": "27d38e0226c6006824476842a50e46ede8736ad38922d93d8b0eecd1a1886741"
+    },
+    "README.md": {
+      "bytes": 8647,
+      "sha256": "95dbeeff6dbcfb97f424debf1b0ee222a07975cec0525a7d328f3778c4a9fe0e"
+    },
+    "acceptance.md": {
+      "bytes": 4000,
+      "sha256": "d2b0731fddc91564c58b44b07ed75aebc8af4320fe7e0c9215c830e40b745c93"
+    },
+    "build.py": {
+      "bytes": 7454,
+      "sha256": "8551984c8ff16f8f47066bf8714cc28230c7022360605a063678823bfd59aa9c"
+    },
+    "checkpoint.md": {
+      "bytes": 9766,
+      "sha256": "3a87646cc5a923714af46c4f2dc24e06d1d9bd43b6e28d058b15337d67361397"
+    },
+    "imports.py": {
+      "bytes": 3175,
+      "sha256": "453ff777fcf45bef18599170cab3eeda862c5dac20ca7a1eb33b7087235757c6"
+    },
+    "proof/approach_after.png": {
+      "bytes": 1989619,
+      "sha256": "f53f7750146d1344fe23e00da66579a986518c298e4d34cdeac893f0171cd467"
+    },
+    "proof/approach_before.png": {
+      "bytes": 1970859,
+      "sha256": "049c8ed4ba8ec3aafa53c346296dc7ef17556e298956846b1367506534f7ebf5"
+    },
+    "proof/checks.json": {
+      "bytes": 6570,
+      "sha256": "524f631200df06aa9e7dd73be1aa2e7b07a10154bad28e27283b47d5c5d495c3"
+    },
+    "proof/court_after.png": {
+      "bytes": 1938521,
+      "sha256": "67e08c44d9dfe93120360bafaa06332c78c8b98ce09b86825ee6b6d1c629b297"
+    },
+    "proof/court_before.png": {
+      "bytes": 1885087,
+      "sha256": "ddd25246bf791b7027be87d35419ef01545bf516081c9aa2744799de7f454e6c"
+    },
+    "proof/detail_after.png": {
+      "bytes": 1666745,
+      "sha256": "72c1ac74738beb580a052a2f537249ff9a38275c4115786c07d319f6130b67a1"
+    },
+    "proof/detail_before.png": {
+      "bytes": 1716617,
+      "sha256": "f9bf983b6aa3d3955218973c8eb4ac032e8997713828d94a1ade1cc3be52fc28"
+    },
+    "proof/imports.json": {
+      "bytes": 6891,
+      "sha256": "b1bdae0f6f7b9a4eaca104fc717c86025fc36a5270e8b608ff6797b8d5a75c4c"
+    },
+    "proof/return.mp4": {
+      "bytes": 4033094,
+      "sha256": "872ffee504f46f5c7185571b8817eb49f8c168cb4e7885ff6d0cd9a2591f22b7"
+    },
+    "proof/return_after.png": {
+      "bytes": 1970263,
+      "sha256": "785ef8d89e9af70b49ad09da945a83bd652edf9345113b6ab104ec434a467e72"
+    },
+    "proof/return_before.png": {
+      "bytes": 1952926,
+      "sha256": "7b2b243161d902de43bab9aa82ac8934cfec7626b57ac0f7837d9d1f3ff00635"
+    },
+    "render.py": {
+      "bytes": 6297,
+      "sha256": "08cf8e88fdb11d1f452c16d12dd53ccd3a6910b2dec809c5d64834f6c3887684"
+    },
+    "verify.py": {
+      "bytes": 12284,
+      "sha256": "75ca313c383b87fb39281f2e597b4d68c66bd35bdcf1e2eb05dc267c45534b52"
+    },
+    "wall.py": {
+      "bytes": 11851,
+      "sha256": "e007454c374271279c496b7b8a61a2dcb8ec2d0e6d66400ec7a7d9b2859c030c"
+    }
+  }
+}
