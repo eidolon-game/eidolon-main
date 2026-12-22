@@ -1,0 +1,256 @@
+[
+  {
+    "segment": "02-E-M",
+    "ids": [
+      "ch_02_sc_004_dl_008",
+      "ch_02_sc_004_dl_009"
+    ],
+    "reason": "Didascalia 004 prima di 008 contro inserto 007. Per #111 le ispezioni iniziano dopo 009. Conservare il testo e confermare la regia.",
+    "area": "regia",
+    "numero": 1
+  },
+  {
+    "segment": "02-E-M",
+    "ids": [
+      "ch_02_sc_004_dl_001"
+    ],
+    "reason": "Confermare l’etichetta temporanea Bambino / Child prima del nome pronunciato da Elara.",
+    "area": "regia",
+    "numero": 2
+  },
+  {
+    "segment": "02-E-M",
+    "ids": [
+      "pd2_drawings_text",
+      "pd2_clothes_text",
+      "pd2_register_text"
+    ],
+    "reason": "Descrizioni dei reperti proposte. Validare la dicitura senza inventare data, luogo o testo del registro.",
+    "area": "regia",
+    "numero": 3
+  },
+  {
+    "segment": "03-Riven",
+    "ids": [
+      "ch_03_sc_001_dl_002",
+      "ch_03_sc_001_dl_003"
+    ],
+    "reason": "Interruzione di riferimento dopo 002. Riprendere 002 se incompleta, 003 se confermata. La collocazione è una proposta della regia C7.",
+    "area": "regia",
+    "numero": 4
+  },
+  {
+    "segment": "03-Riven",
+    "ids": [
+      "ch_03_sc_006_dl_001",
+      "ch_03_sc_006_dl_002",
+      "ch_03_sc_006_dl_003",
+      "ch_03_sc_006_dl_004"
+    ],
+    "reason": "Due coppie esclusive in revisione. Nel prototipo ci sono due sole righe per il capitolo. Non anteporle allo scambio.",
+    "area": "regia",
+    "numero": 5
+  },
+  {
+    "segment": "03-B01",
+    "ids": [
+      "ch_03_sc_007_dl_001",
+      "ch_03_sc_007_dl_002",
+      "ch_03_sc_007_dl_003",
+      "ch_03_sc_007_dl_004",
+      "ch_03_sc_007_dl_005",
+      "ch_03_sc_007_dl_006",
+      "ch_03_sc_007_dl_007",
+      "ch_03_sc_007_dl_008"
+    ],
+    "reason": "Confermare disponibilità di ciascun invito e relativo collegamento a Quest. Nessuna squadra obbligatoria.",
+    "area": "regia",
+    "numero": 6
+  },
+  {
+    "segment": "03-B01",
+    "ids": [
+      "ch_03_sc_004_dl_003"
+    ],
+    "reason": "Stessa battuta inglese dell’avventuriero del prototipo, testo IT del copione e secondo veterano come parlante. Confermare il raccordo alla Gilda.",
+    "area": "regia",
+    "numero": 7
+  },
+  {
+    "segment": "C04",
+    "ids": [
+      "ch_04_sc_001_dl_003"
+    ],
+    "reason": "Il vecchio mq_04_line_1 indica il Custode. Il copione assegna Ricorda al mostro morente del piano 90. Una sola occorrenza.",
+    "area": "regia",
+    "numero": 8
+  },
+  {
+    "segment": "C06",
+    "ids": [
+      "route_outer_camp",
+      "route_edran_met",
+      "lost_memories",
+      "ch_06_sc_002_dl_003"
+    ],
+    "reason": "Decidere se la visita è obbligatoria o laterale e quando consegnare il diario. In B03 la chiusura 002/003 segue entrambe le alternative di 003.",
+    "area": "regia",
+    "numero": 9
+  },
+  {
+    "segment": "C17",
+    "ids": [
+      "route_call_riven",
+      "route_call_iris",
+      "route_call_selene"
+    ],
+    "reason": "Tenere la richiesta tecnica di aiuto distinta dal confronto privato e dalle risposte politiche. Nessun punteggio dedotto.",
+    "area": "regia",
+    "numero": 10
+  },
+  {
+    "segment": "C19",
+    "ids": [
+      "mem_lost"
+    ],
+    "reason": "Definire quali testimonianze contano per le memorie. Il diario di Edran resta una pista separata.",
+    "area": "regia",
+    "numero": 11
+  },
+  {
+    "segment": "C20",
+    "ids": [
+      "sq_eidolon_aid",
+      "route_aid_requested",
+      "route_aid_beacon",
+      "eidolon_aid"
+    ],
+    "reason": "Identità e disponibilità del beneficiario da confermare. Mostrare questi testi tecnici solo nel caso separato di missione attiva.",
+    "area": "regia",
+    "numero": 12
+  },
+  {
+    "segment": "C22",
+    "ids": [
+      "noah_disappeared",
+      "ch_22_sc_003_dl_004"
+    ],
+    "reason": "Il segnale di ricerca non annuncia la sparizione. Dopo la storia della spada non dedurre trasferimenti, un tutore o un ritorno a Valdris.",
+    "area": "regia",
+    "numero": 13
+  },
+  {
+    "segment": "C23",
+    "ids": [
+      "ch_23_sc_001_dl_001",
+      "ch_23_sc_001_dl_002",
+      "ch_23_sc_001_dl_003"
+    ],
+    "reason": "Confronto con Riven solo se previsto. Nessuna conseguenza o morte implicita.",
+    "area": "regia",
+    "numero": 14
+  },
+  {
+    "segment": "C24",
+    "ids": [
+      "ch_24_sc_002_dl_002",
+      "sec_origin"
+    ],
+    "reason": "Chiarire il referente di portarcelo via e la verifica indipendente della conoscenza. Non attribuire requisiti con il solo dialogo.",
+    "area": "regia",
+    "numero": 15
+  },
+  {
+    "segment": "C25",
+    "ids": [
+      "ch_25_sc_001_dl_003",
+      "ch_25_sc_002_dl_001",
+      "ch_25_sc_002_dl_003"
+    ],
+    "reason": "Conservare le note fra parentesi in tabella, mostrare solo display per i presenti. Aiden arriva via messaggero.",
+    "area": "regia",
+    "numero": 16
+  },
+  {
+    "segment": "C26",
+    "ids": [
+      "loc26_freedom"
+    ],
+    "reason": "La quarta opzione richiede requisiti confermati esternamente. Definire le prove esatte senza anticipare l’opzione agli altri profili.",
+    "area": "regia",
+    "numero": 17
+  },
+  {
+    "segment": "C04",
+    "ids": [
+      "loc04_p004_0",
+      "loc04_p007_0",
+      "loc04_p020_0"
+    ],
+    "reason": "Nei dati dei piani i titoli sono Condotti delle Paratoie / Sluice Conduits, Hall of Pillars e Roots in the Rift. Qui si leggono le varianti HUD. Scegliere una nomenclatura comune.",
+    "area": "regia",
+    "numero": 18
+  },
+  {
+    "segment": "C04",
+    "ids": [
+      "loc04_guardian"
+    ],
+    "reason": "Il prototipo usa Guardian, il copione inglese di lavoro indica Custodian. Conservare il prompt esistente finché Regia non decide.",
+    "area": "regia",
+    "numero": 19
+  },
+  {
+    "segment": "C23",
+    "ids": [
+      "loc23_trial_will",
+      "loc23_law_will",
+      "loc23_trial_life",
+      "loc23_law_life"
+    ],
+    "reason": "Il testo tecnico della Volontà cita 2 o 5. La rotta usa stazioni interne 1 e 4. Per Vita cita un germoglio mentre la prova tecnica richiede un avversario. Confrontare le alternative descrittive. Non mostrare entrambi i testi insieme.",
+    "area": "regia",
+    "numero": 20
+  },
+  {
+    "segment": "03-Riven",
+    "ids": [
+      "loc03_greet3",
+      "loc03_riven_mark"
+    ],
+    "reason": "La descrizione di mq_03 ripropone l’incontro con Noah. Da C7 usare solo il saluto e la guida a Riven del capitolo 3.",
+    "area": "regia",
+    "numero": 21
+  },
+  {
+    "numero": 22,
+    "segment": "02-E-M",
+    "ids": [
+      "ch_02_sc_005_dl_002",
+      "ch_02_sc_005_dl_003",
+      "ch_02_sc_005_dl_005",
+      "ch_02_sc_003_dl_001",
+      "ch_02_sc_004_dl_008",
+      "ch_02_sc_007_dl_001",
+      "ch_02_sc_007_dl_002",
+      "ch_02_sc_007_dl_006",
+      "ch_02_sc_007_dl_010"
+    ],
+    "area": "regia",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/4b3c6d50874061fb05a140f641a3f3011f95e5ed/tests/first_descent/en_review.json",
+    "reason": "Nove formulazioni inglesi divergono dalla prova #173. Confrontare con il testo IT prima di adottare una variante."
+  },
+  {
+    "numero": 23,
+    "segment": "02-E-M",
+    "ids": [
+      "ch_02_sc_005_dl_001",
+      "ch_02_sc_005_dl_003",
+      "ch_02_sc_005_dl_005",
+      "ch_02_sc_003_dl_001"
+    ],
+    "area": "regia",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/4b3c6d50874061fb05a140f641a3f3011f95e5ed/tests/first_descent/en_review.json",
+    "reason": "Uniformare le etichette dei ruoli Clerk / Guild clerk e Guard / Dormitory warden."
+  }
+]
