@@ -1,0 +1,160 @@
+{
+  "window": "05:00–15:00",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "previous_window": "00:00–05:00 excluded, no cumulative count",
+  "direction": {
+    "pr": 111,
+    "head": "ecc81672d209046dd999cc84a1860a8d53000ad2",
+    "file": "docs/game/prima-discesa-regia-cinque-minuti.md",
+    "lines": [
+      98,
+      100
+    ],
+    "times": "proposal only, ends at 06:00"
+  },
+  "inventory_unit": "Review leads, not a count of actors, objects instantiated or finished assets",
+  "timed": [
+    {
+      "segment": "K",
+      "range": "05:00–05:14 (tail)",
+      "subject": "folded clothes",
+      "finding": "No matching folded prop verified. Worn costume is separate."
+    },
+    {
+      "segment": "L",
+      "range": "05:14–05:36",
+      "subject": "birth record",
+      "finding": "No specific mesh verified. Not the Guild ledger in #141."
+    },
+    {
+      "segment": "M",
+      "range": "05:36–06:00",
+      "subject": "noah_civilian_vest",
+      "finding": "Selected. Original procedural garment shell, proposed_not_registered, no fitted character confirmed."
+    }
+  ],
+  "untimed_follow_up": {
+    "time_assignment": null,
+    "limit": "Next chapter, no verified attribution of start, completion or duration within 06:00–15:00.",
+    "leads": [
+      {
+        "subject": "Wooden horse on bench, optional",
+        "status": "PR #117, no duplication"
+      },
+      {
+        "subject": "Riven after checkpoint",
+        "target": "abyss_001_riven",
+        "xyz_cm": [
+          700,
+          500,
+          110
+        ],
+        "status": "ATargetPoint and dialogue, no confirmed Riven mesh for this scene"
+      },
+      {
+        "subject": "Adventurer on return",
+        "target": "guild_registration",
+        "xyz_cm": [
+          -150,
+          390,
+          110
+        ],
+        "status": "Interaction anchor, no independent model confirmed for the speaker"
+      }
+    ]
+  },
+  "scope": {
+    "chosen_asset_count": 1,
+    "new_game_clearances": 0,
+    "other_garments_generated": 0,
+    "rig": false,
+    "unreal": false,
+    "game": false
+  },
+  "reservation_check_before_ticket": {
+    "issue_count": 28,
+    "comments": 139,
+    "open_pr_count": 90,
+    "changed_paths_including_repeats": 1119,
+    "branch_names": 113,
+    "matches_on_source_evidence_or_reserved_paths": [],
+    "ticket": 142
+  },
+  "preceding_studies_read_only": [
+    {
+      "pr": 112,
+      "head": "b8f17657defaa3d8dd79486719dd4ef9c1c064a3",
+      "file": "ContentSource/ReviewMortarLeech/MortarLeech.glb"
+    },
+    {
+      "pr": 115,
+      "head": "c29429362a13ff53b868429ceea04cbe0a30da2d",
+      "file": "ContentSource/ReviewRecruitSword/ValdrisRecruitSword.glb"
+    },
+    {
+      "pr": 117,
+      "head": "4252d8415e04f7dfefa44b4ae3a0c30124d8bd4b",
+      "file": "ContentSource/ReviewNoahToy/NoahToy.glb"
+    },
+    {
+      "pr": 119,
+      "head": "004509def49461259b2aa494f93538ef0803b2e6",
+      "file": "ContentSource/ReviewGrate/Grate.glb"
+    },
+    {
+      "pr": 121,
+      "head": "0071deac630494475ec3cf1aae143e95efc2c0b1",
+      "file": "ContentSource/ReviewCatacombStone/Catacombs.glb"
+    },
+    {
+      "pr": 123,
+      "head": "fb97d0805950ce320ae9d89e30029aa21f6d7930",
+      "file": "ContentSource/ReviewGuildStandard/Hall.glb"
+    },
+    {
+      "pr": 125,
+      "head": "12bc76ff008d7780d00986b2465d9ef3c4ba90db",
+      "file": "ContentSource/ReviewBorerHead/Head.glb"
+    },
+    {
+      "pr": 127,
+      "head": "255a51649372993940a3aa42aed6482cdc95cb89",
+      "file": "ContentSource/ReviewVeyrDoor/Veyr.glb"
+    },
+    {
+      "pr": 129,
+      "head": "12829d0ff18d2b71a8f66a9fad9079ea2296cc58",
+      "file": "ContentSource/ReviewValdrisWall/Court.glb"
+    },
+    {
+      "pr": 131,
+      "head": "d43194c101095c17cf4bc419fcb140b884d169c1",
+      "file": "ContentSource/ReviewAbyssEntrance/Descent.glb"
+    },
+    {
+      "pr": 133,
+      "head": "7611a0b304c8b943a9ad95e1ad7611c6657ecea0",
+      "file": "ContentSource/ReviewTorchMotion/Torch.glb"
+    },
+    {
+      "pr": 135,
+      "head": "49b7c01831a0f96f08ac4ef673f4a7d1e442a55c",
+      "file": "ContentSource/ReviewAnomalyMotion/Anomaly.glb"
+    },
+    {
+      "pr": 137,
+      "head": "36ff34aa7a9d71231da6467c493475c724c127dc",
+      "file": "ContentSource/ReviewGuildBunk/GuildBunk.glb"
+    },
+    {
+      "pr": 139,
+      "head": "c86348d4f3979f2aada21353f7a402f353cf881e",
+      "file": "ContentSource/ReviewGuildDesk/GuildDesk.glb"
+    },
+    {
+      "pr": 141,
+      "head": "35eac87ef53e0a6466f2b3b37e7c10b2f99f2117",
+      "file": "ContentSource/ReviewGuildLedger/GuildLedger.glb"
+    }
+  ]
+}

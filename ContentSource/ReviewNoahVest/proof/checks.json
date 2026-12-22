@@ -1,0 +1,295 @@
+{
+  "blender": "4.3.2",
+  "before": {
+    "sha256": "28efdfd6dcc13d017b5881df0a31dbae609b8ec6dc19d72042b3c847bca144c0",
+    "bytes": 19196,
+    "material": "noah_civilian_vest",
+    "primitive_count": 1,
+    "double_sided": true,
+    "images_1024": {},
+    "vertices": 441,
+    "triangles": 768,
+    "triangle_positions_match": true,
+    "minimum_area_mm2": 158.7688,
+    "boundary_loops_edges": [
+      48,
+      48
+    ],
+    "size_cm": [
+      25.0,
+      15.6,
+      26.88
+    ],
+    "minimum_cm": [
+      -12.5,
+      -7.8,
+      47.04
+    ],
+    "maximum_cm": [
+      12.5,
+      7.8,
+      73.92
+    ],
+    "contact_triangle_pairs": null,
+    "projection_1440x1040": {
+      "front": {
+        "eye_m": [
+          0.255,
+          -0.887,
+          0.803
+        ],
+        "target_m": [
+          0,
+          0,
+          0.605
+        ],
+        "lens_mm": 60,
+        "distance_m": 0.944,
+        "bounds_px": [
+          406.0,
+          162.3,
+          1048.1,
+          914.5
+        ]
+      },
+      "medium": {
+        "eye_m": [
+          -0.78,
+          -1.88,
+          0.94
+        ],
+        "target_m": [
+          0,
+          0,
+          0.615
+        ],
+        "lens_mm": 50,
+        "distance_m": 2.061,
+        "bounds_px": [
+          601.6,
+          391.9,
+          835.3,
+          674.9
+        ]
+      },
+      "close": {
+        "eye_m": [
+          -0.168,
+          -0.438,
+          0.692
+        ],
+        "target_m": [
+          0,
+          -0.06,
+          0.594
+        ],
+        "lens_mm": 65,
+        "distance_m": 0.425,
+        "bounds_px": [
+          -190.9,
+          -446.4,
+          1242.6,
+          1285.9
+        ]
+      },
+      "back": {
+        "eye_m": [
+          -0.713,
+          0.672,
+          0.753
+        ],
+        "target_m": [
+          0,
+          0,
+          0.607
+        ],
+        "lens_mm": 64,
+        "distance_m": 0.991,
+        "bounds_px": [
+          460.1,
+          171.7,
+          1005.7,
+          938.3
+        ]
+      }
+    }
+  },
+  "after": {
+    "sha256": "c372b9cef11f7ce840fac4cbb71bcb42f52d5934d3c92fae962d2c983a70a5b1",
+    "bytes": 1282632,
+    "material": "M_NoahVest16",
+    "primitive_count": 1,
+    "double_sided": true,
+    "images_1024": {
+      "T_Vest16_BC": {
+        "sha256": "72360b0f962f15130f875c672886c88e760c9ed1959fa2d841fc90597b09faae",
+        "bytes": 418075
+      },
+      "T_Vest16_N": {
+        "sha256": "b9adc76f83a1164fd68fc1c8c5707d75e6a22e9aed2b3754cc27555f786b3ee5",
+        "bytes": 466310
+      },
+      "T_Vest16_ORM": {
+        "sha256": "a3448e23f06a1a7d995dd3f2bd3d42bacb12b66b6b8e3a3004e16c30daa397d5",
+        "bytes": 233008
+      }
+    },
+    "vertices": 2838,
+    "triangles": 4536,
+    "triangle_positions_match": true,
+    "minimum_area_mm2": 1.13638,
+    "boundary_loops_edges": [
+      16,
+      16,
+      100
+    ],
+    "size_cm": [
+      25.1999,
+      17.5764,
+      27.8746
+    ],
+    "minimum_cm": [
+      -12.5981,
+      -9.3586,
+      46.2616
+    ],
+    "maximum_cm": [
+      12.6018,
+      8.2177,
+      74.1362
+    ],
+    "contact_triangle_pairs": {
+      "trim_cloth": [
+        557,
+        89,
+        101
+      ],
+      "fastening_pairs": [
+        {
+          "tab_left_cloth": 32,
+          "tab_right_cloth": 32,
+          "toggle_right": 23,
+          "cord_left": 42,
+          "cord_toggle": 40,
+          "cord_right": 24
+        },
+        {
+          "tab_left_cloth": 32,
+          "tab_right_cloth": 30,
+          "toggle_right": 22,
+          "cord_left": 44,
+          "cord_toggle": 40,
+          "cord_right": 32
+        },
+        {
+          "tab_left_cloth": 30,
+          "tab_right_cloth": 29,
+          "toggle_right": 27,
+          "cord_left": 35,
+          "cord_toggle": 40,
+          "cord_right": 32
+        }
+      ],
+      "nonadjacent_self_hits_by_part": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "projection_1440x1040": {
+      "front": {
+        "eye_m": [
+          0.255,
+          -0.887,
+          0.803
+        ],
+        "target_m": [
+          0,
+          0,
+          0.605
+        ],
+        "lens_mm": 60,
+        "distance_m": 0.944,
+        "bounds_px": [
+          416.0,
+          168.2,
+          1027.2,
+          928.4
+        ]
+      },
+      "medium": {
+        "eye_m": [
+          -0.78,
+          -1.88,
+          0.94
+        ],
+        "target_m": [
+          0,
+          0,
+          0.615
+        ],
+        "lens_mm": 50,
+        "distance_m": 2.061,
+        "bounds_px": [
+          602.6,
+          395.8,
+          834.5,
+          680.0
+        ]
+      },
+      "close": {
+        "eye_m": [
+          -0.168,
+          -0.438,
+          0.692
+        ],
+        "target_m": [
+          0,
+          -0.06,
+          0.594
+        ],
+        "lens_mm": 65,
+        "distance_m": 0.425,
+        "bounds_px": [
+          -110.2,
+          -408.0,
+          1230.0,
+          1318.1
+        ]
+      },
+      "back": {
+        "eye_m": [
+          -0.713,
+          0.672,
+          0.753
+        ],
+        "target_m": [
+          0,
+          0,
+          0.607
+        ],
+        "lens_mm": 64,
+        "distance_m": 0.991,
+        "bounds_px": [
+          455.3,
+          168.3,
+          1009.5,
+          960.1
+        ]
+      }
+    }
+  }
+}
