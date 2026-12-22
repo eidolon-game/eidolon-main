@@ -6,6 +6,14 @@ Guardare la punta sinistra tra F105 e F113, poi il destro a F120. L'anello a ter
 
 ![Carico, spinta e stacco in B](proof/contact.jpg)
 
+## Revisione 2
+
+[Riserva](https://github.com/eidolon-game/eidolon-main/issues/229#issuecomment-7969387498) · [Prima versione](https://github.com/eidolon-game/eidolon-main/tree/fb29a62a77e339b7d7ddef56f26a78636e98e965/ContentSource/KaelSprint) · [Corsa di riferimento](https://github.com/eidolon-game/eidolon-main/tree/3a5be88daa39874aa0e137aac2926f11a76a337c/ContentSource/KaelContinuity)
+
+La corsa ordinaria prima e dopo lo sprint ora coincide con quella della seconda revisione di #208. Anche il passaggio dal recupero con W di #232 a Shift usa lo stesso ciclo. Nel tratto condiviso, il confronto in locale a 960 Hz sullo stesso R02 segue 1 153 pose in due cicli, compresa la chiusura. Si confrontano F0–72 di #208, F146–218 di #232, F0–72 e F198–270 di questa azione. Lo scarto massimo fra le suole a fase uguale passa da 7,224 mm a zero. La differenza precedente era sul destro in volo a F11,25. Lungo la frenata da 650 a 400 cm/s la deriva massima del sinistro durante l’appoggio passa da 1,173 a 0,544 mm, sempre a 960 Hz. Lo scarto tra due pose e la deriva durante un contatto sono due misure distinte.
+
+In entrambe le riprese «Deriva max» mostra la misura a 240 Hz per tutto il tratto evidenziato, compresi gli istanti successivi a quello in campo. Serve a confrontare le cinque fasi a pari campionamento. Nel controllo a 960 Hz emergono anche i piccoli spostamenti tra due chiavi.
+
 ## Leggere il movimento
 
 A riproduce su R02 il criterio della [preview integrata](https://github.com/eidolon-game/eidolon-main/blob/e99cb82b59bc14a30250f8c1a18ce4c5254b8806/Source/Eidolon/EidolonCharacter.cpp#L210-L223). La velocità divisa per 87,2 cm/s è limitata a 2×, quindi la stessa Walk scorre al massimo per tutto il percorso. B parte dalla corsa di [#208](https://github.com/eidolon-game/eidolon-main/pull/208). All'aumentare della velocità il busto si inclina, si alza il tallone in recupero, il braccio opposto accompagna il ginocchio e il piede passa dall'ingresso di tallone a quello di avampiede.
@@ -32,18 +40,22 @@ Le rampe di 33 fotogrammi sono un'ipotesi visiva. Per ciascuna rampa la frazione
 
 ## Controlli su R02
 
-`Sprint.blend` contiene una sola azione `B_Kael_Sprint`, 67 curve locali, 17 ossa con nomi e matrici di riposo invariati. Nessuna chiave su Root o sulla scala. L'IK analitica delle due gambe mantiene le lunghezze e risolve il perno sul tallone o in punta. Subito dopo la spinta il piede continua a compensare il moto esterno per un quarto di fotogramma, finché la punta si libera. Le etichette dei marker conservano i tempi frazionari. La loro posizione sulla timeline di Blender è arrotondata al fotogramma intero.
+`Sprint.blend` contiene una sola azione `B_Kael_Sprint`, 67 curve locali, 17 ossa con nomi e matrici di riposo invariati. Nessuna chiave su Root o sulla scala. L'IK analitica delle due gambe mantiene le lunghezze e risolve il perno sul tallone o in punta. Il moto sul piano inizia 0,65 fotogrammi dopo lo stacco e finisce 0,55 fotogrammi prima della posa successiva. L’altezza e la rotazione della suola seguono il tempo originale. Quando l’ingresso avviene sul tallone, il perno si sposta dalla punta al tallone in volo. I quaternioni sono normalizzati con segno continuo. Le etichette dei marker conservano i tempi frazionari. La loro posizione sulla timeline di Blender è arrotondata al fotogramma intero.
 
-`verify.py` riapre la sorgente, importa di nuovo R02 e riassegna l'azione. Misura a 240 Hz su 97 vertici per suola già deformati. Le matrici di posa differiscono di meno di 0,00000072 dopo la riassegnazione. Stesso limite nel confronto a 120 Hz dei tratti ordinari con la corsa iniziale di #208. I cicli ripetuti a regime e la giunzione tra F270 e F0 rimangono sotto 0,000001. Il test riguarda la sorgente Blender.
+`verify.py` riapre la sorgente, importa di nuovo R02 e riassegna l'azione. Misura a 240 Hz su 97 vertici per suola già deformati. Le matrici di posa differiscono di meno di 0,00000084 dopo la riassegnazione. Scarto inferiore a 0,00000072 nel confronto a 240 Hz dei tratti ordinari con la corsa iniziale di #208. I cicli ripetuti a regime e la giunzione tra F270 e F0 rimangono sotto 0,000001. La riapertura della scena completa con i 17 oggetti deformati ha ritrovato i vertici delle suole entro 0,0003 mm sulle 271 pose a 60 Hz. Il test riguarda la sorgente Blender.
 
 | Massimo spostamento orizzontale di un punto della suola sotto 2 mm dal piano | A | B |
 |---|---:|---:|
-| Corsa iniziale e ritorno | 579,177 mm | 0,590 mm |
+| Corsa iniziale e ritorno | 579,177 mm | 0,390 mm |
 | Accelerazione | 1 089,215 mm | 0,382 mm |
-| Sprint a regime | 1 214,593 mm | 0,328 mm |
+| Sprint a regime | 1 214,593 mm | 0,322 mm |
 | Rallentamento | 1 110,251 mm | 0,358 mm |
 
-La misura riparte quando lo stesso vertice esce dalla fascia o cambia il tratto. Include il rotolamento in ingresso e uscita. La seconda misura confronta il punto più basso con la sua posizione a suola piana durante ogni appoggio programmato. In B lo scarto massimo è 0,0013 mm. Nessun incrocio rilevato tra stivali o tra polsini e centro della camicia a 60 Hz. Nessun incrocio in B tra le mani e le zone selezionate di panno, cuoio, pelle ingrassata e spalle a 120 Hz. Restano fuori dal controllo le altre coppie e gli istanti fra campioni.
+La misura riparte quando lo stesso vertice esce dalla fascia o cambia il tratto. Include il rotolamento in ingresso e uscita. La seconda misura confronta il punto più basso con la sua posizione a suola piana durante ogni appoggio programmato. In B lo scarto massimo è 0,0012 mm. Nessun incrocio rilevato tra stivali o tra polsini e centro della camicia a 60 Hz. Nessun incrocio in B tra le mani e le zone selezionate di panno, cuoio, pelle ingrassata e spalle a 120 Hz. Restano fuori dal controllo le altre coppie e gli istanti fra campioni.
+
+### Orlo e stivale
+
+Prova distinta, sulla stessa azione. Si selezionano i triangoli con centro fra 28 e 45 cm dal suolo in riposo su Panno, Cuoio e Pelle ingrassata. Per le due parti dello stivale si escludono le facce con componente verticale della normale unitaria di valore assoluto pari o superiore a 0,75. Su R02, il pilota nei video, l’orlo interseca lo stivale in 271 fotogrammi su 271. Nel controllo locale su R03Fit nessun incrocio rilevato fra le stesse zone in queste pose. I 2 161 campioni a 480 Hz coincidono per matrici e punti delle suole fra i due modelli. La verifica di vestibilità e la scelta del corpo rimangono ad Asset 3D e Brendon. Nessuna modifica alle mesh.
 
 ## Rischio di ricampionamento
 
@@ -51,14 +63,14 @@ Una copia temporanea dell'azione conserva soltanto una chiave ogni 2, 4 o 8 camp
 
 | Chiavi | Errore XY massimo | Altezza minima | Altezza massima | Campioni persi |
 |---|---:|---:|---:|---:|
-| 120 Hz | 1,895 mm | −0,901 mm | 4,342 mm | 3 |
-| 60 Hz | 3,215 mm | −3,288 mm | 6,163 mm | 12 |
-| 30 Hz | 31,728 mm | −10,747 mm | 15,250 mm | 39 |
+| 120 Hz | 0,494 mm | −0,901 mm | 4,253 mm | 3 |
+| 60 Hz | 2,761 mm | −3,288 mm | 5,859 mm | 12 |
+| 30 Hz | 23,867 mm | −10,747 mm | 13,523 mm | 33 |
 | 60 Hz con protezione degli appoggi | 0,000 mm | −0,001 mm | 1,566 mm | 0 |
 
 In quest'ultima prova soltanto il bacino e la catena coscia–tibia–piede del lato in appoggio conservano le chiavi a 240 Hz durante il contatto rilevato e per un campione ai due estremi. Restano 27 809 chiavi scalari su 72 427, senza appoggi persi o aggiunti nei campioni controllati. Si tratta di una prova in memoria, il sorgente conserva tutte le chiavi. Prima di adottarla occorre verificare anche i movimenti in volo e la capacità del formato di mantenere tempi non uniformi.
 
-Il peggior scarto orizzontale a 30 Hz cade a F172,75 sul sinistro, appena dopo lo stacco programmato. A 60 Hz cade a F180,75 sul destro in ingresso. Queste prove descrivono il diradamento delle chiavi in Blender. Vanno ripetute dopo l'import e la compressione con il formato scelto da Brendon. Non sono misure del frame rate del gioco.
+Il peggior scarto orizzontale a 30 Hz cade a F172,75 sul sinistro, appena dopo lo stacco programmato. A 60 Hz cade a F190,25 sul destro in uscita. Queste prove descrivono il diradamento delle chiavi in Blender. Vanno ripetute dopo l'import e la compressione con il formato scelto da Brendon. Non sono misure del frame rate del gioco.
 
 ## Ricostruzione
 
@@ -67,7 +79,7 @@ Usare una copia di lavoro dedicata. Il generatore riscrive la sorgente locale e 
 ```sh
 sha256sum -c SHA256SUMS
 WORK="$(mktemp -d "${PILOT_DIR}/sprint.XXXXXXXX")"
-BASE=0c373f7dd3cca067172fe3ba43138d38cf60edf8
+BASE=3a5be88daa39874aa0e137aac2926f11a76a337c
 git show "$BASE:ContentSource/KaelContinuity/Kael.blend" > "$WORK/Kael.blend"
 git show "$BASE:ContentSource/KaelContinuity/review.py" > "$WORK/stage.py"
 blender -t 4 -b --python-exit-code 1 -P motion.py -- "$PILOT_DIR/Kael.glb" "$WORK"

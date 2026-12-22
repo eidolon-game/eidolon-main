@@ -16,16 +16,16 @@
   },
   "reference": {
     "pr": 208,
-    "commit": "0c373f7dd3cca067172fe3ba43138d38cf60edf8",
+    "commit": "3a5be88daa39874aa0e137aac2926f11a76a337c",
     "directory": "ContentSource/KaelContinuity/",
     "sha256": {
-      "Kael.blend": "8ff597eb84bbaf976ad907382af36340d5e8fc5148a112e7fc6c4c72e149365a",
-      "review.py": "8c0c7716312227f2b11e0199c35dd0fd3ab5535b95a2472cee7c06cef31b5810"
+      "Kael.blend": "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47",
+      "review.py": "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e"
     }
   },
   "source": {
     "file": "Sprint.blend",
-    "sha256": "729325a702c1d74c1190ac895db7df5707a0096394931c929de3c0b0b554c105",
+    "sha256": "1581b16902b9ae6d17732a0a9f3c076bce204c2d1d922fd2ad26c812724dccf9",
     "blender": "4.3.2",
     "payload": "armature_and_action",
     "action": "B_Kael_Sprint",
@@ -225,7 +225,167 @@
       "60",
       "30",
       "60_plus_stance"
-    ]
+    ],
+    "reference_test_hz": 240,
+    "additional_offline_sample_hz": 960,
+    "additional_offline_drift_mm": 0.5436819924866343,
+    "local_scene_check": {
+      "blender": "4.3.2",
+      "sha256": "7417319f44cc69090dd9e7545844107094e0e84b4e7a682093274692dc6f716f",
+      "frames": 271,
+      "max_matrix_error": 8.148681902575561e-07,
+      "max_foot_error_mm": 0.00028942413031391844,
+      "markers": {
+        "0": "Plant L / 0",
+        "11": "Lift L / 11",
+        "36": "Plant L / 36",
+        "47": "Lift L / 47",
+        "72": "Shift down",
+        "83": "Lift L / 83",
+        "105": "650 cm/s",
+        "112": "Lift L / 112.5",
+        "135": "Plant L / 135",
+        "142": "Lift L / 142.5",
+        "165": "Shift up",
+        "172": "Lift L / 172.5",
+        "198": "400 cm/s",
+        "209": "Lift L / 209",
+        "234": "Plant L / 234",
+        "245": "Lift L / 245",
+        "18": "Plant R / 18",
+        "29": "Lift R / 29",
+        "54": "Plant R / 54",
+        "65": "Lift R / 65",
+        "89": "Plant R / 89.25",
+        "98": "Lift R / 97.75",
+        "120": "Plant R / 120",
+        "128": "Lift R / 127.5",
+        "150": "Plant R / 150",
+        "158": "Lift R / 157.5",
+        "181": "Plant R / 180.75",
+        "190": "Lift R / 190",
+        "216": "Plant R / 216",
+        "227": "Lift R / 227",
+        "252": "Plant R / 252",
+        "263": "Lift R / 263",
+        "270": "Cycle seam"
+      }
+    },
+    "additional_hem_test": {
+      "method": "local read-only comparison, unmodified R02 and R03Fit",
+      "meshes_in_videos": "R02 only",
+      "hem_hz": 60,
+      "matrices_and_soles_hz": 480,
+      "results": {
+        "action": "B_Kael_Sprint",
+        "source": "1581b16902b9ae6d17732a0a9f3c076bce204c2d1d922fd2ad26c812724dccf9",
+        "samples": 2161,
+        "frames": 271,
+        "R02": {
+          "hem_min": [
+            244,
+            308
+          ],
+          "hem_max": [
+            244,
+            308
+          ],
+          "frames_intersecting": 271
+        },
+        "Fit": {
+          "hem_min": [
+            0,
+            0
+          ],
+          "hem_max": [
+            0,
+            0
+          ],
+          "frames_intersecting": 0
+        },
+        "max_sole_change_mm": 0.0,
+        "max_matrix_change": 0.0,
+        "both_soles_identical": true
+      }
+    },
+    "additional_common_cycle": {
+      "rate_hz": 960,
+      "pr_232_commit": "ef1c8c572804b51cea84484bc1538f0f8eab3ad5",
+      "local": {
+        "reference": "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47",
+        "clock_hz": 60,
+        "sample_hz": 960,
+        "rig": [
+          "Root",
+          "Pelvis",
+          "Spine",
+          "Chest",
+          "Head",
+          "Arm.L",
+          "Forearm.L",
+          "Hand.L",
+          "Arm.R",
+          "Forearm.R",
+          "Hand.R",
+          "Thigh.L",
+          "Shin.L",
+          "Foot.L",
+          "Thigh.R",
+          "Shin.R",
+          "Foot.R"
+        ],
+        "comparison": "72 frames plus shared endpoint, in rig coordinates, 400 cm/s",
+        "clips": {
+          "reentry_146": {
+            "sha256": "8d4ba4a1c03d5888fee3871570abf78df8ad066fddba43cc5193e3406d794689",
+            "start": 146,
+            "matrix_max": 0.0,
+            "matrix_pre_end": 0.0,
+            "matrix_end": 0.0,
+            "sole_mm_max": 0.0,
+            "sole_mm_pre_end": 0.0,
+            "worst_at_reference": [
+              0.0,
+              "L",
+              0
+            ],
+            "contact_changes": 0
+          },
+          "sprint_0": {
+            "sha256": "1581b16902b9ae6d17732a0a9f3c076bce204c2d1d922fd2ad26c812724dccf9",
+            "start": 0,
+            "matrix_max": 0.0,
+            "matrix_pre_end": 0.0,
+            "matrix_end": 0.0,
+            "sole_mm_max": 0.0,
+            "sole_mm_pre_end": 0.0,
+            "worst_at_reference": [
+              0.0,
+              "L",
+              0
+            ],
+            "contact_changes": 0,
+            "track_error_m": 0.0
+          },
+          "sprint_198": {
+            "sha256": "1581b16902b9ae6d17732a0a9f3c076bce204c2d1d922fd2ad26c812724dccf9",
+            "start": 198,
+            "matrix_max": 0.0,
+            "matrix_pre_end": 0.0,
+            "matrix_end": 0.0,
+            "sole_mm_max": 0.0,
+            "sole_mm_pre_end": 0.0,
+            "worst_at_reference": [
+              0.0,
+              "L",
+              0
+            ],
+            "contact_changes": 0,
+            "track_error_m": 2.6645352591003757e-15
+          }
+        }
+      }
+    }
   },
   "review": {
     "videos": [
@@ -275,7 +435,8 @@
         0.34
       ]
     },
-    "rattoppo_access": false
+    "rattoppo_access": false,
+    "peak_legend": "Max 240 Hz drift within the entire active phase. The contact mask resets at each phase boundary."
   },
   "pending": [
     "Sviluppo: speeds, transitions, markers and interruptibility",
@@ -285,5 +446,16 @@
   ],
   "game_export": null,
   "unreal_tested": false,
-  "hashes": "SHA256SUMS"
+  "hashes": "SHA256SUMS",
+  "revision": 2,
+  "previous_commit": "fb29a62a77e339b7d7ddef56f26a78636e98e965",
+  "reservation": "https://github.com/eidolon-game/eidolon-main/issues/229#issuecomment-7969387498",
+  "previous_source_sha256": "729325a702c1d74c1190ac895db7df5707a0096394931c929de3c0b0b554c105",
+  "unchanged": [
+    "R02 bind pose",
+    "root",
+    "speed and distance curves",
+    "shift timing and foot markers",
+    "pelvis height at 60 fps"
+  ]
 }

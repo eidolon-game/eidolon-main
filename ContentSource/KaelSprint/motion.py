@@ -156,7 +156,7 @@ kick = curve(
 )
 
 
-def foot(f, side):
+def stride_target(f, side):
     a, _ = interval(f, side)
     w = ramp(f)
     start = ramp(a)
@@ -178,13 +178,46 @@ def foot(f, side):
     d += (reach - startval[0]) * fade
     angle += (32 + 8 * start - startval[2]) * fade
     lateral += (width - startval[3]) * fade
-    # At higher speeds match horizontal velocity at toe-off. The rolling toe
-    # remains over the plant until it has cleared the contact band.
-    if DOWN < f < NORMAL:
-        z = min(1.0, max(0.0, (f - a - duration(a) - 0.25) / 1.5))
-        u = z * z * (3 - 2 * z)
-        d += (lead + track(a)[0] - track(f)[0] - d) * (1 - u)
     return d, h, angle, lateral
+
+
+def ease(x):
+    t = max(0.0, min(1.0, x))
+    return t * t * (3 - 2 * t)
+
+
+# At the beginning and end of a swing, hold the XY print while the toe clears
+# or the heel approaches the ground. The vertical arc and launch clock are unchanged.
+def swing_clock(f, a, b, up, down):
+    first, last = a + up, b - down
+    span = min(3.0, (last - first) * 0.5)
+    if f <= first:
+        return a
+    if f >= last:
+        return b
+    return (
+        f - up * (1 - ease((f - first) / span)) + down * (1 - ease((last - f) / span))
+    )
+
+
+def foot(f, side):
+    a, b = interval(f, side)
+    d, h, angle, width = stride_target(f, side)
+    lift = a + duration(a)
+    if lift < f < b:
+        # Re-time the planar swing, keeping the vertical clearance and roll clock.
+        u = swing_clock(f, lift, b, 0.65, 0.55)
+        d, _, _, width = stride_target(u, side)
+        d += track(u)[0] - track(f)[0]
+        t = phase(f) - phase(a)
+        if ramp(b) < 0.6 and t > 26:
+            # Transfer from toe to heel in flight only for a heel-first landing.
+            pivot = -0.213 + 0.292 * ease((t - 26) / 5)
+        else:
+            pivot = -0.213
+    else:
+        pivot = -0.213 if angle >= 0 else 0.079
+    return d, h, angle, width, pivot
 
 
 def rot(axis, deg):
@@ -212,8 +245,7 @@ def pose(f, rest):
 
         thigh, shin, boot = map(name, ("Thigh", "Shin", "Foot"))
         upper, lower = rest[shin] - rest[thigh], rest[boot] - rest[shin]
-        dist, clear, alpha, width = foot(f, side)
-        pivot = -0.213 if alpha >= 0 else 0.079
+        dist, clear, alpha, width, pivot = foot(f, side)
         sole = Vector((rest[boot].x, pivot, 0))
         R[boot] = rot("X", alpha)
         ankle = Vector((sign * width, pivot - dist, clear)) + R[boot] @ (
@@ -280,8 +312,9 @@ def build(path, work):
                 @ delta[b.name]
                 @ base
             ).to_quaternion()
-            if b.name in prev:
-                q.make_compatible(prev[b.name])
+            q.normalize()
+            if b.name in prev and q.dot(prev[b.name]) < 0:
+                q.negate()
             prev[b.name] = q.copy()
             b.rotation_mode = "QUATERNION"
             b.rotation_quaternion = q

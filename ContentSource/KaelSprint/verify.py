@@ -157,14 +157,14 @@ def measure(path, work):
     pilot = work / "Kael.blend"
     assert (
         hashlib.sha256(pilot.read_bytes()).hexdigest()
-        == "8ff597eb84bbaf976ad907382af36340d5e8fc5148a112e7fc6c4c72e149365a"
+        == "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47"
     )
     with bpy.data.libraries.load(str(pilot)) as (_, data):
         data.actions = ["B_Kael_Continuity"]
     rig.animation_data.action = bpy.data.actions["B_Kael_Continuity"]
     previous = []
-    for i in range(144):
-        bpy.context.scene.frame_set(i // 2, subframe=(i % 2) * 0.5)
+    for i in range(288):
+        bpy.context.scene.frame_set(i // 4, subframe=(i % 4) * 0.25)
         previous.append(np.array([rig.pose.bones[n].matrix for n in names]))
     rig.animation_data.action = action
     raw = []
@@ -311,9 +311,9 @@ def measure(path, work):
             stat["root_error"] = float(
                 abs(mats[:, names.index("Root")] - ref[names.index("Root")]).max()
             )
-            stat["comparison_208_120hz"] = {
+            stat["comparison_208_240hz"] = {
                 str(start): float(
-                    abs(mats[start * 4 : start * 4 + 288 : 2] - previous).max()
+                    abs(mats[start * 4 : start * 4 + 288] - previous).max()
                 )
                 for start in [0, 198]
             }
@@ -386,7 +386,7 @@ def measure(path, work):
                     [a / 4, (b - 1) / 4, round(1000 * float(low[a:b].min(1).max()), 3)]
                 )
             print(
-                "loops", stat["loop_deltas"], stat["comparison_208_120hz"], flush=True
+                "loops", stat["loop_deltas"], stat["comparison_208_240hz"], flush=True
             )
             stat["plants"] = []
             for j, side in enumerate("LR"):
@@ -415,7 +415,7 @@ def measure(path, work):
     (work / "frames.npz").replace(work / "poses.npz")
     (HERE / "proof/checks.json").write_text(json.dumps(info, indent=2) + "\n")
     assert max(stat["loop_deltas"].values()) < 1e-5 and stat["seam"] < 1e-5
-    assert max(stat["comparison_208_120hz"].values()) < 1e-5
+    assert max(stat["comparison_208_240hz"].values()) < 1e-5
     assert not any(stat["bvh_frame_hits"].values())
     assert stat["reload_max_matrix_error"] < 1e-5 and stat["root_error"] < 1e-6
     assert stat["min_sole_mm"] > -1 and max(p["high_mm"] for p in stat["plants"]) < 1

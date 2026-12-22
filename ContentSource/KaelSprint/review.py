@@ -1,8 +1,10 @@
 """Paired R02 speed and footfall review using the #208 stage."""
 
 import hashlib
+import json
 import subprocess
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -13,13 +15,25 @@ WORK = Path(sys.argv[-1]).resolve()
 SOURCE = WORK.parent / "Kael.glb"
 assert (
     hashlib.sha256((WORK / "stage.py").read_bytes()).hexdigest()
-    == "8c0c7716312227f2b11e0199c35dd0fd3ab5535b95a2472cee7c06cef31b5810"
+    == "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e"
 )
 sys.path.insert(0, str(WORK))
 import stage
 from stage import GOLD, MUTED, NAVY, TEAL, WHITE, W, caption
 
 stage.HERE = HERE
+
+
+@lru_cache(maxsize=1)
+def phase_peaks():
+    info = json.loads((HERE / "proof/checks.json").read_text())
+    return {
+        key: [
+            max(x["mm"] for x in info[key]["max_per_phase"][name].values())
+            for name in ("run", "acceleration", "sprint", "deceleration", "return")
+        ]
+        for key in "AB"
+    }
 
 
 def status(poses, mode, f):
@@ -52,6 +66,18 @@ def panel(work, poses, view, f, slow):
             WHITE,
             "Semibold",
             "rm",
+        )
+        segment = sum(f >= i for i in (72, 105, 165, 198))
+        peak = phase_peaks()[mode][segment]
+        caption(
+            d,
+            x + 25,
+            179,
+            f"Deriva max   {peak:.3f} mm".replace(".", ","),
+            19,
+            ink,
+            "Bold",
+            "lm",
         )
         msg, tint = status(poses, mode, f)
         d.rounded_rectangle((x + 24, 675, x + 245, 722), radius=6, fill=NAVY)
