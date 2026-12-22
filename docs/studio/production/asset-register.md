@@ -6,7 +6,7 @@ La [direzione creativa](creative-direction.md) guida la produzione. I roster nom
 
 [Catalogo 3D A–M, fonti, SHA e controlli pendenti](prima-discesa-catalogo-3d.md) · [Regia #111](https://github.com/eidolon-game/eidolon-main/pull/111) · [PR #113](https://github.com/eidolon-game/eidolon-main/pull/113)
 
-Il lotto del dormitorio parte dalla lampada che indica la cuccetta in F. [Riserva #152](https://github.com/eidolon-game/eidolon-main/issues/152) per `env_asset_dorm_oil_lamp`. Brocca di G ancora mancante. Il catalogo separa le varianti revisionate da Simba dai controlli Windows e dall’import in UE 5.9.0.
+F · [Lampada a olio](../../../ContentSource/FirstDescentDormLamp/README.md) per individuare la cuccetta. [Consegna #152](https://github.com/eidolon-game/eidolon-main/issues/152) per `env_asset_dorm_oil_lamp`, GLB e Blender verificati, attesa Qualità. Brocca di G ancora mancante. Il catalogo separa le varianti revisionate da Simba dai controlli Windows e dall’import in UE 5.9.0.
 
 ## Prima Discesa · dopo il minuto
 

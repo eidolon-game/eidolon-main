@@ -1,17 +1,17 @@
 # Prima Discesa · catalogo 3D del percorso da A a M
 
-[Registro](asset-register.md) · [Accordo #91](https://github.com/eidolon-game/eidolon-main/issues/91) · [Regia #111 a ecc8167](https://github.com/eidolon-game/eidolon-main/blob/ecc81672d209046dd999cc84a1860a8d53000ad2/docs/game/prima-discesa-regia-cinque-minuti.md#storyboard) · [Inventario e shot del raccordo #108](abisso-lotto-01.md) · [Consegne #113](https://github.com/eidolon-game/eidolon-main/pull/113)
+[Registro](asset-register.md) · [Accordo #91](https://github.com/eidolon-game/eidolon-main/issues/91) · [Regia #111 a b11d418](https://github.com/eidolon-game/eidolon-main/blob/b11d418b85cd27a3121c578bbd58a20e4ada7b25/docs/game/prima-discesa-regia-cinque-minuti.md#storyboard) · [Inventario e shot del raccordo #108](abisso-lotto-01.md) · [Consegne #113](https://github.com/eidolon-game/eidolon-main/pull/113)
 
-**Decisione di produzione.** In F le due cuccette sono uguali. La [prova del letto](https://github.com/eidolon-game/eidolon-main/blob/36ff34aa7a9d71231da6467c493475c724c127dc/ContentSource/ReviewGuildBunk/README.md) lascia aperto come trovare il posto assegnato. La regia chiede una luce bassa. Il [catalogo](../art/environment/location-catalog.json#L60-L70) indica lampade a olio in `env.dormitory` (alias proposto `env_dormitory`). In G lo sguardo può posarsi sulla brocca prima di confermare il riposo. Il lotto si limita a questi due bisogni della stessa stanza. Ogni prenotazione riguarda un solo ID, con passaggio separato a Qualità. Nessuna modifica al minuto.
+**Decisione di produzione.** In F le due cuccette sono uguali. La [prova del letto](https://github.com/eidolon-game/eidolon-main/blob/36ff34aa7a9d71231da6467c493475c724c127dc/ContentSource/ReviewGuildBunk/README.md) lascia aperto come trovare il posto assegnato. La regia chiede una luce bassa. Il [catalogo](../art/environment/location-catalog.json#L60-L70) indica lampade a olio in `env.dormitory` (alias proposto `env_dormitory`). In G lo sguardo può posarsi sulla brocca prima di confermare il riposo. Dopo la riserva della lampada, [la nuova priorità di regia](https://github.com/eidolon-game/eidolon-main/issues/91#issuecomment-7953904258) assegna precedenza a J–L. La brocca opzionale rimane libera. Ogni prenotazione riguarda un solo ID, con passaggio separato a Qualità. Nessuna modifica al minuto.
 
 ## Coda del dormitorio
 
 | Ordine · scena | ID locale proposto | Funzione e dipendenza | Stato | Import UE 5.9.0 | In gioco |
 |---|---|---|---|---|---|
-| 1 · F, 02:30–02:55 | `env_asset_dorm_oil_lamp` | Lampada bassa accanto alla testata, posizione da verificare con #137 | [Riservata #152](https://github.com/eidolon-game/eidolon-main/issues/152) | NON ESEGUITO | NON ESEGUITO |
+| 1 · F, 02:30–02:55 | `env_asset_dorm_oil_lamp` | [Lampada a olio](../../../ContentSource/FirstDescentDormLamp/README.md), accanto alla testata #137. [Misure](../../../ContentSource/FirstDescentDormLamp/manifest.json) | [Consegnata #152, attesa Qualità](https://github.com/eidolon-game/eidolon-main/issues/152) | NON ESEGUITO | NON ESEGUITO |
 | 2 · G, 02:55–03:25 | da assegnare | Brocca d’acqua per l’ispezione facoltativa di `ch_02_sc_006` | Mancante, libera al censimento | — | — |
 
-Gli ID locali mantengono il prefisso del [kit](../../../Content/Eidolon/Environment/FirstDescent/kit-manifest.json) senza cambiare il contratto. Origine prevista per i modelli nuovi e le relative mappe PBR · team Simone, [diritti Eidolon riservati](../../../COPYRIGHT.md). Nessuna licenza di riuso esterno. L’indicazione di regia è una dipendenza narrativa. La luce di prova non prenota effetti o animazioni.
+Gli ID locali mantengono il prefisso del [kit](../../../Content/Eidolon/Environment/FirstDescent/kit-manifest.json) senza cambiare il contratto. Origine dei modelli nuovi e le relative mappe PBR · team Simone, [diritti Eidolon riservati](../../../COPYRIGHT.md). Nessuna licenza di riuso esterno. L’indicazione di regia è una dipendenza narrativa. La luce di prova non prenota effetti o animazioni.
 
 ## Come leggere la verifica
 
@@ -66,4 +66,4 @@ I link sul nome aprono i GLB esatti. Gli ID di zona qualificano la scena quando 
 | K · `ch_02_sc_007` 003–004 | `env_asset_chair_oak` specificata. Abiti piccoli sulla sedia senza export dedicato individuato | Controllare confronto con la manica davanti a Elara |
 | L · `ch_02_sc_007` 005–006 | Registro di nascita senza fonte dedicata individuata | Confermare testo, apertura e posizione presso Darius prima di modellare. Tenere separato da #141 |
 
-J–L rimangono senza riserva in questo lotto. Ogni eventuale produzione richiede un nuovo controllo di diritti, posizione, assegnazioni e ID. Le creature di altri piani in #112, #125, #145, #147 e #149 sono fuori da questo percorso.
+J–L sono P0 secondo la [nuova richiesta 3D](https://github.com/eidolon-game/eidolon-main/blob/b11d418b85cd27a3121c578bbd58a20e4ada7b25/docs/game/prima-discesa-regia-cinque-minuti.md#richieste-3d). Ogni eventuale produzione richiede un nuovo controllo di diritti, posizione, assegnazioni e ID. Le creature di altri piani in #112, #125, #145, #147 e #149 sono fuori da questo percorso.
