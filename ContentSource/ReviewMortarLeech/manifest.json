@@ -1,0 +1,433 @@
+{
+  "id": "MortarLeech",
+  "revision": "01",
+  "ticket": 110,
+  "status": "Studio separato. UE 5.9.0 import e prova in movimento NON ESEGUITI.",
+  "repo": "eidolon-game/eidolon-main",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "branch": "codex/asset-quality-rattoppo-01",
+  "license": {
+    "asset": "Copyright 2026 EIDOLON project rights holders. All rights reserved. No open-source license granted.",
+    "terms": "../../COPYRIGHT.md",
+    "origin": "Geometria, rig e materiali interni di Eidolon. Nuove superfici procedurali. Nessun input artistico di terze parti.",
+    "scope": "Revisione del progetto. Distribuzione del gioco da confermare separatamente."
+  },
+  "static": {
+    "repo": "eidolon-game/eidolon-tools",
+    "commit": "fbe3975cad233f2cd7542de212f8f8d72f51c528",
+    "path": "previews/art-fidelity/catacombs/MortarLeech/MortarLeech.glb",
+    "bytes": 13755804,
+    "sha256": "796479daf1aa1851e56342843f786e3694f48df3945066c6a07068d003382880"
+  },
+  "source": {
+    "repo": "eidolon-game/eidolon-tools",
+    "commit": "d9d1237f2f1f16bcac4c658a4134f08762f03a9d",
+    "path": "previews/review_visual/R28/MortarLeech_R28D.glb",
+    "bytes": 15404768,
+    "sha256": "8af56d47a8f41a92d46ea12cca4cf5e9a2339179c546656a65e63b0ed11e0610"
+  },
+  "editable": "build.py",
+  "local_editable_copy": {
+    "name": "MortarLeech.blend",
+    "distributed_in_git": false,
+    "bytes": 16695089,
+    "sha256": "f1baa7d7ee8e3fe48d3ba7bb0245868c574a13ea0ecc7e0650f866b5687845d0"
+  },
+  "asset": "MortarLeech.glb",
+  "units": "m",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "up": "+Y",
+  "forward": "+Z",
+  "rest_bounds_gltf_m": [
+    [
+      -0.571,
+      -0.017,
+      -0.527
+    ],
+    [
+      0.554,
+      2.360209,
+      0.527
+    ]
+  ],
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "collision": "Nessuna geometria di collisione nel GLB. Nessuna modifica runtime.",
+  "triangles": 129608,
+  "vertices": 71501,
+  "joints": 12,
+  "animation": {
+    "name": "A_MortarLeech_AnchoredStudy",
+    "fps": 24,
+    "seconds": 6,
+    "samples": 145,
+    "study_frames": [
+      60,
+      70
+    ],
+    "keys": "R28 D unchanged"
+  },
+  "texture_encoding": "Base color sRGB x factor x COLOR_0 where present. Normals tangent +Y. Linear MR, G roughness, B metallic. No AO claim.",
+  "materials": {
+    "Wet mortar hide": {
+      "baseColor": 1,
+      "normal": 0,
+      "metallicRoughness": 2,
+      "baseColorFactor": [
+        0.07000000029802322,
+        0.10199999809265137,
+        0.09200000017881393,
+        1
+      ],
+      "normalScale": 0.7799999713897705,
+      "COLOR_0": true
+    },
+    "Calcified holdfast": {
+      "baseColor": 4,
+      "normal": 3,
+      "metallicRoughness": 5,
+      "baseColorFactor": [
+        0.22200000286102295,
+        0.1940000057220459,
+        0.14300000667572021,
+        1
+      ],
+      "normalScale": 0.7799999713897705,
+      "COLOR_0": true
+    },
+    "Bruised collar fascia": {
+      "baseColor": 10,
+      "normal": 9,
+      "metallicRoughness": 11,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "normalScale": 0.85,
+      "COLOR_0": true
+    },
+    "Recessed feeding pore": {
+      "baseColor": 1,
+      "normal": 0,
+      "metallicRoughness": 2,
+      "baseColorFactor": [
+        0.013000000268220901,
+        0.007000000216066837,
+        0.00800000037997961,
+        1
+      ],
+      "normalScale": 0.7799999713897705,
+      "COLOR_0": false
+    },
+    "Oxidized hook chitin": {
+      "baseColor": 7,
+      "normal": 6,
+      "metallicRoughness": 8,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "normalScale": 0.85,
+      "COLOR_0": false
+    },
+    "Exposed rigid filament": {
+      "baseColor": 13,
+      "normal": 12,
+      "metallicRoughness": 14,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "normalScale": 0.85,
+      "COLOR_0": true
+    }
+  },
+  "images": [
+    {
+      "index": 0,
+      "name": "hide-0",
+      "role": "normal",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 2348025,
+      "sha256": "69882e27885067e8802ba7faa769b8a9a4e5426015bef85b8473847cbd378894",
+      "origin": "R28 D"
+    },
+    {
+      "index": 1,
+      "name": "hide-0",
+      "role": "baseColor",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/jpeg",
+      "bytes": 349701,
+      "sha256": "a34cf6cd3e9f01700b5ac17629c767d274d751cc1497e48c19fba907c5562961",
+      "origin": "R28 D"
+    },
+    {
+      "index": 2,
+      "name": "hide-0",
+      "role": "metallicRoughness",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 798562,
+      "sha256": "2a5925d2d244d624d6e0c65909f4fdce6d28ca123b3146133695fe2e436127af",
+      "origin": "R28 D"
+    },
+    {
+      "index": 3,
+      "name": "bone-0",
+      "role": "normal",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 2186648,
+      "sha256": "e91c82839b62e31c334fdec0d6695c1815cd3fc56aa1770f7a89c11e799fb285",
+      "origin": "R28 D"
+    },
+    {
+      "index": 4,
+      "name": "bone-0",
+      "role": "baseColor",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/jpeg",
+      "bytes": 239385,
+      "sha256": "e34074f1f165eb32f4e3df432c8ea7299bd6bebd5bbf317e9632643a9677aed1",
+      "origin": "R28 D"
+    },
+    {
+      "index": 5,
+      "name": "bone-0",
+      "role": "metallicRoughness",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 655077,
+      "sha256": "8ea29b0647ed8a0efbceae3fcb181d67c19b1dc590473c3ca30a9b797916660a",
+      "origin": "R28 D"
+    },
+    {
+      "index": 6,
+      "name": "Horn_Normal",
+      "role": "normal",
+      "dimensions_px": [
+        512,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 751234,
+      "sha256": "22fdb2f0465427c98be2f0fb498fcde15d8339b025d69a8940575b69a149c632",
+      "origin": "build.py"
+    },
+    {
+      "index": 7,
+      "name": "Horn_BaseColor",
+      "role": "baseColor",
+      "dimensions_px": [
+        512,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 459581,
+      "sha256": "9a72b331c34393ee153fd3e72ff686d24f936056626fe17d23397f1c65c162a6",
+      "origin": "build.py"
+    },
+    {
+      "index": 8,
+      "name": "Horn_MR",
+      "role": "metallicRoughness",
+      "dimensions_px": [
+        512,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 212759,
+      "sha256": "bf45f0a422b312cfb90dbf67a658db3216ed4d714996a64b339168dd32e748ea",
+      "origin": "build.py"
+    },
+    {
+      "index": 9,
+      "name": "Tissue_Normal",
+      "role": "normal",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 1279729,
+      "sha256": "df705f93462a36ca89cf965fca9cdf614c4f3a81645567e043f08b318aef9ead",
+      "origin": "build.py"
+    },
+    {
+      "index": 10,
+      "name": "Tissue_BaseColor",
+      "role": "baseColor",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 994785,
+      "sha256": "3858a51f3c2aa7651c6f927cb6a5e472255443f415a739ba8e76c23ea60ca389",
+      "origin": "build.py"
+    },
+    {
+      "index": 11,
+      "name": "Tissue_MR",
+      "role": "metallicRoughness",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "mime": "image/png",
+      "bytes": 662785,
+      "sha256": "d059bcb0c7a2db5c659761b00ebddc7e488374d7badf5d01f76fc60d996cf4c4",
+      "origin": "build.py"
+    },
+    {
+      "index": 12,
+      "name": "Spine_Normal",
+      "role": "normal",
+      "dimensions_px": [
+        256,
+        512
+      ],
+      "mime": "image/png",
+      "bytes": 198341,
+      "sha256": "2127beb1e8482f7d7ccda890f358834f828a2c172069879d7291e75e4c832f63",
+      "origin": "build.py"
+    },
+    {
+      "index": 13,
+      "name": "Spine_BaseColor",
+      "role": "baseColor",
+      "dimensions_px": [
+        256,
+        512
+      ],
+      "mime": "image/png",
+      "bytes": 133228,
+      "sha256": "2fda898ac0a25615a2e3f635111158aedbd303566847c04f151c9ead40dc7cf1",
+      "origin": "build.py"
+    },
+    {
+      "index": 14,
+      "name": "Spine_MR",
+      "role": "metallicRoughness",
+      "dimensions_px": [
+        256,
+        512
+      ],
+      "mime": "image/png",
+      "bytes": 88510,
+      "sha256": "e81ee211db59ef4b6cf64f72ccde57f422f44d691cc38b65d0d944566d3ba65b",
+      "origin": "build.py"
+    }
+  ],
+  "checks": "proof/checks.json",
+  "validator": {
+    "version": "Khronos glTF 2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "proof": {
+    "still": 65,
+    "frames": [
+      46,
+      85
+    ],
+    "film_fps": 24,
+    "views_mm": [
+      18,
+      65
+    ],
+    "sensor_mm": 36
+  },
+  "files": {
+    "acceptance.md": {
+      "bytes": 4689,
+      "sha256": "14315ea7ebe8cf855f6d8a379b043263d6b46527eac50427fa94c1532277a01f"
+    },
+    "build.py": {
+      "bytes": 13277,
+      "sha256": "28ff507521e59bfd4cc487b77de80284984f85fda830517830f6b531bc877dde"
+    },
+    "checkpoint.md": {
+      "bytes": 5450,
+      "sha256": "008a603016c1f14d39ba3417102cdf28c8cc8a402b1a4115e4efa895bcca269a"
+    },
+    "MortarLeech.glb": {
+      "bytes": 18123208,
+      "sha256": "cc47fef8d02684e68af86ec51f9a49b3202abcfaaf5311b4df63adfa745d2122"
+    },
+    "proof/checks.json": {
+      "bytes": 5582,
+      "sha256": "1b5d810fd499f2310ff11773fb1089925e871cec7afd392b41c4fb8bdb1ab018"
+    },
+    "proof/game.mp4": {
+      "bytes": 536290,
+      "sha256": "3169b530c00728a3620ecf5fe9cbb35cd802e04ba4ae2772f46366a52c1823a4"
+    },
+    "proof/game_after.png": {
+      "bytes": 2199198,
+      "sha256": "86642699ac130f86c027a63ab8229b6cfdd5b77585bb39f25321069ead5396a0"
+    },
+    "proof/game_before.png": {
+      "bytes": 2204554,
+      "sha256": "322721d1401a8f221abba3882a0ffc1346ced3d90565112f6987b7b3648b6bfc"
+    },
+    "proof/near.mp4": {
+      "bytes": 1577951,
+      "sha256": "34ed005472bf07cf095174b6d5b3f20b648dbe93f33de9c3c21fcd5b13f1ec13"
+    },
+    "proof/near_after.png": {
+      "bytes": 2534648,
+      "sha256": "857b75cfdf1dea294e0a645a2212c47e835183d6acc3b6541d6af5e8edd0c719"
+    },
+    "proof/near_before.png": {
+      "bytes": 2667350,
+      "sha256": "92f5f51a01ff738088aeb2a0cc0626e931028d3c2eb384416c34e97861723736"
+    },
+    "README.md": {
+      "bytes": 8710,
+      "sha256": "edf617286fc9775d513808e911ff86a0905213e40ec9f6d6eebc8746b5e2881d"
+    },
+    "render.py": {
+      "bytes": 2857,
+      "sha256": "c05eac296a41476587a9d55069793cabda38bcb362e53880f9037c160766d5f9"
+    },
+    "verify.py": {
+      "bytes": 11451,
+      "sha256": "6f8995c5137cbc1414643fbbc17fd2330fc1b17d96fa602521a3566dc1e0c3e8"
+    }
+  }
+}
