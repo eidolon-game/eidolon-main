@@ -25,6 +25,20 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def check_first_read(row, session, language, phase, confirmed):
+    """Only accept the requested visit's state before any new action."""
+    numbers = {"session": session, "chapter": 2, "cursor": 6, "revision": 0}
+    require(isinstance(row, dict) and
+            all(type(row.get(k)) is int and row[k] == v for k, v in numbers.items()),
+            "unexpected C6 checkpoint or session at first read")
+    require(row.get("case") == "joint" and row.get("language") == language and
+            row.get("result") == "loaded" and "target" in row and row["target"] is None,
+            "expected the initial C6 load before input")
+    require(row.get("phase") == phase and row.get("remaining") == [] and
+            row.get("before") == row.get("after") == confirmed,
+            "C6 scene does not match the previous checkpoint")
+
+
 def adapter(path, start, end):
     text = path.read_text(encoding="utf-8")
     require(text.count(end) == 1 and (not start or text.count(start) == 1),
@@ -67,6 +81,8 @@ def home(folder, worker, language, ids, order):
     for i, item in enumerate(order):
         actions.append(dict(target=ITEMS[item], line=ids[10 + 2 * i][1]))
     rows = visit(1, actions)
+    require(rows, "missing C6 first read")
+    check_first_read(rows[0], 1, language, "door", [])
     require([r["result"] for r in rows] == ["loaded"] + ["written"] * 5, "expected H/I plus three writes")
     seen = set()
     for row, event in zip(rows[1:], actions):
@@ -76,9 +92,7 @@ def home(folder, worker, language, ids, order):
         require(row["after"] == sorted(seen), "wrong evidence delta")
         require((row["chapter"], row["cursor"], row["revision"]) == (2, 6, 0), "premature reveal")
     loaded, = visit(2, [])
-    require((loaded["result"], loaded["phase"], loaded["remaining"]) == ("loaded", "answer", []),
-            "M unavailable at first read")
-    require(loaded["before"] == loaded["after"] == sorted(ITEMS.values()), "evidence lost")
+    check_first_read(loaded, 2, language, "answer", sorted(ITEMS.values()))
     return loaded["after"]
 
 
