@@ -1,0 +1,2287 @@
+{
+  "main": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "pr_111": "b11d418b85cd27a3121c578bbd58a20e4ada7b25",
+  "riserva": "https://github.com/eidolon-game/eidolon-main/issues/91#issuecomment-7957191676",
+  "stato": "Revisione editoriale. Nessuna approvazione implicita.",
+  "approvazioni_esplicite_nuove": [],
+  "distribuzione": {
+    "existing": 61,
+    "existing_text_new_key": 88,
+    "proposal": 163,
+    "script_it_draft_en": 310,
+    "script_it_reused_en": 8,
+    "existing_it_draft_en": 3
+  },
+  "confronto_173": {
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/4b3c6d50874061fb05a140f641a3f3011f95e5ed/tests/first_descent/en_review.json",
+    "sha256": "c0c2072eba9ecef413328bd058b3b8e0c44f570f85037503e089ed9ab1f76070",
+    "stesso_en": 23,
+    "en_diverso": [
+      "ch_02_sc_005_dl_002",
+      "ch_02_sc_005_dl_003",
+      "ch_02_sc_005_dl_005",
+      "ch_02_sc_003_dl_001",
+      "ch_02_sc_004_dl_008",
+      "ch_02_sc_007_dl_001",
+      "ch_02_sc_007_dl_002",
+      "ch_02_sc_007_dl_006",
+      "ch_02_sc_007_dl_010"
+    ],
+    "etichette_diverse": [
+      "Funzionario",
+      "Sorvegliante"
+    ]
+  },
+  "copione_sha256": {
+    "docs/studio/narrative/screenplay/act-01/chapter-01.md": "eada69beb6fcf5902455a7c33d2505ba617dadfb01585acf9583b27476366659",
+    "docs/studio/narrative/screenplay/act-01/chapter-02.md": "9b7d6f4c4a369ed659c66e1edcaac4e5d8f11b97eeaf5a75727939eed3028845",
+    "docs/studio/narrative/screenplay/act-01/chapter-03.md": "fee6685e881d2f534ccd138f1823f071b0ae33e0d8ed4d76cc0432caacf5e487",
+    "docs/studio/narrative/screenplay/act-02/chapter-04.md": "aeb973c6e8da9dfc831bc9ed5981665a0ecf4ebc036ef79aca54a5dd92d62473",
+    "docs/studio/narrative/screenplay/act-03/chapter-05.md": "67e9c2c28a09d4a2178d7b5fde422c49aaf4740486f4b2a8c9e7aef8c2977f59",
+    "docs/studio/narrative/screenplay/act-03/chapter-06.md": "d7924bcc6eee50478cec46c132ab35afd2fed0e1708dbc10145a930ac7a03751",
+    "docs/studio/narrative/screenplay/act-03/chapter-07.md": "382fa36b1cb5f1dedae222192d0f79c100053bd2525b5366eafe397a5db47f77",
+    "docs/studio/narrative/screenplay/act-04/chapter-08.md": "d286851a74c3315870c796d46b0b0e3735a189a323afaee20131e5740e0524ca",
+    "docs/studio/narrative/screenplay/act-04/chapter-09.md": "0037225d46d932785ff67bbdd80a0a2240b8e012e336f161edc376de05d9e84a",
+    "docs/studio/narrative/screenplay/act-04/chapter-10.md": "b35c8b65451a46c507f9e1cd12ae832b75f9b259ea0d9ba5dada6f4418ef8c89",
+    "docs/studio/narrative/screenplay/act-05/chapter-11.md": "f6f6834abdb0c4c06bbe0b12ae535405be8250fe15ca0a51a4a32a7457f2e2d4",
+    "docs/studio/narrative/screenplay/act-05/chapter-12.md": "028d9a2e4c0fd258d1a4d191bfb8f6c861bd96a0c1655805abf2559388c82783",
+    "docs/studio/narrative/screenplay/act-05/chapter-13.md": "b98eac448a1612db065756ef4d0f3db52641ea49567d94621021d955d766184e",
+    "docs/studio/narrative/screenplay/act-06/chapter-14.md": "023a61cacdb60110c3928fdcb207bd8a26129418a08b6bcfe752f30a5055bf67",
+    "docs/studio/narrative/screenplay/act-06/chapter-15.md": "f77e1297ce527407bf7582f7eeb227b29a8e728e68d4c0939caba05b1805bc61",
+    "docs/studio/narrative/screenplay/act-06/chapter-16.md": "8fdffea0e4b8939125063aa395948d8779cd281408cd4c6f6ef861ad1dc8801d",
+    "docs/studio/narrative/screenplay/act-07/chapter-17.md": "e3885ae5227341802332277be87b85186fc3cbb31ef43ac94bbc785eb757fb03",
+    "docs/studio/narrative/screenplay/act-07/chapter-18.md": "3956f8122fef90520477ff9a9e74887ca6e85605991898357c58e1163a275666",
+    "docs/studio/narrative/screenplay/act-07/chapter-19.md": "332b51d50892145559b67283f67fdbd8498438979b62d5d4cc05848cb1bc360a",
+    "docs/studio/narrative/screenplay/act-08/chapter-20.md": "3676e48be17ca42be7bab8cd556b29eb148949ade229f32ad5d74de75000d73d",
+    "docs/studio/narrative/screenplay/act-08/chapter-21.md": "07a538bb637760df6a569cac22384231c157cbfdc4916fed5782893bcb5092af",
+    "docs/studio/narrative/screenplay/act-08/chapter-22.md": "40e8fb236efd6575b89acaee3480ed9a7b85d190e8fc285b91691b49091af590",
+    "docs/studio/narrative/screenplay/act-09/chapter-23.md": "af8ab38c73b1896d5469d4eec472b1e998f7ef2f423019967cb7f9f75c49548f",
+    "docs/studio/narrative/screenplay/act-09/chapter-24.md": "a73b835f7ca67f8bac1df390c09fef0902db3118f4135fca4747f07ef5bae486",
+    "docs/studio/narrative/screenplay/act-09/chapter-25.md": "76ad435cecce74e0a0dc5a0ad683eb7802e318b68b3ecc815d83ec7115b4b88c",
+    "docs/studio/narrative/screenplay/act-10/chapter-26.md": "7cb8ba53c46aba529273ae6bf93dd5bc7673dc001072edcfb02dac5e14a2e68f",
+    "docs/studio/narrative/screenplay/endings/ending-01.md": "62942ac1e08cb8caaf4e21231c7161e854797df37884874135dbd37e9ce41e79",
+    "docs/studio/narrative/screenplay/endings/ending-02.md": "908d29bb680baff9d1a91968d84d460b65130e320e02af2b70f00967f4a370ae",
+    "docs/studio/narrative/screenplay/endings/ending-03.md": "14c8577c803e72d6359c6c1220126b37cf855757dbb782a6e04b0641d517171f",
+    "docs/studio/narrative/screenplay/endings/ending-04.md": "fe6f2b37094065c8cc3463ef2178af93f686bd9ecb59317c6f1d079330cc1983"
+  },
+  "segmenti": {
+    "C01": {
+      "ids": [
+        "loc01_forge",
+        "ch_01_sc_001_dl_001",
+        "ch_01_sc_001_dl_002",
+        "loc01_breakfast",
+        "ch_01_sc_001_dl_003",
+        "ch_01_sc_001_dl_004",
+        "loc01_bread",
+        "ch_01_sc_002_dl_001",
+        "ch_01_sc_002_dl_002",
+        "ch_01_sc_002_dl_003",
+        "ch_01_sc_002_dl_004",
+        "ch_01_sc_002_dl_005",
+        "loc01_goodbye",
+        "ch_01_sc_004_dl_001",
+        "ch_01_sc_004_dl_002",
+        "ch_01_sc_004_dl_003",
+        "ch_01_sc_004_dl_004",
+        "ch_01_sc_004_dl_005",
+        "ch_01_sc_004_dl_006",
+        "ch_01_sc_004_dl_007",
+        "ch_01_sc_004_dl_008",
+        "loc01_square",
+        "ch_01_sc_003_dl_001",
+        "ch_01_sc_003_dl_002",
+        "ch_01_sc_003_dl_003",
+        "ch_01_sc_003_dl_004",
+        "ch_01_sc_003_dl_005",
+        "ch_01_sc_003_dl_006",
+        "ch_01_sc_003_dl_007"
+      ],
+      "chapter": 1,
+      "reference": "B16",
+      "scenes": [
+        "ch_01_sc_001",
+        "ch_01_sc_002",
+        "ch_01_sc_004",
+        "ch_01_sc_003"
+      ],
+      "reading_order": [
+        "loc01_forge",
+        "ch_01_sc_001_dl_001",
+        "ch_01_sc_001_dl_002",
+        "loc01_breakfast",
+        {
+          "kind": "variant",
+          "step": "001",
+          "condition": "iron",
+          "items": [
+            "ch_01_sc_001_dl_003",
+            "ch_01_sc_001_dl_004"
+          ]
+        },
+        "loc01_bread",
+        "ch_01_sc_002_dl_001",
+        "ch_01_sc_002_dl_002",
+        "ch_01_sc_002_dl_003",
+        "ch_01_sc_002_dl_004",
+        "ch_01_sc_002_dl_005",
+        "loc01_goodbye",
+        "ch_01_sc_004_dl_001",
+        "ch_01_sc_004_dl_002",
+        "ch_01_sc_004_dl_003",
+        "ch_01_sc_004_dl_004",
+        "ch_01_sc_004_dl_005",
+        "ch_01_sc_004_dl_006",
+        "ch_01_sc_004_dl_007",
+        {
+          "kind": "variant",
+          "step": "004",
+          "condition": "hammer",
+          "items": [
+            "ch_01_sc_004_dl_008"
+          ]
+        },
+        "loc01_square",
+        "ch_01_sc_003_dl_001",
+        "ch_01_sc_003_dl_002",
+        "ch_01_sc_003_dl_003",
+        "ch_01_sc_003_dl_004",
+        "ch_01_sc_003_dl_005",
+        "ch_01_sc_003_dl_006",
+        "ch_01_sc_003_dl_007"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "02-A-D": {
+      "ids": [
+        "loc02_register",
+        "ch_02_sc_001_dl_001",
+        "ch_02_sc_001_dl_002",
+        "ch_02_sc_001_dl_003",
+        "ch_02_sc_001_dl_004",
+        "ch_02_sc_001_dl_005",
+        "loc02_kit",
+        "loc02_entrance",
+        "loc02_move",
+        "loc02_crawlers",
+        "loc02_beyond",
+        "loc02_shift",
+        "loc02_voice",
+        "ch_02_sc_002_dl_001",
+        "ch_02_sc_002_dl_002",
+        "loc02_steps",
+        "loc02_climb",
+        "loc02_plaza"
+      ],
+      "chapter": 2,
+      "reference": "B16",
+      "scenes": [
+        "ch_02_sc_001",
+        "ch_02_sc_002"
+      ],
+      "reading_order": [
+        "loc02_register",
+        "ch_02_sc_001_dl_001",
+        "ch_02_sc_001_dl_002",
+        "ch_02_sc_001_dl_003",
+        "ch_02_sc_001_dl_004",
+        "ch_02_sc_001_dl_005",
+        "loc02_kit",
+        "loc02_entrance",
+        "loc02_move",
+        "loc02_crawlers",
+        "loc03_strike",
+        "loc02_beyond",
+        "loc02_shift",
+        "loc02_voice",
+        "ch_02_sc_002_dl_001",
+        "ch_02_sc_002_dl_002",
+        "loc02_steps",
+        "loc02_climb",
+        "loc02_plaza"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint",
+        "loc03_strike",
+        "loc03_dodge",
+        "loc03_block",
+        "loc03_light",
+        "loc03_heavy"
+      ]
+    },
+    "02-E-M": {
+      "ids": [
+        "act",
+        "resume",
+        "pause",
+        "subtitles",
+        "back",
+        "confirm",
+        "pd2_checkpoint",
+        "pd2_save_failed",
+        "pd2_next",
+        "pd2_desk",
+        "pd2_report",
+        "ch_02_sc_005_dl_001",
+        "ch_02_sc_005_dl_002",
+        "ch_02_sc_005_dl_003",
+        "ch_02_sc_005_dl_004",
+        "ch_02_sc_005_dl_005",
+        "pd2_corridor",
+        "pd2_guard",
+        "ch_02_sc_003_dl_001",
+        "ch_02_sc_003_dl_002",
+        "pd2_rain",
+        "pd2_gear",
+        "pd2_lamp",
+        "pd2_bunk",
+        "ch_02_sc_006_dl_001",
+        "ch_02_sc_006_dl_002",
+        "ch_02_sc_006_dl_003",
+        "ch_02_sc_006_dl_004",
+        "ch_02_sc_006_dl_005",
+        "pd2_dorm",
+        "rest",
+        "pd2_look",
+        "pd2_jug",
+        "pd2_water",
+        "pd2_bed",
+        "pd2_rest_check",
+        "dawn",
+        "pd2_home",
+        "pd2_door",
+        "pd2_arrival",
+        "pd2_theme",
+        "ch_02_sc_004_dl_001",
+        "ch_02_sc_004_dl_002",
+        "ch_02_sc_004_dl_003",
+        "ch_02_sc_004_dl_004",
+        "ch_02_sc_004_dl_005",
+        "ch_02_sc_004_dl_006",
+        "ch_02_sc_004_dl_007",
+        "pd2_kneel",
+        "ch_02_sc_004_dl_008",
+        "ch_02_sc_004_dl_009",
+        "pd2_room",
+        "pd2_search",
+        "pd2_count",
+        "pd2_seen",
+        "pd2_reread",
+        "pd2_drawings",
+        "pd2_drawings_text",
+        "ch_02_sc_007_dl_001",
+        "ch_02_sc_007_dl_002",
+        "pd2_clothes",
+        "pd2_clothes_text",
+        "ch_02_sc_007_dl_003",
+        "ch_02_sc_007_dl_004",
+        "pd2_register",
+        "pd2_register_text",
+        "ch_02_sc_007_dl_005",
+        "ch_02_sc_007_dl_006",
+        "pd2_answer",
+        "ch_02_sc_007_dl_007",
+        "ch_02_sc_007_dl_008",
+        "ch_02_sc_007_dl_009",
+        "ch_02_sc_007_dl_010",
+        "ch_02_sc_007_dl_011",
+        "pd2_finish",
+        "pd2_done"
+      ],
+      "stages": {
+        "E": {
+          "scene": "ch_02_sc_005",
+          "window": "02:00–02:30",
+          "checkpoint": "C5",
+          "note": "Banco dopo surface_return. Terminare 005/005 prima del dormitorio. Ricaricando C5 si ripete E senza premio."
+        },
+        "F": {
+          "scene": "ch_02_sc_003",
+          "window": "02:30–02:55",
+          "checkpoint": "C5",
+          "note": "Dopo il rapporto. Pioggia, equipaggiamento e lampada guidano alla cuccetta."
+        },
+        "G": {
+          "scene": "ch_02_sc_006",
+          "window": "02:55–03:25",
+          "checkpoint": "C5 → C6",
+          "note": "Solo il riposo confermato e salvato emette dormitory_night una volta. Annullare mantiene la notte."
+        },
+        "H": {
+          "scene": "ch_02_sc_004",
+          "window": "03:25–03:45",
+          "checkpoint": "C6",
+          "note": "Solo raccordo. Salvare la casa pronta prima di aprire. Nessun anticipo o credito."
+        },
+        "I": {
+          "scene": "ch_02_sc_004",
+          "window": "03:45–04:30",
+          "checkpoint": "C6",
+          "note": "Ingresso visibile prima di 004/001 e music_noah. Incontro salvato dopo 004/009."
+        },
+        "J": {
+          "scene": "ch_02_sc_007",
+          "window": "04:30–04:52",
+          "checkpoint": "C6",
+          "note": "Disegni, conferma dopo Lyra."
+        },
+        "K": {
+          "scene": "ch_02_sc_007",
+          "window": "04:52–05:14",
+          "checkpoint": "C6",
+          "note": "Abiti, conferma dopo Elara."
+        },
+        "L": {
+          "scene": "ch_02_sc_007",
+          "window": "05:14–05:36",
+          "checkpoint": "C6",
+          "note": "Registro, conferma dopo Darius."
+        },
+        "M": {
+          "scene": "ch_02_sc_007",
+          "window": "05:36–06:00",
+          "checkpoint": "C6 → C7",
+          "note": "3/3 distinte salvate. 007 → 008 → (009 oppure 010) → 011 → conferma salvata. Un solo noah_reveal, stesso esito."
+        }
+      }
+    },
+    "03-Riven": {
+      "ids": [
+        "loc03_dawn3",
+        "loc03_greet3",
+        "loc03_home_theme",
+        "ch_03_sc_005_dl_001",
+        "ch_03_sc_005_dl_002",
+        "ch_03_sc_005_dl_003",
+        "ch_03_sc_005_dl_004",
+        "loc03_toy_1",
+        "loc03_toy_2",
+        "loc03_toy_3",
+        "loc03_toy_4",
+        "loc03_entrance",
+        "loc03_wait",
+        "loc03_descend",
+        "loc03_interrupted",
+        "loc03_resume",
+        "loc03_blocked",
+        "loc03_footsteps",
+        "loc03_riven_mark",
+        "ch_03_sc_001_dl_001",
+        "loc03_abreast",
+        "ch_03_sc_001_dl_002",
+        "loc03_danger",
+        "loc03_warning",
+        "loc03_strike",
+        "loc03_recover",
+        "loc03_lower",
+        "loc03_rejoin",
+        "ch_03_sc_001_dl_003",
+        "ch_03_sc_001_dl_004",
+        "ch_03_sc_001_dl_005",
+        "ch_03_sc_001_dl_006",
+        "loc03_save",
+        "loc03_choice",
+        "loc03_silence",
+        "ch_03_sc_006_dl_001",
+        "ch_03_sc_006_dl_002",
+        "ch_03_sc_006_dl_003",
+        "ch_03_sc_006_dl_004",
+        "loc03_surface",
+        "loc03_dodge",
+        "loc03_block",
+        "loc03_light",
+        "loc03_heavy"
+      ],
+      "chapter": 3,
+      "reference": "C7–Riven",
+      "scenes": [
+        "ch_03_sc_005",
+        "ch_03_sc_001",
+        "ch_03_sc_006"
+      ],
+      "reading_order": [
+        "loc03_dawn3",
+        "loc03_greet3",
+        "loc03_home_theme",
+        "ch_03_sc_005_dl_001",
+        "ch_03_sc_005_dl_002",
+        "ch_03_sc_005_dl_003",
+        "ch_03_sc_005_dl_004",
+        {
+          "kind": "variant",
+          "condition": "toy",
+          "items": [
+            "loc03_toy_1",
+            "loc03_toy_2",
+            "loc03_toy_3",
+            "loc03_toy_4"
+          ],
+          "step": "B"
+        },
+        "loc03_entrance",
+        "loc03_wait",
+        "loc03_descend",
+        "loc03_footsteps",
+        "loc03_riven_mark",
+        "ch_03_sc_001_dl_001",
+        "loc03_abreast",
+        "ch_03_sc_001_dl_002",
+        "loc03_danger",
+        "loc03_warning",
+        "loc03_strike",
+        "loc03_recover",
+        "loc03_lower",
+        "loc03_rejoin",
+        "ch_03_sc_001_dl_003",
+        "ch_03_sc_001_dl_004",
+        "ch_03_sc_001_dl_005",
+        "ch_03_sc_001_dl_006",
+        "loc03_silence",
+        {
+          "kind": "choice",
+          "step": "G",
+          "options": [
+            {
+              "label": "ch_03_sc_006_dl_001",
+              "items": [
+                "ch_03_sc_006_dl_001",
+                "ch_03_sc_006_dl_002"
+              ]
+            },
+            {
+              "label": "ch_03_sc_006_dl_003",
+              "items": [
+                "ch_03_sc_006_dl_003",
+                "ch_03_sc_006_dl_004"
+              ]
+            }
+          ]
+        },
+        "loc03_surface"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "03-B01": {
+      "ids": [
+        "loc03_corridor3",
+        "loc03_square3",
+        "loc03_nyra",
+        "ch_03_sc_002_dl_001",
+        "loc03_visit2",
+        "loc03_injured",
+        "ch_03_sc_002_dl_002",
+        "loc03_iris",
+        "ch_03_sc_002_dl_003",
+        "ch_03_sc_002_dl_004",
+        "ch_03_sc_002_dl_005",
+        "loc03_invites",
+        "ch_03_sc_007_dl_001",
+        "ch_03_sc_007_dl_002",
+        "ch_03_sc_007_dl_003",
+        "ch_03_sc_007_dl_004",
+        "ch_03_sc_007_dl_005",
+        "ch_03_sc_007_dl_006",
+        "ch_03_sc_007_dl_007",
+        "ch_03_sc_007_dl_008",
+        "loc03_sword",
+        "ch_03_sc_003_dl_001",
+        "ch_03_sc_003_dl_002",
+        "ch_03_sc_003_dl_003",
+        "ch_03_sc_003_dl_004",
+        "loc03_lyra",
+        "ch_03_sc_003_dl_005",
+        "ch_03_sc_003_dl_006",
+        "loc03_knot",
+        "loc03_tie",
+        "ch_03_sc_008_dl_001",
+        "ch_03_sc_008_dl_002",
+        "ch_03_sc_008_dl_003",
+        "ch_03_sc_008_dl_004",
+        "loc03_later",
+        "ch_03_sc_008_dl_005",
+        "ch_03_sc_008_dl_006",
+        "loc03_veterans",
+        "ch_03_sc_004_dl_001",
+        "ch_03_sc_004_dl_002",
+        "ch_03_sc_004_dl_003",
+        "ch_03_sc_004_dl_004",
+        "loc03_door3"
+      ],
+      "chapter": 3,
+      "reference": "B01",
+      "scenes": [
+        "ch_03_sc_002",
+        "ch_03_sc_007",
+        "ch_03_sc_003",
+        "ch_03_sc_008",
+        "ch_03_sc_004"
+      ],
+      "reading_order": [
+        "loc03_corridor3",
+        "loc03_square3",
+        "loc03_nyra",
+        "ch_03_sc_002_dl_001",
+        "loc03_visit2",
+        "loc03_injured",
+        "ch_03_sc_002_dl_002",
+        "loc03_iris",
+        "ch_03_sc_002_dl_003",
+        "ch_03_sc_002_dl_004",
+        "ch_03_sc_002_dl_005",
+        "loc03_invites",
+        "ch_03_sc_007_dl_001",
+        "ch_03_sc_007_dl_002",
+        "ch_03_sc_007_dl_003",
+        "ch_03_sc_007_dl_004",
+        {
+          "kind": "variant",
+          "step": "007",
+          "condition": "nyra",
+          "items": [
+            "ch_03_sc_007_dl_005",
+            "ch_03_sc_007_dl_006"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "007",
+          "condition": "theron",
+          "items": [
+            "ch_03_sc_007_dl_007"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "007",
+          "condition": "iris",
+          "items": [
+            "ch_03_sc_007_dl_008"
+          ]
+        },
+        "loc03_sword",
+        "ch_03_sc_003_dl_001",
+        "ch_03_sc_003_dl_002",
+        "ch_03_sc_003_dl_003",
+        "ch_03_sc_003_dl_004",
+        "loc03_lyra",
+        "ch_03_sc_003_dl_005",
+        "ch_03_sc_003_dl_006",
+        "loc03_knot",
+        {
+          "kind": "choice",
+          "step": "008",
+          "options": [
+            {
+              "label": "loc03_tie",
+              "items": [
+                "ch_03_sc_008_dl_001",
+                "ch_03_sc_008_dl_002",
+                "ch_03_sc_008_dl_003",
+                "ch_03_sc_008_dl_004"
+              ]
+            },
+            {
+              "label": "loc03_later",
+              "items": [
+                "ch_03_sc_008_dl_005",
+                "ch_03_sc_008_dl_006"
+              ]
+            }
+          ]
+        },
+        "loc03_veterans",
+        "ch_03_sc_004_dl_001",
+        "ch_03_sc_004_dl_002",
+        "ch_03_sc_004_dl_003",
+        "ch_03_sc_004_dl_004",
+        "loc03_door3"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C04": {
+      "ids": [
+        "loc04_p002_0",
+        "loc04_p002_1",
+        "loc04_p003_0",
+        "loc04_p003_1",
+        "loc04_p004_0",
+        "loc04_p004_1",
+        "loc04_p004_2",
+        "loc04_p004_3",
+        "loc04_p005_0",
+        "loc04_p005_1",
+        "loc04_p005_2",
+        "loc04_p006_0",
+        "loc04_p006_1",
+        "loc04_p006_2",
+        "loc04_p007_0",
+        "loc04_p007_1",
+        "loc04_p008_0",
+        "loc04_p008_1",
+        "loc04_p008_2",
+        "loc04_p008_3",
+        "loc04_p009_0",
+        "loc04_p009_1",
+        "loc04_p010_0",
+        "loc04_p010_1",
+        "loc04_floor",
+        "loc04_mark",
+        "ch_04_sc_001_dl_001",
+        "ch_04_sc_001_dl_002",
+        "loc04_p011_0",
+        "loc04_p011_1",
+        "loc04_p012_0",
+        "loc04_p012_1",
+        "loc04_p013_0",
+        "loc04_p013_1",
+        "loc04_p014_0",
+        "loc04_p014_1",
+        "loc04_p014_2",
+        "loc04_p014_3",
+        "loc04_p015_0",
+        "loc04_p015_1",
+        "loc04_p015_2",
+        "loc04_p016_0",
+        "loc04_p016_1",
+        "loc04_p017_0",
+        "loc04_p017_1",
+        "loc04_p018_0",
+        "loc04_p018_1",
+        "loc04_p019_0",
+        "loc04_p019_1",
+        "loc04_p020_0",
+        "loc04_p020_1",
+        "loc04_p021_0",
+        "loc04_p021_1",
+        "loc04_area03",
+        "loc04_area04",
+        "loc04_area05",
+        "loc04_area06",
+        "loc04_area07",
+        "loc04_statue",
+        "loc04_area08",
+        "loc04_area09",
+        "loc04_dying",
+        "ch_04_sc_001_dl_003",
+        "ch_04_sc_001_dl_004",
+        "ch_04_sc_004_dl_001",
+        "ch_04_sc_004_dl_002",
+        "ch_04_sc_004_dl_003",
+        "loc04_journal",
+        "loc04_area10",
+        "loc04_guardian",
+        "loc04_hinge",
+        "ch_04_sc_002_dl_001",
+        "ch_04_sc_002_dl_002",
+        "ch_04_sc_002_dl_003",
+        "route_guild_door",
+        "ch_04_sc_003_dl_001",
+        "ch_04_sc_003_dl_002",
+        "ch_04_sc_003_dl_003",
+        "ch_04_sc_003_dl_004",
+        "ch_04_sc_003_dl_005",
+        "loc04_sigil"
+      ],
+      "chapter": 4,
+      "reference": "B02",
+      "scenes": [
+        "ch_04_sc_001",
+        "ch_04_sc_004",
+        "ch_04_sc_002",
+        "ch_04_sc_003"
+      ],
+      "reading_order": [
+        {
+          "kind": "variant",
+          "step": "001",
+          "condition": "floor1",
+          "items": [
+            "loc04_p002_0",
+            "loc04_p002_1",
+            "loc04_p003_0",
+            "loc04_p003_1",
+            "loc04_p004_0",
+            "loc04_p004_1",
+            "loc04_p004_2",
+            "loc04_p004_3",
+            "loc04_p005_0",
+            "loc04_p005_1",
+            "loc04_p005_2",
+            "loc04_p006_0",
+            "loc04_p006_1",
+            "loc04_p006_2",
+            "loc04_p007_0",
+            "loc04_p007_1",
+            "loc04_p008_0",
+            "loc04_p008_1",
+            "loc04_p008_2",
+            "loc04_p008_3",
+            "loc04_p009_0",
+            "loc04_p009_1",
+            "loc04_p010_0",
+            "loc04_p010_1"
+          ]
+        },
+        "loc04_floor",
+        "loc04_mark",
+        "ch_04_sc_001_dl_001",
+        "ch_04_sc_001_dl_002",
+        {
+          "kind": "variant",
+          "step": "001",
+          "condition": "floor2",
+          "items": [
+            "loc04_p011_0",
+            "loc04_p011_1",
+            "loc04_p012_0",
+            "loc04_p012_1",
+            "loc04_p013_0",
+            "loc04_p013_1",
+            "loc04_p014_0",
+            "loc04_p014_1",
+            "loc04_p014_2",
+            "loc04_p014_3",
+            "loc04_p015_0",
+            "loc04_p015_1",
+            "loc04_p015_2",
+            "loc04_p016_0",
+            "loc04_p016_1",
+            "loc04_p017_0",
+            "loc04_p017_1",
+            "loc04_p018_0",
+            "loc04_p018_1",
+            "loc04_p019_0",
+            "loc04_p019_1",
+            "loc04_p020_0",
+            "loc04_p020_1",
+            "loc04_p021_0",
+            "loc04_p021_1"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "001",
+          "condition": "biomes",
+          "items": [
+            "loc04_area03",
+            "loc04_area04",
+            "loc04_area05",
+            "loc04_area06",
+            "loc04_area07"
+          ]
+        },
+        "loc04_statue",
+        {
+          "kind": "variant",
+          "step": "001",
+          "condition": "late",
+          "items": [
+            "loc04_area08",
+            "loc04_area09"
+          ]
+        },
+        "loc04_dying",
+        "ch_04_sc_001_dl_003",
+        "ch_04_sc_001_dl_004",
+        "ch_04_sc_004_dl_001",
+        "ch_04_sc_004_dl_002",
+        "ch_04_sc_004_dl_003",
+        "loc04_journal",
+        "loc04_area10",
+        "loc04_guardian",
+        "loc04_hinge",
+        "ch_04_sc_002_dl_001",
+        "ch_04_sc_002_dl_002",
+        "ch_04_sc_002_dl_003",
+        "route_guild_door",
+        "ch_04_sc_003_dl_001",
+        "ch_04_sc_003_dl_002",
+        "ch_04_sc_003_dl_003",
+        "ch_04_sc_003_dl_004",
+        "ch_04_sc_003_dl_005",
+        "loc04_sigil"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C05": {
+      "ids": [
+        "loc05_horizon",
+        "ch_05_sc_001_dl_001",
+        "ch_05_sc_001_dl_002",
+        "route_first_giant",
+        "loc05_giant",
+        "ch_05_sc_002_dl_001",
+        "ch_05_sc_002_dl_002",
+        "route_capture",
+        "ch_05_sc_002_dl_003",
+        "ch_05_sc_002_dl_004",
+        "ch_05_sc_002_dl_005"
+      ],
+      "chapter": 5,
+      "reference": "B03",
+      "scenes": [
+        "ch_05_sc_001",
+        "ch_05_sc_002"
+      ],
+      "reading_order": [
+        "loc05_horizon",
+        "ch_05_sc_001_dl_001",
+        "ch_05_sc_001_dl_002",
+        "route_first_giant",
+        "loc05_giant",
+        "ch_05_sc_002_dl_001",
+        "ch_05_sc_002_dl_002",
+        "route_capture",
+        "ch_05_sc_002_dl_003",
+        "ch_05_sc_002_dl_004",
+        "ch_05_sc_002_dl_005"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C06": {
+      "ids": [
+        "route_outer_camp",
+        "route_edran_met",
+        "loc06_campfire",
+        "ch_06_sc_001_dl_001",
+        "ch_06_sc_001_dl_002",
+        "ch_06_sc_001_dl_003",
+        "ch_06_sc_001_dl_004",
+        "ch_06_sc_001_dl_005",
+        "loc06_names",
+        "ch_06_sc_002_dl_001",
+        "ch_06_sc_002_dl_002",
+        "loc06_unsure",
+        "ch_06_sc_003_dl_001",
+        "ch_06_sc_003_dl_002",
+        "ch_06_sc_003_dl_003",
+        "ch_06_sc_003_dl_004",
+        "ch_06_sc_003_dl_005",
+        "ch_06_sc_003_dl_006",
+        "lost_memories",
+        "ch_06_sc_002_dl_003"
+      ],
+      "chapter": 6,
+      "reference": "B03",
+      "scenes": [
+        "ch_06_sc_001",
+        "ch_06_sc_002",
+        "ch_06_sc_003"
+      ],
+      "reading_order": [
+        "route_outer_camp",
+        "route_edran_met",
+        "loc06_campfire",
+        "ch_06_sc_001_dl_001",
+        "ch_06_sc_001_dl_002",
+        "ch_06_sc_001_dl_003",
+        "ch_06_sc_001_dl_004",
+        "ch_06_sc_001_dl_005",
+        "loc06_names",
+        "ch_06_sc_002_dl_001",
+        "ch_06_sc_002_dl_002",
+        "loc06_unsure",
+        "ch_06_sc_003_dl_001",
+        "ch_06_sc_003_dl_002",
+        "ch_06_sc_003_dl_003",
+        {
+          "kind": "choice",
+          "step": "003",
+          "options": [
+            {
+              "label": "ch_06_sc_003_dl_004",
+              "items": [
+                "ch_06_sc_003_dl_004"
+              ]
+            },
+            {
+              "label": "ch_06_sc_003_dl_005",
+              "items": [
+                "ch_06_sc_003_dl_005",
+                "ch_06_sc_003_dl_006"
+              ]
+            }
+          ]
+        },
+        "lost_memories",
+        "ch_06_sc_002_dl_003"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C07": {
+      "ids": [
+        "route_hunt",
+        "loc07_giants",
+        "loc07_wall",
+        "ch_07_sc_001_dl_001",
+        "ch_07_sc_001_dl_002",
+        "route_second_wall",
+        "ch_07_sc_002_dl_001",
+        "ch_07_sc_002_dl_002",
+        "ch_07_sc_002_dl_003",
+        "ch_07_sc_002_dl_004",
+        "ch_07_sc_002_dl_005",
+        "loc07_map7"
+      ],
+      "chapter": 7,
+      "reference": "B03",
+      "scenes": [
+        "ch_07_sc_001",
+        "ch_07_sc_002"
+      ],
+      "reading_order": [
+        "route_hunt",
+        "loc07_giants",
+        "loc07_wall",
+        "ch_07_sc_001_dl_001",
+        "ch_07_sc_001_dl_002",
+        "route_second_wall",
+        "ch_07_sc_002_dl_001",
+        "ch_07_sc_002_dl_002",
+        "ch_07_sc_002_dl_003",
+        "ch_07_sc_002_dl_004",
+        "ch_07_sc_002_dl_005",
+        "loc07_map7"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C08": {
+      "ids": [
+        "loc08_wheels",
+        "ch_08_sc_001_dl_001",
+        "ch_08_sc_001_dl_002",
+        "loc08_roads",
+        "route_city_ignareth",
+        "route_city_thalassar",
+        "route_city_nordheim",
+        "route_city_solkar",
+        "route_city_elyndor",
+        "route_city_aureth",
+        "ch_08_sc_002_dl_001",
+        "ch_08_sc_002_dl_002",
+        "ch_08_sc_002_dl_003",
+        "route_depart"
+      ],
+      "chapter": 8,
+      "reference": "B04",
+      "scenes": [
+        "ch_08_sc_001",
+        "ch_08_sc_002"
+      ],
+      "reading_order": [
+        "loc08_wheels",
+        "ch_08_sc_001_dl_001",
+        "ch_08_sc_001_dl_002",
+        "loc08_roads",
+        {
+          "kind": "samples",
+          "step": "002",
+          "items": [
+            "route_city_ignareth",
+            "route_city_thalassar",
+            "route_city_nordheim",
+            "route_city_solkar",
+            "route_city_elyndor",
+            "route_city_aureth"
+          ]
+        },
+        "ch_08_sc_002_dl_001",
+        "ch_08_sc_002_dl_002",
+        "ch_08_sc_002_dl_003",
+        "route_depart"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C09": {
+      "ids": [
+        "loc09_alarm",
+        "route_titan",
+        "ch_09_sc_001_dl_001",
+        "ch_09_sc_001_dl_002",
+        "route_fragment_one",
+        "route_fragment_two",
+        "loc09_catch",
+        "ch_09_sc_001_dl_003",
+        "ch_09_sc_002_dl_001",
+        "loc09_beam",
+        "ch_09_sc_002_dl_002",
+        "ch_09_sc_002_dl_003"
+      ],
+      "chapter": 9,
+      "reference": "B04",
+      "scenes": [
+        "ch_09_sc_001",
+        "ch_09_sc_002"
+      ],
+      "reading_order": [
+        "loc09_alarm",
+        "route_titan",
+        "ch_09_sc_001_dl_001",
+        "ch_09_sc_001_dl_002",
+        "route_fragment_one",
+        "route_fragment_two",
+        "loc09_catch",
+        "ch_09_sc_001_dl_003",
+        "ch_09_sc_002_dl_001",
+        "loc09_beam",
+        "ch_09_sc_002_dl_002",
+        "ch_09_sc_002_dl_003"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C10": {
+      "ids": [
+        "loc10_ruins",
+        "ch_10_sc_001_dl_001",
+        "ch_10_sc_001_dl_002",
+        "ch_10_sc_001_dl_003",
+        "ch_10_sc_001_dl_004",
+        "route_vareth_camp",
+        "loc10_cot",
+        "loc10_roll",
+        "ch_10_sc_002_dl_001",
+        "ch_10_sc_002_dl_002",
+        "ch_10_sc_002_dl_003",
+        "ch_10_sc_002_dl_004",
+        "loc10_grass",
+        "ch_10_sc_003_dl_001",
+        "ch_10_sc_003_dl_002"
+      ],
+      "chapter": 10,
+      "reference": "B04",
+      "scenes": [
+        "ch_10_sc_001",
+        "ch_10_sc_002",
+        "ch_10_sc_003"
+      ],
+      "reading_order": [
+        "loc10_ruins",
+        "ch_10_sc_001_dl_001",
+        "ch_10_sc_001_dl_002",
+        "ch_10_sc_001_dl_003",
+        "ch_10_sc_001_dl_004",
+        "route_vareth_camp",
+        "loc10_cot",
+        "loc10_roll",
+        "ch_10_sc_002_dl_001",
+        "ch_10_sc_002_dl_002",
+        "ch_10_sc_002_dl_003",
+        "ch_10_sc_002_dl_004",
+        "loc10_grass",
+        "ch_10_sc_003_dl_001",
+        "ch_10_sc_003_dl_002"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C11": {
+      "ids": [
+        "loc11_sky",
+        "ch_11_sc_001_dl_001",
+        "route_observatory",
+        "loc11_fall",
+        "ch_11_sc_001_dl_002",
+        "ch_11_sc_001_dl_003",
+        "loc11_report",
+        "ch_11_sc_002_dl_001",
+        "ch_11_sc_002_dl_002",
+        "ch_11_sc_002_dl_003"
+      ],
+      "chapter": 11,
+      "reference": "B05",
+      "scenes": [
+        "ch_11_sc_001",
+        "ch_11_sc_002"
+      ],
+      "reading_order": [
+        "loc11_sky",
+        "ch_11_sc_001_dl_001",
+        "route_observatory",
+        "loc11_fall",
+        "ch_11_sc_001_dl_002",
+        "ch_11_sc_001_dl_003",
+        "loc11_report",
+        "ch_11_sc_002_dl_001",
+        "ch_11_sc_002_dl_002",
+        "ch_11_sc_002_dl_003"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C12": {
+      "ids": [
+        "route_seven_gods",
+        "loc12_gods",
+        "ch_12_sc_001_dl_001",
+        "ch_12_sc_001_dl_002",
+        "ch_12_sc_001_dl_003",
+        "loc12_copies",
+        "ch_12_sc_002_dl_001",
+        "ch_12_sc_002_dl_002",
+        "ch_12_sc_002_dl_003"
+      ],
+      "chapter": 12,
+      "reference": "B05",
+      "scenes": [
+        "ch_12_sc_001",
+        "ch_12_sc_002"
+      ],
+      "reading_order": [
+        "route_seven_gods",
+        "loc12_gods",
+        "ch_12_sc_001_dl_001",
+        "ch_12_sc_001_dl_002",
+        "ch_12_sc_001_dl_003",
+        "loc12_copies",
+        "ch_12_sc_002_dl_001",
+        "ch_12_sc_002_dl_002",
+        "ch_12_sc_002_dl_003"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C13": {
+      "ids": [
+        "route_archive_entrance",
+        "ch_13_sc_001_dl_001",
+        "ch_13_sc_001_dl_002",
+        "route_portraits",
+        "loc13_sign",
+        "ch_13_sc_002_dl_001",
+        "ch_13_sc_002_dl_002",
+        "ch_13_sc_002_dl_003",
+        "ch_13_sc_002_dl_004",
+        "loc13_safe"
+      ],
+      "chapter": 13,
+      "reference": "B05",
+      "scenes": [
+        "ch_13_sc_001",
+        "ch_13_sc_002"
+      ],
+      "reading_order": [
+        "route_archive_entrance",
+        "ch_13_sc_001_dl_001",
+        "ch_13_sc_001_dl_002",
+        "route_portraits",
+        "loc13_sign",
+        "ch_13_sc_002_dl_001",
+        "ch_13_sc_002_dl_002",
+        "ch_13_sc_002_dl_003",
+        "ch_13_sc_002_dl_004",
+        "loc13_safe"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C14": {
+      "ids": [
+        "loc14_aldren",
+        "ch_14_sc_001_dl_001",
+        "ch_14_sc_001_dl_002",
+        "ch_14_sc_001_dl_003",
+        "ch_14_sc_001_dl_004",
+        "route_heart",
+        "loc14_witness",
+        "ch_14_sc_002_dl_001",
+        "ch_14_sc_002_dl_002",
+        "ch_14_sc_002_dl_003"
+      ],
+      "chapter": 14,
+      "reference": "B06",
+      "scenes": [
+        "ch_14_sc_001",
+        "ch_14_sc_002"
+      ],
+      "reading_order": [
+        "loc14_aldren",
+        "ch_14_sc_001_dl_001",
+        "ch_14_sc_001_dl_002",
+        "ch_14_sc_001_dl_003",
+        "ch_14_sc_001_dl_004",
+        "route_heart",
+        "loc14_witness",
+        "ch_14_sc_002_dl_001",
+        "ch_14_sc_002_dl_002",
+        "ch_14_sc_002_dl_003"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C15": {
+      "ids": [
+        "loc15_contain",
+        "route_erased_names",
+        "ch_15_sc_001_dl_001",
+        "ch_15_sc_001_dl_002",
+        "ch_15_sc_001_dl_003",
+        "loc15_private",
+        "ch_15_sc_002_dl_001",
+        "ch_15_sc_002_dl_002",
+        "ch_15_sc_002_dl_003",
+        "ch_15_sc_002_dl_004"
+      ],
+      "chapter": 15,
+      "reference": "B06",
+      "scenes": [
+        "ch_15_sc_001",
+        "ch_15_sc_002"
+      ],
+      "reading_order": [
+        "loc15_contain",
+        "route_erased_names",
+        "ch_15_sc_001_dl_001",
+        "ch_15_sc_001_dl_002",
+        "ch_15_sc_001_dl_003",
+        "loc15_private",
+        "ch_15_sc_002_dl_001",
+        "ch_15_sc_002_dl_002",
+        "ch_15_sc_002_dl_003",
+        "ch_15_sc_002_dl_004"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C16": {
+      "ids": [
+        "route_market",
+        "loc16_fruit",
+        "ch_16_sc_001_dl_001",
+        "ch_16_sc_001_dl_002",
+        "ch_16_sc_001_dl_003",
+        "loc16_dates",
+        "ch_16_sc_002_dl_001",
+        "ch_16_sc_002_dl_002",
+        "ch_16_sc_002_dl_003",
+        "ch_16_sc_002_dl_004",
+        "loc16_covers",
+        "ch_16_sc_003_dl_001",
+        "ch_16_sc_003_dl_002",
+        "ch_16_sc_003_dl_003",
+        "ch_16_sc_003_dl_004"
+      ],
+      "chapter": 16,
+      "reference": "B06",
+      "scenes": [
+        "ch_16_sc_001",
+        "ch_16_sc_002",
+        "ch_16_sc_003"
+      ],
+      "reading_order": [
+        "route_market",
+        "loc16_fruit",
+        "ch_16_sc_001_dl_001",
+        "ch_16_sc_001_dl_002",
+        "ch_16_sc_001_dl_003",
+        "loc16_dates",
+        "ch_16_sc_002_dl_001",
+        "ch_16_sc_002_dl_002",
+        "ch_16_sc_002_dl_003",
+        "ch_16_sc_002_dl_004",
+        "loc16_covers",
+        "ch_16_sc_003_dl_001",
+        "ch_16_sc_003_dl_002",
+        "ch_16_sc_003_dl_003",
+        "ch_16_sc_003_dl_004"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C17": {
+      "ids": [
+        "route_eternal_aegis",
+        "ch_17_sc_001_dl_001",
+        "route_children_of_dawn",
+        "ch_17_sc_001_dl_002",
+        "ch_17_sc_001_dl_003",
+        "route_unbound",
+        "ch_17_sc_001_dl_004",
+        "loc17_camp",
+        "ch_17_sc_002_dl_001",
+        "ch_17_sc_002_dl_002",
+        "ch_17_sc_002_dl_003",
+        "ch_17_sc_002_dl_004",
+        "ch_17_sc_002_dl_005",
+        "ch_17_sc_002_dl_006",
+        "route_call_riven",
+        "route_call_iris",
+        "route_call_selene",
+        "ch_17_sc_003_dl_001",
+        "ch_17_sc_003_dl_002",
+        "ch_17_sc_003_dl_003",
+        "ch_17_sc_003_dl_004",
+        "ch_17_sc_003_dl_005",
+        "ch_17_sc_003_dl_006",
+        "loc17_table",
+        "ch_17_sc_004_dl_001",
+        "ch_17_sc_004_dl_002",
+        "ch_17_sc_004_dl_003",
+        "ch_17_sc_004_dl_004",
+        "ch_17_sc_004_dl_005",
+        "ch_17_sc_004_dl_006"
+      ],
+      "chapter": 17,
+      "reference": "B07",
+      "scenes": [
+        "ch_17_sc_001",
+        "ch_17_sc_002",
+        "ch_17_sc_003",
+        "ch_17_sc_004"
+      ],
+      "reading_order": [
+        "route_eternal_aegis",
+        "ch_17_sc_001_dl_001",
+        "route_children_of_dawn",
+        "ch_17_sc_001_dl_002",
+        "ch_17_sc_001_dl_003",
+        "route_unbound",
+        "ch_17_sc_001_dl_004",
+        "loc17_camp",
+        "ch_17_sc_002_dl_001",
+        "ch_17_sc_002_dl_002",
+        "ch_17_sc_002_dl_003",
+        "ch_17_sc_002_dl_004",
+        "ch_17_sc_002_dl_005",
+        "ch_17_sc_002_dl_006",
+        {
+          "kind": "samples",
+          "step": "002",
+          "items": [
+            "route_call_riven",
+            "route_call_iris",
+            "route_call_selene"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "003",
+          "condition": "riven17",
+          "items": [
+            "ch_17_sc_003_dl_001",
+            "ch_17_sc_003_dl_002",
+            {
+              "kind": "choice",
+              "step": "003",
+              "options": [
+                {
+                  "label": "ch_17_sc_003_dl_003",
+                  "items": [
+                    "ch_17_sc_003_dl_003",
+                    "ch_17_sc_003_dl_004"
+                  ]
+                },
+                {
+                  "label": "ch_17_sc_003_dl_005",
+                  "items": [
+                    "ch_17_sc_003_dl_005",
+                    "ch_17_sc_003_dl_006"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "loc17_table",
+        {
+          "kind": "variant",
+          "step": "004",
+          "condition": "iris",
+          "items": [
+            "ch_17_sc_004_dl_001"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "004",
+          "condition": "selene",
+          "items": [
+            "ch_17_sc_004_dl_002"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "004",
+          "condition": "nyra",
+          "items": [
+            "ch_17_sc_004_dl_003"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "004",
+          "condition": "aiden",
+          "items": [
+            "ch_17_sc_004_dl_004"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "004",
+          "condition": "theron",
+          "items": [
+            "ch_17_sc_004_dl_005"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "004",
+          "condition": "kael",
+          "items": [
+            "ch_17_sc_004_dl_006"
+          ]
+        }
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C18": {
+      "ids": [
+        "loc18_wing",
+        "loc18_distance",
+        "route_nhalor",
+        "ch_18_sc_001_dl_001",
+        "ch_18_sc_001_dl_002",
+        "ch_18_sc_001_dl_003",
+        "loc18_cycle",
+        "ch_18_sc_002_dl_001",
+        "ch_18_sc_002_dl_002",
+        "ch_18_sc_002_dl_003",
+        "ch_18_sc_002_dl_004"
+      ],
+      "chapter": 18,
+      "reference": "B07",
+      "scenes": [
+        "ch_18_sc_001",
+        "ch_18_sc_002"
+      ],
+      "reading_order": [
+        "loc18_wing",
+        "loc18_distance",
+        "route_nhalor",
+        "ch_18_sc_001_dl_001",
+        "ch_18_sc_001_dl_002",
+        "ch_18_sc_001_dl_003",
+        "loc18_cycle",
+        "ch_18_sc_002_dl_001",
+        "ch_18_sc_002_dl_002",
+        "ch_18_sc_002_dl_003",
+        "ch_18_sc_002_dl_004"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C19": {
+      "ids": [
+        "loc19_road",
+        "ch_19_sc_001_dl_001",
+        "ch_19_sc_001_dl_002",
+        "route_survivor",
+        "loc19_recognise",
+        "ch_19_sc_002_dl_001",
+        "ch_19_sc_002_dl_002",
+        "ch_19_sc_002_dl_003",
+        "ch_19_sc_002_dl_004",
+        "ch_19_sc_002_dl_005",
+        "mem_lost"
+      ],
+      "chapter": 19,
+      "reference": "B07",
+      "scenes": [
+        "ch_19_sc_001",
+        "ch_19_sc_002"
+      ],
+      "reading_order": [
+        "loc19_road",
+        "ch_19_sc_001_dl_001",
+        "ch_19_sc_001_dl_002",
+        "route_survivor",
+        "loc19_recognise",
+        "ch_19_sc_002_dl_001",
+        "ch_19_sc_002_dl_002",
+        "ch_19_sc_002_dl_003",
+        "ch_19_sc_002_dl_004",
+        "ch_19_sc_002_dl_005",
+        {
+          "kind": "variant",
+          "step": "002",
+          "condition": "mem",
+          "items": [
+            "mem_lost"
+          ]
+        }
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C20": {
+      "ids": [
+        "ch_20_sc_001_dl_001",
+        "ch_20_sc_001_dl_002",
+        "route_fracture",
+        "loc20_other",
+        "loc20_witnesses",
+        "ch_20_sc_002_dl_001",
+        "ch_20_sc_002_dl_002",
+        "ch_20_sc_002_dl_003",
+        "ch_20_sc_002_dl_004",
+        "sq_eidolon_aid",
+        "route_aid_requested",
+        "route_aid_beacon",
+        "eidolon_aid"
+      ],
+      "chapter": 20,
+      "reference": "B08",
+      "scenes": [
+        "ch_20_sc_001",
+        "ch_20_sc_002"
+      ],
+      "reading_order": [
+        "ch_20_sc_001_dl_001",
+        "ch_20_sc_001_dl_002",
+        "route_fracture",
+        "loc20_other",
+        "loc20_witnesses",
+        "ch_20_sc_002_dl_001",
+        "ch_20_sc_002_dl_002",
+        "ch_20_sc_002_dl_003",
+        "ch_20_sc_002_dl_004",
+        {
+          "kind": "variant",
+          "step": "002",
+          "condition": "aid",
+          "items": [
+            "sq_eidolon_aid",
+            "route_aid_requested",
+            "route_aid_beacon",
+            "eidolon_aid"
+          ]
+        }
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C21": {
+      "ids": [
+        "route_alternate_family",
+        "loc21_hug",
+        "ch_21_sc_001_dl_001",
+        "ch_21_sc_001_dl_002",
+        "ch_21_sc_001_dl_003",
+        "ch_21_sc_001_dl_004",
+        "ch_21_sc_002_dl_001",
+        "ch_21_sc_002_dl_002",
+        "ch_21_sc_002_dl_003",
+        "ch_21_sc_002_dl_004",
+        "loc21_leave"
+      ],
+      "chapter": 21,
+      "reference": "B08",
+      "scenes": [
+        "ch_21_sc_001",
+        "ch_21_sc_002"
+      ],
+      "reading_order": [
+        "route_alternate_family",
+        "loc21_hug",
+        "ch_21_sc_001_dl_001",
+        "ch_21_sc_001_dl_002",
+        "ch_21_sc_001_dl_003",
+        "ch_21_sc_001_dl_004",
+        "ch_21_sc_002_dl_001",
+        "ch_21_sc_002_dl_002",
+        "ch_21_sc_002_dl_003",
+        "ch_21_sc_002_dl_004",
+        "loc21_leave"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C22": {
+      "ids": [
+        "loc22_room",
+        "loc22_store",
+        "ch_22_sc_001_dl_001",
+        "ch_22_sc_001_dl_002",
+        "ch_22_sc_001_dl_003",
+        "ch_22_sc_001_dl_004",
+        "ch_22_sc_001_dl_005",
+        "route_noah_passage",
+        "loc22_cry",
+        "noah_found_in_oblivion",
+        "ch_22_sc_002_dl_001",
+        "ch_22_sc_002_dl_002",
+        "ch_22_sc_002_dl_003",
+        "ch_22_sc_002_dl_004",
+        "loc22_hands",
+        "ch_22_sc_003_dl_001",
+        "ch_22_sc_003_dl_002",
+        "ch_22_sc_003_dl_003",
+        "ch_22_sc_003_dl_004",
+        "noah_disappeared"
+      ],
+      "chapter": 22,
+      "reference": "B08",
+      "scenes": [
+        "ch_22_sc_001",
+        "ch_22_sc_002",
+        "ch_22_sc_003"
+      ],
+      "reading_order": [
+        "loc22_room",
+        "loc22_store",
+        "ch_22_sc_001_dl_001",
+        "ch_22_sc_001_dl_002",
+        "ch_22_sc_001_dl_003",
+        "ch_22_sc_001_dl_004",
+        "ch_22_sc_001_dl_005",
+        "route_noah_passage",
+        "loc22_cry",
+        "noah_found_in_oblivion",
+        "ch_22_sc_002_dl_001",
+        "ch_22_sc_002_dl_002",
+        "ch_22_sc_002_dl_003",
+        "ch_22_sc_002_dl_004",
+        "loc22_hands",
+        "ch_22_sc_003_dl_001",
+        "ch_22_sc_003_dl_002",
+        "ch_22_sc_003_dl_003",
+        "ch_22_sc_003_dl_004"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C23": {
+      "ids": [
+        "route_key_one",
+        "route_key_two",
+        "ch_23_sc_001_dl_001",
+        "ch_23_sc_001_dl_002",
+        "ch_23_sc_001_dl_003",
+        "route_unlock_stair",
+        "route_stair_open",
+        "ch_23_sc_002_dl_001",
+        "ch_23_sc_002_dl_002",
+        "loc23_stairs",
+        "loc23_stair",
+        "loc23_trial_guardian",
+        "loc23_trial_time",
+        "loc23_trial_memory",
+        "loc23_trial_life",
+        "loc23_trial_death",
+        "loc23_trial_matter",
+        "loc23_trial_will",
+        "loc23_trial_fate",
+        "loc23_law_time",
+        "loc23_law_memory",
+        "loc23_law_life",
+        "loc23_law_death",
+        "loc23_law_matter",
+        "loc23_law_will",
+        "loc23_law_fate",
+        "route_trial"
+      ],
+      "chapter": 23,
+      "reference": "B09",
+      "scenes": [
+        "ch_23_sc_001",
+        "ch_23_sc_002"
+      ],
+      "reading_order": [
+        "route_key_one",
+        "route_key_two",
+        {
+          "kind": "variant",
+          "step": "001",
+          "condition": "riven23",
+          "items": [
+            "ch_23_sc_001_dl_001",
+            "ch_23_sc_001_dl_002",
+            "ch_23_sc_001_dl_003"
+          ]
+        },
+        "route_unlock_stair",
+        "route_stair_open",
+        "ch_23_sc_002_dl_001",
+        "ch_23_sc_002_dl_002",
+        "loc23_stairs",
+        "loc23_stair",
+        "route_trial",
+        {
+          "kind": "samples",
+          "step": "002",
+          "items": [
+            "loc23_trial_guardian",
+            "loc23_trial_time",
+            "loc23_trial_memory",
+            "loc23_trial_life",
+            "loc23_trial_death",
+            "loc23_trial_matter",
+            "loc23_trial_will",
+            "loc23_trial_fate"
+          ]
+        },
+        {
+          "kind": "variant",
+          "step": "002",
+          "condition": "laws",
+          "items": [
+            {
+              "kind": "samples",
+              "step": "002",
+              "items": [
+                "loc23_law_time",
+                "loc23_law_memory",
+                "loc23_law_life",
+                "loc23_law_death",
+                "loc23_law_matter",
+                "loc23_law_will",
+                "loc23_law_fate"
+              ]
+            }
+          ]
+        }
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C24": {
+      "ids": [
+        "route_elyria",
+        "ch_24_sc_001_dl_001",
+        "ch_24_sc_001_dl_002",
+        "ch_24_sc_001_dl_003",
+        "ch_24_sc_001_dl_004",
+        "loc24_path",
+        "ch_24_sc_002_dl_001",
+        "ch_24_sc_002_dl_002",
+        "sec_origin"
+      ],
+      "chapter": 24,
+      "reference": "B10",
+      "scenes": [
+        "ch_24_sc_001",
+        "ch_24_sc_002"
+      ],
+      "reading_order": [
+        "route_elyria",
+        "ch_24_sc_001_dl_001",
+        "ch_24_sc_001_dl_002",
+        "ch_24_sc_001_dl_003",
+        "ch_24_sc_001_dl_004",
+        "loc24_path",
+        "ch_24_sc_002_dl_001",
+        "ch_24_sc_002_dl_002",
+        {
+          "kind": "variant",
+          "step": "002",
+          "condition": "origin",
+          "items": [
+            "sec_origin"
+          ]
+        }
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C25": {
+      "ids": [
+        "loc25_rifts",
+        "ch_25_sc_001_dl_001",
+        "ch_25_sc_001_dl_002",
+        "ch_25_sc_001_dl_003",
+        "route_divine_war",
+        "ch_25_sc_002_dl_001",
+        "ch_25_sc_002_dl_002",
+        "ch_25_sc_002_dl_003",
+        "route_guard_riven",
+        "route_guard_iris",
+        "route_guard_selene"
+      ],
+      "chapter": 25,
+      "reference": "B10",
+      "scenes": [
+        "ch_25_sc_001",
+        "ch_25_sc_002"
+      ],
+      "reading_order": [
+        "loc25_rifts",
+        "ch_25_sc_001_dl_001",
+        "ch_25_sc_001_dl_002",
+        {
+          "kind": "variant",
+          "step": "001",
+          "condition": "aiden25",
+          "items": [
+            "ch_25_sc_001_dl_003"
+          ]
+        },
+        "route_divine_war",
+        {
+          "kind": "variant",
+          "step": "002",
+          "condition": "iris",
+          "items": [
+            "ch_25_sc_002_dl_001"
+          ]
+        },
+        "ch_25_sc_002_dl_002",
+        {
+          "kind": "variant",
+          "step": "002",
+          "condition": "nyra",
+          "items": [
+            "ch_25_sc_002_dl_003"
+          ]
+        },
+        {
+          "kind": "samples",
+          "step": "002",
+          "items": [
+            "route_guard_riven",
+            "route_guard_iris",
+            "route_guard_selene"
+          ]
+        }
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "C26": {
+      "ids": [
+        "loc26_offer",
+        "ch_26_sc_001_dl_001",
+        "ch_26_sc_001_dl_002",
+        "route_aurelion",
+        "loc26_house",
+        "loc26_gate",
+        "loc26_breach",
+        "loc26_walls",
+        "loc26_void",
+        "ch_26_sc_002_dl_001",
+        "ch_26_sc_002_dl_002",
+        "ch_26_sc_003_dl_001",
+        "loc26_custodian",
+        "loc26_origin",
+        "loc26_guild",
+        "loc26_freedom"
+      ],
+      "chapter": 26,
+      "reference": "B11",
+      "scenes": [
+        "ch_26_sc_001",
+        "ch_26_sc_002",
+        "ch_26_sc_003"
+      ],
+      "reading_order": [
+        "loc26_offer",
+        "ch_26_sc_001_dl_001",
+        "ch_26_sc_001_dl_002",
+        "route_aurelion",
+        "loc26_house",
+        "loc26_gate",
+        "loc26_breach",
+        "loc26_walls",
+        "loc26_void",
+        "ch_26_sc_002_dl_001",
+        "ch_26_sc_002_dl_002",
+        "ch_26_sc_003_dl_001",
+        {
+          "kind": "final",
+          "step": "003",
+          "options": [
+            "loc26_custodian",
+            "loc26_origin",
+            "loc26_guild",
+            "loc26_freedom"
+          ]
+        }
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "F01": {
+      "ids": [
+        "loc27_fist",
+        "ending_01_sc_001_dl_001",
+        "ending_01_sc_001_dl_002",
+        "ending_01_sc_001_dl_003",
+        "loc27_maps",
+        "ending_01_sc_002_dl_001",
+        "ending_01_sc_002_dl_002",
+        "loc27_stranger",
+        "ending_01_sc_003_dl_001",
+        "loc27_echo"
+      ],
+      "chapter": 26,
+      "reference": "B12",
+      "scenes": [
+        "ending_01_sc_001",
+        "ending_01_sc_002",
+        "ending_01_sc_003"
+      ],
+      "reading_order": [
+        "loc27_fist",
+        "ending_01_sc_001_dl_001",
+        "ending_01_sc_001_dl_002",
+        "ending_01_sc_001_dl_003",
+        "loc27_maps",
+        "ending_01_sc_002_dl_001",
+        "ending_01_sc_002_dl_002",
+        "loc27_stranger",
+        "ending_01_sc_003_dl_001",
+        "loc27_echo"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "F02": {
+      "ids": [
+        "ending_02_sc_001_dl_001",
+        "loc28_hand",
+        "loc28_chair",
+        "loc28_seat",
+        "ending_02_sc_002_dl_001",
+        "ending_02_sc_002_dl_002",
+        "ending_02_sc_002_dl_003",
+        "loc28_quiet"
+      ],
+      "chapter": 26,
+      "reference": "B13",
+      "scenes": [
+        "ending_02_sc_001",
+        "ending_02_sc_002"
+      ],
+      "reading_order": [
+        "ending_02_sc_001_dl_001",
+        "loc28_hand",
+        "loc28_chair",
+        "loc28_seat",
+        "ending_02_sc_002_dl_001",
+        "ending_02_sc_002_dl_002",
+        "ending_02_sc_002_dl_003",
+        "loc28_quiet"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "F03": {
+      "ids": [
+        "loc29_public",
+        "ending_03_sc_001_dl_001",
+        "ending_03_sc_001_dl_002",
+        "ending_03_sc_001_dl_003",
+        "loc29_team",
+        "ending_03_sc_002_dl_001",
+        "ending_03_sc_002_dl_002",
+        "loc29_book",
+        "ending_03_sc_003_dl_001",
+        "loc29_bell"
+      ],
+      "chapter": 26,
+      "reference": "B14",
+      "scenes": [
+        "ending_03_sc_001",
+        "ending_03_sc_002",
+        "ending_03_sc_003"
+      ],
+      "reading_order": [
+        "loc29_public",
+        "ending_03_sc_001_dl_001",
+        "ending_03_sc_001_dl_002",
+        "ending_03_sc_001_dl_003",
+        "loc29_team",
+        "ending_03_sc_002_dl_001",
+        "ending_03_sc_002_dl_002",
+        "loc29_book",
+        "ending_03_sc_003_dl_001",
+        "loc29_bell"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    },
+    "F04": {
+      "ids": [
+        "ending_04_sc_001_dl_001",
+        "ending_04_sc_001_dl_002",
+        "loc30_passages",
+        "loc30_doors",
+        "ending_04_sc_002_dl_001",
+        "ending_04_sc_002_dl_002",
+        "loc30_resolution"
+      ],
+      "chapter": 26,
+      "reference": "B15",
+      "scenes": [
+        "ending_04_sc_001",
+        "ending_04_sc_002"
+      ],
+      "reading_order": [
+        "ending_04_sc_001_dl_001",
+        "ending_04_sc_001_dl_002",
+        "loc30_passages",
+        "loc30_doors",
+        "ending_04_sc_002_dl_001",
+        "ending_04_sc_002_dl_002",
+        "loc30_resolution"
+      ],
+      "shared": [
+        "act",
+        "pd2_next",
+        "confirm",
+        "back",
+        "pause",
+        "resume",
+        "subtitles",
+        "pd2_checkpoint"
+      ]
+    }
+  }
+}
