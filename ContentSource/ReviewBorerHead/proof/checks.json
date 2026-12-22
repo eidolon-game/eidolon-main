@@ -1,0 +1,536 @@
+{
+  "before": {
+    "bytes": 9927676,
+    "sha256": "7508c966c9999ff7764d917055f7f49a71d1fec3a5cbdbb02294ba9390c848d7",
+    "vertices": 11145,
+    "triangles": 17576,
+    "bounds_local_cm": [
+      [
+        -6.76576,
+        -81.79279,
+        -93.6429
+      ],
+      [
+        188.76102,
+        81.48654,
+        47.30788
+      ]
+    ],
+    "materials": 6,
+    "primitives": 6,
+    "normal_mapped": 4,
+    "textures": 12,
+    "texels": 7077888,
+    "material_names": [
+      "Orbital shadow",
+      "Scraped digging keratin",
+      "Basalt chitin",
+      "Dull amber light-sensitive tissue",
+      "Iron-shale ore laminate",
+      "Fractured siderite edges"
+    ],
+    "maps": [
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 1554485,
+        "format": "PNG",
+        "sha256": "3511df180483d31fb78c34887fa3b88a2920e829d694b41275a870a42d3b03d5"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 364903,
+        "format": "PNG",
+        "sha256": "e76377dbf2364aeb545bec88ab911c645574f9abea3f8f19fdd0a9123864ba94"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 503312,
+        "format": "PNG",
+        "sha256": "9632eecb3d7d48f419957dae0a7f3c0541b20340e7b661e08974e469a0a9a773"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 1553920,
+        "format": "PNG",
+        "sha256": "db20757c30464601a689fccd3f939d9827fc78a410a9e9b819c6bb7964b7c8e3"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 317204,
+        "format": "PNG",
+        "sha256": "901b4b8177163b30209d3c8f6235defb71d7148321e27b859c896fbb76d58451"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 502564,
+        "format": "PNG",
+        "sha256": "ccf52fbf67b22da18163233837376ac09ad63edef893979e5b4a358806b932e0"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 1404540,
+        "format": "PNG",
+        "sha256": "f85ab0ead10e155486a24bf7874bf1236cb32052754ff70b6611485c11aa74ae"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 413119,
+        "format": "PNG",
+        "sha256": "773aee33895b600bbcbb6581a3e1712b62f200ec2f7a944499384121cbd00d5b"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 418169,
+        "format": "PNG",
+        "sha256": "15ad53fcbd29bb4c4be4f5cd4350d84f02919f1d627c9b56ccaee9a79cfc44c5"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 1397996,
+        "format": "PNG",
+        "sha256": "7156c440fd2e7b39ea52bd2b20b8188c7dfc19b24882df54c0fe726d783c2140"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 431983,
+        "format": "PNG",
+        "sha256": "b7a2e9da793dd9a32c72917b5dcf0b09fe51aed7aba41ef805550295c3d1f105"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 416159,
+        "format": "PNG",
+        "sha256": "dd98ad1496f837eded3035ea16c6c4f04a037c3239d8c499c74a03c3407121e3"
+      }
+    ],
+    "reimport": {
+      "blender": "4.3.2",
+      "poses": {
+        "approach": {
+          "frame": 9,
+          "pitch_deg": 0,
+          "travel_m": 0.6975,
+          "tip_height_cm": 122.451,
+          "low_point_cm": 90.357,
+          "body_contacts": [
+            "jaw",
+            "keel",
+            "wedge"
+          ],
+          "self_intersections_within_parts": 0,
+          "orbit_contacts": {
+            "eye-": [
+              "socket-"
+            ],
+            "eye+": [
+              "socket+"
+            ]
+          }
+        },
+        "windup": {
+          "frame": 20,
+          "pitch_deg": 16,
+          "travel_m": 0.775,
+          "tip_height_cm": 72.806,
+          "low_point_cm": 55.815,
+          "body_contacts": [
+            "jaw",
+            "keel",
+            "wedge"
+          ],
+          "self_intersections_within_parts": 0,
+          "orbit_contacts": {
+            "eye-": [
+              "socket-"
+            ],
+            "eye+": [
+              "socket+"
+            ]
+          }
+        }
+      },
+      "transform_frames": 62,
+      "max_position_error_mm": 0.000421,
+      "shells": 13,
+      "triangles": 17576,
+      "materials": 6
+    }
+  },
+  "after": {
+    "bytes": 9423528,
+    "sha256": "94bc7141588c3a57affcf744ecd6aac080af8c1dad7fa1e41e8a4eff35cfbc54",
+    "vertices": 11813,
+    "triangles": 18616,
+    "bounds_local_cm": [
+      [
+        -6.76576,
+        -81.79279,
+        -93.6429
+      ],
+      [
+        188.76102,
+        81.48654,
+        47.30788
+      ]
+    ],
+    "materials": 6,
+    "primitives": 6,
+    "normal_mapped": 4,
+    "textures": 13,
+    "texels": 7479296,
+    "material_names": [
+      "Orbital shadow",
+      "Scraped digging keratin",
+      "Basalt chitin",
+      "Dull amber light-sensitive tissue",
+      "Iron-shale ore laminate",
+      "Fractured siderite edges"
+    ],
+    "maps": [
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 1554485,
+        "format": "PNG",
+        "sha256": "3511df180483d31fb78c34887fa3b88a2920e829d694b41275a870a42d3b03d5"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 364903,
+        "format": "PNG",
+        "sha256": "e76377dbf2364aeb545bec88ab911c645574f9abea3f8f19fdd0a9123864ba94"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 503312,
+        "format": "PNG",
+        "sha256": "9632eecb3d7d48f419957dae0a7f3c0541b20340e7b661e08974e469a0a9a773"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 1553920,
+        "format": "PNG",
+        "sha256": "db20757c30464601a689fccd3f939d9827fc78a410a9e9b819c6bb7964b7c8e3"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 317204,
+        "format": "PNG",
+        "sha256": "901b4b8177163b30209d3c8f6235defb71d7148321e27b859c896fbb76d58451"
+      },
+      {
+        "pixels": [
+          768,
+          768
+        ],
+        "bytes": 502564,
+        "format": "PNG",
+        "sha256": "ccf52fbf67b22da18163233837376ac09ad63edef893979e5b4a358806b932e0"
+      },
+      {
+        "pixels": [
+          1024,
+          1024
+        ],
+        "bytes": 1623191,
+        "format": "PNG",
+        "sha256": "96fad90510778d1ea2f57e41548d96e356e6341a95f2bb29d800355396303a58"
+      },
+      {
+        "pixels": [
+          1024,
+          1024
+        ],
+        "bytes": 415872,
+        "format": "JPEG",
+        "sha256": "ac9c11eb340bdee9f8609a155cb04655a8dcb605f10536197a2d9d718bbe9d76"
+      },
+      {
+        "pixels": [
+          1024,
+          1024
+        ],
+        "bytes": 1050375,
+        "format": "PNG",
+        "sha256": "9c230e4f1efe4f0101dcd17e038ec1bce41243d0f28560803dec6542a7beb780"
+      },
+      {
+        "pixels": [
+          512,
+          512
+        ],
+        "bytes": 403036,
+        "format": "PNG",
+        "sha256": "a51801b1c13c22571b0e3d5df6953ecf5c7771498e01c17b5767eaad62c39adb"
+      },
+      {
+        "pixels": [
+          512,
+          512
+        ],
+        "bytes": 177402,
+        "format": "JPEG",
+        "sha256": "8f3d0ad1ac49a9fa0fdc855be782923f3fe2d7e6f1cce4afabdc7b91bcde9dae"
+      },
+      {
+        "pixels": [
+          512,
+          512
+        ],
+        "bytes": 265355,
+        "format": "PNG",
+        "sha256": "1737386e0ef4e39300d5a2391028add6c031db1c55d4a12c50b0e9517b502b09"
+      },
+      {
+        "pixels": [
+          128,
+          64
+        ],
+        "bytes": 4148,
+        "format": "PNG",
+        "sha256": "c8ff1de716aecad3fb6c04cc25efc9af4afdb872a4466b23489e5f6b087e17ad"
+      }
+    ],
+    "reimport": {
+      "blender": "4.3.2",
+      "poses": {
+        "approach": {
+          "frame": 9,
+          "pitch_deg": 0,
+          "travel_m": 0.6975,
+          "tip_height_cm": 122.451,
+          "low_point_cm": 90.357,
+          "body_contacts": [
+            "jaw",
+            "keel",
+            "wedge"
+          ],
+          "self_intersections_within_parts": 0,
+          "orbit_contacts": {
+            "eye-": [
+              "brow-",
+              "socket-"
+            ],
+            "brow-": [
+              "eye-",
+              "socket-",
+              "wedge"
+            ],
+            "cheek-": [
+              "socket-",
+              "wedge"
+            ],
+            "brow+": [
+              "cheek+",
+              "eye+",
+              "socket+",
+              "wedge"
+            ],
+            "cheek+": [
+              "brow+",
+              "eye+",
+              "socket+",
+              "wedge"
+            ],
+            "eye+": [
+              "brow+",
+              "cheek+",
+              "socket+"
+            ]
+          }
+        },
+        "windup": {
+          "frame": 20,
+          "pitch_deg": 16,
+          "travel_m": 0.775,
+          "tip_height_cm": 72.806,
+          "low_point_cm": 55.815,
+          "body_contacts": [
+            "jaw",
+            "keel",
+            "wedge"
+          ],
+          "self_intersections_within_parts": 0,
+          "orbit_contacts": {
+            "eye-": [
+              "brow-",
+              "socket-"
+            ],
+            "brow-": [
+              "eye-",
+              "socket-",
+              "wedge"
+            ],
+            "cheek-": [
+              "socket-",
+              "wedge"
+            ],
+            "brow+": [
+              "cheek+",
+              "eye+",
+              "socket+",
+              "wedge"
+            ],
+            "cheek+": [
+              "brow+",
+              "eye+",
+              "socket+",
+              "wedge"
+            ],
+            "eye+": [
+              "brow+",
+              "cheek+",
+              "socket+"
+            ]
+          }
+        }
+      },
+      "transform_frames": 62,
+      "max_position_error_mm": 0.000421,
+      "shells": 17,
+      "triangles": 18616,
+      "materials": 6
+    }
+  },
+  "delta": {
+    "bytes": -504148,
+    "triangles": 1040,
+    "vertices": 668,
+    "textures": 1,
+    "texels": 401408,
+    "materials": 0,
+    "primitives": 0
+  },
+  "source_triangles_preserved": 17576,
+  "assembly_triangles": [
+    97916,
+    98956
+  ],
+  "pivot_cm": [
+    99.0,
+    -0.0,
+    36.0
+  ],
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "proof": {
+    "approach": {
+      "before": {
+        "wedge_samples": 2948,
+        "keel_samples": 960,
+        "wedge_luma_median": 102.26,
+        "keel_luma_median": 119.14,
+        "delta_medians": 16.88
+      },
+      "after": {
+        "wedge_samples": 2948,
+        "keel_samples": 960,
+        "wedge_luma_median": 105.44,
+        "keel_luma_median": 165.48,
+        "delta_medians": 60.03
+      }
+    },
+    "windup": {
+      "before": {
+        "wedge_samples": 3691,
+        "keel_samples": 1279,
+        "wedge_luma_median": 99.77,
+        "keel_luma_median": 107.8,
+        "delta_medians": 8.03
+      },
+      "after": {
+        "wedge_samples": 3691,
+        "keel_samples": 1279,
+        "wedge_luma_median": 111.04,
+        "keel_luma_median": 155.39,
+        "delta_medians": 44.35
+      }
+    },
+    "profile": {
+      "before": {
+        "pixels": [
+          1440,
+          810
+        ]
+      },
+      "after": {
+        "pixels": [
+          1440,
+          810
+        ]
+      }
+    },
+    "detail": {
+      "before": {
+        "pixels": [
+          1440,
+          810
+        ]
+      },
+      "after": {
+        "pixels": [
+          1440,
+          810
+        ]
+      }
+    },
+    "charge": {
+      "codec_name": "h264",
+      "width": 1472,
+      "height": 500,
+      "r_frame_rate": "20/1",
+      "duration": "3.100000",
+      "nb_read_frames": "62"
+    }
+  }
+}
