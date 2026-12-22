@@ -82,6 +82,9 @@ class Sequence:
             self.reload()
             return "reload"
         if not reachable or not safe or action == "cancel":
+            # Keep tracking the button while the conversation is suspended.
+            # Re-entering range must not turn a held input into a new press.
+            self.held = action != "release"
             self.talking = False
             return "paused"
         if action == "release":
