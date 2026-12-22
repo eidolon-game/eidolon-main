@@ -1,0 +1,365 @@
+{
+  "before": {
+    "sha256": "04306eeb6d2077abff0615a2707078353b106590d52f6e258d2fb95213eb810f",
+    "bytes": 3702668,
+    "triangles": 6240,
+    "vertices": 11484,
+    "primitives": 6,
+    "materials": 6,
+    "components": 104,
+    "retained_parts": 83,
+    "retained_triangles": 4980,
+    "retained_attributes_sha256": "a1b7f33d088afc0595d1b6fe2abd13446dd305bcb2c4ceab6854b66291c56cf5",
+    "images": 9,
+    "texels": 2359296,
+    "textures": [
+      {
+        "name": "stone-0.8-0-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 70953,
+        "sha256": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef"
+      },
+      {
+        "name": "stone-0.8-0-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 638606,
+        "sha256": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393"
+      },
+      {
+        "name": "stone-0.8-0-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 208225,
+        "sha256": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93"
+      },
+      {
+        "name": "bronze-0.4-0.8-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 107222,
+        "sha256": "45a6e51d3fbccc6c82cef1a530eb61f7affefee35f497cac719dbdf6abbf07c1"
+      },
+      {
+        "name": "bronze-0.4-0.8-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 655161,
+        "sha256": "332c64330dff77a30e073c0dc3e7c847fd087d9fd5f9e720bab026208df83b00"
+      },
+      {
+        "name": "bronze-0.4-0.8-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 321956,
+        "sha256": "835e6387cc7812d638f2469582ebbc97e0e7fa9cd264d937ba7cedc05f51a584"
+      },
+      {
+        "name": "iron-0.4-0.8-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 127363,
+        "sha256": "baac7c8f5cb0d672bda53d3ed01a25189dda3e841a90893aad66a625f90e8e1c"
+      },
+      {
+        "name": "iron-0.4-0.8-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 654727,
+        "sha256": "4356ca9eb9721a063a942a7be280faeb4400478ae23b6514a6246a566abe7ca4"
+      },
+      {
+        "name": "iron-0.4-0.8-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 320764,
+        "sha256": "bddfb140aaa617b2505dea3c589a8c090c0f74ed842084510ddbb28bf2c3cb59"
+      }
+    ],
+    "bounds_gltf_m": [
+      [
+        -2.3615,
+        0.0,
+        -2.02
+      ],
+      [
+        2.3615,
+        5.065,
+        0.42
+      ]
+    ],
+    "reimport": {
+      "visible_percent": {
+        "square": {
+          "entrance": 16.4,
+          "context": 82.14,
+          "sky": 1.47
+        },
+        "passage": {
+          "entrance": 39.81,
+          "context": 59.85,
+          "sky": 0.34
+        },
+        "side": {
+          "entrance": 35.25,
+          "context": 61.33,
+          "sky": 3.42
+        },
+        "detail": {
+          "entrance": 99.39,
+          "context": 0.61,
+          "sky": 0.0
+        }
+      },
+      "blender": "4.3.2",
+      "triangles": 6240,
+      "slots": 6,
+      "components": 104,
+      "ground_or_contact_chain": 78,
+      "nonadjacent_self_intersections_within_parts": 0,
+      "backing_samples": 32,
+      "backing_d_m": [
+        -0.02,
+        -0.02
+      ],
+      "bars_touching_iron_yoke": 0,
+      "merlon_base_minus_ledge_top_mm": [
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "bar_front_behind_authored_box_mm": 342.0,
+      "blind_facade_rays": 7912,
+      "blind_facade_misses": 0
+    }
+  },
+  "after": {
+    "sha256": "89bdf73517332dad8b27da0a3fee9af4c5f7768430ae8066910a64c028b19651",
+    "bytes": 3101932,
+    "triangles": 7766,
+    "vertices": 15489,
+    "primitives": 6,
+    "materials": 6,
+    "components": 213,
+    "retained_parts": 83,
+    "retained_triangles": 4980,
+    "retained_attributes_sha256": "a1b7f33d088afc0595d1b6fe2abd13446dd305bcb2c4ceab6854b66291c56cf5",
+    "images": 9,
+    "texels": 2359296,
+    "textures": [
+      {
+        "name": "Entrance10-stone-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 70953,
+        "sha256": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef"
+      },
+      {
+        "name": "Entrance10-stone-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 638606,
+        "sha256": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393"
+      },
+      {
+        "name": "Entrance10-stone-rough-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 208225,
+        "sha256": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93"
+      },
+      {
+        "name": "Entrance10-bronze-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 154372,
+        "sha256": "ca52c807ba0c4cc22e6ef6d6d9d20386dc97a1296ee630dd02f316291d12a10e"
+      },
+      {
+        "name": "Entrance10-bronze-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 257712,
+        "sha256": "b07c5227a9145482b238a8d360d2642c581fee5c0f0c9c1369fa0d008808c057"
+      },
+      {
+        "name": "Entrance10-bronze-rough-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 319348,
+        "sha256": "1b079fe45f5dc837cd4df4dc82263fa2dc0135763b4205cb156b219a5cd1a600"
+      },
+      {
+        "name": "Entrance10-iron-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 84674,
+        "sha256": "5d50de3921a54e68d5805011f72103486fc783f60a578ced624e239ed3a8094b"
+      },
+      {
+        "name": "Entrance10-iron-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 258049,
+        "sha256": "b5c8ec13866f94691c2d44df3e79ade8d87fe43507d0df702214f736b27948cb"
+      },
+      {
+        "name": "Entrance10-iron-rough-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 310999,
+        "sha256": "9349f2addf9e3f6fad39eb4d9a76236a12c53af87789f0d667f1e613b47ff348"
+      }
+    ],
+    "bounds_gltf_m": [
+      [
+        -2.3615,
+        0.0,
+        -2.02
+      ],
+      [
+        2.3615,
+        5.065,
+        0.42
+      ]
+    ],
+    "new_closed_edges": 4179,
+    "basis_checked": true,
+    "reimport": {
+      "visible_percent": {
+        "square": {
+          "entrance": 16.22,
+          "context": 82.31,
+          "sky": 1.47
+        },
+        "passage": {
+          "entrance": 39.38,
+          "context": 60.28,
+          "sky": 0.34
+        },
+        "side": {
+          "entrance": 35.16,
+          "context": 61.42,
+          "sky": 3.42
+        },
+        "detail": {
+          "entrance": 99.39,
+          "context": 0.61,
+          "sky": 0.0
+        }
+      },
+      "blender": "4.3.2",
+      "triangles": 7766,
+      "slots": 6,
+      "components": 213,
+      "ground_or_contact_chain": 213,
+      "nonadjacent_self_intersections_within_parts": 0,
+      "backing_samples": 32,
+      "backing_d_m": [
+        -1.68,
+        -1.68
+      ],
+      "bars_touching_iron_yoke": 9,
+      "merlon_base_minus_ledge_top_mm": [
+        -17.0,
+        -17.0,
+        -17.0,
+        -17.0
+      ],
+      "bar_front_behind_authored_box_mm": 342.0,
+      "blind_facade_rays": 7912,
+      "blind_facade_misses": 0
+    }
+  },
+  "delta": {
+    "bytes": -600736,
+    "triangles": 1526,
+    "vertices": 4005,
+    "materials": 0,
+    "primitives": 0,
+    "images": 0,
+    "texels": 0,
+    "components": 109
+  },
+  "preserved_original_images": 3,
+  "preserved_other_materials": 3,
+  "same_node_and_scene": true,
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "proof": {
+    "square": {
+      "pixels": [
+        1440,
+        810
+      ],
+      "mean_abs_channel_change": 3.525
+    },
+    "passage": {
+      "pixels": [
+        1440,
+        810
+      ],
+      "mean_abs_channel_change": 9.315
+    },
+    "side": {
+      "pixels": [
+        1440,
+        810
+      ],
+      "mean_abs_channel_change": 5.477
+    },
+    "detail": {
+      "pixels": [
+        1280,
+        720
+      ],
+      "mean_abs_channel_change": 32.762
+    },
+    "clip": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 444,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_read_frames": "48"
+    }
+  }
+}

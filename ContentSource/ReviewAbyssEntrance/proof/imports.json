@@ -1,0 +1,237 @@
+{
+  "study_10_images": {
+    "Entrance10-stone-color": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef",
+    "Entrance10-stone-normal": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393",
+    "Entrance10-stone-rough-metal": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93",
+    "Entrance10-bronze-color": "ca52c807ba0c4cc22e6ef6d6d9d20386dc97a1296ee630dd02f316291d12a10e",
+    "Entrance10-bronze-normal": "b07c5227a9145482b238a8d360d2642c581fee5c0f0c9c1369fa0d008808c057",
+    "Entrance10-bronze-rough-metal": "1b079fe45f5dc837cd4df4dc82263fa2dc0135763b4205cb156b219a5cd1a600",
+    "Entrance10-iron-color": "5d50de3921a54e68d5805011f72103486fc783f60a578ced624e239ed3a8094b",
+    "Entrance10-iron-normal": "b5c8ec13866f94691c2d44df3e79ade8d87fe43507d0df702214f736b27948cb",
+    "Entrance10-iron-rough-metal": "9349f2addf9e3f6fad39eb4d9a76236a12c53af87789f0d667f1e613b47ff348"
+  },
+  "new_image_names_in_common": [],
+  "study_10_source": "ContentSource/FirstDescent/SM_Descent_Descent.glb",
+  "study_10_path": "ContentSource/ReviewAbyssEntrance/Descent.glb",
+  "study_10_directory_conflicts": [],
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "drafts": [
+    {
+      "pr": 112,
+      "commit": "b8f17657defaa3d8dd79486719dd4ef9c1c064a3",
+      "files": 16,
+      "candidate": "ContentSource/ReviewMortarLeech/MortarLeech.glb",
+      "sha256": "cc47fef8d02684e68af86ec51f9a49b3202abcfaaf5311b4df63adfa745d2122",
+      "bytes": 18123208,
+      "source": "previews/review_visual/R28/MortarLeech_R28D.glb",
+      "source_sha256": "8af56d47a8f41a92d46ea12cca4cf5e9a2339179c546656a65e63b0ed11e0610",
+      "context": []
+    },
+    {
+      "pr": 115,
+      "commit": "c29429362a13ff53b868429ceea04cbe0a30da2d",
+      "files": 19,
+      "candidate": "ContentSource/ReviewRecruitSword/ValdrisRecruitSword.glb",
+      "sha256": "0a13146b06a84069ce42aa4d5371b2740f8ae306d8cd7c79fe63809997804dff",
+      "bytes": 5241008,
+      "source": "previews/art-fidelity/valdris/valdris_recruit_sword.glb",
+      "source_sha256": "30bb84e7ba8c8fd640952e9d39c19cbc33a4c5479478943721146588945e4e4e",
+      "context": [
+        "Kael"
+      ]
+    },
+    {
+      "pr": 117,
+      "commit": "4252d8415e04f7dfefa44b4ae3a0c30124d8bd4b",
+      "files": 21,
+      "candidate": "ContentSource/ReviewNoahToy/NoahToy.glb",
+      "sha256": "588216c03777172a5b7f467f324f8fb8ab4f21ab44e0266707ec6714a98cbbb4",
+      "bytes": 1506712,
+      "source": "ContentSource/FirstDescent/SM_Descent_Toy.glb",
+      "source_sha256": "12716ccce9ec088abbdf3fde4059bba214f0359315e0fa031be9c58006aca459",
+      "context": [
+        "Veyr"
+      ]
+    },
+    {
+      "pr": 119,
+      "commit": "004509def49461259b2aa494f93538ef0803b2e6",
+      "files": 19,
+      "candidate": "ContentSource/ReviewGrate/Grate.glb",
+      "sha256": "a2d328945b67a79a4fa8a822221ce0033e55862e1d5337d35754625e7e1e4838",
+      "bytes": 1610232,
+      "source": "ContentSource/FirstDescent/SM_Descent_Grate.glb",
+      "source_sha256": "cd8f83982d2592721c794fac2ab4603b1603217142f86e2ce85c06e3d97c58a7",
+      "context": [
+        "Catacombs"
+      ]
+    },
+    {
+      "pr": 121,
+      "commit": "0071deac630494475ec3cf1aae143e95efc2c0b1",
+      "files": 20,
+      "candidate": "ContentSource/ReviewCatacombStone/Catacombs.glb",
+      "sha256": "5047e48db1884460c6e3e1a69be1234049ddf6743e22537a26ec44cbff4a2d78",
+      "bytes": 11144780,
+      "source": "ContentSource/FirstDescent/SM_Descent_Catacombs.glb",
+      "source_sha256": "98d523780eac91eb0f8a7c00cafde4f4da5f81f4d092c18b8580a59fe9376b43",
+      "context": [
+        "Grate"
+      ]
+    },
+    {
+      "pr": 123,
+      "commit": "fb97d0805950ce320ae9d89e30029aa21f6d7930",
+      "files": 20,
+      "candidate": "ContentSource/ReviewGuildStandard/Hall.glb",
+      "sha256": "9175b21237a67540925ab87e8cb2d6449f5aec8d2ffd74bcee1c12eca1a9b571",
+      "bytes": 6125736,
+      "source": "ContentSource/FirstDescent/SM_Descent_Hall.glb",
+      "source_sha256": "4766511fa39e8170a96b3adb41e2033f678b9cf0ce060c98964d3f556cfa25e4",
+      "context": [
+        "Court",
+        "Descent"
+      ]
+    },
+    {
+      "pr": 125,
+      "commit": "12bc76ff008d7780d00986b2465d9ef3c4ba90db",
+      "files": 20,
+      "candidate": "ContentSource/ReviewBorerHead/Head.glb",
+      "sha256": "94bc7141588c3a57affcf744ecd6aac080af8c1dad7fa1e41e8a4eff35cfbc54",
+      "bytes": 9423528,
+      "source": "ContentSource/MineBorer/SM_MineBorer_Head.glb",
+      "source_sha256": "7508c966c9999ff7764d917055f7f49a71d1fec3a5cbdbb02294ba9390c848d7",
+      "context": [
+        "MineBorer body and legs"
+      ]
+    },
+    {
+      "pr": 127,
+      "commit": "255a51649372993940a3aa42aed6482cdc95cb89",
+      "files": 20,
+      "candidate": "ContentSource/ReviewVeyrDoor/Veyr.glb",
+      "sha256": "74aca7263434410ea27e7b68114c5011e0ebc6cc59c204060f6c4cb1bab8bb6c",
+      "bytes": 4068184,
+      "source": "ContentSource/FirstDescent/SM_Descent_Veyr.glb",
+      "source_sha256": "9adfd48bc9c9d177ce3eb99344ef1c937971c0ea62a3b382fa91abfbef5a7a89",
+      "context": []
+    },
+    {
+      "pr": 129,
+      "commit": "12829d0ff18d2b71a8f66a9fad9079ea2296cc58",
+      "files": 22,
+      "candidate": "ContentSource/ReviewValdrisWall/Court.glb",
+      "sha256": "27d38e0226c6006824476842a50e46ede8736ad38922d93d8b0eecd1a1886741",
+      "bytes": 8437128,
+      "source": "ContentSource/FirstDescent/SM_Descent_Court.glb",
+      "source_sha256": "c0995c39a53f472b3c8cde27809234e4ab7dbe1f3aeb2a979d3ba313db92bc68",
+      "context": [
+        "Hall",
+        "Veyr",
+        "Descent"
+      ]
+    }
+  ],
+  "pairs": 36,
+  "overlapping_paths": [],
+  "repeated_image_names": {
+    "stone-0.8-0-base-color": {
+      "identical": false,
+      "hashes": {
+        "121": "b837f9ce06a643da982e7bd14ef5e3acf79f47636160ac67703a02ce1ff6c28d",
+        "123": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef",
+        "127": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef",
+        "129": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef",
+        "Descent master": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef"
+      }
+    },
+    "stone-0.8-0-normal": {
+      "identical": false,
+      "hashes": {
+        "121": "5cb40c4469219d57df4d8f072f94b1493edd7a7aca70d6a28768036e98247597",
+        "123": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393",
+        "127": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393",
+        "129": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393",
+        "Descent master": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393"
+      }
+    },
+    "stone-0.8-0-roughness-metal": {
+      "identical": false,
+      "hashes": {
+        "121": "4601556c69eac63ca45d59e6975de2d136417343674c629fa3383747cf1e671b",
+        "123": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93",
+        "127": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93",
+        "129": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93",
+        "Descent master": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93"
+      }
+    },
+    "bronze-0.4-0.8-base-color": {
+      "identical": true,
+      "hashes": {
+        "121": "45a6e51d3fbccc6c82cef1a530eb61f7affefee35f497cac719dbdf6abbf07c1",
+        "123": "45a6e51d3fbccc6c82cef1a530eb61f7affefee35f497cac719dbdf6abbf07c1",
+        "Descent master": "45a6e51d3fbccc6c82cef1a530eb61f7affefee35f497cac719dbdf6abbf07c1"
+      }
+    },
+    "bronze-0.4-0.8-normal": {
+      "identical": true,
+      "hashes": {
+        "121": "332c64330dff77a30e073c0dc3e7c847fd087d9fd5f9e720bab026208df83b00",
+        "123": "332c64330dff77a30e073c0dc3e7c847fd087d9fd5f9e720bab026208df83b00",
+        "Descent master": "332c64330dff77a30e073c0dc3e7c847fd087d9fd5f9e720bab026208df83b00"
+      }
+    },
+    "bronze-0.4-0.8-roughness-metal": {
+      "identical": true,
+      "hashes": {
+        "121": "835e6387cc7812d638f2469582ebbc97e0e7fa9cd264d937ba7cedc05f51a584",
+        "123": "835e6387cc7812d638f2469582ebbc97e0e7fa9cd264d937ba7cedc05f51a584",
+        "Descent master": "835e6387cc7812d638f2469582ebbc97e0e7fa9cd264d937ba7cedc05f51a584"
+      }
+    },
+    "iron-0.4-0.8-base-color": {
+      "identical": true,
+      "hashes": {
+        "123": "baac7c8f5cb0d672bda53d3ed01a25189dda3e841a90893aad66a625f90e8e1c",
+        "Descent master": "baac7c8f5cb0d672bda53d3ed01a25189dda3e841a90893aad66a625f90e8e1c"
+      }
+    },
+    "iron-0.4-0.8-normal": {
+      "identical": true,
+      "hashes": {
+        "123": "4356ca9eb9721a063a942a7be280faeb4400478ae23b6514a6246a566abe7ca4",
+        "Descent master": "4356ca9eb9721a063a942a7be280faeb4400478ae23b6514a6246a566abe7ca4"
+      }
+    },
+    "iron-0.4-0.8-roughness-metal": {
+      "identical": true,
+      "hashes": {
+        "123": "bddfb140aaa617b2505dea3c589a8c090c0f74ed842084510ddbb28bf2c3cb59",
+        "Descent master": "bddfb140aaa617b2505dea3c589a8c090c0f74ed842084510ddbb28bf2c3cb59"
+      }
+    },
+    "wood-0.8-0-base-color": {
+      "identical": true,
+      "hashes": {
+        "123": "9e16199f11b72cdf8d2fb55699cb24242bef6aa099d811c801fbde493c2808b6",
+        "127": "9e16199f11b72cdf8d2fb55699cb24242bef6aa099d811c801fbde493c2808b6"
+      }
+    },
+    "wood-0.8-0-normal": {
+      "identical": true,
+      "hashes": {
+        "123": "265307a7108c7e00c5afecb0d1f1413aba7eb8d0a1668e476be59b94bc5bbcdf",
+        "127": "265307a7108c7e00c5afecb0d1f1413aba7eb8d0a1668e476be59b94bc5bbcdf"
+      }
+    },
+    "wood-0.8-0-roughness-metal": {
+      "identical": true,
+      "hashes": {
+        "123": "7560d04532de15e7e025bf136763519b571da3adf13a4aec6212e2d6c4a85b49",
+        "127": "7560d04532de15e7e025bf136763519b571da3adf13a4aec6212e2d6c4a85b49"
+      }
+    }
+  },
+  "proposed_sequence": "checkpoint.md"
+}
