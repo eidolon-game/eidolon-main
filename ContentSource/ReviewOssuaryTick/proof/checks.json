@@ -1,0 +1,144 @@
+{
+  "reference": {
+    "bytes": 16785772,
+    "sha256": "f31f1283eae0ada38f601fabbdae95a812d7b015ca50808ebbf4b2e15a6eb0ac"
+  },
+  "candidate": {
+    "bytes": 16811032,
+    "sha256": "5fc55a028c0db2d23222fefee3023c76415d709eef8016bbe8f0a3763354a0b2"
+  },
+  "budget": {
+    "triangles": 38888,
+    "split_vertices": 25265,
+    "bones": 29,
+    "materials": 1,
+    "embedded_png_2048": {
+      "T_Tick17_BC": "6dc86b2cc0373f8aea8a28b26b288889c02ebb952ed039c9e37e727134165efb",
+      "T_Tick17_N": "9dc957f5eda8acd55d849df66651140f8097cea815c54c1bd6ab0de06c80de7a",
+      "T_Tick17_ORM": "0d2b14c6969bdc947a8c095b5e3241cb8d26ebdf082454bf473529a8bc658353"
+    },
+    "extra_bytes": 25260
+  },
+  "cleared_inert_joint_indices": 264,
+  "walk_identical": true,
+  "mesh_skin_and_active_weights_identical": true,
+  "windup": {
+    "name": "Tick17_Windup_065",
+    "channels": 29,
+    "samples": 40,
+    "seconds": 0.65,
+    "fps": 60,
+    "scale_channels": 0,
+    "root_channels": 0
+  },
+  "blender": "4.3.2",
+  "A": {
+    "projected_at_550ms_1280x720": {
+      "profile": {
+        "top_px": 130.708,
+        "height_px": 533.838
+      },
+      "niche": {
+        "top_px": 195.423,
+        "height_px": 404.209
+      },
+      "distance": {
+        "top_px": 295.471,
+        "height_px": 169.428
+      }
+    },
+    "pose_samples": 79,
+    "hz": 120,
+    "hook_tip_vertex_count": [
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25
+    ],
+    "maximum_tip_shift_mm": 0.0003997718314992671,
+    "floor_min_mm": -0.00013906064566526766,
+    "max_root_matrix_change": 0.0,
+    "centred_margin_mm": {
+      "side": 134.68443155288696,
+      "top": 671.0529386997223
+    },
+    "maximum_drop_shield_mm": -0.0,
+    "maximum_retraction_shield_mm": 1.766651611210257,
+    "apex_mm_at_0_550_650ms": [
+      426.0556697845459,
+      427.64583230018616,
+      426.286518573761
+    ],
+    "jaw_span_mm_at_0_550_650ms": [
+      57.00805039950302,
+      61.80223972892321,
+      58.034534408157185
+    ],
+    "mixed_weight_vertices": 808,
+    "sampled_faces_touching_mixed_vertex": 1392,
+    "relative_area_min_max": [
+      0.9898232489299775,
+      1.0097657100633117
+    ],
+    "between_distinct_legs_overlap_samples": []
+  },
+  "B": {
+    "projected_at_550ms_1280x720": {
+      "profile": {
+        "top_px": 196.831,
+        "height_px": 467.715
+      },
+      "niche": {
+        "top_px": 245.01,
+        "height_px": 354.623
+      },
+      "distance": {
+        "top_px": 314.482,
+        "height_px": 150.417
+      }
+    },
+    "pose_samples": 79,
+    "hz": 120,
+    "hook_tip_vertex_count": [
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25
+    ],
+    "maximum_tip_shift_mm": 0.04612107417707908,
+    "floor_min_mm": -0.022525175154441968,
+    "max_root_matrix_change": 0.0,
+    "centred_margin_mm": {
+      "side": 133.64179730415344,
+      "top": 663.3291602134705
+    },
+    "maximum_drop_shield_mm": 75.75878500938416,
+    "maximum_retraction_shield_mm": 75.30195216964319,
+    "apex_mm_at_0_550_650ms": [
+      426.0556697845459,
+      349.372923374176,
+      353.31660509109497
+    ],
+    "jaw_span_mm_at_0_550_650ms": [
+      57.00805039950302,
+      183.51531029004312,
+      170.02970725597046
+    ],
+    "mixed_weight_vertices": 808,
+    "sampled_faces_touching_mixed_vertex": 1392,
+    "relative_area_min_max": [
+      0.5935237899802074,
+      1.3886305576172355
+    ],
+    "between_distinct_legs_overlap_samples": []
+  },
+  "initial_pose_max_delta_mm": 0.0
+}
