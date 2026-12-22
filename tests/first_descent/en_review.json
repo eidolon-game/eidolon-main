@@ -1,0 +1,42 @@
+{
+  "status": "draft_review_required",
+  "speakers": {
+    "Funzionario": "Guild clerk",
+    "Sorvegliante": "Dormitory warden",
+    "Recluta": "Recruit"
+  },
+  "lines": {
+    "ch_02_sc_005_dl_001": "You’re back. Any trouble?",
+    "ch_02_sc_005_dl_002": "I had a headache. Just for a moment.",
+    "ch_02_sc_005_dl_003": "Get some rest. The dormitory’s down the hall.",
+    "ch_02_sc_005_dl_004": "Can I send word home?",
+    "ch_02_sc_005_dl_005": "You can tell them yourself in the morning.",
+    "ch_02_sc_003_dl_001": "All recruits spend their first night here. You can go home tomorrow.",
+    "ch_02_sc_003_dl_002": "I don’t think I’ll be able to sleep.",
+    "ch_02_sc_006_dl_001": "First descent?",
+    "ch_02_sc_006_dl_002": "Is it that obvious?",
+    "ch_02_sc_006_dl_003": "Only because you’ve still got your boots on.",
+    "ch_02_sc_006_dl_004": "Right.",
+    "ch_02_sc_006_dl_005": "I’ll tell Lyra everything tomorrow.",
+    "ch_02_sc_004_dl_001": "Big brother!",
+    "ch_02_sc_004_dl_002": "And who are you?",
+    "ch_02_sc_004_dl_003": "He waited up for you all night. Noah, let him in.",
+    "ch_02_sc_004_dl_004": "Mum. Who’s Noah?",
+    "ch_02_sc_004_dl_005": "Very funny. Now look at his face.",
+    "ch_02_sc_004_dl_006": "Kael, he’s your brother. Are you feeling all right?",
+    "ch_02_sc_004_dl_007": "Does it hurt?",
+    "ch_02_sc_004_dl_008": "Yesterday… none of this was here.",
+    "ch_02_sc_004_dl_009": "Sit down. I’ll get you some water.",
+    "ch_02_sc_007_dl_001": "Did he draw all these?",
+    "ch_02_sc_007_dl_002": "Yes. That’s you with the sword.",
+    "ch_02_sc_007_dl_003": "And these clothes?",
+    "ch_02_sc_007_dl_004": "Some of them were yours when you were little.",
+    "ch_02_sc_007_dl_005": "The register says he was born three years ago.",
+    "ch_02_sc_007_dl_006": "Of course. Do you want me to come with you to the healer?",
+    "ch_02_sc_007_dl_007": "Are you angry?",
+    "ch_02_sc_007_dl_008": "No. Not with you.",
+    "ch_02_sc_007_dl_009": "I’m sorry. I’m tired.",
+    "ch_02_sc_007_dl_010": "I need to sit down for a minute.",
+    "ch_02_sc_007_dl_011": "Stay as long as you like."
+  }
+}
