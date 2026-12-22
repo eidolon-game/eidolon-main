@@ -1,0 +1,488 @@
+{
+  "blender": "4.3.2",
+  "source_sha256": "c34a55fb20dbf5b8ebb23c50f2e0bbf0c2b0667309ab4e9ec17b42db83410235",
+  "bones": [
+    "Root",
+    "Shield",
+    "Head",
+    "FangL",
+    "FangR",
+    "L1_Coxa",
+    "L1_Shin",
+    "L1_Hook",
+    "L2_Coxa",
+    "L2_Shin",
+    "L2_Hook",
+    "L3_Coxa",
+    "L3_Shin",
+    "L3_Hook",
+    "L4_Coxa",
+    "L4_Shin",
+    "L4_Hook",
+    "R1_Coxa",
+    "R1_Shin",
+    "R1_Hook",
+    "R2_Coxa",
+    "R2_Shin",
+    "R2_Hook",
+    "R3_Coxa",
+    "R3_Shin",
+    "R3_Hook",
+    "R4_Coxa",
+    "R4_Shin",
+    "R4_Hook"
+  ],
+  "bind_unchanged": true,
+  "mesh_triangles": 38888,
+  "contact_hz": 600,
+  "bvh_hz": 60,
+  "hook_tip_vertices": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25
+  ],
+  "travel_m": 3.136,
+  "land_f": 58.2,
+  "ready_f": 139.2,
+  "rules_fixed_delta": [
+    {
+      "hz": 30,
+      "case": "free_miss",
+      "launch_tick": 20,
+      "land_tick": 30,
+      "ready_tick": 71,
+      "travel_cm": 313.6,
+      "land_ms": 1000.0,
+      "ready_ms": 2366.667
+    },
+    {
+      "hz": 30,
+      "case": "stop_wall",
+      "launch_tick": 20,
+      "land_tick": 25,
+      "ready_tick": 66,
+      "travel_cm": 156.8,
+      "land_ms": 833.333,
+      "ready_ms": 2200.0
+    },
+    {
+      "hz": 30,
+      "case": "stop_player",
+      "launch_tick": 20,
+      "land_tick": 25,
+      "ready_tick": 45,
+      "travel_cm": 156.8,
+      "land_ms": 833.333,
+      "ready_ms": 1500.0
+    },
+    {
+      "hz": 60,
+      "case": "free_miss",
+      "launch_tick": 39,
+      "land_tick": 59,
+      "ready_tick": 140,
+      "travel_cm": 313.6,
+      "land_ms": 983.333,
+      "ready_ms": 2333.333
+    },
+    {
+      "hz": 60,
+      "case": "stop_wall",
+      "launch_tick": 39,
+      "land_tick": 49,
+      "ready_tick": 130,
+      "travel_cm": 156.8,
+      "land_ms": 816.667,
+      "ready_ms": 2166.667
+    },
+    {
+      "hz": 60,
+      "case": "stop_player",
+      "launch_tick": 39,
+      "land_tick": 49,
+      "ready_tick": 88,
+      "travel_cm": 156.8,
+      "land_ms": 816.667,
+      "ready_ms": 1466.667
+    },
+    {
+      "hz": 120,
+      "case": "free_miss",
+      "launch_tick": 78,
+      "land_tick": 117,
+      "ready_tick": 279,
+      "travel_cm": 313.6,
+      "land_ms": 975.0,
+      "ready_ms": 2325.0
+    },
+    {
+      "hz": 120,
+      "case": "stop_wall",
+      "launch_tick": 78,
+      "land_tick": 98,
+      "ready_tick": 260,
+      "travel_cm": 156.8,
+      "land_ms": 816.667,
+      "ready_ms": 2166.667
+    },
+    {
+      "hz": 120,
+      "case": "stop_player",
+      "launch_tick": 78,
+      "land_tick": 98,
+      "ready_tick": 176,
+      "travel_cm": 156.8,
+      "land_ms": 816.667,
+      "ready_ms": 1466.667
+    }
+  ],
+  "A": {
+    "support_frames_and_xy_drift_mm": {
+      "L1": [
+        [
+          0.0,
+          144.0,
+          3136.0
+        ]
+      ],
+      "L2": [
+        [
+          0.0,
+          144.0,
+          3136.0
+        ]
+      ],
+      "L3": [
+        [
+          0.0,
+          144.0,
+          3136.0
+        ]
+      ],
+      "L4": [
+        [
+          0.0,
+          144.0,
+          3136.0
+        ]
+      ],
+      "R1": [
+        [
+          0.0,
+          144.0,
+          3136.0
+        ]
+      ],
+      "R2": [
+        [
+          0.0,
+          144.0,
+          3136.0
+        ]
+      ],
+      "R3": [
+        [
+          0.0,
+          144.0,
+          3136.0
+        ]
+      ],
+      "R4": [
+        [
+          0.0,
+          144.0,
+          3136.0
+        ]
+      ]
+    },
+    "floor_min_mm": -0.022525175154441968,
+    "flex_min_frame": 33,
+    "flex_max_frame": 34,
+    "min_at_frame": 21.5,
+    "in_flight_peak_clearance_mm": -3.878038157267838e-05,
+    "flex_triangle_area_ratio": [
+      0.5935237899802074,
+      1.388633872129422
+    ],
+    "min_stable_support_margin_mm": 188.69753580457598,
+    "bvh_pairs_crossings": [],
+    "shield_cm": {
+      "0": [
+        0.0,
+        0.0,
+        23.2
+      ],
+      "33": [
+        -0.08,
+        7.53,
+        15.624
+      ],
+      "35": [
+        -0.027,
+        7.428,
+        15.737
+      ],
+      "39": [
+        -0.0,
+        7.1,
+        16.0
+      ],
+      "49": [
+        -0.0,
+        7.1,
+        16.0
+      ],
+      "58.2": [
+        0.0,
+        0.0,
+        23.2
+      ],
+      "63": [
+        0.0,
+        0.0,
+        23.2
+      ],
+      "74": [
+        0.0,
+        0.0,
+        23.2
+      ],
+      "114": [
+        0.0,
+        0.0,
+        23.2
+      ],
+      "139.2": [
+        0.0,
+        0.0,
+        23.2
+      ],
+      "144": [
+        0.0,
+        0.0,
+        23.2
+      ]
+    }
+  },
+  "B": {
+    "support_frames_and_xy_drift_mm": {
+      "L1": [
+        [
+          0.0,
+          35.9,
+          0.0515
+        ],
+        [
+          58.2,
+          144.0,
+          0.1471
+        ]
+      ],
+      "L2": [
+        [
+          0.0,
+          36.8,
+          0.043
+        ],
+        [
+          59.0,
+          144.0,
+          0.0757
+        ]
+      ],
+      "L3": [
+        [
+          0.0,
+          37.9,
+          0.0432
+        ],
+        [
+          60.2,
+          144.0,
+          0.0793
+        ]
+      ],
+      "L4": [
+        [
+          0.0,
+          39.0,
+          0.1504
+        ],
+        [
+          61.7,
+          144.0,
+          0.1348
+        ]
+      ],
+      "R1": [
+        [
+          0.0,
+          35.9,
+          0.0506
+        ],
+        [
+          58.2,
+          144.0,
+          0.1468
+        ]
+      ],
+      "R2": [
+        [
+          0.0,
+          36.8,
+          0.0432
+        ],
+        [
+          59.0,
+          144.0,
+          0.0736
+        ]
+      ],
+      "R3": [
+        [
+          0.0,
+          37.9,
+          0.0327
+        ],
+        [
+          60.2,
+          144.0,
+          0.0586
+        ]
+      ],
+      "R4": [
+        [
+          0.0,
+          39.0,
+          0.1504
+        ],
+        [
+          61.7,
+          144.0,
+          0.1199
+        ]
+      ]
+    },
+    "floor_min_mm": -0.07670937338843942,
+    "flex_min_frame": 63,
+    "flex_max_frame": 63,
+    "min_at_frame": 58.3,
+    "in_flight_peak_clearance_mm": 180.21303415298462,
+    "flex_triangle_area_ratio": [
+      0.5088267217996676,
+      1.4389117902487525
+    ],
+    "min_stable_support_margin_mm": 188.6975315689856,
+    "bvh_pairs_crossings": [],
+    "shield_cm": {
+      "0": [
+        0.0,
+        0.0,
+        23.2
+      ],
+      "33": [
+        -0.08,
+        7.53,
+        15.624
+      ],
+      "35": [
+        -0.027,
+        7.428,
+        15.737
+      ],
+      "39": [
+        0.0,
+        1.0,
+        21.3
+      ],
+      "49": [
+        0.245,
+        -0.7,
+        36.922
+      ],
+      "58.2": [
+        0.0,
+        3.0,
+        21.1
+      ],
+      "63": [
+        0.915,
+        -7.2,
+        14.1
+      ],
+      "74": [
+        -0.372,
+        -2.3,
+        19.7
+      ],
+      "114": [
+        0.093,
+        1.1,
+        21.7
+      ],
+      "139.2": [
+        0.0,
+        0.0,
+        23.2
+      ],
+      "144": [
+        0.0,
+        0.0,
+        23.2
+      ]
+    },
+    "reload_matrix_max": 0.0,
+    "max_root_delta": 0.0,
+    "windup_0_to_35_matrix_max": 3.755558282136917e-07,
+    "return_matrix_max": 2.4442181256745243e-07,
+    "air_gap_frames": [
+      [
+        39.1,
+        58.1
+      ]
+    ],
+    "directional_advance_cm": {
+      "0": -0.0,
+      "35": -7.428,
+      "39": -1.0,
+      "49": 164.033,
+      "58.2": 310.6,
+      "63": 320.8,
+      "74": 315.9,
+      "114": 312.5,
+      "139.2": 313.6,
+      "144": 313.6
+    },
+    "early_stop_examples": [
+      {
+        "leap_ms": 80,
+        "travel_cm": 78.4,
+        "unused_cm": 235.2,
+        "sole_height_mm": 119.7
+      },
+      {
+        "leap_ms": 160,
+        "travel_cm": 156.8,
+        "unused_cm": 156.8,
+        "sole_height_mm": 179.06
+      },
+      {
+        "leap_ms": 240,
+        "travel_cm": 235.2,
+        "unused_cm": 78.4,
+        "sole_height_mm": 138.76
+      },
+      {
+        "leap_ms": 320,
+        "travel_cm": 313.6,
+        "unused_cm": 0.0,
+        "sole_height_mm": -0.0
+      }
+    ]
+  }
+}
