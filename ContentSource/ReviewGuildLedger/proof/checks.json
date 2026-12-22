@@ -1,0 +1,316 @@
+{
+  "blender": "4.3.2",
+  "counter_sha256": "43ef6736b2fa5e946c194ff4b76a9c13c72effefa65f875709fac8b99f0c8c46",
+  "pose_m": [
+    -0.33,
+    -0.06,
+    1.05
+  ],
+  "z_deg": 7,
+  "historical": {
+    "sha256": "c1fec78640d6de213f4b163a9a59976d27e7c8d025ba97c310605b5ef5710fb3",
+    "vertices": 11623,
+    "byte_match": false,
+    "texture_match": true,
+    "triangles_match": true,
+    "size_match": true
+  },
+  "before": {
+    "sha256": "eea0f37c49da74671bbe64723f473ac06237658236ebe4d374ec43751e41dac4",
+    "bytes": 18328296,
+    "node": "SM_Guild_Ledger_S05",
+    "size_cm": [
+      49.8,
+      36.619,
+      3.5095
+    ],
+    "min_cm": [
+      -24.9,
+      -19.319,
+      0.0
+    ],
+    "max_cm": [
+      24.9,
+      17.3,
+      3.5095
+    ],
+    "vertices": 11623,
+    "triangles": 15680,
+    "primitives": {
+      "M_S05_Binding": {
+        "vertices": 11623,
+        "triangles": 15680,
+        "double_sided": false,
+        "flat_uv_triangles": 0,
+        "min_area_m2": 2.799434200848939e-09,
+        "open_edges": 0,
+        "edges_over_two": 0
+      }
+    },
+    "images_2048": {
+      "T_S05_BC": "7cabb70698596e8fbf82c1c273aedc4f1defcf9aa9bdaa2c86eeecedddce091e",
+      "T_S05_N": "061c4eb8498c1467f710ab8a0616c672530c447f5125778280ec0fe97d61e984",
+      "T_S05_ORM": "576552e17009368ec9c182f721a9c312b6cb6ce14022c21456713e0e3745b336"
+    },
+    "format": "PNG",
+    "positions_equal_on_import": true,
+    "measurements": {
+      "board_samples": 1617,
+      "minimum_gap_mm": 0.0,
+      "seams_by_nominal_y_mm": {
+        "-170": {
+          "samples": 30,
+          "y_mm": [
+            -173.29,
+            -167.58
+          ]
+        },
+        "20": {
+          "samples": 32,
+          "y_mm": [
+            16.88,
+            23.33
+          ]
+        }
+      },
+      "hits_below_counter": 29,
+      "near_contact_0_01mm": 1555,
+      "overlaps_with_desk_faces_above_1050_1mm": 0,
+      "page_pct_green_below_105": {
+        "head": 8.888,
+        "body": 8.077
+      }
+    },
+    "projection_1280x720": {
+      "approach": {
+        "eye_m": [
+          0.14,
+          -2.13,
+          1.68
+        ],
+        "target_m": [
+          -0.07,
+          0,
+          1.05
+        ],
+        "lens_mm": 50,
+        "distance_m": 2.231,
+        "bounds_px": [
+          194.6,
+          308.5,
+          629.7,
+          416.4
+        ]
+      },
+      "reader": {
+        "eye_m": [
+          -0.38,
+          -0.79,
+          1.77
+        ],
+        "target_m": [
+          -0.33,
+          -0.06,
+          1.069
+        ],
+        "lens_mm": 51,
+        "distance_m": 1.013,
+        "bounds_px": [
+          187.9,
+          130.5,
+          1171.8,
+          696.7
+        ]
+      },
+      "folio": {
+        "eye_m": [
+          -0.425,
+          -0.3,
+          1.62
+        ],
+        "target_m": [
+          -0.305,
+          -0.062,
+          1.077
+        ],
+        "lens_mm": 58,
+        "distance_m": 0.605,
+        "bounds_px": [
+          -430.5,
+          -295.0,
+          1559.4,
+          1470.3
+        ]
+      },
+      "edge": {
+        "eye_m": [
+          0.022,
+          -0.553,
+          1.193
+        ],
+        "target_m": [
+          -0.224,
+          -0.164,
+          1.07
+        ],
+        "lens_mm": 54,
+        "distance_m": 0.476,
+        "bounds_px": [
+          -463.3,
+          112.3,
+          1399.2,
+          610.7
+        ]
+      }
+    }
+  },
+  "after": {
+    "sha256": "63ad7f9811b36b4b1a13faf20cfe626a0e1214605123c8367353456688759082",
+    "bytes": 3874664,
+    "node": "SM_Guild_Ledger_Study15",
+    "size_cm": [
+      49.8,
+      36.619,
+      4.8691
+    ],
+    "min_cm": [
+      -24.9,
+      -19.319,
+      0.0
+    ],
+    "max_cm": [
+      24.9,
+      17.3,
+      4.8691
+    ],
+    "vertices": 8917,
+    "triangles": 9416,
+    "primitives": {
+      "M_Ledger15": {
+        "vertices": 8917,
+        "triangles": 9416,
+        "double_sided": false,
+        "flat_uv_triangles": 0,
+        "min_area_m2": 2.799434200848939e-09,
+        "open_edges": 0,
+        "edges_over_two": 0
+      }
+    },
+    "images_2048": {
+      "T_Ledger15_BC": "bc5bd344885621a53307e6b39a377327e9c0ab7aebc3c0bff582b3af3af4778b",
+      "T_Ledger15_N": "be7c3155c632e5a30d9bac7d5111e595d9e6013b22fc516d6cee230b84a90d3a",
+      "T_Ledger15_ORM": "766241112b0e2f8e78d3d439434110b6995a9d4b4558897469c04c7f998b1e04"
+    },
+    "format": "JPEG",
+    "positions_equal_on_import": true,
+    "measurements": {
+      "board_samples": 1617,
+      "minimum_gap_mm": 0.0,
+      "seams_by_nominal_y_mm": {
+        "-170": {
+          "samples": 30,
+          "y_mm": [
+            -173.29,
+            -167.58
+          ]
+        },
+        "20": {
+          "samples": 32,
+          "y_mm": [
+            16.88,
+            23.33
+          ]
+        }
+      },
+      "hits_below_counter": 29,
+      "near_contact_0_01mm": 1555,
+      "overlaps_with_desk_faces_above_1050_1mm": 0,
+      "page_pct_green_below_105": {
+        "head": 76.345,
+        "body": 10.863
+      }
+    },
+    "projection_1280x720": {
+      "approach": {
+        "eye_m": [
+          0.14,
+          -2.13,
+          1.68
+        ],
+        "target_m": [
+          -0.07,
+          0,
+          1.05
+        ],
+        "lens_mm": 50,
+        "distance_m": 2.231,
+        "bounds_px": [
+          194.6,
+          308.2,
+          629.7,
+          416.4
+        ]
+      },
+      "reader": {
+        "eye_m": [
+          -0.38,
+          -0.79,
+          1.77
+        ],
+        "target_m": [
+          -0.33,
+          -0.06,
+          1.069
+        ],
+        "lens_mm": 51,
+        "distance_m": 1.013,
+        "bounds_px": [
+          187.9,
+          124.6,
+          1171.8,
+          696.7
+        ]
+      },
+      "folio": {
+        "eye_m": [
+          -0.425,
+          -0.3,
+          1.62
+        ],
+        "target_m": [
+          -0.305,
+          -0.062,
+          1.077
+        ],
+        "lens_mm": 58,
+        "distance_m": 0.605,
+        "bounds_px": [
+          -430.5,
+          -306.1,
+          1569.9,
+          1470.3
+        ]
+      },
+      "edge": {
+        "eye_m": [
+          0.022,
+          -0.553,
+          1.193
+        ],
+        "target_m": [
+          -0.224,
+          -0.164,
+          1.07
+        ],
+        "lens_mm": 54,
+        "distance_m": 0.476,
+        "bounds_px": [
+          -463.3,
+          112.1,
+          1399.2,
+          610.7
+        ]
+      }
+    }
+  }
+}
