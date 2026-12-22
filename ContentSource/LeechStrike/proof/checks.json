@@ -1,0 +1,317 @@
+{
+  "blender": "4.3.2",
+  "source_sha256": "2b39c71a892facd9a000900b2e2c9cd7ec8bd951b9b97b6a34525e5ea820af58",
+  "bones": [
+    "Root",
+    "Spine_01",
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Spine_05",
+    "Spine_06",
+    "Mantle",
+    "Hook_01",
+    "Hook_02",
+    "Hook_03",
+    "Filament"
+  ],
+  "bind_unchanged": true,
+  "mesh_triangles": 129608,
+  "contact_hz": 300,
+  "bvh_hz": 60,
+  "base_vertices": 6461,
+  "pads": 8,
+  "cycle_frames": 133.8,
+  "strike_frame": 51.0,
+  "rules_fixed_delta": [
+    {
+      "hz": 30,
+      "strike_tick": 26,
+      "recovery_tick": 32,
+      "ready_tick": 68,
+      "signals": 1
+    },
+    {
+      "hz": 60,
+      "strike_tick": 51,
+      "recovery_tick": 62,
+      "ready_tick": 134,
+      "signals": 1
+    },
+    {
+      "hz": 120,
+      "strike_tick": 102,
+      "recovery_tick": 124,
+      "ready_tick": 268,
+      "signals": 1
+    }
+  ],
+  "A": {
+    "floor_min_mm": -17.000000923871994,
+    "max_skin_error_mm": 0.000536953190799494,
+    "anchor_drift_mm": 0.0,
+    "max_adhesion_height_error_mm": 1.6987323761194495e-06,
+    "distal_hits": [],
+    "contact_pairs": {
+      "Filament vulnerability band / Central rigid filament": 268,
+      "Upper hook sheath 1 / Anchored soft column": 264,
+      "Upper hook sheath 1 / Collar base": 268,
+      "Upper hook sheath 1 / Feeding collar fold 2": 268,
+      "Upper hook sheath 1 / Feeding collar fold 3": 268,
+      "Upper hook sheath 1 / Raised annular mantle": 268,
+      "Upper hook sheath 1 / Upper hook hinge 1": 268,
+      "Upper hook sheath 2 / Anchored soft column": 268,
+      "Upper hook sheath 2 / Collar base": 268,
+      "Upper hook sheath 2 / Feeding collar fold 10": 268,
+      "Upper hook sheath 2 / Feeding collar fold 8": 268,
+      "Upper hook sheath 2 / Feeding collar fold 9": 268,
+      "Upper hook sheath 2 / Raised annular mantle": 268,
+      "Upper hook sheath 2 / Upper hook hinge 2": 268,
+      "Upper hook sheath 3 / Anchored soft column": 268,
+      "Upper hook sheath 3 / Collar base": 268,
+      "Upper hook sheath 3 / Feeding collar fold 14": 268,
+      "Upper hook sheath 3 / Feeding collar fold 15": 268,
+      "Upper hook sheath 3 / Feeding collar fold 16": 268,
+      "Upper hook sheath 3 / Raised annular mantle": 268,
+      "Upper hook sheath 3 / Upper hook hinge 3": 268
+    },
+    "column_flips": 0,
+    "column_area_ratio": [
+      0.8588170368756228,
+      1.14068526060629
+    ],
+    "max_forward_extent_cm": 107.93391466140747,
+    "max_tip_reach_cm": 82.29484558105469,
+    "max_tip_frame": 60.2,
+    "tip_xyz_cm": {
+      "0": [
+        -0.7925,
+        -12.6975,
+        235.9791
+      ],
+      "20": [
+        16.5475,
+        -73.429,
+        217.6281
+      ],
+      "34": [
+        -20.9878,
+        -25.619,
+        232.3913
+      ],
+      "45": [
+        -33.2953,
+        49.0998,
+        220.2614
+      ],
+      "50": [
+        -20.199,
+        34.9022,
+        225.8778
+      ],
+      "51": [
+        -16.1011,
+        25.4694,
+        227.8929
+      ],
+      "55": [
+        9.853,
+        -36.4993,
+        231.9506
+      ],
+      "58": [
+        30.4863,
+        -75.0647,
+        214.3863
+      ],
+      "61.8": [
+        32.6539,
+        -76.207,
+        211.6843
+      ],
+      "66": [
+        7.6681,
+        -31.1862,
+        232.3339
+      ],
+      "74": [
+        -28.8111,
+        -5.2537,
+        227.0752
+      ],
+      "81": [
+        -37.9699,
+        -31.6387,
+        227.7846
+      ],
+      "91": [
+        -54.3609,
+        -53.0158,
+        215.8075
+      ],
+      "110": [
+        -57.9778,
+        -27.2404,
+        221.9664
+      ],
+      "133.8": [
+        -0.7925,
+        -12.6975,
+        235.9791
+      ],
+      "184.8": [
+        -16.1011,
+        25.4694,
+        227.8929
+      ],
+      "267.6": [
+        -0.7925,
+        -12.6975,
+        235.9791
+      ]
+    },
+    "residual_to_480_at_strike_cm": 505.4694104194641,
+    "cycle_seam_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "second_cycle_max_matrix_error": 0.0,
+    "max_root_delta": 0.0
+  },
+  "B": {
+    "floor_min_mm": -17.000000923871994,
+    "max_skin_error_mm": 0.0004836559086562886,
+    "anchor_drift_mm": 0.0,
+    "max_adhesion_height_error_mm": 1.6987323761194495e-06,
+    "distal_hits": [],
+    "contact_pairs": {
+      "Filament vulnerability band / Central rigid filament": 268,
+      "Upper hook sheath 1 / Anchored soft column": 266,
+      "Upper hook sheath 1 / Collar base": 268,
+      "Upper hook sheath 1 / Feeding collar fold 2": 268,
+      "Upper hook sheath 1 / Feeding collar fold 3": 268,
+      "Upper hook sheath 1 / Raised annular mantle": 268,
+      "Upper hook sheath 1 / Upper hook hinge 1": 268,
+      "Upper hook sheath 2 / Anchored soft column": 268,
+      "Upper hook sheath 2 / Collar base": 268,
+      "Upper hook sheath 2 / Feeding collar fold 10": 268,
+      "Upper hook sheath 2 / Feeding collar fold 8": 268,
+      "Upper hook sheath 2 / Feeding collar fold 9": 268,
+      "Upper hook sheath 2 / Raised annular mantle": 268,
+      "Upper hook sheath 2 / Upper hook hinge 2": 268,
+      "Upper hook sheath 3 / Anchored soft column": 268,
+      "Upper hook sheath 3 / Collar base": 268,
+      "Upper hook sheath 3 / Feeding collar fold 14": 268,
+      "Upper hook sheath 3 / Feeding collar fold 15": 268,
+      "Upper hook sheath 3 / Feeding collar fold 16": 268,
+      "Upper hook sheath 3 / Raised annular mantle": 268,
+      "Upper hook sheath 3 / Upper hook hinge 3": 268
+    },
+    "column_flips": 0,
+    "column_area_ratio": [
+      0.7427584895536317,
+      1.2574869532148711
+    ],
+    "max_forward_extent_cm": 155.64038753509521,
+    "max_tip_reach_cm": 155.64038753509521,
+    "max_tip_frame": 51.0,
+    "tip_xyz_cm": {
+      "0": [
+        -0.7925,
+        -12.6975,
+        235.9791
+      ],
+      "20": [
+        -0.3567,
+        -31.4737,
+        233.2689
+      ],
+      "34": [
+        -34.093,
+        48.8256,
+        220.1742
+      ],
+      "45": [
+        -3.1222,
+        -79.3938,
+        215.7457
+      ],
+      "50": [
+        0.394,
+        -154.9373,
+        121.7824
+      ],
+      "51": [
+        0.2056,
+        -155.6404,
+        117.9656
+      ],
+      "55": [
+        0.2139,
+        -155.2772,
+        117.4999
+      ],
+      "58": [
+        0.2194,
+        -155.0365,
+        117.1953
+      ],
+      "61.8": [
+        0.1073,
+        -149.4749,
+        130.7772
+      ],
+      "66": [
+        1.3649,
+        -101.8801,
+        196.732
+      ],
+      "74": [
+        -30.4476,
+        -18.1463,
+        231.8496
+      ],
+      "81": [
+        -31.3719,
+        -5.6542,
+        226.5605
+      ],
+      "91": [
+        -20.1946,
+        -23.2967,
+        233.0239
+      ],
+      "110": [
+        -24.9726,
+        -21.0072,
+        232.4726
+      ],
+      "133.8": [
+        -0.7925,
+        -12.6975,
+        235.9791
+      ],
+      "184.8": [
+        0.2056,
+        -155.6404,
+        117.9656
+      ],
+      "267.6": [
+        -0.7925,
+        -12.6975,
+        235.9791
+      ]
+    },
+    "residual_to_480_at_strike_cm": 324.3596124649048,
+    "cycle_seam_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "second_cycle_max_matrix_error": 1.4211113580382085e-13,
+    "max_root_delta": 0.0,
+    "reload_matrix_max": 0.0,
+    "new_contacts_vs_A": []
+  }
+}
