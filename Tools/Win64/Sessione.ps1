@@ -698,7 +698,7 @@ function Invoke-EidolonPlay {
     param(
         [string]$Root,[string]$Sha,[string]$Out,[string]$Route,[string]$Engine,
         [string]$Risorse,[string]$Ripresa,[string]$Python,[string]$Continue,
-        [string]$Digest,[switch]$Serie,[switch]$Gamepad,[switch]$Rilievi
+        [string]$Digest,[switch]$Serie,[switch]$Gamepad,[switch]$Rilievi,[switch]$MixLocale
     )
     $project = Resolve-EidolonPath $Root
     $standalone = [bool]$Digest
@@ -707,6 +707,11 @@ function Invoke-EidolonPlay {
     $minute = $Route -ceq 'Minuto'
     $motion = $Route -ceq 'Movimento'
     $isolated = $motion -or $minute
+    if ($MixLocale) {
+        if (!$minute -or $second) { throw 'Il mix locale richiede Minuto e un profilo nuovo' }
+        $mixTool = Resolve-EidolonPath "$PSScriptRoot\Suono.py"
+        $mixHash = Get-EidolonHash $mixTool
+    }
     if ($Rilievi) {
         if (!$isolated) { throw 'I rilievi richiedono Minuto o Movimento' }
         $gestures = Resolve-EidolonPath "$PSScriptRoot\Gesti.py"
@@ -761,9 +766,12 @@ function Invoke-EidolonPlay {
     if (!$second) { [void](New-Item -ItemType Directory -Path $user -ErrorAction Stop) }
     $log = "$run\$step.log"
     $options += @('-EidolonAuthoredCampaign','-EidolonSmokeLog',"-EidolonSmokeProfile=$guid","-EidolonQA=$play",
-        '-EidolonMeasure','-culture=it','-dx12','-unattended','-RenderOffscreen','-nosound',
+        '-EidolonMeasure','-culture=it','-dx12','-unattended','-RenderOffscreen',
         '-nosplash','-nopause','-NoLiveCoding','-NoPythonPipInstall','-novideo','-windowed',
         '-ResX=960','-ResY=540',"-abslog=$log","-UserDir=$user")
+    if ($MixLocale) {
+        $options += @('-DeterministicAudio','-MuteAudio','-EidolonMixQA')
+    } else { $options += '-nosound' }
     if ($standalone) { $options += @('-NoZenAutoLaunch','-ForceUseProjectForEngineSavedDir') }
     else { $options += Get-EidolonCacheArgs $base }
     if ($Serie) { $options += '-EidolonSerie' }
@@ -775,8 +783,9 @@ function Invoke-EidolonPlay {
         comandi='assistiti'; tasti_pad=$Gamepad.IsPresent; percorso=$Route; lettore=$toolHash
         avvio='NON ESEGUITO'; partita='NON ESEGUITO'; ripresa='NON ESEGUITO'; rientro='NON ESEGUITO'
         movimento='NON ESEGUITO'; minuto='NON ESEGUITO'
-        audio='muto'; confronto_visivo='NON ESEGUITO'
+        audio='muto'; ambiente='NON ESEGUITO'; ascolto='NON ESEGUITO'; confronto_visivo='NON ESEGUITO'
     }
+    if ($MixLocale) { $report.audio='renderer offline con uscita silenziata' }
     try {
         $proc = Invoke-EidolonProcess -Exe $exe -Arguments ($prefix+$options) -Directory $project -Variables $vars -Logs $run -Step $step -IsolatedPlay -Seconds 840
         $report.pid = $proc.pid
@@ -819,6 +828,17 @@ function Invoke-EidolonPlay {
                 $report.risorse = Invoke-EidolonReader $assets $Python @('--registro',$log) $run 'Risorse'
                 $report.minuto = 'PASS'
                 $report.partita = 'PASS'
+                if ($MixLocale) {
+                    $report.ambiente = 'FAIL'
+                    if ($mixHash -cne (Get-EidolonHash $mixTool)) { throw 'Lettore del mix cambiato' }
+                    $report.lettore_mix = $mixHash
+                    $signal = Resolve-EidolonPath "$user\Saved\MixQA.f32"
+                    $report.traccia = Get-EidolonHash $signal
+                    $measure = @($log,$guid,$live.esecuzione,[string]$proc.pid,$report.traccia)
+                    $report.mix = Invoke-EidolonReader $mixTool $Python $measure $run 'Suono'
+                    if ($report.traccia -cne (Get-EidolonHash $signal)) { throw 'Traccia cambiata' }
+                    $report.ambiente = 'PASS'
+                }
             }
         } elseif (!$second) {
             $report.slot = Get-EidolonSlotHash $user $guid "$run\Prima"

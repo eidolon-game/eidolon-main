@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "Animation/AnimationAsset.h"
 #include "Animation/AnimSingleNodeInstance.h"
+#include "AudioDevice.h"
 #include "Camera/PlayerCameraManager.h"
 #include "CollisionQueryParams.h"
 #include "Components/CapsuleComponent.h"
@@ -25,7 +26,9 @@
 #include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/DelayedAutoRegister.h"
+#include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Misc/SecureHash.h"
 #include "UnrealClient.h"
 #include "../../EidolonAbyssFloorGameMode.h"
 #include "../../EidolonCampaignSubsystem.h"
@@ -150,9 +153,64 @@ namespace PrimaDiscesaQA
             Instance ? Instance->GetCurrentTime() : -1.f, *Left, *Right, *Hips, *Hand);
     }
 
+    // Solo il submix del mondo di prova. Il renderer offline non apre l'uscita audio.
+    struct FRoomMix
+    {
+        FString Path;
+        const FAudioDevice* StartedOn = nullptr;
+
+        bool Configure(FString UserDir)
+        {
+            FPaths::NormalizeDirectoryName(UserDir);
+            const FString& Profile = EidolonCampaignProbe::Get().Profile;
+            const FString Parent = FPaths::GetCleanFilename(FPaths::GetPath(UserDir));
+            const FString Saved = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir());
+            if (UserDir.Contains(TEXT("..")) || FPaths::GetCleanFilename(UserDir) != TEXT("Utente")
+                || (Parent != TEXT("QA_Editor_") + Profile && Parent != TEXT("QA_Win64_") + Profile)
+                || !FPaths::IsSamePath(Saved, UserDir / TEXT("Saved"))) return false;
+            Path = Saved / TEXT("MixQA.f32");
+            return !IFileManager::Get().FileExists(*Path);
+        }
+
+        bool Begin(UWorld& World, double Time)
+        {
+            if (Path.IsEmpty()) return true;
+            FAudioDevice* Device = World.GetAudioDeviceRaw();
+            if (!Device || StartedOn || !FApp::IsAudioMuted() || !Device->IsNonRealtime()
+                || Device->GetRenderMode() != Audio::EDeviceRenderMode::Deterministic) return false;
+            StartedOn = Device;
+            Device->StartRecording(nullptr, 80.f);
+            UE_LOG(LogTemp, Display, TEXT("PD_MIX start t=%.6f offline=1 mute=1 run=%s"),
+                Time, *EidolonCampaignProbe::Get().Run);
+            return true;
+        }
+
+        bool End(UWorld* World, double Time, bool bKeep)
+        {
+            if (!StartedOn) return Path.IsEmpty() || !bKeep;
+            FAudioDevice* Device = World ? World->GetAudioDeviceRaw() : nullptr;
+            if (Device != StartedOn) return false;
+            StartedOn = nullptr;
+            float Channels = 0.f, Rate = 0.f;
+            const auto& Data = Device->StopRecording(nullptr, Channels, Rate);
+            if (!bKeep) return true;
+            if (Channels != 2.f || (Rate != 48000.f && Rate != 44100.f) || Data.Num() <= 0
+                || Data.Num() % 2 != 0 || !FApp::IsAudioMuted() || !Device->IsNonRealtime()) return false;
+            const int64 Size = int64(Data.Num()) * sizeof(float);
+            const TArrayView64<const uint8> Bytes(reinterpret_cast<const uint8*>(Data.GetData()), Size);
+            if (!FFileHelper::SaveArrayToFile(Bytes, *Path, &IFileManager::Get(), FILEWRITE_NoReplaceExisting)
+                || IFileManager::Get().FileSize(*Path) != Size) return false;
+            const FString Digest = FSHA1::HashBuffer(Data.GetData(), Size).ToString();
+            UE_LOG(LogTemp, Display, TEXT("PD_MIX stop t=%.6f channels=2 hz=%d frames=%d sha1=%s run=%s"),
+                Time, int32(Rate), Data.Num() / 2, *Digest, *EidolonCampaignProbe::Get().Run);
+            return true;
+        }
+    };
+
     struct FRun
     {
         FString Route;
+        FRoomMix Mix;
         FKey Held;
         TWeakObjectPtr<UWorld> Scene;
         TWeakObjectPtr<AStaticMeshActor> Gate;
@@ -177,6 +235,11 @@ namespace PrimaDiscesaQA
         {
             if (bFinished) return;
             bFinished = true;
+            if (!Mix.End(Scene.Get(), Time, bSuccess) && bSuccess)
+            {
+                bSuccess = false;
+                Reason = TEXT("mix_capture");
+            }
             UE_LOG(LogTemp, Display, TEXT("EIDOLON_WIN route=%s result=%s reason=%s elapsed=%.3f ")
                 TEXT("enemies=%d defeated=%d jump=%d land=%d dodge=%d crossed=%d requests=%d"),
                 *Route, bSuccess ? TEXT("PASS") : TEXT("FAIL"), Reason, Time, Enemies, Defeated,
@@ -538,6 +601,7 @@ namespace PrimaDiscesaQA
                     bClosed = true;
                 }
                 UE_LOG(LogTemp, Display, TEXT("PD_MAP name=%s t=%.4f"), *Level, Time);
+                if (!Mix.Begin(*World, Time)) return Finish(false, TEXT("mix_device"));
                 Ready = Time + 1.5;
                 NextShot = NextLog = Ready;
                 LastCursor = -1;
@@ -643,13 +707,20 @@ namespace PrimaDiscesaQA
             || !FParse::Value(Args, TEXT("-UserDir="), UserDir) || UserDir.Len() < 4
             || (!UserDir.StartsWith(TEXT("D:/")) && !UserDir.StartsWith(TEXT("D:\\")))
             || !FParse::Param(Args, TEXT("unattended")) || !FParse::Param(Args, TEXT("RenderOffscreen"))
-            || !FParse::Param(Args, TEXT("NoSound")) || EidolonCampaignProbe::Get().Slot.IsEmpty()
+            || EidolonCampaignProbe::Get().Slot.IsEmpty() || FParse::Param(Args, TEXT("EnableSound"))
             || FParse::Param(Args, TEXT("EidolonProvaKael")) || FParse::Param(Args, TEXT("EidolonValdrisRegister"))
             || FParse::Param(Args, TEXT("EidolonValdrisResume"))) return;
         if (Route != TEXT("Gilda") && Route != TEXT("RipresaGilda") && Route != TEXT("Noah")
             && Route != TEXT("RipresaNoah") && Route != TEXT("Minuto") && Route != TEXT("Rientro")
             && Route != TEXT("Movimento")) return;
         static FRun Run;
+        const bool bNoSound = FParse::Param(Args, TEXT("NoSound"));
+        if (FParse::Param(Args, TEXT("EidolonMixQA")))
+        {
+            if (Route != TEXT("Minuto") || bNoSound || !FApp::IsAudioMuted()
+                || !FParse::Param(Args, TEXT("DeterministicAudio")) || !Run.Mix.Configure(UserDir)) return;
+        }
+        else if (!bNoSound) return;
         Run.Route = Route;
         Run.bSeries = FParse::Param(Args, TEXT("EidolonSerie"));
         Run.bGamepad = FParse::Param(Args, TEXT("EidolonGamepadQA"));
