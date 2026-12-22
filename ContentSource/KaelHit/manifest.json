@@ -1,0 +1,132 @@
+{
+  "id": "char.kael",
+  "event": "anim.hit_react",
+  "actor": "abyss_catacomb_crawler",
+  "ticket": 235,
+  "owner": "Simone",
+  "status": "offline_review_only",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "branch": "codex/kael-risposta-morso-01",
+  "read_only_preview": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "inputs": {
+    "body_repo": "eidolon-game/eidolon-tools",
+    "body": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676:pilot/export/Kael.glb",
+    "body_sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+    "local_optional_fit_sha256": "2225dd9454c879133f364a24a4d8cc270a4782c055d372a63872a720b4f876c7",
+    "crawler": "ContentSource/FirstDescentRig/SK_CrawlerStrike.glb",
+    "crawler_sha256": "2e2797dae94128322983dc80d521dd7b7c753be0776cc9fa2ddc1b5513e0a64f",
+    "crawler_action": "0f18b00005c75f173fc768fc65f87b2b61fba87d:ContentSource/CrawlerWarning/Warning.blend",
+    "crawler_action_sha256": "1bd4462d4675f6bdef019dc2cdb0b61562ee7799dca0a6513ef28f7b47cc0d69",
+    "stage": "0c373f7dd3cca067172fe3ba43138d38cf60edf8:ContentSource/KaelContinuity/review.py",
+    "stage_sha256": "8c0c7716312227f2b11e0199c35dd0fd3ab5535b95a2472cee7c06cef31b5810"
+  },
+  "rights": "Internal Eidolon study. See COPYRIGHT.md and pilot/LICENZE.md in Tools.",
+  "blender": "4.3.2",
+  "source": "Hit.blend",
+  "source_sha256": "e7a6abcf3fa35d1219d3d8371b1171619e7f46bdf808d898d99d4cd6293fbb72",
+  "local_paired_scene": "Hit_R02.blend",
+  "local_scene_test_173_frames": [
+    {
+      "actor": "Kael",
+      "skin_max_error": 5.94252327346112e-08,
+      "world_max_error": 8.583068833445395e-08
+    },
+    {
+      "actor": "CrawlerRig",
+      "skin_max_error": 5.960464455334602e-08,
+      "world_max_error": 5.7220459037665705e-08
+    }
+  ],
+  "source_axes": {
+    "up": "+Z",
+    "forward": "-Y",
+    "unit": "m"
+  },
+  "bones": {
+    "crawler": 22,
+    "kael": 17
+  },
+  "rig_migration": null,
+  "action_a": "A_Kael_Breath",
+  "action_b": "B_Kael_Recoil",
+  "reference_action": "Idle_Kael",
+  "opponent_action": "B_Crawler_Warning",
+  "timeline_hz": 60,
+  "frames_inclusive": [
+    0,
+    172
+  ],
+  "keys_hz": 240,
+  "root_extraction": false,
+  "proposal_only": {
+    "kael_speed_cm_s": 0,
+    "approach_m": 1.44,
+    "crawler_speed_cm_s": 180,
+    "two_cycles": [
+      16,
+      32,
+      48
+    ],
+    "final_centers_cm": 140,
+    "windup_frame": 64,
+    "bite_frame": 97,
+    "condition": "standing, unblocked, damage applied, alive after hit",
+    "same_pose_as_a_through": 97,
+    "right_support": [
+      0,
+      172
+    ],
+    "left_toe_off": [
+      105,
+      134
+    ],
+    "left_heel_down": [
+      119,
+      149
+    ],
+    "same_breath_from": 165,
+    "input_lock_simulated": false,
+    "interruptions_pending": true
+  },
+  "proof": {
+    "checks": "proof/checks.json",
+    "contact": "proof/contact.jpg",
+    "videos": [
+      "proof/game.mp4",
+      "proof/close.mp4"
+    ],
+    "fps": 60,
+    "frames": 692,
+    "resolution": [
+      1600,
+      960
+    ],
+    "repeats_per_pose": [
+      1,
+      3
+    ],
+    "model": "R02",
+    "ue_capture": false
+  },
+  "limits": {
+    "hem_hit_frames_ab_r02": [
+      173,
+      173
+    ],
+    "hem_hit_frames_ab_fit_local": [
+      0,
+      0
+    ],
+    "dynamic_target_tested": false,
+    "mass_estimated": true,
+    "rattoppo_available": false
+  },
+  "game_export": null,
+  "ue_5_9_0": "pending",
+  "pending": [
+    "Qualità A/B",
+    "Sviluppo before export",
+    "Brendon format and rate after current test",
+    "UE import, attachment, camera, damage and input timing at 30 and 60 Hz"
+  ]
+}
