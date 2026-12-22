@@ -1,0 +1,289 @@
+{
+  "ticket": 229,
+  "status": "off_engine_review",
+  "asset": "char.kael",
+  "contract": "anim.sprint",
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/kael-sprint-01",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "preview_reference": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "pilot": {
+    "name": "Kael R02",
+    "repository": "eidolon-game/eidolon-tools",
+    "commit": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676",
+    "path": "pilot/export/Kael.glb",
+    "sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f"
+  },
+  "reference": {
+    "pr": 208,
+    "commit": "0c373f7dd3cca067172fe3ba43138d38cf60edf8",
+    "directory": "ContentSource/KaelContinuity/",
+    "sha256": {
+      "Kael.blend": "8ff597eb84bbaf976ad907382af36340d5e8fc5148a112e7fc6c4c72e149365a",
+      "review.py": "8c0c7716312227f2b11e0199c35dd0fd3ab5535b95a2472cee7c06cef31b5810"
+    }
+  },
+  "source": {
+    "file": "Sprint.blend",
+    "sha256": "729325a702c1d74c1190ac895db7df5707a0096394931c929de3c0b0b554c105",
+    "blender": "4.3.2",
+    "payload": "armature_and_action",
+    "action": "B_Kael_Sprint",
+    "bones": [
+      "Root",
+      "Pelvis",
+      "Spine",
+      "Chest",
+      "Head",
+      "Arm.L",
+      "Forearm.L",
+      "Hand.L",
+      "Arm.R",
+      "Forearm.R",
+      "Hand.R",
+      "Thigh.L",
+      "Shin.L",
+      "Foot.L",
+      "Thigh.R",
+      "Shin.R",
+      "Foot.R"
+    ],
+    "units": "metre",
+    "forward": "-Y",
+    "up": "+Z",
+    "scale": 1,
+    "root": "in_place",
+    "frame_range": [
+      0,
+      270
+    ],
+    "fps": 60,
+    "keys_hz": 240,
+    "interpolation": "LINEAR",
+    "curves": 67
+  },
+  "A": "R02 Walk_Kael at 2x in a simulation of UpdateKaelBody",
+  "B": "B_Kael_Sprint",
+  "external_motion": {
+    "type": "straight_flat_assumption",
+    "distance_m": 21.875,
+    "velocity_cm_s": [
+      [
+        0,
+        400
+      ],
+      [
+        72,
+        400
+      ],
+      [
+        105,
+        650
+      ],
+      [
+        165,
+        650
+      ],
+      [
+        198,
+        400
+      ],
+      [
+        270,
+        400
+      ]
+    ],
+    "interpolation": "cubic smoothstep",
+    "cycles": [
+      [
+        0,
+        36,
+        72
+      ],
+      [
+        105,
+        135,
+        165
+      ],
+      [
+        198,
+        234,
+        270
+      ]
+    ]
+  },
+  "markers_f": {
+    "shift_down": 72,
+    "shift_up": 165,
+    "650_cm_s": 105,
+    "400_cm_s_return": 198,
+    "contacts_LR_plant_lift": [
+      [
+        "L",
+        0.0,
+        11.0
+      ],
+      [
+        "R",
+        18.0,
+        29.0
+      ],
+      [
+        "L",
+        36.0,
+        47.0
+      ],
+      [
+        "R",
+        54.0,
+        65.0
+      ],
+      [
+        "L",
+        72.0,
+        83.0
+      ],
+      [
+        "R",
+        89.25,
+        97.75
+      ],
+      [
+        "L",
+        105.0,
+        112.5
+      ],
+      [
+        "R",
+        120.0,
+        127.5
+      ],
+      [
+        "L",
+        135.0,
+        142.5
+      ],
+      [
+        "R",
+        150.0,
+        157.5
+      ],
+      [
+        "L",
+        165.0,
+        172.5
+      ],
+      [
+        "R",
+        180.75,
+        190.0
+      ],
+      [
+        "L",
+        198.0,
+        209.0
+      ],
+      [
+        "R",
+        216.0,
+        227.0
+      ],
+      [
+        "L",
+        234.0,
+        245.0
+      ],
+      [
+        "R",
+        252.0,
+        263.0
+      ]
+    ],
+    "impact": null
+  },
+  "input": {
+    "guard": "alive and not blocking",
+    "interrupts": [
+      "Completed",
+      "Canceled",
+      "StartBlock"
+    ],
+    "requested_animation_lock": false,
+    "measured_latency": null,
+    "arbitrary_phase_tested": false
+  },
+  "checks": {
+    "file": "proof/checks.json",
+    "contact_threshold_mm": 2,
+    "rate_hz": 240,
+    "hand_hz": 120,
+    "boots_cuffs_hz": 60,
+    "source_reassigned_to_fresh_glb": true,
+    "resampling": "Blender only",
+    "curve_reduction": [
+      "120",
+      "60",
+      "30",
+      "60_plus_stance"
+    ]
+  },
+  "review": {
+    "videos": [
+      "proof/game.mp4",
+      "proof/close.mp4"
+    ],
+    "sheet": "proof/contact.jpg",
+    "codec": "H.264",
+    "fps": 60,
+    "size": [
+      1600,
+      960
+    ],
+    "normal_frames_inclusive": [
+      0,
+      269
+    ],
+    "third_speed_frames_inclusive": [
+      270,
+      1079
+    ],
+    "camera_eye_target_tan_half_fov_y": {
+      "game": [
+        [
+          -0.45,
+          3.5,
+          1.56
+        ],
+        [
+          -0.45,
+          0,
+          0.84
+        ],
+        0.5625
+      ],
+      "close": [
+        [
+          -3.1,
+          -0.94,
+          1
+        ],
+        [
+          0,
+          0,
+          0.86
+        ],
+        0.34
+      ]
+    },
+    "rattoppo_access": false
+  },
+  "pending": [
+    "Sviluppo: speeds, transitions, markers and interruptibility",
+    "Qualità: A/B",
+    "Brendon: agree format before export after current tests",
+    "Brendon: UE 5.9.0 import, binding, compression and gameplay camera"
+  ],
+  "game_export": null,
+  "unreal_tested": false,
+  "hashes": "SHA256SUMS"
+}
