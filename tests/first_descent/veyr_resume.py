@@ -14,6 +14,19 @@ REPLIES = {"door": 0, "meeting": 9, "drawing": 2, "clothes": 4, "birth_record": 
 EVIDENCE = frozenset(("drawing", "clothes", "birth_record"))
 NIGHT = {"chapter": 2, "cursor": 6, "revision": 0, "revealed": False}
 FINISHED = {"chapter": 3, "cursor": 7, "revision": 1, "revealed": True}
+COMMAND_TYPES = {"target": str, "line": int, "reachable": bool, "confirmed": bool, "deny": bool}
+
+
+def validate_commands(actions):
+    """Keep shorthand commands, but never coerce supplied fields or ignore a typo."""
+    if type(actions) is not list:
+        raise ValueError("expected a list of commands")
+    for action in actions:
+        if type(action) is not dict or "target" not in action:
+            raise ValueError("expected a command with a target")
+        for key, value in action.items():
+            if type(value) is not COMMAND_TYPES.get(key):
+                raise ValueError(f"unknown command field or invalid type: {key}")
 
 
 def read_scene(snapshot):
@@ -77,6 +90,7 @@ def persist(candidate):
 
 
 def visit(case, session, language, actions):
+    validate_commands(actions)
     state = json.loads(FIXTURE.read_bytes())
 
     def record(target, result, before):
