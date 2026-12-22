@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-ossuary-tick-17",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/144",
+  "study": 17,
+  "status": "Studio di movimento Blender in attesa di QA",
+  "subject": "Zecca d’ossario",
+  "origin": "EIDOLON Development Studio",
+  "license": "All rights reserved",
+  "sources": [
+    {
+      "path": "Studio/Tools/recovery/secondary/tick/build.py",
+      "git_blob": "0976d873bc417fe64a64d7a2aaf600a9b4a90463",
+      "bytes": 9088,
+      "sha256": "87ae09752cc2d86d67e70aa2d78ab69c55aa57d9eff09dbdcbf255028b1e5330"
+    },
+    {
+      "path": "Studio/Tools/recovery/secondary/geometry.py",
+      "git_blob": "38ee6f68fea97616a73b37f5d9498240a8c1fa0b",
+      "bytes": 737,
+      "sha256": "7b8acc8964275cbf006cd489f65a3d0a58885b309dff1746fcacff568062f585"
+    },
+    {
+      "path": "Studio/Tools/recovery/secondary/textures.py",
+      "git_blob": "3e1e7de5d6e62175cae6a03e283a3568a284791a",
+      "bytes": 4336,
+      "sha256": "133aacbfe38e373da02ffb8db333fb08a21a8f55e4a5f477cc90ef09cb750f98"
+    },
+    {
+      "path": "Studio/Tools/recovery/secondary/export.py",
+      "git_blob": "e278e9f7ac4ff261164392b1159b51c82017467a",
+      "bytes": 4217,
+      "sha256": "fb63870448b478f97e1c432857dc7d438c6c458de138b2e336d5c77ebbb63e34"
+    }
+  ],
+  "reference_id": "SK_OssuaryTick_S06",
+  "migration": {
+    "repository": "eidolon-tools",
+    "source_commit": "2c8cb282c86c7acffd493981a87a7427f2894480",
+    "evidence": "docs/migration/file.tsv"
+  },
+  "reference_files": [
+    {
+      "path": "Studio/Tools/recovery/secondary/tick/proof/binary.json",
+      "git_blob": "5a7226978c6e1f8ad0a26aecb5ba214c93d8f251",
+      "bytes": 2959,
+      "sha256": "3e8803a1957eb08bb3052bbe98177d548e8f44918cdb1ec7e322b350b83cdcd9"
+    },
+    {
+      "path": "Studio/Tools/recovery/secondary/tick/proof/repack.json",
+      "git_blob": "870108e3280f10597998593241897cb8d7daeb6b",
+      "bytes": 404,
+      "sha256": "fde1acb0b43c216b78935cd0d634b1a10eded0c40620e5b4e8a811c35ec6a234"
+    },
+    {
+      "path": "docs/studio/production/recupero-s06/FONTI.md",
+      "git_blob": "311d649f1d5dae6a019b454e105945587733fa89",
+      "bytes": 2697,
+      "sha256": "5f38c18caf631f36cb25e18acddd8f472f8823bf2aec865e07ca03a0d3a65cf6"
+    },
+    {
+      "path": "docs/studio/production/recupero-s06/HANDOFF.md",
+      "git_blob": "3da373ac6febafea3647a61b65b7c4ac4041fc0e",
+      "bytes": 7846,
+      "sha256": "a0501b6b39eb81bb264f8cf8c343f4f828c186d92c541ce6134c8b50702ad739"
+    },
+    {
+      "path": "docs/studio/art/creatures/first-descent-bestiary.md",
+      "git_blob": "c8934afc29794a325ef7ffe7bd4859ea83d87e07",
+      "bytes": 8430,
+      "sha256": "571bae2869a46c31b9eee0468d4c83ff62c71ab368c0ed0024b9c7a9899bc692"
+    },
+    {
+      "path": "docs/game/first-descent-staging.md",
+      "git_blob": "c86f0476563d75386dab8e0b63553bec89d3745d",
+      "bytes": 10411,
+      "sha256": "9c8c3827565a6d06a3a9050c62838be3defea7657161d287b18facbc911aea4b"
+    },
+    {
+      "path": "Content/Eidolon/Data/Dungeons/abyss_002_authored.json",
+      "git_blob": "0634aabf94975142448d6c46321df53ad716c77b",
+      "bytes": 3704,
+      "sha256": "ba4220dbb6d8aabaf49915f80ae3d73caa53c92e34d106af4985558b3503adaa"
+    },
+    {
+      "path": "scripts/create_authored_campaign_maps.py",
+      "git_blob": "3a046c53aacc2f376aff456ab98d02638d5d4939",
+      "bytes": 7320,
+      "sha256": "f4e6f6645a0aa2031834fa92533ac0e40933003e1aa621329d40cbb76eee8778"
+    },
+    {
+      "path": "scripts/create_ossuary_floor.py",
+      "git_blob": "ba2bfa7ac90b82e2aedd94b790d885ffa1be2a01",
+      "bytes": 6439,
+      "sha256": "9fc84fb6c205b7400baa71bd48e785f7ae5b37542909e50bff6c900524700308"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonOssuaryTickRules.h",
+      "git_blob": "6bd474a5105bf19ac33e10a64bef5831a6eda00e",
+      "bytes": 2321,
+      "sha256": "90006bc2d1d560683fc0416ed1e74db2d282632db437aa31ef7d7c303a8259c5"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonOssuaryTick.cpp",
+      "git_blob": "d2be4ea0be2323d498480637e3abf77745039b5f",
+      "bytes": 3054,
+      "sha256": "f010ea04eccecc5472dfe9fbb02215f366e8543050e374f7ab6ca991d1ffce9c"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonOssuaryGameMode.cpp",
+      "git_blob": "8b82b005480971c1312c229abb9d62bf4df30d7e",
+      "bytes": 520,
+      "sha256": "ed36374391fdcc9b190055d146620351f539c8075b49a1d8b3c09b66b74ea646"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonAuthoredAbyssGameMode.cpp",
+      "git_blob": "6234b874eabeabc4bb3de218895ae0cbc55581d3",
+      "bytes": 14002,
+      "sha256": "7063343afedaa33eb706847b3d6ed3f434cef75744d50a14e5a49c57ae0f40e6"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    }
+  ],
+  "reference_glb": {
+    "bytes": 16785772,
+    "sha256": "f31f1283eae0ada38f601fabbdae95a812d7b015ca50808ebbf4b2e15a6eb0ac"
+  },
+  "historical_glb_sha256": "3b734ec28da25dce1c810d82b9f4d538e4b17eca5a81edf08ccd8f1114003e6e",
+  "historical_checksum_matches": false,
+  "historical_png_hashes_match": true,
+  "route": {
+    "campaign": "abyss_002",
+    "encounter": "abyss_002_ossuary_encounter",
+    "creature_id": "abyss_ossuary_tick",
+    "status": "authored_graybox_unintegrated",
+    "marker": "abyss_002_ossuary_tick_01",
+    "position_cm": [
+      1900,
+      900,
+      0
+    ],
+    "activation_cell": [
+      8,
+      4
+    ],
+    "aperture_cm": [
+      110,
+      110
+    ],
+    "runtime_presence_confirmed": false
+  },
+  "prior_index": "https://github.com/eidolon-game/eidolon-main/blob/a7f955a75f527b8dc40d8ca00efbdb210ab494a1/ContentSource/ReviewNoahVest/checkpoint.md",
+  "candidate": {
+    "path": "ContentSource/ReviewOssuaryTick/OssuaryTick.glb",
+    "bytes": 16811032,
+    "sha256": "5fc55a028c0db2d23222fefee3023c76415d709eef8016bbe8f0a3763354a0b2"
+  },
+  "retained_clip": "S06_Approach_15s",
+  "added_clip": {
+    "name": "Tick17_Windup_065",
+    "channels": 29,
+    "samples": 40,
+    "seconds": 0.65,
+    "fps": 60,
+    "scale_channels": 0,
+    "root_channels": 0
+  },
+  "budget": {
+    "triangles": 38888,
+    "bones": 29,
+    "materials": 1,
+    "images": 3,
+    "max_image_edge": 2048,
+    "extra_bytes": 131072
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0",
+    "ffmpeg": "7.1.5",
+    "blender": "4.3.2",
+    "python_blender": "3.13.5",
+    "numpy_blender": "2.2.4",
+    "render_threads": 4
+  },
+  "render": {
+    "engine": "Cycles CPU",
+    "samples": 24,
+    "frame": [
+      1280,
+      720
+    ],
+    "frame_at_60hz": 33,
+    "compositing": false,
+    "denoise": false,
+    "lighting_rig": "studio only",
+    "shared_scene_used": false,
+    "frames_per_clip": 40,
+    "movie_samples": 6,
+    "movie_size": [
+      1280,
+      452
+    ],
+    "movie_fps": 60,
+    "movie_frames": 406
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "before": {
+      "errors": 0,
+      "warnings": 264,
+      "infos": 0,
+      "hints": 7
+    },
+    "after": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "profiling": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "OssuaryTick.glb": {
+      "bytes": 16811032,
+      "sha256": "5fc55a028c0db2d23222fefee3023c76415d709eef8016bbe8f0a3763354a0b2"
+    },
+    "README.md": {
+      "bytes": 5080,
+      "sha256": "b67dfe2a593907c41e14c5a41b4b6abd7aafda8e2d8d630f11f2507423b7b008"
+    },
+    "acceptance.md": {
+      "bytes": 7545,
+      "sha256": "fa83a76d116b858b3b40d3d28ac7fc3bd96c86ad67034e85a864300df934f514"
+    },
+    "build.py": {
+      "bytes": 4068,
+      "sha256": "cf5aa5674e03cec99e7e115e920919cb9fa140af957a40f86afb63022b94542a"
+    },
+    "checkpoint.md": {
+      "bytes": 5800,
+      "sha256": "5ae00c2eb8b6d8000da6372dd55f9914449094ee6bcfe95b48f50ea022a61931"
+    },
+    "movie.sh": {
+      "bytes": 1678,
+      "sha256": "0f4c8b9b81f356d4c483823eaf1af5c9af086624dabd8f9e3edcf7227957792b"
+    },
+    "proof/checks.json": {
+      "bytes": 3517,
+      "sha256": "8ee081ef7a8a11febe1bde44b10e17e76cd51e48f0535e7fdf6ec68e2bf076e9"
+    },
+    "proof/contacts.csv": {
+      "bytes": 23951,
+      "sha256": "e1f09cafeb8fbade51d605a4283e4764fb957df39e952953091abc1085d75721"
+    },
+    "proof/distance_after.png": {
+      "bytes": 1374776,
+      "sha256": "be0c1a28f6a389b74875c7a63bdc3977a7011b1c034b100a35ed95e19e9565c0"
+    },
+    "proof/distance_before.png": {
+      "bytes": 1381298,
+      "sha256": "1bae8a436b6be425ee341fb71fb23c1249068819ac321fce1c680c26cf6bc4b9"
+    },
+    "proof/motion.mp4": {
+      "bytes": 3560042,
+      "sha256": "eb28f969634e0229697580bfd0a6144a6ac64fbce9d043826256171107a93d4b"
+    },
+    "proof/niche_after.png": {
+      "bytes": 1666439,
+      "sha256": "ec553469b19875d503fb921537412214aebd1976832c698b517613b6f17373e2"
+    },
+    "proof/niche_before.png": {
+      "bytes": 1692918,
+      "sha256": "f55305ad73c89ac728c7f4ba9a47ccd92b0f9730ba29afe6f4ee54f0de58b79c"
+    },
+    "proof/profile_after.png": {
+      "bytes": 1491797,
+      "sha256": "8d4a5e5a9ded576efc9cc89e458f81ac0e33f9abd52bde69d4f6c7859f03dc2b"
+    },
+    "proof/profile_before.png": {
+      "bytes": 1543662,
+      "sha256": "48f08fcaf9a2de1f4ef8faabab4ccac08a1d6d033ecff391011d34df6bc153a0"
+    },
+    "render.py": {
+      "bytes": 5687,
+      "sha256": "07414202e1d9553d836b1bbc74bccc51cc3219f850f332bc35074a0254620a9e"
+    },
+    "verify.py": {
+      "bytes": 8934,
+      "sha256": "c8f718865f598236014fe2895a568b30e36e12ae1fe311f5a8e5bf6b7bad7eb4"
+    },
+    "windup.py": {
+      "bytes": 2789,
+      "sha256": "7b55a7d2340a14654bf7124e07a0ff6f2063efb85d0ebd714d5ba5203627da6f"
+    }
+  }
+}
