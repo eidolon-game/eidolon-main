@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-noah-vest-16",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/142",
+  "study": 16,
+  "status": "Studio statico Blender in attesa di QA",
+  "subject": "Gilet blu di Noah",
+  "origin": "EIDOLON Development Studio",
+  "license": "All rights reserved",
+  "source": {
+    "path": "Studio/Tools/character_art/generate_garments.py",
+    "git_blob": "da859229f252d9773774079b36e9197134135ca9",
+    "bytes": 4045,
+    "sha256": "fa00f9af3ce820bf8b727c9d4c82f1ba54edf791057f99dcd69b3a7b62971d71"
+  },
+  "source_lines": [
+    21,
+    42
+  ],
+  "builder": "mesh_for",
+  "reference_id": "noah_civilian_vest",
+  "migration": {
+    "repository": "eidolon-tools",
+    "source_path": "character_art/generate_garments.py",
+    "git_blob": "da859229f252d9773774079b36e9197134135ca9",
+    "evidence": "docs/migration/file.tsv"
+  },
+  "reference_files": [
+    {
+      "path": "Studio/Tools/character_art/cycle02-evidence.json",
+      "git_blob": "6f06efbc1cb9e295cc2ef6b2ff01ccd15bd49bb4",
+      "bytes": 4451,
+      "sha256": "fd8366686052aed89b795c9d67f563dd88e9244d935434ea06b376cd0fedfdfe"
+    },
+    {
+      "path": "docs/studio/art/characters/first_descent_profiles.json",
+      "git_blob": "1720efd4b0f836094f2c0314e4dc7a2bc42a2be8",
+      "bytes": 6092,
+      "sha256": "69303e522da32b11b8966a76abe058901c58dfd8db44d15bb8ffb8da59785eed"
+    },
+    {
+      "path": "docs/studio/art/animation/first_descent_shots.json",
+      "git_blob": "f8ff0096cdb031beb5efcfe5072c3c95aef743f8",
+      "bytes": 18058,
+      "sha256": "f238843fdcce30ae41d7d77c7c04cfa59aff5858b114496932220d4ddc3f4177"
+    },
+    {
+      "path": "docs/studio/narrative/screenplay/act-01/chapter-02.md",
+      "git_blob": "33a5db06008b1683f9c8c12e89935fb37b37f595",
+      "bytes": 6141,
+      "sha256": "9b7d6f4c4a369ed659c66e1edcaac4e5d8f11b97eeaf5a75727939eed3028845"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    }
+  ],
+  "reference_glb_sha256": "28efdfd6dcc13d017b5881df0a31dbae609b8ec6dc19d72042b3c847bca144c0",
+  "historical_checksum_matches": true,
+  "direction": {
+    "pr": 111,
+    "commit": "ecc81672d209046dd999cc84a1860a8d53000ad2",
+    "file": "docs/game/prima-discesa-regia-cinque-minuti.md",
+    "segment": "M",
+    "times": "05:36–06:00 estimated",
+    "runtime_presence_confirmed": false
+  },
+  "window": "proof/window.json",
+  "prior_index": "https://github.com/eidolon-game/eidolon-main/blob/35eac87ef53e0a6466f2b3b37e7c10b2f99f2117/ContentSource/ReviewGuildLedger/checkpoint.md",
+  "candidate": {
+    "path": "ContentSource/ReviewNoahVest/NoahVest.glb",
+    "bytes": 1282632,
+    "sha256": "c372b9cef11f7ce840fac4cbb71bcb42f52d5934d3c92fae962d2c983a70a5b1"
+  },
+  "budget": {
+    "triangles": 5000,
+    "materials": 1,
+    "images": 3,
+    "max_image_edge": 1536,
+    "glb_bytes": 2097152
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "trimesh": "4.11.1",
+    "pillow": "13.0.0",
+    "matplotlib": "3.10.8",
+    "blender": "4.3.2",
+    "python_blender": "3.13.5",
+    "numpy_blender": "2.2.4",
+    "pillow_blender": "11.1.0",
+    "render_threads": 4
+  },
+  "render": {
+    "engine": "Cycles CPU",
+    "samples": 32,
+    "frame": [
+      1440,
+      1040
+    ],
+    "compositing": false,
+    "denoise": false,
+    "lighting_rig": "studio only",
+    "shared_scene_used": false
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "before": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 3
+    },
+    "after": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "fit": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "NoahVest.glb": {
+      "bytes": 1282632,
+      "sha256": "c372b9cef11f7ce840fac4cbb71bcb42f52d5934d3c92fae962d2c983a70a5b1"
+    },
+    "README.md": {
+      "bytes": 3547,
+      "sha256": "283dbba7a677d088d1ff7350bc4c2c837999e231c3e37e7fc0ea6b96b147e60a"
+    },
+    "acceptance.md": {
+      "bytes": 5538,
+      "sha256": "b779e2921658c2f24626a4595ac9e6d0f8cf9ecd4b2b056189848a77870f39ca"
+    },
+    "build.py": {
+      "bytes": 4429,
+      "sha256": "929db66709236db0e6622c3c2437712f70b98908579a405df244f9bdac6c4f5c"
+    },
+    "checkpoint.md": {
+      "bytes": 7670,
+      "sha256": "70f3c428f05b144b544e1e02bffa1599a10819dff51b4150da85827f472f819b"
+    },
+    "proof/back_after.png": {
+      "bytes": 1624693,
+      "sha256": "6bdf1056f85f0f0cfd4ef27dc6f055cccaf040c4ccdcc65c960ee88d290635d3"
+    },
+    "proof/back_before.png": {
+      "bytes": 1377338,
+      "sha256": "db9cb6c736936a19d269de3df00c9d2cd995503567f5da9fc4f659fc653ea25f"
+    },
+    "proof/checks.json": {
+      "bytes": 5427,
+      "sha256": "c20bca3f87e3135c98129ceb77362887dbf97a64e9cf462838de043e43e87133"
+    },
+    "proof/close_after.png": {
+      "bytes": 2201707,
+      "sha256": "3ebc200261b5e6f1559bbfb420055161bec656e7a914497b42cefd5b34d7c2df"
+    },
+    "proof/close_before.png": {
+      "bytes": 1546455,
+      "sha256": "166844d34b0590aff6c13478baf1a2d0d817deb0c88527bd924bd34f9cb3931b"
+    },
+    "proof/front_after.png": {
+      "bytes": 1703047,
+      "sha256": "fcd2fcda086bbf461c333977be537f9f8ee38de433859db5dbf0fa227ffe3596"
+    },
+    "proof/front_before.png": {
+      "bytes": 1420006,
+      "sha256": "160ef18c475893e9099b5594bd0c21d12e2fa0e0a25fae37014a9d6c20d16677"
+    },
+    "proof/medium_after.png": {
+      "bytes": 1321437,
+      "sha256": "48df1e54b49ac868ce2bbefc011df4b17e4cda0f3ddb5d9773e2cf55d651f7d9"
+    },
+    "proof/medium_before.png": {
+      "bytes": 1269134,
+      "sha256": "d3f21a8be52704a0e38d193ce8880031c5e9ece3fe0b4c4ab8ffd6c2133113bc"
+    },
+    "proof/window.json": {
+      "bytes": 4614,
+      "sha256": "99c954a5c480fe8357e86cf05ead62bf8a45a4be3184ce1a92468aa058c2834c"
+    },
+    "render.py": {
+      "bytes": 2557,
+      "sha256": "c65536afa2c8d1e2611c8af4bd0bc19035f46cbd28f8fa6d8221eca7ac8019ba"
+    },
+    "verify.py": {
+      "bytes": 7109,
+      "sha256": "7b30e89cadf25cfe9adeb1ab8c92cfd722da92fd1385aaae705de64e577a8a59"
+    },
+    "vest.py": {
+      "bytes": 9950,
+      "sha256": "af7fc67814baa6d3d88bb0b67d4feb21a91083d51ecc27e2b6a580c1437db3f7"
+    },
+    "weave.py": {
+      "bytes": 2971,
+      "sha256": "7ca0a7c932c57157752ce9d2f7a13e63254098471e6d009cbbedd265b3262831"
+    }
+  }
+}
