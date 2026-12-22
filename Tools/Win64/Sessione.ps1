@@ -698,7 +698,7 @@ function Invoke-EidolonPlay {
     param(
         [string]$Root,[string]$Sha,[string]$Out,[string]$Route,[string]$Engine,
         [string]$Risorse,[string]$Ripresa,[string]$Python,[string]$Continue,
-        [string]$Digest,[switch]$Serie,[switch]$Gamepad
+        [string]$Digest,[switch]$Serie,[switch]$Gamepad,[switch]$Rilievi
     )
     $project = Resolve-EidolonPath $Root
     $standalone = [bool]$Digest
@@ -707,6 +707,11 @@ function Invoke-EidolonPlay {
     $minute = $Route -ceq 'Minuto'
     $motion = $Route -ceq 'Movimento'
     $isolated = $motion -or $minute
+    if ($Rilievi) {
+        if (!$isolated) { throw 'I rilievi richiedono Minuto o Movimento' }
+        $gestures = Resolve-EidolonPath "$PSScriptRoot\Gesti.py"
+        $gestureHash = Get-EidolonHash $gestures
+    }
     if ($second -and ($Route -ceq 'Rientro' -or $isolated)) { throw 'Occorre un profilo nuovo, in un singolo processo' }
     $map = if ($isolated) { '/Game/Eidolon/Maps/AbyssFloor001' } else { '/Game/Eidolon/Maps/ValdrisPrologue' }
     if ($Route -cnotin 'Gilda','Noah','Rientro','Movimento','Minuto' -or $Sha -cnotmatch '^[0-9a-f]{40}$') { throw 'Percorso o SHA errato' }
@@ -763,6 +768,7 @@ function Invoke-EidolonPlay {
     else { $options += Get-EidolonCacheArgs $base }
     if ($Serie) { $options += '-EidolonSerie' }
     if ($Gamepad) { $options += '-EidolonGamepadQA' }
+    if ($Rilievi) { $options += '-EidolonRilievi' }
     $vars = @{'UE-CmdLineArgs'=''}
     $report = [ordered]@{
         sha=$Sha; ue='5.9.0'; origine=$mode; profilo=$guid; impronta=$key; programma=$exeHash
@@ -802,6 +808,12 @@ function Invoke-EidolonPlay {
             $report.lettore_risorse = Get-EidolonHash $assets
             $report.misure = Invoke-EidolonReader $assets $Python @('--movimento',$log) $run 'Movimento'
             $report.movimento = 'PASS'
+            if ($Rilievi) {
+                if ($gestureHash -cne (Get-EidolonHash $gestures)) { throw 'Lettore dei gesti cambiato' }
+                $report.lettore_gesti = $gestureHash
+                $evidence = @($log,$guid,$live.esecuzione,[string]$proc.pid,$Route)
+                $report.gesti = Invoke-EidolonReader $gestures $Python $evidence $run 'Gesti'
+            }
             if ($minute) {
                 $report.sala = $live.sala
                 $report.risorse = Invoke-EidolonReader $assets $Python @('--registro',$log) $run 'Risorse'

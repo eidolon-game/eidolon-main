@@ -14,6 +14,8 @@
     il varco senza accrediti o scritture. Verificare a parte tutte le immagini.
     Rientro prova una sconfitta in combattimento e il ritorno al checkpoint
     con il comando di gioco. Usare un profilo nuovo, senza -Riprendi.
+    -Rilievi è facoltativo per Movimento e Minuto. Gesti.out.log contiene le
+    misure prima degli input. Rimane necessaria la verifica visiva delle pose.
 #>
 [CmdletBinding()]
 param(
@@ -24,7 +26,7 @@ param(
     [string]$BuildEditor,[string]$Unreal='D:\UE_5.9\Engine',
     [string]$B1=$Checkout,[string]$B2=$Checkout,[string]$B3=$Checkout,
     [string]$Python,[ValidateSet('Gilda','Noah','Rientro','Movimento','Minuto')][string]$Percorso='Noah',
-    [string]$Riprendi,[switch]$Serie,[switch]$Gamepad,[switch]$Controlla
+    [string]$Riprendi,[switch]$Serie,[switch]$Gamepad,[switch]$Rilievi,[switch]$Controlla
 )
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
@@ -35,7 +37,8 @@ $depot = Resolve-EidolonPath $Deposito
 $base = "$root\Saved\Win64"
 Assert-EidolonCheckout $root $Sha
 if (!$Python) { $Python = "$engine\Binaries\ThirdParty\Python3\3.13\Win64\python.exe" }
-if ($Azione -ne 'Prova' -and ($Serie -or $Riprendi -or $Gamepad)) { throw 'Opzioni riservate alla partita' }
+if ($Azione -ne 'Prova' -and ($Serie -or $Riprendi -or $Gamepad -or $Rilievi)) { throw 'Opzioni riservate alla partita' }
+if ($Rilievi -and $Percorso -notin 'Minuto','Movimento') { throw 'I rilievi richiedono Minuto o Movimento' }
 if ($Azione -eq 'Risorse') {
     Invoke-EidolonExclusive {
         $items = Confirm-EidolonInputs $root $depot -Restore:(!$Controlla)
@@ -69,7 +72,7 @@ if ($Controlla) {
 
 Invoke-EidolonExclusive {
     if ($Azione -eq 'Prova') {
-        Invoke-EidolonPlay -Root $root -Sha $Sha -Out $base -Route $Percorso -Engine $engine -Risorse $B2 -Ripresa $B3 -Python $Python -Continue $Riprendi -Serie:$Serie -Gamepad:$Gamepad
+        Invoke-EidolonPlay -Root $root -Sha $Sha -Out $base -Route $Percorso -Engine $engine -Risorse $B2 -Ripresa $B3 -Python $Python -Continue $Riprendi -Serie:$Serie -Gamepad:$Gamepad -Rilievi:$Rilievi
     } else {
         Assert-EidolonHost 3800 6300 8
         $run = New-EidolonOutput $base ($Azione+'_'+[guid]::NewGuid().ToString('N').Substring(0,12))

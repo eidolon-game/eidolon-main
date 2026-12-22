@@ -13,6 +13,8 @@
     il varco senza accrediti o scritture. Verificare a parte tutte le immagini.
     Rientro prova una sconfitta in combattimento e il ritorno al checkpoint
     con il comando di gioco. Usare un profilo nuovo, senza -Riprendi.
+    -Rilievi è facoltativo per Movimento e Minuto. Gesti.out.log contiene le
+    misure prima degli input. Rimane necessaria la verifica visiva delle pose.
 #>
 [CmdletBinding()]
 param(
@@ -23,7 +25,7 @@ param(
     [Parameter(Mandatory)][ValidateSet('Estrai','Verifica','Prova')][string]$Azione,
     [string]$Prove,[string]$B2,[string]$B3,[string]$Python,
     [ValidateSet('Gilda','Noah','Rientro','Movimento','Minuto')][string]$Percorso='Noah',
-    [string]$Riprendi,[switch]$Serie,[switch]$Gamepad
+    [string]$Riprendi,[switch]$Serie,[switch]$Gamepad,[switch]$Rilievi
 )
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
@@ -33,7 +35,8 @@ $source = Resolve-EidolonPath $Confezione
 $dest = Resolve-EidolonPath $Estrazione
 Assert-EidolonSeparate $source $dest
 Assert-EidolonExternal $dest
-if ($Azione -ne 'Prova' -and ($Serie -or $Riprendi -or $Gamepad)) { throw 'Opzioni riservate alla partita' }
+if ($Azione -ne 'Prova' -and ($Serie -or $Riprendi -or $Gamepad -or $Rilievi)) { throw 'Opzioni riservate alla partita' }
+if ($Rilievi -and $Percorso -notin 'Minuto','Movimento') { throw 'I rilievi richiedono Minuto o Movimento' }
 if ($Azione -eq 'Prova') {
     $out = Resolve-EidolonPath $Prove
     Assert-EidolonSeparate $source $out
@@ -50,6 +53,6 @@ Invoke-EidolonExclusive {
     }
     Write-Host "Win64, $($index.Count) file corrispondenti. SHA $Sha, archivio $ZipSha256"
     if ($Azione -ne 'Prova') { return }
-    Invoke-EidolonPlay -Root $dest -Sha $Sha -Out $out -Route $Percorso -Risorse $B2 -Ripresa $B3 -Python $Python -Continue $Riprendi -Digest $ZipSha256 -Serie:$Serie -Gamepad:$Gamepad
+    Invoke-EidolonPlay -Root $dest -Sha $Sha -Out $out -Route $Percorso -Risorse $B2 -Ripresa $B3 -Python $Python -Continue $Riprendi -Digest $ZipSha256 -Serie:$Serie -Gamepad:$Gamepad -Rilievi:$Rilievi
     $null = Confirm-EidolonExtract $dest $receipt
 }

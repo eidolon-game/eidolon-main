@@ -5,6 +5,8 @@
 #include "Animation/AnimationAsset.h"
 #include "Animation/AnimSingleNodeInstance.h"
 #include "Camera/PlayerCameraManager.h"
+#include "CollisionQueryParams.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/GameInstance.h"
@@ -102,6 +104,52 @@ namespace PrimaDiscesaQA
             int32(HasBody(Player)), int32(HasCube(Player)), int32(bEnemy), Width, Height);
     }
 
+    // Osservazione prima degli input del fotogramma. Non forzare l'aggiornamento delle ossa
+    // o la visibilità del personaggio. Le posizioni degli snodi non sono punti della suola.
+    static void MeasurePose(AEidolonCharacter& Player, APlayerController& PC, double Time, double WallTime)
+    {
+        const auto* Mesh = Player.GetMesh();
+        const auto* Capsule = Player.GetCapsuleComponent();
+        const auto* BodyMovement = Player.GetCharacterMovement();
+        auto* Instance = Player.GetMesh()->GetSingleNodeInstance();
+        const auto* Clip = Instance ? Instance->GetCurrentAsset() : nullptr;
+        const FVector Centre = Player.GetActorLocation();
+        const FVector Velocity = Player.GetVelocity();
+        FVector View;
+        FRotator Rotation;
+        PC.GetPlayerViewPoint(View, Rotation);
+        const double Height = Capsule->GetScaledCapsuleHalfHeight();
+        const double Fov = PC.PlayerCameraManager ? PC.PlayerCameraManager->GetFOVAngle() : 0.;
+        const bool bGround = BodyMovement->IsMovingOnGround();
+        const bool bSupport = bGround && BodyMovement->CurrentFloor.IsWalkableFloor();
+        const double FloorZ = bSupport ? BodyMovement->CurrentFloor.HitResult.ImpactPoint.Z : 0.;
+        // Il raggio verticale misura la luce sull'asse della capsula, non prova un urto.
+        FHitResult Hit;
+        FCollisionQueryParams Query;
+        Query.AddIgnoredActor(&Player);
+        const bool bAbove = Player.GetWorld()->LineTraceSingleByChannel(
+            Hit, Centre, Centre + FVector::UpVector * 500., ECC_Visibility, Query);
+        const auto Joint = [Mesh](FName Name) -> FString
+        {
+            if (Mesh->GetBoneIndex(Name) == INDEX_NONE) return TEXT("null");
+            const FVector P = Mesh->GetBoneLocation(Name, EBoneSpaces::WorldSpace);
+            return FString::Printf(TEXT("[%.3f,%.3f,%.3f]"), P.X, P.Y, P.Z);
+        };
+        const FString Left = Joint(TEXT("Foot_L")), Right = Joint(TEXT("Foot_R"));
+        const FString Hips = Joint(TEXT("Pelvis")), Hand = Joint(TEXT("Hand_R"));
+        UE_LOG(LogTemp, Display, TEXT("PD_POSE {\"frame\":%llu,\"t\":%.6f,\"wall\":%.6f,\"id\":%u,")
+            TEXT("\"p\":[%.3f,%.3f,%.3f],\"v\":[%.3f,%.3f,%.3f],\"half\":%.3f,")
+            TEXT("\"eye\":[%.3f,%.3f,%.3f],\"fov\":%.3f,\"yaw\":%.3f,\"pitch\":%.3f,")
+            TEXT("\"ground\":%d,\"dodge\":%d,\"support\":%d,\"floor_z\":%.3f,\"above\":%d,\"roof_z\":%.3f,")
+            TEXT("\"clip\":\"%s\",\"pos\":%.5f,\"left\":%s,\"right\":%s,\"hips\":%s,\"hand\":%s}"),
+            static_cast<unsigned long long>(GFrameCounter), Time, WallTime, Player.GetUniqueID(),
+            Centre.X, Centre.Y, Centre.Z, Velocity.X, Velocity.Y, Velocity.Z, Height,
+            View.X, View.Y, View.Z, Fov, Rotation.Yaw, Rotation.Pitch,
+            int32(bGround), int32(Player.IsDodging()), int32(bSupport), FloorZ,
+            int32(bAbove), bAbove ? Hit.ImpactPoint.Z : 0., *GetNameSafe(Clip),
+            Instance ? Instance->GetCurrentTime() : -1.f, *Left, *Right, *Hips, *Hand);
+    }
+
     struct FRun
     {
         FString Route;
@@ -115,7 +163,7 @@ namespace PrimaDiscesaQA
         bool bStarted = false, bFinished = false, bSeries = false, bWalkingDone = false;
         bool bJumpPressed = false, bAirborne = false, bLanded = false, bDodgePressed = false;
         bool bDodged = false, bCrossed = false, bWindup = false, bClosed = false;
-        bool bGamepad = false;
+        bool bGamepad = false, bMeasures = false;
         int32 Hits = 0, Mark = 0, Pass = 0, WakeAttempts = 0;
         double StartClock = 0.;
         float LastHp = 1.f;
@@ -503,6 +551,8 @@ namespace PrimaDiscesaQA
             if (bMinute && (Chapter != 1 || Cursor != 0 || !bFloor || !Gate.IsValid()
                 || Gate->GetActorEnableCollision() != (Defeated == 0)))
                 return Finish(false, TEXT("motion_state"));
+            if (bMeasures && bMinute)
+                MeasurePose(*Player, *PC, Time, FPlatformTime::Seconds() - StartClock);
             if (Chapter != LastChapter || Cursor != LastCursor)
             {
                 LastChapter = Chapter;
@@ -603,6 +653,7 @@ namespace PrimaDiscesaQA
         Run.Route = Route;
         Run.bSeries = FParse::Param(Args, TEXT("EidolonSerie"));
         Run.bGamepad = FParse::Param(Args, TEXT("EidolonGamepadQA"));
+        Run.bMeasures = FParse::Param(Args, TEXT("EidolonRilievi"));
         UE_LOG(LogTemp, Display, TEXT("PD_DRIVER mode=assisted route=%s pad_buttons=%d"),
             *Route, int32(Run.bGamepad));
         FWorldDelegates::OnWorldPreActorTick.AddRaw(&Run, &FRun::Tick);
