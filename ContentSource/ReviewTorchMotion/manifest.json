@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-torch-motion-11",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/132",
+  "diagnosis": "https://github.com/eidolon-game/eidolon-main/issues/132#issuecomment-7937518519",
+  "status": "Prototipo GLB di riserva in attesa di revisione Blender",
+  "study": 11,
+  "subject": "Fiamma e scintille di torch()",
+  "origin": "Effetto originale in codice Canvas 2D del prototipo web Eidolon Prima Discesa",
+  "source": {
+    "path": "Studio/Tools/web/first-descent/src/art.js",
+    "git_blob": "1cd5ff7b2c7500a4cbf3486a23a4c14287c39836",
+    "bytes": 13304,
+    "sha256": "afb79fecb2e2fe7d13c6c435f83dcca8550fd4e9b9baf81e05d5f61629f65982"
+  },
+  "reference_files": [
+    {
+      "path": "Studio/Tools/web/first-descent/README.md",
+      "git_blob": "738fc29ff8dfee5a0f8230e3cef94d0417cbb491",
+      "bytes": 5172,
+      "sha256": "efb1ec1b912530b48265d04905f42399215f0693d229a712da7083bbcd11b3bc"
+    },
+    {
+      "path": "Studio/Tools/web/first-descent/dist/index.html",
+      "git_blob": "886e33832ee32bed95cda1ed891fbf452cc20009",
+      "bytes": 1013649,
+      "sha256": "72c18862a7fa5b24ab039decb51623be0a0d0efde28ba30737f36ab5591801de"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    }
+  ],
+  "source_lines": [
+    121,
+    140
+  ],
+  "instance_line": 220,
+  "sampled_instance": {
+    "x": 5.5,
+    "y": -0.3,
+    "k": 0.86
+  },
+  "revision": 2,
+  "pr": "https://github.com/eidolon-game/eidolon-main/pull/133",
+  "reservation": "https://github.com/eidolon-game/eidolon-main/issues/132#issuecomment-7937848183",
+  "previous": {
+    "commit": "e3d8e358db1bd331599458f4845b0dbbb5770b8c",
+    "url": "https://github.com/eidolon-game/eidolon-main/blob/e3d8e358db1bd331599458f4845b0dbbb5770b8c/ContentSource/ReviewTorchMotion/Torch.glb",
+    "sha256": "8b32ceea947deecf66061f3c22d558bd981b8addaf23bc339030a72f1e94e48f",
+    "bytes": 117808
+  },
+  "distances_m": [
+    1.25,
+    2.45,
+    4.5
+  ],
+  "frames": 75,
+  "fps": 24,
+  "source_profile": "proof/source.png",
+  "prior_drafts": "proof/imports.json",
+  "import_sequence": "checkpoint.md",
+  "audit_reference": "https://github.com/eidolon-game/eidolon-main/blob/d43194c101095c17cf4bc419fcb140b884d169c1/ContentSource/ReviewAbyssEntrance/imports.py",
+  "candidate": {
+    "path": "ContentSource/ReviewTorchMotion/Torch.glb",
+    "bytes": 94604,
+    "sha256": "b42c0a4daa205e5adb5c1ecbe575e15f5322ae3c60cffcdab1c116498b4e903a"
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0",
+    "blender": "4.3.2 Cycles CPU",
+    "node": "24.22.3",
+    "inkscape": "1.4",
+    "ffmpeg": "7.1.5"
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "previous": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "candidate": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "bytes": -23204,
+    "triangles_instanced": -460,
+    "vertices_instanced": -109,
+    "materials": 0,
+    "channels": 6,
+    "morph_targets": 0
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "README.md": {
+      "bytes": 8491,
+      "sha256": "be1b12d9dd188400a02b52ff00c7e7accc48fb7f37956df8e525435bef3c2f6c"
+    },
+    "Torch.glb": {
+      "bytes": 94604,
+      "sha256": "b42c0a4daa205e5adb5c1ecbe575e15f5322ae3c60cffcdab1c116498b4e903a"
+    },
+    "acceptance.md": {
+      "bytes": 5620,
+      "sha256": "3e77f9807bc8bef9f3442d18c044e6569d7ddd31e5c419dc92f8f8ad9ed27ade"
+    },
+    "build.py": {
+      "bytes": 4773,
+      "sha256": "e46d11eda26f026db6d31e82d59b135cd9df7ce743345fd3c65986239c4db6d8"
+    },
+    "checkpoint.md": {
+      "bytes": 13864,
+      "sha256": "c42eb5aa9724e24d8502e388bdb1587ebe71657b25181ad8e897fd428933de5f"
+    },
+    "imports.py": {
+      "bytes": 4472,
+      "sha256": "87a88e76f7ffbc1d3738b8cf7499356ed731eb6dc745596fdc09faeb4bc7ff5c"
+    },
+    "motion.py": {
+      "bytes": 6718,
+      "sha256": "99d396d1baafcb2dc666be38ab43c7a140e1f33fa861764471264b010b8c7332"
+    },
+    "proof/checks.json": {
+      "bytes": 5734,
+      "sha256": "f3439f395913aab37096f110327fda2fdcf1f343acd1c39e02b5f069f71177d5"
+    },
+    "proof/detail_after.png": {
+      "bytes": 1674292,
+      "sha256": "743942cffaef8f82e0425c52bc1477baf9abdc0744a6c24462d9603055f3d365"
+    },
+    "proof/detail_before.png": {
+      "bytes": 1672006,
+      "sha256": "96768e2d688b74f3914615ee6c759e1c960de3d1850a29877daaed46c8a71373"
+    },
+    "proof/imports.json": {
+      "bytes": 9741,
+      "sha256": "069bbecce49b4d9644ddb3048d90a053c63ab993cc06c8e4ef92d801c1793255"
+    },
+    "proof/motion.mp4": {
+      "bytes": 1072380,
+      "sha256": "5573bd7d442177234c75aefbf3c88e6921df9c07be3f214484edd072af2bff3a"
+    },
+    "proof/passage_after.png": {
+      "bytes": 1510278,
+      "sha256": "62dc34fdb7a184c68a51760f6bb26d6faf95b73617a51d90a92f6c20965c19be"
+    },
+    "proof/passage_before.png": {
+      "bytes": 1509617,
+      "sha256": "84e3a65e1d86fbefe511512a3a65dd4be1814c57b72a8d0fad164e36a2833ee1"
+    },
+    "proof/side_after.png": {
+      "bytes": 1631149,
+      "sha256": "acfe4b2761b0ef14ec1f87cb3388e5c30154b6ecb7b4067c479bf1878d698ceb"
+    },
+    "proof/side_before.png": {
+      "bytes": 1630184,
+      "sha256": "38578e2d34882f16251a7f473b393b284bf21b2def6b17305d61d4df7b510fe3"
+    },
+    "proof/source.png": {
+      "bytes": 491740,
+      "sha256": "fde3828b940f3ef9d71767c22fae1b473e5aeec3d10af3e89b33185a51ea8532"
+    },
+    "render.py": {
+      "bytes": 10881,
+      "sha256": "8f478456d2c1cbb3292bbb8040e2f13d6e907dbeed9045798e2f799001a88e09"
+    },
+    "trace.mjs": {
+      "bytes": 3743,
+      "sha256": "a754d4b29f53bdbcdee92a598feb797800d21d5a39f350f3f350b95213615735"
+    },
+    "verify.py": {
+      "bytes": 13995,
+      "sha256": "b6f31c0f65241e2f1f1b57a3ec3bc96d74442d56eda73579c4671e4c7ec7bbea"
+    }
+  }
+}
