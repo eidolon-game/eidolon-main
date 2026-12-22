@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "origin": "Eidolon · Perforatore, testa rigida originale dal pacchetto MineBorer",
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-borer-head-07",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/124",
+  "diagnosis": "https://github.com/eidolon-game/eidolon-main/issues/124#issuecomment-7936051110",
+  "status": "Studio Blender in attesa di revisione",
+  "study": 7,
+  "source": {
+    "path": "ContentSource/MineBorer/SM_MineBorer_Head.glb",
+    "git_blob": "a0460c0a403ac5b40d6f061e63f49acd6754dde7",
+    "bytes": 9927676,
+    "sha256": "7508c966c9999ff7764d917055f7f49a71d1fec3a5cbdbb02294ba9390c848d7"
+  },
+  "reference_files": [
+    {
+      "path": "ContentSource/MineBorer/manifest.json",
+      "git_blob": "2012461691bd4b35b7bacc8952669042bc09ce00",
+      "bytes": 2509,
+      "sha256": "04bcc16165e325179c37d4a6ee5582bc9a925c61a03f6a37e10158319eeae723"
+    },
+    {
+      "path": "Studio/Tools/scripts/creatures/make_mine_borer.py",
+      "git_blob": "ea3f350323d3cf918f3e7f47c63a326824d80fc0",
+      "bytes": 21811,
+      "sha256": "8ea984fa789cf1695351fdc10dee683302b014f6ce819f0957bf4544921c03a2"
+    },
+    {
+      "path": "Studio/Tools/scripts/creatures/export_mine_borer_parts.py",
+      "git_blob": "7a2c92646595e86104d1fcfc551abae75bf4afd5",
+      "bytes": 7672,
+      "sha256": "27f63912b745dc3382bd27dd19027cec1c3267bab6c6e879946cd0fa63b50c86"
+    },
+    {
+      "path": "Content/Eidolon/Data/Dungeons/abyss_021_authored.json",
+      "git_blob": "6d98304cd24ff663944c69fb67353998c6d76f64",
+      "bytes": 1093,
+      "sha256": "62a590f1edaf9f36f7d96fd0b238d4c9ae46301b7e74e42cf4c6eaef892bf765"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonMineBorerRules.h",
+      "git_blob": "f336eb336ed230c3d47ec1ff86409270e17d40c2",
+      "bytes": 3140,
+      "sha256": "479a540807a0067eac9fb9ba58d84521d028bb2103b8acfd57350770c62a5f52"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonMineBorer.cpp",
+      "git_blob": "69e59abbc4380c412c8b39a4e7e0fa0441e9d1af",
+      "bytes": 13711,
+      "sha256": "38088d42d1ed31686045fd7a31ee31a359f583d78a74b577d89cafd5014eae8a"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonQuarryThresholdGameMode.cpp",
+      "git_blob": "17ab6511e03f2d44d79eb9fcf78f99da17a5ccd2",
+      "bytes": 7440,
+      "sha256": "3dc2f85312b96af96e325c748f1fdf822c4ab85a0e473a4da0eb5460bb01f973"
+    },
+    {
+      "path": "scripts/import_mine_borer.py",
+      "git_blob": "8f4e25dee29a10355e135fd75a315c14ff990540",
+      "bytes": 11841,
+      "sha256": "106cee91526bc2ef68dc1c012b4d095820a9feecdade801d3599ea8e9d043a6b"
+    }
+  ],
+  "context_only": [
+    {
+      "path": "ContentSource/MineBorer/SM_MineBorer_Body.glb",
+      "git_blob": "5ac348ed19d0d79275284ad11f55f4b36b980473",
+      "bytes": 14575192,
+      "sha256": "072ffef081a5874ff27a28e01fe98d1a57e18dfceeaf962962aebd14f432cc2f"
+    },
+    {
+      "path": "ContentSource/MineBorer/SM_MineBorer_RearLeft.glb",
+      "git_blob": "adf2b894851ac15175a4b836b66b76d5c1d6a7d1",
+      "bytes": 4796628,
+      "sha256": "60fc6edb8ae22543bb51af8b87042cd939cdc19af0dab6a6ba50a1d3aa33b4ef"
+    },
+    {
+      "path": "ContentSource/MineBorer/SM_MineBorer_RearRight.glb",
+      "git_blob": "adedf12b09b6e9eca932ea9bc9f0dad624b9c6cd",
+      "bytes": 4796628,
+      "sha256": "420406340a5ce14d256b98dba8f27e8e6c7c4d423607a3d39312ef8b39ce6aee"
+    }
+  ],
+  "candidate": {
+    "path": "ContentSource/ReviewBorerHead/Head.glb",
+    "bytes": 9423528,
+    "sha256": "94bc7141588c3a57affcf744ecd6aac080af8c1dad7fa1e41e8a4eff35cfbc54"
+  },
+  "motion": {
+    "type": "Blender · riproduzione esterna di trasformazioni rigide",
+    "embedded_animations": 0,
+    "ground_travel_m": 7.7,
+    "pivot_cm": [
+      99.0,
+      -0.0,
+      36.0
+    ],
+    "pitch_degrees": [
+      0,
+      16
+    ],
+    "camera": "fixed",
+    "fps": 20,
+    "frames": 62
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0",
+    "blender": "4.3.2 Cycles CPU",
+    "ffmpeg": "7.1.5"
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "master": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 16
+    },
+    "candidate": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 9
+    }
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "bytes": -504148,
+    "triangles": 1040,
+    "vertices": 668,
+    "textures": 1,
+    "texels": 401408,
+    "materials": 0,
+    "primitives": 0
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "Head.glb": {
+      "bytes": 9423528,
+      "sha256": "94bc7141588c3a57affcf744ecd6aac080af8c1dad7fa1e41e8a4eff35cfbc54"
+    },
+    "README.md": {
+      "bytes": 8009,
+      "sha256": "18706a67e8c501d9210e3bc2f8fd162b8f78e1877da87bd39b94c9350ecc01f3"
+    },
+    "acceptance.md": {
+      "bytes": 3501,
+      "sha256": "4e4645de3fd17b4d2f3c870be374c484588b036329b24342c0f529f3d46b775c"
+    },
+    "build.py": {
+      "bytes": 8520,
+      "sha256": "1fb80c5b296703896f3fc33dd0d8a1364a3981c17b401232e7fe853e869ee301"
+    },
+    "checkpoint.md": {
+      "bytes": 5295,
+      "sha256": "eeb55f6413bc990a0d4f1b0c44ce9a5503ddf9c452d8bfc9019d6b46a385a4e7"
+    },
+    "proof/approach_after.png": {
+      "bytes": 2079852,
+      "sha256": "264f54c39ff2893281d797178fe3cb7081ad63314e87db4e716aecd1754453ba"
+    },
+    "proof/approach_before.png": {
+      "bytes": 2071398,
+      "sha256": "f6cb76929049dc2ea4fc4f762312c1fa24c5416da35a6a6aff909b0f3683d3e5"
+    },
+    "proof/charge.mp4": {
+      "bytes": 1757243,
+      "sha256": "cf8b884b00e59d08b16c934c93827bff3f6d70b6580f03a6bfb4002d83e8b3bd"
+    },
+    "proof/checks.json": {
+      "bytes": 11898,
+      "sha256": "d5d48d409d0751ba6e50b82dfa7de7f9660ad68ae4339dc1dd33c6eae01d1f58"
+    },
+    "proof/detail_after.png": {
+      "bytes": 2108214,
+      "sha256": "5b4667a85afd7130e7563850f1dd789867c1d601a947ca8cae1337eb88bce975"
+    },
+    "proof/detail_before.png": {
+      "bytes": 2052375,
+      "sha256": "eea41503e0b43fcef1f774021c82bd219cd4873f78cec8ade0f535ccaced343c"
+    },
+    "proof/profile_after.png": {
+      "bytes": 2151645,
+      "sha256": "63df13d1ee9058964871f21c4440949158886e4036816833364a271c47a9b319"
+    },
+    "proof/profile_before.png": {
+      "bytes": 2126001,
+      "sha256": "e9b8717086a701209005474f9214003b62c53df52dbf05997936b94c5eb22fe7"
+    },
+    "proof/windup_after.png": {
+      "bytes": 2093522,
+      "sha256": "fbd03809528eb3729df21de9847bf91cfe92cc19e6672f6437909b94b0d646df"
+    },
+    "proof/windup_before.png": {
+      "bytes": 2083261,
+      "sha256": "d853be800adb15c289af716ebf391b2ce4135b92e4d93949f21547f5fec1bf98"
+    },
+    "relief.py": {
+      "bytes": 5230,
+      "sha256": "ceef43e03526ebfc5b2d80730d0325b01e53c6d2ddbf725c9f53717e7a77a948"
+    },
+    "render.py": {
+      "bytes": 9041,
+      "sha256": "c58ac6f5a1d132aeac50065b885661109b0a00c77e771951a6a0c9c1aee13b62"
+    },
+    "verify.py": {
+      "bytes": 12886,
+      "sha256": "771135c02203b744dd71020aaaada294df2ee85b319c319a0ce55e7603329a80"
+    }
+  }
+}
