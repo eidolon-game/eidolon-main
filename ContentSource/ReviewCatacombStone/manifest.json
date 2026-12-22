@@ -1,0 +1,148 @@
+{
+  "project": "Eidolon",
+  "chapter": "Prima Discesa",
+  "location": "AbyssFloor001",
+  "asset": "abyss_001_shell",
+  "surface": "stone-0.8-0",
+  "repository": "eidolon-game/eidolon-main",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "branch": "codex/asset-quality-catacomb-stone-05",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/120",
+  "delivery_commit_record": "CONSEGNATO in #120",
+  "status": "Studio 05 · attesa revisione di Simba",
+  "rights": "COPYRIGHT.md",
+  "original_package": "Original EIDOLON studio assets. All rights reserved.",
+  "source": {
+    "path": "ContentSource/FirstDescent/SM_Descent_Catacombs.glb",
+    "git_blob": "46b2ac8aecbe468d4509d1def0dbdd8ed7a0261f",
+    "bytes": 11166556,
+    "sha256": "98d523780eac91eb0f8a7c00cafde4f4da5f81f4d092c18b8580a59fe9376b43"
+  },
+  "layout_reference": {
+    "path": "Content/Eidolon/Data/Dungeons/abyss_001_authored.json",
+    "git_blob": "86c2d58571edc1f53f31986d6748fa427511d6b2",
+    "bytes": 1887,
+    "sha256": "6ed1c19422a6e31b783b2e80725a310bb3737a2a77f71430ed56d671c4fd5eaf"
+  },
+  "context_only": [
+    {
+      "path": "ContentSource/FirstDescent/SM_Descent_Grate.glb",
+      "git_blob": "3eb32db50ab5f68e406e374f2e2dfc74903e319f",
+      "bytes": 2397884,
+      "sha256": "cd8f83982d2592721c794fac2ab4603b1603217142f86e2ce85c06e3d97c58a7"
+    },
+    {
+      "path": "ContentSource/FirstDescent/SM_Descent_Crawler.glb",
+      "git_blob": "05320be541da964e34de76cc07d0428596469fe7",
+      "bytes": 12392688,
+      "sha256": "e3d57cec6e6436883ebca351aca2460beac1e31393c950ad4571bed391eff902"
+    }
+  ],
+  "candidate": "Catacombs.glb",
+  "scripts": [
+    "build.py",
+    "stone.py",
+    "render.py",
+    "verify.py"
+  ],
+  "renderer": "Blender 4.3.2 / Cycles CPU / Linux",
+  "reproducible_glb_same_host": true,
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "master": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "candidate": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "bytes": -21776,
+    "stone_bytes": -21608,
+    "triangles": 0,
+    "vertices_gltf": 0,
+    "sections": 0,
+    "materials": 0,
+    "embedded_texels": 0
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "Catacombs.glb": {
+      "bytes": 11144780,
+      "sha256": "5047e48db1884460c6e3e1a69be1234049ddf6743e22537a26ec44cbff4a2d78"
+    },
+    "README.md": {
+      "bytes": 9789,
+      "sha256": "f5f95e4b117888943f80f0f3d509cb051f4d9d6dd7ee63372fefa672789b0fb8"
+    },
+    "acceptance.md": {
+      "bytes": 3948,
+      "sha256": "cec1e3e52e21fbdf6de58ecd487220403f030eed274559f8be9737bee12ff99a"
+    },
+    "build.py": {
+      "bytes": 5690,
+      "sha256": "36c797503a5b1902d010eb84684cf6e6e77fff3c2a77f1a9b1af006adb423f48"
+    },
+    "checkpoint.md": {
+      "bytes": 3911,
+      "sha256": "6248f99e8c1c158284894fe2686f8ccf0d1201bebeb8d800f1f657c7fd4a4f03"
+    },
+    "proof/approach.mp4": {
+      "bytes": 4496502,
+      "sha256": "cae494be28b96abd5e231135927d391a96e70c0e57403d0d2e6c3214d93dfee7"
+    },
+    "proof/checks.json": {
+      "bytes": 9716,
+      "sha256": "a18c0bcda1d7bbc5be288578f90610b433999f4be5fb05077671fa55d7e305a5"
+    },
+    "proof/detail_after.png": {
+      "bytes": 1798838,
+      "sha256": "fe48be5274000b4e3ff576f47354a3a7151466fe483653248aab17722a2551ec"
+    },
+    "proof/detail_before.png": {
+      "bytes": 1743172,
+      "sha256": "dc0534d7454d8d93f9b682730a5fb80f806853ccf03fc7d24681f17e0cc2ca1a"
+    },
+    "proof/encounter_after.png": {
+      "bytes": 2721962,
+      "sha256": "bbd4ce3a6546b7082a35241c57bfe3bf6a47193152845adc62b69ca7c2c55d8c"
+    },
+    "proof/encounter_before.png": {
+      "bytes": 2727374,
+      "sha256": "601bc8d6687c13172fcb9022888ed5d84148f8cee3881060920c4c5bd8b1defc"
+    },
+    "proof/floor_after.png": {
+      "bytes": 2234617,
+      "sha256": "394a4eb082c45fb664d44837ad3ce6e44f5738b2af4a227cef4e8c5eda931cd9"
+    },
+    "proof/floor_before.png": {
+      "bytes": 2221981,
+      "sha256": "d9eb220b266f3d1fd3719848f1e709c3eec04048821764a0fbd73636ee33dcd8"
+    },
+    "proof/wall_after.png": {
+      "bytes": 2040961,
+      "sha256": "885efabc7cbace60b93ef4c565aab848e79dded383204d1007424ce258ca07fe"
+    },
+    "proof/wall_before.png": {
+      "bytes": 2028311,
+      "sha256": "5ad1de240ac277ee07366790d4283a830d3744a1d6da06a53d9b70ab088bccb6"
+    },
+    "render.py": {
+      "bytes": 5439,
+      "sha256": "3d402e7da2236ec38f7a8f1145d57619c59ffdae6a6c142d444efb544fe3bdf1"
+    },
+    "stone.py": {
+      "bytes": 4281,
+      "sha256": "1fca9fb172d625abc0c57febfab2f20ac73684e00017929389bda4ca09f93a86"
+    },
+    "verify.py": {
+      "bytes": 15272,
+      "sha256": "4ebdbcff77a65a817d1861c1d706d2cc33e3595637b5f177eb71342c6cb8a867"
+    }
+  }
+}
