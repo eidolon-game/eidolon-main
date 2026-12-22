@@ -1,0 +1,3113 @@
+{
+  "file": "A_Kael_Jump.glb",
+  "sha256": "0b07061c3b97fed3d272fc934865d4d318bc7fab1ae236d3fa70a09b21615b27",
+  "bytes": 66248,
+  "rig": "Kael R02 (#88)",
+  "reference_sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+  "blender": "4.3.2",
+  "joints": 17,
+  "rest_and_inverse_bind_equal": true,
+  "takes": 1,
+  "tracks": 17,
+  "markers_triangles": 136,
+  "source_hz": 120,
+  "samples": 193,
+  "seconds": 1.6,
+  "frame_hz": 60,
+  "release": 15,
+  "contact": 76,
+  "root_transform_max_delta": 0.0,
+  "pose_matrix_max_delta": 4.76837158203125e-07,
+  "sole_vertices": {
+    "L": 97,
+    "R": 97
+  },
+  "validation_hz": 240,
+  "validation_samples": 385,
+  "peak_planted_height_error_mm": 0.53354,
+  "peak_toe_xy_drift_mm": 0.18917,
+  "min_airborne_clearance_mm": 0.05845,
+  "ue_tested": false,
+  "local_samples": [
+    {
+      "frame": 0.0,
+      "pelvis_mm": 915.99989,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 5.92554,
+      "L_mm": -0.00013,
+      "R_mm": -0.00014
+    },
+    {
+      "frame": 0.25,
+      "pelvis_mm": 915.7272,
+      "knee_split_mm": 0.04295,
+      "wrists_mm": 6.20091,
+      "L_mm": -0.00368,
+      "R_mm": -0.00375
+    },
+    {
+      "frame": 0.5,
+      "pelvis_mm": 915.45451,
+      "knee_split_mm": 0.08611,
+      "wrists_mm": 6.46138,
+      "L_mm": -0.00013,
+      "R_mm": -0.00018
+    },
+    {
+      "frame": 0.75,
+      "pelvis_mm": 914.68799,
+      "knee_split_mm": 0.13095,
+      "wrists_mm": 6.69229,
+      "L_mm": -0.02348,
+      "R_mm": -0.02362
+    },
+    {
+      "frame": 1.0,
+      "pelvis_mm": 913.92148,
+      "knee_split_mm": 0.17639,
+      "wrists_mm": 6.89912,
+      "L_mm": -9e-05,
+      "R_mm": -0.00014
+    },
+    {
+      "frame": 1.25,
+      "pelvis_mm": 912.73826,
+      "knee_split_mm": 0.2236,
+      "wrists_mm": 7.09593,
+      "L_mm": -0.04273,
+      "R_mm": -0.04283
+    },
+    {
+      "frame": 1.5,
+      "pelvis_mm": 911.55499,
+      "knee_split_mm": 0.2717,
+      "wrists_mm": 7.25937,
+      "L_mm": -8e-05,
+      "R_mm": -0.00012
+    },
+    {
+      "frame": 1.75,
+      "pelvis_mm": 910.03233,
+      "knee_split_mm": 0.32129,
+      "wrists_mm": 7.43127,
+      "L_mm": -0.05334,
+      "R_mm": -0.0534
+    },
+    {
+      "frame": 2.0,
+      "pelvis_mm": 908.50967,
+      "knee_split_mm": 0.37194,
+      "wrists_mm": 7.55924,
+      "L_mm": -0.00018,
+      "R_mm": -0.0002
+    },
+    {
+      "frame": 2.25,
+      "pelvis_mm": 906.72475,
+      "knee_split_mm": 0.4239,
+      "wrists_mm": 7.71123,
+      "L_mm": -0.05618,
+      "R_mm": -0.05624
+    },
+    {
+      "frame": 2.5,
+      "pelvis_mm": 904.93983,
+      "knee_split_mm": 0.47702,
+      "wrists_mm": 7.8072,
+      "L_mm": -0.00016,
+      "R_mm": -0.00013
+    },
+    {
+      "frame": 2.75,
+      "pelvis_mm": 902.9699,
+      "knee_split_mm": 0.53129,
+      "wrists_mm": 7.9388,
+      "L_mm": -0.05407,
+      "R_mm": -0.05406
+    },
+    {
+      "frame": 3.0,
+      "pelvis_mm": 900.9999,
+      "knee_split_mm": 0.58677,
+      "wrists_mm": 8.00115,
+      "L_mm": -0.00023,
+      "R_mm": -0.00019
+    },
+    {
+      "frame": 3.25,
+      "pelvis_mm": 897.12417,
+      "knee_split_mm": 0.6436,
+      "wrists_mm": 7.85398,
+      "L_mm": -0.15721,
+      "R_mm": -0.15713
+    },
+    {
+      "frame": 3.5,
+      "pelvis_mm": 893.24844,
+      "knee_split_mm": 0.70286,
+      "wrists_mm": 7.59739,
+      "L_mm": -0.00024,
+      "R_mm": -0.00021
+    },
+    {
+      "frame": 3.75,
+      "pelvis_mm": 886.24918,
+      "knee_split_mm": 0.76293,
+      "wrists_mm": 6.89065,
+      "L_mm": -0.35092,
+      "R_mm": -0.35025
+    },
+    {
+      "frame": 4.0,
+      "pelvis_mm": 879.24987,
+      "knee_split_mm": 0.82728,
+      "wrists_mm": 6.01512,
+      "L_mm": -0.00037,
+      "R_mm": -0.00031
+    },
+    {
+      "frame": 4.25,
+      "pelvis_mm": 869.95894,
+      "knee_split_mm": 0.89133,
+      "wrists_mm": 4.74685,
+      "L_mm": -0.41666,
+      "R_mm": -0.41572
+    },
+    {
+      "frame": 4.5,
+      "pelvis_mm": 860.668,
+      "knee_split_mm": 0.96092,
+      "wrists_mm": 3.26705,
+      "L_mm": -0.00026,
+      "R_mm": -0.00026
+    },
+    {
+      "frame": 4.75,
+      "pelvis_mm": 849.91705,
+      "knee_split_mm": 1.02966,
+      "wrists_mm": 1.49506,
+      "L_mm": -0.39531,
+      "R_mm": -0.39436
+    },
+    {
+      "frame": 5.0,
+      "pelvis_mm": 839.1661,
+      "knee_split_mm": 1.10459,
+      "wrists_mm": -0.50932,
+      "L_mm": -0.00043,
+      "R_mm": -0.00048
+    },
+    {
+      "frame": 5.25,
+      "pelvis_mm": 827.78716,
+      "knee_split_mm": 1.17853,
+      "wrists_mm": -2.65783,
+      "L_mm": -0.33297,
+      "R_mm": -0.33205
+    },
+    {
+      "frame": 5.5,
+      "pelvis_mm": 816.40816,
+      "knee_split_mm": 1.25898,
+      "wrists_mm": -5.03868,
+      "L_mm": -0.00056,
+      "R_mm": -0.00063
+    },
+    {
+      "frame": 5.75,
+      "pelvis_mm": 805.23282,
+      "knee_split_mm": 1.33815,
+      "wrists_mm": -7.37298,
+      "L_mm": -0.25477,
+      "R_mm": -0.25391
+    },
+    {
+      "frame": 6.0,
+      "pelvis_mm": 794.05749,
+      "knee_split_mm": 1.42351,
+      "wrists_mm": -9.92119,
+      "L_mm": -0.00056,
+      "R_mm": -0.00052
+    },
+    {
+      "frame": 6.25,
+      "pelvis_mm": 783.91755,
+      "knee_split_mm": 1.50728,
+      "wrists_mm": -12.19773,
+      "L_mm": -0.17477,
+      "R_mm": -0.17411
+    },
+    {
+      "frame": 6.5,
+      "pelvis_mm": 773.77772,
+      "knee_split_mm": 1.59651,
+      "wrists_mm": -14.65672,
+      "L_mm": -0.00052,
+      "R_mm": -0.00062
+    },
+    {
+      "frame": 6.75,
+      "pelvis_mm": 765.50508,
+      "knee_split_mm": 1.68309,
+      "wrists_mm": -16.59554,
+      "L_mm": -0.10159,
+      "R_mm": -0.10109
+    },
+    {
+      "frame": 7.0,
+      "pelvis_mm": 757.23243,
+      "knee_split_mm": 1.77422,
+      "wrists_mm": -18.67527,
+      "L_mm": -0.00066,
+      "R_mm": -0.00065
+    },
+    {
+      "frame": 7.25,
+      "pelvis_mm": 751.65886,
+      "knee_split_mm": 1.86107,
+      "wrists_mm": -19.96839,
+      "L_mm": -0.04238,
+      "R_mm": -0.04238
+    },
+    {
+      "frame": 7.5,
+      "pelvis_mm": 746.08529,
+      "knee_split_mm": 1.95071,
+      "wrists_mm": -21.35283,
+      "L_mm": -0.00085,
+      "R_mm": -0.00084
+    },
+    {
+      "frame": 7.75,
+      "pelvis_mm": 744.04263,
+      "knee_split_mm": 2.0338,
+      "wrists_mm": -21.66468,
+      "L_mm": -0.00607,
+      "R_mm": -0.00618
+    },
+    {
+      "frame": 8.0,
+      "pelvis_mm": 741.99998,
+      "knee_split_mm": 2.11772,
+      "wrists_mm": -22.0049,
+      "L_mm": -0.00074,
+      "R_mm": -0.00063
+    },
+    {
+      "frame": 8.25,
+      "pelvis_mm": 742.47169,
+      "knee_split_mm": 2.21349,
+      "wrists_mm": -21.76619,
+      "L_mm": -0.0015,
+      "R_mm": -0.00148
+    },
+    {
+      "frame": 8.5,
+      "pelvis_mm": 742.94353,
+      "knee_split_mm": 2.30888,
+      "wrists_mm": -21.48867,
+      "L_mm": -0.00075,
+      "R_mm": -0.00077
+    },
+    {
+      "frame": 8.75,
+      "pelvis_mm": 744.22979,
+      "knee_split_mm": 2.41257,
+      "wrists_mm": -21.15971,
+      "L_mm": -0.00567,
+      "R_mm": -0.00533
+    },
+    {
+      "frame": 9.0,
+      "pelvis_mm": 745.51618,
+      "knee_split_mm": 2.51512,
+      "wrists_mm": -20.68746,
+      "L_mm": -0.00076,
+      "R_mm": -0.00067
+    },
+    {
+      "frame": 9.25,
+      "pelvis_mm": 747.42341,
+      "knee_split_mm": 2.59195,
+      "wrists_mm": -19.85633,
+      "L_mm": -0.01056,
+      "R_mm": -0.00999
+    },
+    {
+      "frame": 9.5,
+      "pelvis_mm": 749.33076,
+      "knee_split_mm": 2.66729,
+      "wrists_mm": -18.74733,
+      "L_mm": -0.00062,
+      "R_mm": -0.0007
+    },
+    {
+      "frame": 9.75,
+      "pelvis_mm": 751.66535,
+      "knee_split_mm": 2.68462,
+      "wrists_mm": -16.99817,
+      "L_mm": -0.01377,
+      "R_mm": -0.01357
+    },
+    {
+      "frame": 10.0,
+      "pelvis_mm": 753.99995,
+      "knee_split_mm": 2.7013,
+      "wrists_mm": -14.8685,
+      "L_mm": -0.0006,
+      "R_mm": -0.00069
+    },
+    {
+      "frame": 10.25,
+      "pelvis_mm": 758.70407,
+      "knee_split_mm": 2.64725,
+      "wrists_mm": -11.32888,
+      "L_mm": -0.04102,
+      "R_mm": -0.04061
+    },
+    {
+      "frame": 10.5,
+      "pelvis_mm": 763.4083,
+      "knee_split_mm": 2.59446,
+      "wrists_mm": -6.50811,
+      "L_mm": -0.00072,
+      "R_mm": -0.00066
+    },
+    {
+      "frame": 10.75,
+      "pelvis_mm": 771.76797,
+      "knee_split_mm": 2.48648,
+      "wrists_mm": 3.22926,
+      "L_mm": -0.12471,
+      "R_mm": -0.12383
+    },
+    {
+      "frame": 11.0,
+      "pelvis_mm": 780.12764,
+      "knee_split_mm": 2.38375,
+      "wrists_mm": 16.49314,
+      "L_mm": -0.00054,
+      "R_mm": -0.00061
+    },
+    {
+      "frame": 11.25,
+      "pelvis_mm": 790.9649,
+      "knee_split_mm": 2.57802,
+      "wrists_mm": 37.37205,
+      "L_mm": -0.20697,
+      "R_mm": -0.22046
+    },
+    {
+      "frame": 11.5,
+      "pelvis_mm": 801.80216,
+      "knee_split_mm": 2.79766,
+      "wrists_mm": 63.10391,
+      "L_mm": -0.00039,
+      "R_mm": -0.0004
+    },
+    {
+      "frame": 11.75,
+      "pelvis_mm": 813.93927,
+      "knee_split_mm": 3.64043,
+      "wrists_mm": 95.34299,
+      "L_mm": -0.2606,
+      "R_mm": -0.30613
+    },
+    {
+      "frame": 12.0,
+      "pelvis_mm": 826.07633,
+      "knee_split_mm": 4.53831,
+      "wrists_mm": 131.89346,
+      "L_mm": -0.00027,
+      "R_mm": -0.00036
+    },
+    {
+      "frame": 12.25,
+      "pelvis_mm": 838.33528,
+      "knee_split_mm": 6.02676,
+      "wrists_mm": 169.4721,
+      "L_mm": -0.28814,
+      "R_mm": -0.3682
+    },
+    {
+      "frame": 12.5,
+      "pelvis_mm": 850.59416,
+      "knee_split_mm": 7.58523,
+      "wrists_mm": 209.45483,
+      "L_mm": -0.00025,
+      "R_mm": -0.00026
+    },
+    {
+      "frame": 12.75,
+      "pelvis_mm": 861.79703,
+      "knee_split_mm": 9.65099,
+      "wrists_mm": 242.4742,
+      "L_mm": -0.26897,
+      "R_mm": -0.37554
+    },
+    {
+      "frame": 13.0,
+      "pelvis_mm": 872.99991,
+      "knee_split_mm": 11.78445,
+      "wrists_mm": 276.01779,
+      "L_mm": -0.00021,
+      "R_mm": -0.00027
+    },
+    {
+      "frame": 13.25,
+      "pelvis_mm": 885.42432,
+      "knee_split_mm": 13.90935,
+      "wrists_mm": 302.7212,
+      "L_mm": -0.31031,
+      "R_mm": -0.42899
+    },
+    {
+      "frame": 13.5,
+      "pelvis_mm": 897.84867,
+      "knee_split_mm": 16.09747,
+      "wrists_mm": 328.43298,
+      "L_mm": -0.00012,
+      "R_mm": -0.00021
+    },
+    {
+      "frame": 13.75,
+      "pelvis_mm": 911.8154,
+      "knee_split_mm": 17.90363,
+      "wrists_mm": 350.5286,
+      "L_mm": -0.40717,
+      "R_mm": -0.5281
+    },
+    {
+      "frame": 14.0,
+      "pelvis_mm": 925.78214,
+      "knee_split_mm": 19.76326,
+      "wrists_mm": 370.40085,
+      "L_mm": -9e-05,
+      "R_mm": -0.00011
+    },
+    {
+      "frame": 14.25,
+      "pelvis_mm": 937.17831,
+      "knee_split_mm": 20.47315,
+      "wrists_mm": 385.59675,
+      "L_mm": -0.29989,
+      "R_mm": -0.35558
+    },
+    {
+      "frame": 14.5,
+      "pelvis_mm": 948.57448,
+      "knee_split_mm": 21.20542,
+      "wrists_mm": 398.83089,
+      "L_mm": 8e-05,
+      "R_mm": -3e-05
+    },
+    {
+      "frame": 14.75,
+      "pelvis_mm": 953.28718,
+      "knee_split_mm": 18.30237,
+      "wrists_mm": 409.43217,
+      "L_mm": -0.0414,
+      "R_mm": -0.06031
+    },
+    {
+      "frame": 15.0,
+      "pelvis_mm": 957.99989,
+      "knee_split_mm": 15.40022,
+      "wrists_mm": 419.31617,
+      "L_mm": 7e-05,
+      "R_mm": 9e-05
+    },
+    {
+      "frame": 15.25,
+      "pelvis_mm": 957.92782,
+      "knee_split_mm": 12.18887,
+      "wrists_mm": 428.81,
+      "L_mm": 0.35933,
+      "R_mm": 0.05845
+    },
+    {
+      "frame": 15.5,
+      "pelvis_mm": 957.85576,
+      "knee_split_mm": 8.98762,
+      "wrists_mm": 438.12883,
+      "L_mm": 0.96736,
+      "R_mm": 0.64241
+    },
+    {
+      "frame": 15.75,
+      "pelvis_mm": 957.65156,
+      "knee_split_mm": 8.1737,
+      "wrists_mm": 446.82801,
+      "L_mm": 2.15667,
+      "R_mm": 1.30104
+    },
+    {
+      "frame": 16.0,
+      "pelvis_mm": 957.44735,
+      "knee_split_mm": 7.35097,
+      "wrists_mm": 455.37114,
+      "L_mm": 3.63784,
+      "R_mm": 2.39012
+    },
+    {
+      "frame": 16.25,
+      "pelvis_mm": 957.129,
+      "knee_split_mm": 8.01747,
+      "wrists_mm": 463.23061,
+      "L_mm": 5.50451,
+      "R_mm": 3.50378
+    },
+    {
+      "frame": 16.5,
+      "pelvis_mm": 956.81065,
+      "knee_split_mm": 8.65801,
+      "wrists_mm": 470.95346,
+      "L_mm": 7.66435,
+      "R_mm": 4.97349
+    },
+    {
+      "frame": 16.75,
+      "pelvis_mm": 956.3964,
+      "knee_split_mm": 10.21717,
+      "wrists_mm": 477.92137,
+      "L_mm": 10.04834,
+      "R_mm": 6.40246
+    },
+    {
+      "frame": 17.0,
+      "pelvis_mm": 955.98215,
+      "knee_split_mm": 11.73733,
+      "wrists_mm": 484.77268,
+      "L_mm": 12.70061,
+      "R_mm": 8.12371
+    },
+    {
+      "frame": 17.25,
+      "pelvis_mm": 955.48981,
+      "knee_split_mm": 13.77639,
+      "wrists_mm": 490.79144,
+      "L_mm": 15.43602,
+      "R_mm": 9.72963
+    },
+    {
+      "frame": 17.5,
+      "pelvis_mm": 954.99754,
+      "knee_split_mm": 15.76914,
+      "wrists_mm": 496.71531,
+      "L_mm": 18.39913,
+      "R_mm": 11.57063
+    },
+    {
+      "frame": 17.75,
+      "pelvis_mm": 954.44536,
+      "knee_split_mm": 17.97296,
+      "wrists_mm": 501.72555,
+      "L_mm": 21.3166,
+      "R_mm": 13.21656
+    },
+    {
+      "frame": 18.0,
+      "pelvis_mm": 953.89318,
+      "knee_split_mm": 20.12974,
+      "wrists_mm": 506.66428,
+      "L_mm": 24.41303,
+      "R_mm": 15.04537
+    },
+    {
+      "frame": 18.25,
+      "pelvis_mm": 953.29911,
+      "knee_split_mm": 22.2403,
+      "wrists_mm": 510.60343,
+      "L_mm": 27.33989,
+      "R_mm": 16.5938
+    },
+    {
+      "frame": 18.5,
+      "pelvis_mm": 952.70509,
+      "knee_split_mm": 24.30931,
+      "wrists_mm": 514.49418,
+      "L_mm": 30.39558,
+      "R_mm": 18.27818
+    },
+    {
+      "frame": 18.75,
+      "pelvis_mm": 952.08722,
+      "knee_split_mm": 26.10098,
+      "wrists_mm": 517.29429,
+      "L_mm": 33.15668,
+      "R_mm": 19.59226
+    },
+    {
+      "frame": 19.0,
+      "pelvis_mm": 951.46936,
+      "knee_split_mm": 27.86164,
+      "wrists_mm": 520.06745,
+      "L_mm": 35.99989,
+      "R_mm": 20.9999
+    },
+    {
+      "frame": 19.25,
+      "pelvis_mm": 950.8459,
+      "knee_split_mm": 29.74245,
+      "wrists_mm": 521.65115,
+      "L_mm": 38.73368,
+      "R_mm": 22.13285
+    },
+    {
+      "frame": 19.5,
+      "pelvis_mm": 950.22243,
+      "knee_split_mm": 31.59527,
+      "wrists_mm": 523.22412,
+      "L_mm": 41.53031,
+      "R_mm": 23.33624
+    },
+    {
+      "frame": 19.75,
+      "pelvis_mm": 949.61119,
+      "knee_split_mm": 34.04242,
+      "wrists_mm": 523.49651,
+      "L_mm": 44.476,
+      "R_mm": 24.43587
+    },
+    {
+      "frame": 20.0,
+      "pelvis_mm": 948.99994,
+      "knee_split_mm": 36.45554,
+      "wrists_mm": 523.76759,
+      "L_mm": 47.48574,
+      "R_mm": 25.5981
+    },
+    {
+      "frame": 20.25,
+      "pelvis_mm": 948.34256,
+      "knee_split_mm": 39.35924,
+      "wrists_mm": 523.69964,
+      "L_mm": 50.61547,
+      "R_mm": 26.66806
+    },
+    {
+      "frame": 20.5,
+      "pelvis_mm": 947.68518,
+      "knee_split_mm": 42.22277,
+      "wrists_mm": 523.63181,
+      "L_mm": 53.81211,
+      "R_mm": 27.79603
+    },
+    {
+      "frame": 20.75,
+      "pelvis_mm": 946.9195,
+      "knee_split_mm": 45.48058,
+      "wrists_mm": 524.20592,
+      "L_mm": 57.09799,
+      "R_mm": 28.83994
+    },
+    {
+      "frame": 21.0,
+      "pelvis_mm": 946.15382,
+      "knee_split_mm": 48.69172,
+      "wrists_mm": 524.77217,
+      "L_mm": 60.45451,
+      "R_mm": 29.93919
+    },
+    {
+      "frame": 21.25,
+      "pelvis_mm": 945.29259,
+      "knee_split_mm": 52.21632,
+      "wrists_mm": 525.87545,
+      "L_mm": 63.87012,
+      "R_mm": 30.96204
+    },
+    {
+      "frame": 21.5,
+      "pelvis_mm": 944.43136,
+      "knee_split_mm": 55.68832,
+      "wrists_mm": 526.95489,
+      "L_mm": 67.35872,
+      "R_mm": 32.03802
+    },
+    {
+      "frame": 21.75,
+      "pelvis_mm": 943.48741,
+      "knee_split_mm": 59.39817,
+      "wrists_mm": 528.45681,
+      "L_mm": 70.87756,
+      "R_mm": 33.04452
+    },
+    {
+      "frame": 22.0,
+      "pelvis_mm": 942.54345,
+      "knee_split_mm": 63.05078,
+      "wrists_mm": 529.91295,
+      "L_mm": 74.47021,
+      "R_mm": 34.10183
+    },
+    {
+      "frame": 22.25,
+      "pelvis_mm": 941.52945,
+      "knee_split_mm": 66.86983,
+      "wrists_mm": 531.67176,
+      "L_mm": 78.06569,
+      "R_mm": 35.09742
+    },
+    {
+      "frame": 22.5,
+      "pelvis_mm": 940.51546,
+      "knee_split_mm": 70.62784,
+      "wrists_mm": 533.35953,
+      "L_mm": 81.73466,
+      "R_mm": 36.14104
+    },
+    {
+      "frame": 22.75,
+      "pelvis_mm": 939.44418,
+      "knee_split_mm": 74.48521,
+      "wrists_mm": 535.23111,
+      "L_mm": 85.37979,
+      "R_mm": 37.1305
+    },
+    {
+      "frame": 23.0,
+      "pelvis_mm": 938.37291,
+      "knee_split_mm": 78.27899,
+      "wrists_mm": 537.00459,
+      "L_mm": 89.09736,
+      "R_mm": 38.16527
+    },
+    {
+      "frame": 23.25,
+      "pelvis_mm": 937.25705,
+      "knee_split_mm": 82.10871,
+      "wrists_mm": 538.84852,
+      "L_mm": 92.76549,
+      "R_mm": 39.1534
+    },
+    {
+      "frame": 23.5,
+      "pelvis_mm": 936.14119,
+      "knee_split_mm": 85.8734,
+      "wrists_mm": 540.56787,
+      "L_mm": 96.5038,
+      "R_mm": 40.18416
+    },
+    {
+      "frame": 23.75,
+      "pelvis_mm": 934.99357,
+      "knee_split_mm": 89.61397,
+      "wrists_mm": 542.25421,
+      "L_mm": 100.16836,
+      "R_mm": 41.1761
+    },
+    {
+      "frame": 24.0,
+      "pelvis_mm": 933.84594,
+      "knee_split_mm": 93.2892,
+      "wrists_mm": 543.79237,
+      "L_mm": 103.89962,
+      "R_mm": 42.20785
+    },
+    {
+      "frame": 24.25,
+      "pelvis_mm": 932.67924,
+      "knee_split_mm": 96.88342,
+      "wrists_mm": 545.20786,
+      "L_mm": 107.53381,
+      "R_mm": 43.20876
+    },
+    {
+      "frame": 24.5,
+      "pelvis_mm": 931.51253,
+      "knee_split_mm": 100.41317,
+      "wrists_mm": 546.45479,
+      "L_mm": 111.23033,
+      "R_mm": 44.24602
+    },
+    {
+      "frame": 24.75,
+      "pelvis_mm": 930.33952,
+      "knee_split_mm": 103.80769,
+      "wrists_mm": 547.50609,
+      "L_mm": 114.80729,
+      "R_mm": 45.26067
+    },
+    {
+      "frame": 25.0,
+      "pelvis_mm": 929.1665,
+      "knee_split_mm": 107.14009,
+      "wrists_mm": 548.37525,
+      "L_mm": 118.44144,
+      "R_mm": 46.30874
+    },
+    {
+      "frame": 25.25,
+      "pelvis_mm": 927.99979,
+      "knee_split_mm": 110.28558,
+      "wrists_mm": 548.99573,
+      "L_mm": 121.93401,
+      "R_mm": 47.34193
+    },
+    {
+      "frame": 25.5,
+      "pelvis_mm": 926.83315,
+      "knee_split_mm": 113.37236,
+      "wrists_mm": 549.42632,
+      "L_mm": 125.47834,
+      "R_mm": 48.40529
+    },
+    {
+      "frame": 25.75,
+      "pelvis_mm": 925.6857,
+      "knee_split_mm": 116.22268,
+      "wrists_mm": 549.57485,
+      "L_mm": 128.85961,
+      "R_mm": 49.46236
+    },
+    {
+      "frame": 26.0,
+      "pelvis_mm": 924.53825,
+      "knee_split_mm": 119.01876,
+      "wrists_mm": 549.53349,
+      "L_mm": 132.28653,
+      "R_mm": 50.54638
+    },
+    {
+      "frame": 26.25,
+      "pelvis_mm": 923.42263,
+      "knee_split_mm": 121.5314,
+      "wrists_mm": 549.19875,
+      "L_mm": 135.52956,
+      "R_mm": 51.63197
+    },
+    {
+      "frame": 26.5,
+      "pelvis_mm": 922.30707,
+      "knee_split_mm": 123.99483,
+      "wrists_mm": 548.68162,
+      "L_mm": 138.81178,
+      "R_mm": 52.74123
+    },
+    {
+      "frame": 26.75,
+      "pelvis_mm": 921.2361,
+      "knee_split_mm": 126.12908,
+      "wrists_mm": 547.8797,
+      "L_mm": 141.88921,
+      "R_mm": 53.86038
+    },
+    {
+      "frame": 27.0,
+      "pelvis_mm": 920.16518,
+      "knee_split_mm": 128.22038,
+      "wrists_mm": 546.90921,
+      "L_mm": 144.99944,
+      "R_mm": 54.9999
+    },
+    {
+      "frame": 27.25,
+      "pelvis_mm": 919.15166,
+      "knee_split_mm": 130.13412,
+      "wrists_mm": 545.68243,
+      "L_mm": 148.01931,
+      "R_mm": 56.16356
+    },
+    {
+      "frame": 27.5,
+      "pelvis_mm": 918.13809,
+      "knee_split_mm": 132.00881,
+      "wrists_mm": 544.30699,
+      "L_mm": 151.0677,
+      "R_mm": 57.34578
+    },
+    {
+      "frame": 27.75,
+      "pelvis_mm": 917.19466,
+      "knee_split_mm": 133.89167,
+      "wrists_mm": 542.71889,
+      "L_mm": 154.14912,
+      "R_mm": 58.55824
+    },
+    {
+      "frame": 28.0,
+      "pelvis_mm": 916.25118,
+      "knee_split_mm": 135.73685,
+      "wrists_mm": 541.00686,
+      "L_mm": 157.25701,
+      "R_mm": 59.78873
+    },
+    {
+      "frame": 28.25,
+      "pelvis_mm": 915.39061,
+      "knee_split_mm": 137.5992,
+      "wrists_mm": 539.13796,
+      "L_mm": 160.38948,
+      "R_mm": 61.04539
+    },
+    {
+      "frame": 28.5,
+      "pelvis_mm": 914.52998,
+      "knee_split_mm": 139.42547,
+      "wrists_mm": 537.17285,
+      "L_mm": 163.54656,
+      "R_mm": 62.31949
+    },
+    {
+      "frame": 28.75,
+      "pelvis_mm": 913.76495,
+      "knee_split_mm": 141.27865,
+      "wrists_mm": 535.11405,
+      "L_mm": 166.71959,
+      "R_mm": 63.61552
+    },
+    {
+      "frame": 29.0,
+      "pelvis_mm": 912.99987,
+      "knee_split_mm": 143.09794,
+      "wrists_mm": 532.98771,
+      "L_mm": 169.91508,
+      "R_mm": 64.92816
+    },
+    {
+      "frame": 29.25,
+      "pelvis_mm": 912.28878,
+      "knee_split_mm": 144.92273,
+      "wrists_mm": 530.75135,
+      "L_mm": 173.11783,
+      "R_mm": 66.25879
+    },
+    {
+      "frame": 29.5,
+      "pelvis_mm": 911.5777,
+      "knee_split_mm": 146.71493,
+      "wrists_mm": 528.46175,
+      "L_mm": 176.34194,
+      "R_mm": 67.60551
+    },
+    {
+      "frame": 29.75,
+      "pelvis_mm": 910.87097,
+      "knee_split_mm": 148.48293,
+      "wrists_mm": 526.00551,
+      "L_mm": 179.56367,
+      "R_mm": 68.96546
+    },
+    {
+      "frame": 30.0,
+      "pelvis_mm": 910.16424,
+      "knee_split_mm": 150.21861,
+      "wrists_mm": 523.49782,
+      "L_mm": 182.8059,
+      "R_mm": 70.34157
+    },
+    {
+      "frame": 30.25,
+      "pelvis_mm": 909.46323,
+      "knee_split_mm": 151.92902,
+      "wrists_mm": 520.83695,
+      "L_mm": 186.03624,
+      "R_mm": 71.72641
+    },
+    {
+      "frame": 30.5,
+      "pelvis_mm": 908.76216,
+      "knee_split_mm": 153.60746,
+      "wrists_mm": 518.12625,
+      "L_mm": 189.28623,
+      "R_mm": 73.12693
+    },
+    {
+      "frame": 30.75,
+      "pelvis_mm": 908.06788,
+      "knee_split_mm": 155.2588,
+      "wrists_mm": 515.2756,
+      "L_mm": 192.51466,
+      "R_mm": 74.53191
+    },
+    {
+      "frame": 31.0,
+      "pelvis_mm": 907.37361,
+      "knee_split_mm": 156.87917,
+      "wrists_mm": 512.37816,
+      "L_mm": 195.76174,
+      "R_mm": 75.95205
+    },
+    {
+      "frame": 31.25,
+      "pelvis_mm": 906.68726,
+      "knee_split_mm": 158.47054,
+      "wrists_mm": 509.35447,
+      "L_mm": 198.97786,
+      "R_mm": 77.37225
+    },
+    {
+      "frame": 31.5,
+      "pelvis_mm": 906.00097,
+      "knee_split_mm": 160.03162,
+      "wrists_mm": 506.28591,
+      "L_mm": 202.21168,
+      "R_mm": 78.80718
+    },
+    {
+      "frame": 31.75,
+      "pelvis_mm": 905.3238,
+      "knee_split_mm": 161.56197,
+      "wrists_mm": 503.10653,
+      "L_mm": 205.40485,
+      "R_mm": 80.23791
+    },
+    {
+      "frame": 32.0,
+      "pelvis_mm": 904.64664,
+      "knee_split_mm": 163.0629,
+      "wrists_mm": 499.88484,
+      "L_mm": 208.6148,
+      "R_mm": 81.68288
+    },
+    {
+      "frame": 32.25,
+      "pelvis_mm": 903.97978,
+      "knee_split_mm": 164.53111,
+      "wrists_mm": 496.56671,
+      "L_mm": 211.77481,
+      "R_mm": 83.11935
+    },
+    {
+      "frame": 32.5,
+      "pelvis_mm": 903.31292,
+      "knee_split_mm": 165.97068,
+      "wrists_mm": 493.20936,
+      "L_mm": 214.95077,
+      "R_mm": 84.56925
+    },
+    {
+      "frame": 32.75,
+      "pelvis_mm": 902.65757,
+      "knee_split_mm": 167.37565,
+      "wrists_mm": 489.77047,
+      "L_mm": 218.06687,
+      "R_mm": 86.00673
+    },
+    {
+      "frame": 33.0,
+      "pelvis_mm": 902.00216,
+      "knee_split_mm": 168.75313,
+      "wrists_mm": 486.29498,
+      "L_mm": 221.19793,
+      "R_mm": 87.45715
+    },
+    {
+      "frame": 33.25,
+      "pelvis_mm": 901.35938,
+      "knee_split_mm": 170.09348,
+      "wrists_mm": 482.75435,
+      "L_mm": 224.25973,
+      "R_mm": 88.89085
+    },
+    {
+      "frame": 33.5,
+      "pelvis_mm": 900.7166,
+      "knee_split_mm": 171.40767,
+      "wrists_mm": 479.17986,
+      "L_mm": 227.33551,
+      "R_mm": 90.3367
+    },
+    {
+      "frame": 33.75,
+      "pelvis_mm": 900.08765,
+      "knee_split_mm": 172.68226,
+      "wrists_mm": 475.55512,
+      "L_mm": 230.33245,
+      "R_mm": 91.76166
+    },
+    {
+      "frame": 34.0,
+      "pelvis_mm": 899.45871,
+      "knee_split_mm": 173.93199,
+      "wrists_mm": 471.89975,
+      "L_mm": 233.3425,
+      "R_mm": 93.19818
+    },
+    {
+      "frame": 34.25,
+      "pelvis_mm": 898.84478,
+      "knee_split_mm": 175.13984,
+      "wrists_mm": 468.21034,
+      "L_mm": 236.26451,
+      "R_mm": 94.6098
+    },
+    {
+      "frame": 34.5,
+      "pelvis_mm": 898.23079,
+      "knee_split_mm": 176.32392,
+      "wrists_mm": 464.4931,
+      "L_mm": 239.19834,
+      "R_mm": 96.03213
+    },
+    {
+      "frame": 34.75,
+      "pelvis_mm": 897.63302,
+      "knee_split_mm": 177.46364,
+      "wrists_mm": 460.75755,
+      "L_mm": 242.03418,
+      "R_mm": 97.42564
+    },
+    {
+      "frame": 35.0,
+      "pelvis_mm": 897.03518,
+      "knee_split_mm": 178.58095,
+      "wrists_mm": 456.9971,
+      "L_mm": 244.88136,
+      "R_mm": 98.82903
+    },
+    {
+      "frame": 35.25,
+      "pelvis_mm": 896.45469,
+      "knee_split_mm": 179.65086,
+      "wrists_mm": 453.23431,
+      "L_mm": 247.62115,
+      "R_mm": 100.19945
+    },
+    {
+      "frame": 35.5,
+      "pelvis_mm": 895.8742,
+      "knee_split_mm": 180.70021,
+      "wrists_mm": 449.44912,
+      "L_mm": 250.37116,
+      "R_mm": 101.57908
+    },
+    {
+      "frame": 35.75,
+      "pelvis_mm": 895.31219,
+      "knee_split_mm": 181.69929,
+      "wrists_mm": 445.67728,
+      "L_mm": 253.00416,
+      "R_mm": 102.92162
+    },
+    {
+      "frame": 36.0,
+      "pelvis_mm": 894.75018,
+      "knee_split_mm": 182.67915,
+      "wrists_mm": 441.88607,
+      "L_mm": 255.64665,
+      "R_mm": 104.27275
+    },
+    {
+      "frame": 36.25,
+      "pelvis_mm": 894.20789,
+      "knee_split_mm": 183.60616,
+      "wrists_mm": 438.12382,
+      "L_mm": 258.1625,
+      "R_mm": 105.58301
+    },
+    {
+      "frame": 36.5,
+      "pelvis_mm": 893.66561,
+      "knee_split_mm": 184.51533,
+      "wrists_mm": 434.34447,
+      "L_mm": 260.68681,
+      "R_mm": 106.90084
+    },
+    {
+      "frame": 36.75,
+      "pelvis_mm": 893.14407,
+      "knee_split_mm": 185.36834,
+      "wrists_mm": 430.60946,
+      "L_mm": 263.07473,
+      "R_mm": 108.17347
+    },
+    {
+      "frame": 37.0,
+      "pelvis_mm": 892.62253,
+      "knee_split_mm": 186.20518,
+      "wrists_mm": 426.85986,
+      "L_mm": 265.4705,
+      "R_mm": 109.45302
+    },
+    {
+      "frame": 37.25,
+      "pelvis_mm": 892.1231,
+      "knee_split_mm": 186.98305,
+      "wrists_mm": 423.16967,
+      "L_mm": 267.72043,
+      "R_mm": 110.68353
+    },
+    {
+      "frame": 37.5,
+      "pelvis_mm": 891.62368,
+      "knee_split_mm": 187.7462,
+      "wrists_mm": 419.46656,
+      "L_mm": 269.97721,
+      "R_mm": 111.92021
+    },
+    {
+      "frame": 37.75,
+      "pelvis_mm": 891.14738,
+      "knee_split_mm": 188.44688,
+      "wrists_mm": 415.83741,
+      "L_mm": 272.07828,
+      "R_mm": 113.10379
+    },
+    {
+      "frame": 38.0,
+      "pelvis_mm": 890.67107,
+      "knee_split_mm": 189.13457,
+      "wrists_mm": 412.19795,
+      "L_mm": 274.18572,
+      "R_mm": 114.29273
+    },
+    {
+      "frame": 38.25,
+      "pelvis_mm": 890.21909,
+      "knee_split_mm": 189.75669,
+      "wrists_mm": 408.64682,
+      "L_mm": 276.12746,
+      "R_mm": 115.42442
+    },
+    {
+      "frame": 38.5,
+      "pelvis_mm": 889.76711,
+      "knee_split_mm": 190.36728,
+      "wrists_mm": 405.08699,
+      "L_mm": 278.07471,
+      "R_mm": 116.56076
+    },
+    {
+      "frame": 38.75,
+      "pelvis_mm": 889.3407,
+      "knee_split_mm": 190.90873,
+      "wrists_mm": 401.62873,
+      "L_mm": 279.84688,
+      "R_mm": 117.63586
+    },
+    {
+      "frame": 39.0,
+      "pelvis_mm": 888.91423,
+      "knee_split_mm": 191.44057,
+      "wrists_mm": 398.16332,
+      "L_mm": 281.62375,
+      "R_mm": 118.71485
+    },
+    {
+      "frame": 39.25,
+      "pelvis_mm": 888.51452,
+      "knee_split_mm": 191.89958,
+      "wrists_mm": 394.81336,
+      "L_mm": 283.21546,
+      "R_mm": 119.72858
+    },
+    {
+      "frame": 39.5,
+      "pelvis_mm": 888.11475,
+      "knee_split_mm": 192.35045,
+      "wrists_mm": 391.45738,
+      "L_mm": 284.81176,
+      "R_mm": 120.74555
+    },
+    {
+      "frame": 39.75,
+      "pelvis_mm": 887.74288,
+      "knee_split_mm": 192.72514,
+      "wrists_mm": 388.22967,
+      "L_mm": 286.21277,
+      "R_mm": 121.69287
+    },
+    {
+      "frame": 40.0,
+      "pelvis_mm": 887.371,
+      "knee_split_mm": 193.093,
+      "wrists_mm": 384.99725,
+      "L_mm": 287.61762,
+      "R_mm": 122.6429
+    },
+    {
+      "frame": 40.25,
+      "pelvis_mm": 887.0281,
+      "knee_split_mm": 193.38135,
+      "wrists_mm": 381.9052,
+      "L_mm": 288.81735,
+      "R_mm": 123.51929
+    },
+    {
+      "frame": 40.5,
+      "pelvis_mm": 886.68519,
+      "knee_split_mm": 193.66418,
+      "wrists_mm": 378.80892,
+      "L_mm": 290.02035,
+      "R_mm": 124.39753
+    },
+    {
+      "frame": 40.75,
+      "pelvis_mm": 886.37257,
+      "knee_split_mm": 193.86378,
+      "wrists_mm": 375.86534,
+      "L_mm": 291.00823,
+      "R_mm": 125.19796
+    },
+    {
+      "frame": 41.0,
+      "pelvis_mm": 886.05994,
+      "knee_split_mm": 194.05918,
+      "wrists_mm": 372.91801,
+      "L_mm": 291.99916,
+      "R_mm": 125.99987
+    },
+    {
+      "frame": 41.25,
+      "pelvis_mm": 885.77873,
+      "knee_split_mm": 194.22883,
+      "wrists_mm": 370.13477,
+      "L_mm": 292.87505,
+      "R_mm": 126.77693
+    },
+    {
+      "frame": 41.5,
+      "pelvis_mm": 885.49745,
+      "knee_split_mm": 194.39493,
+      "wrists_mm": 367.34837,
+      "L_mm": 293.75345,
+      "R_mm": 127.55527
+    },
+    {
+      "frame": 41.75,
+      "pelvis_mm": 885.24866,
+      "knee_split_mm": 194.58765,
+      "wrists_mm": 364.73697,
+      "L_mm": 294.61557,
+      "R_mm": 128.35309
+    },
+    {
+      "frame": 42.0,
+      "pelvis_mm": 884.99987,
+      "knee_split_mm": 194.77697,
+      "wrists_mm": 362.12254,
+      "L_mm": 295.48034,
+      "R_mm": 129.15219
+    },
+    {
+      "frame": 42.25,
+      "pelvis_mm": 884.76789,
+      "knee_split_mm": 194.98207,
+      "wrists_mm": 359.68256,
+      "L_mm": 296.31701,
+      "R_mm": 129.95431
+    },
+    {
+      "frame": 42.5,
+      "pelvis_mm": 884.53585,
+      "knee_split_mm": 195.18389,
+      "wrists_mm": 357.23853,
+      "L_mm": 297.1563,
+      "R_mm": 130.75756
+    },
+    {
+      "frame": 42.75,
+      "pelvis_mm": 884.30512,
+      "knee_split_mm": 195.39116,
+      "wrists_mm": 354.94304,
+      "L_mm": 297.95554,
+      "R_mm": 131.54668
+    },
+    {
+      "frame": 43.0,
+      "pelvis_mm": 884.07433,
+      "knee_split_mm": 195.59531,
+      "wrists_mm": 352.64093,
+      "L_mm": 298.7572,
+      "R_mm": 132.33712
+    },
+    {
+      "frame": 43.25,
+      "pelvis_mm": 883.84682,
+      "knee_split_mm": 195.79557,
+      "wrists_mm": 350.46124,
+      "L_mm": 299.50708,
+      "R_mm": 133.09675
+    },
+    {
+      "frame": 43.5,
+      "pelvis_mm": 883.61925,
+      "knee_split_mm": 195.9931,
+      "wrists_mm": 348.27352,
+      "L_mm": 300.25923,
+      "R_mm": 133.85749
+    },
+    {
+      "frame": 43.75,
+      "pelvis_mm": 883.39674,
+      "knee_split_mm": 196.17735,
+      "wrists_mm": 346.18258,
+      "L_mm": 300.94802,
+      "R_mm": 134.57051
+    },
+    {
+      "frame": 44.0,
+      "pelvis_mm": 883.17424,
+      "knee_split_mm": 196.35931,
+      "wrists_mm": 344.08224,
+      "L_mm": 301.63875,
+      "R_mm": 135.28445
+    },
+    {
+      "frame": 44.25,
+      "pelvis_mm": 882.95877,
+      "knee_split_mm": 196.51859,
+      "wrists_mm": 342.05478,
+      "L_mm": 302.25411,
+      "R_mm": 135.9341
+    },
+    {
+      "frame": 44.5,
+      "pelvis_mm": 882.7433,
+      "knee_split_mm": 196.67594,
+      "wrists_mm": 340.01762,
+      "L_mm": 302.87153,
+      "R_mm": 136.58465
+    },
+    {
+      "frame": 44.75,
+      "pelvis_mm": 882.53671,
+      "knee_split_mm": 196.80142,
+      "wrists_mm": 338.02962,
+      "L_mm": 303.40192,
+      "R_mm": 137.15401
+    },
+    {
+      "frame": 45.0,
+      "pelvis_mm": 882.33006,
+      "knee_split_mm": 196.92555,
+      "wrists_mm": 336.03126,
+      "L_mm": 303.93386,
+      "R_mm": 137.72424
+    },
+    {
+      "frame": 45.25,
+      "pelvis_mm": 882.13414,
+      "knee_split_mm": 197.00868,
+      "wrists_mm": 334.06049,
+      "L_mm": 304.36701,
+      "R_mm": 138.19638
+    },
+    {
+      "frame": 45.5,
+      "pelvis_mm": 881.93816,
+      "knee_split_mm": 197.09066,
+      "wrists_mm": 332.07899,
+      "L_mm": 304.8014,
+      "R_mm": 138.66922
+    },
+    {
+      "frame": 45.75,
+      "pelvis_mm": 881.75488,
+      "knee_split_mm": 197.12263,
+      "wrists_mm": 330.10459,
+      "L_mm": 305.12568,
+      "R_mm": 139.02728
+    },
+    {
+      "frame": 46.0,
+      "pelvis_mm": 881.57159,
+      "knee_split_mm": 197.1541,
+      "wrists_mm": 328.11958,
+      "L_mm": 305.45086,
+      "R_mm": 139.38604
+    },
+    {
+      "frame": 46.25,
+      "pelvis_mm": 881.40285,
+      "knee_split_mm": 197.12672,
+      "wrists_mm": 326.12157,
+      "L_mm": 305.65411,
+      "R_mm": 139.61323
+    },
+    {
+      "frame": 46.5,
+      "pelvis_mm": 881.23405,
+      "knee_split_mm": 197.09907,
+      "wrists_mm": 324.11355,
+      "L_mm": 305.8579,
+      "R_mm": 139.84092
+    },
+    {
+      "frame": 46.75,
+      "pelvis_mm": 881.08164,
+      "knee_split_mm": 197.00392,
+      "wrists_mm": 322.0734,
+      "L_mm": 305.92832,
+      "R_mm": 139.92025
+    },
+    {
+      "frame": 47.0,
+      "pelvis_mm": 880.92917,
+      "knee_split_mm": 196.90895,
+      "wrists_mm": 320.02413,
+      "L_mm": 305.99919,
+      "R_mm": 139.99997
+    },
+    {
+      "frame": 47.25,
+      "pelvis_mm": 880.79512,
+      "knee_split_mm": 196.74093,
+      "wrists_mm": 317.92521,
+      "L_mm": 305.94748,
+      "R_mm": 139.96066
+    },
+    {
+      "frame": 47.5,
+      "pelvis_mm": 880.66101,
+      "knee_split_mm": 196.57291,
+      "wrists_mm": 315.8173,
+      "L_mm": 305.89592,
+      "R_mm": 139.92199
+    },
+    {
+      "frame": 47.75,
+      "pelvis_mm": 880.54705,
+      "knee_split_mm": 196.33719,
+      "wrists_mm": 313.64322,
+      "L_mm": 305.74453,
+      "R_mm": 139.80804
+    },
+    {
+      "frame": 48.0,
+      "pelvis_mm": 880.43308,
+      "knee_split_mm": 196.10196,
+      "wrists_mm": 311.46151,
+      "L_mm": 305.59298,
+      "R_mm": 139.69518
+    },
+    {
+      "frame": 48.25,
+      "pelvis_mm": 880.34117,
+      "knee_split_mm": 195.80783,
+      "wrists_mm": 309.19725,
+      "L_mm": 305.34661,
+      "R_mm": 139.51203
+    },
+    {
+      "frame": 48.5,
+      "pelvis_mm": 880.2492,
+      "knee_split_mm": 195.51378,
+      "wrists_mm": 306.92655,
+      "L_mm": 305.10041,
+      "R_mm": 139.33046
+    },
+    {
+      "frame": 48.75,
+      "pelvis_mm": 880.18119,
+      "knee_split_mm": 195.16943,
+      "wrists_mm": 304.55792,
+      "L_mm": 304.76415,
+      "R_mm": 139.08362
+    },
+    {
+      "frame": 49.0,
+      "pelvis_mm": 880.11318,
+      "knee_split_mm": 194.82513,
+      "wrists_mm": 302.18434,
+      "L_mm": 304.42807,
+      "R_mm": 138.83862
+    },
+    {
+      "frame": 49.25,
+      "pelvis_mm": 880.07104,
+      "knee_split_mm": 194.43896,
+      "wrists_mm": 299.698,
+      "L_mm": 304.00705,
+      "R_mm": 138.53371
+    },
+    {
+      "frame": 49.5,
+      "pelvis_mm": 880.0289,
+      "knee_split_mm": 194.05246,
+      "wrists_mm": 297.20843,
+      "L_mm": 303.58627,
+      "R_mm": 138.23086
+    },
+    {
+      "frame": 49.75,
+      "pelvis_mm": 880.01442,
+      "knee_split_mm": 193.63245,
+      "wrists_mm": 294.59196,
+      "L_mm": 303.08521,
+      "R_mm": 137.87299
+    },
+    {
+      "frame": 50.0,
+      "pelvis_mm": 879.99994,
+      "knee_split_mm": 193.21173,
+      "wrists_mm": 291.97377,
+      "L_mm": 302.58456,
+      "R_mm": 137.51788
+    },
+    {
+      "frame": 50.25,
+      "pelvis_mm": 880.01597,
+      "knee_split_mm": 192.75728,
+      "wrists_mm": 289.17664,
+      "L_mm": 302.00905,
+      "R_mm": 137.11256
+    },
+    {
+      "frame": 50.5,
+      "pelvis_mm": 880.03194,
+      "knee_split_mm": 192.30153,
+      "wrists_mm": 286.37934,
+      "L_mm": 301.43365,
+      "R_mm": 136.71052
+    },
+    {
+      "frame": 50.75,
+      "pelvis_mm": 880.07927,
+      "knee_split_mm": 191.8111,
+      "wrists_mm": 283.3699,
+      "L_mm": 300.78804,
+      "R_mm": 136.26328
+    },
+    {
+      "frame": 51.0,
+      "pelvis_mm": 880.1266,
+      "knee_split_mm": 191.3188,
+      "wrists_mm": 280.36177,
+      "L_mm": 300.14315,
+      "R_mm": 135.81973
+    },
+    {
+      "frame": 51.25,
+      "pelvis_mm": 880.2039,
+      "knee_split_mm": 190.79901,
+      "wrists_mm": 277.15576,
+      "L_mm": 299.43269,
+      "R_mm": 135.33622
+    },
+    {
+      "frame": 51.5,
+      "pelvis_mm": 880.28121,
+      "knee_split_mm": 190.27701,
+      "wrists_mm": 273.95284,
+      "L_mm": 298.72301,
+      "R_mm": 134.85663
+    },
+    {
+      "frame": 51.75,
+      "pelvis_mm": 880.38731,
+      "knee_split_mm": 189.73453,
+      "wrists_mm": 270.56623,
+      "L_mm": 297.95265,
+      "R_mm": 134.34191
+    },
+    {
+      "frame": 52.0,
+      "pelvis_mm": 880.49334,
+      "knee_split_mm": 189.18942,
+      "wrists_mm": 267.18456,
+      "L_mm": 297.18342,
+      "R_mm": 133.83178
+    },
+    {
+      "frame": 52.25,
+      "pelvis_mm": 880.62698,
+      "knee_split_mm": 188.63112,
+      "wrists_mm": 263.63415,
+      "L_mm": 296.35826,
+      "R_mm": 133.2916
+    },
+    {
+      "frame": 52.5,
+      "pelvis_mm": 880.76061,
+      "knee_split_mm": 188.06949,
+      "wrists_mm": 260.09029,
+      "L_mm": 295.53452,
+      "R_mm": 132.75634
+    },
+    {
+      "frame": 52.75,
+      "pelvis_mm": 880.92053,
+      "knee_split_mm": 187.50155,
+      "wrists_mm": 256.39224,
+      "L_mm": 294.65967,
+      "R_mm": 132.19607
+    },
+    {
+      "frame": 53.0,
+      "pelvis_mm": 881.08039,
+      "knee_split_mm": 186.93013,
+      "wrists_mm": 252.70295,
+      "L_mm": 293.78608,
+      "R_mm": 131.64103
+    },
+    {
+      "frame": 53.25,
+      "pelvis_mm": 881.2654,
+      "knee_split_mm": 186.35914,
+      "wrists_mm": 248.87407,
+      "L_mm": 292.86641,
+      "R_mm": 131.06617
+    },
+    {
+      "frame": 53.5,
+      "pelvis_mm": 881.45036,
+      "knee_split_mm": 185.78433,
+      "wrists_mm": 245.05615,
+      "L_mm": 291.94826,
+      "R_mm": 130.49693
+    },
+    {
+      "frame": 53.75,
+      "pelvis_mm": 881.65909,
+      "knee_split_mm": 185.21667,
+      "wrists_mm": 241.1136,
+      "L_mm": 290.98904,
+      "R_mm": 129.91296
+    },
+    {
+      "frame": 54.0,
+      "pelvis_mm": 881.86783,
+      "knee_split_mm": 184.64465,
+      "wrists_mm": 237.18399,
+      "L_mm": 290.03122,
+      "R_mm": 129.33461
+    },
+    {
+      "frame": 54.25,
+      "pelvis_mm": 882.09921,
+      "knee_split_mm": 184.08638,
+      "wrists_mm": 233.14446,
+      "L_mm": 289.03723,
+      "R_mm": 128.74712
+    },
+    {
+      "frame": 54.5,
+      "pelvis_mm": 882.3306,
+      "knee_split_mm": 183.52371,
+      "wrists_mm": 229.12079,
+      "L_mm": 288.04478,
+      "R_mm": 128.16544
+    },
+    {
+      "frame": 54.75,
+      "pelvis_mm": 882.5832,
+      "knee_split_mm": 182.98134,
+      "wrists_mm": 225.00151,
+      "L_mm": 287.02119,
+      "R_mm": 127.57979
+    },
+    {
+      "frame": 55.0,
+      "pelvis_mm": 882.83581,
+      "knee_split_mm": 182.43405,
+      "wrists_mm": 220.9003,
+      "L_mm": 285.99903,
+      "R_mm": 126.99987
+    },
+    {
+      "frame": 55.25,
+      "pelvis_mm": 883.10856,
+      "knee_split_mm": 181.82932,
+      "wrists_mm": 216.71832,
+      "L_mm": 284.73368,
+      "R_mm": 126.38547
+    },
+    {
+      "frame": 55.5,
+      "pelvis_mm": 883.38131,
+      "knee_split_mm": 181.21773,
+      "wrists_mm": 212.55708,
+      "L_mm": 283.47048,
+      "R_mm": 125.77732
+    },
+    {
+      "frame": 55.75,
+      "pelvis_mm": 883.67295,
+      "knee_split_mm": 180.46917,
+      "wrists_mm": 208.32926,
+      "L_mm": 281.76981,
+      "R_mm": 125.10139
+    },
+    {
+      "frame": 56.0,
+      "pelvis_mm": 883.9646,
+      "knee_split_mm": 179.70939,
+      "wrists_mm": 204.12552,
+      "L_mm": 280.0723,
+      "R_mm": 124.43285
+    },
+    {
+      "frame": 56.25,
+      "pelvis_mm": 884.27377,
+      "knee_split_mm": 178.81614,
+      "wrists_mm": 199.86844,
+      "L_mm": 277.96808,
+      "R_mm": 123.69704
+    },
+    {
+      "frame": 56.5,
+      "pelvis_mm": 884.58294,
+      "knee_split_mm": 177.90678,
+      "wrists_mm": 195.63842,
+      "L_mm": 275.86871,
+      "R_mm": 122.96979
+    },
+    {
+      "frame": 56.75,
+      "pelvis_mm": 884.90856,
+      "knee_split_mm": 176.86686,
+      "wrists_mm": 191.36924,
+      "L_mm": 273.39384,
+      "R_mm": 122.17648
+    },
+    {
+      "frame": 57.0,
+      "pelvis_mm": 885.23412,
+      "knee_split_mm": 175.80578,
+      "wrists_mm": 187.12926,
+      "L_mm": 270.92502,
+      "R_mm": 121.39277
+    },
+    {
+      "frame": 57.25,
+      "pelvis_mm": 885.57482,
+      "knee_split_mm": 174.61689,
+      "wrists_mm": 182.86383,
+      "L_mm": 268.11132,
+      "R_mm": 120.54384
+    },
+    {
+      "frame": 57.5,
+      "pelvis_mm": 885.91546,
+      "knee_split_mm": 173.40133,
+      "wrists_mm": 178.63119,
+      "L_mm": 265.30579,
+      "R_mm": 119.70571
+    },
+    {
+      "frame": 57.75,
+      "pelvis_mm": 886.27005,
+      "knee_split_mm": 172.06119,
+      "wrists_mm": 174.38531,
+      "L_mm": 262.18572,
+      "R_mm": 118.80325
+    },
+    {
+      "frame": 58.0,
+      "pelvis_mm": 886.62463,
+      "knee_split_mm": 170.68879,
+      "wrists_mm": 170.17466,
+      "L_mm": 259.07576,
+      "R_mm": 117.91292
+    },
+    {
+      "frame": 58.25,
+      "pelvis_mm": 886.99186,
+      "knee_split_mm": 169.19531,
+      "wrists_mm": 165.96377,
+      "L_mm": 255.68148,
+      "R_mm": 116.95896
+    },
+    {
+      "frame": 58.5,
+      "pelvis_mm": 887.35908,
+      "knee_split_mm": 167.66454,
+      "wrists_mm": 161.79085,
+      "L_mm": 252.29973,
+      "R_mm": 116.0183
+    },
+    {
+      "frame": 58.75,
+      "pelvis_mm": 887.73775,
+      "knee_split_mm": 166.01713,
+      "wrists_mm": 157.62907,
+      "L_mm": 248.66368,
+      "R_mm": 115.01502
+    },
+    {
+      "frame": 59.0,
+      "pelvis_mm": 888.11642,
+      "knee_split_mm": 164.32732,
+      "wrists_mm": 153.50819,
+      "L_mm": 245.04258,
+      "R_mm": 114.02626
+    },
+    {
+      "frame": 59.25,
+      "pelvis_mm": 888.50522,
+      "knee_split_mm": 162.52638,
+      "wrists_mm": 149.41013,
+      "L_mm": 241.19706,
+      "R_mm": 112.97534
+    },
+    {
+      "frame": 59.5,
+      "pelvis_mm": 888.89402,
+      "knee_split_mm": 160.67839,
+      "wrists_mm": 145.35499,
+      "L_mm": 237.36909,
+      "R_mm": 111.94041
+    },
+    {
+      "frame": 59.75,
+      "pelvis_mm": 889.2917,
+      "knee_split_mm": 158.7263,
+      "wrists_mm": 141.33328,
+      "L_mm": 233.3464,
+      "R_mm": 110.8443
+    },
+    {
+      "frame": 60.0,
+      "pelvis_mm": 889.68939,
+      "knee_split_mm": 156.72292,
+      "wrists_mm": 137.35688,
+      "L_mm": 229.34362,
+      "R_mm": 109.76522
+    },
+    {
+      "frame": 60.25,
+      "pelvis_mm": 890.09482,
+      "knee_split_mm": 154.62384,
+      "wrists_mm": 133.42392,
+      "L_mm": 225.17642,
+      "R_mm": 108.6258
+    },
+    {
+      "frame": 60.5,
+      "pelvis_mm": 890.50025,
+      "knee_split_mm": 152.46996,
+      "wrists_mm": 129.53866,
+      "L_mm": 221.03141,
+      "R_mm": 107.50481
+    },
+    {
+      "frame": 60.75,
+      "pelvis_mm": 890.91206,
+      "knee_split_mm": 150.23008,
+      "wrists_mm": 125.70566,
+      "L_mm": 216.75169,
+      "R_mm": 106.32414
+    },
+    {
+      "frame": 61.0,
+      "pelvis_mm": 891.32386,
+      "knee_split_mm": 147.93254,
+      "wrists_mm": 121.9219,
+      "L_mm": 212.49713,
+      "R_mm": 105.16308
+    },
+    {
+      "frame": 61.25,
+      "pelvis_mm": 891.74092,
+      "knee_split_mm": 145.56044,
+      "wrists_mm": 118.19971,
+      "L_mm": 208.13763,
+      "R_mm": 103.94323
+    },
+    {
+      "frame": 61.5,
+      "pelvis_mm": 892.15791,
+      "knee_split_mm": 143.1289,
+      "wrists_mm": 114.52734,
+      "L_mm": 203.80539,
+      "R_mm": 102.7443
+    },
+    {
+      "frame": 61.75,
+      "pelvis_mm": 892.57896,
+      "knee_split_mm": 140.63606,
+      "wrists_mm": 110.92484,
+      "L_mm": 199.39849,
+      "R_mm": 101.48732
+    },
+    {
+      "frame": 62.0,
+      "pelvis_mm": 892.99995,
+      "knee_split_mm": 138.08204,
+      "wrists_mm": 107.37324,
+      "L_mm": 195.02136,
+      "R_mm": 100.25261
+    },
+    {
+      "frame": 62.25,
+      "pelvis_mm": 893.46379,
+      "knee_split_mm": 135.48124,
+      "wrists_mm": 103.74987,
+      "L_mm": 190.5992,
+      "R_mm": 98.96034
+    },
+    {
+      "frame": 62.5,
+      "pelvis_mm": 893.92757,
+      "knee_split_mm": 132.81791,
+      "wrists_mm": 100.18182,
+      "L_mm": 186.20929,
+      "R_mm": 97.69209
+    },
+    {
+      "frame": 62.75,
+      "pelvis_mm": 894.47004,
+      "knee_split_mm": 130.12309,
+      "wrists_mm": 96.42887,
+      "L_mm": 181.80417,
+      "R_mm": 96.36647
+    },
+    {
+      "frame": 63.0,
+      "pelvis_mm": 895.01244,
+      "knee_split_mm": 127.36455,
+      "wrists_mm": 92.73958,
+      "L_mm": 177.4343,
+      "R_mm": 95.06661
+    },
+    {
+      "frame": 63.25,
+      "pelvis_mm": 895.62738,
+      "knee_split_mm": 124.59284,
+      "wrists_mm": 88.91082,
+      "L_mm": 173.07866,
+      "R_mm": 93.70966
+    },
+    {
+      "frame": 63.5,
+      "pelvis_mm": 896.24232,
+      "knee_split_mm": 121.75681,
+      "wrists_mm": 85.15394,
+      "L_mm": 168.76081,
+      "R_mm": 92.38052
+    },
+    {
+      "frame": 63.75,
+      "pelvis_mm": 896.92402,
+      "knee_split_mm": 118.92815,
+      "wrists_mm": 81.30205,
+      "L_mm": 164.48762,
+      "R_mm": 90.99431
+    },
+    {
+      "frame": 64.0,
+      "pelvis_mm": 897.60566,
+      "knee_split_mm": 116.03566,
+      "wrists_mm": 77.52943,
+      "L_mm": 160.25418,
+      "R_mm": 89.63814
+    },
+    {
+      "frame": 64.25,
+      "pelvis_mm": 898.34803,
+      "knee_split_mm": 113.17369,
+      "wrists_mm": 73.70424,
+      "L_mm": 156.09591,
+      "R_mm": 88.22463
+    },
+    {
+      "frame": 64.5,
+      "pelvis_mm": 899.09035,
+      "knee_split_mm": 110.24885,
+      "wrists_mm": 69.96512,
+      "L_mm": 151.97881,
+      "R_mm": 86.84321
+    },
+    {
+      "frame": 64.75,
+      "pelvis_mm": 899.88732,
+      "knee_split_mm": 107.38036,
+      "wrists_mm": 66.21373,
+      "L_mm": 147.96783,
+      "R_mm": 85.40434
+    },
+    {
+      "frame": 65.0,
+      "pelvis_mm": 900.6843,
+      "knee_split_mm": 104.45105,
+      "wrists_mm": 62.5546,
+      "L_mm": 143.99935,
+      "R_mm": 83.99969
+    },
+    {
+      "frame": 65.25,
+      "pelvis_mm": 901.53003,
+      "knee_split_mm": 101.30905,
+      "wrists_mm": 58.91967,
+      "L_mm": 139.87449,
+      "R_mm": 82.44985
+    },
+    {
+      "frame": 65.5,
+      "pelvis_mm": 902.37576,
+      "knee_split_mm": 98.10141,
+      "wrists_mm": 55.38225,
+      "L_mm": 135.79845,
+      "R_mm": 80.94032
+    },
+    {
+      "frame": 65.75,
+      "pelvis_mm": 903.26428,
+      "knee_split_mm": 94.45074,
+      "wrists_mm": 51.90361,
+      "L_mm": 131.32855,
+      "R_mm": 79.20803
+    },
+    {
+      "frame": 66.0,
+      "pelvis_mm": 904.15275,
+      "knee_split_mm": 90.72264,
+      "wrists_mm": 48.52605,
+      "L_mm": 126.91937,
+      "R_mm": 77.52709
+    },
+    {
+      "frame": 66.25,
+      "pelvis_mm": 905.07811,
+      "knee_split_mm": 86.64246,
+      "wrists_mm": 45.23802,
+      "L_mm": 122.18148,
+      "R_mm": 75.63728
+    },
+    {
+      "frame": 66.5,
+      "pelvis_mm": 906.00342,
+      "knee_split_mm": 82.47495,
+      "wrists_mm": 42.05322,
+      "L_mm": 117.51712,
+      "R_mm": 73.80993
+    },
+    {
+      "frame": 66.75,
+      "pelvis_mm": 906.95947,
+      "knee_split_mm": 78.04748,
+      "wrists_mm": 38.98501,
+      "L_mm": 112.58895,
+      "R_mm": 71.78718
+    },
+    {
+      "frame": 67.0,
+      "pelvis_mm": 907.91553,
+      "knee_split_mm": 73.52513,
+      "wrists_mm": 36.02111,
+      "L_mm": 107.74704,
+      "R_mm": 69.83761
+    },
+    {
+      "frame": 67.25,
+      "pelvis_mm": 908.89651,
+      "knee_split_mm": 68.83603,
+      "wrists_mm": 33.19681,
+      "L_mm": 102.70679,
+      "R_mm": 67.7075
+    },
+    {
+      "frame": 67.5,
+      "pelvis_mm": 909.87748,
+      "knee_split_mm": 64.04743,
+      "wrists_mm": 30.47526,
+      "L_mm": 97.76472,
+      "R_mm": 65.66051
+    },
+    {
+      "frame": 67.75,
+      "pelvis_mm": 910.87735,
+      "knee_split_mm": 59.1874,
+      "wrists_mm": 27.91333,
+      "L_mm": 92.69042,
+      "R_mm": 63.44784
+    },
+    {
+      "frame": 68.0,
+      "pelvis_mm": 911.87721,
+      "knee_split_mm": 54.2254,
+      "wrists_mm": 25.45047,
+      "L_mm": 87.7253,
+      "R_mm": 61.32754
+    },
+    {
+      "frame": 68.25,
+      "pelvis_mm": 912.88996,
+      "knee_split_mm": 49.28979,
+      "wrists_mm": 23.16356,
+      "L_mm": 82.69536,
+      "R_mm": 59.05771
+    },
+    {
+      "frame": 68.5,
+      "pelvis_mm": 913.9027,
+      "knee_split_mm": 44.25307,
+      "wrists_mm": 20.96999,
+      "L_mm": 77.78419,
+      "R_mm": 56.88825
+    },
+    {
+      "frame": 68.75,
+      "pelvis_mm": 914.92242,
+      "knee_split_mm": 39.34437,
+      "wrists_mm": 18.96477,
+      "L_mm": 72.87747,
+      "R_mm": 54.58711
+    },
+    {
+      "frame": 69.0,
+      "pelvis_mm": 915.94207,
+      "knee_split_mm": 34.33821,
+      "wrists_mm": 17.04633,
+      "L_mm": 68.09674,
+      "R_mm": 52.39248
+    },
+    {
+      "frame": 69.25,
+      "pelvis_mm": 916.9628,
+      "knee_split_mm": 29.56697,
+      "wrists_mm": 15.32519,
+      "L_mm": 63.39237,
+      "R_mm": 50.08531
+    },
+    {
+      "frame": 69.5,
+      "pelvis_mm": 917.98347,
+      "knee_split_mm": 24.70504,
+      "wrists_mm": 13.68201,
+      "L_mm": 58.81839,
+      "R_mm": 47.88947
+    },
+    {
+      "frame": 69.75,
+      "pelvis_mm": 918.99914,
+      "knee_split_mm": 20.193,
+      "wrists_mm": 12.2422,
+      "L_mm": 54.39579,
+      "R_mm": 45.60201
+    },
+    {
+      "frame": 70.0,
+      "pelvis_mm": 920.0148,
+      "knee_split_mm": 15.59968,
+      "wrists_mm": 10.87046,
+      "L_mm": 50.10442,
+      "R_mm": 43.42881
+    },
+    {
+      "frame": 70.25,
+      "pelvis_mm": 921.01955,
+      "knee_split_mm": 11.48248,
+      "wrists_mm": 9.70602,
+      "L_mm": 46.04361,
+      "R_mm": 41.18673
+    },
+    {
+      "frame": 70.5,
+      "pelvis_mm": 922.02437,
+      "knee_split_mm": 7.29594,
+      "wrists_mm": 8.59857,
+      "L_mm": 42.11031,
+      "R_mm": 39.06008
+    },
+    {
+      "frame": 70.75,
+      "pelvis_mm": 923.01214,
+      "knee_split_mm": 3.72685,
+      "wrists_mm": 7.70009,
+      "L_mm": 38.49168,
+      "R_mm": 36.88935
+    },
+    {
+      "frame": 71.0,
+      "pelvis_mm": 923.99997,
+      "knee_split_mm": 0.10228,
+      "wrists_mm": 6.8469,
+      "L_mm": 34.99125,
+      "R_mm": 34.83265
+    },
+    {
+      "frame": 71.25,
+      "pelvis_mm": 925.09961,
+      "knee_split_mm": -2.76758,
+      "wrists_mm": 6.13058,
+      "L_mm": 31.89196,
+      "R_mm": 32.75668
+    },
+    {
+      "frame": 71.5,
+      "pelvis_mm": 926.19926,
+      "knee_split_mm": -5.67962,
+      "wrists_mm": 5.45728,
+      "L_mm": 28.90265,
+      "R_mm": 30.79616
+    },
+    {
+      "frame": 71.75,
+      "pelvis_mm": 927.49453,
+      "knee_split_mm": -7.68411,
+      "wrists_mm": 4.86517,
+      "L_mm": 26.40066,
+      "R_mm": 28.83795
+    },
+    {
+      "frame": 72.0,
+      "pelvis_mm": 928.78985,
+      "knee_split_mm": -9.71703,
+      "wrists_mm": 4.32038,
+      "L_mm": 23.99984,
+      "R_mm": 26.99979
+    },
+    {
+      "frame": 72.25,
+      "pelvis_mm": 930.20755,
+      "knee_split_mm": -11.25425,
+      "wrists_mm": 3.86953,
+      "L_mm": 21.80268,
+      "R_mm": 24.95175
+    },
+    {
+      "frame": 72.5,
+      "pelvis_mm": 931.62525,
+      "knee_split_mm": -12.81244,
+      "wrists_mm": 3.46684,
+      "L_mm": 19.7086,
+      "R_mm": 23.03793
+    },
+    {
+      "frame": 72.75,
+      "pelvis_mm": 933.09194,
+      "knee_split_mm": -14.31146,
+      "wrists_mm": 3.16203,
+      "L_mm": 17.52467,
+      "R_mm": 20.7713
+    },
+    {
+      "frame": 73.0,
+      "pelvis_mm": 934.55869,
+      "knee_split_mm": -15.82997,
+      "wrists_mm": 2.90251,
+      "L_mm": 15.45983,
+      "R_mm": 18.66426
+    },
+    {
+      "frame": 73.25,
+      "pelvis_mm": 936.001,
+      "knee_split_mm": -17.10866,
+      "wrists_mm": 2.73728,
+      "L_mm": 13.37397,
+      "R_mm": 16.32586
+    },
+    {
+      "frame": 73.5,
+      "pelvis_mm": 937.44332,
+      "knee_split_mm": -18.40246,
+      "wrists_mm": 2.61259,
+      "L_mm": 11.41625,
+      "R_mm": 14.1685
+    },
+    {
+      "frame": 73.75,
+      "pelvis_mm": 938.78788,
+      "knee_split_mm": -19.25059,
+      "wrists_mm": 2.57289,
+      "L_mm": 9.51527,
+      "R_mm": 11.9065
+    },
+    {
+      "frame": 74.0,
+      "pelvis_mm": 940.13244,
+      "knee_split_mm": -20.10687,
+      "wrists_mm": 2.5667,
+      "L_mm": 7.74186,
+      "R_mm": 9.8405
+    },
+    {
+      "frame": 74.25,
+      "pelvis_mm": 941.30588,
+      "knee_split_mm": -20.27792,
+      "wrists_mm": 2.63095,
+      "L_mm": 6.11431,
+      "R_mm": 7.80499
+    },
+    {
+      "frame": 74.5,
+      "pelvis_mm": 942.47931,
+      "knee_split_mm": -20.44882,
+      "wrists_mm": 2.72083,
+      "L_mm": 4.59969,
+      "R_mm": 5.9698
+    },
+    {
+      "frame": 74.75,
+      "pelvis_mm": 943.40837,
+      "knee_split_mm": -19.65956,
+      "wrists_mm": 2.86186,
+      "L_mm": 3.33503,
+      "R_mm": 4.31382
+    },
+    {
+      "frame": 75.0,
+      "pelvis_mm": 944.33743,
+      "knee_split_mm": -18.86203,
+      "wrists_mm": 3.01921,
+      "L_mm": 2.15318,
+      "R_mm": 2.84648
+    },
+    {
+      "frame": 75.25,
+      "pelvis_mm": 944.94861,
+      "knee_split_mm": -16.82642,
+      "wrists_mm": 3.2053,
+      "L_mm": 1.33896,
+      "R_mm": 1.72503
+    },
+    {
+      "frame": 75.5,
+      "pelvis_mm": 945.5598,
+      "knee_split_mm": -14.77695,
+      "wrists_mm": 3.39639,
+      "L_mm": 0.56538,
+      "R_mm": 0.75997
+    },
+    {
+      "frame": 75.75,
+      "pelvis_mm": 945.7798,
+      "knee_split_mm": -11.3179,
+      "wrists_mm": 3.58903,
+      "L_mm": 0.2798,
+      "R_mm": 0.32824
+    },
+    {
+      "frame": 76.0,
+      "pelvis_mm": 945.9998,
+      "knee_split_mm": -7.84508,
+      "wrists_mm": 3.77512,
+      "L_mm": 2e-05,
+      "R_mm": 0.0
+    },
+    {
+      "frame": 76.25,
+      "pelvis_mm": 942.76583,
+      "knee_split_mm": -4.42345,
+      "wrists_mm": 3.91936,
+      "L_mm": -0.04545,
+      "R_mm": -0.01711
+    },
+    {
+      "frame": 76.5,
+      "pelvis_mm": 939.53192,
+      "knee_split_mm": -1.01131,
+      "wrists_mm": 3.98314,
+      "L_mm": 0.00012,
+      "R_mm": -9e-05
+    },
+    {
+      "frame": 76.75,
+      "pelvis_mm": 930.75389,
+      "knee_split_mm": 0.56829,
+      "wrists_mm": 3.9326,
+      "L_mm": -0.2696,
+      "R_mm": -0.2178
+    },
+    {
+      "frame": 77.0,
+      "pelvis_mm": 921.97591,
+      "knee_split_mm": 2.13256,
+      "wrists_mm": 3.71301,
+      "L_mm": -2e-05,
+      "R_mm": -7e-05
+    },
+    {
+      "frame": 77.25,
+      "pelvis_mm": 909.03991,
+      "knee_split_mm": 2.46442,
+      "wrists_mm": 3.39901,
+      "L_mm": -0.43634,
+      "R_mm": -0.42593
+    },
+    {
+      "frame": 77.5,
+      "pelvis_mm": 896.10392,
+      "knee_split_mm": 2.79839,
+      "wrists_mm": 2.87241,
+      "L_mm": -0.00013,
+      "R_mm": -0.00014
+    },
+    {
+      "frame": 77.75,
+      "pelvis_mm": 880.39589,
+      "knee_split_mm": 2.6436,
+      "wrists_mm": 2.28792,
+      "L_mm": -0.50419,
+      "R_mm": -0.51769
+    },
+    {
+      "frame": 78.0,
+      "pelvis_mm": 864.68786,
+      "knee_split_mm": 2.50798,
+      "wrists_mm": 1.47569,
+      "L_mm": -0.00031,
+      "R_mm": -0.0003
+    },
+    {
+      "frame": 78.25,
+      "pelvis_mm": 847.5939,
+      "knee_split_mm": 2.31075,
+      "wrists_mm": 0.60487,
+      "L_mm": -0.51729,
+      "R_mm": -0.53354
+    },
+    {
+      "frame": 78.5,
+      "pelvis_mm": 830.49995,
+      "knee_split_mm": 2.14095,
+      "wrists_mm": -0.4952,
+      "L_mm": -0.00044,
+      "R_mm": -0.00034
+    },
+    {
+      "frame": 78.75,
+      "pelvis_mm": 813.40593,
+      "knee_split_mm": 2.13057,
+      "wrists_mm": -1.71483,
+      "L_mm": -0.51019,
+      "R_mm": -0.51645
+    },
+    {
+      "frame": 79.0,
+      "pelvis_mm": 796.31186,
+      "knee_split_mm": 2.14401,
+      "wrists_mm": -3.15529,
+      "L_mm": -0.00063,
+      "R_mm": -0.00063
+    },
+    {
+      "frame": 79.25,
+      "pelvis_mm": 780.60389,
+      "knee_split_mm": 2.26632,
+      "wrists_mm": -4.8328,
+      "L_mm": -0.39889,
+      "R_mm": -0.39692
+    },
+    {
+      "frame": 79.5,
+      "pelvis_mm": 764.89592,
+      "knee_split_mm": 2.40344,
+      "wrists_mm": -6.70922,
+      "L_mm": -0.00069,
+      "R_mm": -0.00075
+    },
+    {
+      "frame": 79.75,
+      "pelvis_mm": 751.95992,
+      "knee_split_mm": 2.50909,
+      "wrists_mm": -8.97151,
+      "L_mm": -0.21888,
+      "R_mm": -0.2175
+    },
+    {
+      "frame": 80.0,
+      "pelvis_mm": 739.02392,
+      "knee_split_mm": 2.62474,
+      "wrists_mm": -11.39307,
+      "L_mm": -0.00074,
+      "R_mm": -0.00077
+    },
+    {
+      "frame": 80.25,
+      "pelvis_mm": 730.24595,
+      "knee_split_mm": 2.69982,
+      "wrists_mm": -14.35101,
+      "L_mm": -0.08773,
+      "R_mm": -0.08716
+    },
+    {
+      "frame": 80.5,
+      "pelvis_mm": 721.46797,
+      "knee_split_mm": 2.77956,
+      "wrists_mm": -17.41296,
+      "L_mm": -0.0007,
+      "R_mm": -0.00074
+    },
+    {
+      "frame": 80.75,
+      "pelvis_mm": 718.23394,
+      "knee_split_mm": 2.80809,
+      "wrists_mm": -21.1429,
+      "L_mm": -0.01173,
+      "R_mm": -0.01163
+    },
+    {
+      "frame": 81.0,
+      "pelvis_mm": 714.99991,
+      "knee_split_mm": 2.83739,
+      "wrists_mm": -24.92428,
+      "L_mm": -0.0009,
+      "R_mm": -0.00085
+    },
+    {
+      "frame": 81.25,
+      "pelvis_mm": 715.2921,
+      "knee_split_mm": 2.83693,
+      "wrists_mm": -29.26737,
+      "L_mm": -0.00088,
+      "R_mm": -0.00092
+    },
+    {
+      "frame": 81.5,
+      "pelvis_mm": 715.5844,
+      "knee_split_mm": 2.8365,
+      "wrists_mm": -33.61577,
+      "L_mm": -0.00073,
+      "R_mm": -0.00065
+    },
+    {
+      "frame": 81.75,
+      "pelvis_mm": 716.36295,
+      "knee_split_mm": 2.83518,
+      "wrists_mm": -37.74911,
+      "L_mm": -0.00129,
+      "R_mm": -0.00134
+    },
+    {
+      "frame": 82.0,
+      "pelvis_mm": 717.14151,
+      "knee_split_mm": 2.83401,
+      "wrists_mm": -41.82941,
+      "L_mm": -0.00064,
+      "R_mm": -0.00066
+    },
+    {
+      "frame": 82.25,
+      "pelvis_mm": 718.25969,
+      "knee_split_mm": 2.83216,
+      "wrists_mm": -44.87276,
+      "L_mm": -0.00203,
+      "R_mm": -0.00209
+    },
+    {
+      "frame": 82.5,
+      "pelvis_mm": 719.37788,
+      "knee_split_mm": 2.83065,
+      "wrists_mm": -47.85818,
+      "L_mm": -0.00089,
+      "R_mm": -0.0008
+    },
+    {
+      "frame": 82.75,
+      "pelvis_mm": 720.68888,
+      "knee_split_mm": 2.8284,
+      "wrists_mm": -49.12323,
+      "L_mm": -0.00255,
+      "R_mm": -0.00251
+    },
+    {
+      "frame": 83.0,
+      "pelvis_mm": 721.99988,
+      "knee_split_mm": 2.82629,
+      "wrists_mm": -50.37636,
+      "L_mm": -0.00084,
+      "R_mm": -0.00094
+    },
+    {
+      "frame": 83.25,
+      "pelvis_mm": 724.2592,
+      "knee_split_mm": 2.804,
+      "wrists_mm": -49.77268,
+      "L_mm": -0.00628,
+      "R_mm": -0.0063
+    },
+    {
+      "frame": 83.5,
+      "pelvis_mm": 726.51851,
+      "knee_split_mm": 2.78188,
+      "wrists_mm": -49.16662,
+      "L_mm": -0.00069,
+      "R_mm": -0.00078
+    },
+    {
+      "frame": 83.75,
+      "pelvis_mm": 730.39234,
+      "knee_split_mm": 2.72399,
+      "wrists_mm": -47.15085,
+      "L_mm": -0.01802,
+      "R_mm": -0.018
+    },
+    {
+      "frame": 84.0,
+      "pelvis_mm": 734.26628,
+      "knee_split_mm": 2.66732,
+      "wrists_mm": -45.15082,
+      "L_mm": -0.00079,
+      "R_mm": -0.00067
+    },
+    {
+      "frame": 84.25,
+      "pelvis_mm": 739.47442,
+      "knee_split_mm": 2.58091,
+      "wrists_mm": -42.0019,
+      "L_mm": -0.03423,
+      "R_mm": -0.03402
+    },
+    {
+      "frame": 84.5,
+      "pelvis_mm": 744.68267,
+      "knee_split_mm": 2.49735,
+      "wrists_mm": -38.90848,
+      "L_mm": -0.00076,
+      "R_mm": -0.00072
+    },
+    {
+      "frame": 84.75,
+      "pelvis_mm": 750.94479,
+      "knee_split_mm": 2.39031,
+      "wrists_mm": -34.95157,
+      "L_mm": -0.05315,
+      "R_mm": -0.05289
+    },
+    {
+      "frame": 85.0,
+      "pelvis_mm": 757.20692,
+      "knee_split_mm": 2.28716,
+      "wrists_mm": -31.10826,
+      "L_mm": -0.0007,
+      "R_mm": -0.00069
+    },
+    {
+      "frame": 85.25,
+      "pelvis_mm": 764.24265,
+      "knee_split_mm": 2.16675,
+      "wrists_mm": -26.70789,
+      "L_mm": -0.07333,
+      "R_mm": -0.07322
+    },
+    {
+      "frame": 85.5,
+      "pelvis_mm": 771.27838,
+      "knee_split_mm": 2.05134,
+      "wrists_mm": -22.49098,
+      "L_mm": -0.00065,
+      "R_mm": -0.00082
+    },
+    {
+      "frame": 85.75,
+      "pelvis_mm": 778.80734,
+      "knee_split_mm": 1.92432,
+      "wrists_mm": -18.03237,
+      "L_mm": -0.0934,
+      "R_mm": -0.09328
+    },
+    {
+      "frame": 86.0,
+      "pelvis_mm": 786.3363,
+      "knee_split_mm": 1.80297,
+      "wrists_mm": -13.82804,
+      "L_mm": -0.00062,
+      "R_mm": -0.00054
+    },
+    {
+      "frame": 86.25,
+      "pelvis_mm": 794.07811,
+      "knee_split_mm": 1.67498,
+      "wrists_mm": -9.68182,
+      "L_mm": -0.11164,
+      "R_mm": -0.11166
+    },
+    {
+      "frame": 86.5,
+      "pelvis_mm": 801.81986,
+      "knee_split_mm": 1.55334,
+      "wrists_mm": -5.84745,
+      "L_mm": -0.0007,
+      "R_mm": -0.00069
+    },
+    {
+      "frame": 86.75,
+      "pelvis_mm": 809.49426,
+      "knee_split_mm": 1.42992,
+      "wrists_mm": -2.32995,
+      "L_mm": -0.12604,
+      "R_mm": -0.12607
+    },
+    {
+      "frame": 87.0,
+      "pelvis_mm": 817.16865,
+      "knee_split_mm": 1.31243,
+      "wrists_mm": 0.84698,
+      "L_mm": -0.00054,
+      "R_mm": -0.00053
+    },
+    {
+      "frame": 87.25,
+      "pelvis_mm": 824.49514,
+      "knee_split_mm": 1.19816,
+      "wrists_mm": 3.51578,
+      "L_mm": -0.13385,
+      "R_mm": -0.13394
+    },
+    {
+      "frame": 87.5,
+      "pelvis_mm": 831.82162,
+      "knee_split_mm": 1.08944,
+      "wrists_mm": 5.85359,
+      "L_mm": -0.00054,
+      "R_mm": -0.00051
+    },
+    {
+      "frame": 87.75,
+      "pelvis_mm": 838.51999,
+      "knee_split_mm": 0.98829,
+      "wrists_mm": 7.5739,
+      "L_mm": -0.1319,
+      "R_mm": -0.13187
+    },
+    {
+      "frame": 88.0,
+      "pelvis_mm": 845.21836,
+      "knee_split_mm": 0.89185,
+      "wrists_mm": 9.01484,
+      "L_mm": -0.00041,
+      "R_mm": -0.00046
+    },
+    {
+      "frame": 88.25,
+      "pelvis_mm": 851.00818,
+      "knee_split_mm": 0.80764,
+      "wrists_mm": 9.81003,
+      "L_mm": -0.11681,
+      "R_mm": -0.11682
+    },
+    {
+      "frame": 88.5,
+      "pelvis_mm": 856.79799,
+      "knee_split_mm": 0.72707,
+      "wrists_mm": 10.41228,
+      "L_mm": -0.0004,
+      "R_mm": -0.00036
+    },
+    {
+      "frame": 88.75,
+      "pelvis_mm": 861.39894,
+      "knee_split_mm": 0.66325,
+      "wrists_mm": 10.4003,
+      "L_mm": -0.08705,
+      "R_mm": -0.08717
+    },
+    {
+      "frame": 89.0,
+      "pelvis_mm": 865.99988,
+      "knee_split_mm": 0.60165,
+      "wrists_mm": 10.29825,
+      "L_mm": -0.00033,
+      "R_mm": -0.00046
+    },
+    {
+      "frame": 89.25,
+      "pelvis_mm": 869.99393,
+      "knee_split_mm": 0.54812,
+      "wrists_mm": 9.87428,
+      "L_mm": -0.07692,
+      "R_mm": -0.07696
+    },
+    {
+      "frame": 89.5,
+      "pelvis_mm": 873.98797,
+      "knee_split_mm": 0.49631,
+      "wrists_mm": 9.41449,
+      "L_mm": -0.00042,
+      "R_mm": -0.00036
+    },
+    {
+      "frame": 89.75,
+      "pelvis_mm": 878.03251,
+      "knee_split_mm": 0.4423,
+      "wrists_mm": 8.91936,
+      "L_mm": -0.09386,
+      "R_mm": -0.09383
+    },
+    {
+      "frame": 90.0,
+      "pelvis_mm": 882.07704,
+      "knee_split_mm": 0.39013,
+      "wrists_mm": 8.40145,
+      "L_mm": -0.00027,
+      "R_mm": -0.00037
+    },
+    {
+      "frame": 90.25,
+      "pelvis_mm": 886.00487,
+      "knee_split_mm": 0.33825,
+      "wrists_mm": 7.90834,
+      "L_mm": -0.10926,
+      "R_mm": -0.10919
+    },
+    {
+      "frame": 90.5,
+      "pelvis_mm": 889.93269,
+      "knee_split_mm": 0.28816,
+      "wrists_mm": 7.40457,
+      "L_mm": -0.00011,
+      "R_mm": -0.00014
+    },
+    {
+      "frame": 90.75,
+      "pelvis_mm": 893.57644,
+      "knee_split_mm": 0.24088,
+      "wrists_mm": 6.97023,
+      "L_mm": -0.12026,
+      "R_mm": -0.12031
+    },
+    {
+      "frame": 91.0,
+      "pelvis_mm": 897.22019,
+      "knee_split_mm": 0.19523,
+      "wrists_mm": 6.5335,
+      "L_mm": -0.00027,
+      "R_mm": -0.00029
+    },
+    {
+      "frame": 91.25,
+      "pelvis_mm": 900.41274,
+      "knee_split_mm": 0.15479,
+      "wrists_mm": 6.19107,
+      "L_mm": -0.1235,
+      "R_mm": -0.12346
+    },
+    {
+      "frame": 91.5,
+      "pelvis_mm": 903.60528,
+      "knee_split_mm": 0.11572,
+      "wrists_mm": 5.85103,
+      "L_mm": -0.0001,
+      "R_mm": -0.00013
+    },
+    {
+      "frame": 91.75,
+      "pelvis_mm": 906.17925,
+      "knee_split_mm": 0.08439,
+      "wrists_mm": 5.61172,
+      "L_mm": -0.11183,
+      "R_mm": -0.11181
+    },
+    {
+      "frame": 92.0,
+      "pelvis_mm": 908.75316,
+      "knee_split_mm": 0.05408,
+      "wrists_mm": 5.37509,
+      "L_mm": -0.00016,
+      "R_mm": -0.00021
+    },
+    {
+      "frame": 92.25,
+      "pelvis_mm": 910.54136,
+      "knee_split_mm": 0.03386,
+      "wrists_mm": 5.23227,
+      "L_mm": -0.07674,
+      "R_mm": -0.07655
+    },
+    {
+      "frame": 92.5,
+      "pelvis_mm": 912.32955,
+      "knee_split_mm": 0.01414,
+      "wrists_mm": 5.0897,
+      "L_mm": -0.00018,
+      "R_mm": -0.00014
+    },
+    {
+      "frame": 92.75,
+      "pelvis_mm": 913.16473,
+      "knee_split_mm": 0.00701,
+      "wrists_mm": 5.0298,
+      "L_mm": -0.02232,
+      "R_mm": -0.02225
+    },
+    {
+      "frame": 93.0,
+      "pelvis_mm": 913.99986,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 4.96936,
+      "L_mm": -0.00013,
+      "R_mm": -0.00014
+    },
+    {
+      "frame": 93.25,
+      "pelvis_mm": 914.28429,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 4.94182,
+      "L_mm": -0.0031,
+      "R_mm": -0.0031
+    },
+    {
+      "frame": 93.5,
+      "pelvis_mm": 914.56872,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 4.91446,
+      "L_mm": -0.00015,
+      "R_mm": -0.00018
+    },
+    {
+      "frame": 93.75,
+      "pelvis_mm": 914.8128,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 4.89247,
+      "L_mm": -0.00255,
+      "R_mm": -0.00255
+    },
+    {
+      "frame": 94.0,
+      "pelvis_mm": 915.05688,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 4.87018,
+      "L_mm": -0.00014,
+      "R_mm": -0.00016
+    },
+    {
+      "frame": 94.25,
+      "pelvis_mm": 915.25561,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 4.87953,
+      "L_mm": -0.00187,
+      "R_mm": -0.00188
+    },
+    {
+      "frame": 94.5,
+      "pelvis_mm": 915.45427,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 4.88722,
+      "L_mm": -0.00015,
+      "R_mm": -0.00017
+    },
+    {
+      "frame": 94.75,
+      "pelvis_mm": 915.60245,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 4.95356,
+      "L_mm": -0.00108,
+      "R_mm": -0.00108
+    },
+    {
+      "frame": 95.0,
+      "pelvis_mm": 915.75062,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 5.01877,
+      "L_mm": -0.00014,
+      "R_mm": -0.00015
+    },
+    {
+      "frame": 95.25,
+      "pelvis_mm": 915.84331,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 5.17422,
+      "L_mm": -0.00046,
+      "R_mm": -0.00046
+    },
+    {
+      "frame": 95.5,
+      "pelvis_mm": 915.93593,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 5.33175,
+      "L_mm": -0.0001,
+      "R_mm": -0.00011
+    },
+    {
+      "frame": 95.75,
+      "pelvis_mm": 915.96794,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 5.6228,
+      "L_mm": -9e-05,
+      "R_mm": -0.0001
+    },
+    {
+      "frame": 96.0,
+      "pelvis_mm": 915.99989,
+      "knee_split_mm": 0.0,
+      "wrists_mm": 5.92554,
+      "L_mm": -0.00013,
+      "R_mm": -0.00014
+    }
+  ]
+}
