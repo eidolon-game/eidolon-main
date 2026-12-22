@@ -228,7 +228,7 @@ def setup(source, poses):
 
 
 def differs(f):
-    return 18 < f < 54
+    return 18 < f < 78
 
 
 def frames(poses, times):
@@ -239,6 +239,43 @@ def frames(poses, times):
                 im.save(WORK / f"{mode}{k}_{f:03}.png", compress_level=1)
         if f % 20 == 0:
             print(f, flush=True)
+
+
+def draw_support(d, poses, f):
+    """Fixed axes, origin following the thorax. The mask matches the 480 Hz test."""
+    caption(d, 644, 848, "B   /   Appoggi dall’alto", 21, TEAL, "Bold")
+    margin = poses["Bmargin"][f]
+    caption(d, 644, 889, f"Margine   {margin:.1f} mm".replace(".", ","), 20, WHITE)
+    d.ellipse((644, 923, 654, 933), fill=WHITE)
+    caption(d, 666, 928, "Proiezione del torace", 18, MUTED)
+    active = poses["Bmarks"][f, :, 2] > 0
+    feet = poses["Bfeet"][f, :, :2] - poses["Bbody"][f, :2]
+    xy = (feet * [93, -93] + [1010, 889]).round().astype(int)
+
+    def boundary(points):
+        chain = []
+        for pt in points:
+            while len(chain) >= 2:
+                x, y = chain[-2]
+                u, v = chain[-1]
+                if (u - x) * (pt[1] - y) > (v - y) * (pt[0] - x):
+                    break
+                chain.pop()
+            chain.append(pt)
+        return chain[:-1]
+
+    points = sorted(map(tuple, xy[active].tolist()))
+    edge = boundary(points) + boundary(reversed(points))
+    d.polygon(edge, fill="#19453f", outline=TEAL, width=2)
+    for i, (x, y) in enumerate(xy.tolist()):
+        ink = TEAL if i % 2 else GOLD
+        d.ellipse(
+            (x - 6, y - 6, x + 6, y + 6),
+            fill=ink if active[i] else NAVY,
+            outline=ink if active[i] else MUTED,
+            width=2,
+        )
+    d.ellipse((1004, 883, 1016, 895), fill=WHITE, outline=NAVY, width=1)
 
 
 def panel(poses, view, f, slow):
@@ -284,6 +321,17 @@ def panel(poses, view, f, slow):
         d.rounded_rectangle((x + 21, 687, x + 364, 732), radius=6, fill=NAVY)
         txt = f"Deriva massima    {peak:.2f} mm".replace(".", ",")
         caption(d, x + 37, 709, txt, 20, ink, "Bold")
+        velocity = poses[mode + "max_speed"][f]
+        d.rounded_rectangle((x + 437, 687, x + 778, 732), radius=6, fill=NAVY)
+        caption(
+            d,
+            x + 454,
+            709,
+            f"Picco zampa    {velocity:.2f} m/s".replace(".", ","),
+            20,
+            ink,
+            "Bold",
+        )
     d.line((W - 1, 84, W - 1, 748), fill=NAVY, width=3)
     phase = [
         (0, "Preavviso"),
@@ -316,8 +364,8 @@ def panel(poses, view, f, slow):
                 (33, "Il morso va a vuoto a 2,49 m"),
                 (36, "B torna su sei appoggi"),
                 (42, "Le zampe arretrano a terne"),
-                (54, "Le due pose tornano a coincidere"),
-                (78, "Il torace si assesta sui sei appoggi"),
+                (54, "Le terne completano il rientro"),
+                (78, "Le due pose tornano a coincidere"),
             ]
         )
         if f >= at
@@ -339,17 +387,7 @@ def panel(poses, view, f, slow):
         18,
         MUTED,
     )
-    caption(d, 644, 847, "Deriva massima per appoggio   /   F18–54", 18, MUTED)
-    for mode, ink in zip("AB", (GOLD, TEAL)):
-
-        def point(j, mode=mode):
-            return 644 + 13 * j, 934 - 62 * poses[mode + "drift"][j + 18] / 260
-
-        d.line([point(i) for i in range(37)], fill=ink, width=3)
-        if 18 <= f <= 54:
-            x, y = point(f - 18)
-            d.line((x, 867, x, 939), fill=WHITE, width=1)
-            d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=ink)
+    draw_support(d, poses, f)
     distance = np.linalg.norm(poses["track"][f, :2])
     h = poses["Bbody"][f, 2]
     for j, (name, value) in enumerate(

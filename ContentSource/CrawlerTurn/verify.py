@@ -70,7 +70,6 @@ def breakdown():
             for v in mesh.data.vertices
         ]
     )
-    np.flatnonzero(np.char.startswith(labels, "jaw"))
     ref = np.array([v.co[:] for v in mesh.data.vertices])
     toes = [
         np.flatnonzero((labels == "foot" + tag) & (ref[:, 2] < 1e-4)) for tag in TAGS
@@ -197,7 +196,10 @@ def extract():
         "A_vs_234_keys_240_hz": float(abs(raw["A"][::2] - src[::2]).max()),
         "upper_body": float(abs(raw["A"][:, :4] - raw["B"][:, :4]).max()),
         "before_Q": float(abs(raw["A"][: Q * 8 + 1] - raw["B"][: Q * 8 + 1]).max()),
-        "from_54": float(abs(raw["A"][54 * 8 :] - raw["B"][54 * 8 :]).max()),
+        "return_plants": float(
+            abs(raw["A"][54 * 8 : 78 * 8 : 48] - raw["B"][54 * 8 : 78 * 8 : 48]).max()
+        ),
+        "from_78": float(abs(raw["A"][78 * 8 :] - raw["B"][78 * 8 :]).max()),
     }
     # Both A and B use unit quaternions. Retain the sub-key residual against the
     # unmodified parent rather than assuming the parent's component weights were equal.
@@ -224,7 +226,7 @@ def extract():
         "reload_hz": 480,
         "frames": 109,
         "enamel_and_ground_hz": 480,
-        "bvh_hz": 240,
+        "bvh_hz": 480,
         "contact_threshold_mm": 0.5,
     }
     cache = {
@@ -255,10 +257,9 @@ def limbs(s, r, raw, ref, info, cache):
             w, _k = world(f)
             mat = poses(r, names)
             p = xyz(mesh, graph) @ w[:3, :3].T
-            if i % 2 == 0:
-                overlaps = hits(p, sections, hi, ht)
-                if overlaps:
-                    cross.append([f, overlaps])
+            overlaps = hits(p, sections, hi, ht)
+            if overlaps:
+                cross.append([f, overlaps])
             skin.append(w @ mat @ inv)
             feet.append(p[toes])
             floor.append(float(p[:, 2].min()))
@@ -281,6 +282,11 @@ def limbs(s, r, raw, ref, info, cache):
         cache[m + "body"] = body[::8]
         cache[m + "peak"] = np.maximum.accumulate(drift.max(1))[::8]
         cache[m + "count"] = planted[::8]
+        cache[m + "margin"] = np.array(margins)[::8]
+        cache[m + "speed"] = np.r_[0, speed.max(1).reshape(-1, 8).max(1)]
+        cache[m + "max_speed"] = np.maximum.accumulate(cache[m + "speed"])
+        fastest_i, fastest_j = np.unravel_index(speed.argmax(), speed.shape)
+        turning = slice(8 * Q, 8 * 54 + 1)
         info[m] = {
             "max_reloaded_skin_error": error,
             "support_frames_and_xy_drift_mm": windows,
@@ -292,6 +298,31 @@ def limbs(s, r, raw, ref, info, cache):
             "worst_frame": int(np.unravel_index(drift.argmax(), drift.shape)[0]) / 8,
             "worst_by_leg_mm": drift.max(0).round(5).tolist(),
             "toe_max_speed_m_s": speed.max(0).round(4).tolist(),
+            "speed_peak_leg_start_f": [TAGS[fastest_j], int(fastest_i) / 8],
+            "turn_min_margin_mm": round(min(margins[turning]), 4),
+            "turn_min_margin_f": Q + int(np.argmin(margins[turning])) / 8,
+            "turn_peak_mm": float(drift[turning].max()),
+            "return_peak_mm": float(drift[8 * 54 :].max()),
+            "steps": [
+                {
+                    "foot": TAGS[j],
+                    "frames": [a, b],
+                    "travel_xyz_m": float(
+                        np.linalg.norm(
+                            np.diff(feet[8 * a : 8 * b + 1, j].mean(axis=1), axis=0),
+                            axis=1,
+                        ).sum()
+                    ),
+                    "chord_xy_m": float(
+                        np.linalg.norm(
+                            feet[8 * b, j, :, :2].mean(axis=0)
+                            - feet[8 * a, j, :, :2].mean(axis=0)
+                        )
+                    ),
+                    "max_m_s": float(speed[8 * a : 8 * b, j].max()),
+                }
+                for j, a, b in [(0, 21, 25), (1, 25, 29), (0, 29, 36)]
+            ],
             "thorax_min_margin_mm": round(min(margins), 4),
             "margin_frame": int(np.argmin(margins)) / 8,
             "fewest_feet": int(planted.min()),
@@ -348,24 +379,36 @@ def body_test(s, r, info, cache, front):
         reach.append(float(lo + h[:3, 3] @ direction))
         if i % 2 == 0:
             mats.append(h @ poses(k, kn) @ kinv)
-            feet.append(xyz(sole, graph)[ids] @ h[:3, :3].T + h[:3, 3])
+        feet.append(xyz(sole, graph)[ids] @ h[:3, :3].T + h[:3, 3])
         if i % 240 == 0:
             print("Kael", f, flush=True)
     gap = np.array(reach) - front
     arr = np.array(feet)
     contacts = {}
+    drifts = {}
     for j, tag in enumerate("LR"):
         mask = arr[:, j, :, 2].min(1) < 0.002
         contacts[tag] = [
-            [a / 4, (b - 1) / 4]
+            [a / 8, (b - 1) / 8]
             for a, b in np.flatnonzero(np.diff(np.r_[False, mask, False])).reshape(
                 -1, 2
             )
         ]
+        # As in #208, anchor each vertex when it enters the 2 mm band.
+        peak = 0.0
+        for pt in arr[:, j].transpose(1, 0, 2):
+            for start, finish in np.flatnonzero(
+                np.diff(np.r_[False, pt[:, 2] < 0.002, False])
+            ).reshape(-1, 2):
+                xy = pt[start:finish, :2] - pt[start, :2]
+                peak = max(peak, np.linalg.norm(xy, axis=1).max())
+        drifts[tag] = float(peak * 1000)
+    assert max(drifts.values()) < 1
     info["kael"] = {
         "bones": kn,
         "f0_on_208": START,
-        "support_240_hz": contacts,
+        "support_480_hz": contacts,
+        "max_vertex_drift_mm": drifts,
         "min_sole_mm": float(arr[:, :, :, 2].min() * 1000),
         "launch_frame": Q,
         "landing_frame": runner.LAND - START,
@@ -406,7 +449,9 @@ def run():
         assert t["max_reloaded_skin_error"] < 1e-5 and t["fewest_feet"] >= 3
         assert t["min_surface_z_mm"] > -0.5 and not t["crossings"]
         assert t["thorax_min_margin_mm"] > 0
-    assert info["B"]["drift_max_mm"] < 2
+    assert info["B"]["drift_max_mm"] < 0.5
+    assert max(info["B"]["toe_max_speed_m_s"]) < 7
+    assert info["B"]["turn_min_margin_mm"] > 20
 
 
 if __name__ == "__main__":

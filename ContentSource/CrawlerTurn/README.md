@@ -6,6 +6,14 @@ Guardare prima a 1× la schivata di Kael. Poi seguire dall'alto a ⅓× la zampa
 
 ![Contatti nel mondo durante la schivata](proof/contact.jpg)
 
+## Revisione 2
+
+[Riserva prima della scrittura](https://github.com/eidolon-game/eidolon-main/issues/237#issuecomment-7968991572) · [Versione precedente](https://github.com/eidolon-game/eidolon-main/tree/6f4550f0e7dbe1df2193bab75d69afc363b2078b/ContentSource/CrawlerTurn)
+
+Il confronto nei video resta fra la posa di #234 ruotata (A) e il nuovo passo (B). La revisione precedente di B è disponibile nel collegamento sopra. Nella nuova B la distanza sul piano fra le impronte passa da 44,63 a 32,62 cm per l’anteriore foot_-1_0 fra F21 e F25 e da 45,50 a 32,45 cm per la centrale foot_-1_1 fra F25 e F29. La terna che si alza a F29 completa lo spostamento con un solo arco fino a F36. In rientro la componente orizzontale del passo comincia dopo il distacco e termina prima della presa di carico.
+
+Il picco di velocità scende da 9,52 a 6,83 m/s. Il margine minimo durante la rotazione F18–54 sale da 8,63 a 27,04 mm. La deriva massima complessiva scende da 1,263 a 0,253 mm. Le misure sono a 480 Hz. Kael usa la seconda revisione di #208.
+
 ## Caso di studio
 
 Un solo attacco a vuoto da inizio preavviso a fine recupero. Nella [preview](https://github.com/eidolon-game/eidolon-main/blob/e99cb82/Source/Eidolon/EidolonAbyssFloorGameMode.cpp#L666-L679) il rig dello Strisciante punta ogni tick verso il giocatore. Lo studio riproduce geometricamente quell'orientamento con le due azioni proposte e una traiettoria libera. La preview usa ancora A_CrawlerStrike. I due video sono fuori motore e condividono camera, posa del bersaglio, rotazione esterna, luce e tempi fra A e B.
@@ -18,29 +26,34 @@ Un solo attacco a vuoto da inizio preavviso a fine recupero. Nella [preview](htt
 |---|---|
 | F0–18 | Distanza 140 cm. Preavviso e primo avanzamento. Le due versioni coincidono fino a Q incluso. |
 | F18 | Q di #208 a F102, 250 ms prima del morso. Impulso ipotizzato di 850 cm/s orizzontali e 100 cm/s verticali. Nessun ritardo aggiunto. |
-| F21–25 | La rotazione passa da 16,9° a 35,3°. Sulla zampa foot_1_0, 257,31 mm di deriva in A e 0,046 mm in B durante questo appoggio. |
+| F21–25 | La rotazione passa da 16,9° a 35,3°. Sulla zampa foot_1_0, 257,31 mm di deriva in A e 0,045 mm in B durante questo appoggio. |
 | F29–36 | Passo in B. Kael ritocca terra sul sinistro verso F30,25. Il torace dello Strisciante scende da 38 a 30,8 cm a F33. |
 | F33 | A +550 ms i centri distano 248,88 cm sul piano, oltre i 140 cm della prova. Il morso manca Kael. Almeno 92,9 cm separano le superfici lungo la direzione di puntamento. |
 | F36 | Soglia nominale di una nuova Q a +300 ms. Restano i requisiti di terreno, stato e stamina. A 30 Hz il [test isolato dei decrementi](https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7964404758) porta la soglia a F38. Nessun comando ulteriore è applicato. |
-| F42–54 | Inizia l'arretramento. Il puntamento arriva a 60,18°. A F54 anche le zampe tornano alla stessa posa. |
-| F78–108 | Ultimo appoggio e assestamento. Recupero complessivo di 1,25 s dal morso. |
+| F42–78 | Il puntamento arriva a 60,18°. A e B coincidono a F54, F60, F66 e F72. Tra queste pose B corregge ancora gli appoggi in rientro. |
+| F78–108 | Le due pose coincidono fino al termine dell’assestamento. Recupero complessivo di 1,25 s dal morso. |
 
 ## Verifica
 
-Blender 4.3.2, riapertura del sorgente e riassegnazione su import S2 indipendente. Restano invariati nomi, gerarchia, 22 matrici di riposo, scala e assi. Nessuna chiave dell'oggetto nei due gesti locali. Lo studio simula la rotazione esterna una volta sola. Un secondo controllo sulla scena completa riaperta ha ritrovato le matrici dei due corpi a 60 Hz entro 0,00000026.
+Blender 4.3.2, riapertura del sorgente e riassegnazione su import S2 indipendente. Restano invariati nomi, gerarchia, 22 matrici di riposo, scala e assi. Nessuna chiave dell'oggetto nei due gesti locali. Lo studio simula la rotazione esterna una volta sola. Un secondo controllo sulla scena completa riaperta ha ritrovato le matrici dei due corpi a 60 Hz entro 0,00000027.
 
 | Controllo | A | B |
 |---|---:|---:|
-| Deriva XY massima fra tutti gli appoggi a 480 Hz | 257,308 mm | 1,263 mm |
+| Deriva XY massima fra tutti gli appoggi a 480 Hz | 257,308 mm | 0,253 mm |
 | Minimo numero di zampe a terra | 3 | 3 |
-| Margine minimo del riferimento toracico | 16,18 mm | 8,63 mm |
+| Margine minimo del riferimento toracico | 16,18 mm | 16,18 mm |
+| Margine minimo nella rotazione F18–54 | 18,18 mm | 27,04 mm |
 | Quota minima fra i vertici del modello | −0,071 mm | −0,179 mm |
-| Velocità massima del centro di una zampa | 6,93 m/s | 9,52 m/s |
+| Velocità massima del centro di una zampa | 6,93 m/s | 6,83 m/s |
 | Incroci rilevati fra zampe o fra zampe e capo con mandibole | 0 | 0 |
 
-- **Appoggi** · A 480 Hz seguiamo 24 vertici per zampa trasformati nel mondo. La zampa è a terra finché il vertice più basso rimane sotto 0,5 mm. Il picco è la massima distanza XY dello stesso vertice dalla posizione all'inizio di quell'appoggio. La scritta mostra il picco cumulato, il grafico il massimo istantaneo fra gli appoggi attivi. Il picco di B si misura a F60,125, al termine di un appoggio iniziato a F53,875. A F33 il picco cumulato in B è ancora di circa 0,13 mm.
-- **Peso** · La proiezione del riferimento toracico locale (0, 0,03, 0,38) m resta entro il poligono dei centri delle zampe in carico. È un indicatore geometrico. La massa effettiva e le reazioni del terreno sono sconosciute. Il margine si riduce e i passi sono più veloci in B. Valutare a 1× se il ritmo è credibile.
-- **Superfici** · A 240 Hz confronto su triangoli delle 15 coppie di zampe e di ciascuna con capo e mandibole, usando le regioni assegnate alle rispettive ossa. Esclusi gli innesti del corpo. A 480 Hz tutte le superfici di Kael e dello Strisciante sono separabili lungo l'asse di puntamento, con limite inferiore minimo 22,69 cm. Questo controllo geometrico lascia aperta la prova con le collisioni del gioco.
+- **Appoggi** · A 480 Hz seguiamo 24 vertici per zampa trasformati nel mondo. La zampa è a terra finché il vertice più basso rimane sotto 0,5 mm. Il picco è la massima distanza XY dello stesso vertice dalla posizione all'inizio di quell'appoggio. Il video riporta i massimi cumulati di deriva dei vertici e di velocità del centro della zampa. Il massimo di deriva di B è su foot_-1_0 a F29,125. Dalla fine della rotazione a F54 il massimo è 0,0098 mm.
+- **Peso** · Il punto bianco nel diagramma di B indica la proiezione del riferimento toracico locale (0, 0,03, 0,38) m. Il poligono unisce i centri degli appoggi esterni. I cerchi vuoti indicano le zampe in aria, i due colori distinguono le terne. Gli assi restano fissi e il diagramma segue il torace. Il margine misura la distanza del punto dal bordo più vicino. È un indicatore geometrico. La massa effettiva e le reazioni del terreno sono sconosciute. Nel passaggio a tre appoggi a F28,875 il margine in B è 27,04 mm. Il minimo complessivo di 16,18 mm a F13,125 precede la schivata.
+- **Superfici** · A 480 Hz confronto su triangoli delle 15 coppie di zampe e di ciascuna con capo e mandibole, usando le regioni assegnate alle rispettive ossa. Esclusi gli innesti del corpo. A 480 Hz tutte le superfici di Kael e dello Strisciante sono separabili lungo l'asse di puntamento, con limite inferiore minimo 22,69 cm. Questo controllo geometrico lascia aperta la prova con le collisioni del gioco.
+
+### Frequenza delle chiavi
+
+Prova supplementare in Blender, su copie in memoria di B. A 960 campioni al secondo il minimo del margine complessivo è 14,38 mm e la deriva rimane 0,253 mm. Conservando solo una chiave su quattro (60 Hz) e interpolando linearmente, la deriva sale a 2,09 mm e la zampa scende fino a 2,82 mm sotto il piano. Con una chiave su otto (30 Hz) si scende sotto tre appoggi in 152 campioni su 1 729, fino a perderli tutti. Il sorgente conserva la densità di 240 Hz. Queste frequenze descrivono la spaziatura delle chiavi. L’esito della compressione e il ritmo di aggiornamento in Unreal richiedono prove separate.
 
 ## Decisioni ancora aperte
 
@@ -62,9 +75,9 @@ sha256sum -c SHA256SUMS
 git -C ../.. archive da77948f4fa35bef9ebcc1fe20c9bd2035e03a39 Studio/Tools/scripts/creatures/first_descent_motion.py ContentSource/FirstDescentRig/SK_CrawlerStrike.glb ContentSource/FirstDescentMotion | tar -x -C "$WORK"
 python -B "$WORK/Studio/Tools/scripts/creatures/first_descent_motion.py" --with-mesh > "$WORK/input.glb"
 git show 0f18b00005c75f173fc768fc65f87b2b61fba87d:ContentSource/CrawlerWarning/Warning.blend > "$WORK/Warning.blend"
-git show 0c373f7dd3cca067172fe3ba43138d38cf60edf8:ContentSource/KaelContinuity/Kael.blend > "$WORK/Kael.blend"
-git show 0c373f7dd3cca067172fe3ba43138d38cf60edf8:ContentSource/KaelContinuity/motion.py > "$WORK/runner.py"
-git show 0c373f7dd3cca067172fe3ba43138d38cf60edf8:ContentSource/KaelContinuity/review.py > "$WORK/stage.py"
+git show 3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/Kael.blend > "$WORK/Kael.blend"
+git show 3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/motion.py > "$WORK/runner.py"
+git show 3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/review.py > "$WORK/stage.py"
 blender -b -t 4 --factory-startup --python-exit-code 1 -P motion.py -- "$WORK"
 blender -b -t 4 --factory-startup --python-exit-code 1 -P verify.py -- "$WORK"
 python -B review.py "$WORK"

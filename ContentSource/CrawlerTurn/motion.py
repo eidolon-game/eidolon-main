@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parent
 WORK = Path(sys.argv[-1]).resolve()
@@ -16,7 +16,7 @@ import runner
 MASTER = "2e2797dae94128322983dc80d521dd7b7c753be0776cc9fa2ddc1b5513e0a64f"
 FULL = "f82567b32ac5a265a068937b80256060a82cea55a47f7a661d439267f85cf693"
 BASE = "1bd4462d4675f6bdef019dc2cdb0b61562ee7799dca0a6513ef28f7b47cc0d69"
-DODGE = "8ff597eb84bbaf976ad907382af36340d5e8fc5148a112e7fc6c4c72e149365a"
+DODGE = "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47"
 A = "A_Crawler_Track"
 B = "B_Crawler_Turn"
 TAGS = [f"_{s}_{i}" for s in (-1, 1) for i in range(3)]
@@ -50,7 +50,7 @@ def load():
     check(HERE.parent / "FirstDescentRig/SK_CrawlerStrike.glb", MASTER)
     check(
         WORK / "runner.py",
-        "0ae5e9eea921db34c21564ce5f79a38a20e1fab6322d29fb9fe53bc4b52ff984",
+        "58af4c2e9b9c8f023ebab83df5e7518d2ecc1b5f9b620353e65ddcca62f6c15d",
     )
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
@@ -118,7 +118,7 @@ def group(tag):
 
 
 def plant(f, tag):
-    # Interpolate the direction of the next support only when that tripod is up.
+    # Interpolate the orientation of each foot only while its tripod is up.
     first, second, last, cross = map(math.radians, (11, 25, 46, 53))
     end = yaw(END)
     if tag == "_1_0":
@@ -133,34 +133,94 @@ def plant(f, tag):
         return (
             first * phase(f, Q, 21)
             + (last - first) * phase(f, 25, 29)
-            + (end - last) * phase(f, 48, 54)
+            + (end - last) * phase(f, 48.4, 53.6)
         )
     return (
         second * phase(f, 21, 25)
         + (cross - second) * phase(f, 29.35, 35.65)
-        + (end - cross) * phase(f, 42, 48)
+        + (end - cross) * phase(f, 42.4, 47.6)
     )
 
 
+# World-space footprints in metres on this particular arc. A foot can only change
+# target between unloading and the next plant. Heights come from the source lift.
+PRINTS = {
+    "_-1_0": ((-0.181, -0.660), (0.315, -0.840)),
+    "_-1_1": ((-0.278, -0.420), (-0.008, -0.600)),
+    "_-1_2": ((-0.292, -0.224), (-0.001, -0.459)),
+    "_1_0": ((0.660, -0.430), (0.921, -0.256)),
+    "_1_1": ((0.605, -0.192), (0.690, 0.065)),
+    "_1_2": ((0.370, -0.010), (0.453, 0.073)),
+}
+
+
+def smooth(x):
+    t = min(1, max(0, x))
+    return t * t * (3 - 2 * t)
+
+
+def step(f, tag, ankle, rest):
+    # The source gait advances 178 mm per step. One tripod is already
+    # swinging when Kael launches. The other first moves at frame 21.
+    late = group(tag) == 1
+    start, land, lift, down, back = (
+        (21, 25, 29.35, 35.65, 42) if late else (18, 21, 25, 29, 48)
+    )
+    first, second = PRINTS[tag]
+    shift = 0.178
+    if f < back:
+        u = phase(f, start, land)
+        if late:
+            origin = (rest.x, rest.y - shift)
+        else:
+            origin = (rest.x, rest.y - shift * (1 + smooth(0.25)))
+        xy = [p + u * (q - p) for p, q in zip(origin, first)]
+        if not late and f < 21:
+            # Carry over the starting tangent of the previous stride.
+            t = (f - 18) / 3
+            xy[1] -= shift * 6 * 0.25 * 0.75 / 4 * 3 * t * (1 - t) ** 4
+        w = phase(f, lift, down)
+        world = Vector((*[p + w * (q - p) for p, q in zip(xy, second)], ankle.z))
+        if late and 29 < f < 36:
+            arc = math.sin(math.pi * (f - 29) / 7) ** 2
+            world.z = rest.z + (0.032 if tag == "_1_1" else 0.064) * arc
+        elif late and f >= 36:
+            world.z = rest.z
+        return rot(-yaw(f)) @ world
+    # Return over three six-frame swings. Delay the horizontal part until
+    # the sole has cleared the floor, finish before touchdown.
+    landing = back + 6
+    initial = 3 * shift
+    if f < landing:
+        u = smooth((f - back - 0.4) / 5.2)
+        final = rot(yaw(END)) @ Vector((rest.x, rest.y - initial + shift, rest.z))
+        world = Vector((*[p + u * (q - p) for p, q in zip(second, final)], ankle.z))
+        return rot(-yaw(f)) @ world
+    goal = ankle.copy()
+    for a in (back + 12, back + 24):
+        if a < f < a + 6:
+            edge = min(f - a, a + 6 - f)
+            gain = 1 - smooth((edge - 0.25) / 0.5)
+            goal.y += (-1 if f < a + 3 else 1) * shift * gain * smooth(edge / 6)
+    return goal
+
+
 def correction(f, bones, qs):
-    if not Q < f < 54:
+    if not Q < f < 78:
         return
     # Work in rig space. Undo the actor yaw for each individual support.
     root = bones["root"]
     base = root.matrix.to_3x3() @ root.bone.matrix_local.to_3x3().inverted()
     for tag in TAGS:
         turn = plant(f, tag) - yaw(f)
-        if abs(turn) < 1e-8 and not 29 < f < 36:
-            continue
+        # After the turn only correct the remaining recovery swings.
+        if f >= 54:
+            first = 54 if group(tag) else 60
+            if not (first < f < first + 6 or first + 12 < f < first + 18):
+                continue
         up, shin, foot = [bones[n + tag] for n in ("upper", "shin", "foot")]
         hip, knee, ankle = [b.head.copy() for b in (up, shin, foot)]
-        target = rot(turn) @ ankle
-        if group(tag) == 1 and 29 < f < 36:
-            target.z += (0.028 if tag == "_1_1" else 0.055) * math.sin(
-                math.pi * (f - 29) / 7
-            ) ** 2
-            if tag == "_1_1":
-                target.x += 0.03 * math.sin(math.pi * (f - 29) / 7) ** 4
+        target = step(f, tag, ankle, foot.bone.head_local)
         old = ankle - hip
         new = target - hip
         axis = new.normalized()
