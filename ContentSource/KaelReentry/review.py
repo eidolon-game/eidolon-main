@@ -1,6 +1,7 @@
 """Dodge recovery and footfall review using the #208 stage."""
 
 import hashlib
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -13,13 +14,24 @@ WORK = Path(sys.argv[-1]).resolve()
 SOURCE = WORK.parent / "Kael.glb"
 assert (
     hashlib.sha256((WORK / "stage.py").read_bytes()).hexdigest()
-    == "8c0c7716312227f2b11e0199c35dd0fd3ab5535b95a2472cee7c06cef31b5810"
+    == "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e"
 )
 sys.path.insert(0, str(WORK))
 import stage
 from stage import GOLD, MUTED, NAVY, TEAL, WHITE, W, caption
 
 stage.HERE = HERE
+# Follow one left toe point even during A's premature loss of support.
+checks = json.loads((HERE / "proof/checks.json").read_text())
+toe_peak = {
+    mode: np.maximum.accumulate(
+        [
+            checks[mode]["exit"][str(i / 8)]["left_toe_dxy_mm"]
+            for i in range(120 * 8, 124 * 8 + 1)
+        ]
+    )[::8]
+    for mode in "AB"
+}
 
 
 def status(poses, mode, f):
@@ -72,7 +84,7 @@ def panel(work, poses, view, f, slow):
         ink = (GOLD, TEAL)[k]
         d.rounded_rectangle((x + 25, 106, x + 70, 151), radius=6, fill=ink)
         caption(d, x + 47, 128, mode, 28, NAVY, "Bold", "mm")
-        caption(d, x + 84, 128, ("Fusione  ·  0,20 s", "Ripartenza  ·  IK")[k], 23)
+        caption(d, x + 84, 128, ("Fusione  ·  0,20 s", "Spinta sulla punta")[k], 23)
         h = poses[mode + "z"][f]
         caption(
             d,
@@ -84,6 +96,21 @@ def panel(work, poses, view, f, slow):
             "Semibold",
             "rm",
         )
+        if 120 <= f <= 145:
+            end = min(124, f)
+            delta = toe_peak[mode][end - 120]
+            caption(
+                d,
+                x + W - 25,
+                160,
+                f"Punta sx   F120–{end}   /   max XY   {delta:.3f} mm".replace(
+                    ".", ","
+                ),
+                19,
+                ink,
+                "Semibold",
+                "rm",
+            )
         if 112 <= f <= 145:
             detail(img, d, work, poses, mode, f, x)
         msg, tint = status(poses, mode, f)
@@ -156,7 +183,19 @@ def panel(work, poses, view, f, slow):
     )
     state = next(label for start, label in reversed(labels) if start <= f)
     caption(d, 28, 894, state, 21, TEAL if 120 <= f < 146 else WHITE, "Bold")
-    caption(d, 28, 930, "Comandi simulati   /   fuori motore   /   60 fps", 18, MUTED)
+    if 120 <= f < 146:
+        caption(
+            d,
+            28,
+            930,
+            f"W simulata   +{(f - 120) * 1000 / 60:.0f} ms   /   fuori motore",
+            18,
+            WHITE,
+        )
+    else:
+        caption(
+            d, 28, 930, "Comandi simulati   /   fuori motore   /   60 fps", 18, MUTED
+        )
     caption(d, 515, 846, "Quota del bacino B", 19, MUTED)
     z = poses["Bz"]
 

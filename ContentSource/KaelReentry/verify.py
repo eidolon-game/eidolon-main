@@ -58,8 +58,8 @@ def drift_mm(block, offset=0):
                 record = {
                     "mm": round(1000 * float(best), 3),
                     "sole_index": index,
-                    "from_f": offset + int(a) / 4,
-                    "peak_f": offset + (int(a) + k) / 4,
+                    "from_f": offset + int(a) / 8,
+                    "peak_f": offset + (int(a) + k) / 8,
                     "start_xy_m": pts[a, :2].round(7).tolist(),
                     "peak_xy_m": pts[a + k, :2].round(7).tolist(),
                 }
@@ -75,17 +75,18 @@ def playback_test(scene, rig, sole, ids, master):
     tests = {}
     support = master[:, :, :, 2].min(axis=2) < 0.002
     # Keep the leg chain and pelvis at native resolution in stance plus
-    # one quarter-frame on either side. All other channels stay at 60 Hz.
+    # one half-frame on either side. All other channels stay at 60 Hz.
     near = support.copy()
-    near[1:] |= support[:-1]
-    near[:-1] |= support[1:]
+    for n in range(1, 5):
+        near[n:] |= support[:-n]
+        near[:-n] |= support[n:]
     for rate, protect in ((120, False), (60, False), (30, False), (60, True)):
         key_count = 0
         reduced = bpy.data.actions.new("temporary_probe")
         for fc in dense.fcurves:
             data = np.empty(2 * len(fc.keyframe_points), dtype="f")
             fc.keyframe_points.foreach_get("co", data)
-            keep = np.arange(len(master)) % (240 // rate) == 0
+            keep = np.arange(len(master)) % (480 // rate) == 0
             if protect:
                 if "Pelvis" in fc.data_path:
                     keep |= near.any(axis=1)
@@ -95,7 +96,8 @@ def playback_test(scene, rig, sole, ids, master):
                         for bone in ("Thigh", "Shin", "Foot")
                     ):
                         keep |= near[:, side]
-            pairs = data.reshape(-1, 2)[keep]
+            pairs = data.reshape(-1, 2)
+            pairs = pairs[keep[np.rint(pairs[:, 0] * 8).astype(int)]]
             key_count += len(pairs)
             assert pairs[0, 0] == 0 and pairs[-1, 0] == END
             sample = reduced.fcurves.new(fc.data_path, index=fc.array_index)
@@ -106,12 +108,12 @@ def playback_test(scene, rig, sole, ids, master):
             sample.update()
         rig.animation_data.action = reduced
         result = []
-        for i in range(END * 4 + 1):
-            scene.frame_set(i // 4, subframe=i % 4 / 4)
-            d, z, _ = track(i / 4)
+        for i in range(END * 8 + 1):
+            scene.frame_set(i // 8, subframe=i % 8 / 8)
+            d, z, _ = track(i / 8)
             result.append(positions(sole, graph)[ids] + [0, -d, z])
         result = np.stack(result)
-        retained = slice(None, None, 240 // rate)
+        retained = slice(None, None, 480 // rate)
         assert np.max(np.abs(result[retained] - master[retained])) < 1e-5
         # Follow the very same bottom vertex chosen by the original pose, even if
         # a decimated curve loses contact or shifts the point of support.
@@ -121,18 +123,18 @@ def playback_test(scene, rig, sole, ids, master):
 
         def peak(data, which=np.argmax, i=i, j=j):
             p = which(data)
-            return [round(1000 * float(data[p]), 4), float(i[p]) / 4, "LR"[j[p]]]
+            return [round(1000 * float(data[p]), 4), float(i[p]) / 8, "LR"[j[p]]]
 
         heights = result[i, j, :, 2].min(axis=1)
         detected = result[:, :, :, 2].min(axis=2) < 0.002
         label = "60_plus_stance" if protect else str(rate)
         tests[label] = {
             "scalar_keys": key_count,
-            "extra_support_samples_240hz": int((detected & ~support).sum()),
+            "extra_support_samples_480hz": int((detected & ~support).sum()),
             "xy_error_mm_f_side": peak(np.linalg.norm(diff[:, :2], axis=1)),
             "min_height_mm_f_side": peak(heights, np.argmin),
             "max_height_mm_f_side": peak(heights),
-            "lost_support_samples_240hz": int((heights >= 0.002).sum()),
+            "lost_support_samples_480hz": int((heights >= 0.002).sum()),
         }
         if protect:
             assert np.array_equal(detected, support)
@@ -149,26 +151,28 @@ def fade_test(scene, rig, sole, ids, pilot):
     src = bpy.data.actions["B_Kael_Continuity"]
     graph = bpy.context.evaluated_depsgraph_get()
     dense = rig.animation_data.action
-    times = np.arange(480, 585) / 4
+    times = np.arange(960, 1169) / 8
 
     def read_pose(grid):
         return np.array([[fc.evaluate(float(t)) for t in grid] for fc in src.fcurves])
 
-    original = read_pose(times)
+    # The action is keyed at 240 Hz, evaluated at 480 Hz like A and B.
+    keys = times[::2]
+    original = read_pose(keys)
     groups = {}
     for j, fc in enumerate(src.fcurves):
         if "rotation_quaternion" in fc.data_path:
             groups.setdefault(fc.data_path, []).append(j)
     tests = []
     for step in (126, 127, 128, 129, 130):
-        run = read_pose((times - step + 18) % 36)
+        run = read_pose((keys - step + 18) % 36)
         for indices in groups.values():
             run[indices] *= np.where(
                 (run[indices] * original[indices]).sum(axis=0) < 0, -1, 1
             )
         for duration in (6, 9, 12, 15, 18):
             fade = bpy.data.actions.new("temporary_fade")
-            u = np.minimum(1, (times - 120) / duration)
+            u = np.minimum(1, (keys - 120) / duration)
             blend = original + (run - original) * (u * u * (3 - 2 * u))
             for indices in groups.values():
                 blend[indices] /= np.linalg.norm(blend[indices], axis=0)
@@ -176,7 +180,7 @@ def fade_test(scene, rig, sole, ids, pilot):
                 ch = fade.fcurves.new(fc.data_path, index=fc.array_index)
                 ch.keyframe_points.add(len(col))
                 ch.keyframe_points.foreach_set(
-                    "co", np.column_stack((times, col)).astype("f").ravel()
+                    "co", np.column_stack((keys, col)).astype("f").ravel()
                 )
                 for key in ch.keyframe_points:
                     key.interpolation = "LINEAR"
@@ -215,19 +219,19 @@ def measure(path, work):
     pilot = work / "Kael.blend"
     assert (
         hashlib.sha256(pilot.read_bytes()).hexdigest()
-        == "8ff597eb84bbaf976ad907382af36340d5e8fc5148a112e7fc6c4c72e149365a"
+        == "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47"
     )
     with bpy.data.libraries.load(str(pilot)) as (_, data):
         data.actions = ["B_Kael_Continuity"]
     rig.animation_data.action = bpy.data.actions["B_Kael_Continuity"]
     previous = []
-    for i in range(481):
-        bpy.context.scene.frame_set(i // 4, subframe=(i % 4) * 0.25)
+    for i in range(961):
+        bpy.context.scene.frame_set(i // 8, subframe=(i % 8) * 0.125)
         previous.append(np.array([rig.pose.bones[n].matrix for n in names]))
     rig.animation_data.action = action
     raw = []
-    for i in range(END * 4 + 1):
-        bpy.context.scene.frame_set(i // 4, subframe=(i % 4) * 0.25)
+    for i in range(END * 8 + 1):
+        bpy.context.scene.frame_set(i // 8, subframe=(i % 8) * 0.125)
         raw.append(np.array([rig.pose.bones[n].matrix for n in names]))
     scene, rig = load_pilot(path)
     with bpy.data.libraries.load(str(HERE / "Reentry.blend")) as (_, data):
@@ -260,7 +264,7 @@ def measure(path, work):
         "source_sha256": hashlib.sha256(
             (HERE / "Reentry.blend").read_bytes()
         ).hexdigest(),
-        "rate_hz": 240,
+        "rate_hz": 480,
         "bones": names,
         "sole_vertices_per_side": 97,
         "track_f_d_z_v": {
@@ -298,8 +302,8 @@ def measure(path, work):
             hits.update({o.name: [] for o, _ in groups[1:]})
             info["hand_test_hz"] = 120
             info["bvh_hand_triangles"] = {o.name: len(t) for o, t in groups}
-        for i in range(END * 4 + 1):
-            f = i / 4
+        for i in range(END * 8 + 1):
+            f = i / 8
             d, z, _ = track(f)
             scene.frame_set(int(f), subframe=f % 1)
             mats = np.array([rig.pose.bones[n].matrix for n in names])
@@ -308,7 +312,7 @@ def measure(path, work):
             shift = np.array([0, -d, z])
             soles.append(positions(sole, graph)[ids] + shift)
             heights.append(mats[names.index("Pelvis"), 2, 3] + z)
-            if mode == "B" and i % 2 == 0:
+            if mode == "B" and i % 4 == 0:
 
                 def tree(obj, tris):
                     return BVHTree.FromPolygons(
@@ -319,7 +323,7 @@ def measure(path, work):
                 for obj, tris in groups[1:]:
                     if hand.overlap(tree(obj, tris)):
                         hits[obj.name].append(f)
-            if i % 4 == 0:
+            if i % 8 == 0:
                 for key, (obj, sections) in zip(hits, parts):
                     verts = positions(obj, graph).tolist()
                     a, b = [
@@ -332,12 +336,12 @@ def measure(path, work):
         soles = np.stack(soles)
         heights = np.array(heights)
         low = soles[:, :, :, 2].min(axis=2)
-        cache[mode] = (mats[::4] @ inv).astype("f")
-        cache[mode + "z"] = heights[::4]
-        cache[mode + "feet"] = soles[::4]
+        cache[mode] = (mats[::8] @ inv).astype("f")
+        cache[mode + "z"] = heights[::8]
+        cache[mode + "feet"] = soles[::8]
         stat = info[mode] = {
             "min_sole_mm": round(float(low.min() * 1000), 4),
-            "min_at_f": np.unravel_index(low.argmin(), low.shape)[0].item() / 4,
+            "min_at_f": np.unravel_index(low.argmin(), low.shape)[0].item() / 8,
             "bvh_frame_hits": hits,
             "detected_contacts": [],
         }
@@ -350,20 +354,20 @@ def measure(path, work):
                 block = soles[first:last, j]
                 worst = drift_mm(block)["mm"]
                 stat["detected_contacts"].append(
-                    [side, first / 4, (last - 1) / 4, worst]
+                    [side, first / 8, (last - 1) / 8, worst]
                 )
         stat["max_drift_mm"] = max(t[-1] for t in stat["detected_contacts"])
         stat["max_per_phase"] = {}
-        stat["delta_208_prefix_240hz"] = float(abs(mats[:481] - previous).max())
-        stat["delta_208_return_240hz"] = float(
-            abs(mats[146 * 4 : -1] - previous[:288]).max()
+        stat["delta_208_prefix_480hz"] = float(abs(mats[:961] - previous).max())
+        stat["delta_208_return_480hz"] = float(
+            abs(mats[146 * 8 : -1] - previous[:576]).max()
         )
         stat["exit"] = {}
         # Compare the same toe against its world position on the last common frame.
-        toe = np.argmin(soles[480, 0, :, 1])
-        anchor = soles[480, 0, toe, :2]
-        for f in np.arange(120, 146.01, 0.25):
-            p = round(f * 4)
+        toe = np.argmin(soles[960, 0, :, 1])
+        anchor = soles[960, 0, toe, :2]
+        for f in np.arange(120, 146.01, 0.125):
+            p = round(f * 8)
             stat["exit"][str(float(f))] = {
                 "sole_lr_mm": (1000 * low[p]).round(4).tolist(),
                 "pelvis_cm": (100 * mats[p, names.index("Pelvis"), :3, 3])
@@ -373,8 +377,8 @@ def measure(path, work):
                     float(1000 * np.linalg.norm(soles[p, 0, toe, :2] - anchor)), 4
                 ),
             }
-        assert stat["delta_208_prefix_240hz"] < 1e-5
-        assert stat["delta_208_return_240hz"] < 1e-5
+        assert stat["delta_208_prefix_480hz"] < 1e-5
+        assert stat["delta_208_return_480hz"] < 1e-5
         for label, start, end in [
             ("run", 0, 72),
             ("brake", 72, 102),
@@ -383,7 +387,7 @@ def measure(path, work):
             ("return", 146, 218),
         ]:
             stat["max_per_phase"][label] = {
-                side: drift_mm(soles[start * 4 : end * 4 + 1, j], start)
+                side: drift_mm(soles[start * 8 : end * 8 + 1, j], start)
                 for j, side in enumerate("LR")
             }
         print(
@@ -400,8 +404,8 @@ def measure(path, work):
             stat["loop_deltas"] = {
                 str(start): float(
                     abs(
-                        mats[start * 4 : (start + length) * 4 + 1]
-                        - mats[(start + length) * 4 : (start + length * 2) * 4 + 1]
+                        mats[start * 8 : (start + length) * 8 + 1]
+                        - mats[(start + length) * 8 : (start + length * 2) * 8 + 1]
                     ).max()
                 )
                 for start, length in [(0, 36), (146, 36)]
@@ -411,7 +415,7 @@ def measure(path, work):
             for name in ("Pelvis", "Head", "Foot.L", "Foot.R", "Hand.L", "Hand.R"):
                 rate = (
                     np.linalg.norm(
-                        np.diff(mats[::4, names.index(name), :3, 3], axis=0), axis=1
+                        np.diff(mats[::8, names.index(name), :3, 3], axis=0), axis=1
                     )
                     * 100
                 )
@@ -420,7 +424,7 @@ def measure(path, work):
                     int(rate.argmax()),
                 ]
             stat["pelvis_cm"] = {
-                str(f): (100 * mats[round(4 * f), names.index("Pelvis"), :3, 3])
+                str(f): (100 * mats[round(8 * f), names.index("Pelvis"), :3, 3])
                 .round(3)
                 .tolist()
                 for f in [
@@ -446,27 +450,27 @@ def measure(path, work):
             }
             stat["stride_extrema_cm"] = {}
             for name, first, last in [("run", 0, 36), ("reentry", 120, 146)]:
-                z = heights[first * 4 : last * 4] * 100
+                z = heights[first * 8 : last * 8] * 100
                 stat["stride_extrema_cm"][name] = [
                     round(float(z.min()), 3),
                     round(float(z.max()), 3),
-                    first + int(z.argmin()) / 4,
-                    first + int(z.argmax()) / 4,
+                    first + int(z.argmin()) / 8,
+                    first + int(z.argmax()) / 8,
                 ]
             stat["flight"] = []
             for a, b in np.flatnonzero(
                 np.diff(np.r_[False, low.min(1) >= 0.002, False])
             ).reshape(-1, 2):
                 stat["flight"].append(
-                    [a / 4, (b - 1) / 4, round(1000 * float(low[a:b].min(1).max()), 3)]
+                    [a / 8, (b - 1) / 8, round(1000 * float(low[a:b].min(1).max()), 3)]
                 )
             print(
-                "loops", stat["loop_deltas"], stat["delta_208_prefix_240hz"], flush=True
+                "loops", stat["loop_deltas"], stat["delta_208_prefix_480hz"], flush=True
             )
             stat["plants"] = []
             for j, side in enumerate("LR"):
                 for first, last in CONTACTS[side]:
-                    block = soles[int(np.ceil(first * 4)) : int(last * 4) + 1, j]
+                    block = soles[int(np.ceil(first * 8)) : int(last * 8) + 1, j]
                     # Compare the planted heel or toe to its position during full support.
                     flat = block[np.argmin(np.ptp(block[:, :, 2], axis=1))]
                     pts = block[np.arange(len(block)), block[:, :, 2].argmin(axis=1)]
@@ -495,7 +499,7 @@ def measure(path, work):
     np.savez(work / "frames.npz", **cache)
     (work / "frames.npz").replace(work / "poses.npz")
     (HERE / "proof/checks.json").write_text(json.dumps(info, indent=2) + "\n")
-    assert stat["max_drift_mm"] < 2
+    assert stat["max_drift_mm"] < 1
     assert max(a["mm"] for a in stat["max_per_phase"]["exit"].values()) < 1
     assert max(stat["loop_deltas"].values()) < 1e-5 and stat["seam"] < 1e-5
     assert not any(stat["bvh_frame_hits"].values())

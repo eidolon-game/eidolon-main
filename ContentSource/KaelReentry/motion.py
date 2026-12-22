@@ -13,8 +13,8 @@ from scipy.interpolate import CubicHermiteSpline, CubicSpline
 HERE = Path(__file__).resolve().parent
 WORK = Path(sys.argv[-1]).resolve()
 for name, digest in {
-    "reference.py": "0ae5e9eea921db34c21564ce5f79a38a20e1fab6322d29fb9fe53bc4b52ff984",
-    "Kael.blend": "8ff597eb84bbaf976ad907382af36340d5e8fc5148a112e7fc6c4c72e149365a",
+    "reference.py": "58af4c2e9b9c8f023ebab83df5e7518d2ecc1b5f9b620353e65ddcca62f6c15d",
+    "Kael.blend": "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47",
 }.items():
     assert hashlib.sha256((WORK / name).read_bytes()).hexdigest() == digest
 sys.path.insert(0, str(WORK))
@@ -121,6 +121,10 @@ right = CubicHermiteSpline(rrows[:, 0], rrows[:, 1:], rslopes)
 
 def foot(f, side):
     y, h, angle, x = (left if side == "L" else right)(f)
+    # Match the left heel to the next running stride while it is still airborne.
+    if side == "L" and 124 < f < RUN:
+        u = ref.swing_clock(f, 124, RUN, 0.25, 0.55)
+        y, _, _, x = left(u)
     # Decelerate the heel before the first sample within 2 mm of the floor.
     if side == "R" and 126 < f < 128:
         u = min(1.0, (f - 126) / 1.75)
@@ -153,6 +157,10 @@ def pose(f, rest):
         upper, lower = rest[shin] - rest[thigh], rest[boot] - rest[shin]
         dist, clear, alpha, width = foot(f, side)
         pivot = -0.213 if alpha >= 0 else 0.079
+        # Carry the toe-to-heel roll through neutral in the air.
+        start, end = (136, 141) if side == "L" else (121, 124.5)
+        if start < f < end:
+            pivot = -0.213 + 0.292 * ref.ease((f - start) / (end - start))
         sole = Vector((rest[boot].x, pivot, 0))
         R[boot] = rot("X", alpha)
         ankle = Vector((sign * width, pivot - dist, clear)) + R[boot] @ (
@@ -211,6 +219,7 @@ def build(source, work):
                 @ delta[b.name]
                 @ base
             ).to_quaternion()
+            q.normalize()
             key = b.path_from_id("rotation_quaternion")
             authored.setdefault(key, []).append(q[:])
             if b.name == "Pelvis":

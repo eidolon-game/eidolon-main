@@ -19,17 +19,17 @@
   },
   "reference": {
     "pr": 208,
-    "commit": "0c373f7dd3cca067172fe3ba43138d38cf60edf8",
+    "commit": "3a5be88daa39874aa0e137aac2926f11a76a337c",
     "directory": "ContentSource/KaelContinuity/",
     "sha256": {
-      "Kael.blend": "8ff597eb84bbaf976ad907382af36340d5e8fc5148a112e7fc6c4c72e149365a",
-      "review.py": "8c0c7716312227f2b11e0199c35dd0fd3ab5535b95a2472cee7c06cef31b5810",
-      "motion.py": "0ae5e9eea921db34c21564ce5f79a38a20e1fab6322d29fb9fe53bc4b52ff984"
+      "Kael.blend": "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47",
+      "review.py": "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e",
+      "motion.py": "58af4c2e9b9c8f023ebab83df5e7518d2ecc1b5f9b620353e65ddcca62f6c15d"
     }
   },
   "source": {
     "file": "Reentry.blend",
-    "sha256": "fa79fa64e989eae8e0870622ed4b57dda1532852b430e04f8ce04d52167a486d",
+    "sha256": "8d4ba4a1c03d5888fee3871570abf78df8ad066fddba43cc5193e3406d794689",
     "blender": "4.3.2",
     "payload": "armature_and_actions",
     "action": [
@@ -94,7 +94,6 @@
     "brake": 72,
     "stop": 84,
     "Q": 102,
-    "first_sample_left": 114.25,
     "W": 120,
     "400_cm_s_return": 126,
     "load_right": 132,
@@ -160,7 +159,9 @@
         200,
         211
       ]
-    ]
+    ],
+    "first_sample_in_2mm_band_left": 114.125,
+    "first_sample_on_plane_left": 114.25
   },
   "input": {
     "assumption": "W at F120 during recovery. No second Q. Constant forward direction.",
@@ -171,7 +172,7 @@
   "checks": {
     "file": "proof/checks.json",
     "contact_threshold_mm": 2,
-    "rate_hz": 240,
+    "rate_hz": 480,
     "hand_hz": 120,
     "boots_cuffs_hz": 60,
     "source_reassigned_to_fresh_glb": true,
@@ -182,7 +183,9 @@
       "30",
       "60_plus_stance"
     ],
-    "fade_test": "25 combinations over F120..146, target right F126..130, durations 6/9/12/15/18 frames"
+    "fade_test": "25 combinations over F120..146, target right F126..130, durations 6/9/12/15/18 frames",
+    "protected_stance_margin_frames": 0.5,
+    "hem": "Separate Blender probe. R02 intersects boots at 219/219 frames. Fit 0/219. No mesh edits."
   },
   "review": {
     "videos": [
@@ -236,6 +239,10 @@
     "detail_frames_inclusive": [
       112,
       145
+    ],
+    "toe_peak_frames_inclusive": [
+      120,
+      124
     ]
   },
   "pending": [
@@ -251,5 +258,8 @@
     "pr": 230,
     "commit": "fb29a62a77e339b7d7ddef56f26a78636e98e965",
     "path": "ContentSource/KaelSprint/verify.py"
-  }
+  },
+  "revision": 2,
+  "previous_commit": "55cc24d00bd050b7b1b4cf3aeb70c07929b23ee8",
+  "reservation": "https://github.com/eidolon-game/eidolon-main/issues/231#issuecomment-7968709765"
 }
