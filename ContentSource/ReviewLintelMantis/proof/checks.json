@@ -1,0 +1,142 @@
+{
+  "blender": "4.3.2",
+  "reference": {
+    "bytes": 16107132,
+    "sha256": "badfda4214d42405495935931c41fcf8303c48b2f6e50a4eec032e238fd676f8",
+    "meshes": 84,
+    "primitives": 84,
+    "triangles": 56136,
+    "vertices": 39102,
+    "materials": [
+      "Amber compound eyes",
+      "Brown thoracic fascia",
+      "Calcified rib ridge",
+      "Mottled wing membrane",
+      "Pale chitin edge",
+      "Slate-green thoracic chitin",
+      "Worn obsidian keratin"
+    ],
+    "image_sha256": [
+      "2201f22fb137584812f3123cd0cd2a8fb9a63e1b7573bb29ab06768203189817",
+      "2486f5498fe8a18f520924a8fcaacbbf9df654ff0b4e7c96a8d2a6107f042753",
+      "2a5925d2d244d624d6e0c65909f4fdce6d28ca123b3146133695fe2e436127af",
+      "64461e0a5acde92e224334c7556b025f872b62d2bf0294b1eab920bdf5a540a6",
+      "69882e27885067e8802ba7faa769b8a9a4e5426015bef85b8473847cbd378894",
+      "78258e359c488c9ff21efb20ffccf3fc77cb5facc0618e78d8d646ac9ddb7252",
+      "7c3206272fd149ff78fa1876cc94bc2980e838994da0a03ad1a19f46afdffa94",
+      "8c2a3e4e59c9d331b6f9be26073f0ae29a8f28e53782f3efda4c1a49f4b5e327",
+      "8ea29b0647ed8a0efbceae3fcb181d67c19b1dc590473c3ca30a9b797916660a",
+      "a34cf6cd3e9f01700b5ac17629c767d274d751cc1497e48c19fba907c5562961",
+      "b544973d0e108ff8f90d90cc2eda7b8979f772957e82dfe885e36c9e1985a089",
+      "d5bf701e5dab6223aca151c44eee19a805fcca824c12f604a0b9971586fac71b",
+      "e34074f1f165eb32f4e3df432c8ea7299bd6bebd5bbf317e9632643a9677aed1",
+      "e91c82839b62e31c334fdec0d6695c1815cd3fc56aa1770f7a89c11e799fb285"
+    ]
+  },
+  "candidate": {
+    "bytes": 16721104,
+    "sha256": "34a8d910da0e7d03fa31328b1411c1623774cfac2d39871b57e84c8949e370fc",
+    "meshes": 1,
+    "primitives": 7,
+    "triangles": 56488,
+    "vertices": 36638,
+    "materials": [
+      "Amber compound eyes",
+      "Brown thoracic fascia",
+      "Calcified rib ridge",
+      "Mottled wing membrane",
+      "Pale chitin edge",
+      "Slate-green thoracic chitin",
+      "Worn obsidian keratin"
+    ],
+    "image_sha256": [
+      "2201f22fb137584812f3123cd0cd2a8fb9a63e1b7573bb29ab06768203189817",
+      "2486f5498fe8a18f520924a8fcaacbbf9df654ff0b4e7c96a8d2a6107f042753",
+      "2a5925d2d244d624d6e0c65909f4fdce6d28ca123b3146133695fe2e436127af",
+      "64461e0a5acde92e224334c7556b025f872b62d2bf0294b1eab920bdf5a540a6",
+      "69882e27885067e8802ba7faa769b8a9a4e5426015bef85b8473847cbd378894",
+      "78258e359c488c9ff21efb20ffccf3fc77cb5facc0618e78d8d646ac9ddb7252",
+      "7c3206272fd149ff78fa1876cc94bc2980e838994da0a03ad1a19f46afdffa94",
+      "8c2a3e4e59c9d331b6f9be26073f0ae29a8f28e53782f3efda4c1a49f4b5e327",
+      "8ea29b0647ed8a0efbceae3fcb181d67c19b1dc590473c3ca30a9b797916660a",
+      "a34cf6cd3e9f01700b5ac17629c767d274d751cc1497e48c19fba907c5562961",
+      "b544973d0e108ff8f90d90cc2eda7b8979f772957e82dfe885e36c9e1985a089",
+      "d5bf701e5dab6223aca151c44eee19a805fcca824c12f604a0b9971586fac71b",
+      "e34074f1f165eb32f4e3df432c8ea7299bd6bebd5bbf317e9632643a9677aed1",
+      "e91c82839b62e31c334fdec0d6695c1815cd3fc56aa1770f7a89c11e799fb285"
+    ]
+  },
+  "A": {
+    "source_teeth_intersect_blade": {
+      "Blade tooth -1 0": true,
+      "Blade tooth -1 1": true,
+      "Blade tooth -1 2": true,
+      "Blade tooth -1 3": true,
+      "Blade tooth 1 0": true,
+      "Blade tooth 1 1": true,
+      "Blade tooth 1 2": true,
+      "Blade tooth 1 3": true
+    },
+    "blade_tops_mm": [
+      1877.8491020202637,
+      1880.1201581954956
+    ],
+    "feet_lowest_mm": {
+      "Clinging foot -1 0": 8.615154627791831,
+      "Clinging foot -1 1": 8.615154627791831,
+      "Clinging foot -1 2": 8.615153090851646,
+      "Clinging foot 1 0": 8.615154627791831,
+      "Clinging foot 1 1": 8.615154627791831,
+      "Clinging foot 1 2": 8.615153090851646
+    },
+    "highest_pixel_at_distance": 187.4512
+  },
+  "B": {
+    "sampling_hz": 120,
+    "poses": 115,
+    "clip_seconds": 0.95,
+    "animated_rotations": 6,
+    "max_original_retained_vertex_distance_mm": 0.00025463114639023843,
+    "static_body_max_shift_mm": 0.0,
+    "feet_lowest_mm": {
+      "Clinging foot -1 0": -1.967446294770525e-05,
+      "Clinging foot -1 1": -1.3621928030005392e-06,
+      "Clinging foot -1 2": 2.0675368972433716e-05,
+      "Clinging foot 1 0": -1.967446294770525e-05,
+      "Clinging foot 1 1": -1.3621928030005392e-06,
+      "Clinging foot 1 2": 2.0675368972433716e-05
+    },
+    "joint_overlap_counts": {
+      "Upper_Fold_L": 115,
+      "Fold_Blade_L": 115,
+      "Upper_Fold_R": 115,
+      "Fold_Blade_R": 115
+    },
+    "tip_z_mm_start_frame46_end": [
+      [
+        1883.7015628814697,
+        1883.7015628814697
+      ],
+      [
+        808.6578845977783,
+        808.6578845977783
+      ],
+      [
+        862.0405197143555,
+        862.0405197143555
+      ]
+    ],
+    "tip_drop_at_frame46_mm": [
+      1075.0436782836914,
+      1075.0436782836914
+    ],
+    "minimum_distance_between_tips_mm": 478.7447452545166,
+    "floor_min_mm": -1.967446294770525e-05,
+    "min_wall_margin_mm": 117.08378791809082,
+    "min_back_margin_mm": 125.43827295303345,
+    "min_ceiling_margin_mm": 506.0681343078612,
+    "min_front_edge_margin_mm": 246.79803848266602,
+    "highest_pixel_at_distance_frame46": 219.2758,
+    "non_adjacent_intersections": []
+  }
+}

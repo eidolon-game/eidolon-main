@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-lintel-mantis-18",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/146",
+  "study": 18,
+  "status": "Studio di movimento Blender in attesa di QA",
+  "subject": "Mantide d’architrave",
+  "origin": "EIDOLON project rights holders",
+  "license": "All rights reserved",
+  "sources": [
+    {
+      "path": "Studio/Tools/scripts/creatures/make_lintel_mantis.py",
+      "git_blob": "17ba3159261602944d05ea7a417d8eafb7a09e9f",
+      "bytes": 7174,
+      "sha256": "e3f66eeeac480d54d7448feeb3f071d18ce6a342d4acd7bb6b75906ecb76d104"
+    },
+    {
+      "path": "Studio/Tools/scripts/creatures/make_catacomb_crawler.py",
+      "git_blob": "61af0fdcc6e913708c332261b8842a8855c01210",
+      "bytes": 7743,
+      "sha256": "b8e17f6c892464a8a8f52fd4a4c8b602ad2fee02a5e222ce9a9ce1f13d4aa781"
+    },
+    {
+      "path": "Studio/Tools/scripts/assets/refine_catalog_surfaces.py",
+      "git_blob": "30d268effa1ae37e2a316404a1c9cd66e1a5b050",
+      "bytes": 8216,
+      "sha256": "0317b3eb389bddf7d97fcbf596053558e14b266a89135da3383783b4d56e517d"
+    },
+    {
+      "path": "Studio/Tools/scripts/assets/surface_tiles.py",
+      "git_blob": "db937ad2f5773dd64c9db76d4d59b37ffa9d8ea0",
+      "bytes": 5080,
+      "sha256": "dd4c4fb90a628721f29e9771424c8f9afb9efb5d171db01a750313696e819d01"
+    },
+    {
+      "path": "Studio/Tools/scripts/creatures/refine_catacomb_armor.py",
+      "git_blob": "3d26d605d8f8bdcd389d74ba201a53486afe2788",
+      "bytes": 21745,
+      "sha256": "1184050db84ef95ed261d77cbe74fca442878a31f5d00b7a0ed9dd1740398420"
+    }
+  ],
+  "reference_id": "LintelMantis",
+  "migration": {
+    "repository": "eidolon-tools",
+    "evidence": "docs/migration/file.tsv",
+    "lines": [
+      1983,
+      1984,
+      2003,
+      2005,
+      2015
+    ]
+  },
+  "reference_files": [
+    {
+      "path": "Studio/Tools/COPYRIGHT.md",
+      "git_blob": "76a42851d64be25b35e4ee4788b47418d31be064",
+      "bytes": 214,
+      "sha256": "42aec3f7cbefc961316fa8903d809b090e012cd7273353c9f82845b3d4c06902"
+    },
+    {
+      "path": "docs/studio/art/creatures/first-descent-bestiary.md",
+      "git_blob": "c8934afc29794a325ef7ffe7bd4859ea83d87e07",
+      "bytes": 8430,
+      "sha256": "571bae2869a46c31b9eee0468d4c83ff62c71ab368c0ed0024b9c7a9899bc692"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    },
+    {
+      "path": "Content/Eidolon/Data/Dungeons/abyss_002_authored.json",
+      "git_blob": "0634aabf94975142448d6c46321df53ad716c77b",
+      "bytes": 3704,
+      "sha256": "ba4220dbb6d8aabaf49915f80ae3d73caa53c92e34d106af4985558b3503adaa"
+    },
+    {
+      "path": "Content/Eidolon/Data/Dungeons/abyss_003_authored.json",
+      "git_blob": "edf69eab809d07d28a27e5c03e5a9b2e194053d3",
+      "bytes": 3910,
+      "sha256": "3048cb10e08fb2ff3d18bd273a282e4fac887aa773ef8c44281a3ea44369b81f"
+    },
+    {
+      "path": "scripts/create_authored_campaign_maps.py",
+      "git_blob": "3a046c53aacc2f376aff456ab98d02638d5d4939",
+      "bytes": 7320,
+      "sha256": "f4e6f6645a0aa2031834fa92533ac0e40933003e1aa621329d40cbb76eee8778"
+    },
+    {
+      "path": "scripts/create_lintel_floor.py",
+      "git_blob": "fd0e3368cf7430defbce1a05f5a7d73216b0df16",
+      "bytes": 6746,
+      "sha256": "f1e89432f1e901714f154a9c290a871f73bce88ba4cc1bee33d7fd610a65ffb2"
+    },
+    {
+      "path": "scripts/create_ossuary_floor.py",
+      "git_blob": "ba2bfa7ac90b82e2aedd94b790d885ffa1be2a01",
+      "bytes": 6439,
+      "sha256": "9fc84fb6c205b7400baa71bd48e785f7ae5b37542909e50bff6c900524700308"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonLintelMantis.cpp",
+      "git_blob": "e2c26012639110af6ff4fe505ecb5d20f71ddd08",
+      "bytes": 7227,
+      "sha256": "9698548a760727e9074e82167814fa2559652965a4992fdb7e27aed6efb61e69"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonLintelMantisRules.h",
+      "git_blob": "640d155117290ae3ffd445560a5f447c76ed995b",
+      "bytes": 3091,
+      "sha256": "53c2611735805fa5227e338641e22af510a6c7eb69c0150585088bca58b65759"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonLintelGameMode.cpp",
+      "git_blob": "3931237fb2f00368eaa7cec15ed4948ac04954e5",
+      "bytes": 525,
+      "sha256": "062a9eedc0fd4757fce526bd40616154cc723eae83361822a3044af0067a2a08"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonAuthoredAbyssGameMode.cpp",
+      "git_blob": "6234b874eabeabc4bb3de218895ae0cbc55581d3",
+      "bytes": 14002,
+      "sha256": "7063343afedaa33eb706847b3d6ed3f434cef75744d50a14e5a49c57ae0f40e6"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    }
+  ],
+  "historical_path": "previews/art-fidelity/catacombs/LintelMantis/LintelMantis.glb",
+  "historical_git_blob": "994ff01efad9c0ce68211173c42747d3b7ee1ce0",
+  "historical_blob_matches": false,
+  "ordered_glb_sha256": "c7eab46af20c1b9184d7d4995b1b3be8a87dcc01d3322a817d1b0b7afc5c9b89",
+  "reference_git_blob": "f8f9d6855693d88aff82ea1441ff9cfc0a4d936d",
+  "reference_sha256": "badfda4214d42405495935931c41fcf8303c48b2f6e50a4eec032e238fd676f8",
+  "route": {
+    "campaign": "abyss_003",
+    "encounter": "abyss_003_lintel_encounter",
+    "creature_id": "abyss_lintel_mantis",
+    "requires_completed_floor": 2,
+    "status": "authored_graybox_unintegrated",
+    "marker": "abyss_003_lintel_mantis_01",
+    "position_cm": [
+      2300,
+      1300,
+      180
+    ],
+    "activation_cell": [
+      10,
+      6
+    ],
+    "runtime_presence_confirmed": false
+  },
+  "prior_index": "https://github.com/eidolon-game/eidolon-main/blob/327d9a5a400ebf68b244e2d5b73ca2a13af395a4/ContentSource/ReviewOssuaryTick/checkpoint.md",
+  "candidate": {
+    "path": "ContentSource/ReviewLintelMantis/LintelMantis.glb",
+    "bytes": 16721104,
+    "sha256": "34a8d910da0e7d03fa31328b1411c1623774cfac2d39871b57e84c8949e370fc"
+  },
+  "clip": {
+    "name": "Mantis18_Lower_095",
+    "fps": 60,
+    "keys": 58,
+    "rotations": 6,
+    "bones": 7,
+    "seconds": 0.95
+  },
+  "budget": {
+    "extra_triangles": 4000,
+    "bones": 7,
+    "materials": 7,
+    "images": 14,
+    "extra_bytes": 3145728
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "ffmpeg": "7.1.5",
+    "blender": "4.3.2",
+    "build_threads": 1,
+    "render_threads": 4
+  },
+  "render": {
+    "engine": "Cycles CPU",
+    "samples": 20,
+    "frame": [
+      1280,
+      720
+    ],
+    "frame_at_60hz": 46,
+    "compositing": false,
+    "denoise": false,
+    "lighting_rig": "studio only",
+    "shared_scene_used": false,
+    "poses_a": 1,
+    "poses_b": 58,
+    "movie_samples": 5,
+    "movie_size": [
+      1280,
+      452
+    ],
+    "movie_fps": 60,
+    "movie_frames": 513
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "before": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 8,
+      "hints": 0
+    },
+    "after": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "profiling": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "LintelMantis.glb": {
+      "bytes": 16721104,
+      "sha256": "34a8d910da0e7d03fa31328b1411c1623774cfac2d39871b57e84c8949e370fc"
+    },
+    "README.md": {
+      "bytes": 4867,
+      "sha256": "e66474d1a1027bc6d5e8f1ceae99f9193a8a66cd44b0f62f105b535fc15f3e79"
+    },
+    "acceptance.md": {
+      "bytes": 7914,
+      "sha256": "f16a61014b697c9ae47dff03b53d9d1ac887af64e12881cd46fbb9dc5a082cec"
+    },
+    "build.py": {
+      "bytes": 5174,
+      "sha256": "7b7fc21a964211d8c7f9abc35f18f17fe5ad5b4945a86776d4c6aa896c2c7cab"
+    },
+    "checkpoint.md": {
+      "bytes": 5965,
+      "sha256": "658c6ded1564d97e741a7544d7be40f77d8cb084e85199c51ea80756be335ce5"
+    },
+    "movie.sh": {
+      "bytes": 1699,
+      "sha256": "5d5dda6926d76e91eeb511f352872bf3d6606ff135bcf157a852ea6200efc830"
+    },
+    "proof/checks.json": {
+      "bytes": 5229,
+      "sha256": "a5cda438da339397abeb8b1127960232a6d1407b53d7774e9994b0348c0bb652"
+    },
+    "proof/close_after.png": {
+      "bytes": 1438517,
+      "sha256": "d3a48bf7835ac3eb55ebea25e2cb8e1cb467c3b5eb76073ef04ff00b78814c99"
+    },
+    "proof/close_before.png": {
+      "bytes": 1457465,
+      "sha256": "16c0974c28f13363153284c693cb6582a27439cb3545b3eddba99fc1bf4bc972"
+    },
+    "proof/distance_after.png": {
+      "bytes": 1570679,
+      "sha256": "5c39897a983b8ebb5efd4ca857d1a1fe8e8ffbc2483d1c0f759874a93d82a740"
+    },
+    "proof/distance_before.png": {
+      "bytes": 1573512,
+      "sha256": "2ae77814e9d1734c5221f6a0651e7ef16a97aa09555c1d29dcdfbddf4ff532b6"
+    },
+    "proof/motion.mp4": {
+      "bytes": 1709384,
+      "sha256": "9646f2f71689c23c0d628e62b2b41d9f8481c5c9e2e44f0bad2cf3e2ecf4c029"
+    },
+    "proof/perch_after.png": {
+      "bytes": 1755274,
+      "sha256": "87a38dfa2a4548657582219c3798756610cd008d68f54641a25c339c7bfb51bf"
+    },
+    "proof/perch_before.png": {
+      "bytes": 1757493,
+      "sha256": "f1be1be94510b2563d4fbf540914530a2075bf9ded4a6fe5be8417a555fd3c2c"
+    },
+    "proof/samples.csv": {
+      "bytes": 11678,
+      "sha256": "84d8b7a5f8bda41980b45521fa151b9500cfcc5b447d95cef801ebb2a9c9be2e"
+    },
+    "render.py": {
+      "bytes": 5702,
+      "sha256": "d2e8aa287095521309d885b82082f2e1a030ea2402bf1ef644f4dcf0b65080c4"
+    },
+    "rig.py": {
+      "bytes": 11722,
+      "sha256": "8c70c063653aa9b9c673523166ca3ac9ede6a8735bb5b48ae33f8012c3967878"
+    },
+    "verify.py": {
+      "bytes": 9125,
+      "sha256": "86ba8d23daa04048c121263eb63f78b9bb790fd999fc2bfa59459c8dd4257a73"
+    }
+  }
+}
