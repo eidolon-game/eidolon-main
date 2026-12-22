@@ -1,0 +1,240 @@
+{
+  "blender": "4.3.2",
+  "ue_5_9_0": "NON ESEGUITO",
+  "clip": "A_MortarLeech_AnchoredStudy",
+  "fps": 24,
+  "before": {
+    "sha256": "8af56d47a8f41a92d46ea12cca4cf5e9a2339179c546656a65e63b0ed11e0610",
+    "frames": 145,
+    "triangles": 122180,
+    "vertices": 67964,
+    "images": 9,
+    "rest_m": [
+      [
+        -0.571,
+        -0.527,
+        -0.017
+      ],
+      [
+        0.554,
+        0.527,
+        2.360209
+      ]
+    ],
+    "sweep_m": [
+      [
+        -0.970569,
+        -1.0839143,
+        -0.017
+      ],
+      [
+        0.6080379,
+        0.8420881,
+        2.3691285
+      ]
+    ],
+    "anchor_vertices": 6461,
+    "pads": 8,
+    "anchor_drift_mm": 0.0,
+    "pad_error_mm": 2e-06,
+    "datum_mm": 1,
+    "loop_mm": 0.0,
+    "skin_error_mm": 0.001035,
+    "tip_travel_mm": 891.039114,
+    "column_flips": 0,
+    "distal_hits": [],
+    "rigid_self_hits": {},
+    "contacts": {
+      "Filament vulnerability band / Central rigid filament": 145,
+      "Hook1 / Anchored soft column": 143,
+      "Hook1 / Collar base": 145,
+      "Hook1 / Feeding collar fold 2": 145,
+      "Hook1 / Feeding collar fold 3": 145,
+      "Hook1 / Raised annular mantle": 145,
+      "Hook1 / Upper hook hinge 1": 145,
+      "Hook2 / Anchored soft column": 145,
+      "Hook2 / Collar base": 145,
+      "Hook2 / Feeding collar fold 10": 145,
+      "Hook2 / Feeding collar fold 8": 145,
+      "Hook2 / Feeding collar fold 9": 145,
+      "Hook2 / Raised annular mantle": 145,
+      "Hook2 / Upper hook hinge 2": 145,
+      "Hook3 / Anchored soft column": 145,
+      "Hook3 / Collar base": 145,
+      "Hook3 / Feeding collar fold 14": 145,
+      "Hook3 / Feeding collar fold 15": 145,
+      "Hook3 / Feeding collar fold 16": 145,
+      "Hook3 / Raised annular mantle": 145,
+      "Hook3 / Upper hook hinge 3": 145
+    },
+    "arc": {
+      "samples": 231,
+      "occluded": 0,
+      "min_pixels": 189,
+      "min_fraction": 0.32474,
+      "frontal_px_60_to_70": [
+        439,
+        544,
+        586,
+        613,
+        630,
+        628,
+        615,
+        587,
+        545,
+        514,
+        344
+      ],
+      "min_px_by_azimuth": {
+        "-30": 440,
+        "-27": 445,
+        "-24": 447,
+        "-21": 455,
+        "-18": 458,
+        "-15": 461,
+        "-12": 468,
+        "-9": 467,
+        "-6": 479,
+        "-3": 475,
+        "0": 344,
+        "3": 203,
+        "6": 189,
+        "9": 279,
+        "12": 425,
+        "15": 481,
+        "18": 480,
+        "21": 477,
+        "24": 478,
+        "27": 480,
+        "30": 471
+      }
+    },
+    "frame65": {
+      "png_sha256": "322721d1401a8f221abba3882a0ffc1346ced3d90565112f6987b7b3648b6bfc",
+      "visible": 628,
+      "band_y": 0.45725,
+      "neighbourhood_y": 0.1858,
+      "absolute_delta_y": 0.27145
+    }
+  },
+  "after": {
+    "sha256": "cc47fef8d02684e68af86ec51f9a49b3202abcfaaf5311b4df63adfa745d2122",
+    "frames": 145,
+    "triangles": 129608,
+    "vertices": 71501,
+    "images": 15,
+    "rest_m": [
+      [
+        -0.571,
+        -0.527,
+        -0.017
+      ],
+      [
+        0.554,
+        0.527,
+        2.360209
+      ]
+    ],
+    "sweep_m": [
+      [
+        -0.9569134,
+        -1.0800817,
+        -0.017
+      ],
+      [
+        0.593418,
+        0.8219897,
+        2.3691285
+      ]
+    ],
+    "anchor_vertices": 6461,
+    "pads": 8,
+    "anchor_drift_mm": 0.0,
+    "pad_error_mm": 2e-06,
+    "datum_mm": 1,
+    "loop_mm": 0.0,
+    "skin_error_mm": 0.001035,
+    "tip_travel_mm": 891.039114,
+    "column_flips": 0,
+    "distal_hits": [],
+    "rigid_self_hits": {
+      "Hook1": 0,
+      "Hook2": 0,
+      "Hook3": 0,
+      "Filament vulnerability band": 0
+    },
+    "contacts": {
+      "Filament vulnerability band / Central rigid filament": 145,
+      "Hook1 / Anchored soft column": 143,
+      "Hook1 / Collar base": 145,
+      "Hook1 / Feeding collar fold 2": 145,
+      "Hook1 / Feeding collar fold 3": 145,
+      "Hook1 / Raised annular mantle": 145,
+      "Hook1 / Upper hook hinge 1": 145,
+      "Hook2 / Anchored soft column": 145,
+      "Hook2 / Collar base": 145,
+      "Hook2 / Feeding collar fold 10": 145,
+      "Hook2 / Feeding collar fold 8": 145,
+      "Hook2 / Feeding collar fold 9": 145,
+      "Hook2 / Raised annular mantle": 145,
+      "Hook2 / Upper hook hinge 2": 145,
+      "Hook3 / Anchored soft column": 145,
+      "Hook3 / Collar base": 145,
+      "Hook3 / Feeding collar fold 14": 145,
+      "Hook3 / Feeding collar fold 15": 145,
+      "Hook3 / Feeding collar fold 16": 145,
+      "Hook3 / Raised annular mantle": 145,
+      "Hook3 / Upper hook hinge 3": 145
+    },
+    "arc": {
+      "samples": 231,
+      "occluded": 0,
+      "min_pixels": 370,
+      "min_fraction": 0.53314,
+      "frontal_px_60_to_70": [
+        592,
+        652,
+        693,
+        724,
+        745,
+        739,
+        726,
+        693,
+        651,
+        612,
+        449
+      ],
+      "min_px_by_azimuth": {
+        "-30": 530,
+        "-27": 538,
+        "-24": 543,
+        "-21": 545,
+        "-18": 547,
+        "-15": 550,
+        "-12": 554,
+        "-9": 562,
+        "-6": 563,
+        "-3": 576,
+        "0": 449,
+        "3": 370,
+        "6": 377,
+        "9": 477,
+        "12": 588,
+        "15": 589,
+        "18": 581,
+        "21": 579,
+        "24": 571,
+        "27": 574,
+        "30": 570
+      }
+    },
+    "frame65": {
+      "png_sha256": "86642699ac130f86c027a63ab8229b6cfdd5b77585bb39f25321069ead5396a0",
+      "visible": 739,
+      "band_y": 0.60383,
+      "neighbourhood_y": 0.183,
+      "absolute_delta_y": 0.42083
+    }
+  },
+  "new_contact_frames": []
+}
