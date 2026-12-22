@@ -2,6 +2,12 @@
 
 La [direzione creativa](creative-direction.md) guida la produzione. I roster nominativi e i conteggi dei livelli seguono il [canone](../narrative/story.md). Usare gli ID dei registri di reparto quando già assegnati.
 
+## Prima Discesa · percorso e revisioni
+
+[Catalogo 3D A–M, fonti, SHA e controlli pendenti](prima-discesa-catalogo-3d.md) · [Regia #111](https://github.com/eidolon-game/eidolon-main/pull/111) · [PR #113](https://github.com/eidolon-game/eidolon-main/pull/113)
+
+Il lotto del dormitorio parte dalla lampada che indica la cuccetta in F. [Riserva #152](https://github.com/eidolon-game/eidolon-main/issues/152) per `env_asset_dorm_oil_lamp`. Brocca di G ancora mancante. Il catalogo separa le varianti revisionate da Simba dai controlli Windows e dall’import in UE 5.9.0.
+
 ## Prima Discesa · dopo il minuto
 
 [Inventario riconciliato, fonti, priorità e riserve](abisso-lotto-01.md) · [Lotto 01, sorgenti e galleria](../../../ContentSource/FirstDescentStone/README.md) · [Coordinamento #91](https://github.com/eidolon-game/eidolon-main/issues/91) · [Consegna #108](https://github.com/eidolon-game/eidolon-main/issues/108)
@@ -32,7 +38,7 @@ In `abyss_001`, tra cancello e risalita, quattro varianti originali hanno sorgen
 
 Le tre categorie di creature comprendono **325 voci di bestiario**. Ogni voce avrà un’identità, un habitat e un ruolo riconoscibile negli incontri. Rig, materiali e moduli possono servire più creature quando le differenze di forma e di comportamento restano leggibili. I **200 piani** (100 per dungeon) e gli **incontri boss** hanno conteggi propri.
 
-## Lotto 1 — Prima Discesa
+## Lotto 1 — Prima Discesa · quadro storico di partenza
 
 | Famiglia | Asset da produrre per il lotto | Stato di partenza |
 | --- | --- | --- |
