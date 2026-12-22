@@ -6,10 +6,16 @@ La [direzione creativa](creative-direction.md) guida la produzione. I roster nom
 
 [Catalogo 3D A–M, fonti, SHA e controlli pendenti](prima-discesa-catalogo-3d.md) · [Regia #111](https://github.com/eidolon-game/eidolon-main/pull/111) · [PR #113](https://github.com/eidolon-game/eidolon-main/pull/113)
 
-F · [Lampada a olio](../../../ContentSource/FirstDescentDormLamp/README.md) per individuare la cuccetta. [Consegna #152](https://github.com/eidolon-game/eidolon-main/issues/152) per `env_asset_dorm_oil_lamp`, GLB e Blender verificati, attesa Qualità. Brocca di G ancora mancante. Il catalogo separa le varianti revisionate da Simba dai controlli Windows e dall’import in UE 5.9.0.
+Quattro nuove consegne del team Simone dopo [#108](https://github.com/eidolon-game/eidolon-main/issues/108). I tre reperti obbligatori seguono la [priorità aggiornata](https://github.com/eidolon-game/eidolon-main/issues/91#issuecomment-7953904258). **4/4 esportati e riaperti in Blender, 4 in attesa di Qualità. Import UE 5.9.0 e partita NON ESEGUITI.** La brocca opzionale di G resta libera. Il catalogo separa le revisioni di Simba dai controlli Windows e dalle verifiche di Brendon in Unreal.
 
-- J · [`env_asset_veyr_drawing`](../../../ContentSource/FirstDescentVeyrDrawing/README.md) · 9288 triangoli · [#155](https://github.com/eidolon-game/eidolon-main/issues/155) · export e reimport Blender verificati, attesa Qualità. Import UE e partita NON ESEGUITI.
-- K · [`env_asset_veyr_folded_clothes`](../../../ContentSource/FirstDescentVeyrClothes/README.md) · 17416 triangoli · [#157](https://github.com/eidolon-game/eidolon-main/issues/157) · export e reimport Blender verificati, attesa Qualità. Import UE e partita NON ESEGUITI.
+| Regia | ID di produzione e prove | Uso | Triangoli | Ticket |
+|---|---|---|---:|---|
+| F | [`env_asset_dorm_oil_lamp`](../../../ContentSource/FirstDescentDormLamp/README.md) | Individuare la cuccetta | 9.504 | [#152](https://github.com/eidolon-game/eidolon-main/issues/152#issuecomment-7954057651) |
+| J | [`env_asset_veyr_drawing`](../../../ContentSource/FirstDescentVeyrDrawing/README.md) | Riconoscere la figura con la spada | 9.288 | [#155](https://github.com/eidolon-game/eidolon-main/issues/155#issuecomment-7954230718) |
+| K | [`env_asset_veyr_folded_clothes`](../../../ContentSource/FirstDescentVeyrClothes/README.md) | Confrontare le maniche sulla sedia | 17.416 | [#157](https://github.com/eidolon-game/eidolon-main/issues/157#issuecomment-7954357851) |
+| L | [`env_asset_veyr_birth_record`](../../../ContentSource/FirstDescentVeyrRecord/README.md) | Leggere la pagina dedicata alla voce sui tre anni | 16.494 | [#158](https://github.com/eidolon-game/eidolon-main/issues/158) |
+
+[Camera simulata dei reperti J–L](../../../ContentSource/FirstDescentVeyrRecord/proof/insieme.png) · [Pose e distanze](../../../ContentSource/FirstDescentVeyrRecord/proof/pose.json) · [Confronto della luce in F](../../../ContentSource/FirstDescentDormLamp/README.md#prova-dalla-corsia)
 
 ## Prima Discesa · dopo il minuto
 
