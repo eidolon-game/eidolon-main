@@ -8,6 +8,8 @@ La [direzione creativa](creative-direction.md) guida la produzione. I roster nom
 
 F · [Lampada a olio](../../../ContentSource/FirstDescentDormLamp/README.md) per individuare la cuccetta. [Consegna #152](https://github.com/eidolon-game/eidolon-main/issues/152) per `env_asset_dorm_oil_lamp`, GLB e Blender verificati, attesa Qualità. Brocca di G ancora mancante. Il catalogo separa le varianti revisionate da Simba dai controlli Windows e dall’import in UE 5.9.0.
 
+- J · [`env_asset_veyr_drawing`](../../../ContentSource/FirstDescentVeyrDrawing/README.md) · 9288 triangoli · [#155](https://github.com/eidolon-game/eidolon-main/issues/155) · export e reimport Blender verificati, attesa Qualità. Import UE e partita NON ESEGUITI.
+
 ## Prima Discesa · dopo il minuto
 
 [Inventario riconciliato, fonti, priorità e riserve](abisso-lotto-01.md) · [Lotto 01, sorgenti e galleria](../../../ContentSource/FirstDescentStone/README.md) · [Coordinamento #91](https://github.com/eidolon-game/eidolon-main/issues/91) · [Consegna #108](https://github.com/eidolon-game/eidolon-main/issues/108)

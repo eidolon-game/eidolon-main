@@ -13,6 +13,14 @@
 
 Gli ID locali mantengono il prefisso del [kit](../../../Content/Eidolon/Environment/FirstDescent/kit-manifest.json) senza cambiare il contratto. Origine dei modelli nuovi e le relative mappe PBR · team Simone, [diritti Eidolon riservati](../../../COPYRIGHT.md). Nessuna licenza di riuso esterno. L’indicazione di regia è una dipendenza narrativa. La luce di prova non prenota effetti o animazioni.
 
+## P0 · reperti di casa Veyr
+
+[Riscontro prima della produzione](https://github.com/eidolon-game/eidolon-main/issues/91#issuecomment-7954086730) · [Regia aggiornata](https://github.com/eidolon-game/eidolon-main/issues/91#issuecomment-7953904258). Le pose in cm sono locali a `env_study_home_present`. Nuove sorgenti originali del team Simone con diritti riservati. Riprese di ispezione simulate a 50 mm. Gli ID locali non cambiano la progressione.
+
+| Segmento | ID e sorgente | Posa proposta | Consegna e prove | Stato | UE 5.9.0 | Partita |
+|---|---|---|---|---|---|---|
+| J · `ch_02_sc_007_shot_001` | `env_asset_veyr_drawing` · [Il disegno di Noah sul tavolo di Lyra](../../../ContentSource/FirstDescentVeyrDrawing/README.md) | Tavolo vicino a Lyra (−40, −8, 80), Z −8°. Motivo di `text.noah_drawing` | [#155](https://github.com/eidolon-game/eidolon-main/issues/155) · [GLB](../../../ContentSource/FirstDescentVeyrDrawing/SM_Veyr_Disegno.glb) · [SHA-256 e Blender](../../../ContentSource/FirstDescentVeyrDrawing/manifest.json) · [Camera](../../../ContentSource/FirstDescentVeyrDrawing/proof/gioco.png) | Consegnato, attesa Qualità | NON ESEGUITO | NON ESEGUITO |
+
 ## Come leggere la verifica
 
 Base [main a adb3f4b](https://github.com/eidolon-game/eidolon-main/commit/adb3f4ba07edd885ff24a4c2e19faa42d2294117). All’apertura di #152, controllo dei percorsi di 95 PR aperte e dei testi di 33 ticket aperti con relativi commenti, fino alla #151. Incrocio di [manifest dei master](../../../ContentSource/FirstDescent/manifest.json), [studi di posa](../../../Content/Eidolon/Environment/FirstDescent/assembly-studies.json), [ricette](../../../Studio/Tools/environment/build_first_descent_props.py), [shot](../art/animation/first_descent_shots.json), [personaggi](../art/characters/catalog.json), [bestiario](../art/creatures/bestiary.json) e [indice degli studi fino a #141](https://github.com/eidolon-game/eidolon-main/blob/35eac87ef53e0a6466f2b3b37e7c10b2f99f2117/ContentSource/ReviewGuildLedger/checkpoint.md). Tra le PR controllate solo #113 scrive nel registro. La Gola rimane separata.
@@ -55,7 +63,7 @@ I link sul nome aprono i GLB esatti. Gli ID di zona qualificano la scena quando 
 | H–I | `env_asset_toy_wood` · [NoahToy.glb](https://github.com/eidolon-game/eidolon-main/blob/4252d8415e04f7dfefa44b4ae3a0c30124d8bd4b/ContentSource/ReviewNoahToy/NoahToy.glb) | [#117](https://github.com/eidolon-game/eidolon-main/pull/117) · 4252d84 | [Studio rivisto](https://github.com/eidolon-game/eidolon-main/issues/116#issuecomment-7934155797) | [Windows](https://github.com/eidolon-game/eidolon-main/issues/116#issuecomment-7945219990) | Cavallino, continuità con la panca vuota in D |
 | I, M | `char.noah` · [NoahVest.glb](https://github.com/eidolon-game/eidolon-main/blob/a7f955a75f527b8dc40d8ca00efbdb210ab494a1/ContentSource/ReviewNoahVest/NoahVest.glb) | [#143](https://github.com/eidolon-game/eidolon-main/pull/143) · a7f955a | [Studio rivisto](https://github.com/eidolon-game/eidolon-main/issues/142#issuecomment-7940243055) | [Windows](https://github.com/eidolon-game/eidolon-main/issues/142#issuecomment-7946151487) | Gilet blu indossato, da provare sul rig. Gli abiti piegati di K restano distinti |
 
-## Cosa manca oltre il lotto
+## Dipendenze e lacune rilevate al censimento iniziale
 
 | Regia e riferimento stabile | Stato della fonte | Dipendenza e prossimo controllo |
 |---|---|---|
@@ -66,4 +74,4 @@ I link sul nome aprono i GLB esatti. Gli ID di zona qualificano la scena quando 
 | K · `ch_02_sc_007` 003–004 | `env_asset_chair_oak` specificata. Abiti piccoli sulla sedia senza export dedicato individuato | Controllare confronto con la manica davanti a Elara |
 | L · `ch_02_sc_007` 005–006 | Registro di nascita senza fonte dedicata individuata | Confermare testo, apertura e posizione presso Darius prima di modellare. Tenere separato da #141 |
 
-J–L sono P0 secondo la [nuova richiesta 3D](https://github.com/eidolon-game/eidolon-main/blob/b11d418b85cd27a3121c578bbd58a20e4ada7b25/docs/game/prima-discesa-regia-cinque-minuti.md#richieste-3d). Ogni eventuale produzione richiede un nuovo controllo di diritti, posizione, assegnazioni e ID. Le creature di altri piani in #112, #125, #145, #147 e #149 sono fuori da questo percorso.
+Le righe J–L qui sopra descrivono il punto di partenza. Per gli asset consegnati fa fede la tabella P0 in alto. J–L sono P0 secondo la [nuova richiesta 3D](https://github.com/eidolon-game/eidolon-main/blob/b11d418b85cd27a3121c578bbd58a20e4ada7b25/docs/game/prima-discesa-regia-cinque-minuti.md#richieste-3d). Ogni eventuale produzione richiede un nuovo controllo di diritti, posizione, assegnazioni e ID. Le creature di altri piani in #112, #125, #145, #147 e #149 sono fuori da questo percorso.
