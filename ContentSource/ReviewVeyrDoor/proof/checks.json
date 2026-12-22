@@ -1,0 +1,381 @@
+{
+  "before": {
+    "sha256": "9adfd48bc9c9d177ce3eb99344ef1c937971c0ea62a3b382fa91abfbef5a7a89",
+    "bytes": 5010228,
+    "triangles": 14340,
+    "vertices": 27200,
+    "primitives": 9,
+    "materials": 9,
+    "door_triangles": 1980,
+    "door_triangles_by_material_index": [
+      1584,
+      0,
+      264,
+      36,
+      36,
+      0,
+      60,
+      0,
+      0
+    ],
+    "door_parts": 33,
+    "components": 239,
+    "images": 12,
+    "pull_center_gltf_m": [
+      0.463,
+      1.075,
+      0.252
+    ],
+    "outside_attributes_sha256": "5d4db73767f193669f99350fa7d4d34aaefadd6199c4a30b7154f0d641d98943",
+    "bounds_gltf_m": [
+      [
+        -2.937922,
+        -0.000338,
+        -0.14553
+      ],
+      [
+        2.937744,
+        3.662885,
+        0.669664
+      ]
+    ],
+    "outside_triangles": 12360,
+    "texels": 3145728,
+    "door_maps": [
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 107222,
+        "sha256": "45a6e51d3fbccc6c82cef1a530eb61f7affefee35f497cac719dbdf6abbf07c1"
+      },
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 655161,
+        "sha256": "332c64330dff77a30e073c0dc3e7c847fd087d9fd5f9e720bab026208df83b00"
+      },
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 321956,
+        "sha256": "835e6387cc7812d638f2469582ebbc97e0e7fa9cd264d937ba7cedc05f51a584"
+      },
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 127363,
+        "sha256": "baac7c8f5cb0d672bda53d3ed01a25189dda3e841a90893aad66a625f90e8e1c"
+      },
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 654727,
+        "sha256": "4356ca9eb9721a063a942a7be280faeb4400478ae23b6514a6246a566abe7ca4"
+      },
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 320764,
+        "sha256": "bddfb140aaa617b2505dea3c589a8c090c0f74ed842084510ddbb28bf2c3cb59"
+      }
+    ],
+    "reimport": {
+      "blender": "4.3.2",
+      "triangles": 14340,
+      "slots": 9,
+      "components": 239,
+      "door_parts": 33,
+      "connected_to_wood": 20,
+      "plate_gap_mm": 18.5,
+      "signed_radial_tip_clearance_vs_nominal_arch_mm": [
+        -55.46,
+        94.95
+      ],
+      "other_facade_hits_by_part_center_m": [
+        [
+          -0.623,
+          1.19047,
+          0.097
+        ],
+        [
+          -0.445,
+          1.29301,
+          0.097
+        ],
+        [
+          -0.267,
+          1.34433,
+          0.097
+        ],
+        [
+          0.267,
+          1.34433,
+          0.097
+        ],
+        [
+          0.445,
+          1.29301,
+          0.097
+        ],
+        [
+          0.623,
+          1.19047,
+          0.097
+        ]
+      ],
+      "nonadjacent_self_intersections_within_parts": 0
+    }
+  },
+  "after": {
+    "sha256": "74aca7263434410ea27e7b68114c5011e0ebc6cc59c204060f6c4cb1bab8bb6c",
+    "bytes": 4068184,
+    "triangles": 14792,
+    "vertices": 28164,
+    "primitives": 9,
+    "materials": 9,
+    "door_triangles": 2432,
+    "door_triangles_by_material_index": [
+      0,
+      0,
+      2128,
+      0,
+      304,
+      0,
+      0,
+      0,
+      0
+    ],
+    "door_parts": 36,
+    "components": 242,
+    "images": 12,
+    "pull_center_gltf_m": [
+      0.463,
+      1.075,
+      0.252
+    ],
+    "outside_attributes_sha256": "5d4db73767f193669f99350fa7d4d34aaefadd6199c4a30b7154f0d641d98943",
+    "bounds_gltf_m": [
+      [
+        -2.937922,
+        -0.000338,
+        -0.14553
+      ],
+      [
+        2.937744,
+        3.662885,
+        0.669664
+      ]
+    ],
+    "outside_triangles": 12360,
+    "texels": 3145728,
+    "door_maps": [
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 137375,
+        "sha256": "73de7ba554de1500bd8d5d8f7f034e026a135c90ef9bec6207a3345fc2e481ab"
+      },
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 316319,
+        "sha256": "2f1765cb7c3eadc7df397e8ef272dfb64c5d80c65d4ddedb0c85cbd1c82cea81"
+      },
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 333785,
+        "sha256": "124f1ecbbb99a253d41fc7ed628c235329e4a21ce53e8847d43b45b7c380f382"
+      },
+      {
+        "size": [
+          512,
+          1024
+        ],
+        "bytes": 225909,
+        "sha256": "1b00e5652547f42d74e073e90d038aef6bcf1364db841fc7d1e63b0edc27c057"
+      },
+      {
+        "size": [
+          256,
+          512
+        ],
+        "bytes": 137077,
+        "sha256": "84ef859fd7414277531b1a0fc668de988eb54aeeedbbf31cc2c372ba2323a8ed"
+      },
+      {
+        "size": [
+          256,
+          512
+        ],
+        "bytes": 45761,
+        "sha256": "e5784556fa7de4aed5d48a8b07a43cc3a33681423a4d0e2abfcc11214e130181"
+      }
+    ],
+    "closed_edges": 3648,
+    "basis_checked": true,
+    "reimport": {
+      "blender": "4.3.2",
+      "triangles": 14792,
+      "slots": 9,
+      "components": 242,
+      "door_parts": 36,
+      "connected_to_wood": 36,
+      "plate_gap_mm": -6.0,
+      "signed_radial_tip_clearance_vs_nominal_arch_mm": [
+        10.0,
+        10.0
+      ],
+      "other_facade_hits_by_part_center_m": [],
+      "nonadjacent_self_intersections_within_parts": 0
+    }
+  },
+  "delta": {
+    "bytes": -942044,
+    "triangles": 452,
+    "vertices": 964,
+    "materials": 0,
+    "primitives": 0,
+    "images": 0,
+    "texels": 0,
+    "door_parts": 3,
+    "outside_triangles": 0
+  },
+  "preserved_original_images": 6,
+  "preserved_other_materials": 7,
+  "same_node_and_scene": true,
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "proof": {
+    "square": {
+      "before": {
+        "pixels": [
+          1440,
+          810
+        ],
+        "grip": {
+          "centerline_width_px": 33.88,
+          "lower_arc_luma_8bit": 79.35,
+          "inside_luma_8bit": 25.95,
+          "difference": 53.4
+        }
+      },
+      "after": {
+        "pixels": [
+          1440,
+          810
+        ],
+        "grip": {
+          "centerline_width_px": 33.88,
+          "lower_arc_luma_8bit": 133.75,
+          "inside_luma_8bit": 40.49,
+          "difference": 93.26
+        }
+      }
+    },
+    "return": {
+      "before": {
+        "pixels": [
+          1440,
+          810
+        ],
+        "grip": {
+          "centerline_width_px": 43.0,
+          "lower_arc_luma_8bit": 113.02,
+          "inside_luma_8bit": 29.21,
+          "difference": 83.81
+        }
+      },
+      "after": {
+        "pixels": [
+          1440,
+          810
+        ],
+        "grip": {
+          "centerline_width_px": 43.0,
+          "lower_arc_luma_8bit": 150.41,
+          "inside_luma_8bit": 56.44,
+          "difference": 93.97
+        }
+      }
+    },
+    "leaf": {
+      "before": {
+        "pixels": [
+          1280,
+          720
+        ],
+        "grip": {
+          "centerline_width_px": 41.08,
+          "lower_arc_luma_8bit": 86.31,
+          "inside_luma_8bit": 23.53,
+          "difference": 62.78
+        }
+      },
+      "after": {
+        "pixels": [
+          1280,
+          720
+        ],
+        "grip": {
+          "centerline_width_px": 41.08,
+          "lower_arc_luma_8bit": 137.62,
+          "inside_luma_8bit": 45.77,
+          "difference": 91.85
+        }
+      }
+    },
+    "ring": {
+      "before": {
+        "pixels": [
+          1280,
+          720
+        ],
+        "grip": {
+          "centerline_width_px": 345.53,
+          "lower_arc_luma_8bit": 95.32,
+          "inside_luma_8bit": 25.09,
+          "difference": 70.23
+        }
+      },
+      "after": {
+        "pixels": [
+          1280,
+          720
+        ],
+        "grip": {
+          "centerline_width_px": 345.53,
+          "lower_arc_luma_8bit": 143.55,
+          "inside_luma_8bit": 47.55,
+          "difference": 96.0
+        }
+      }
+    },
+    "approach": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 444,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_read_frames": "48"
+    }
+  }
+}
