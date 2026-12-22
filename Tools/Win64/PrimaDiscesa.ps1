@@ -9,6 +9,9 @@
     Le cartelle dei lettori B1, B2 e B3 possono essere checkout separati.
     Movimento apre solo AbyssFloor001 da profilo vuoto per il confronto
     di 15 s prima dell'incontro. Non accredita il minuto o la campagna.
+    Minuto richiede la variante S1, un profilo vuoto e il lettore B2.
+    Dopo i 15 s osserva la sala, affronta un solo Strisciante e ripassa
+    il varco senza accrediti o scritture. Verificare a parte tutte le immagini.
     Rientro prova una sconfitta in combattimento e il ritorno al checkpoint
     con il comando di gioco. Usare un profilo nuovo, senza -Riprendi.
 #>

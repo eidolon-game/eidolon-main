@@ -20,6 +20,19 @@ namespace PrimaDiscesaQA
         return {0., 90.};
     }
 
+    // Dopo il confronto con la camminata si osservano i lati della sala e il varco.
+    // Coordinate dei punti di passaggio, velocità in cm/s e angolo della visuale.
+    struct FMark
+    {
+        double X, Y, Speed, ViewYaw;
+    };
+
+    constexpr FMark Survey[] = {
+        {1580., 900., 60., 55.}, {1200., 900., 60., 180.},
+        {1200., 235., 60., -90.}, {1690., 235., 60., 0.},
+        {1690., 500., 60., 70.}, {1200., 500., 60., 0.}
+    };
+
     static_assert(Walk(0.).Speed == 0. && Walk(15.).Speed == 0.);
     static_assert(Walk(10.5).Yaw == 45. && Walk(12.).Yaw == 90.);
 }

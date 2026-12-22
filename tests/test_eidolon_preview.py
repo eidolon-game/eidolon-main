@@ -220,9 +220,126 @@ Require-Rejection { Confirm-EidolonRuntime ($log+' EIDOLON_CHECKPOINT operation=
 Require-Rejection { Confirm-EidolonRuntime ($log+' PD_ENEMY id=99') 124 $guid Movimento }
 """)
         script = (TOOLS / "Sessione.ps1").read_text(encoding="utf-8")
-        section = script.split("if ($motion) {")[-1].split("} elseif (!$second)")[0]
+        section = script.split("if ($isolated) {")[-1].split("} elseif (!$second)")[0]
         self.assertIn("@('--movimento',$log)", section)
-        self.assertNotIn("$report.partita = 'PASS'", section)
+        solo, minuto = section.split("if ($minute) {")
+        self.assertNotIn("$report.partita = 'PASS'", solo)
+        self.assertIn("@('--registro',$log)", minuto)
+        self.assertIn("$report.minuto = 'PASS'", minuto)
+        self.assertNotIn("Get-EidolonSlotHash", section)
+
+    def test_minute_incomplete_noah_log_is_rejected(self):
+        # Controesempio di #92. Il vecchio controllo accettava questa sequenza.
+        ps(r"""
+$guid='F'*32
+$log = @'
+LogInit: Build Configuration: Development
+LogTemp: Display: PD_DRIVER mode=assisted route=Minuto pad_buttons=0
+LogTemp: Display: EIDOLON_QA event=start profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF run=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA pid=124 ticks=100
+LogTemp: Display: EIDOLON_QA event=slot occupied=0
+LogTemp: Display: [KAEL] Corpo attivo /Game/Eidolon/Characters/Kael/R03Fit/SK_Kael.SK_Kael, 8 clip
+LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/AbyssFloor001 t=8.5
+LogTemp: Display: PD_SHOT request=Eidolon_Minuto_0001_Abisso t=9.6 frame=78
+LogTemp: Display: PD_INPUT key=SpaceBar t=10.4
+LogTemp: Display: PD_JUMP t=10.5
+LogTemp: Display: PD_LAND t=11.4
+LogTemp: Display: PD_INPUT key=Q t=12.4
+LogTemp: Display: PD_DODGE t=12.5
+LogTemp: Display: PD_WAIT_ENCOUNTER t=12.8
+LogTemp: Display: PD_ENEMY id=68 t=13.0 x=1500.0 y=500.0 rig=1
+LogTemp: Display: PD_INPUT key=LeftMouseButton t=13.4
+LogTemp: Display: PD_DEFEAT id=68 t=16.0
+LogTemp: Display: PD_GATE t=22.0 x=2056.0 y=500.0 defeated=1
+LogTemp: Display: EIDOLON_WIN route=Minuto result=PASS reason=input_path elapsed=61.000 enemies=1 defeated=1 jump=1 land=1 dodge=1 crossed=1 requests=1
+LogTemp: Display: EIDOLON_QA event=stop profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF run=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA pid=124 ticks=600
+LogExit: Exiting.
+'@
+Require-Rejection { Confirm-EidolonRuntime $log 124 $guid Minuto }
+foreach ($edit in @(@('61.000','59.000'),@('PD_DEFEAT id=68','PD_DEFEAT id=69'),@('PD_WAIT_ENCOUNTER','X'))) {
+    Require-Rejection { Confirm-EidolonRuntime ($log.Replace($edit[0],$edit[1])) 124 $guid Minuto }
+}
+""")
+
+    def test_minute_joins_game_input_and_actor_identity(self):
+        # Sintesi delle due tracce, senza attestare gli appoggi o la qualità delle clip.
+        # B2 controlla a parte l'intero contenuto dei campioni MOV15 nel processo reale.
+        ps(r"""
+$samples = (0..150 | ForEach-Object {
+    $time = ([double]$_ / 10).ToString('F6', [Globalization.CultureInfo]::InvariantCulture)
+    'LogTemp: Display: EIDOLON_MOV15 {"t":'+$time+',"frame":'+($_+50)+'}'
+}) -join [Environment]::NewLine
+$guid='F'*32
+$log = @'
+LogInit: Build Configuration: Development
+LogTemp: Display: PD_DRIVER mode=assisted route=Minuto pad_buttons=0
+LogTemp: Display: EIDOLON_QA event=start profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF run=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA pid=124 ticks=100
+LogTemp: Display: EIDOLON_QA event=slot occupied=0
+LogTemp: Display: [KAEL] Corpo attivo /Game/Eidolon/Characters/Kael/R03Fit/SK_Kael.SK_Kael, 8 clip
+LogTemp: Display: PD_MAP name=/Game/Eidolon/Maps/AbyssFloor001 t=8.5
+LogTemp: Display: PD_SHOT request=Eidolon_Minuto_0001_Abisso t=9.6 frame=78
+LogTemp: Display: EIDOLON_MINUTE event=entry t=0.0000 x=100.00 y=500.00 id=17
+LogTemp: Display: PD_STEP chapter=1 cursor=0 t=9.9
+LogTemp: Display: PD_INPUT key=SpaceBar t=10.4
+LogTemp: Display: PD_JUMP t=10.5
+LogTemp: Display: EIDOLON_MINUTE event=jump t=1.9000 x=244.00 y=500.00 id=17
+LogTemp: Display: EIDOLON_MINUTE event=land t=2.9000 x=247.00 y=500.00 id=17
+LogTemp: Display: PD_LAND t=11.4
+LogTemp: Display: PD_INPUT key=Q t=12.4
+LogTemp: Display: EIDOLON_MINUTE event=dodge t=3.9000 x=451.00 y=500.00 id=17
+LogTemp: Display: PD_DODGE t=12.5
+LogTemp: Display: EIDOLON_MINUTE event=checkpoint t=4.0000 x=480.00 y=500.00 id=17
+LogTemp: Display: EIDOLON_MINUTE event=movement t=8.0000 x=1100.00 y=500.00 id=17
+SAMPLES
+LogTemp: Display: PD_WAIT_ENCOUNTER t=31.6
+LogTemp: Display: EIDOLON_MINUTE event=ready t=23.0000 x=1702.00 y=710.00 id=17
+LogTemp: Display: PD_SURVEY step=1 t=35.1 x=1580.00 y=900.00
+LogTemp: Display: PD_SURVEY step=2 t=41.4 x=1200.00 y=900.00
+LogTemp: Display: PD_SURVEY step=3 t=52.6 x=1200.00 y=235.00
+LogTemp: Display: PD_SURVEY step=4 t=60.8 x=1690.00 y=235.00
+LogTemp: Display: PD_SURVEY step=5 t=65.0 x=1690.00 y=500.00
+LogTemp: Display: PD_SURVEY step=6 t=73.0 x=1200.00 y=500.00
+LogTemp: Display: PD_INPUT key=E t=73.2
+LogTemp: Display: EIDOLON_MINUTE event=spawn t=64.7000 x=1500.00 y=500.00 id=68
+LogTemp: Display: PD_ENEMY id=68 t=73.3 x=1500.0 y=500.0 rig=1
+LogTemp: Display: PD_INPUT key=LeftMouseButton t=74.0
+LogTemp: Display: PD_DEFEAT id=68 t=77.0
+LogTemp: Display: EIDOLON_MINUTE event=defeat t=68.5000 x=1420.00 y=500.00 id=68
+LogTemp: Display: EIDOLON_MINUTE event=exit t=73.5000 x=2056.00 y=500.00 id=17
+LogTemp: Display: PD_GATE t=82.1 x=2056.0 y=500.0 defeated=1
+LogTemp: Display: PD_REPASS step=outbound t=83.0 x=2161.00 y=500.00 wall=74.5
+LogTemp: Display: PD_REPASS step=inside t=85.2 x=1899.00 y=500.00 wall=76.7
+LogTemp: Display: PD_REPASS step=outside t=87.5 x=2161.00 y=500.00 wall=79.0
+LogTemp: Display: EIDOLON_WIN route=Minuto result=PASS reason=input_path elapsed=89.500 enemies=1 defeated=1 jump=1 land=1 dodge=1 crossed=1 requests=1
+LogTemp: Display: EIDOLON_QA event=stop profile=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF run=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA pid=124 ticks=600
+LogExit: Exiting.
+'@
+$log = $log.Replace('SAMPLES',$samples)
+$seen = Confirm-EidolonRuntime $log 124 $guid Minuto
+if ($seen.sala.strisciante -cne '68' -or $seen.sala.campioni -ne 151 -or $seen.sala.secondi_al_varco -ne 73.5) { throw 'Dati incrociati errati' }
+$pad = $log.Replace('pad_buttons=0','pad_buttons=1').Replace('key=SpaceBar','key=Gamepad_FaceButton_Bottom').Replace('key=Q','key=Gamepad_FaceButton_Right').Replace('key=E ','key=Gamepad_FaceButton_Left ').Replace('key=LeftMouseButton','key=Gamepad_RightShoulder')
+$null = Confirm-EidolonRuntime $pad 124 $guid Minuto
+$retry = $log.Replace('PD_INPUT key=E t=73.2',"PD_INPUT key=E t=71.9"+[Environment]::NewLine+"LogTemp: Display: PD_INPUT key=E t=73.2")
+if ((Confirm-EidolonRuntime $retry 124 $guid Minuto).sala.azioni -ne 2) { throw 'Nuovo tentativo perso' }
+foreach ($edit in @(
+    @('occupied=0','occupied=1'),@('event=entry','event=unknown'),@('event=land','event=jump'),
+    @('x=247.00 y=500.00 id=17','x=247.00 y=500.00 id=18'),@('dodge t=3.9000','dodge t=2.0000'),
+    @('event=checkpoint','event=movement_reset'),@('ready t=23.0000','ready t=22.7500'),
+    @('PD_INPUT key=E ','PD_INPUT key=F '),@('PD_WAIT_ENCOUNTER','PD_OTHER'),@('PD_SURVEY step=3','PD_SURVEY step=4'),
+    @('x=1500.00 y=500.00 id=68','x=1500.00 y=500.00 id=80'),@('id=68','id=17'),
+    @('x=1420.00 y=500.00 id=68','x=1420.00 y=500.00 id=69'),@('PD_ENEMY id=68','PD_ENEMY id=64'),
+    @('PD_DEFEAT id=68','PD_DEFEAT id=70'),@('PD_INPUT key=LeftMouseButton','PD_INPUT key=E'),
+    @('event=exit','event=spawn'),@('exit t=73.5000','exit t=59.0000'),@('x=2056.00','x=2054.99'),
+    @('x=2056.00 y=500.00','x=2056.00 y=533.01'),@('y=500.0 defeated=1','y=466.9 defeated=1'),
+    @('wall=74.5','wall=59.5'),@('x=1899.00','x=2099.00'),@('step=inside','step=outside'),
+    @('EIDOLON_MOV15','NOT_MOV15'),@('15.000000,','14.999999,'),@('elapsed=89.500','elapsed=59.000')
+)) { Require-Rejection { Confirm-EidolonRuntime ($log.Replace($edit[0],$edit[1])) 124 $guid Minuto } }
+foreach ($extra in @('EIDOLON_CHECKPOINT operation=written','EIDOLON_MINUTE event=exit t=78.0000 x=2160.00 y=500.00 id=17',
+    'EIDOLON_MINUTE event=rejected','PD_INPUT key=E t=75.0','EIDOLON_QA event=completed')) {
+    Require-Rejection { Confirm-EidolonRuntime ($log+[Environment]::NewLine+"LogTemp: Display: $extra") 124 $guid Minuto }
+}
+Require-Rejection { Confirm-EidolonRuntime ($log.Replace('PD_SURVEY step=1',"PD_INPUT key=E t=34.9"+[Environment]::NewLine+"LogTemp: Display: PD_SURVEY step=1")) 124 $guid Minuto }
+Require-Rejection { Confirm-EidolonRuntime $log 124 $guid Noah }
+""")
 
     def test_defeat_is_not_a_process_restart(self):
         ps(r"""

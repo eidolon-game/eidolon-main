@@ -116,7 +116,8 @@ namespace PrimaDiscesaQA
         bool bJumpPressed = false, bAirborne = false, bLanded = false, bDodgePressed = false;
         bool bDodged = false, bCrossed = false, bWindup = false, bClosed = false;
         bool bGamepad = false;
-        int32 Hits = 0;
+        int32 Hits = 0, Mark = 0, Pass = 0, WakeAttempts = 0;
+        double StartClock = 0.;
         float LastHp = 1.f;
         double DeathAt = -1.;
         bool bRestart = false, bReturned = false;
@@ -327,7 +328,7 @@ namespace PrimaDiscesaQA
             Drive.Move(TargetYaw, Offset.Size2D() > 118. ? 132. : 0., TargetYaw);
         }
 
-        void Minute(AEidolonCharacter& Player, const FDrive& Drive)
+        void Minute(const AEidolonGameMode& Mode, AEidolonCharacter& Player, const FDrive& Drive)
         {
             // Le regole dello scenario e l'attivazione dello Strisciante appartengono al gioco.
             // Se la variante isolata manca o compare un nemico prima del tempo, la prova fallisce.
@@ -363,26 +364,68 @@ namespace PrimaDiscesaQA
                 else UE_LOG(LogTemp, Display, TEXT("PD_WAIT_ENCOUNTER t=%.4f"), Time);
                 return;
             }
-            if (Enemy.IsValid()) Fight(Player, Drive);
-            else if (Defeated == 1 && Gate.IsValid() && !Gate->GetActorEnableCollision())
+            if (!Enemies) return Wake(Mode, Player, Drive);
+            if (Enemy.IsValid()) return Fight(Player, Drive);
+            if (Defeated != 1 || Gate->GetActorEnableCollision())
+                return Finish(false, TEXT("missing_defeat"));
+            if (!bCrossed)
             {
-                if (bCrossed)
+                const FVector Delta = FVector(1810., 500., 98.) - Position;
+                if (FMath::Abs(Delta.Y) > 10. || Delta.X > 15.)
+                    Drive.Move(Delta.Rotation().Yaw, FMath::Min(160., Delta.Size2D() * 3.), 0.);
+                else Drive.Move(0., 130., 0.);
+                return;
+            }
+
+            // Si torna indietro usando gli assi, poi si ripassa senza un secondo credito.
+            const bool bReturn = Pass == 1;
+            if (bReturn ? Position.X > 1900. : Position.X < 2160.)
+            {
+                Drive.Move(bReturn ? 180. : 0., 125., 0.);
+                return;
+            }
+            if (!Player.GetCharacterMovement()->IsMovingOnGround()) return;
+            const TCHAR* Label = Pass == 0 ? TEXT("outbound") : bReturn ? TEXT("inside") : TEXT("outside");
+            UE_LOG(LogTemp, Display, TEXT("PD_REPASS step=%s t=%.4f x=%.2f y=%.2f wall=%.4f"),
+                Label, Time, Position.X, Position.Y, FPlatformTime::Seconds() - StartClock);
+            Capture(Label);
+            if (++Pass == 3) ExitAt = Time + 2.;
+        }
+
+        void Wake(const AEidolonGameMode& Mode, AEidolonCharacter& Player, const FDrive& Drive)
+        {
+            // Si legge lo stesso suggerimento di gioco mostrato al giocatore.
+            // La prova rimane compilabile anche su una base senza la variante S1.
+            const FVector Here = Player.GetActorLocation();
+            if (WakeAttempts == 0)
+            {
+                if (!Mode.GetPrompt().EndsWith(TEXT("(E / X).")))
                 {
-                    if (Position.X >= 2160. && ExitAt < 0.)
-                    {
-                        Capture(TEXT("Oltre"));
-                        ExitAt = Time + 2.;
-                    }
-                    else if (ExitAt < 0.) Drive.Move(0., 125., 0.);
+                    if (Time > WalkStart + 19.) Finish(false, TEXT("not_ready"));
+                    return;
                 }
-                else
+                if (Mark < static_cast<int32>(UE_ARRAY_COUNT(Survey)))
                 {
-                    const FVector Delta = FVector(1810., 500., 98.) - Position;
-                    if (FMath::Abs(Delta.Y) > 10. || Delta.X > 15.)
-                        Drive.Move(Delta.Rotation().Yaw, FMath::Min(160., Delta.Size2D() * 3.), 0.);
-                    else Drive.Move(0., 130., 0.);
+                    const auto& Target = Survey[Mark];
+                    const FVector Delta = FVector(Target.X, Target.Y, Here.Z) - Here;
+                    if (Delta.Size2D() > 8.)
+                    {
+                        Drive.Move(Delta.Rotation().Yaw, FMath::Min(Target.Speed, Delta.Size2D() * 3.), Target.ViewYaw);
+                        return;
+                    }
+                    ++Mark;
+                    UE_LOG(LogTemp, Display, TEXT("PD_SURVEY step=%d t=%.4f x=%.2f y=%.2f"), Mark, Time, Here.X, Here.Y);
+                    Capture(TEXT("Sala"));
+                    return;
                 }
             }
+            Drive.Move(0., 0., 0.);
+            if (Time < NextKey) return;
+            if (WakeAttempts >= 3) return Finish(false, TEXT("no_spawn"));
+            if (Player.GetVelocity().Size2D() > 3. || !Player.GetCharacterMovement()->IsMovingOnGround()
+                || FVector::Dist2D(Here, FVector(1500., 500., Here.Z)) <= 92.) return;
+            if (Press(Drive.PC, bGamepad ? EKeys::Gamepad_FaceButton_Left : EKeys::E, 1.3))
+                ++WakeAttempts;
         }
 
         void Tick(UWorld* World, ELevelTick TickType, float Dt)
@@ -417,6 +460,7 @@ namespace PrimaDiscesaQA
                 {
                     const bool bOccupied = UGameplayStatics::DoesSaveGameExist(EidolonCampaignProbe::Get().Slot, 0);
                     if (bOccupied != IsResume() || bMinute != bFloor) return Finish(false, TEXT("start"));
+                    StartClock = FPlatformTime::Seconds();
                     bStarted = true;
                 }
                 else if (bMinute || IsResume()) return Finish(false, TEXT("travel"));
@@ -456,8 +500,8 @@ namespace PrimaDiscesaQA
             const FVector Here = Player->GetActorLocation();
             const int32 Chapter = State->CurrentChapter().Id;
             const int32 Cursor = State->GetFirstDescentCursor();
-            if (bMovementOnly && (Chapter != 1 || Cursor != 0 || !bFloor || !Gate.IsValid()
-                || !Gate->GetActorEnableCollision()))
+            if (bMinute && (Chapter != 1 || Cursor != 0 || !bFloor || !Gate.IsValid()
+                || Gate->GetActorEnableCollision() != (Defeated == 0)))
                 return Finish(false, TEXT("motion_state"));
             if (Chapter != LastChapter || Cursor != LastCursor)
             {
@@ -497,10 +541,14 @@ namespace PrimaDiscesaQA
             if (bFloor)
             {
                 if (!Gate.IsValid()) return Finish(false, TEXT("gate_lost"));
+                if (bMinute && Here.X >= 1950. && Here.X <= 2110. && FMath::Abs(Here.Y - 500.) > 33.)
+                    return Finish(false, TEXT("off_axis"));
                 if (!bCrossed && Here.X >= 2055.)
                 {
-                    if (!bClosed || Gate->GetActorEnableCollision() || FMath::Abs(Here.Y - 500.) > 34.)
+                    if (!bClosed || Gate->GetActorEnableCollision() || FMath::Abs(Here.Y - 500.) > 33.)
                         return Finish(false, TEXT("crossing"));
+                    if (bMinute && (Defeated != 1 || Time < 60. || FPlatformTime::Seconds() - StartClock < 60.))
+                        return Finish(false, TEXT("early_exit"));
                     bCrossed = true;
                     UE_LOG(LogTemp, Display, TEXT("PD_GATE t=%.4f x=%.2f y=%.2f defeated=%d"), Time, Here.X, Here.Y, Defeated);
                     Capture(TEXT("Cancello"));
@@ -517,12 +565,12 @@ namespace PrimaDiscesaQA
                     if (Cursor == 1 && !bRestart && !Enemies) return Approach(*Mode, *Player, Drive, true);
                     return Recovery(*Player, Drive);
                 }
-                if (bMinute && (Enemies > 1 || ((!bWalkingDone || bMovementOnly) && Enemies))) return Finish(false, TEXT("spawn"));
+                if (bMinute && (Enemies > 1 || ((!bWalkingDone || bMovementOnly || !WakeAttempts) && Enemies))) return Finish(false, TEXT("spawn"));
                 if (!bDodged || Player->IsDodging() || Player->GetCharacterMovement()->IsFalling())
                 {
                     if (!Traverse(*Player, Drive)) return;
                 }
-                if (bMinute) return Minute(*Player, Drive);
+                if (bMinute) return Minute(*Mode, *Player, Drive);
                 if (Enemy.IsValid()) return Fight(*Player, Drive);
             }
             else if ((Route == TEXT("Gilda") && Chapter == 2 && Cursor == 1)

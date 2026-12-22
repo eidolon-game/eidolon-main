@@ -460,6 +460,87 @@ function Confirm-EidolonRecovery {
     if ($hp -ne 0) { throw 'Salute non esaurita prima del rientro' }
 }
 
+function Confirm-EidolonMinute {
+    # I due osservatori aggiornano nello stesso fotogramma, anche in ordine inverso.
+    # Il tempo del gioco parte al contatto con il suolo, quello del driver in Tick.
+    param([string]$Text,[int]$Start,[int]$End,[double]$Seconds)
+    if ($Seconds -lt 60 -or $Text -match 'EIDOLON_CHECKPOINT |event=completed|PD_MOV_END |PD_RETURN |PD_DEATH ') {
+        throw 'Minuto troppo breve o profilo di campagna non isolato'
+    }
+    $tags = [regex]::Matches($Text, '(?m)LogTemp: Display: EIDOLON_MINUTE event=(\w+) t=(\d+\.\d+) x=(\d+\.\d+) y=(\d+\.\d+) id=([1-9]\d*)\r?$')
+    $order = ($tags | ForEach-Object { $_.Groups[1].Value }) -join ','
+    if ($order -cnotmatch '^entry,jump,land,(dodge,checkpoint|checkpoint,dodge),movement,ready,spawn,defeat,exit$' -or
+        [regex]::Matches($Text, 'LogTemp: Display: EIDOLON_MINUTE\b').Count -ne $tags.Count -or
+        $tags[0].Index -le $Start -or $tags[-1].Index -ge $End) { throw 'Sequenza S1 assente, interrotta o duplicata' }
+    $s = @{}
+    $last = -1.
+    foreach ($row in $tags) {
+        $parts = $row.Groups
+        $name = $parts[1].Value
+        $actor = $parts[5].Value
+        $time = [double]$parts[2].Value
+        $x = [double]$parts[3].Value
+        $y = [double]$parts[4].Value
+        if ($time -lt $last -or $time -gt $Seconds + .5 -or $x -le 0 -or $x -ge 3200 -or $y -le 0 -or $y -ge 1400 -or
+            (($name -cin 'spawn','defeat') -eq ($actor -ceq $tags[0].Groups[5].Value))) {
+            throw "Identità di Kael, coordinate o tempo incoerenti a $name"
+        }
+        $s[$name] = @{i=$row.Index; t=$time; x=$x; y=$y; id=$actor}
+        $last = $time
+    }
+    if ($s.entry.t -ne 0 -or [math]::Abs($s.entry.x-100) -gt 40.01 -or [math]::Abs($s.entry.y-500) -gt 40.01 -or
+        [math]::Abs($s.movement.x-1100) -gt 40.01 -or [math]::Abs($s.movement.y-500) -gt 40.01 -or
+        $s.ready.t - $s.movement.t -lt 14.9999 -or $s.ready.x - $s.movement.x -lt 42 -or
+        $s.spawn.x -ne 1500 -or $s.spawn.y -ne 500 -or $s.spawn.id -cne $s.defeat.id -or
+        $s.exit.t -lt 60 -or $s.exit.x -lt 2055 -or [math]::Abs($s.exit.y-500) -gt 33) {
+        throw 'Tratto di gioco, scontro o uscita fuori dai limiti S1'
+    }
+    $samples = [regex]::Matches($Text, 'LogTemp: Display: EIDOLON_MOV15 \{"t":(\d+\.\d+),')
+    $wait = [regex]::Matches($Text, 'LogTemp: Display: PD_WAIT_ENCOUNTER t=(\d+\.\d+)')
+    $survey = [regex]::Matches($Text, 'LogTemp: Display: PD_SURVEY step=(\d+) t=')
+    $keys = [regex]::Matches($Text, 'LogTemp: Display: PD_INPUT key=(E|Gamepad_FaceButton_Left) t=')
+    $attack = [regex]::Matches($Text, 'LogTemp: Display: PD_INPUT key=(LeftMouseButton|Gamepad_RightShoulder) t=')
+    $enemy = [regex]::Matches($Text, 'LogTemp: Display: PD_ENEMY id=(\d+) t=')
+    $down = [regex]::Matches($Text, 'LogTemp: Display: PD_DEFEAT id=(\d+) t=')
+    $gates = [regex]::Matches($Text, 'LogTemp: Display: PD_GATE t=(\d+\.\d+) x=(\d+\.\d+) y=(\d+\.\d+) defeated=1\b')
+    $repass = [regex]::Matches($Text, 'LogTemp: Display: PD_REPASS step=(\w+) t=(\d+\.\d+) x=(\d+\.\d+) y=(\d+\.\d+) wall=(\d+\.\d+)')
+    if ($wait.Count -ne 1 -or $samples.Count -lt 61 -or [double]$samples[0].Groups[1].Value -ne 0 -or
+        [double]$samples[-1].Groups[1].Value -lt 15 -or $samples[0].Index -le $s.dodge.i -or
+        $samples[-1].Index -ge $wait[0].Index -or $wait[0].Index -ge $s.spawn.i -or
+        ($survey | ForEach-Object { $_.Groups[1].Value }) -join ',' -cne '1,2,3,4,5,6' -or
+        $survey[0].Index -le [math]::Max($s.ready.i,$wait[0].Index) -or
+        !$keys.Count -or $keys.Count -gt 3 -or $keys[0].Index -le $survey[-1].Index -or $keys[-1].Index -ge $s.spawn.i) {
+        throw 'Cammino, esame della sala o risveglio fuori sequenza'
+    }
+    if ($enemy.Count -ne 1 -or $down.Count -ne 1 -or $gates.Count -ne 1 -or !$attack.Count -or
+        $enemy[0].Groups[1].Value -cne $s.spawn.id -or $down[0].Groups[1].Value -cne $s.defeat.id -or
+        $enemy[0].Index -le $s.spawn.i -or $attack[0].Index -le $enemy[0].Index -or
+        $attack[-1].Index -ge [math]::Min($s.defeat.i,$down[0].Index) -or
+        $gates[0].Index -le [math]::Max($s.defeat.i,$down[0].Index) -or
+        [double]$gates[0].Groups[1].Value -lt 60 -or [double]$gates[0].Groups[2].Value -lt 2055 -or
+        [math]::Abs([double]$gates[0].Groups[3].Value-500) -gt 33) { throw 'Il driver e il gioco non confermano lo stesso scontro e il varco' }
+    if (($repass | ForEach-Object { $_.Groups[1].Value }) -join ',' -cne 'outbound,inside,outside' -or
+        $repass[0].Index -le [math]::Max($s.exit.i,$gates[0].Index) -or $repass[-1].Index -ge $End -or
+        [double]$repass[0].Groups[3].Value -lt 2160 -or [double]$repass[1].Groups[3].Value -gt 1900 -or
+        [double]$repass[2].Groups[3].Value -lt 2160) { throw 'Manca il ritorno e il ripasso dello stesso varco' }
+    $last = [double]$gates[0].Groups[1].Value
+    $wall = 60.
+    foreach ($step in $repass) {
+        $at = [double]$step.Groups[2].Value
+        $now = [double]$step.Groups[5].Value
+        if ($at -le $last -or $at -gt $Seconds -or $now -le $wall -or [math]::Abs([double]$step.Groups[4].Value-500) -gt 33) {
+            throw 'Ripasso del varco interrotto o fuori asse'
+        }
+        $last = $at
+        $wall = $now
+    }
+    return [ordered]@{
+        giocatore=$s.entry.id; strisciante=$s.spawn.id; azioni=$keys.Count; campioni=$samples.Count
+        secondi_al_varco=$s.exit.t; prima_uscita_x=$s.exit.x; ritorno_x=[double]$repass[1].Groups[3].Value
+        ripasso_x=[double]$repass[2].Groups[3].Value; secondi_reali_al_ripasso=$wall
+    }
+}
+
 function Confirm-EidolonRuntime {
     # Controllo del processo e delle azioni. La ripresa da disco è una prova separata.
     param([string]$Text,[int]$ProcessId,[string]$Guid,[string]$Route)
@@ -504,6 +585,8 @@ function Confirm-EidolonRuntime {
         throw 'Percorso o corpo di Kael non confermato'
     }
     $seconds = [double]::Parse($f[2].Value,[Globalization.CultureInfo]::InvariantCulture)
+    $proof = $null
+    if ($Route -cne 'Minuto' -and $Text -cmatch 'LogTemp: Display: EIDOLON_MINUTE\b') { throw 'Modalità di prova sovrapposte' }
     if ($Route -cin 'Minuto','Noah') {
         $count = if ($Route -ceq 'Minuto') { 1 } else { 2 }
         $enemies = [regex]::Matches($Text,'LogTemp: Display: PD_ENEMY id=(\d+) t=[^\r\n]+ rig=1')
@@ -529,9 +612,8 @@ function Confirm-EidolonRuntime {
             if ($step.Count -ne 1 -or $step[0].Index -le $previous -or $step[0].Index -ge $gate[0].Index) { throw "Evento fuori sequenza $kind" }
             $previous = $step[0].Index
         }
-        if ($Route -ceq 'Minuto' -and ($seconds -lt 60 -or $Text -match 'EIDOLON_CHECKPOINT operation=written|event=completed' -or
-            $Text.IndexOf('PD_WAIT_ENCOUNTER t=') -le $previous -or $Text.IndexOf('PD_WAIT_ENCOUNTER t=') -ge $enemies[0].Index)) {
-            throw 'Manca il minuto continuo isolato o è stato accreditato un obiettivo'
+        if ($Route -ceq 'Minuto') {
+            $proof = Confirm-EidolonMinute $Text $slot[0].Index $finish[0].Index $seconds
         }
     }
     if ($Route -ceq 'Movimento') {
@@ -556,7 +638,7 @@ function Confirm-EidolonRuntime {
     }
     return [ordered]@{
         profilo=$Guid; pid=$ProcessId; esecuzione=$channels[0].Groups[3].Value; percorso=$Route
-        mappe=$visited; secondi=$seconds; immagini=$shots; nemici=[int]$f[3].Value
+        mappe=$visited; secondi=$seconds; immagini=$shots; nemici=[int]$f[3].Value; sala=$proof
     }
 }
 
@@ -623,11 +705,11 @@ function Invoke-EidolonPlay {
     $base = Resolve-EidolonPath $Out
     $second = [bool]$Continue
     $minute = $Route -ceq 'Minuto'
-    if ($minute) { throw 'Lo scenario a un solo Strisciante richiede la consegna S1 verificata in #91' }
     $motion = $Route -ceq 'Movimento'
-    if ($second -and ($Route -ceq 'Rientro' -or $motion)) { throw 'Occorre un profilo nuovo, in un singolo processo' }
-    $map = if ($motion) { '/Game/Eidolon/Maps/AbyssFloor001' } else { '/Game/Eidolon/Maps/ValdrisPrologue' }
-    if ($Route -cnotin 'Gilda','Noah','Rientro','Movimento' -or $Sha -cnotmatch '^[0-9a-f]{40}$') { throw 'Percorso o SHA errato' }
+    $isolated = $motion -or $minute
+    if ($second -and ($Route -ceq 'Rientro' -or $isolated)) { throw 'Occorre un profilo nuovo, in un singolo processo' }
+    $map = if ($isolated) { '/Game/Eidolon/Maps/AbyssFloor001' } else { '/Game/Eidolon/Maps/ValdrisPrologue' }
+    if ($Route -cnotin 'Gilda','Noah','Rientro','Movimento','Minuto' -or $Sha -cnotmatch '^[0-9a-f]{40}$') { throw 'Percorso o SHA errato' }
     $prefix = @()
     if ($standalone) {
         Assert-EidolonExternal $base
@@ -647,7 +729,7 @@ function Invoke-EidolonPlay {
     }
     $exeHash = Get-EidolonHash $exe
     $qa = Get-EidolonQaTool $Ripresa 'ripresa'
-    $assets = if ($Route -cin 'Noah','Rientro','Movimento') { Get-EidolonQaTool $Risorse 'risorse' }
+    $assets = if ($Route -cin 'Noah','Rientro','Movimento','Minuto') { Get-EidolonQaTool $Risorse 'risorse' }
     $toolHash = Get-EidolonHash $qa
     $step = if ($second) { 'Secondo' } else { 'Primo' }
     $play = if ($second) { "Ripresa$Route" } else { $Route }
@@ -699,6 +781,7 @@ function Invoke-EidolonPlay {
         if ($lines -cmatch ("LogTemp: Display: PD_MAP name="+[regex]::Escape($map)+" ") -and
             $lines -match "EIDOLON_QA event=start profile=$guid run=\w+ pid=$($proc.pid) ") { $report.avvio='PASS' }
         if ($Route -ceq 'Rientro') { $report.rientro = 'FAIL' }
+        if ($minute) { $report.minuto = 'FAIL'; $report.movimento = 'FAIL' }
         if ($second) { $report.ripresa = 'FAIL' }
         elseif ($motion) { $report.movimento = 'FAIL' }
         else { $report.partita = 'FAIL' }
@@ -713,12 +796,18 @@ function Invoke-EidolonPlay {
         if (!$standalone -and (Get-EidolonHash "$project\Binaries\Win64\UnrealEditor-Eidolon.dll") -cne $key) {
             throw 'Modulo cambiato durante la prova'
         }
-        if ($motion) {
+        if ($isolated) {
             if ((Test-Path -LiteralPath "$user\Saved\SaveGames") -and
-                @(Get-ChildItem -LiteralPath "$user\Saved\SaveGames" -Recurse -Force -File).Count) { throw 'Slot inatteso nella ripresa della camera' }
+                @(Get-ChildItem -LiteralPath "$user\Saved\SaveGames" -Recurse -Force -File).Count) { throw 'Slot inatteso nella prova isolata' }
             $report.lettore_risorse = Get-EidolonHash $assets
             $report.misure = Invoke-EidolonReader $assets $Python @('--movimento',$log) $run 'Movimento'
             $report.movimento = 'PASS'
+            if ($minute) {
+                $report.sala = $live.sala
+                $report.risorse = Invoke-EidolonReader $assets $Python @('--registro',$log) $run 'Risorse'
+                $report.minuto = 'PASS'
+                $report.partita = 'PASS'
+            }
         } elseif (!$second) {
             $report.slot = Get-EidolonSlotHash $user $guid "$run\Prima"
             if ($assets) {
