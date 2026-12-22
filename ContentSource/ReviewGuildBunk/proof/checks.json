@@ -1,0 +1,482 @@
+{
+  "blender": "4.3.2",
+  "before": {
+    "sha256": "ced1a3a7d2d3d7cda8e1ce522aea80d5e7f7d31eecb81f508f601da55669a9d3",
+    "bytes": 1126884,
+    "node": "SM_Guild_RecruitBed",
+    "size_cm": [
+      200.1745,
+      99.9998,
+      95.0
+    ],
+    "min_cm": [
+      -100.0856,
+      -49.9998,
+      0.0
+    ],
+    "max_cm": [
+      100.0889,
+      50.0,
+      95.0
+    ],
+    "vertices": 8656,
+    "triangles": 12688,
+    "primitives": {
+      "M_OakWorn": {
+        "vertices": 3248,
+        "triangles": 3316,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "M_StrawTicking": {
+        "vertices": 2158,
+        "triangles": 3808,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "M_Wool": {
+        "vertices": 2586,
+        "triangles": 4508,
+        "double_sided": true,
+        "flat_uv_triangles": 548,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "M_Linen": {
+        "vertices": 664,
+        "triangles": 1056,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      }
+    },
+    "images_jpeg_512": {
+      "T_OakWorn_N": "9d64b432f29362fbc4951c8b3a66d417172d78e90ac0af4b764c3bf3b75311a9",
+      "T_OakWorn_ORM": "d8060f651f0860a16dd739f7d350c0b956e4757ca180297262a3fb5e2fc2e358",
+      "T_OakWorn_BC": "afe42d4db9a04806886f83d3a2689ead99d690479b146af415a8dc0df3a2a6d0",
+      "T_StrawTicking_N": "d07c13f1f1cc2f4afa4d614002c9126a39345d10a916b026686e5e9c3262fde5",
+      "T_StrawTicking_ORM": "83b73f7cd29bf079f65100730b8f0d06b3498f50112ae16fc933a5c823836a27",
+      "T_StrawTicking_BC": "141b73b91cedc424768fe98b9c170ce7b05b290b5458c5a6a9cbdec3ff69cdc3",
+      "T_Wool_N": "6a8712fa1d1275060203c7bafbcfbe788ee2cb5c1c13b196e6f1d76f9c887ebc",
+      "T_Wool_ORM": "0861cd098800279841fa6231bb85c314d7b1fcc295d3ee3f9b0bb00f3a501d38",
+      "T_Wool_BC": "7b86e29999a71b3aae9728218e74410ed53e8b19e9c34ec0c121fd5a4a539567",
+      "T_Linen_N": "eed174ce1d596314c34e6fc4db1c864a87c1660cdd1485114311de029f8a22b9",
+      "T_Linen_ORM": "88214d85b8cfb9e18eb28ba956d91cf6ce1dc50796881c17b5d05215e70367f6",
+      "T_Linen_BC": "64838c5e01e2ce8a5a4b6d7d83d79e1957b8c0984d34b47f730fda9cd052c75a"
+    },
+    "sampler": {
+      "magFilter": 9729,
+      "minFilter": 9987
+    },
+    "positions_equal_on_import": true,
+    "bvh": {
+      "non_adjacent_pairs": {
+        "Wool": 106,
+        "StrawTicking": 0,
+        "Linen": 0
+      },
+      "triangle_pairs": {
+        "Linen/OakWorn": 0,
+        "Linen/StrawTicking": 86,
+        "Linen/Wool": 0,
+        "OakWorn/StrawTicking": 682,
+        "OakWorn/Wool": 35,
+        "StrawTicking/Wool": 717
+      },
+      "closest_sample_mm": {
+        "Wool": [
+          0.002
+        ],
+        "Linen": [
+          0.051
+        ]
+      },
+      "lower_berth_samples": []
+    },
+    "lighting_rig": [
+      {
+        "x_cm": -270,
+        "rig_pieces_above_floor": 113,
+        "intersected_pieces": 2,
+        "triangle_pairs": 120
+      },
+      {
+        "x_cm": 270,
+        "rig_pieces_above_floor": 113,
+        "intersected_pieces": 2,
+        "triangle_pairs": 120
+      }
+    ],
+    "projection_1280x720": {
+      "room": {
+        "eye": [
+          0.08,
+          -3.14,
+          1.57
+        ],
+        "target": [
+          -0.03,
+          2,
+          1.01
+        ],
+        "lens_mm": 21,
+        "target_distance_m": 5.172,
+        "unclipped_bounds": [
+          {
+            "x_cm": -270,
+            "y_min_px": 354.8,
+            "y_max_px": 556.5,
+            "height_px": 201.7,
+            "entirely_in_frame": true
+          },
+          {
+            "x_cm": 270,
+            "y_min_px": 356.3,
+            "y_max_px": 564.2,
+            "height_px": 207.9,
+            "entirely_in_frame": true
+          }
+        ]
+      },
+      "side": {
+        "eye": [
+          0.19,
+          0.39,
+          1.49
+        ],
+        "target": [
+          -2.7,
+          1.87,
+          0.89
+        ],
+        "lens_mm": 23.5,
+        "target_distance_m": 3.302,
+        "unclipped_bounds": [
+          {
+            "x_cm": -270,
+            "y_min_px": 316.6,
+            "y_max_px": 687.1,
+            "height_px": 370.5,
+            "entirely_in_frame": true
+          },
+          null
+        ]
+      },
+      "detail": {
+        "eye": [
+          -1.63,
+          1.54,
+          0.922
+        ],
+        "target": [
+          -2.7,
+          2.08,
+          0.47
+        ],
+        "lens_mm": 30,
+        "target_distance_m": 1.281,
+        "unclipped_bounds": [
+          {
+            "x_cm": -270,
+            "y_min_px": -72.4,
+            "y_max_px": 1824.6,
+            "height_px": 1897.0,
+            "entirely_in_frame": false
+          },
+          null
+        ]
+      },
+      "dawn": {
+        "eye": [
+          0.08,
+          -3.14,
+          1.57
+        ],
+        "target": [
+          -0.03,
+          2,
+          1.01
+        ],
+        "lens_mm": 21,
+        "target_distance_m": 5.172,
+        "unclipped_bounds": [
+          {
+            "x_cm": -270,
+            "y_min_px": 354.8,
+            "y_max_px": 556.5,
+            "height_px": 201.7,
+            "entirely_in_frame": true
+          },
+          {
+            "x_cm": 270,
+            "y_min_px": 356.3,
+            "y_max_px": 564.2,
+            "height_px": 207.9,
+            "entirely_in_frame": true
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "sha256": "a3d243859621383736f8fd009e80f9614aaf2383071b4592d25d929c60701bb0",
+    "bytes": 1710344,
+    "node": "GuildBunk13",
+    "size_cm": [
+      199.8,
+      89.4,
+      190.0
+    ],
+    "min_cm": [
+      -99.9,
+      -44.7,
+      0.0
+    ],
+    "max_cm": [
+      99.9,
+      44.7,
+      190.0
+    ],
+    "vertices": 15810,
+    "triangles": 20760,
+    "primitives": {
+      "Bunk13-M_OakWorn": {
+        "vertices": 5632,
+        "triangles": 5820,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Bunk13-M_StrawTicking": {
+        "vertices": 2600,
+        "triangles": 4408,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Bunk13-M_Linen": {
+        "vertices": 1325,
+        "triangles": 2112,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Bunk13-M_Wool": {
+        "vertices": 4029,
+        "triangles": 6876,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Bunk13-M_IronForged": {
+        "vertices": 2224,
+        "triangles": 1544,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      }
+    },
+    "images_jpeg_512": {
+      "Bunk13-T_OakWorn_N": "e8d42006ac080e9ca3621beb629fa5b8e912b74219f90467a4d06777230b238d",
+      "Bunk13-T_OakWorn_ORM": "c8aeec244268386b4265469c592adac6ec4108f680c651781f9f115fea0722b5",
+      "Bunk13-T_OakWorn_BC": "00797426eb5055b491c534f22ca072b2f9e18b844c69086f0e2ea7ae01d0c1f3",
+      "Bunk13-T_StrawTicking_N": "d07c13f1f1cc2f4afa4d614002c9126a39345d10a916b026686e5e9c3262fde5",
+      "Bunk13-T_StrawTicking_ORM": "83b73f7cd29bf079f65100730b8f0d06b3498f50112ae16fc933a5c823836a27",
+      "Bunk13-T_StrawTicking_BC": "141b73b91cedc424768fe98b9c170ce7b05b290b5458c5a6a9cbdec3ff69cdc3",
+      "Bunk13-T_Linen_N": "eed174ce1d596314c34e6fc4db1c864a87c1660cdd1485114311de029f8a22b9",
+      "Bunk13-T_Linen_ORM": "88214d85b8cfb9e18eb28ba956d91cf6ce1dc50796881c17b5d05215e70367f6",
+      "Bunk13-T_Linen_BC": "64838c5e01e2ce8a5a4b6d7d83d79e1957b8c0984d34b47f730fda9cd052c75a",
+      "Bunk13-T_Wool_N": "b6d7533ea7af591627af47ce26983625755e2143814ef09b3dc0ab71d3ec511f",
+      "Bunk13-T_Wool_ORM": "b6d56bfabfeb4686bc1f6a833bcffbd85ec7bb1786b6e6ea98a3f3cabaea9600",
+      "Bunk13-T_Wool_BC": "51c62f5cbe7d1cdecb761e2e1e47f618e2cfd221ea244a01b8be02640bae9181",
+      "Bunk13-T_IronForged_N": "30d167ec9558f5807b7604d1fe5d7b25022eac6cdd4b4ac74ec0489d4246b6d7",
+      "Bunk13-T_IronForged_ORM": "b164a4a4116d0388ed0b28fc1c640a27fe7402ab9063b4454517379ccf63759e",
+      "Bunk13-T_IronForged_BC": "b9db75bf61639b42514b6d6785e408e00eaa11f7376c4a59cfbaf3c83898e20a"
+    },
+    "sampler": {
+      "magFilter": 9729,
+      "minFilter": 9987
+    },
+    "positions_equal_on_import": true,
+    "bvh": {
+      "non_adjacent_pairs": {
+        "Wool": 0,
+        "StrawTicking": 0,
+        "Linen": 0
+      },
+      "triangle_pairs": {
+        "IronForged/Linen": 0,
+        "IronForged/OakWorn": 1426,
+        "IronForged/StrawTicking": 0,
+        "IronForged/Wool": 0,
+        "Linen/OakWorn": 0,
+        "Linen/StrawTicking": 0,
+        "Linen/Wool": 0,
+        "OakWorn/StrawTicking": 0,
+        "OakWorn/Wool": 0,
+        "StrawTicking/Wool": 0
+      },
+      "closest_sample_mm": {
+        "Wool": [
+          0.656,
+          2.506
+        ],
+        "Linen": [
+          0.774,
+          0.666
+        ]
+      },
+      "lower_berth_samples": [
+        {
+          "x_cm": -60,
+          "y_cm": 0,
+          "bed_z_cm": 50.98,
+          "underside_z_cm": 133.96,
+          "clear_cm": 82.98
+        },
+        {
+          "x_cm": 0,
+          "y_cm": 0,
+          "bed_z_cm": 51.51,
+          "underside_z_cm": 131.73,
+          "clear_cm": 80.22
+        },
+        {
+          "x_cm": 70,
+          "y_cm": 0,
+          "bed_z_cm": 64.14,
+          "underside_z_cm": 133.83,
+          "clear_cm": 69.69
+        }
+      ]
+    },
+    "lighting_rig": [
+      {
+        "x_cm": -270,
+        "rig_pieces_above_floor": 113,
+        "intersected_pieces": 0,
+        "triangle_pairs": 0
+      },
+      {
+        "x_cm": 270,
+        "rig_pieces_above_floor": 113,
+        "intersected_pieces": 0,
+        "triangle_pairs": 0
+      }
+    ],
+    "projection_1280x720": {
+      "room": {
+        "eye": [
+          0.08,
+          -3.14,
+          1.57
+        ],
+        "target": [
+          -0.03,
+          2,
+          1.01
+        ],
+        "lens_mm": 21,
+        "target_distance_m": 5.172,
+        "unclipped_bounds": [
+          {
+            "x_cm": -270,
+            "y_min_px": 217.7,
+            "y_max_px": 555.0,
+            "height_px": 337.3,
+            "entirely_in_frame": true
+          },
+          {
+            "x_cm": 270,
+            "y_min_px": 216.0,
+            "y_max_px": 562.7,
+            "height_px": 346.7,
+            "entirely_in_frame": true
+          }
+        ]
+      },
+      "side": {
+        "eye": [
+          0.19,
+          0.39,
+          1.49
+        ],
+        "target": [
+          -2.7,
+          1.87,
+          0.89
+        ],
+        "lens_mm": 23.5,
+        "target_distance_m": 3.302,
+        "unclipped_bounds": [
+          {
+            "x_cm": -270,
+            "y_min_px": 56.8,
+            "y_max_px": 681.0,
+            "height_px": 624.2,
+            "entirely_in_frame": true
+          },
+          null
+        ]
+      },
+      "detail": {
+        "eye": [
+          -1.63,
+          1.54,
+          0.922
+        ],
+        "target": [
+          -2.7,
+          2.08,
+          0.47
+        ],
+        "lens_mm": 30,
+        "target_distance_m": 1.281,
+        "unclipped_bounds": [
+          null,
+          null
+        ]
+      },
+      "dawn": {
+        "eye": [
+          0.08,
+          -3.14,
+          1.57
+        ],
+        "target": [
+          -0.03,
+          2,
+          1.01
+        ],
+        "lens_mm": 21,
+        "target_distance_m": 5.172,
+        "unclipped_bounds": [
+          {
+            "x_cm": -270,
+            "y_min_px": 217.7,
+            "y_max_px": 555.0,
+            "height_px": 337.3,
+            "entirely_in_frame": true
+          },
+          {
+            "x_cm": 270,
+            "y_min_px": 216.0,
+            "y_max_px": 562.7,
+            "height_px": 346.7,
+            "entirely_in_frame": true
+          }
+        ]
+      }
+    }
+  }
+}
