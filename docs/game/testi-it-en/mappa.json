@@ -1,0 +1,2223 @@
+[
+  {
+    "key": "C01",
+    "title": "Capitolo 1 — La città senza orizzonte",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md",
+    "act": 1,
+    "needs": "Campane e forgia, tavola per quattro, saluti distinti, piazza",
+    "quest": [
+      "mq_01"
+    ],
+    "packages": [
+      "C01"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_01_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md#L5",
+        "ids": [
+          "ch_01_sc_001_dl_001",
+          "ch_01_sc_001_dl_002",
+          "ch_01_sc_001_dl_003",
+          "ch_01_sc_001_dl_004"
+        ],
+        "altre_voci": [
+          "loc01_forge",
+          "loc01_breakfast"
+        ]
+      },
+      {
+        "scene": "ch_01_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md#L12",
+        "ids": [
+          "ch_01_sc_002_dl_001",
+          "ch_01_sc_002_dl_002",
+          "ch_01_sc_002_dl_003",
+          "ch_01_sc_002_dl_004",
+          "ch_01_sc_002_dl_005"
+        ],
+        "altre_voci": [
+          "loc01_bread"
+        ]
+      },
+      {
+        "scene": "ch_01_sc_004",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md#L31",
+        "ids": [
+          "ch_01_sc_004_dl_001",
+          "ch_01_sc_004_dl_002",
+          "ch_01_sc_004_dl_003",
+          "ch_01_sc_004_dl_004",
+          "ch_01_sc_004_dl_005",
+          "ch_01_sc_004_dl_006",
+          "ch_01_sc_004_dl_007",
+          "ch_01_sc_004_dl_008"
+        ],
+        "altre_voci": [
+          "loc01_goodbye"
+        ]
+      },
+      {
+        "scene": "ch_01_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md#L20",
+        "ids": [
+          "ch_01_sc_003_dl_001",
+          "ch_01_sc_003_dl_002",
+          "ch_01_sc_003_dl_003",
+          "ch_01_sc_003_dl_004",
+          "ch_01_sc_003_dl_005",
+          "ch_01_sc_003_dl_006",
+          "ch_01_sc_003_dl_007"
+        ],
+        "altre_voci": [
+          "loc01_square"
+        ]
+      }
+    ],
+    "n": 24,
+    "copione": "Act: 1 | Chapter: 1 | Language: it | Status: expanded working script (cycle 02, pending review) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B16"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 29,
+        "battute": 24,
+        "approfondimenti": [],
+        "segmento": "C01"
+      }
+    ]
+  },
+  {
+    "key": "C02",
+    "title": "Capitolo 2 — La prima discesa",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md",
+    "act": 1,
+    "needs": "Iscrizione, azioni, voce indistinta, ritorno, rapporto, notte e reperti",
+    "quest": [
+      "mq_02"
+    ],
+    "packages": [
+      "02-A-D",
+      "02-E-M"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_02_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L5",
+        "ids": [
+          "ch_02_sc_001_dl_001",
+          "ch_02_sc_001_dl_002",
+          "ch_02_sc_001_dl_003",
+          "ch_02_sc_001_dl_004",
+          "ch_02_sc_001_dl_005"
+        ],
+        "altre_voci": [
+          "loc02_register",
+          "loc02_kit"
+        ]
+      },
+      {
+        "scene": "ch_02_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L12",
+        "ids": [
+          "ch_02_sc_002_dl_001",
+          "ch_02_sc_002_dl_002"
+        ],
+        "altre_voci": [
+          "loc02_entrance",
+          "loc02_move",
+          "loc02_crawlers",
+          "loc02_beyond",
+          "loc02_shift",
+          "loc02_voice",
+          "loc02_steps",
+          "loc02_climb",
+          "loc02_plaza"
+        ]
+      },
+      {
+        "scene": "ch_02_sc_005",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L37",
+        "ids": [
+          "ch_02_sc_005_dl_001",
+          "ch_02_sc_005_dl_002",
+          "ch_02_sc_005_dl_003",
+          "ch_02_sc_005_dl_004",
+          "ch_02_sc_005_dl_005"
+        ],
+        "altre_voci": [
+          "act",
+          "resume",
+          "pause",
+          "subtitles",
+          "pd2_checkpoint",
+          "pd2_next",
+          "pd2_desk",
+          "pd2_report"
+        ]
+      },
+      {
+        "scene": "ch_02_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L17",
+        "ids": [
+          "ch_02_sc_003_dl_001",
+          "ch_02_sc_003_dl_002"
+        ],
+        "altre_voci": [
+          "pd2_corridor",
+          "pd2_guard",
+          "pd2_rain",
+          "pd2_gear"
+        ]
+      },
+      {
+        "scene": "ch_02_sc_006",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L44",
+        "ids": [
+          "ch_02_sc_006_dl_001",
+          "ch_02_sc_006_dl_002",
+          "ch_02_sc_006_dl_003",
+          "ch_02_sc_006_dl_004",
+          "ch_02_sc_006_dl_005"
+        ],
+        "altre_voci": [
+          "back",
+          "confirm",
+          "pd2_save_failed",
+          "pd2_lamp",
+          "pd2_bunk",
+          "pd2_dorm",
+          "rest",
+          "pd2_look",
+          "pd2_jug",
+          "pd2_water",
+          "pd2_bed",
+          "pd2_rest_check"
+        ]
+      },
+      {
+        "scene": "ch_02_sc_004",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L21",
+        "ids": [
+          "ch_02_sc_004_dl_001",
+          "ch_02_sc_004_dl_002",
+          "ch_02_sc_004_dl_003",
+          "ch_02_sc_004_dl_004",
+          "ch_02_sc_004_dl_005",
+          "ch_02_sc_004_dl_006",
+          "ch_02_sc_004_dl_007",
+          "ch_02_sc_004_dl_008",
+          "ch_02_sc_004_dl_009"
+        ],
+        "altre_voci": [
+          "dawn",
+          "pd2_home",
+          "pd2_door",
+          "pd2_arrival",
+          "pd2_theme",
+          "pd2_kneel",
+          "pd2_room"
+        ]
+      },
+      {
+        "scene": "ch_02_sc_007",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L52",
+        "ids": [
+          "ch_02_sc_007_dl_001",
+          "ch_02_sc_007_dl_002",
+          "ch_02_sc_007_dl_003",
+          "ch_02_sc_007_dl_004",
+          "ch_02_sc_007_dl_005",
+          "ch_02_sc_007_dl_006",
+          "ch_02_sc_007_dl_007",
+          "ch_02_sc_007_dl_008",
+          "ch_02_sc_007_dl_009",
+          "ch_02_sc_007_dl_010",
+          "ch_02_sc_007_dl_011"
+        ],
+        "altre_voci": [
+          "pd2_search",
+          "pd2_count",
+          "pd2_seen",
+          "pd2_reread",
+          "pd2_drawings",
+          "pd2_drawings_text",
+          "pd2_clothes",
+          "pd2_clothes_text",
+          "pd2_register",
+          "pd2_register_text",
+          "pd2_answer",
+          "pd2_finish",
+          "pd2_done"
+        ]
+      }
+    ],
+    "n": 39,
+    "copione": "Act: 1 | Chapter: 2 | Language: it | Status: expanded working script (cycle 02, pending review) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B16",
+      "#111"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 18,
+        "battute": 7,
+        "approfondimenti": [],
+        "segmento": "02-A-D"
+      },
+      {
+        "righe": 76,
+        "battute": 32,
+        "approfondimenti": [
+          1,
+          2,
+          3,
+          22,
+          23
+        ],
+        "segmento": "02-E-M"
+      }
+    ]
+  },
+  {
+    "key": "C03",
+    "title": "Capitolo 3 — Il peso dei ricordi",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md",
+    "act": 1,
+    "needs": "Saluto, dialogo sospeso, morso, ripresa, due risposte, visite e avviso",
+    "quest": [
+      "mq_03"
+    ],
+    "packages": [
+      "03-Riven",
+      "03-B01"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_03_sc_005",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L42",
+        "ids": [
+          "ch_03_sc_005_dl_001",
+          "ch_03_sc_005_dl_002",
+          "ch_03_sc_005_dl_003",
+          "ch_03_sc_005_dl_004"
+        ],
+        "altre_voci": [
+          "loc03_dawn3",
+          "loc03_greet3",
+          "loc03_home_theme",
+          "loc03_toy_1",
+          "loc03_toy_2",
+          "loc03_toy_3",
+          "loc03_toy_4",
+          "loc03_entrance",
+          "loc03_wait",
+          "loc03_descend"
+        ]
+      },
+      {
+        "scene": "ch_03_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L5",
+        "ids": [
+          "ch_03_sc_001_dl_001",
+          "ch_03_sc_001_dl_002",
+          "ch_03_sc_001_dl_003",
+          "ch_03_sc_001_dl_004",
+          "ch_03_sc_001_dl_005",
+          "ch_03_sc_001_dl_006"
+        ],
+        "altre_voci": [
+          "loc03_interrupted",
+          "loc03_resume",
+          "loc03_blocked",
+          "loc03_footsteps",
+          "loc03_riven_mark",
+          "loc03_abreast",
+          "loc03_danger",
+          "loc03_warning",
+          "loc03_strike",
+          "loc03_recover",
+          "loc03_lower",
+          "loc03_rejoin",
+          "loc03_dodge",
+          "loc03_block",
+          "loc03_light",
+          "loc03_heavy"
+        ]
+      },
+      {
+        "scene": "ch_03_sc_006",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L48",
+        "ids": [
+          "ch_03_sc_006_dl_001",
+          "ch_03_sc_006_dl_002",
+          "ch_03_sc_006_dl_003",
+          "ch_03_sc_006_dl_004"
+        ],
+        "altre_voci": [
+          "loc03_save",
+          "loc03_choice",
+          "loc03_silence",
+          "loc03_surface"
+        ]
+      },
+      {
+        "scene": "ch_03_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L14",
+        "ids": [
+          "ch_03_sc_002_dl_001",
+          "ch_03_sc_002_dl_002",
+          "ch_03_sc_002_dl_003",
+          "ch_03_sc_002_dl_004",
+          "ch_03_sc_002_dl_005"
+        ],
+        "altre_voci": [
+          "loc03_corridor3",
+          "loc03_square3",
+          "loc03_nyra",
+          "loc03_visit2",
+          "loc03_injured",
+          "loc03_iris"
+        ]
+      },
+      {
+        "scene": "ch_03_sc_007",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L56",
+        "ids": [
+          "ch_03_sc_007_dl_001",
+          "ch_03_sc_007_dl_002",
+          "ch_03_sc_007_dl_003",
+          "ch_03_sc_007_dl_004",
+          "ch_03_sc_007_dl_005",
+          "ch_03_sc_007_dl_006",
+          "ch_03_sc_007_dl_007",
+          "ch_03_sc_007_dl_008"
+        ],
+        "altre_voci": [
+          "loc03_invites"
+        ]
+      },
+      {
+        "scene": "ch_03_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L22",
+        "ids": [
+          "ch_03_sc_003_dl_001",
+          "ch_03_sc_003_dl_002",
+          "ch_03_sc_003_dl_003",
+          "ch_03_sc_003_dl_004",
+          "ch_03_sc_003_dl_005",
+          "ch_03_sc_003_dl_006"
+        ],
+        "altre_voci": [
+          "loc03_sword",
+          "loc03_lyra"
+        ]
+      },
+      {
+        "scene": "ch_03_sc_008",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L67",
+        "ids": [
+          "ch_03_sc_008_dl_001",
+          "ch_03_sc_008_dl_002",
+          "ch_03_sc_008_dl_003",
+          "ch_03_sc_008_dl_004",
+          "ch_03_sc_008_dl_005",
+          "ch_03_sc_008_dl_006"
+        ],
+        "altre_voci": [
+          "loc03_knot",
+          "loc03_tie",
+          "loc03_later"
+        ]
+      },
+      {
+        "scene": "ch_03_sc_004",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L31",
+        "ids": [
+          "ch_03_sc_004_dl_001",
+          "ch_03_sc_004_dl_002",
+          "ch_03_sc_004_dl_003",
+          "ch_03_sc_004_dl_004"
+        ],
+        "altre_voci": [
+          "loc03_veterans",
+          "loc03_door3"
+        ]
+      }
+    ],
+    "n": 43,
+    "copione": "Act: 1 | Chapter: 3 | Language: it | Status: expanded working script (cycle 02, pending review) | Canon: narrative/story.md",
+    "riferimenti": [
+      "C7–Riven",
+      "B01"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 44,
+        "battute": 14,
+        "approfondimenti": [
+          4,
+          5,
+          21
+        ],
+        "segmento": "03-Riven"
+      },
+      {
+        "righe": 43,
+        "battute": 29,
+        "approfondimenti": [
+          6,
+          7
+        ],
+        "segmento": "03-B01"
+      }
+    ]
+  },
+  {
+    "key": "C04",
+    "title": "Capitolo 4 — Il centesimo livello",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md",
+    "act": 2,
+    "needs": "Traguardi dell’Abisso, parola al 90, porta e Sigillo",
+    "quest": [
+      "mq_04"
+    ],
+    "packages": [
+      "C04"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_04_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md#L5",
+        "ids": [
+          "ch_04_sc_001_dl_001",
+          "ch_04_sc_001_dl_002",
+          "ch_04_sc_001_dl_003",
+          "ch_04_sc_001_dl_004"
+        ],
+        "altre_voci": [
+          "loc04_p002_0",
+          "loc04_p002_1",
+          "loc04_p003_0",
+          "loc04_p003_1",
+          "loc04_p004_0",
+          "loc04_p004_1",
+          "loc04_p004_2",
+          "loc04_p004_3",
+          "loc04_p005_0",
+          "loc04_p005_1",
+          "loc04_p005_2",
+          "loc04_p006_0",
+          "loc04_p006_1",
+          "loc04_p006_2",
+          "loc04_p007_0",
+          "loc04_p007_1",
+          "loc04_p008_0",
+          "loc04_p008_1",
+          "loc04_p008_2",
+          "loc04_p008_3",
+          "loc04_p009_0",
+          "loc04_p009_1",
+          "loc04_p010_0",
+          "loc04_p010_1",
+          "loc04_floor",
+          "loc04_mark",
+          "loc04_p011_0",
+          "loc04_p011_1",
+          "loc04_p012_0",
+          "loc04_p012_1",
+          "loc04_p013_0",
+          "loc04_p013_1",
+          "loc04_p014_0",
+          "loc04_p014_1",
+          "loc04_p014_2",
+          "loc04_p014_3",
+          "loc04_p015_0",
+          "loc04_p015_1",
+          "loc04_p015_2",
+          "loc04_p016_0",
+          "loc04_p016_1",
+          "loc04_p017_0",
+          "loc04_p017_1",
+          "loc04_p018_0",
+          "loc04_p018_1",
+          "loc04_p019_0",
+          "loc04_p019_1",
+          "loc04_p020_0",
+          "loc04_p020_1",
+          "loc04_p021_0",
+          "loc04_p021_1",
+          "loc04_area03",
+          "loc04_area04",
+          "loc04_area05",
+          "loc04_area06",
+          "loc04_area07",
+          "loc04_statue",
+          "loc04_area08",
+          "loc04_area09",
+          "loc04_dying"
+        ]
+      },
+      {
+        "scene": "ch_04_sc_004",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md#L31",
+        "ids": [
+          "ch_04_sc_004_dl_001",
+          "ch_04_sc_004_dl_002",
+          "ch_04_sc_004_dl_003"
+        ],
+        "altre_voci": [
+          "loc04_journal"
+        ]
+      },
+      {
+        "scene": "ch_04_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md#L12",
+        "ids": [
+          "ch_04_sc_002_dl_001",
+          "ch_04_sc_002_dl_002",
+          "ch_04_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "loc04_area10",
+          "loc04_guardian",
+          "loc04_hinge"
+        ]
+      },
+      {
+        "scene": "ch_04_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md#L18",
+        "ids": [
+          "ch_04_sc_003_dl_001",
+          "ch_04_sc_003_dl_002",
+          "ch_04_sc_003_dl_003",
+          "ch_04_sc_003_dl_004",
+          "ch_04_sc_003_dl_005"
+        ],
+        "altre_voci": [
+          "route_guild_door",
+          "loc04_sigil"
+        ]
+      }
+    ],
+    "n": 15,
+    "copione": "Act: 2 | Chapter: 4 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B02"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 81,
+        "battute": 15,
+        "approfondimenti": [
+          8,
+          18,
+          19
+        ],
+        "segmento": "C04"
+      }
+    ]
+  },
+  {
+    "key": "C05",
+    "title": "Capitolo 5 — Il territorio dei Giganti",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-05.md",
+    "act": 3,
+    "needs": "Orizzonte, caccia e cattura",
+    "quest": [
+      "mq_05"
+    ],
+    "packages": [
+      "C05"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_05_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-05.md#L5",
+        "ids": [
+          "ch_05_sc_001_dl_001",
+          "ch_05_sc_001_dl_002"
+        ],
+        "altre_voci": [
+          "loc05_horizon"
+        ]
+      },
+      {
+        "scene": "ch_05_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-05.md#L10",
+        "ids": [
+          "ch_05_sc_002_dl_001",
+          "ch_05_sc_002_dl_002",
+          "ch_05_sc_002_dl_003",
+          "ch_05_sc_002_dl_004",
+          "ch_05_sc_002_dl_005"
+        ],
+        "altre_voci": [
+          "route_first_giant",
+          "loc05_giant",
+          "route_capture"
+        ]
+      }
+    ],
+    "n": 7,
+    "copione": "Act: 3 | Chapter: 5 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B03"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 11,
+        "battute": 7,
+        "approfondimenti": [],
+        "segmento": "C05"
+      }
+    ]
+  },
+  {
+    "key": "C06",
+    "title": "Capitolo 6 — La famiglia dimenticata",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-06.md",
+    "act": 3,
+    "needs": "Campo, nome del fenomeno, diario e due risposte",
+    "quest": [
+      "mq_06"
+    ],
+    "packages": [
+      "C06"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_06_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-06.md#L5",
+        "ids": [
+          "ch_06_sc_001_dl_001",
+          "ch_06_sc_001_dl_002",
+          "ch_06_sc_001_dl_003",
+          "ch_06_sc_001_dl_004",
+          "ch_06_sc_001_dl_005"
+        ],
+        "altre_voci": [
+          "route_outer_camp",
+          "route_edran_met",
+          "loc06_campfire"
+        ]
+      },
+      {
+        "scene": "ch_06_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-06.md#L13",
+        "ids": [
+          "ch_06_sc_002_dl_001",
+          "ch_06_sc_002_dl_002",
+          "ch_06_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "loc06_names",
+          "lost_memories"
+        ]
+      },
+      {
+        "scene": "ch_06_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-06.md#L24",
+        "ids": [
+          "ch_06_sc_003_dl_001",
+          "ch_06_sc_003_dl_002",
+          "ch_06_sc_003_dl_003",
+          "ch_06_sc_003_dl_004",
+          "ch_06_sc_003_dl_005",
+          "ch_06_sc_003_dl_006"
+        ],
+        "altre_voci": [
+          "loc06_unsure"
+        ]
+      }
+    ],
+    "n": 14,
+    "copione": "Act: 3 | Chapter: 6 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B03"
+    ],
+    "ripresa": "Dopo 002/001–002, inserire 003 con un solo ramo. Tornare a 002/003.",
+    "segmenti": [
+      {
+        "righe": 20,
+        "battute": 14,
+        "approfondimenti": [
+          9
+        ],
+        "segmento": "C06"
+      }
+    ]
+  },
+  {
+    "key": "C07",
+    "title": "Capitolo 7 — La seconda cinta muraria",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-07.md",
+    "act": 3,
+    "needs": "Conteggio verificato, incontro al bastione",
+    "quest": [
+      "mq_07"
+    ],
+    "packages": [
+      "C07"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_07_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-07.md#L5",
+        "ids": [
+          "ch_07_sc_001_dl_001",
+          "ch_07_sc_001_dl_002"
+        ],
+        "altre_voci": [
+          "route_hunt",
+          "loc07_giants",
+          "loc07_wall"
+        ]
+      },
+      {
+        "scene": "ch_07_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-07.md#L10",
+        "ids": [
+          "ch_07_sc_002_dl_001",
+          "ch_07_sc_002_dl_002",
+          "ch_07_sc_002_dl_003",
+          "ch_07_sc_002_dl_004",
+          "ch_07_sc_002_dl_005"
+        ],
+        "altre_voci": [
+          "route_second_wall",
+          "loc07_map7"
+        ]
+      }
+    ],
+    "n": 7,
+    "copione": "Act: 3 | Chapter: 7 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B03"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 12,
+        "battute": 7,
+        "approfondimenti": [],
+        "segmento": "C07"
+      }
+    ]
+  },
+  {
+    "key": "C08",
+    "title": "Capitolo 8 — Aetheryon",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-08.md",
+    "act": 4,
+    "needs": "Insegne, destinazioni e mappa",
+    "quest": [
+      "mq_08"
+    ],
+    "packages": [
+      "C08"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_08_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-08.md#L5",
+        "ids": [
+          "ch_08_sc_001_dl_001",
+          "ch_08_sc_001_dl_002"
+        ],
+        "altre_voci": [
+          "loc08_wheels"
+        ]
+      },
+      {
+        "scene": "ch_08_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-08.md#L10",
+        "ids": [
+          "ch_08_sc_002_dl_001",
+          "ch_08_sc_002_dl_002",
+          "ch_08_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "loc08_roads",
+          "route_city_ignareth",
+          "route_city_thalassar",
+          "route_city_nordheim",
+          "route_city_solkar",
+          "route_city_elyndor",
+          "route_city_aureth",
+          "route_depart"
+        ]
+      }
+    ],
+    "n": 5,
+    "copione": "Act: 4 | Chapter: 8 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B04"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 14,
+        "battute": 5,
+        "approfondimenti": [],
+        "segmento": "C08"
+      }
+    ]
+  },
+  {
+    "key": "C09",
+    "title": "Capitolo 9 — Il ciclo dei mostri",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-09.md",
+    "act": 4,
+    "needs": "Allarme, tre fasi e soccorsi",
+    "quest": [
+      "mq_09"
+    ],
+    "packages": [
+      "C09"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_09_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-09.md#L5",
+        "ids": [
+          "ch_09_sc_001_dl_001",
+          "ch_09_sc_001_dl_002",
+          "ch_09_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "loc09_alarm",
+          "route_titan",
+          "route_fragment_one",
+          "route_fragment_two",
+          "loc09_catch"
+        ]
+      },
+      {
+        "scene": "ch_09_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-09.md#L11",
+        "ids": [
+          "ch_09_sc_002_dl_001",
+          "ch_09_sc_002_dl_002",
+          "ch_09_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "loc09_beam"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Act: 4 | Chapter: 9 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B04"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 12,
+        "battute": 6,
+        "approfondimenti": [],
+        "segmento": "C09"
+      }
+    ]
+  },
+  {
+    "key": "C10",
+    "title": "Capitolo 10 — La prima città caduta",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-10.md",
+    "act": 4,
+    "needs": "Scorta, assenza al mattino, riscontro sul posto",
+    "quest": [
+      "mq_10"
+    ],
+    "packages": [
+      "C10"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_10_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-10.md#L5",
+        "ids": [
+          "ch_10_sc_001_dl_001",
+          "ch_10_sc_001_dl_002",
+          "ch_10_sc_001_dl_003",
+          "ch_10_sc_001_dl_004"
+        ],
+        "altre_voci": [
+          "loc10_ruins",
+          "route_vareth_camp"
+        ]
+      },
+      {
+        "scene": "ch_10_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-10.md#L12",
+        "ids": [
+          "ch_10_sc_002_dl_001",
+          "ch_10_sc_002_dl_002",
+          "ch_10_sc_002_dl_003",
+          "ch_10_sc_002_dl_004"
+        ],
+        "altre_voci": [
+          "loc10_cot",
+          "loc10_roll"
+        ]
+      },
+      {
+        "scene": "ch_10_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-10.md#L19",
+        "ids": [
+          "ch_10_sc_003_dl_001",
+          "ch_10_sc_003_dl_002"
+        ],
+        "altre_voci": [
+          "loc10_grass"
+        ]
+      }
+    ],
+    "n": 10,
+    "copione": "Act: 4 | Chapter: 10 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B04"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 15,
+        "battute": 10,
+        "approfondimenti": [],
+        "segmento": "C10"
+      }
+    ]
+  },
+  {
+    "key": "C11",
+    "title": "Capitolo 11 — La caduta dal cielo",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-11.md",
+    "act": 5,
+    "needs": "Segnale dall’alto, rapporto contestabile",
+    "quest": [
+      "mq_11"
+    ],
+    "packages": [
+      "C11"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_11_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-11.md#L5",
+        "ids": [
+          "ch_11_sc_001_dl_001",
+          "ch_11_sc_001_dl_002",
+          "ch_11_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "loc11_sky",
+          "route_observatory",
+          "loc11_fall"
+        ]
+      },
+      {
+        "scene": "ch_11_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-11.md#L11",
+        "ids": [
+          "ch_11_sc_002_dl_001",
+          "ch_11_sc_002_dl_002",
+          "ch_11_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "loc11_report"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Act: 5 | Chapter: 11 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B05"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 10,
+        "battute": 6,
+        "approfondimenti": [],
+        "segmento": "C11"
+      }
+    ]
+  },
+  {
+    "key": "C12",
+    "title": "Capitolo 12 — Il Concilio Celeste",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-12.md",
+    "act": 5,
+    "needs": "Sette nomi e lacune nelle copie",
+    "quest": [
+      "mq_12"
+    ],
+    "packages": [
+      "C12"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_12_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-12.md#L5",
+        "ids": [
+          "ch_12_sc_001_dl_001",
+          "ch_12_sc_001_dl_002",
+          "ch_12_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "route_seven_gods",
+          "loc12_gods"
+        ]
+      },
+      {
+        "scene": "ch_12_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-12.md#L11",
+        "ids": [
+          "ch_12_sc_002_dl_001",
+          "ch_12_sc_002_dl_002",
+          "ch_12_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "loc12_copies"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Act: 5 | Chapter: 12 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B05"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 9,
+        "battute": 6,
+        "approfondimenti": [],
+        "segmento": "C12"
+      }
+    ]
+  },
+  {
+    "key": "C13",
+    "title": "Capitolo 13 — I sette traditori",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-13.md",
+    "act": 5,
+    "needs": "Ingresso, confronto delle firme, uscita",
+    "quest": [
+      "mq_13"
+    ],
+    "packages": [
+      "C13"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_13_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-13.md#L5",
+        "ids": [
+          "ch_13_sc_001_dl_001",
+          "ch_13_sc_001_dl_002"
+        ],
+        "altre_voci": [
+          "route_archive_entrance"
+        ]
+      },
+      {
+        "scene": "ch_13_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-13.md#L10",
+        "ids": [
+          "ch_13_sc_002_dl_001",
+          "ch_13_sc_002_dl_002",
+          "ch_13_sc_002_dl_003",
+          "ch_13_sc_002_dl_004"
+        ],
+        "altre_voci": [
+          "route_portraits",
+          "loc13_sign",
+          "loc13_safe"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Act: 5 | Chapter: 13 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B05"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 10,
+        "battute": 6,
+        "approfondimenti": [],
+        "segmento": "C13"
+      }
+    ]
+  },
+  {
+    "key": "C14",
+    "title": "Capitolo 14 — La vera origine della Gilda",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-14.md",
+    "act": 6,
+    "needs": "Testimonianza e ricostruzione distinte",
+    "quest": [
+      "mq_14"
+    ],
+    "packages": [
+      "C14"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_14_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-14.md#L5",
+        "ids": [
+          "ch_14_sc_001_dl_001",
+          "ch_14_sc_001_dl_002",
+          "ch_14_sc_001_dl_003",
+          "ch_14_sc_001_dl_004"
+        ],
+        "altre_voci": [
+          "loc14_aldren"
+        ]
+      },
+      {
+        "scene": "ch_14_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-14.md#L12",
+        "ids": [
+          "ch_14_sc_002_dl_001",
+          "ch_14_sc_002_dl_002",
+          "ch_14_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "route_heart",
+          "loc14_witness"
+        ]
+      }
+    ],
+    "n": 7,
+    "copione": "Act: 6 | Chapter: 14 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B06"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 10,
+        "battute": 7,
+        "approfondimenti": [],
+        "segmento": "C14"
+      }
+    ]
+  },
+  {
+    "key": "C15",
+    "title": "Capitolo 15 — Il prezzo della sopravvivenza",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-15.md",
+    "act": 6,
+    "needs": "Marchi, registri e colloquio riservato",
+    "quest": [
+      "mq_15"
+    ],
+    "packages": [
+      "C15"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_15_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-15.md#L5",
+        "ids": [
+          "ch_15_sc_001_dl_001",
+          "ch_15_sc_001_dl_002",
+          "ch_15_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "loc15_contain",
+          "route_erased_names"
+        ]
+      },
+      {
+        "scene": "ch_15_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-15.md#L11",
+        "ids": [
+          "ch_15_sc_002_dl_001",
+          "ch_15_sc_002_dl_002",
+          "ch_15_sc_002_dl_003",
+          "ch_15_sc_002_dl_004"
+        ],
+        "altre_voci": [
+          "loc15_private"
+        ]
+      }
+    ],
+    "n": 7,
+    "copione": "Act: 6 | Chapter: 15 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B06"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 10,
+        "battute": 7,
+        "approfondimenti": [],
+        "segmento": "C15"
+      }
+    ]
+  },
+  {
+    "key": "C16",
+    "title": "Capitolo 16 — Il fratello impossibile",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-16.md",
+    "act": 6,
+    "needs": "Mercato, prova d’archivio, racconto serale",
+    "quest": [
+      "mq_16"
+    ],
+    "packages": [
+      "C16"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_16_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-16.md#L5",
+        "ids": [
+          "ch_16_sc_001_dl_001",
+          "ch_16_sc_001_dl_002",
+          "ch_16_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "route_market",
+          "loc16_fruit"
+        ]
+      },
+      {
+        "scene": "ch_16_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-16.md#L11",
+        "ids": [
+          "ch_16_sc_002_dl_001",
+          "ch_16_sc_002_dl_002",
+          "ch_16_sc_002_dl_003",
+          "ch_16_sc_002_dl_004"
+        ],
+        "altre_voci": [
+          "loc16_dates"
+        ]
+      },
+      {
+        "scene": "ch_16_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-16.md#L18",
+        "ids": [
+          "ch_16_sc_003_dl_001",
+          "ch_16_sc_003_dl_002",
+          "ch_16_sc_003_dl_003",
+          "ch_16_sc_003_dl_004"
+        ],
+        "altre_voci": [
+          "loc16_covers"
+        ]
+      }
+    ],
+    "n": 11,
+    "copione": "Act: 6 | Chapter: 16 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B06"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 15,
+        "battute": 11,
+        "approfondimenti": [],
+        "segmento": "C16"
+      }
+    ]
+  },
+  {
+    "key": "C17",
+    "title": "Capitolo 17 — La Gilda si divide",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md",
+    "act": 7,
+    "needs": "Tre posizioni, confronto privato e inviti condizionali",
+    "quest": [
+      "mq_17"
+    ],
+    "packages": [
+      "C17"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_17_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md#L5",
+        "ids": [
+          "ch_17_sc_001_dl_001",
+          "ch_17_sc_001_dl_002",
+          "ch_17_sc_001_dl_003",
+          "ch_17_sc_001_dl_004"
+        ],
+        "altre_voci": [
+          "route_eternal_aegis",
+          "route_children_of_dawn",
+          "route_unbound"
+        ]
+      },
+      {
+        "scene": "ch_17_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md#L12",
+        "ids": [
+          "ch_17_sc_002_dl_001",
+          "ch_17_sc_002_dl_002",
+          "ch_17_sc_002_dl_003",
+          "ch_17_sc_002_dl_004",
+          "ch_17_sc_002_dl_005",
+          "ch_17_sc_002_dl_006"
+        ],
+        "altre_voci": [
+          "loc17_camp",
+          "route_call_riven",
+          "route_call_iris",
+          "route_call_selene"
+        ]
+      },
+      {
+        "scene": "ch_17_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md#L26",
+        "ids": [
+          "ch_17_sc_003_dl_001",
+          "ch_17_sc_003_dl_002",
+          "ch_17_sc_003_dl_003",
+          "ch_17_sc_003_dl_004",
+          "ch_17_sc_003_dl_005",
+          "ch_17_sc_003_dl_006"
+        ],
+        "altre_voci": []
+      },
+      {
+        "scene": "ch_17_sc_004",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md#L37",
+        "ids": [
+          "ch_17_sc_004_dl_001",
+          "ch_17_sc_004_dl_002",
+          "ch_17_sc_004_dl_003",
+          "ch_17_sc_004_dl_004",
+          "ch_17_sc_004_dl_005",
+          "ch_17_sc_004_dl_006"
+        ],
+        "altre_voci": [
+          "loc17_table"
+        ]
+      }
+    ],
+    "n": 22,
+    "copione": "Act: 7 | Chapter: 17 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B07"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 30,
+        "battute": 22,
+        "approfondimenti": [
+          10
+        ],
+        "segmento": "C17"
+      }
+    ]
+  },
+  {
+    "key": "C18",
+    "title": "Capitolo 18 — Il primo dio",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-18.md",
+    "act": 7,
+    "needs": "Avvicinamento pacifico, visione del ciclo",
+    "quest": [
+      "mq_18"
+    ],
+    "packages": [
+      "C18"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_18_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-18.md#L5",
+        "ids": [
+          "ch_18_sc_001_dl_001",
+          "ch_18_sc_001_dl_002",
+          "ch_18_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "loc18_wing",
+          "loc18_distance",
+          "route_nhalor"
+        ]
+      },
+      {
+        "scene": "ch_18_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-18.md#L11",
+        "ids": [
+          "ch_18_sc_002_dl_001",
+          "ch_18_sc_002_dl_002",
+          "ch_18_sc_002_dl_003",
+          "ch_18_sc_002_dl_004"
+        ],
+        "altre_voci": [
+          "loc18_cycle"
+        ]
+      }
+    ],
+    "n": 7,
+    "copione": "Act: 7 | Chapter: 18 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B07"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 11,
+        "battute": 7,
+        "approfondimenti": [],
+        "segmento": "C18"
+      }
+    ]
+  },
+  {
+    "key": "C19",
+    "title": "Capitolo 19 — Il ritorno dei dimenticati",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-19.md",
+    "act": 7,
+    "needs": "Testimonianze, riconoscimento e memorie opzionali",
+    "quest": [
+      "mq_19",
+      "mem_lost"
+    ],
+    "packages": [
+      "C19"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_19_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-19.md#L5",
+        "ids": [
+          "ch_19_sc_001_dl_001",
+          "ch_19_sc_001_dl_002"
+        ],
+        "altre_voci": [
+          "loc19_road"
+        ]
+      },
+      {
+        "scene": "ch_19_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-19.md#L10",
+        "ids": [
+          "ch_19_sc_002_dl_001",
+          "ch_19_sc_002_dl_002",
+          "ch_19_sc_002_dl_003",
+          "ch_19_sc_002_dl_004",
+          "ch_19_sc_002_dl_005"
+        ],
+        "altre_voci": [
+          "route_survivor",
+          "loc19_recognise",
+          "mem_lost"
+        ]
+      }
+    ],
+    "n": 7,
+    "copione": "Act: 7 | Chapter: 19 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B07"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 11,
+        "battute": 7,
+        "approfondimenti": [
+          11
+        ],
+        "segmento": "C19"
+      }
+    ]
+  },
+  {
+    "key": "C20",
+    "title": "Capitolo 20 — L'Oblio",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-20.md",
+    "act": 8,
+    "needs": "Attraversamento, testimonianze, aiuto opzionale",
+    "quest": [
+      "mq_20",
+      "sq_eidolon_aid"
+    ],
+    "packages": [
+      "C20"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_20_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-20.md#L5",
+        "ids": [
+          "ch_20_sc_001_dl_001",
+          "ch_20_sc_001_dl_002"
+        ],
+        "altre_voci": [
+          "route_fracture"
+        ]
+      },
+      {
+        "scene": "ch_20_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-20.md#L10",
+        "ids": [
+          "ch_20_sc_002_dl_001",
+          "ch_20_sc_002_dl_002",
+          "ch_20_sc_002_dl_003",
+          "ch_20_sc_002_dl_004"
+        ],
+        "altre_voci": [
+          "loc20_other",
+          "loc20_witnesses",
+          "sq_eidolon_aid",
+          "route_aid_requested",
+          "route_aid_beacon",
+          "eidolon_aid"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Act: 8 | Chapter: 20 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B08"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 13,
+        "battute": 6,
+        "approfondimenti": [
+          12
+        ],
+        "segmento": "C20"
+      }
+    ]
+  },
+  {
+    "key": "C21",
+    "title": "Capitolo 21 — La famiglia che avrebbe dovuto avere",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-21.md",
+    "act": 8,
+    "needs": "Casa alternativa e ritorno",
+    "quest": [
+      "mq_21"
+    ],
+    "packages": [
+      "C21"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_21_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-21.md#L5",
+        "ids": [
+          "ch_21_sc_001_dl_001",
+          "ch_21_sc_001_dl_002",
+          "ch_21_sc_001_dl_003",
+          "ch_21_sc_001_dl_004"
+        ],
+        "altre_voci": [
+          "route_alternate_family",
+          "loc21_hug"
+        ]
+      },
+      {
+        "scene": "ch_21_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-21.md#L12",
+        "ids": [
+          "ch_21_sc_002_dl_001",
+          "ch_21_sc_002_dl_002",
+          "ch_21_sc_002_dl_003",
+          "ch_21_sc_002_dl_004"
+        ],
+        "altre_voci": [
+          "loc21_leave"
+        ]
+      }
+    ],
+    "n": 8,
+    "copione": "Act: 8 | Chapter: 21 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B08"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 11,
+        "battute": 8,
+        "approfondimenti": [],
+        "segmento": "C21"
+      }
+    ]
+  },
+  {
+    "key": "C22",
+    "title": "Capitolo 22 — La scomparsa di Noah",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-22.md",
+    "act": 8,
+    "needs": "Stanza, richiamo, ricongiungimento e raccordo sospeso",
+    "quest": [
+      "mq_22"
+    ],
+    "packages": [
+      "C22"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_22_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-22.md#L5",
+        "ids": [
+          "ch_22_sc_001_dl_001",
+          "ch_22_sc_001_dl_002",
+          "ch_22_sc_001_dl_003",
+          "ch_22_sc_001_dl_004",
+          "ch_22_sc_001_dl_005"
+        ],
+        "altre_voci": [
+          "loc22_room",
+          "loc22_store",
+          "route_noah_passage",
+          "noah_disappeared"
+        ]
+      },
+      {
+        "scene": "ch_22_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-22.md#L13",
+        "ids": [
+          "ch_22_sc_002_dl_001",
+          "ch_22_sc_002_dl_002",
+          "ch_22_sc_002_dl_003",
+          "ch_22_sc_002_dl_004"
+        ],
+        "altre_voci": [
+          "loc22_cry",
+          "noah_found_in_oblivion"
+        ]
+      },
+      {
+        "scene": "ch_22_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-22.md#L25",
+        "ids": [
+          "ch_22_sc_003_dl_001",
+          "ch_22_sc_003_dl_002",
+          "ch_22_sc_003_dl_003",
+          "ch_22_sc_003_dl_004"
+        ],
+        "altre_voci": [
+          "loc22_hands"
+        ]
+      }
+    ],
+    "n": 13,
+    "copione": "Act: 8 | Chapter: 22 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B08"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 20,
+        "battute": 13,
+        "approfondimenti": [
+          13
+        ],
+        "segmento": "C22"
+      }
+    ]
+  },
+  {
+    "key": "C23",
+    "title": "Capitolo 23 — L'ultimo dungeon",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-23.md",
+    "act": 9,
+    "needs": "Chiavi, confronto eventuale, prove della Scala",
+    "quest": [
+      "mq_23"
+    ],
+    "packages": [
+      "C23"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_23_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-23.md#L5",
+        "ids": [
+          "ch_23_sc_001_dl_001",
+          "ch_23_sc_001_dl_002",
+          "ch_23_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "route_key_one",
+          "route_key_two",
+          "route_unlock_stair",
+          "route_stair_open"
+        ]
+      },
+      {
+        "scene": "ch_23_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-23.md#L11",
+        "ids": [
+          "ch_23_sc_002_dl_001",
+          "ch_23_sc_002_dl_002"
+        ],
+        "altre_voci": [
+          "loc23_stairs",
+          "loc23_stair",
+          "loc23_trial_guardian",
+          "loc23_trial_time",
+          "loc23_trial_memory",
+          "loc23_trial_life",
+          "loc23_trial_death",
+          "loc23_trial_matter",
+          "loc23_trial_will",
+          "loc23_trial_fate",
+          "loc23_law_time",
+          "loc23_law_memory",
+          "loc23_law_life",
+          "loc23_law_death",
+          "loc23_law_matter",
+          "loc23_law_will",
+          "loc23_law_fate",
+          "route_trial"
+        ]
+      }
+    ],
+    "n": 5,
+    "copione": "Act: 9 | Chapter: 23 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B09"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 27,
+        "battute": 5,
+        "approfondimenti": [
+          14,
+          20
+        ],
+        "segmento": "C23"
+      }
+    ]
+  },
+  {
+    "key": "C24",
+    "title": "Capitolo 24 — La verità sulla creazione",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-24.md",
+    "act": 9,
+    "needs": "Testimonianza, percorso, approfondimento facoltativo",
+    "quest": [
+      "mq_24",
+      "sec_origin"
+    ],
+    "packages": [
+      "C24"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_24_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-24.md#L5",
+        "ids": [
+          "ch_24_sc_001_dl_001",
+          "ch_24_sc_001_dl_002",
+          "ch_24_sc_001_dl_003",
+          "ch_24_sc_001_dl_004"
+        ],
+        "altre_voci": [
+          "route_elyria"
+        ]
+      },
+      {
+        "scene": "ch_24_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-24.md#L12",
+        "ids": [
+          "ch_24_sc_002_dl_001",
+          "ch_24_sc_002_dl_002"
+        ],
+        "altre_voci": [
+          "loc24_path",
+          "sec_origin"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Act: 9 | Chapter: 24 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B10"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 9,
+        "battute": 6,
+        "approfondimenti": [
+          15
+        ],
+        "segmento": "C24"
+      }
+    ]
+  },
+  {
+    "key": "C25",
+    "title": "Capitolo 25 — La guerra degli dei",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-25.md",
+    "act": 9,
+    "needs": "Rapporti condizionali e via all’Origine",
+    "quest": [
+      "mq_25"
+    ],
+    "packages": [
+      "C25"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_25_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-25.md#L5",
+        "ids": [
+          "ch_25_sc_001_dl_001",
+          "ch_25_sc_001_dl_002",
+          "ch_25_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "loc25_rifts"
+        ]
+      },
+      {
+        "scene": "ch_25_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-25.md#L11",
+        "ids": [
+          "ch_25_sc_002_dl_001",
+          "ch_25_sc_002_dl_002",
+          "ch_25_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "route_divine_war",
+          "route_guard_riven",
+          "route_guard_iris",
+          "route_guard_selene"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Act: 9 | Chapter: 25 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B10"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 11,
+        "battute": 6,
+        "approfondimenti": [
+          16
+        ],
+        "segmento": "C25"
+      }
+    ]
+  },
+  {
+    "key": "C26",
+    "title": "Capitolo 26 — Aurelion, il Dio dell'Ordine",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-10/chapter-26.md",
+    "act": 10,
+    "needs": "Offerta, cinque ambienti, scelta esplicita fra esiti idonei",
+    "quest": [
+      "mq_26"
+    ],
+    "packages": [
+      "C26"
+    ],
+    "scenes": [
+      {
+        "scene": "ch_26_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-10/chapter-26.md#L5",
+        "ids": [
+          "ch_26_sc_001_dl_001",
+          "ch_26_sc_001_dl_002"
+        ],
+        "altre_voci": [
+          "loc26_offer"
+        ]
+      },
+      {
+        "scene": "ch_26_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-10/chapter-26.md#L10",
+        "ids": [
+          "ch_26_sc_002_dl_001",
+          "ch_26_sc_002_dl_002"
+        ],
+        "altre_voci": [
+          "route_aurelion",
+          "loc26_house",
+          "loc26_gate",
+          "loc26_breach",
+          "loc26_walls",
+          "loc26_void"
+        ]
+      },
+      {
+        "scene": "ch_26_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-10/chapter-26.md#L15",
+        "ids": [
+          "ch_26_sc_003_dl_001"
+        ],
+        "altre_voci": [
+          "loc26_custodian",
+          "loc26_origin",
+          "loc26_guild",
+          "loc26_freedom"
+        ]
+      }
+    ],
+    "n": 5,
+    "copione": "Act: 10 | Chapter: 26 | Language: it | Status: first draft (partial) | Canon: narrative/story.md",
+    "riferimenti": [
+      "B11"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 16,
+        "battute": 5,
+        "approfondimenti": [
+          17
+        ],
+        "segmento": "C26"
+      }
+    ]
+  },
+  {
+    "key": "F01",
+    "title": "Finale 1 — Il nuovo custode",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-01.md",
+    "act": 10,
+    "needs": "Decisione, due mappe, eco della porta",
+    "quest": [],
+    "packages": [
+      "F01"
+    ],
+    "scenes": [
+      {
+        "scene": "ending_01_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-01.md#L5",
+        "ids": [
+          "ending_01_sc_001_dl_001",
+          "ending_01_sc_001_dl_002",
+          "ending_01_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "loc27_fist"
+        ]
+      },
+      {
+        "scene": "ending_01_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-01.md#L10",
+        "ids": [
+          "ending_01_sc_002_dl_001",
+          "ending_01_sc_002_dl_002"
+        ],
+        "altre_voci": [
+          "loc27_maps"
+        ]
+      },
+      {
+        "scene": "ending_01_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-01.md#L14",
+        "ids": [
+          "ending_01_sc_003_dl_001"
+        ],
+        "altre_voci": [
+          "loc27_stranger",
+          "loc27_echo"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Language: it | Status: first draft | Canon: narrative/story.md",
+    "riferimenti": [
+      "B12"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 10,
+        "battute": 6,
+        "approfondimenti": [],
+        "segmento": "F01"
+      }
+    ]
+  },
+  {
+    "key": "F02",
+    "title": "Finale 2 — Il ritorno all'origine",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-02.md",
+    "act": 10,
+    "needs": "Rinuncia, sedia vuota, silenzio",
+    "quest": [],
+    "packages": [
+      "F02"
+    ],
+    "scenes": [
+      {
+        "scene": "ending_02_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-02.md#L5",
+        "ids": [
+          "ending_02_sc_001_dl_001"
+        ],
+        "altre_voci": [
+          "loc28_hand"
+        ]
+      },
+      {
+        "scene": "ending_02_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-02.md#L9",
+        "ids": [
+          "ending_02_sc_002_dl_001",
+          "ending_02_sc_002_dl_002",
+          "ending_02_sc_002_dl_003"
+        ],
+        "altre_voci": [
+          "loc28_chair",
+          "loc28_seat",
+          "loc28_quiet"
+        ]
+      }
+    ],
+    "n": 4,
+    "copione": "Language: it | Status: first draft | Canon: narrative/story.md",
+    "riferimenti": [
+      "B13"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 8,
+        "battute": 4,
+        "approfondimenti": [],
+        "segmento": "F02"
+      }
+    ]
+  },
+  {
+    "key": "F03",
+    "title": "Finale 3 — L'eternità della Gilda",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-03.md",
+    "act": 10,
+    "needs": "Discorso pubblico, soglia e registro",
+    "quest": [],
+    "packages": [
+      "F03"
+    ],
+    "scenes": [
+      {
+        "scene": "ending_03_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-03.md#L5",
+        "ids": [
+          "ending_03_sc_001_dl_001",
+          "ending_03_sc_001_dl_002",
+          "ending_03_sc_001_dl_003"
+        ],
+        "altre_voci": [
+          "loc29_public"
+        ]
+      },
+      {
+        "scene": "ending_03_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-03.md#L10",
+        "ids": [
+          "ending_03_sc_002_dl_001",
+          "ending_03_sc_002_dl_002"
+        ],
+        "altre_voci": [
+          "loc29_team"
+        ]
+      },
+      {
+        "scene": "ending_03_sc_003",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-03.md#L14",
+        "ids": [
+          "ending_03_sc_003_dl_001"
+        ],
+        "altre_voci": [
+          "loc29_book",
+          "loc29_bell"
+        ]
+      }
+    ],
+    "n": 6,
+    "copione": "Language: it | Status: first draft | Canon: narrative/story.md",
+    "riferimenti": [
+      "B14"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 10,
+        "battute": 6,
+        "approfondimenti": [],
+        "segmento": "F03"
+      }
+    ]
+  },
+  {
+    "key": "F04",
+    "title": "Finale 4 — Il mondo senza padroni",
+    "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-04.md",
+    "act": 10,
+    "needs": "Passaggi, ritorno e titoli solo su esito verificato",
+    "quest": [],
+    "packages": [
+      "F04"
+    ],
+    "scenes": [
+      {
+        "scene": "ending_04_sc_001",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-04.md#L5",
+        "ids": [
+          "ending_04_sc_001_dl_001",
+          "ending_04_sc_001_dl_002"
+        ],
+        "altre_voci": [
+          "loc30_passages"
+        ]
+      },
+      {
+        "scene": "ending_04_sc_002",
+        "source": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-04.md#L9",
+        "ids": [
+          "ending_04_sc_002_dl_001",
+          "ending_04_sc_002_dl_002"
+        ],
+        "altre_voci": [
+          "loc30_doors",
+          "loc30_resolution"
+        ]
+      }
+    ],
+    "n": 4,
+    "copione": "Language: it | Status: first draft | Canon: narrative/story.md",
+    "riferimenti": [
+      "B15"
+    ],
+    "ripresa": "Vedere reading_order nel manifest e stages per 02-E-M.",
+    "segmenti": [
+      {
+        "righe": 7,
+        "battute": 4,
+        "approfondimenti": [],
+        "segmento": "F04"
+      }
+    ]
+  }
+]

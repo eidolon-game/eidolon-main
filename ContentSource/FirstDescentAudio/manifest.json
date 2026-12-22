@@ -1,0 +1,122 @@
+{
+  "format": "PCM16",
+  "channels": 1,
+  "sample_rate": 48000,
+  "loop": false,
+  "rights": "EIDOLON original procedural synthesis. All rights reserved. See COPYRIGHT.md.",
+  "generator": "Studio/Tools/scripts/audio/render_first_descent_minute.py",
+  "m2": "Studio/Tools/audio/m2/render_m2.py",
+  "m2_sha256": "8cba8febf7e84176bea6554f61e9f0105cc54f418aa062123bd091b0d44a1203",
+  "cues": [
+    {
+      "event": "step",
+      "id": "sfx_footstep_stone",
+      "file": "sfx_footstep_stone.wav",
+      "source": "minute + M2/sfx_footstep_stone",
+      "duration_ms": 320,
+      "frames": 15360,
+      "peak_sample": 7336,
+      "sha256": "f56ba45ecbe9e3fc54a45bbf648739e5f6f5b63f1343950765bc10eb856d99d0"
+    },
+    {
+      "event": "jump",
+      "id": "sfx_kael_jump",
+      "file": "sfx_kael_jump.wav",
+      "source": "minute",
+      "duration_ms": 420,
+      "frames": 20160,
+      "peak_sample": 9235,
+      "sha256": "16bc1ef68e49c92c82604703fada80f4ec2f565c8b35ea0ef6ddee662d56da98"
+    },
+    {
+      "event": "land",
+      "id": "sfx_kael_land",
+      "file": "sfx_kael_land.wav",
+      "source": "minute",
+      "duration_ms": 560,
+      "frames": 26880,
+      "peak_sample": 14637,
+      "sha256": "5f2da17276ed7e04ccdc9c1ec41772a818f029d7b79ae324129dfbbf9f5dd51a"
+    },
+    {
+      "event": "dodge",
+      "id": "sfx_kael_dodge",
+      "file": "sfx_kael_dodge.wav",
+      "source": "minute",
+      "duration_ms": 490,
+      "frames": 23520,
+      "peak_sample": 10362,
+      "sha256": "b50c0759360285e5575bcf422c987be51768e80493822d73ac6eb17faa9ca7eb"
+    },
+    {
+      "event": "windup",
+      "id": "sfx_combat_telegraph",
+      "file": "sfx_combat_telegraph.wav",
+      "source": "minute + M2/sfx_combat_telegraph",
+      "duration_ms": 550,
+      "frames": 26400,
+      "peak_sample": 11627,
+      "sha256": "9b2c00237e3e1936f782f397da05808c44cf7aac09973180ef2e2694e7e36c72"
+    },
+    {
+      "event": "bite",
+      "id": "sfx_crawler_bite",
+      "file": "sfx_crawler_bite.wav",
+      "source": "minute",
+      "duration_ms": 310,
+      "frames": 14880,
+      "peak_sample": 10362,
+      "sha256": "51f9f8b0d16d439e0e07342c3074050759e7529ae8f555cd892b90301413fa83"
+    },
+    {
+      "event": "sword",
+      "id": "sfx_weapon_sword",
+      "file": "sfx_weapon_sword.wav",
+      "source": "minute + M2/sfx_weapon_sword",
+      "duration_ms": 450,
+      "frames": 21600,
+      "peak_sample": 9235,
+      "sha256": "668676c2487ab4ec86a4fad396d42794b282944082c9a5a295d8e4c616e86926"
+    },
+    {
+      "event": "damage",
+      "id": "sfx_combat_hit",
+      "file": "sfx_combat_hit.wav",
+      "source": "minute + M2/sfx_combat_hit",
+      "duration_ms": 350,
+      "frames": 16800,
+      "peak_sample": 14637,
+      "sha256": "f852b311a635640b3a640812f5dd515380c807c9ffe7370ec10bace28ec0cfb0"
+    },
+    {
+      "event": "parry",
+      "id": "sfx_combat_parry",
+      "file": "sfx_combat_parry.wav",
+      "source": "minute + M2/sfx_combat_parry",
+      "duration_ms": 480,
+      "frames": 23040,
+      "peak_sample": 13045,
+      "sha256": "8e42ce855e930e960504c321212db04289db6b6699735eaa4b888b1817ffb2b7"
+    },
+    {
+      "event": "gate_open",
+      "id": "sfx_gate_open",
+      "file": "sfx_gate_open.wav",
+      "source": "minute",
+      "duration_ms": 1320,
+      "frames": 63360,
+      "peak_sample": 11627,
+      "sha256": "9f8179da49b6233208067f11310545d3ffbc76f0eb32ffbdb0cc2d655ec5d311"
+    },
+    {
+      "event": "exit",
+      "id": "sfx_room_exit",
+      "file": "sfx_room_exit.wav",
+      "source": "minute",
+      "duration_ms": 900,
+      "frames": 43200,
+      "peak_sample": 8231,
+      "sha256": "33d3063956509e34726d2004395902c3300eed0f8f798bf53c7d936a32828daf"
+    }
+  ]
+}

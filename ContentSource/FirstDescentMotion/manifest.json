@@ -1,0 +1,23 @@
+{
+  "source": "ContentSource/FirstDescentRig/SK_CrawlerStrike.glb",
+  "source_commit": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "source_sha256": "2e2797dae94128322983dc80d521dd7b7c753be0776cc9fa2ddc1b5513e0a64f",
+  "rights": "EIDOLON original internal master and derivative. All rights reserved.",
+  "file": "SK_CrawlerMotion.glb",
+  "sha256": "d699d52147162bcb1e61152fdc329b7d498286c209a3dc022fdf08b4b9f8d831",
+  "bytes": 225828,
+  "joints": 22,
+  "sample_rate_hz": 120,
+  "in_place": true,
+  "forward": "+Z",
+  "up": "+Y",
+  "walk_cm_per_s": 180.0,
+  "walk_cm_per_cycle": 48.0,
+  "clips_seconds": {
+    "CrawlerStart": 0.26666666666666666,
+    "CrawlerWalk": 0.26666666666666666,
+    "CrawlerStop": 0.26666666666666666,
+    "CrawlerTurnPos90": 2.0,
+    "CrawlerTurnNeg90": 2.0
+  }
+}

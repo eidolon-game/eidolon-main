@@ -1,0 +1,40 @@
+{
+  "reference_mm": [
+    [
+      -40.0,
+      -12.5,
+      -40.0
+    ],
+    [
+      40.0,
+      12.5,
+      40.0
+    ]
+  ],
+  "output_mm": [
+    [
+      -40.0,
+      -12.5,
+      -40.0
+    ],
+    [
+      40.0,
+      12.5,
+      40.0
+    ]
+  ],
+  "proxy_mm": [
+    [
+      -40.0,
+      -12.5,
+      -40.0
+    ],
+    [
+      40.0,
+      12.5,
+      40.0
+    ]
+  ],
+  "parts_in_contact_network": 117,
+  "scope": "Relief seated into backing. Rigid static geometry only. No hand, socket or animation."
+}

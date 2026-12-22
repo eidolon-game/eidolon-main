@@ -2,6 +2,34 @@
 
 La [direzione creativa](creative-direction.md) guida la produzione. I roster nominativi e i conteggi dei livelli seguono il [canone](../narrative/story.md). Usare gli ID dei registri di reparto quando già assegnati.
 
+## Prima Discesa · percorso e revisioni
+
+[Catalogo 3D A–M, fonti, SHA e controlli pendenti](prima-discesa-catalogo-3d.md) · [Regia #111](https://github.com/eidolon-game/eidolon-main/pull/111) · [PR #113](https://github.com/eidolon-game/eidolon-main/pull/113)
+
+Quattro nuove consegne del team Simone dopo [#108](https://github.com/eidolon-game/eidolon-main/issues/108). I tre reperti obbligatori seguono la [priorità aggiornata](https://github.com/eidolon-game/eidolon-main/issues/91#issuecomment-7953904258). **4/4 esportati e riaperti in Blender, 4 in attesa di Qualità. Import UE 5.9.0 e partita NON ESEGUITI.** La brocca opzionale di G resta libera. Il catalogo separa le revisioni di Simba dai controlli Windows e dalle verifiche di Brendon in Unreal.
+
+| Regia | ID di produzione e prove | Uso | Triangoli | Ticket |
+|---|---|---|---:|---|
+| F | [`env_asset_dorm_oil_lamp`](../../../ContentSource/FirstDescentDormLamp/README.md) | Individuare la cuccetta | 9.504 | [#152](https://github.com/eidolon-game/eidolon-main/issues/152#issuecomment-7954057651) |
+| J | [`env_asset_veyr_drawing`](../../../ContentSource/FirstDescentVeyrDrawing/README.md) | Riconoscere la figura con la spada | 9.288 | [#155](https://github.com/eidolon-game/eidolon-main/issues/155#issuecomment-7954230718) |
+| K | [`env_asset_veyr_folded_clothes`](../../../ContentSource/FirstDescentVeyrClothes/README.md) | Confrontare le maniche sulla sedia | 17.416 | [#157](https://github.com/eidolon-game/eidolon-main/issues/157#issuecomment-7954357851) |
+| L | [`env_asset_veyr_birth_record`](../../../ContentSource/FirstDescentVeyrRecord/README.md) | Leggere la pagina dedicata alla voce sui tre anni | 16.494 | [#158](https://github.com/eidolon-game/eidolon-main/issues/158) |
+
+[Camera simulata dei reperti J–L](../../../ContentSource/FirstDescentVeyrRecord/proof/insieme.png) · [Pose e distanze](../../../ContentSource/FirstDescentVeyrRecord/proof/pose.json) · [Confronto della luce in F](../../../ContentSource/FirstDescentDormLamp/README.md#prova-dalla-corsia)
+
+## Prima Discesa · dopo il minuto
+
+[Inventario riconciliato, fonti, priorità e riserve](abisso-lotto-01.md) · [Lotto 01, sorgenti e galleria](../../../ContentSource/FirstDescentStone/README.md) · [Coordinamento #91](https://github.com/eidolon-game/eidolon-main/issues/91) · [Consegna #108](https://github.com/eidolon-game/eidolon-main/issues/108)
+
+In `abyss_001`, tra cancello e risalita, quattro varianti originali hanno sorgente Blender, export GLB, materiali, collisioni separate e verifica Blender. **Import UE 5.9.0 NON ESEGUITO. Approvati in gioco 0/4.** L’arco d’uscita è indipendente dalla grata del minuto. I vecchi studi e l’involucro della sala restano distinti dai singoli moduli. La tabella di partenza più sotto conserva il quadro storico.
+
+| ID di reparto | Variante | Scena e uso | Triangoli | Prova |
+|---|---|---|---:|---|
+| `env_asset_door_frame` | `SM_A01_Arco` | ch_02_sc_002 · uscita | 13.732 | [Arco](../../../ContentSource/FirstDescentStone/proof/Arco_gioco.jpg) |
+| `env_asset_wall_stone` | `SM_A01_Parete` | ch_02_sc_002 · appoggio | 13.164 | [Parete](../../../ContentSource/FirstDescentStone/proof/Parete_gioco.jpg) |
+| `env_asset_catacomb_pier` | `SM_A01_Pilastro` | ch_02_sc_002 · perimetro | 8.552 | [Pilastro](../../../ContentSource/FirstDescentStone/proof/Pilastro_gioco.jpg) |
+| `env_asset_floor_stone` | `SM_A01_Lastricato` | ch_02_sc_002 · inserto a filo | 5.064 | [Lastricato](../../../ContentSource/FirstDescentStone/proof/Lastricato_gioco.jpg) |
+
 ## Quantità approvate
 
 | Categoria | Quantità e unità |
@@ -19,7 +47,7 @@ La [direzione creativa](creative-direction.md) guida la produzione. I roster nom
 
 Le tre categorie di creature comprendono **325 voci di bestiario**. Ogni voce avrà un’identità, un habitat e un ruolo riconoscibile negli incontri. Rig, materiali e moduli possono servire più creature quando le differenze di forma e di comportamento restano leggibili. I **200 piani** (100 per dungeon) e gli **incontri boss** hanno conteggi propri.
 
-## Lotto 1 — Prima Discesa
+## Lotto 1 — Prima Discesa · quadro storico di partenza
 
 | Famiglia | Asset da produrre per il lotto | Stato di partenza |
 | --- | --- | --- |
@@ -56,6 +84,6 @@ Le tre categorie di creature comprendono **325 voci di bestiario**. Ogni voce av
 
 1. **Concept.** Silhouette, scala e riferimenti, turnaround e varianti per gli asset che richiedono modellazione.
 2. **Produzione.** ID, proprietario, sorgente e provenienza, modello o file audio, materiali, rig e animazioni dove pertinenti. Per asset 3D definire unità e pivot, collisioni, LOD e budget in base al ruolo.
-3. **Integrazione.** Importare in UE 5.6, verificare nella scena e nel comportamento previsto, controllare leggibilità, prestazioni e resa IT/EN dove applicabili. Registrare evidenza e stato di approvazione.
+3. **Integrazione.** Importare in UE 5.9.0, verificare nella scena e nel comportamento previsto, controllare leggibilità, prestazioni e resa IT/EN dove applicabili. Registrare evidenza e stato di approvazione.
 
 Prima priorità: turnaround di Kael e Noah, disegni ortografici del Crawler e della spada, kit modulare Casa–Gilda–Catacombe. Poi asset e scene necessari al percorso, con revisioni in 2D prima di produrre nuovi modelli.

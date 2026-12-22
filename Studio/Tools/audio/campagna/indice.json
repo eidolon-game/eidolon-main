@@ -1,0 +1,1469 @@
+{
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "regia": "b11d418b85cd27a3121c578bbd58a20e4ada7b25",
+  "totali_nuovi_blocchi": {
+    "scene_coperte": 84,
+    "capitoli": 26,
+    "atti": 10,
+    "finali_separati": 4,
+    "blocchi": 21,
+    "totale_montaggi_s": 1068,
+    "tracce": 217,
+    "pronte": 215,
+    "loop": 79,
+    "montaggi_extra": 1,
+    "wav_controllati": 239,
+    "picco_massimo_dBTP": -3.1,
+    "clipping": 0,
+    "attacchi": 104,
+    "min_segnale_dB": 5.85,
+    "finestre_parlato": 97,
+    "min_fondo_rif_LU": 6.2,
+    "in_gioco": 0
+  },
+  "blocchi": [
+    {
+      "blocco": "01",
+      "titolo": "Il peso dei ricordi · Casa Veyr e Riven",
+      "cartella": "01_Casa_Veyr_Riven",
+      "tracce": 7,
+      "tecnicamente_pronte": 6,
+      "loop": 4,
+      "montaggio_s": 55.0,
+      "LUFS_I": -23.6,
+      "dBTP": -4.2,
+      "margine_min_dB": 7.13
+    },
+    {
+      "blocco": "02",
+      "titolo": "Il peso dei ricordi · Dal riparo ai veterani",
+      "cartella": "02_Riparo_Gilda_Spada",
+      "tracce": 10,
+      "tecnicamente_pronte": 10,
+      "loop": 3,
+      "montaggio_s": 55.0,
+      "LUFS_I": -25.1,
+      "dBTP": -3.5,
+      "margine_min_dB": 6.39
+    },
+    {
+      "blocco": "03",
+      "titolo": "Cento piani · L’Abisso",
+      "cartella": "03_Dieci_biomi",
+      "tracce": 13,
+      "tecnicamente_pronte": 13,
+      "loop": 10,
+      "montaggio_s": 70.0,
+      "LUFS_I": -25.1,
+      "dBTP": -3.3,
+      "margine_min_dB": 6.4
+    },
+    {
+      "blocco": "04",
+      "titolo": "Il Custode e il Sigillo",
+      "cartella": "04_Custode_Aldren",
+      "tracce": 8,
+      "tecnicamente_pronte": 8,
+      "loop": 3,
+      "montaggio_s": 41.0,
+      "LUFS_I": -23.6,
+      "dBTP": -4.5,
+      "margine_min_dB": 9.17
+    },
+    {
+      "blocco": "05",
+      "titolo": "Oltre la prima cinta · Il diario e il secondo Sigillo",
+      "cartella": "05_Oltre_la_cinta",
+      "tracce": 12,
+      "tecnicamente_pronte": 12,
+      "loop": 4,
+      "montaggio_s": 52.0,
+      "LUFS_I": -25.2,
+      "dBTP": -3.5,
+      "margine_min_dB": 6.21
+    },
+    {
+      "blocco": "06",
+      "titolo": "Le sette città · Studi di arrivo",
+      "cartella": "06_Aetheryon",
+      "tracce": 9,
+      "tecnicamente_pronte": 9,
+      "loop": 1,
+      "montaggio_s": 49.0,
+      "LUFS_I": -23.6,
+      "dBTP": -5.2,
+      "margine_min_dB": 8.56
+    },
+    {
+      "blocco": "07",
+      "titolo": "Il ciclo dei mostri · Vareth",
+      "cartella": "07_Ciclo_Vareth",
+      "tracce": 12,
+      "tecnicamente_pronte": 12,
+      "loop": 3,
+      "montaggio_s": 45.0,
+      "LUFS_I": -23.6,
+      "dBTP": -4.2,
+      "margine_min_dB": 6.53
+    },
+    {
+      "blocco": "08",
+      "titolo": "Gli dei sopra le nuvole",
+      "cartella": "08_Frattura_Archivi",
+      "tracce": 10,
+      "tecnicamente_pronte": 10,
+      "loop": 3,
+      "montaggio_s": 41.0,
+      "LUFS_I": -23.8,
+      "dBTP": -3.5,
+      "margine_min_dB": 5.85
+    },
+    {
+      "blocco": "09",
+      "titolo": "La guerra della memoria",
+      "cartella": "09_Memoria",
+      "tracce": 13,
+      "tecnicamente_pronte": 13,
+      "loop": 4,
+      "montaggio_s": 49.0,
+      "LUFS_I": -24.5,
+      "dBTP": -3.5,
+      "margine_min_dB": 8.2
+    },
+    {
+      "blocco": "10",
+      "titolo": "La frattura dell’umanità",
+      "cartella": "10_Compagni_Nhalor",
+      "tracce": 12,
+      "tecnicamente_pronte": 12,
+      "loop": 3,
+      "montaggio_s": 52.0,
+      "LUFS_I": -26.1,
+      "dBTP": -3.5,
+      "margine_min_dB": 10.61
+    },
+    {
+      "blocco": "11",
+      "titolo": "Il terzo mondo · Dove ti ho ritrovato",
+      "cartella": "11_Oblio",
+      "tracce": 11,
+      "tecnicamente_pronte": 11,
+      "loop": 4,
+      "montaggio_s": 63.0,
+      "LUFS_I": -23.6,
+      "dBTP": -3.9,
+      "margine_min_dB": 10.6
+    },
+    {
+      "blocco": "12",
+      "titolo": "La Scala dell’Eternità",
+      "cartella": "12_Scala",
+      "tracce": 12,
+      "tecnicamente_pronte": 12,
+      "loop": 2,
+      "montaggio_s": 53.0,
+      "LUFS_I": -23.6,
+      "dBTP": -8.0,
+      "margine_min_dB": 8.25
+    },
+    {
+      "blocco": "13",
+      "titolo": "Empyrea · La guerra degli dei",
+      "cartella": "13_Empyrea_Guerra",
+      "tracce": 10,
+      "tecnicamente_pronte": 10,
+      "loop": 3,
+      "montaggio_s": 45.0,
+      "LUFS_I": -23.6,
+      "dBTP": -5.2,
+      "margine_min_dB": 6.75
+    },
+    {
+      "blocco": "14",
+      "titolo": "Aurelion · La decisione",
+      "cartella": "14_Aurelion",
+      "tracce": 11,
+      "tecnicamente_pronte": 11,
+      "loop": 7,
+      "montaggio_s": 52.0,
+      "LUFS_I": -23.6,
+      "dBTP": -4.3,
+      "margine_min_dB": 8.38
+    },
+    {
+      "blocco": "15",
+      "titolo": "I · Il nuovo custode",
+      "cartella": "15_Finale_I",
+      "tracce": 7,
+      "tecnicamente_pronte": 7,
+      "loop": 2,
+      "montaggio_s": 30.0,
+      "LUFS_I": -23.6,
+      "dBTP": -4.3,
+      "margine_min_dB": 12.0
+    },
+    {
+      "blocco": "16",
+      "titolo": "II · Il ritorno all’origine",
+      "cartella": "16_Finale_II",
+      "tracce": 5,
+      "tecnicamente_pronte": 5,
+      "loop": 1,
+      "montaggio_s": 29.0,
+      "LUFS_I": -26.5,
+      "dBTP": -3.5,
+      "margine_min_dB": 10.42
+    },
+    {
+      "blocco": "17",
+      "titolo": "III · L’eternità della Gilda",
+      "cartella": "17_Finale_III",
+      "tracce": 8,
+      "tecnicamente_pronte": 8,
+      "loop": 3,
+      "montaggio_s": 36.0,
+      "LUFS_I": -23.6,
+      "dBTP": -4.0,
+      "margine_min_dB": 6.5
+    },
+    {
+      "blocco": "18",
+      "titolo": "IV · Il mondo senza padroni",
+      "cartella": "18_Finale_IV",
+      "tracce": 8,
+      "tecnicamente_pronte": 8,
+      "loop": 3,
+      "montaggio_s": 40.0,
+      "LUFS_I": -23.6,
+      "dBTP": -7.8,
+      "margine_min_dB": 10.92
+    },
+    {
+      "blocco": "19",
+      "titolo": "Raccordo iniziale · Da Valdris all’anomalia",
+      "cartella": "19_Valdris_Anomalia",
+      "tracce": 17,
+      "tecnicamente_pronte": 17,
+      "loop": 4,
+      "montaggio_s": 67.0,
+      "LUFS_I": -25.5,
+      "dBTP": -3.5,
+      "margine_min_dB": 7.13
+    },
+    {
+      "blocco": "20",
+      "titolo": "Dalla cuccetta alle tre prove · F–M",
+      "cartella": "20_Casa_Prove",
+      "tracce": 11,
+      "tecnicamente_pronte": 11,
+      "loop": 2,
+      "montaggio_s": 64.0,
+      "LUFS_I": -28.4,
+      "dBTP": -3.5,
+      "margine_min_dB": 7.99
+    },
+    {
+      "blocco": "21",
+      "titolo": "Dieci partiture dell’Abisso",
+      "cartella": "21_Partiture_Abisso",
+      "tracce": 11,
+      "tecnicamente_pronte": 10,
+      "loop": 10,
+      "montaggio_s": 80.0,
+      "LUFS_I": -23.6,
+      "dBTP": -7.6,
+      "margine_min_dB": 15.56
+    }
+  ],
+  "scene": [
+    {
+      "id": "ch_01_sc_001",
+      "atto": 1,
+      "titolo": "EXT. VALDRIS, ALBA",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md#L5",
+      "ascolti": [
+        "ascolto_19_valdris_anomalia"
+      ],
+      "tracce": [
+        "studio_19_mercato",
+        "studio_19_valdris",
+        "studio_19_battuta"
+      ]
+    },
+    {
+      "id": "ch_01_sc_002",
+      "atto": 1,
+      "titolo": "INT. CASA VEYR, MATTINA",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md#L12",
+      "ascolti": [
+        "ascolto_19_valdris_anomalia"
+      ],
+      "tracce": [
+        "studio_19_cucina",
+        "studio_19_quattro"
+      ]
+    },
+    {
+      "id": "ch_01_sc_004",
+      "atto": 1,
+      "titolo": "Cortile, commiato",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md#L31",
+      "ascolti": [
+        "ascolto_19_valdris_anomalia"
+      ],
+      "tracce": [
+        "studio_19_cucina",
+        "studio_19_manico",
+        "studio_19_darius",
+        "studio_19_elara",
+        "studio_19_lyra",
+        "studio_19_distacco"
+      ]
+    },
+    {
+      "id": "ch_01_sc_003",
+      "atto": 1,
+      "titolo": "EXT. PIAZZA DELLA GILDA",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-01.md#L20",
+      "ascolti": [
+        "ascolto_19_valdris_anomalia"
+      ],
+      "tracce": [
+        "studio_19_mercato",
+        "studio_19_valdris",
+        "studio_19_stendardo"
+      ]
+    },
+    {
+      "id": "ch_02_sc_001",
+      "atto": 1,
+      "titolo": "INT. GILDA, MATTINA",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L5",
+      "ascolti": [
+        "ascolto_19_valdris_anomalia"
+      ],
+      "tracce": [
+        "studio_19_banco",
+        "studio_19_timbro",
+        "studio_19_dotazione"
+      ]
+    },
+    {
+      "id": "ch_02_sc_002",
+      "atto": 1,
+      "titolo": "INT. ABISSO, LIVELLO 1",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L12",
+      "ascolti": [
+        "ascolto_19_valdris_anomalia"
+      ],
+      "tracce": [
+        "studio_19_nicchia",
+        "studio_19_fughe",
+        "studio_19_impulso"
+      ]
+    },
+    {
+      "id": "ch_02_sc_005",
+      "atto": 1,
+      "titolo": "INT. GILDA, RITORNO",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L37",
+      "ascolti": [
+        "DV00"
+      ],
+      "tracce": [
+        "DV01"
+      ]
+    },
+    {
+      "id": "ch_02_sc_003",
+      "atto": 1,
+      "titolo": "INT. DORMITORIO, NOTTE",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L17",
+      "ascolti": [
+        "ascolto_20_casa_prove",
+        "DV00"
+      ],
+      "tracce": [
+        "studio_20_pioggia",
+        "studio_20_cinghia",
+        "DV02"
+      ]
+    },
+    {
+      "id": "ch_02_sc_006",
+      "atto": 1,
+      "titolo": "INT. DORMITORIO, PRIMA NOTTE",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L44",
+      "ascolti": [
+        "ascolto_20_casa_prove",
+        "DV00"
+      ],
+      "tracce": [
+        "studio_20_pioggia",
+        "studio_20_brocca",
+        "DV02"
+      ]
+    },
+    {
+      "id": "ch_02_sc_004",
+      "atto": 1,
+      "titolo": "INT. CASA VEYR, MATTINA",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L21",
+      "ascolti": [
+        "ascolto_20_casa_prove",
+        "ascolto_20_ripresa",
+        "DV00"
+      ],
+      "tracce": [
+        "studio_20_mattino",
+        "studio_20_battente",
+        "studio_20_incontro",
+        "studio_20_corsa_abbraccio",
+        "DV03"
+      ]
+    },
+    {
+      "id": "ch_02_sc_007",
+      "atto": 1,
+      "titolo": "INT. CASA VEYR, PROVE",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-02.md#L52",
+      "ascolti": [
+        "ascolto_20_casa_prove",
+        "ascolto_20_ripresa"
+      ],
+      "tracce": [
+        "studio_20_mattino",
+        "studio_20_disegno",
+        "studio_20_manica",
+        "studio_20_registro",
+        "studio_20_riscontro"
+      ]
+    },
+    {
+      "id": "ch_03_sc_005",
+      "atto": 1,
+      "titolo": "Casa Veyr, secondo mattino",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L42",
+      "ascolti": [
+        "ascolto_01_casa_veyr_riven"
+      ],
+      "tracce": [
+        "amb_veyr_mattino_03",
+        "mus_veyr_saluto_03"
+      ]
+    },
+    {
+      "id": "ch_03_sc_001",
+      "atto": 1,
+      "titolo": "INT. ABISSO, SECONDO GIORNO",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L5",
+      "ascolti": [
+        "ascolto_01_casa_veyr_riven"
+      ],
+      "tracce": [
+        "amb_riven_pietra",
+        "mus_riven_incontro",
+        "test_ghiaia_volta"
+      ]
+    },
+    {
+      "id": "ch_03_sc_006",
+      "atto": 1,
+      "titolo": "Abisso, sosta con Riven",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L48",
+      "ascolti": [
+        "ascolto_01_casa_veyr_riven"
+      ],
+      "tracce": [
+        "amb_riven_riparo",
+        "foley_riven_cinghia"
+      ]
+    },
+    {
+      "id": "ch_03_sc_002",
+      "atto": 1,
+      "titolo": "INT. ABISSO, RIPARO",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L14",
+      "ascolti": [
+        "ascolto_02_riparo_gilda_spada"
+      ],
+      "tracce": [
+        "amb_nicchia_03",
+        "foley_soccorso_03"
+      ]
+    },
+    {
+      "id": "ch_03_sc_007",
+      "atto": 1,
+      "titolo": "Gilda, reclutamento",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L56",
+      "ascolti": [
+        "ascolto_02_riparo_gilda_spada"
+      ],
+      "tracce": [
+        "amb_sala_comune_03",
+        "foley_scudo_aiden",
+        "foley_carta_selene"
+      ]
+    },
+    {
+      "id": "ch_03_sc_003",
+      "atto": 1,
+      "titolo": "INT. CASA VEYR, SERA",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L22",
+      "ascolti": [
+        "ascolto_02_riparo_gilda_spada"
+      ],
+      "tracce": [
+        "amb_veyr_sera_03",
+        "foley_listelli",
+        "mus_gioco_veyr"
+      ]
+    },
+    {
+      "id": "ch_03_sc_008",
+      "atto": 1,
+      "titolo": "Casa, gioco facoltativo",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L67",
+      "ascolti": [
+        "ascolto_02_riparo_gilda_spada"
+      ],
+      "tracce": [
+        "amb_veyr_sera_03",
+        "foley_nodo",
+        "mus_gioco_veyr"
+      ]
+    },
+    {
+      "id": "ch_03_sc_004",
+      "atto": 1,
+      "titolo": "INT. GILDA, SALA COMUNE",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-01/chapter-03.md#L31",
+      "ascolti": [
+        "ascolto_02_riparo_gilda_spada"
+      ],
+      "tracce": [
+        "amb_sala_comune_03",
+        "foley_sedia_veterano"
+      ]
+    },
+    {
+      "id": "ch_04_sc_001",
+      "atto": 2,
+      "titolo": "Catacombe–Santuario del Silenzio",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md#L5",
+      "ascolti": [
+        "ascolto_03_dieci_biomi",
+        "ascolto_21_partiture_abisso"
+      ],
+      "tracce": [
+        "amb_abisso_01_catacombe",
+        "amb_abisso_02_foresta",
+        "amb_abisso_03_miniere",
+        "amb_abisso_04_sommerso",
+        "amb_abisso_05_cristallo",
+        "amb_abisso_06_necropoli",
+        "amb_abisso_07_fucine",
+        "amb_abisso_08_inversa",
+        "amb_abisso_09_santuario",
+        "amb_abisso_10_cuore",
+        "borer_windup_studio",
+        "borer_charge_studio",
+        "borer_impact_studio",
+        "studio_21_catacombe",
+        "studio_21_foresta",
+        "studio_21_miniere",
+        "studio_21_sommerso",
+        "studio_21_cristallo",
+        "studio_21_necropoli",
+        "studio_21_fucine",
+        "studio_21_inversa",
+        "studio_21_santuario",
+        "studio_21_cuore",
+        "studio_21_prova_miniere"
+      ]
+    },
+    {
+      "id": "ch_04_sc_004",
+      "atto": 2,
+      "titolo": "Livello 90, dopo il combattimento",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md#L31",
+      "ascolti": [
+        "ascolto_03_dieci_biomi"
+      ],
+      "tracce": [
+        "amb_abisso_09_santuario"
+      ]
+    },
+    {
+      "id": "ch_04_sc_002",
+      "atto": 2,
+      "titolo": "Cuore dell'Abisso, livello 100",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md#L12",
+      "ascolti": [
+        "ascolto_04_custode_aldren"
+      ],
+      "tracce": [
+        "studio_04_vano",
+        "studio_04_custode",
+        "studio_04_avviso_catena",
+        "studio_04_avviso_alzata",
+        "studio_04_avviso_radiale",
+        "studio_04_cardine"
+      ]
+    },
+    {
+      "id": "ch_04_sc_003",
+      "atto": 2,
+      "titolo": "Valdris, ufficio del Maestro",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-02/chapter-04.md#L18",
+      "ascolti": [
+        "ascolto_04_custode_aldren"
+      ],
+      "tracce": [
+        "studio_04_studio",
+        "studio_04_sigillo_egida"
+      ]
+    },
+    {
+      "id": "ch_05_sc_001",
+      "atto": 3,
+      "titolo": "Prima cinta, cancello",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-05.md#L5",
+      "ascolti": [
+        "ascolto_05_oltre_la_cinta"
+      ],
+      "tracce": [
+        "studio_05_pianura",
+        "studio_05_orizzonte"
+      ]
+    },
+    {
+      "id": "ch_05_sc_002",
+      "atto": 3,
+      "titolo": "Pianura, primo Gigante",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-05.md#L10",
+      "ascolti": [
+        "ascolto_05_oltre_la_cinta"
+      ],
+      "tracce": [
+        "studio_05_pianura",
+        "studio_05_erba_piegata",
+        "studio_05_caccia",
+        "studio_05_appoggio",
+        "studio_05_gabbia"
+      ]
+    },
+    {
+      "id": "ch_06_sc_001",
+      "atto": 3,
+      "titolo": "Accampamento di Edran",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-06.md#L5",
+      "ascolti": [
+        "ascolto_05_oltre_la_cinta"
+      ],
+      "tracce": [
+        "studio_05_brace",
+        "studio_05_intervallo"
+      ]
+    },
+    {
+      "id": "ch_06_sc_002",
+      "atto": 3,
+      "titolo": "Tenda, diario",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-06.md#L13",
+      "ascolti": [
+        "ascolto_05_oltre_la_cinta"
+      ],
+      "tracce": [
+        "studio_05_brace",
+        "studio_05_intervallo",
+        "studio_05_nomi"
+      ]
+    },
+    {
+      "id": "ch_06_sc_003",
+      "atto": 3,
+      "titolo": "Accampamento, prima del congedo",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-06.md#L24",
+      "ascolti": [
+        "ascolto_05_oltre_la_cinta"
+      ],
+      "tracce": [
+        "studio_05_brace",
+        "studio_05_consegna"
+      ]
+    },
+    {
+      "id": "ch_07_sc_001",
+      "atto": 3,
+      "titolo": "Territorio dei Giganti",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-07.md#L5",
+      "ascolti": [
+        "ascolto_05_oltre_la_cinta"
+      ],
+      "tracce": [
+        "studio_05_pianura"
+      ]
+    },
+    {
+      "id": "ch_07_sc_002",
+      "atto": 3,
+      "titolo": "Bastione, Lucien",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-03/chapter-07.md#L10",
+      "ascolti": [
+        "ascolto_05_oltre_la_cinta"
+      ],
+      "tracce": [
+        "studio_05_bastione",
+        "studio_05_sigillo_orizzonte"
+      ]
+    },
+    {
+      "id": "ch_08_sc_001",
+      "atto": 4,
+      "titolo": "Strada continentale",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-08.md#L5",
+      "ascolti": [
+        "ascolto_06_aetheryon"
+      ],
+      "tracce": [
+        "studio_06_crocevia",
+        "studio_06_finimenti"
+      ]
+    },
+    {
+      "id": "ch_08_sc_002",
+      "atto": 4,
+      "titolo": "Crocevia, messaggeri",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-08.md#L10",
+      "ascolti": [
+        "ascolto_06_aetheryon"
+      ],
+      "tracce": [
+        "studio_06_crocevia",
+        "studio_06_valdris",
+        "studio_06_ignareth",
+        "studio_06_thalassar",
+        "studio_06_nordheim",
+        "studio_06_solkar",
+        "studio_06_elyndor",
+        "studio_06_aureth"
+      ]
+    },
+    {
+      "id": "ch_09_sc_001",
+      "atto": 4,
+      "titolo": "Regione minacciata",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-09.md#L5",
+      "ascolti": [
+        "ascolto_07_ciclo_vareth"
+      ],
+      "tracce": [
+        "studio_07_mura",
+        "studio_07_richiamo",
+        "studio_07_titano",
+        "studio_07_terreno",
+        "studio_07_distacco",
+        "studio_07_presa"
+      ]
+    },
+    {
+      "id": "ch_09_sc_002",
+      "atto": 4,
+      "titolo": "Campo dopo la battaglia",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-09.md#L11",
+      "ascolti": [
+        "ascolto_07_ciclo_vareth"
+      ],
+      "tracce": [
+        "studio_07_mura",
+        "studio_07_travi"
+      ]
+    },
+    {
+      "id": "ch_10_sc_001",
+      "atto": 4,
+      "titolo": "Vareth, rovine",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-10.md#L5",
+      "ascolti": [
+        "ascolto_07_ciclo_vareth"
+      ],
+      "tracce": [
+        "studio_07_vento_identico",
+        "studio_07_vareth",
+        "studio_07_pietre"
+      ]
+    },
+    {
+      "id": "ch_10_sc_002",
+      "atto": 4,
+      "titolo": "Campo, mattina",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-10.md#L12",
+      "ascolti": [
+        "ascolto_07_ciclo_vareth"
+      ],
+      "tracce": [
+        "studio_07_tenda",
+        "studio_07_assenza"
+      ]
+    },
+    {
+      "id": "ch_10_sc_003",
+      "atto": 4,
+      "titolo": "Pianura di Vareth",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-04/chapter-10.md#L19",
+      "ascolti": [
+        "ascolto_07_ciclo_vareth"
+      ],
+      "tracce": [
+        "studio_07_vento_identico"
+      ]
+    },
+    {
+      "id": "ch_11_sc_001",
+      "atto": 5,
+      "titolo": "Osservatorio, notte",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-11.md#L5",
+      "ascolti": [
+        "ascolto_08_frattura_archivi"
+      ],
+      "tracce": [
+        "studio_08_quota",
+        "studio_08_strappo",
+        "studio_08_caduta"
+      ]
+    },
+    {
+      "id": "ch_11_sc_002",
+      "atto": 5,
+      "titolo": "Rientro",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-11.md#L11",
+      "ascolti": [
+        "ascolto_08_frattura_archivi"
+      ],
+      "tracce": [
+        "studio_08_quota",
+        "studio_08_verbale"
+      ]
+    },
+    {
+      "id": "ch_12_sc_001",
+      "atto": 5,
+      "titolo": "Elyndor, archivio",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-12.md#L5",
+      "ascolti": [
+        "ascolto_08_frattura_archivi"
+      ],
+      "tracce": [
+        "studio_08_archivio_verde",
+        "studio_08_nomi"
+      ]
+    },
+    {
+      "id": "ch_12_sc_002",
+      "atto": 5,
+      "titolo": "Sala delle cronache",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-12.md#L11",
+      "ascolti": [
+        "ascolto_08_frattura_archivi"
+      ],
+      "tracce": [
+        "studio_08_archivio_verde",
+        "studio_08_cronache"
+      ]
+    },
+    {
+      "id": "ch_13_sc_001",
+      "atto": 5,
+      "titolo": "Aureth, archivio riservato",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-13.md#L5",
+      "ascolti": [
+        "ascolto_08_frattura_archivi"
+      ],
+      "tracce": [
+        "studio_08_riservato",
+        "studio_08_chiavistello"
+      ]
+    },
+    {
+      "id": "ch_13_sc_002",
+      "atto": 5,
+      "titolo": "Sala dei fondatori",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-05/chapter-13.md#L10",
+      "ascolti": [
+        "ascolto_08_frattura_archivi"
+      ],
+      "tracce": [
+        "studio_08_riservato",
+        "studio_08_volti"
+      ]
+    },
+    {
+      "id": "ch_14_sc_001",
+      "atto": 6,
+      "titolo": "Aureth, testimonianza dei fondatori",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-14.md#L5",
+      "ascolti": [
+        "ascolto_09_memoria"
+      ],
+      "tracce": [
+        "studio_09_testimoni",
+        "studio_09_prova"
+      ]
+    },
+    {
+      "id": "ch_14_sc_002",
+      "atto": 6,
+      "titolo": "Ricostruzione storica",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-14.md#L12",
+      "ascolti": [
+        "ascolto_09_memoria"
+      ],
+      "tracce": [
+        "studio_09_sette"
+      ]
+    },
+    {
+      "id": "ch_15_sc_001",
+      "atto": 6,
+      "titolo": "Camera di contenimento",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-15.md#L5",
+      "ascolti": [
+        "ascolto_09_memoria"
+      ],
+      "tracce": [
+        "studio_09_contenimento",
+        "studio_09_anomalia_cuore"
+      ]
+    },
+    {
+      "id": "ch_15_sc_002",
+      "atto": 6,
+      "titolo": "Colloquio riservato",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-15.md#L11",
+      "ascolti": [
+        "ascolto_09_memoria"
+      ],
+      "tracce": [
+        "studio_09_testimoni",
+        "studio_09_resistenza"
+      ]
+    },
+    {
+      "id": "ch_16_sc_001",
+      "atto": 6,
+      "titolo": "Mercato di Valdris",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-16.md#L5",
+      "ascolti": [
+        "ascolto_09_memoria"
+      ],
+      "tracce": [
+        "studio_09_frutta",
+        "studio_09_frutto"
+      ]
+    },
+    {
+      "id": "ch_16_sc_002",
+      "atto": 6,
+      "titolo": "Archivio, ripristino di Valdris",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-16.md#L11",
+      "ascolti": [
+        "ascolto_09_memoria"
+      ],
+      "tracce": [
+        "studio_09_testimoni",
+        "studio_09_registro",
+        "studio_09_rievocazione"
+      ]
+    },
+    {
+      "id": "ch_16_sc_003",
+      "atto": 6,
+      "titolo": "Casa Veyr, sera",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-06/chapter-16.md#L18",
+      "ascolti": [
+        "ascolto_09_memoria"
+      ],
+      "tracce": [
+        "studio_09_coperte",
+        "studio_09_intimita",
+        "studio_09_coperta"
+      ]
+    },
+    {
+      "id": "ch_17_sc_001",
+      "atto": 7,
+      "titolo": "Aureth, assemblea",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md#L5",
+      "ascolti": [
+        "ascolto_10_compagni_nhalor"
+      ],
+      "tracce": [
+        "studio_10_compagni",
+        "studio_10_risposta_alta",
+        "studio_10_risposta_media"
+      ]
+    },
+    {
+      "id": "ch_17_sc_002",
+      "atto": 7,
+      "titolo": "Campo dei compagni",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md#L12",
+      "ascolti": [
+        "ascolto_10_compagni_nhalor"
+      ],
+      "tracce": [
+        "studio_10_compagni",
+        "studio_10_risposta_alta",
+        "studio_10_fuori_tenda"
+      ]
+    },
+    {
+      "id": "ch_17_sc_003",
+      "atto": 7,
+      "titolo": "Campo, colloquio privato con Riven",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md#L26",
+      "ascolti": [
+        "ascolto_10_compagni_nhalor"
+      ],
+      "tracce": [
+        "studio_10_fuori_tenda",
+        "studio_10_cintura"
+      ]
+    },
+    {
+      "id": "ch_17_sc_004",
+      "atto": 7,
+      "titolo": "Tavolo delle mappe",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-17.md#L37",
+      "ascolti": [
+        "ascolto_10_compagni_nhalor"
+      ],
+      "tracce": [
+        "studio_10_fuori_tenda",
+        "studio_10_mappa"
+      ]
+    },
+    {
+      "id": "ch_18_sc_001",
+      "atto": 7,
+      "titolo": "Frattura celeste, incontro con Nhalor",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-18.md#L5",
+      "ascolti": [
+        "ascolto_10_compagni_nhalor"
+      ],
+      "tracce": [
+        "studio_10_aria_alta",
+        "studio_10_discesa"
+      ]
+    },
+    {
+      "id": "ch_18_sc_002",
+      "atto": 7,
+      "titolo": "Visione del ciclo",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-18.md#L11",
+      "ascolti": [
+        "ascolto_10_compagni_nhalor"
+      ],
+      "tracce": [
+        "studio_10_divisione"
+      ]
+    },
+    {
+      "id": "ch_19_sc_001",
+      "atto": 7,
+      "titolo": "Regione alterata",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-19.md#L5",
+      "ascolti": [
+        "ascolto_10_compagni_nhalor"
+      ],
+      "tracce": [
+        "studio_10_riemersione"
+      ]
+    },
+    {
+      "id": "ch_19_sc_002",
+      "atto": 7,
+      "titolo": "Rovine riemerse",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-07/chapter-19.md#L10",
+      "ascolti": [
+        "ascolto_10_compagni_nhalor"
+      ],
+      "tracce": [
+        "studio_10_riemersione",
+        "studio_10_pietrisco",
+        "studio_10_riconoscere"
+      ]
+    },
+    {
+      "id": "ch_20_sc_001",
+      "atto": 8,
+      "titolo": "Frattura",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-20.md#L5",
+      "ascolti": [
+        "ascolto_11_oblio"
+      ],
+      "tracce": [
+        "studio_11_attraversamento",
+        "studio_11_limite"
+      ]
+    },
+    {
+      "id": "ch_20_sc_002",
+      "atto": 8,
+      "titolo": "Oblio, città alternative",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-20.md#L10",
+      "ascolti": [
+        "ascolto_11_oblio"
+      ],
+      "tracce": [
+        "studio_11_limite",
+        "studio_11_frammenti"
+      ]
+    },
+    {
+      "id": "ch_21_sc_001",
+      "atto": 8,
+      "titolo": "Valdris alternativa, casa",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-21.md#L5",
+      "ascolti": [
+        "ascolto_11_oblio"
+      ],
+      "tracce": [
+        "studio_11_elara",
+        "studio_11_abbraccio"
+      ]
+    },
+    {
+      "id": "ch_21_sc_002",
+      "atto": 8,
+      "titolo": "Soglia",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-21.md#L12",
+      "ascolti": [
+        "ascolto_11_oblio"
+      ],
+      "tracce": [
+        "studio_11_elara",
+        "studio_11_soglia"
+      ]
+    },
+    {
+      "id": "ch_22_sc_001",
+      "atto": 8,
+      "titolo": "Casa Veyr, mattina",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-22.md#L5",
+      "ascolti": [
+        "ascolto_11_oblio"
+      ],
+      "tracce": [
+        "studio_11_ripostiglio",
+        "studio_11_riordino"
+      ]
+    },
+    {
+      "id": "ch_22_sc_002",
+      "atto": 8,
+      "titolo": "Oblio, Valdris deserta",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-22.md#L13",
+      "ascolti": [
+        "ascolto_11_oblio"
+      ],
+      "tracce": [
+        "studio_11_citta_deserta",
+        "studio_11_stoffa",
+        "studio_11_ti_cercavo"
+      ]
+    },
+    {
+      "id": "ch_22_sc_003",
+      "atto": 8,
+      "titolo": "Soglia della casa deserta, dopo il ricongiungimento",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-08/chapter-22.md#L25",
+      "ascolti": [
+        "ascolto_11_oblio"
+      ],
+      "tracce": [
+        "studio_11_citta_deserta",
+        "studio_11_ti_cercavo"
+      ]
+    },
+    {
+      "id": "ch_23_sc_001",
+      "atto": 9,
+      "titolo": "Aureth, ingresso sigillato",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-23.md#L5",
+      "ascolti": [
+        "ascolto_12_scala"
+      ],
+      "tracce": [
+        "studio_12_serrature",
+        "studio_12_chiave",
+        "studio_12_dischi"
+      ]
+    },
+    {
+      "id": "ch_23_sc_002",
+      "atto": 9,
+      "titolo": "Scala dell'Eternità",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-23.md#L11",
+      "ascolti": [
+        "ascolto_12_scala"
+      ],
+      "tracce": [
+        "studio_12_pozzo_luce",
+        "studio_12_tempo",
+        "studio_12_memoria",
+        "studio_12_vita",
+        "studio_12_morte",
+        "studio_12_materia",
+        "studio_12_volonta",
+        "studio_12_destino",
+        "studio_12_rotazione"
+      ]
+    },
+    {
+      "id": "ch_24_sc_001",
+      "atto": 9,
+      "titolo": "Empyrea, incontro con Elyria",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-24.md#L5",
+      "ascolti": [
+        "ascolto_13_empyrea_guerra"
+      ],
+      "tracce": [
+        "studio_13_quota_chiara",
+        "studio_13_elyria",
+        "studio_13_proiezione"
+      ]
+    },
+    {
+      "id": "ch_24_sc_002",
+      "atto": 9,
+      "titolo": "Cammino verso l'Origine",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-24.md#L12",
+      "ascolti": [
+        "ascolto_13_empyrea_guerra"
+      ],
+      "tracce": [
+        "studio_13_quota_chiara",
+        "studio_13_intervallo"
+      ]
+    },
+    {
+      "id": "ch_25_sc_001",
+      "atto": 9,
+      "titolo": "Empyrea, fratture",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-25.md#L5",
+      "ascolti": [
+        "ascolto_13_empyrea_guerra"
+      ],
+      "tracce": [
+        "studio_13_fronti",
+        "studio_13_cielo",
+        "studio_13_convocazione",
+        "studio_13_pressione"
+      ]
+    },
+    {
+      "id": "ch_25_sc_002",
+      "atto": 9,
+      "titolo": "Via all'Origine",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-09/chapter-25.md#L11",
+      "ascolti": [
+        "ascolto_13_empyrea_guerra"
+      ],
+      "tracce": [
+        "studio_13_fronti",
+        "studio_13_pressione",
+        "studio_13_onda",
+        "studio_13_tregua"
+      ]
+    },
+    {
+      "id": "ch_26_sc_001",
+      "atto": 10,
+      "titolo": "Davanti all'Origine",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-10/chapter-26.md#L5",
+      "ascolti": [
+        "ascolto_14_aurelion"
+      ],
+      "tracce": [
+        "studio_14_origine",
+        "studio_14_risposta"
+      ]
+    },
+    {
+      "id": "ch_26_sc_002",
+      "atto": 10,
+      "titolo": "Battaglia finale",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-10/chapter-26.md#L10",
+      "ascolti": [
+        "ascolto_14_aurelion"
+      ],
+      "tracce": [
+        "studio_14_ordine",
+        "studio_14_casa",
+        "studio_14_abisso",
+        "studio_14_vareth",
+        "studio_14_mura",
+        "studio_14_oblio",
+        "studio_14_reticolo",
+        "studio_14_traslazione"
+      ]
+    },
+    {
+      "id": "ch_26_sc_003",
+      "atto": 10,
+      "titolo": "Origine",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/act-10/chapter-26.md#L15",
+      "ascolti": [
+        "ascolto_14_aurelion"
+      ],
+      "tracce": [
+        "studio_14_origine",
+        "studio_14_attesa"
+      ]
+    },
+    {
+      "id": "ending_01_sc_001",
+      "atto": 10,
+      "titolo": "Origine",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-01.md#L5",
+      "ascolti": [
+        "ascolto_15_finale_i"
+      ],
+      "tracce": [
+        "studio_15_chiusura",
+        "studio_15_sala",
+        "studio_15_custode"
+      ]
+    },
+    {
+      "id": "ending_01_sc_002",
+      "atto": 10,
+      "titolo": "Secoli dopo",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-01.md#L10",
+      "ascolti": [
+        "ascolto_15_finale_i"
+      ],
+      "tracce": [
+        "studio_15_sala",
+        "studio_15_custode",
+        "studio_15_atlanti"
+      ]
+    },
+    {
+      "id": "ending_01_sc_003",
+      "atto": 10,
+      "titolo": "Casa sconosciuta",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-01.md#L14",
+      "ascolti": [
+        "ascolto_15_finale_i"
+      ],
+      "tracce": [
+        "studio_15_altra_casa",
+        "studio_15_manica",
+        "studio_15_porta"
+      ]
+    },
+    {
+      "id": "ending_02_sc_001",
+      "atto": 10,
+      "titolo": "Origine",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-02.md#L5",
+      "ascolti": [
+        "ascolto_16_finale_ii"
+      ],
+      "tracce": [
+        "studio_16_restituire",
+        "studio_16_mano"
+      ]
+    },
+    {
+      "id": "ending_02_sc_002",
+      "atto": 10,
+      "titolo": "Casa Veyr",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-02.md#L9",
+      "ascolti": [
+        "ascolto_16_finale_ii"
+      ],
+      "tracce": [
+        "studio_16_tavola",
+        "studio_16_bicchiere",
+        "studio_16_sedersi"
+      ]
+    },
+    {
+      "id": "ending_03_sc_001",
+      "atto": 10,
+      "titolo": "Aureth",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-03.md#L5",
+      "ascolti": [
+        "ascolto_17_finale_iii"
+      ],
+      "tracce": [
+        "studio_17_sala_pubblica",
+        "studio_17_dichiarazione",
+        "studio_17_consegna"
+      ]
+    },
+    {
+      "id": "ending_03_sc_002",
+      "atto": 10,
+      "titolo": "Valdris, casa",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-03.md#L10",
+      "ascolti": [
+        "ascolto_17_finale_iii"
+      ],
+      "tracce": [
+        "studio_17_dichiarazione",
+        "studio_17_soglia",
+        "studio_17_squadra"
+      ]
+    },
+    {
+      "id": "ending_03_sc_003",
+      "atto": 10,
+      "titolo": "Registro pubblico",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-03.md#L14",
+      "ascolti": [
+        "ascolto_17_finale_iii"
+      ],
+      "tracce": [
+        "studio_17_ufficio",
+        "studio_17_registro",
+        "studio_17_campana"
+      ]
+    },
+    {
+      "id": "ending_04_sc_001",
+      "atto": 10,
+      "titolo": "Origine",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-04.md#L5",
+      "ascolti": [
+        "ascolto_18_finale_iv"
+      ],
+      "tracce": [
+        "studio_18_origine",
+        "studio_18_rilascio",
+        "studio_18_due_vie"
+      ]
+    },
+    {
+      "id": "ending_04_sc_002",
+      "atto": 10,
+      "titolo": "Anni dopo, porte di Valdris",
+      "fonte": "https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/narrative/screenplay/endings/ending-04.md#L9",
+      "ascolti": [
+        "ascolto_18_finale_iv"
+      ],
+      "tracce": [
+        "studio_18_cortile",
+        "studio_18_fucina",
+        "studio_18_incontro",
+        "studio_18_volo",
+        "studio_18_oltre_le_mura"
+      ]
+    }
+  ]
+}

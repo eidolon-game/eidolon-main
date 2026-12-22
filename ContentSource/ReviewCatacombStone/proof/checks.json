@@ -1,0 +1,440 @@
+{
+  "context_sha256": {
+    "SM_Descent_Catacombs.glb": "98d523780eac91eb0f8a7c00cafde4f4da5f81f4d092c18b8580a59fe9376b43",
+    "SM_Descent_Grate.glb": "cd8f83982d2592721c794fac2ab4603b1603217142f86e2ce85c06e3d97c58a7",
+    "SM_Descent_Crawler.glb": "e3d57cec6e6436883ebca351aca2460beac1e31393c950ad4571bed391eff902"
+  },
+  "blender": "4.3.2",
+  "reimport_common": {
+    "node": "SM_Descent_Catacombs",
+    "vertices": 170147,
+    "triangles": 89340,
+    "slots": [
+      "Catacombs ashlar",
+      "Catacombs basalt",
+      "Catacombs bronze",
+      "Catacombs limestone",
+      "Catacombs shale"
+    ],
+    "images": [
+      [
+        "bronze-0.4-0.8-base-color",
+        512,
+        512
+      ],
+      [
+        "bronze-0.4-0.8-normal",
+        512,
+        512
+      ],
+      [
+        "bronze-0.4-0.8-roughness-metal",
+        512,
+        512
+      ],
+      [
+        "stone-0.8-0-base-color",
+        512,
+        512
+      ],
+      [
+        "stone-0.8-0-normal",
+        512,
+        512
+      ],
+      [
+        "stone-0.8-0-roughness-metal",
+        512,
+        512
+      ]
+    ],
+    "bounds_m": [
+      [
+        -5.142,
+        -20.142,
+        -0.128
+      ],
+      [
+        9.142,
+        12.142,
+        3.18
+      ]
+    ],
+    "geometry_sha256": "6d50d658727268dd9dd49651ad078bca3512464e42abcd9283069080dce4145e"
+  },
+  "scope": {
+    "changed_views": [
+      2,
+      7,
+      17,
+      22,
+      25,
+      26,
+      27
+    ],
+    "min_scale": 1.03606,
+    "max_scale": 1.29684,
+    "changed_uv_handedness": 0,
+    "unchanged_bronze": true,
+    "unchanged_layout": true,
+    "position_components": 1438
+  },
+  "before": {
+    "sha256": "98d523780eac91eb0f8a7c00cafde4f4da5f81f4d092c18b8580a59fe9376b43",
+    "bytes": 11166556,
+    "triangles": 89340,
+    "vertices_gltf": 170147,
+    "sections": 5,
+    "materials": 5,
+    "embedded_texels": 1572864,
+    "stone_bytes": 917784,
+    "stone_maps": {
+      "stone-0.8-0-base-color": {
+        "wrap_over_internal_yx": [
+          2.24532,
+          0.80596
+        ]
+      },
+      "stone-0.8-0-normal": {
+        "wrap_over_internal_yx": [
+          1.25605,
+          1.08151
+        ],
+        "max_normal_length_error": 0.006148
+      },
+      "stone-0.8-0-roughness-metal": {
+        "wrap_over_internal_yx": [
+          0.97204,
+          0.59285
+        ],
+        "metal": 0,
+        "roughness_8bit": [
+          148,
+          255
+        ]
+      }
+    },
+    "collapsed_uv": 0,
+    "geometry_sha256": "879797333495d65eb92fe68ec565ba84d80ea3e824bc31bb6909d6755ecebadc",
+    "images": [
+      {
+        "name": "stone-0.8-0-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 70953,
+        "sha256": "63c661f8904abd9ad7b5b648da1717432ddd162230b1dd986955dd954eeaa9ef"
+      },
+      {
+        "name": "stone-0.8-0-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 638606,
+        "sha256": "ae3508571253f98f4e7f0ee1652b37f56be90f8ab9e05613aae1835428c7a393"
+      },
+      {
+        "name": "stone-0.8-0-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 208225,
+        "sha256": "cdfc055a9dafe6e7f90633468cc8bd0c43d57db806d624bd43bf73ee2263ab93"
+      },
+      {
+        "name": "bronze-0.4-0.8-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 107222,
+        "sha256": "45a6e51d3fbccc6c82cef1a530eb61f7affefee35f497cac719dbdf6abbf07c1"
+      },
+      {
+        "name": "bronze-0.4-0.8-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 655161,
+        "sha256": "332c64330dff77a30e073c0dc3e7c847fd087d9fd5f9e720bab026208df83b00"
+      },
+      {
+        "name": "bronze-0.4-0.8-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 321956,
+        "sha256": "835e6387cc7812d638f2469582ebbc97e0e7fa9cd264d937ba7cedc05f51a584"
+      }
+    ]
+  },
+  "after": {
+    "sha256": "5047e48db1884460c6e3e1a69be1234049ddf6743e22537a26ec44cbff4a2d78",
+    "bytes": 11144780,
+    "triangles": 89340,
+    "vertices_gltf": 170147,
+    "sections": 5,
+    "materials": 5,
+    "embedded_texels": 1572864,
+    "stone_bytes": 896176,
+    "stone_maps": {
+      "stone-0.8-0-base-color": {
+        "wrap_over_internal_yx": [
+          0.98204,
+          0.87348
+        ]
+      },
+      "stone-0.8-0-normal": {
+        "wrap_over_internal_yx": [
+          0.92796,
+          0.9026
+        ],
+        "max_normal_length_error": 0.006279
+      },
+      "stone-0.8-0-roughness-metal": {
+        "wrap_over_internal_yx": [
+          0.93582,
+          0.90408
+        ],
+        "metal": 0,
+        "roughness_8bit": [
+          102,
+          231
+        ]
+      }
+    },
+    "collapsed_uv": 0,
+    "geometry_sha256": "879797333495d65eb92fe68ec565ba84d80ea3e824bc31bb6909d6755ecebadc",
+    "images": [
+      {
+        "name": "stone-0.8-0-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 124162,
+        "sha256": "b837f9ce06a643da982e7bd14ef5e3acf79f47636160ac67703a02ce1ff6c28d"
+      },
+      {
+        "name": "stone-0.8-0-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 590762,
+        "sha256": "5cb40c4469219d57df4d8f072f94b1493edd7a7aca70d6a28768036e98247597"
+      },
+      {
+        "name": "stone-0.8-0-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 181252,
+        "sha256": "4601556c69eac63ca45d59e6975de2d136417343674c629fa3383747cf1e671b"
+      },
+      {
+        "name": "bronze-0.4-0.8-base-color",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 107222,
+        "sha256": "45a6e51d3fbccc6c82cef1a530eb61f7affefee35f497cac719dbdf6abbf07c1"
+      },
+      {
+        "name": "bronze-0.4-0.8-normal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 655161,
+        "sha256": "332c64330dff77a30e073c0dc3e7c847fd087d9fd5f9e720bab026208df83b00"
+      },
+      {
+        "name": "bronze-0.4-0.8-roughness-metal",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 321956,
+        "sha256": "835e6387cc7812d638f2469582ebbc97e0e7fa9cd264d937ba7cedc05f51a584"
+      }
+    ]
+  },
+  "delta": {
+    "bytes": -21776,
+    "stone_bytes": -21608,
+    "triangles": 0,
+    "vertices_gltf": 0,
+    "sections": 0,
+    "materials": 0,
+    "embedded_texels": 0
+  },
+  "floor": {
+    "before": {
+      "slabs": 208,
+      "patch_cm": 84,
+      "grid": 96,
+      "pearson_4m": {
+        "pairs": 236,
+        "median": 1.0,
+        "p95": 1.0,
+        "above_099": 236
+      },
+      "same_slot_4m": {
+        "pairs": 88,
+        "median": 1.0,
+        "p95": 1.0,
+        "above_099": 88
+      },
+      "adjacent_pairs": 364,
+      "median_adjacent_michelson": 0.29886,
+      "mean_reflectance": 0.11855
+    },
+    "after": {
+      "slabs": 208,
+      "patch_cm": 84,
+      "grid": 96,
+      "pearson_4m": {
+        "pairs": 236,
+        "median": -0.01309,
+        "p95": 0.13909,
+        "above_099": 0
+      },
+      "same_slot_4m": {
+        "pairs": 88,
+        "median": -0.00351,
+        "p95": 0.13071,
+        "above_099": 0
+      },
+      "adjacent_pairs": 364,
+      "median_adjacent_michelson": 0.08332,
+      "mean_reflectance": 0.11997
+    },
+    "new_maps_old_uv_control": {
+      "slabs": 208,
+      "patch_cm": 84,
+      "grid": 96,
+      "pearson_4m": {
+        "pairs": 236,
+        "median": 1.0,
+        "p95": 1.0,
+        "above_099": 236
+      },
+      "same_slot_4m": {
+        "pairs": 88,
+        "median": 1.0,
+        "p95": 1.0,
+        "above_099": 88
+      },
+      "adjacent_pairs": 364,
+      "median_adjacent_michelson": 0.08358,
+      "mean_reflectance": 0.12027
+    }
+  },
+  "adjacent_rows": {
+    "before": {
+      "pairs": 140,
+      "overlaps": 0,
+      "min_v_gap": 0.019912
+    },
+    "after": {
+      "pairs": 140,
+      "overlaps": 0,
+      "min_v_gap": 0.053018
+    }
+  },
+  "wall": {
+    "before": {
+      "blocks": 100,
+      "patch_cm": 24,
+      "grid": 96,
+      "pearson_4m": {
+        "pairs": 40,
+        "median": 1.0,
+        "p95": 1.0,
+        "above_099": 40
+      },
+      "same_slot_4m": {
+        "pairs": 19,
+        "median": 1.0,
+        "p95": 1.0,
+        "above_099": 19
+      }
+    },
+    "after": {
+      "blocks": 100,
+      "patch_cm": 24,
+      "grid": 96,
+      "pearson_4m": {
+        "pairs": 40,
+        "median": -0.00562,
+        "p95": 0.21667,
+        "above_099": 0
+      },
+      "same_slot_4m": {
+        "pairs": 19,
+        "median": -0.01873,
+        "p95": 0.21689,
+        "above_099": 0
+      }
+    },
+    "new_maps_old_uv_control": {
+      "blocks": 100,
+      "patch_cm": 24,
+      "grid": 96,
+      "pearson_4m": {
+        "pairs": 40,
+        "median": 1.0,
+        "p95": 1.0,
+        "above_099": 40
+      },
+      "same_slot_4m": {
+        "pairs": 19,
+        "median": 1.0,
+        "p95": 1.0,
+        "above_099": 19
+      }
+    }
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "media": {
+    "pairs": {
+      "encounter": {
+        "width": 1600,
+        "height": 900,
+        "mean_abs_srgb_8bit": 11.28
+      },
+      "floor": {
+        "width": 1440,
+        "height": 810,
+        "mean_abs_srgb_8bit": 15.87
+      },
+      "wall": {
+        "width": 1440,
+        "height": 810,
+        "mean_abs_srgb_8bit": 10.67
+      },
+      "detail": {
+        "width": 1440,
+        "height": 810,
+        "mean_abs_srgb_8bit": 13.64
+      }
+    },
+    "clip": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 444,
+      "avg_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_read_frames": "48"
+    }
+  }
+}

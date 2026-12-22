@@ -1,0 +1,324 @@
+{
+  "blender": "4.3.2",
+  "unreal": "NON ESEGUITO",
+  "room_sha256": "98d523780eac91eb0f8a7c00cafde4f4da5f81f4d092c18b8580a59fe9376b43",
+  "before": {
+    "budget": {
+      "bytes": 2397884,
+      "sha256": "cd8f83982d2592721c794fac2ab4603b1603217142f86e2ce85c06e3d97c58a7",
+      "triangles": 2460,
+      "vertices_gltf": 4003,
+      "slots": 2,
+      "attributes": [
+        "NORMAL",
+        "POSITION",
+        "TANGENT",
+        "TEXCOORD_0"
+      ],
+      "zero_tangents": {
+        "Grate bronze": 126,
+        "Grate iron": 0
+      },
+      "collapsed_uv_faces": 516,
+      "zero_area_faces": 460,
+      "embedded": {
+        "bronze-0.4-0.8-base-color": [
+          512,
+          512
+        ],
+        "bronze-0.4-0.8-roughness-metal": [
+          512,
+          512
+        ],
+        "bronze-0.4-0.8-normal": [
+          512,
+          512
+        ],
+        "iron-0.4-0.8-base-color": [
+          512,
+          512
+        ],
+        "iron-0.4-0.8-roughness-metal": [
+          512,
+          512
+        ],
+        "iron-0.4-0.8-normal": [
+          512,
+          512
+        ]
+      },
+      "texels": 1572864
+    },
+    "contrast": {
+      "game": {
+        "pixels": {
+          "bars": 6755,
+          "brace": 1839
+        },
+        "median_srgb": {
+          "bars": [
+            201.6,
+            154.5,
+            79.1
+          ],
+          "brace": [
+            231.6,
+            183.8,
+            109.0
+          ]
+        },
+        "delta_e_76": 10.9
+      },
+      "near": {
+        "pixels": {
+          "bars": 13263,
+          "brace": 3726
+        },
+        "median_srgb": {
+          "bars": [
+            192.4,
+            149.3,
+            75.1
+          ],
+          "brace": [
+            223.4,
+            174.8,
+            58.6
+          ]
+        },
+        "delta_e_76": 20.7
+      }
+    },
+    "bounds_mm": [
+      [
+        -745.0,
+        -140.0,
+        1.5
+      ],
+      [
+        745.0,
+        39.0,
+        2398.5
+      ]
+    ],
+    "assembly": {
+      "bar_triangles": 540,
+      "bar_xyz_sha256": "dba20604db3139c65f9d7aaaaebf7b2509ebba7db5d5b755dcf5828ed0d2889e",
+      "bar_x_mm": [
+        -692.0,
+        -519.0,
+        -346.0,
+        -173.0,
+        0.0,
+        173.0,
+        346.0,
+        519.0,
+        692.0
+      ],
+      "foot_inset_mm": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "pieces": 41,
+      "nonadjacent_triangle_pairs": 174,
+      "connected": 41,
+      "other_pieces_intersecting_room": 0
+    },
+    "without_grate": {
+      "sample_rays": 1519,
+      "blocked": 0
+    }
+  },
+  "after": {
+    "budget": {
+      "bytes": 1610232,
+      "sha256": "a2d328945b67a79a4fa8a822221ce0033e55862e1d5337d35754625e7e1e4838",
+      "triangles": 4716,
+      "vertices_gltf": 5556,
+      "slots": 2,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TANGENT",
+        "TEXCOORD_0"
+      ],
+      "zero_tangents": {
+        "Grate bronze": 0,
+        "Grate iron": 0
+      },
+      "collapsed_uv_faces": 0,
+      "zero_area_faces": 0,
+      "embedded": {
+        "Bronze_BaseColor": [
+          256,
+          256
+        ],
+        "Bronze_MR": [
+          256,
+          256
+        ],
+        "Bronze_Normal": [
+          256,
+          256
+        ],
+        "Iron_BaseColor": [
+          512,
+          512
+        ],
+        "Iron_MR": [
+          512,
+          512
+        ],
+        "Iron_Normal": [
+          512,
+          512
+        ]
+      },
+      "texels": 983040
+    },
+    "contrast": {
+      "game": {
+        "pixels": {
+          "bars": 6586,
+          "brace": 1917
+        },
+        "median_srgb": {
+          "bars": [
+            168.1,
+            143.9,
+            110.3
+          ],
+          "brace": [
+            216.5,
+            162.7,
+            12.7
+          ]
+        },
+        "delta_e_76": 51.7
+      },
+      "near": {
+        "pixels": {
+          "bars": 13133,
+          "brace": 3619
+        },
+        "median_srgb": {
+          "bars": [
+            159.5,
+            140.1,
+            107.7
+          ],
+          "brace": [
+            215.9,
+            163.5,
+            21.7
+          ]
+        },
+        "delta_e_76": 52.1
+      }
+    },
+    "bounds_mm": [
+      [
+        -745.0,
+        -140.0,
+        1.5
+      ],
+      [
+        745.0,
+        39.0,
+        2398.5
+      ]
+    ],
+    "assembly": {
+      "bar_triangles": 540,
+      "bar_xyz_sha256": "dba20604db3139c65f9d7aaaaebf7b2509ebba7db5d5b755dcf5828ed0d2889e",
+      "bar_x_mm": [
+        -692.0,
+        -519.0,
+        -346.0,
+        -173.0,
+        0.0,
+        173.0,
+        346.0,
+        519.0,
+        692.0
+      ],
+      "foot_inset_mm": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "pieces": 63,
+      "nonadjacent_triangle_pairs": 0,
+      "connected": 63,
+      "other_pieces_intersecting_room": 0
+    },
+    "without_grate": {
+      "sample_rays": 1519,
+      "blocked": 0
+    }
+  },
+  "delta": {
+    "bytes": -787652,
+    "triangles": 2256,
+    "vertices_gltf": 1553,
+    "texels": -589824,
+    "slots": 0
+  },
+  "media": {
+    "stills": {
+      "game_before.png": [
+        1920,
+        1080
+      ],
+      "game_after.png": [
+        1920,
+        1080
+      ],
+      "near_before.png": [
+        1440,
+        810
+      ],
+      "near_after.png": [
+        1440,
+        810
+      ],
+      "detail_before.png": [
+        1440,
+        810
+      ],
+      "detail_after.png": [
+        1440,
+        810
+      ]
+    },
+    "open_size": [
+      1440,
+      810
+    ],
+    "changed_pixels_open": 0,
+    "clip": {
+      "codec_name": "h264",
+      "width": 1536,
+      "height": 516,
+      "avg_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_read_frames": "48"
+    },
+    "closed_frames": 40,
+    "open_frames": 8
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "project": "Eidolon",
+  "chapter": "Prima Discesa",
+  "location": "AbyssFloor001",
+  "asset": "abyss_001_grate",
+  "repository": "eidolon-game/eidolon-main",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "branch": "codex/asset-quality-grate-04",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/118",
+  "delivery_commit_record": "CONSEGNATO in #118",
+  "status": "Studio 04 · attesa revisione Simba",
+  "rights": "COPYRIGHT.md",
+  "source": {
+    "path": "ContentSource/FirstDescent/SM_Descent_Grate.glb",
+    "blob": "3eb32db50ab5f68e406e374f2e2dfc74903e319f",
+    "bytes": 2397884,
+    "sha256": "cd8f83982d2592721c794fac2ab4603b1603217142f86e2ce85c06e3d97c58a7"
+  },
+  "set_only": {
+    "path": "ContentSource/FirstDescent/SM_Descent_Catacombs.glb",
+    "blob": "46b2ac8aecbe468d4509d1def0dbdd8ed7a0261f",
+    "bytes": 11166556,
+    "sha256": "98d523780eac91eb0f8a7c00cafde4f4da5f81f4d092c18b8580a59fe9376b43"
+  },
+  "candidate": "Grate.glb",
+  "generation": [
+    "build.py",
+    "surfaces.py"
+  ],
+  "reproducible_glb_same_host": true,
+  "renderer": "Blender 4.3.2 / Cycles CPU / Linux",
+  "validation": {
+    "validator": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "master": {
+      "errors": 126,
+      "warnings": 0,
+      "code": "ACCESSOR_VECTOR3_NON_UNIT TANGENT"
+    },
+    "candidate": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "bytes": -787652,
+    "triangles": 2256,
+    "vertices_gltf": 1553,
+    "texels": -589824,
+    "slots": 0
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "Grate.glb": {
+      "bytes": 1610232,
+      "sha256": "a2d328945b67a79a4fa8a822221ce0033e55862e1d5337d35754625e7e1e4838"
+    },
+    "README.md": {
+      "bytes": 8387,
+      "sha256": "017e02ef4af15f095af61cbb0fefd272d495441143528a1bc6ec89067e770f08"
+    },
+    "acceptance.md": {
+      "bytes": 4731,
+      "sha256": "074aa3a82e2f9c6624edd320c2c8b33162dc6476b5b936fc754317c083e0905d"
+    },
+    "build.py": {
+      "bytes": 8699,
+      "sha256": "47f12ea5df70113dd841ad04430b1fa0e2a6f7ee62ca50bd0da798d1251dd9cf"
+    },
+    "checkpoint.md": {
+      "bytes": 4254,
+      "sha256": "aed8b892c889cca121e55b39a9364eec987f3e6f8e1be7268565cf3e07d2ec7e"
+    },
+    "proof/approach.mp4": {
+      "bytes": 5618765,
+      "sha256": "682fca21ec1b789352f80deb645c01e61f58c16058d0f7d855c21b65c052c538"
+    },
+    "proof/checks.json": {
+      "bytes": 5967,
+      "sha256": "d3f457087018e072b1a199e7fff2df4d769a6c743867b39c5ec12dabce677087"
+    },
+    "proof/detail_after.png": {
+      "bytes": 2142112,
+      "sha256": "8389b67b4db25dbb32b49251bfe7079a8320bdc9b0098ee2e4fd557064af9141"
+    },
+    "proof/detail_before.png": {
+      "bytes": 2352917,
+      "sha256": "7160074bffa816c15c27fdf8e1e53f39d94d2524e8694985db1ccee0361c50bc"
+    },
+    "proof/game_after.png": {
+      "bytes": 3848744,
+      "sha256": "f6f5bfd5aad3c79c6b1d1a47c3daee7e20d65c5925206441dd2966d2015f080a"
+    },
+    "proof/game_before.png": {
+      "bytes": 3895649,
+      "sha256": "d24684e96d56f13a17d51869dad1413b2e59683995a4410e31b96375543595b0"
+    },
+    "proof/near_after.png": {
+      "bytes": 2240069,
+      "sha256": "0d0191cd8355b6fbf5a2f4b8fcbc2f93de426a1d686003c44375566f7c48dc39"
+    },
+    "proof/near_before.png": {
+      "bytes": 2309467,
+      "sha256": "c1e2b196d514e3f7a25e00749a88f5074a02a1465da81e2a5beaa24024cf4bda"
+    },
+    "proof/open.png": {
+      "bytes": 2207105,
+      "sha256": "03c71b1e76ccd82b709551eeed86d2f9a6f59f2e02a8e6b57404d9561b165ef1"
+    },
+    "render.py": {
+      "bytes": 5944,
+      "sha256": "a84f817bb9b2322c11572a0596146ec9cbd41d83a2c47d0a0071c585d12f7abb"
+    },
+    "surfaces.py": {
+      "bytes": 3334,
+      "sha256": "0f97cead995332179bb59a4cf442ed14a2cfbf39198e6ca778ebb0565c132336"
+    },
+    "verify.py": {
+      "bytes": 13116,
+      "sha256": "0859977cd6151249ba9ff48a9ea2c51978724dc4102cc87a5ae4aed2ba35aa31"
+    }
+  }
+}
