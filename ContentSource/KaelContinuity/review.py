@@ -326,7 +326,7 @@ def panel(work, poses, view, f, slow):
         d.rounded_rectangle((x + 25, 106, x + 70, 151), radius=6, fill=ink)
         caption(d, x + 47, 128, mode, 28, NAVY, "Bold", "mm")
         caption(
-            d, x + 84, 128, ("Walk / Idle  ·  R02", "Nuova sequenza  ·  R02")[k], 23
+            d, x + 84, 128, ("Walk / Idle  ·  R02", "Sequenza rivista  ·  R02")[k], 23
         )
         h = poses[mode + "z"][f]
         caption(
@@ -336,6 +336,16 @@ def panel(work, poses, view, f, slow):
             f"Bacino   {100 * h:.1f} cm".replace(".", ","),
             21,
             WHITE,
+            "Semibold",
+            "rm",
+        )
+        caption(
+            d,
+            x + W - 25,
+            161,
+            f"Deriva max   {poses[mode + 'peak'][f]:.3f} mm".replace(".", ","),
+            20,
+            ink,
             "Semibold",
             "rm",
         )
@@ -384,7 +394,7 @@ def panel(work, poses, view, f, slow):
                 (85, "Trasferisce il peso a destra"),
                 (102, "Q   /   impulso immediato"),
                 (115, "Contatto a sinistra"),
-                (120, "Q di nuovo possibile*"),
+                (120, "Nuova Q possibile*"),
                 (142, "Rientro in appoggio"),
                 (162, "Raccordo con Idle"),
             ]
@@ -392,8 +402,22 @@ def panel(work, poses, view, f, slow):
         if f >= at
     )
     caption(d, 28, 849, event, 28, WHITE, "Bold")
-    caption(d, 28, 896, "* A terra, con 25 stamina o più e senza parata.", 19, MUTED)
-    caption(d, 28, 928, "Simulazione fuori motore   /   60 fps", 18, MUTED)
+    caption(
+        d,
+        28,
+        896,
+        "* Soglia teorica a 60 Hz. A terra, vivo, ≥25 stamina, fuori parata.",
+        19,
+        MUTED,
+    )
+    caption(
+        d,
+        28,
+        928,
+        "Simulazione fuori motore    /    60 fps    •    Suole a 480 Hz",
+        18,
+        MUTED,
+    )
     caption(d, 664, 846, "Quota del bacino B", 19, MUTED)
     z = poses["Bz"]
 
@@ -405,10 +429,13 @@ def panel(work, poses, view, f, slow):
         d.line([point(i) for i in range(f + 1)], fill=TEAL, width=3)
     x, y = point(f)
     d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=WHITE)
-    caption(d, 1192, 846, "Impronte fisse al contatto", 19, MUTED)
+    caption(d, 1192, 846, "Appoggi B   /   cerchio pieno a terra", 19, MUTED)
     for j, (label, ink) in enumerate([("Sinistro", TEAL), ("Destro", GOLD)]):
         x = 1194 + j * 188
-        d.ellipse((x, 884, x + 23, 907), outline=ink, width=4)
+        down = poses["Bfeet"][f, j, :, 2].min() < 0.002
+        d.ellipse(
+            (x, 884, x + 23, 907), fill=ink if down else None, outline=ink, width=4
+        )
         caption(d, x + 36, 895, label, 22, WHITE)
     return img
 

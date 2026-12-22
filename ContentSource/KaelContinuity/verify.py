@@ -55,8 +55,8 @@ def measure(path, work):
         for fc in action.fcurves
     )
     raw = []
-    for i in range(END * 2 + 1):
-        bpy.context.scene.frame_set(i // 2, subframe=(i % 2) * 0.5)
+    for i in range(END * 8 + 1):
+        bpy.context.scene.frame_set(i // 8, subframe=(i % 8) / 8)
         raw.append(np.array([rig.pose.bones[n].matrix for n in names]))
     scene, rig = load_pilot(path)
     with bpy.data.libraries.load(str(HERE / "Kael.blend")) as (_, data):
@@ -87,7 +87,7 @@ def measure(path, work):
     info = {
         "blender": bpy.app.version_string,
         "source_sha256": hashlib.sha256((HERE / "Kael.blend").read_bytes()).hexdigest(),
-        "rate_hz": 240,
+        "rate_hz": 480,
         "bones": names,
         "sole_vertices_per_side": 97,
         "land_frame": LAND,
@@ -103,9 +103,12 @@ def measure(path, work):
             hits.update({o.name: [] for o, _ in groups[1:]})
             info["hand_test_hz"] = 120
             info["bvh_hand_triangles"] = {o.name: len(t) for o, t in groups}
-        for i in range(END * 4 + 1):
-            f = i / 4
+        for i in range(END * 8 + 1):
+            f = i / 8
             d, z, v = track(f)
+            # Hold the original proxy clock on its 240 Hz grid for an identical A.
+            if i % 2:
+                v = track(f - 0.125)[2]
             label = TAKE if mode == "B" else ("Walk_Kael" if v >= 0.05 else "Idle_Kael")
             if label != current:
                 phase, current = 0.0, label
@@ -115,7 +118,7 @@ def measure(path, work):
             else:
                 start, finish = rig.animation_data.action.frame_range
                 u = start + phase % (finish - start)
-                phase += 0.25 * (
+                phase += 0.125 * (
                     min(2, max(0.35, v / 0.872)) if label == "Walk_Kael" else 1
                 )
             scene.frame_set(int(u), subframe=u % 1)
@@ -125,7 +128,7 @@ def measure(path, work):
             shift = np.array([0, -d, z])
             soles.append(positions(sole, graph)[ids] + shift)
             heights.append(mats[names.index("Pelvis"), 2, 3] + z)
-            if mode == "B" and i % 2 == 0:
+            if mode == "B" and i % 4 == 0:
 
                 def tree(obj, tris):
                     return BVHTree.FromPolygons(
@@ -136,7 +139,7 @@ def measure(path, work):
                 for obj, tris in groups[1:]:
                     if hand.overlap(tree(obj, tris)):
                         hits[obj.name].append(f)
-            if i % 4 == 0:
+            if i % 8 == 0:
                 for key, (obj, sections) in zip(hits, parts):
                     verts = positions(obj, graph).tolist()
                     a, b = [
@@ -149,15 +152,16 @@ def measure(path, work):
         soles = np.stack(soles)
         heights = np.array(heights)
         low = soles[:, :, :, 2].min(axis=2)
-        cache[mode] = (mats[::4] @ inv).astype("f")
-        cache[mode + "z"] = heights[::4]
-        cache[mode + "feet"] = soles[::4]
+        cache[mode] = (mats[::8] @ inv).astype("f")
+        cache[mode + "z"] = heights[::8]
+        cache[mode + "feet"] = soles[::8]
         stat = info[mode] = {
             "min_sole_mm": round(float(low.min() * 1000), 4),
-            "min_at_f": np.unravel_index(low.argmin(), low.shape)[0].item() / 4,
+            "min_at_f": np.unravel_index(low.argmin(), low.shape)[0].item() / 8,
             "bvh_frame_hits": hits,
             "detected_contacts": [],
         }
+        peak = np.zeros(len(soles))
         # Detect support from each deformed sole independently of B's marker schedule.
         for j, side in enumerate("LR"):
             mask = low[:, j] < 0.002
@@ -171,23 +175,24 @@ def measure(path, work):
                     for a, b in np.flatnonzero(
                         np.diff(np.r_[False, pts[:, 2] < 0.002, False])
                     ).reshape(-1, 2):
-                        worst = max(
-                            worst,
-                            np.linalg.norm(pts[a:b, :2] - pts[a, :2], axis=1).max(),
-                        )
+                        delta = np.linalg.norm(pts[a:b, :2] - pts[a, :2], axis=1)
+                        run = peak[first + a : first + b]
+                        np.maximum(run, delta, out=run)
+                        worst = max(worst, delta.max())
                 stat["detected_contacts"].append(
-                    [side, first / 4, (last - 1) / 4, round(1000 * float(worst), 3)]
+                    [side, first / 8, (last - 1) / 8, round(1000 * float(worst), 3)]
                 )
+        cache[mode + "peak"] = 1000 * np.maximum.accumulate(peak)[::8]
         print(mode, stat, flush=True)
         if mode == "B":
             stat.update(
-                reload_max_matrix_error=float(abs(mats[::2] - raw).max()),
+                reload_max_matrix_error=float(abs(mats - raw).max()),
                 root_error=float(
                     abs(mats[:, names.index("Root")] - ref[names.index("Root")]).max()
                 ),
-                cycle_max_matrix_error=float(abs(mats[:145] - mats[144:289]).max()),
+                cycle_max_matrix_error=float(abs(mats[:289] - mats[288:577]).max()),
                 pelvis_cm={
-                    str(f): round(float(100 * heights[4 * f]), 2)
+                    str(f): round(float(100 * heights[8 * f]), 2)
                     for f in (
                         0,
                         4,
@@ -206,14 +211,13 @@ def measure(path, work):
                     )
                 },
                 max_pelvis_delta_cm_60hz=round(
-                    float(abs(np.diff(heights[::4])).max() * 100), 3
+                    float(abs(np.diff(heights[::8])).max() * 100), 3
                 ),
             )
             stat["plants"] = []
             for j, side in enumerate("LR"):
-                ids[j]
                 for first, last in CONTACTS[side]:
-                    block = soles[int(np.ceil(first * 4)) : int(last * 4) + 1, j]
+                    block = soles[int(np.ceil(first * 8)) : int(last * 8) + 1, j]
                     # Compare the planted heel or toe to its position during full support.
                     flat = block[np.argmin(np.ptp(block[:, :, 2], axis=1))]
                     pts = block[np.arange(len(block)), block[:, :, 2].argmin(axis=1)]
@@ -249,6 +253,7 @@ def measure(path, work):
     (HERE / "proof/checks.json").write_text(
         json.dumps(info, indent=2, ensure_ascii=False) + "\n"
     )
+    assert max(c[-1] for c in stat["detected_contacts"]) < 1
     assert not any(stat["bvh_frame_hits"].values())
     assert stat["reload_max_matrix_error"] < 1e-5 and stat["root_error"] < 1e-6
     assert stat["cycle_max_matrix_error"] < 1e-5 and stat["idle_joint_error_mm"] < 0.1

@@ -179,14 +179,60 @@ right = curve(
 )
 
 
+def ease(x):
+    t = max(0.0, min(1.0, x))
+    return t * t * (3 - 2 * t)
+
+
+# At the beginning and end of a swing, hold the XY print while the toe clears
+# or the heel approaches the ground. The vertical arc and launch clock are unchanged.
+def swing_clock(f, a, b, up, down):
+    first, last = a + up, b - down
+    span = min(3.0, (last - first) * 0.5)
+    if f <= first:
+        return a
+    if f >= last:
+        return b
+    return (
+        f - up * (1 - ease((f - first) / span)) + down * (1 - ease((last - f) / span))
+    )
+
+
 def foot(f, side):
     d, z, _ = track(f)
     if f >= 72:
-        y, h, a, x = (left if side == "L" else right)(f)
+        table = left if side == "L" else right
+        windows = (
+            [(100, LAND, 0.55, 0.45), (122, 142, 0.9, 1.0)]
+            if side == "L"
+            else [(65, 85, 0.6, 0.8), (102, 125, 0.8, 0.6), (145, 155, 1.0, 1.0)]
+        )
+        u = f
+        for first, last, start, end in windows:
+            if first < f < last:
+                u = swing_clock(f, first, last, start, end)
+        y, _, _, x = table(u)
+        _, h, a, _ = table(f)
         return y - d, h - z, a, x
     t = (f - (18 if side == "R" else 0)) % 36
-    y, h, a, x = swing(t)
-    return (0.29 - t / 15 if t <= 11 else y), h, a, x
+    _, h, a, _ = swing(t)
+    u = swing_clock(t, 11, 36, 0.65, 0.55)
+    y, _, _, x = swing(u)
+    return y + (u - t) / 15, h, a, x
+
+
+def fulcrum(f, side, alpha):
+    # Smooth the change from toe to heel when the foot rotates through neutral in air.
+    if f < 72:
+        t = (f - (18 if side == "R" else 0)) % 36
+        if 26 < t < 31:
+            return -0.213 + 0.292 * ease((t - 26) / 5)
+    else:
+        windows = ((110, 113.5), (136, 141)) if side == "L" else ((79, 84), (121, 124))
+        for a, b in windows:
+            if a < f < b:
+                return -0.213 + 0.292 * ease((f - a) / (b - a))
+    return -0.213 if alpha >= 0 else 0.079
 
 
 def rot(axis, deg):
@@ -214,7 +260,7 @@ def pose(f, rest):
         thigh, shin, boot = map(name, ("Thigh", "Shin", "Foot"))
         upper, lower = rest[shin] - rest[thigh], rest[boot] - rest[shin]
         dist, clear, alpha, width = foot(f, side)
-        pivot = -0.213 if alpha >= 0 else 0.079
+        pivot = fulcrum(f, side, alpha)
         sole = Vector((rest[boot].x, pivot, 0))
         R[boot] = rot("X", alpha)
         ankle = Vector((sign * width, pivot - dist, clear)) + R[boot] @ (
@@ -281,8 +327,6 @@ def build(path, work):
     prev = {}
     for i in range(END * 4 + 1):
         f = i * 0.25
-        if i % 2 and not 111 < f < 124:
-            continue
         pelvis, delta = pose(f, rest)
         for b in bones:
             if b.name == "Root":
@@ -302,8 +346,9 @@ def build(path, work):
             }:
                 t = min(1.0, (f - 152) / 10)
                 q = q.slerp(idle[b.name], t * t * (3 - 2 * t))
-            if b.name in prev:
-                q.make_compatible(prev[b.name])
+            q.normalize()
+            if b.name in prev and q.dot(prev[b.name]) < 0:
+                q.negate()
             prev[b.name] = q.copy()
             b.rotation_mode = "QUATERNION"
             b.rotation_quaternion = q
