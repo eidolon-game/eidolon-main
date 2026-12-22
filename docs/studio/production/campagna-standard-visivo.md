@@ -8,7 +8,7 @@ Base `main` a [adb3f4b](https://github.com/eidolon-game/eidolon-main/commit/adb3
 
 | Capitolo · scena | ID di produzione | Riferimento e gesto | Stato |
 |---|---|---|---|
-| 02 · `abyss_001` | `mat_abyss_crawler_throat` | Slot `Exposed throat` su `abyss_catacomb_crawler`. Distinguere il tessuto tra le mandibole prima del contatto | [Riserva #161](https://github.com/eidolon-game/eidolon-main/issues/161) |
+| 02 · `abyss_001` | `mat_abyss_crawler_throat` | Slot `Exposed throat` su `abyss_catacomb_crawler`. Distinguere il tessuto tra le mandibole prima del contatto | [Esportato · Blender ✓](../../../ContentSource/CampaignThroat/README.md) · [QA aperta #161](https://github.com/eidolon-game/eidolon-main/issues/161) |
 | 03 · `ch_03_sc_003` e `008` | `prop_noah_wooden_sword` | [Due pezzi di legno e spago](../narrative/screenplay/act-01/chapter-03.md#L22-L29). Capire cosa tiene insieme la crociera quando Kael aiuta Noah | Libero · ID locale proposto |
 | 04 · `ch_04_sc_003` | `equipment_prop_sigil_aegis` | [Aldren consegna il Sigillo dell’Egida](../narrative/screenplay/act-02/chapter-04.md#L18-L25). `prop.sigil.aegis` nel [registro](../../../Content/Eidolon/Equipment/registry.json#L1301-L1318), `aegis_seal` nella [storia](../narrative/lore/dossiers.json#L71-L75) | Libero · prototipo storico alla fonte |
 | 06 · `ch_06_sc_002` | `equipment_prop_journal_prototype` | [Diario mostrato da Edran, nomi cancellati](../narrative/screenplay/act-03/chapter-06.md#L13-L19). Collegamento proposto del prototipo `prop.journal.prototype` a `text.edran_fragment` da confermare | Libero · sorgente generica, nessuna prenotazione |
@@ -30,3 +30,9 @@ La [domanda di Qualità](../docs/revisione-visiva-indipendente.md#L83-L100) rigu
 - [#92](https://github.com/eidolon-game/eidolon-main/issues/92#issuecomment-7955403076) conserva grata e involucro in confronto Windows. [#101](https://github.com/eidolon-game/eidolon-main/issues/101) e [#104](https://github.com/eidolon-game/eidolon-main/pull/104) coprono le cinque clip di movimento. [#94](https://github.com/eidolon-game/eidolon-main/issues/94) segue import e camera. [#115](https://github.com/eidolon-game/eidolon-main/pull/115) tratta l’arma da recluta, distinta dal giocattolo. Le risorse di queste consegne restano intatte.
 - Per la lampada [#152](https://github.com/eidolon-game/eidolon-main/issues/152), il disegno [#155](https://github.com/eidolon-game/eidolon-main/issues/155), gli abiti [#157](https://github.com/eidolon-game/eidolon-main/issues/157) e il registro [#158](https://github.com/eidolon-game/eidolon-main/issues/158) non risultavano correzioni di Qualità alla ricognizione. Nessuna rielaborazione. Restano separati anche i quattro moduli di #108.
 - Simone segue sorgenti e integrazione dopo le approvazioni. Qualità / Simba valuta le immagini e le criticità nei singoli ticket. A Brendon spettano l’import, le prestazioni UE 5.9.0 e la prova giocata dopo il riferimento del minuto. **Import e partita NON ESEGUITI per questa serie. Nessun merge.**
+
+## Riscontri sui GLB riaperti
+
+Proprietà Eidolon, Team Simone. I manifest dentro le singole cartelle indicano autore, diritti, SHA-256 e controlli. Ogni confronto proviene dai file riaperti. Import e approvazione in gioco restano rispettivamente **NON ESEGUITO** e **NON APPROVATO** per tutte le righe consegnate.
+
+- [`mat_abyss_crawler_throat`](../../../ContentSource/CampaignThroat/manifest.json) · A −56 cm a f21 aumenta la separazione del rosso nelle due luci. La distanza RGB complessiva diminuisce. In asse Kael copre 153 campioni su 153. La continuità del segnale rimane aperta. Nessuna variazione al moto delle 109 pose. [Prove](../../../ContentSource/CampaignThroat/README.md) · [impronte](../../../ContentSource/CampaignThroat/SHA256SUMS).
