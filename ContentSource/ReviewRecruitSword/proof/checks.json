@@ -1,0 +1,662 @@
+{
+  "blender": "4.3.2",
+  "ue_5_9_0": "NON ESEGUITO",
+  "before": {
+    "color0_nodes": [],
+    "sha256": "30bb84e7ba8c8fd640952e9d39c19cbc33a4c5479478943721146588945e4e4e",
+    "bytes": 1566812,
+    "mesh_count": 23,
+    "primitives_with_tangents": 24,
+    "maps_base_normal_mr": {
+      "sword_forged_steel": [
+        {
+          "sha256": "0e62ef6b7bf631b9aea80a296bb6c580028fe31f2e812abdf4a64a40a770ebb1",
+          "size_px": [
+            256,
+            256
+          ]
+        },
+        {
+          "sha256": "90f345fafe5075aa4d03f1b054e86d213042c9459fee6aeb21f31a24e551497a",
+          "size_px": [
+            256,
+            256
+          ]
+        },
+        {
+          "sha256": "4cf5ff9be435e212ec5361a66444d08d4d08c1612d021b753d1ffb729e904713",
+          "size_px": [
+            256,
+            256
+          ]
+        }
+      ],
+      "sword_honed_edge": [
+        {
+          "sha256": "4a7f1bbfcb8fd7759364246b70a137de11d2bdc18b881af24a6fca6cae1bfd30",
+          "size_px": [
+            256,
+            256
+          ]
+        },
+        {
+          "sha256": "7a8ef9c45dd0509f9439ad3992ed54fe8842b59ffe2767975ecd7ae8780093f8",
+          "size_px": [
+            256,
+            256
+          ]
+        },
+        {
+          "sha256": "6b260b7a7811a6550c5935bcaf21907758a015ce2d2ea90b61c0e6aeea23a775",
+          "size_px": [
+            256,
+            256
+          ]
+        }
+      ],
+      "sword_dark_bronze": [
+        {
+          "sha256": "038df86b714a2c9f942a66d53fd5d46a4bf50ea5cc0d5407c6bc4c844e936508",
+          "size_px": [
+            256,
+            256
+          ]
+        },
+        {
+          "sha256": "cf07dea851392e07db842c2fb3e7eb3c227f6753f01a5ec93d9f4c2840b82e53",
+          "size_px": [
+            256,
+            256
+          ]
+        },
+        {
+          "sha256": "b08eefa09cd960c9681ae3a277bc7b8fcc542593807ec6efc27e2c7c3bef5bfa",
+          "size_px": [
+            256,
+            256
+          ]
+        }
+      ],
+      "sword_grip_leather": [
+        {
+          "sha256": "331991ac3e987045f65361213342e02aadec5070c7259ae69d7a6379390a6e85",
+          "size_px": [
+            256,
+            256
+          ]
+        },
+        {
+          "sha256": "177fdee3a993ba9ce9be23806be1c2ccee9ac6be225af2897c5640ba556ff1e5",
+          "size_px": [
+            256,
+            256
+          ]
+        },
+        {
+          "sha256": "2d0c939f22cdff8206b47169c7e6cc9f77593b0f24fc6e7cc92f8e15e7896198",
+          "size_px": [
+            256,
+            256
+          ]
+        }
+      ]
+    },
+    "retained_points": {
+      "Peened tang": "2ceb93d30e8854bf876d29b5ac391fc670cfba136574907ec6fcead52a45583f",
+      "Guard pin": "27794fd2873518daf43d322cc70d6462a7f55d775459f70a0fb2ea6a7941657e",
+      "Guard pin.001": "7418f5600d5bad515c5d33916a2f90d450a188e4c50a6896c5305e07287d4425",
+      "Peened tang.001": "ae9a1fe164e7fc025b29570b8fef53be9aab72953112602b720530ac5560bad5",
+      "Guard pin.002": "fcf0cc965670bd4ca1a704144dde290283eb831997f896245f77bd25a4412e46",
+      "Guard pin.003": "ddda64744a9e8540f9e17f3998d9ad0490092a2a72e045c8b74bf9b1f61ccf6d"
+    },
+    "blade_material_faces_sha256": "0d53906654d12a3dba8f00afd4d6df7d042b34a4fe820de3878efc0c6ee166ab",
+    "blade": {
+      "triangles": 670,
+      "uv_collapsed": 0,
+      "stretch_gt8": 310,
+      "stretch_max": 226.8533,
+      "uv_density_p95_over_p05": 6.7527
+    },
+    "blade_points_sha256": "5319023aacbe4fffbd2965d4bf0dc1ea0bd513b5821c0afac7dfa6de995bbc94",
+    "triangles": 10410,
+    "uv_collapsed": 0,
+    "stretch_gt8": 357,
+    "stretch_max": 226.8533,
+    "uv_density_p95_over_p05": 23.6284,
+    "bounds_mm": [
+      [
+        -120.54023,
+        -23.0,
+        -112.0
+      ],
+      [
+        120.54023,
+        23.0,
+        910.00003
+      ]
+    ],
+    "origins_mm": {
+      "Grip core": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "Upper ferrule": [
+        0.0,
+        0.0,
+        87.0
+      ],
+      "Lower ferrule": [
+        0.0,
+        0.0,
+        -63.0
+      ],
+      "Centered crossguard": [
+        0.0,
+        0.0,
+        104.0
+      ],
+      "Wheel pommel": [
+        0.0,
+        0.0,
+        -88.0
+      ]
+    },
+    "bvh_contacts": [
+      [
+        "Blade",
+        "Centered crossguard"
+      ],
+      [
+        "Centered crossguard",
+        "Grip core"
+      ],
+      [
+        "Centered crossguard",
+        "Guard pin"
+      ],
+      [
+        "Centered crossguard",
+        "Guard pin.001"
+      ],
+      [
+        "Centered crossguard",
+        "Guard pin.002"
+      ],
+      [
+        "Centered crossguard",
+        "Guard pin.003"
+      ],
+      [
+        "Centered crossguard",
+        "Swept quillon"
+      ],
+      [
+        "Centered crossguard",
+        "Swept quillon.001"
+      ],
+      [
+        "Grip core",
+        "Raised binding 1"
+      ],
+      [
+        "Grip core",
+        "Raised binding 2"
+      ],
+      [
+        "Grip core",
+        "Raised binding 3"
+      ],
+      [
+        "Grip core",
+        "Raised binding 4"
+      ],
+      [
+        "Grip core",
+        "Raised binding 5"
+      ],
+      [
+        "Grip core",
+        "Raised binding 6"
+      ],
+      [
+        "Grip core",
+        "Raised binding 7"
+      ],
+      [
+        "Grip core",
+        "Raised binding 8"
+      ],
+      [
+        "Grip core",
+        "Raised binding 9"
+      ],
+      [
+        "Grip core",
+        "Upper ferrule"
+      ],
+      [
+        "Lower ferrule",
+        "Wheel pommel"
+      ],
+      [
+        "Peened tang",
+        "Wheel pommel"
+      ],
+      [
+        "Peened tang.001",
+        "Wheel pommel"
+      ]
+    ],
+    "ferrule_vertex_to_surface_min_mm": {
+      "Lower ferrule to Grip core": 1.83336,
+      "Lower ferrule to Wheel pommel": 0.13899,
+      "Upper ferrule to Grip core": 0.01159,
+      "Upper ferrule to Centered crossguard": 1.0
+    },
+    "groups_connected_by_bvh": [
+      [
+        "Blade",
+        "Centered crossguard",
+        "Grip core",
+        "Guard pin",
+        "Guard pin.001",
+        "Guard pin.002",
+        "Guard pin.003",
+        "Raised binding 1",
+        "Raised binding 2",
+        "Raised binding 3",
+        "Raised binding 4",
+        "Raised binding 5",
+        "Raised binding 6",
+        "Raised binding 7",
+        "Raised binding 8",
+        "Raised binding 9",
+        "Swept quillon",
+        "Swept quillon.001",
+        "Upper ferrule"
+      ],
+      [
+        "Lower ferrule",
+        "Peened tang",
+        "Peened tang.001",
+        "Wheel pommel"
+      ]
+    ],
+    "self_crossings": {},
+    "motion": {
+      "samples_including_endpoint": 49,
+      "max_marker_drift_mm": 0.000163,
+      "max_closure_error_mm": 3.1e-05,
+      "max_tip_offset_mm": 140.91266
+    }
+  },
+  "after": {
+    "color0_nodes": [
+      "Centered crossguard",
+      "Grip core",
+      "Upper ferrule",
+      "Lower ferrule",
+      "Wheel pommel"
+    ],
+    "sha256": "0a13146b06a84069ce42aa4d5371b2740f8ae306d8cd7c79fe63809997804dff",
+    "bytes": 5241008,
+    "mesh_count": 12,
+    "primitives_with_tangents": 13,
+    "maps_base_normal_mr": {
+      "sword_forged_steel": [
+        {
+          "sha256": "18959a88b9474d5adfe8d1aa513ed576ead3e323e3d74df3fb60665a3bcc0122",
+          "size_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "sha256": "ec043a680159ef3712684ac93160f5367263d67dd3ba4aa4fa45dd88bca855e9",
+          "size_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "sha256": "8ff42001980b34735847ff55cfee1a8e4fe7cb2d21243e973ca209701e0c0635",
+          "size_px": [
+            512,
+            512
+          ]
+        }
+      ],
+      "sword_honed_edge": [
+        {
+          "sha256": "a6d987be0414f591231ac3b632505f42e4a2fc4a9b5c446418e13675930ddeb6",
+          "size_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "sha256": "66ef1287749150f0fc8e763bdc9b2983463a54815ce2e3425dcb6f6067499b7f",
+          "size_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "sha256": "6667d504a838286ca4eb5ec19a250615cb681dfe08fb2e4d8a824bee94602bea",
+          "size_px": [
+            512,
+            512
+          ]
+        }
+      ],
+      "sword_dark_bronze": [
+        {
+          "sha256": "87f6a9243bfe95b85216930174b790d0b0aaa7c0929e931d8b54ecf10d85095e",
+          "size_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "sha256": "f1d95fafd6fc324074359fb3688ce1c68986ce406b738b48f29394402a5346ed",
+          "size_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "sha256": "55c44d9772ebaa62ee799c322b6275acfbcd0d1a1e327fb5347ae6afa1eef5db",
+          "size_px": [
+            512,
+            512
+          ]
+        }
+      ],
+      "sword_grip_leather": [
+        {
+          "sha256": "63513520b38ce6bc818b1d13dbb63de2cfed4dbb6cd5ed42bfee8a934f2dcd95",
+          "size_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "sha256": "9ac3617015e8727f821cdd9ca904d014877f6bef6c8843f7cf3e91d2fad2a67a",
+          "size_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "sha256": "3c8789d3df223e917f7d1d87cb8508da236924ceb0512765f3517d8ba7a41f01",
+          "size_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "retained_points": {
+      "Peened tang": "2ceb93d30e8854bf876d29b5ac391fc670cfba136574907ec6fcead52a45583f",
+      "Guard pin": "27794fd2873518daf43d322cc70d6462a7f55d775459f70a0fb2ea6a7941657e",
+      "Guard pin.001": "7418f5600d5bad515c5d33916a2f90d450a188e4c50a6896c5305e07287d4425",
+      "Peened tang.001": "ae9a1fe164e7fc025b29570b8fef53be9aab72953112602b720530ac5560bad5",
+      "Guard pin.002": "fcf0cc965670bd4ca1a704144dde290283eb831997f896245f77bd25a4412e46",
+      "Guard pin.003": "ddda64744a9e8540f9e17f3998d9ad0490092a2a72e045c8b74bf9b1f61ccf6d"
+    },
+    "blade_material_faces_sha256": "0d53906654d12a3dba8f00afd4d6df7d042b34a4fe820de3878efc0c6ee166ab",
+    "blade": {
+      "triangles": 670,
+      "uv_collapsed": 0,
+      "stretch_gt8": 0,
+      "stretch_max": 1.1559,
+      "uv_density_p95_over_p05": 1.0541
+    },
+    "blade_points_sha256": "5319023aacbe4fffbd2965d4bf0dc1ea0bd513b5821c0afac7dfa6de995bbc94",
+    "triangles": 32490,
+    "uv_collapsed": 0,
+    "stretch_gt8": 0,
+    "stretch_max": 1.725,
+    "uv_density_p95_over_p05": 1.1829,
+    "bounds_mm": [
+      [
+        -120.54024,
+        -23.0,
+        -112.0
+      ],
+      [
+        120.54024,
+        23.0,
+        910.00003
+      ]
+    ],
+    "origins_mm": {
+      "Grip core": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "Upper ferrule": [
+        0.0,
+        0.0,
+        87.0
+      ],
+      "Lower ferrule": [
+        0.0,
+        0.0,
+        -63.0
+      ],
+      "Centered crossguard": [
+        0.0,
+        0.0,
+        104.0
+      ],
+      "Wheel pommel": [
+        0.0,
+        0.0,
+        -88.0
+      ]
+    },
+    "bvh_contacts": [
+      [
+        "Blade",
+        "Centered crossguard"
+      ],
+      [
+        "Centered crossguard",
+        "Guard pin"
+      ],
+      [
+        "Centered crossguard",
+        "Guard pin.001"
+      ],
+      [
+        "Centered crossguard",
+        "Guard pin.002"
+      ],
+      [
+        "Centered crossguard",
+        "Guard pin.003"
+      ],
+      [
+        "Centered crossguard",
+        "Upper ferrule"
+      ],
+      [
+        "Grip core",
+        "Lower ferrule"
+      ],
+      [
+        "Grip core",
+        "Upper ferrule"
+      ],
+      [
+        "Lower ferrule",
+        "Wheel pommel"
+      ],
+      [
+        "Peened tang",
+        "Wheel pommel"
+      ],
+      [
+        "Peened tang.001",
+        "Wheel pommel"
+      ]
+    ],
+    "ferrule_vertex_to_surface_min_mm": {
+      "Lower ferrule to Grip core": 1.78713,
+      "Lower ferrule to Wheel pommel": 0.28374,
+      "Upper ferrule to Grip core": 1.9796,
+      "Upper ferrule to Centered crossguard": 0.01831
+    },
+    "groups_connected_by_bvh": [
+      [
+        "Blade",
+        "Centered crossguard",
+        "Grip core",
+        "Guard pin",
+        "Guard pin.001",
+        "Guard pin.002",
+        "Guard pin.003",
+        "Lower ferrule",
+        "Peened tang",
+        "Peened tang.001",
+        "Upper ferrule",
+        "Wheel pommel"
+      ]
+    ],
+    "self_crossings": {},
+    "motion": {
+      "samples_including_endpoint": 49,
+      "max_marker_drift_mm": 0.000163,
+      "max_closure_error_mm": 3.1e-05,
+      "max_tip_offset_mm": 140.91266
+    }
+  },
+  "game": {
+    "before": {
+      "still_linear_body_edge_abs_delta": [
+        0.78253,
+        0.85123,
+        0.0687
+      ],
+      "movie_abs_delta_encoded": [
+        0.06718,
+        0.0736,
+        0.0911,
+        0.12861,
+        0.17807,
+        0.24347,
+        0.27676,
+        0.29959,
+        0.26097,
+        0.05121,
+        0.17475,
+        0.27059,
+        0.31788,
+        0.27461,
+        0.18847,
+        0.1157,
+        0.059,
+        0.09498,
+        0.19342,
+        0.27671,
+        0.30416,
+        0.22186,
+        0.0691,
+        0.28082,
+        0.17828,
+        0.1571,
+        0.23355,
+        0.10597,
+        0.12815,
+        0.17834,
+        0.12013,
+        0.0787,
+        0.05595,
+        0.07921,
+        0.11635,
+        0.1762,
+        0.19389,
+        0.09583,
+        0.0936,
+        0.21874,
+        0.2783,
+        0.26344,
+        0.19765,
+        0.11428,
+        0.03031,
+        0.02965,
+        0.06685,
+        0.07051
+      ],
+      "movie_median": 0.16592,
+      "movie_min": 0.02965
+    },
+    "after": {
+      "still_linear_body_edge_abs_delta": [
+        0.38061,
+        0.87293,
+        0.49231
+      ],
+      "movie_abs_delta_encoded": [
+        0.5068,
+        0.50589,
+        0.51397,
+        0.5242,
+        0.5498,
+        0.57111,
+        0.6018,
+        0.60872,
+        0.58332,
+        0.50778,
+        0.4077,
+        0.3169,
+        0.28609,
+        0.3264,
+        0.39864,
+        0.44861,
+        0.46932,
+        0.45106,
+        0.3918,
+        0.32668,
+        0.30211,
+        0.36805,
+        0.51181,
+        0.58915,
+        0.54188,
+        0.38913,
+        0.3281,
+        0.40634,
+        0.45592,
+        0.40065,
+        0.33128,
+        0.28704,
+        0.26331,
+        0.28483,
+        0.3287,
+        0.40842,
+        0.47551,
+        0.47471,
+        0.40664,
+        0.33525,
+        0.29999,
+        0.31594,
+        0.36157,
+        0.42097,
+        0.45209,
+        0.48567,
+        0.49636,
+        0.50048
+      ],
+      "movie_median": 0.4147,
+      "movie_min": 0.26331
+    },
+    "larger_delta_frames": 46,
+    "min_body_edge_pixels": [
+      817,
+      557
+    ]
+  }
+}
