@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-guild-desk-14",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/138",
+  "study": 14,
+  "status": "Studio Blender in attesa di revisione",
+  "subject": "Banco della Gilda di Valdris",
+  "origin": "Ricetta procedurale originale del progetto Eidolon",
+  "source": {
+    "path": "Studio/Tools/environment/build_first_descent_props.py",
+    "git_blob": "66b1644aec6617741c3c6f5d55e1218b8a8b953e",
+    "bytes": 77577,
+    "sha256": "1fb9e466693f0894a959daa74c2ea63e3a24a227f6c613ac3b1c9106c71b7d28"
+  },
+  "source_lines": [
+    704,
+    789
+  ],
+  "builder": "build_registration_desk",
+  "reference_id": "SM_Guild_RegistrationDesk",
+  "migration": {
+    "repository": "eidolon-tools",
+    "source_path": "environment/build_first_descent_props.py",
+    "git_blob": "66b1644aec6617741c3c6f5d55e1218b8a8b953e",
+    "evidence": "docs/migration/file.tsv"
+  },
+  "proposal": "Revisione del banco, nessuna modifica al layout",
+  "reference_files": [
+    {
+      "path": "Content/Eidolon/Environment/FirstDescent/kit-manifest.json",
+      "git_blob": "33ba64e5450c026e956459d557d3bb1d8c12e54c",
+      "bytes": 3182,
+      "sha256": "42f8373072a8412fcf0784186368f2cd1502b0384ef3a5dafdb80b1066d60784"
+    },
+    {
+      "path": "Content/Eidolon/Environment/FirstDescent/assembly-studies.json",
+      "git_blob": "f990b8241e71e4e645dff229b81f4cbf4c686d9a",
+      "bytes": 9355,
+      "sha256": "8842a793f80d1ebb55a9bf2ba22e49d42abb81e4d41fdbb8289d35b76b5686a2"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    }
+  ],
+  "reference_glb_sha256": "00bd6ccca975963a52802c130f149d57f40661fbe9c0a9f9f6a5a12676995ce5",
+  "direction": {
+    "pr": 111,
+    "commit": "ecc81672d209046dd999cc84a1860a8d53000ad2",
+    "file": "docs/game/prima-discesa-regia-cinque-minuti.md",
+    "segments": [
+      "D",
+      "E"
+    ]
+  },
+  "prior_drafts": "proof/imports.json",
+  "import_sequence": "checkpoint.md",
+  "audit_reference": "https://github.com/eidolon-game/eidolon-main/blob/36ff34aa7a9d71231da6467c493475c724c127dc/ContentSource/ReviewGuildBunk/imports.py",
+  "candidate": {
+    "path": "ContentSource/ReviewGuildDesk/GuildDesk.glb",
+    "bytes": 1281068,
+    "sha256": "43ef6736b2fa5e946c194ff4b76a9c13c72effefa65f875709fac8b99f0c8c46"
+  },
+  "budget": {
+    "triangles": 18000,
+    "materials": 6,
+    "images": 18,
+    "max_image_edge": 512,
+    "glb_bytes": 3145728
+  },
+  "tools": {
+    "blender": "4.3.2",
+    "python_blender": "3.13.5",
+    "numpy": "2.2.4",
+    "pillow": "11.1.0",
+    "node": "24.22.3",
+    "export_threads": 1,
+    "render_threads": 4
+  },
+  "render": {
+    "engine": "Cycles CPU",
+    "samples": 30,
+    "frame": [
+      1280,
+      720
+    ],
+    "instances": 1,
+    "compositing": false,
+    "denoise": false,
+    "lighting_rig": "studio only",
+    "shared_scene_used": false
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "before": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "after": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "GuildDesk.glb": {
+      "bytes": 1281068,
+      "sha256": "43ef6736b2fa5e946c194ff4b76a9c13c72effefa65f875709fac8b99f0c8c46"
+    },
+    "README.md": {
+      "bytes": 3872,
+      "sha256": "28c656450cc0e98ef6e3b569f3383b515780e0eddfab7a8a87a3745d7cd7af9b"
+    },
+    "acceptance.md": {
+      "bytes": 7093,
+      "sha256": "ac9528808d88dc79c9e869426a58e77d1a27de095c3b751fe26b9bd858ce2f9e"
+    },
+    "build.py": {
+      "bytes": 2594,
+      "sha256": "c93788884ca0fa53cce861ab05122ee9ec591a1063928a3fb731dd9489c4bec7"
+    },
+    "checkpoint.md": {
+      "bytes": 19842,
+      "sha256": "e7900bb48124083ac4eb3ec90db7ed9c59d9002a2e59d0e26e4f0da6e1a81bb3"
+    },
+    "desk.py": {
+      "bytes": 9296,
+      "sha256": "455c80771eb3dd5cfd6bf0964182359dbdccba59fea7baf71c10d6c50ee6d96d"
+    },
+    "imports.py": {
+      "bytes": 6584,
+      "sha256": "564cead64fdd7dd9df84bb1b38d5c0c9a058f285fd397ad861ff6fffec013bcc"
+    },
+    "proof/approach_after.png": {
+      "bytes": 1618268,
+      "sha256": "ba83a7227c73de95948aaf44fbf3406bcd171c417de77c88e8d74a0dc109dd15"
+    },
+    "proof/approach_before.png": {
+      "bytes": 1641292,
+      "sha256": "f36a6e99f2984d50c9ef03da8b5126cd9783d4a5f2721a8eebc6b9c757cb167c"
+    },
+    "proof/checks.json": {
+      "bytes": 10943,
+      "sha256": "258013449b8c695cb5c96b4c7f97a0f5324e23f2269441996744ee6396e60f97"
+    },
+    "proof/counter_after.png": {
+      "bytes": 1670123,
+      "sha256": "a84f71eaa739096d5b0560b1a54619278bacc128bc54e71f029df25f73422df0"
+    },
+    "proof/counter_before.png": {
+      "bytes": 1700851,
+      "sha256": "909f55f038c1cc81405b8638b257e3af90381d5bb96ec743c67bf7404ad0a4e3"
+    },
+    "proof/imports.json": {
+      "bytes": 15448,
+      "sha256": "c95849e4511f1faa0ffea1d35aabb170e1cd65dc49e2de67005b4b88141a9e52"
+    },
+    "proof/rake_after.png": {
+      "bytes": 1651452,
+      "sha256": "1bb363b5d4d71b0da0a67e08fe3cc03de94ee419b10202168bf2a0aa3371c037"
+    },
+    "proof/rake_before.png": {
+      "bytes": 1680547,
+      "sha256": "582d0e474b6ceda3d212e33f0770556bb70beda6d9f649752ae68af2db66328e"
+    },
+    "proof/writing_after.png": {
+      "bytes": 1720370,
+      "sha256": "7c5bde45d8e909a8d8502ddf4f6acf0a5826f4ff9c17bee58f4df8e9b4d9a635"
+    },
+    "proof/writing_before.png": {
+      "bytes": 1731268,
+      "sha256": "77738bcffc4e83c164628c2b590a8a6f5a9f24914c8dea11db57dd37bc89e2d4"
+    },
+    "render.py": {
+      "bytes": 6048,
+      "sha256": "20a0ab23271fe06fdf141208e10cc0996f1e790f9d19934dc6217342bd7bc930"
+    },
+    "verify.py": {
+      "bytes": 8463,
+      "sha256": "08a48ba3e228c81589e594ab8b31edc7e8681293f351b6bc3ddf23f446b7bcd9"
+    }
+  }
+}
