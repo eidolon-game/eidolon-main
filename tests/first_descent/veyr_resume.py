@@ -7,6 +7,7 @@ are assigned here. A command represents a confirmed response by default.
 import json
 from pathlib import Path
 import sys
+import tempfile
 
 
 FIXTURE = Path("veyr-test-snapshot.json")
@@ -65,13 +66,18 @@ def propose(snapshot, action):
 
 
 def persist(candidate):
-    path = FIXTURE.with_suffix(".pending")
-    pending = path.open("xb")
+    # A directory at the old staging path still signals a layout conflict.
+    # A partial file is never a checkpoint. Do not read, reuse or delete it.
+    if FIXTURE.with_suffix(".pending").is_dir():
+        raise IsADirectoryError("unexpected directory at the old staging path")
+    pending = tempfile.NamedTemporaryFile(dir=FIXTURE.parent, prefix=FIXTURE.stem + ".",
+                                          suffix=".pending", delete=False)
+    path = Path(pending.name)
     try:
         with pending:
             pending.write(json.dumps(candidate).encode())
         path.replace(FIXTURE)
-    except OSError:
+    except BaseException:
         path.unlink(missing_ok=True)
         raise
 
