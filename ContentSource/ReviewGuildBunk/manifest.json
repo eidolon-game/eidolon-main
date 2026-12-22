@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-dorm-bunk-13",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/136",
+  "study": 13,
+  "status": "Studio Blender in attesa di revisione",
+  "subject": "Letto della recluta nella Gilda",
+  "origin": "Ricetta procedurale originale del progetto Eidolon",
+  "source": {
+    "path": "Studio/Tools/environment/build_first_descent_props.py",
+    "git_blob": "66b1644aec6617741c3c6f5d55e1218b8a8b953e",
+    "bytes": 77577,
+    "sha256": "1fb9e466693f0894a959daa74c2ea63e3a24a227f6c613ac3b1c9106c71b7d28"
+  },
+  "source_lines": [
+    852,
+    920
+  ],
+  "builder": "build_recruit_bed",
+  "reference_id": "SM_Guild_RecruitBed",
+  "migration": {
+    "repository": "eidolon-tools",
+    "source_path": "environment/build_first_descent_props.py",
+    "git_blob": "66b1644aec6617741c3c6f5d55e1218b8a8b953e",
+    "evidence": "docs/migration/file.tsv"
+  },
+  "proposal": "Adattamento su due livelli del letto esistente. Corrispondenza fra i due ID da approvare.",
+  "kit_id": "env_asset_dorm_bunk",
+  "assembly_study": "env_study_dormitory",
+  "reference_files": [
+    {
+      "path": "Content/Eidolon/Environment/FirstDescent/kit-manifest.json",
+      "git_blob": "33ba64e5450c026e956459d557d3bb1d8c12e54c",
+      "bytes": 3182,
+      "sha256": "42f8373072a8412fcf0784186368f2cd1502b0384ef3a5dafdb80b1066d60784"
+    },
+    {
+      "path": "Content/Eidolon/Environment/FirstDescent/assembly-studies.json",
+      "git_blob": "f990b8241e71e4e645dff229b81f4cbf4c686d9a",
+      "bytes": 9355,
+      "sha256": "8842a793f80d1ebb55a9bf2ba22e49d42abb81e4d41fdbb8289d35b76b5686a2"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    },
+    {
+      "path": "docs/studio/production/recupero-s06/HANDOFF.md",
+      "git_blob": "3da373ac6febafea3647a61b65b7c4ac4041fc0e",
+      "bytes": 7846,
+      "sha256": "a0501b6b39eb81bb264f8cf8c343f4f828c186d92c541ce6134c8b50702ad739"
+    }
+  ],
+  "reference_glb_sha256": "ced1a3a7d2d3d7cda8e1ce522aea80d5e7f7d31eecb81f508f601da55669a9d3",
+  "direction": {
+    "pr": 111,
+    "commit": "ecc81672d209046dd999cc84a1860a8d53000ad2",
+    "file": "docs/game/prima-discesa-regia-cinque-minuti.md",
+    "segments": [
+      "F",
+      "G"
+    ]
+  },
+  "prior_drafts": "proof/imports.json",
+  "import_sequence": "checkpoint.md",
+  "audit_reference": "https://github.com/eidolon-game/eidolon-main/blob/49b7c01831a0f96f08ac4ef673f4a7d1e442a55c/ContentSource/ReviewAnomalyMotion/imports.py",
+  "candidate": {
+    "path": "ContentSource/ReviewGuildBunk/GuildBunk.glb",
+    "bytes": 1710344,
+    "sha256": "a3d243859621383736f8fd009e80f9614aaf2383071b4592d25d929c60701bb0"
+  },
+  "budget": {
+    "triangles": 25000,
+    "materials": 5,
+    "images": 15,
+    "max_image_edge": 512,
+    "glb_bytes": 4194304
+  },
+  "tools": {
+    "blender": "4.3.2",
+    "python_blender": "3.13.5",
+    "numpy": "2.2.4",
+    "pillow": "11.1.0",
+    "node": "24.22.3",
+    "export_threads": 1,
+    "render_threads": 4
+  },
+  "render": {
+    "engine": "Cycles CPU",
+    "samples": 64,
+    "frame": [
+      1280,
+      720
+    ],
+    "instances": 2,
+    "compositing": false,
+    "denoise": false,
+    "kit_positions_only": true,
+    "shared_scene_used": false
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "before": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "after": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "GuildBunk.glb": {
+      "bytes": 1710344,
+      "sha256": "a3d243859621383736f8fd009e80f9614aaf2383071b4592d25d929c60701bb0"
+    },
+    "README.md": {
+      "bytes": 6404,
+      "sha256": "6974caf4619be92544bc57002007ecf9ca046b7145a35d490bb6489950e0e8d1"
+    },
+    "acceptance.md": {
+      "bytes": 7788,
+      "sha256": "3159668ac6b14ceab6734012968c76b03ad24788b9069a21a7ebad318658fd5e"
+    },
+    "build.py": {
+      "bytes": 2880,
+      "sha256": "145a7bb9fd8b851cb8f01fa004aee1647763d8c41152f899972e3e591764ed9b"
+    },
+    "bunk.py": {
+      "bytes": 9753,
+      "sha256": "b472e3c3dc1ff47bb9fbe54134490b316b8baf00a9ec2f303c525e4baf3fe91b"
+    },
+    "checkpoint.md": {
+      "bytes": 16036,
+      "sha256": "38b1972fe2ccbf68469a267a4123b40bd9fde26814a8e9d761253a508e312019"
+    },
+    "imports.py": {
+      "bytes": 5245,
+      "sha256": "0c366e2729dc561987784c657a938ea553a6ec147767142a4324ae37441c58a0"
+    },
+    "proof/checks.json": {
+      "bytes": 12140,
+      "sha256": "69f7fcaf3cbd68e6303eea009fb5fece3cae3cd0e72585076f19d70665b7d6d8"
+    },
+    "proof/dawn_after.png": {
+      "bytes": 1506792,
+      "sha256": "a4cc2c530d456b1c5f8eeffafd3ab43d33fcb139be11e761e681323f267967d7"
+    },
+    "proof/dawn_before.png": {
+      "bytes": 1433531,
+      "sha256": "4e5d9f6185f8b4bb000612193bcb1d608579bad87fc6267fec3889c765e1aede"
+    },
+    "proof/detail_after.png": {
+      "bytes": 1468457,
+      "sha256": "38b508356269715763aa23242cd264a3011bd94a04e22c0d271d9c2f968b5466"
+    },
+    "proof/detail_before.png": {
+      "bytes": 1415095,
+      "sha256": "3238e581e16f8c318a428a67aef21d23fb7a1d58f9353ba5f7a045e9a7f6bb88"
+    },
+    "proof/imports.json": {
+      "bytes": 12869,
+      "sha256": "66376cdd5758f19646b9f62d9a14f86a09cb52910f4e766a022c1b1d5352e4d5"
+    },
+    "proof/room_after.png": {
+      "bytes": 1476235,
+      "sha256": "d54eef40d748e96cc3efec4da24e394c961a8c66406a7a8423ba94224a26624b"
+    },
+    "proof/room_before.png": {
+      "bytes": 1386797,
+      "sha256": "6e801fab08e3080d2930a772929d74f766c1a4f880cf9ee9c8fc4a037506d801"
+    },
+    "proof/side_after.png": {
+      "bytes": 1500725,
+      "sha256": "008ab93eadbd9c0f8dbea93d7c78a0e9276649787c6a2432afbc8281a83a3d11"
+    },
+    "proof/side_before.png": {
+      "bytes": 1382023,
+      "sha256": "07b32fb276e26253c583e88e812fbd9583e2d82f70fdb91ebe6410cb2736790b"
+    },
+    "render.py": {
+      "bytes": 6956,
+      "sha256": "93053ff0115e1e41ef8a6e1639b4badcf8c3268e968b4dadbc55e3be3574896f"
+    },
+    "verify.py": {
+      "bytes": 10151,
+      "sha256": "c958753ef4e552761c86ddc29f9dba5ae77caab83578cf685fb007bbb44aef68"
+    }
+  }
+}
