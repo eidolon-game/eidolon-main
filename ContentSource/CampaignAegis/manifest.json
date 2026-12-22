@@ -1,0 +1,68 @@
+{
+  "asset_id": "equipment_prop_sigil_aegis",
+  "license": "EIDOLON project rights holders, 2026. All rights reserved.",
+  "textures_sha256": {
+    "CastBronze_BaseColor.png": "bfb29435b27028c9db416c7d3a46479846a94095bb74e07c09c4a8d25b4ffb5e",
+    "CastBronze_Normal.png": "02c078c144bfb0f3a55f89ff293ee551c8c417a4ae7dc08a1b0ca6f930872189",
+    "CastBronze_ORM.png": "e54c92c2e31ab8ebf8765700e455007638a2fcf3d24f0df0fd5b488597aeca2b",
+    "ColdEnamel_BaseColor.png": "ecccdd5f67bf289340bec3a8d8dd77d68d966d779a55db22ee5f4ac8c9b2496c",
+    "ColdEnamel_Normal.png": "8a6bdfefb40e34724fd44d1b32e7eeb303d769de5b0922c93783ad9489183e11",
+    "ColdEnamel_ORM.png": "fc3acd9957f6367b4a6ee526b498c556beb5ddbed837352651b6094a04208ed1",
+    "Electrum_BaseColor.png": "b9680b71402c31211cc4c805311d5a0c3ad456ba721db6ffd09815822c29885f",
+    "Electrum_Normal.png": "c2c3100812ffce0db9db994334a2167ebff74bd94eaf4144c43ae152bff3a839",
+    "Electrum_ORM.png": "054b13709eb0bc192d7e9be49544a45e6f645eacdd9b77553e8d0b474ba76bbb",
+    "RaisedBrass_BaseColor.png": "0f09c4508a9614ec94be1b948807c6920a4b277d7242a7c01c60e8fbb9d63ba2",
+    "RaisedBrass_Normal.png": "ae35a482a67aa1e99ced397ce0a46ccd905beee14feec9e759feeccfa3b22212",
+    "RaisedBrass_ORM.png": "cb718c9a97fbf046829b692c754c90e6fa52c8bef26c856fe9b320feb5743633"
+  },
+  "units": "metres, +Z up in Blender, +Y up in GLB",
+  "author": "Team Simone / Eidolon",
+  "blender": "4.3.2",
+  "editable_parts": 117,
+  "visual_triangles": 12024,
+  "materials": [
+    "CastBronze",
+    "RaisedBrass",
+    "ColdEnamel",
+    "Electrum"
+  ],
+  "embedded_png": 12,
+  "uv_channels": 1,
+  "bounds_cm": [
+    [
+      -4.0,
+      -1.25,
+      -4.0
+    ],
+    [
+      4.0,
+      1.25,
+      4.0
+    ]
+  ],
+  "size_cm": [
+    8.0,
+    2.5,
+    8.0
+  ],
+  "pivot": "Centre of the octagonal blank, display face -Y in Blender",
+  "collision_triangles": {
+    "UCX_SM_AegisSeal_00": 32
+  },
+  "sha256": {
+    "SM_AegisSeal.blend": "c5d206efdbab21946847c157127adac802cb6508bffa2235c463b1ea30c4b685",
+    "SM_AegisSeal.glb": "974d9f279cdc65274e00c0f8937988127d1a1f7eb44cf50745c0161602003c5a",
+    "UCX_SM_AegisSeal.glb": "d6c4763994d31358f4bc8a0823695652de7027c52812897e5f578b1fc10cb9e0"
+  },
+  "checks": "PASS: closed parts, winding, area, UV area, tangent basis, packed PNG bytes, PBR slots, identity transforms, exact positions and triangle count after import, convex proxies",
+  "unreal_5_9_0": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "reference": {
+    "license": "EIDOLON project rights holders, 2026. All rights reserved.",
+    "author": "EIDOLON",
+    "origin": "https://github.com/eidolon-game/eidolon-game/blob/453294297bfd646a831ae6365e98e3a8ca62c1d4/Content/Eidolon/Equipment/Prototypes/equipment_prop_sigil_aegis.obj",
+    "blob": "a33263f4196dc0468bd3b91577e19b6bd275f310",
+    "obj_sha256": "364bb6f61ae06432a77048e37cbff928497fd51543e26f6729f5dce3fce81663",
+    "glb_sha256": "4ef8391a597571d1271df9f3c0d7c6817207a35b0cca80945dc70e130072e9f8"
+  }
+}
