@@ -1,0 +1,215 @@
+{
+  "source_sha256": "afb79fecb2e2fe7d13c6c435f83dcca8550fd4e9b9baf81e05d5f61629f65982",
+  "profile_matches_26_ovals_at_81_keys": true,
+  "blender": "4.3.2",
+  "before": {
+    "sha256": "7bfceeb6d991ca963512612864f8f6e032a3ba7e425895b3aa4c5207bdabf5b8",
+    "bytes": 36988,
+    "mesh_nodes": 26,
+    "meshes": 1,
+    "materials": 1,
+    "triangles_instanced": 52,
+    "texture_rgba": [
+      64,
+      64
+    ],
+    "texture_png_bytes": 961,
+    "clip": "Trace12-observation",
+    "channels": 26,
+    "keys": 81,
+    "seconds": 3.2,
+    "samples_reimported": 161,
+    "max_corner_error_m": 7.63e-08,
+    "wraps": 18,
+    "max_radius_across_wrap_mm": 47.759898,
+    "max_radius_first_last_mm": 47.759889,
+    "depth_span_centres_mm": 0.0
+  },
+  "after": {
+    "sha256": "a9d3a8729a4481c974ddd677cb11517e5e4510f2d0b174c01aefc04b378b7be9",
+    "bytes": 125772,
+    "mesh_nodes": 26,
+    "meshes": 5,
+    "materials": 1,
+    "triangles_instanced": 52,
+    "texture_rgba": [
+      256,
+      256
+    ],
+    "texture_png_bytes": 55951,
+    "clip": "Anomaly12-observation",
+    "channels": 52,
+    "keys": 81,
+    "seconds": 3.2,
+    "samples_reimported": 161,
+    "max_corner_error_m": 2.2517e-06,
+    "wraps": 11,
+    "max_radius_across_wrap_mm": 0.001433,
+    "max_radius_first_last_mm": 0.001433,
+    "depth_span_centres_mm": 463.855
+  },
+  "delta": {
+    "bytes": 88784,
+    "triangles_instanced": 0,
+    "channels": 26,
+    "materials": 0
+  },
+  "wall": {
+    "two_raised_sides": 946,
+    "surface_tests": 968,
+    "mortar_hits": 968,
+    "strips": [
+      {
+        "source_index": 0,
+        "axis": "horizontal",
+        "fixed_mm": 1159.0,
+        "probes": 98,
+        "mortar": 98,
+        "two_raised_sides": 98
+      },
+      {
+        "source_index": 1,
+        "axis": "vertical",
+        "fixed_mm": -288.0,
+        "probes": 76,
+        "mortar": 76,
+        "two_raised_sides": 76
+      },
+      {
+        "source_index": 3,
+        "axis": "vertical",
+        "fixed_mm": 356.0,
+        "probes": 89,
+        "mortar": 89,
+        "two_raised_sides": 89
+      },
+      {
+        "source_index": 4,
+        "axis": "horizontal",
+        "fixed_mm": 2174.0,
+        "probes": 98,
+        "mortar": 98,
+        "two_raised_sides": 88
+      },
+      {
+        "source_index": 6,
+        "axis": "vertical",
+        "fixed_mm": 279.0,
+        "probes": 68,
+        "mortar": 68,
+        "two_raised_sides": 68
+      },
+      {
+        "source_index": 8,
+        "axis": "horizontal",
+        "fixed_mm": 577.0,
+        "probes": 77,
+        "mortar": 77,
+        "two_raised_sides": 71
+      },
+      {
+        "source_index": 12,
+        "axis": "horizontal",
+        "fixed_mm": 1829.0,
+        "probes": 100,
+        "mortar": 100,
+        "two_raised_sides": 94
+      },
+      {
+        "source_index": 16,
+        "axis": "vertical",
+        "fixed_mm": 349.0,
+        "probes": 91,
+        "mortar": 91,
+        "two_raised_sides": 91
+      },
+      {
+        "source_index": 20,
+        "axis": "horizontal",
+        "fixed_mm": 889.0,
+        "probes": 84,
+        "mortar": 84,
+        "two_raised_sides": 84
+      },
+      {
+        "source_index": 22,
+        "axis": "horizontal",
+        "fixed_mm": 1533.0,
+        "probes": 98,
+        "mortar": 98,
+        "two_raised_sides": 98
+      },
+      {
+        "source_index": 24,
+        "axis": "vertical",
+        "fixed_mm": -205.0,
+        "probes": 89,
+        "mortar": 89,
+        "two_raised_sides": 89
+      }
+    ]
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "proof": {
+    "shoulder": {
+      "frame": 40,
+      "size": [
+        1280,
+        720
+      ],
+      "pixels_changed_over_24": 14340,
+      "unchanged_from_x": 640,
+      "identical_pixels": 460800,
+      "before": {
+        "changing_pairs_of_79": 79,
+        "mean_delta_effect": 1.5714,
+        "mean_delta_control": 0.0012
+      },
+      "after": {
+        "changing_pairs_of_79": 75,
+        "mean_delta_effect": 0.6311,
+        "mean_delta_control": 0.0009,
+        "peak_changed_pixels": 2924,
+        "last_changed_pixels": 2,
+        "exit_max_difference_from_start": 6
+      }
+    },
+    "approach": {
+      "frame": 40,
+      "size": [
+        1280,
+        720
+      ],
+      "pixels_changed_over_24": 7853,
+      "unchanged_from_x": 384,
+      "identical_pixels": 645120
+    },
+    "detail": {
+      "frame": 40,
+      "size": [
+        1280,
+        720
+      ],
+      "pixels_changed_over_24": 63614,
+      "before": {
+        "changing_pairs_of_79": 79,
+        "mean_delta_effect": 1.6223,
+        "mean_delta_control": 0.0021
+      },
+      "after": {
+        "changing_pairs_of_79": 77,
+        "mean_delta_effect": 1.187,
+        "mean_delta_control": 0.0006
+      }
+    },
+    "clip": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 770,
+      "r_frame_rate": "25/1",
+      "duration": "3.200000",
+      "nb_read_frames": "80"
+    }
+  }
+}
