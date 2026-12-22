@@ -6,6 +6,7 @@
     "budget": {
       "sha256": "12716ccce9ec088abbdf3fde4059bba214f0359315e0fa031be9c58006aca459",
       "bytes": 813740,
+      "finish": {},
       "materials": [
         "Toy heartwood",
         "Toy oak",
@@ -146,6 +147,7 @@
         19
       ]
     ],
+    "xyz_triangles_sha256": "9396cb8acc28e08652f71f5591d65a0f9c683cfb91184390dc4f5e735ba1ab75",
     "centers_mm_by_island": [
       [
         -220.0,
@@ -262,6 +264,8 @@
         0.6257
       ],
       "low_points_over_seat": 16,
+      "min_tread_margin_to_flat_edge_mm": 75.0,
+      "signed_pin_margin_to_outer_edge_mm": 59.4,
       "islands_touching_house": [
         6,
         7,
@@ -270,7 +274,7 @@
         20
       ]
     },
-    "virtual_trial_only": {
+    "studio_shift_only": {
       "studio_dy_mm": -70,
       "wheel_gaps_mm": [
         0.6257,
@@ -279,6 +283,8 @@
         0.6257
       ],
       "low_points_over_seat": 16,
+      "min_tread_margin_to_flat_edge_mm": 5.0,
+      "signed_pin_margin_to_outer_edge_mm": -10.6,
       "islands_touching_house": [
         6
       ]
@@ -292,10 +298,17 @@
       "movie_frames_visible": 48
     }
   },
-  "after": {
+  "first": {
     "budget": {
       "sha256": "d303b8360d6e7cc47a8047173c519be073baa8b3c93b29a0bad7b47a777fa036",
       "bytes": 1631872,
+      "finish": {
+        "roughness_texels_p10_p50_p90": [
+          0.3294,
+          0.3922,
+          0.4549
+        ]
+      },
       "materials": [
         "Toy heartwood",
         "Toy oak",
@@ -445,6 +458,7 @@
         11
       ]
     ],
+    "xyz_triangles_sha256": "d403b5ce2a1696959fa2aef8fcd7fde58c42ede9edaae7375322ecfb8eae3b51",
     "centers_mm_by_island": [
       [
         -232.374,
@@ -561,6 +575,8 @@
         0.6257
       ],
       "low_points_over_seat": 8,
+      "min_tread_margin_to_flat_edge_mm": 80.0,
+      "signed_pin_margin_to_outer_edge_mm": 59.4,
       "islands_touching_house": [
         4,
         8,
@@ -568,7 +584,7 @@
         15
       ]
     },
-    "virtual_trial_only": {
+    "studio_shift_only": {
       "studio_dy_mm": -70,
       "wheel_gaps_mm": [
         0.6257,
@@ -577,6 +593,322 @@
         0.6257
       ],
       "low_points_over_seat": 8,
+      "min_tread_margin_to_flat_edge_mm": 10.0,
+      "signed_pin_margin_to_outer_edge_mm": -10.6,
+      "islands_touching_house": []
+    },
+    "eye_pixels": {
+      "near": 745,
+      "detail": 3403,
+      "game": 113,
+      "movie_min": 35,
+      "movie_max": 209,
+      "movie_frames_visible": 48
+    }
+  },
+  "after": {
+    "budget": {
+      "sha256": "588216c03777172a5b7f467f324f8fb8ab4f21ab44e0266707ec6714a98cbbb4",
+      "bytes": 1506712,
+      "finish": {
+        "roughness_texels_p10_p50_p90": [
+          0.6,
+          0.6549,
+          0.7059
+        ],
+        "rolling_strip_triangles_per_wheel": [
+          48,
+          48,
+          48,
+          48
+        ]
+      },
+      "materials": [
+        "Toy heartwood",
+        "Toy oak",
+        "Toy wood crimson",
+        "Toy wood honey"
+      ],
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TANGENT",
+        "TEXCOORD_0"
+      ],
+      "triangles": 8216,
+      "vertices_glTF": 6282,
+      "embedded_images": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "image_pixels": 983040
+    },
+    "bounds_mm": [
+      [
+        -292.652,
+        -158.1,
+        0.6257
+      ],
+      [
+        333.5827,
+        158.1,
+        622.2221
+      ]
+    ],
+    "retained": {
+      "deck_and_hub_triangles": 300,
+      "geometric_sha256": "08dfdecd312e4f815d47df9a5f1f266088f6a74a35152e5705b71e38da7705ac"
+    },
+    "joints": [
+      [
+        15
+      ],
+      [
+        15
+      ],
+      [
+        15
+      ],
+      [
+        15
+      ],
+      [
+        15
+      ],
+      [
+        6,
+        7,
+        10,
+        11,
+        14,
+        16
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        15
+      ],
+      [
+        15,
+        17,
+        18
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        5,
+        20
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        14,
+        16,
+        17,
+        18
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ]
+    ],
+    "xyz_triangles_sha256": "d403b5ce2a1696959fa2aef8fcd7fde58c42ede9edaae7375322ecfb8eae3b51",
+    "centers_mm_by_island": [
+      [
+        -232.374,
+        0.0,
+        253.826
+      ],
+      [
+        225.0,
+        -63.656,
+        527.0
+      ],
+      [
+        225.0,
+        63.627,
+        527.0
+      ],
+      [
+        312.0,
+        -45.166,
+        487.0
+      ],
+      [
+        312.0,
+        45.214,
+        487.0
+      ],
+      [
+        0.0,
+        0.0,
+        88.0
+      ],
+      [
+        -191.0,
+        -115.0,
+        79.0
+      ],
+      [
+        -191.0,
+        115.0,
+        79.0
+      ],
+      [
+        -26.0,
+        0.0,
+        338.895
+      ],
+      [
+        113.094,
+        0.0,
+        476.5
+      ],
+      [
+        191.0,
+        -115.0,
+        79.0
+      ],
+      [
+        191.0,
+        115.0,
+        79.0
+      ],
+      [
+        -191.0,
+        -142.6,
+        79.0
+      ],
+      [
+        -191.0,
+        142.6,
+        79.0
+      ],
+      [
+        -145.57,
+        0.0,
+        205.5
+      ],
+      [
+        61.291,
+        0.0,
+        412.063
+      ],
+      [
+        145.57,
+        0.0,
+        205.5
+      ],
+      [
+        183.0,
+        -30.164,
+        586.611
+      ],
+      [
+        183.0,
+        30.164,
+        586.611
+      ],
+      [
+        191.0,
+        -142.6,
+        79.0
+      ],
+      [
+        191.0,
+        142.6,
+        79.0
+      ]
+    ],
+    "placement": {
+      "studio_dy_mm": 0,
+      "wheel_gaps_mm": [
+        0.6257,
+        0.6257,
+        0.6257,
+        0.6257
+      ],
+      "low_points_over_seat": 8,
+      "min_tread_margin_to_flat_edge_mm": 80.0,
+      "signed_pin_margin_to_outer_edge_mm": 59.4,
+      "islands_touching_house": [
+        4,
+        8,
+        9,
+        15
+      ]
+    },
+    "studio_shift_only": {
+      "studio_dy_mm": -70,
+      "wheel_gaps_mm": [
+        0.6257,
+        0.6257,
+        0.6257,
+        0.6257
+      ],
+      "low_points_over_seat": 8,
+      "min_tread_margin_to_flat_edge_mm": 10.0,
+      "signed_pin_margin_to_outer_edge_mm": -10.6,
       "islands_touching_house": []
     },
     "eye_pixels": {
@@ -590,9 +922,15 @@
   },
   "delta": {
     "triangles": 4972,
-    "vertices_glTF": 283,
-    "bytes": 818132,
+    "vertices_glTF": 278,
+    "bytes": 692972,
     "image_pixels": 196608
+  },
+  "delta_from_first": {
+    "triangles": 0,
+    "vertices_glTF": -5,
+    "bytes": -125160,
+    "image_pixels": 0
   },
   "media": {
     "stills": {
@@ -619,11 +957,23 @@
       "detail_after.png": [
         1440,
         810
+      ],
+      "seat_side_ref.png": [
+        1440,
+        810
+      ],
+      "seat_side.png": [
+        1440,
+        810
+      ],
+      "seat_near.png": [
+        1440,
+        810
       ]
     },
     "clip": {
       "codec_name": "h264",
-      "width": 1536,
+      "width": 2304,
       "height": 516,
       "avg_frame_rate": "24/1",
       "duration": "2.000000",

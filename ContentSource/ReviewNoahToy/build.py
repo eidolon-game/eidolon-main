@@ -15,7 +15,7 @@ from verify import MASTER, SOURCE, imported, islands, tree
 import surfaces
 
 DARK, OAK, RED, HONEY = ('Toy heartwood', 'Toy oak', 'Toy wood crimson', 'Toy wood honey')
-PAINT = (.61, .036, .018)
+PAINT = (.535, .033, .018)
 GOLD = (.92, .55, .164)
 MAPLE = (.84, .413, .113)
 WALNUT = (.097, .031, .009)
@@ -48,18 +48,18 @@ def soften(rows):
 class Carving:
     def __init__(self):
         self.points, self.colors, self.faces, self.tags = [], [], [], []
-        self.grain = {}
+        self.tread = {}
 
     def vertex(self, point, rgb):
         self.points.append(tuple(point))
         self.colors.append(rgb)
         return len(self.points)-1
 
-    def face(self, indices, name, angle):
+    def face(self, indices, name, angle, center=None):
         self.faces.append(indices)
-        self.tags.append((name, angle))
+        self.tags.append((name, angle, center))
 
-    def retain(self, island, name, rgb):
+    def retain(self, island, name, rgb, angle=0):
         # Reuse the original triangles, giving bevels their parent material.
         by_point = {}
         for tri in island['tris']:
@@ -68,22 +68,22 @@ class Carving:
                 if point not in by_point:
                     by_point[point] = self.vertex(np.array(point)*1000, rgb)
                 indices.append(by_point[point])
-            self.face(indices, name, 0)
+            self.face(indices, name, angle)
 
     def loft(self, rings, name, angle=0):
         indices = [[self.vertex(p, rgb) for p, rgb in ring] for ring in rings]
         count = len(indices[0])
+        center = np.mean([p for ring in rings for p, _ in ring], axis=0)
         for k, row in enumerate(indices):
             assert len(row) == count
-            slope = angle(k) if callable(angle) else angle
             if k == 0:
-                self.face(tuple(reversed(row)), name, slope)
+                self.face(tuple(reversed(row)), name, angle, center)
             else:
                 prev = indices[k-1]
                 for i in range(count):
                     j = (i+1) % count
-                    self.face((prev[i], prev[j], row[j], row[i]), name, slope)
-        self.face(tuple(indices[-1]), name, slope)
+                    self.face((prev[i], prev[j], row[j], row[i]), name, angle, center)
+        self.face(tuple(indices[-1]), name, angle, center)
 
     def finish(self, materials):
         mesh = bpy.data.meshes.new('Carved Veyr horse')
@@ -93,7 +93,7 @@ class Carving:
         names = [m.name for m in materials]
         mesh.update()
         uv = mesh.uv_layers.new(name='Grain')
-        for poly, (material, angle) in zip(mesh.polygons, self.tags):
+        for poly, (material, angle, center) in zip(mesh.polygons, self.tags):
             poly.material_index = names.index(material)
             poly.use_smooth = material != OAK and len(poly.vertices) <= 4
             c, s = cos(angle), sin(angle)
@@ -102,14 +102,30 @@ class Carving:
             axes = np.array([(c, 0, s), (0, 1, 0), (-s, 0, c)])
             dominant = np.argmax(abs(axes @ np.array(poly.normal)))
             a, b = ((1, 2), (0, 2), (0, 1))[dominant]
-            scale = 1/190 if material == RED else 1/275
+            roller = all(k in self.tread for k in poly.vertices)
+            if roller:
+                wrap = max(self.tread[k][0] for k in poly.vertices) == 23
             for j in poly.loop_indices:
                 index = mesh.loops[j].vertex_index
-                if index in self.grain and len(poly.vertices) == 4:
-                    uv.data[j].uv = self.grain[index]
-                    continue
                 pt = self.points[index]
-                uv.data[j].uv = (np.dot(axes[a], pt)*scale+.2, np.dot(axes[b], pt)*scale+.3)
+                if roller:
+                    segment, axial, phase = self.tread[index]
+                    if wrap and segment == 0:
+                        segment = 24
+                    uv.data[j].uv = (segment/24 + phase, .876 + .005*axial)
+                elif material == RED:
+                    # Keep brushwork below the running-surface strip and its gutter.
+                    local = axes @ (pt - center)
+                    v = .38 + local[b]/340
+                    assert .04 < v < .72
+                    uv.data[j].uv = (local[a]/196 + center[0]*.003, v)
+                elif center is not None:
+                    # Cut across the same bundle on every facet of a carved
+                    # part. Include depth so grain traverses the end faces.
+                    u, depth, v = axes @ pt
+                    uv.data[j].uv = ((u+.21*depth)/305+.2, (v+.16*depth)/305+.3)
+                else:
+                    uv.data[j].uv = (np.dot(axes[a], pt)/305+.2, np.dot(axes[b], pt)/305+.3)
         bm = bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
@@ -118,9 +134,12 @@ class Carving:
         bm.free()
         mesh.update()
         assert len(mesh.vertices) == len(self.points)
-        color = mesh.color_attributes.new(name='Paint', type='FLOAT_COLOR', domain='POINT')
-        for vertex, value in zip(color.data, self.colors):
-            vertex.color = (*value, 1)
+        color = mesh.color_attributes.new(name='Paint', type='FLOAT_COLOR', domain='CORNER')
+        for poly in mesh.polygons:
+            roller = all(k in self.tread for k in poly.vertices)
+            for j in poly.loop_indices:
+                value = (1., 1., 1.) if roller else self.colors[mesh.loops[j].vertex_index]
+                color.data[j].color = (*value, 1)
         return mesh
 
 
@@ -150,21 +169,9 @@ def body(model, tip):
             color = mix(MAPLE, (.92, .61, .29), max(0, min(1, (j-37)*.32)))
             ring.append((pt, tint(color, shade)))
         rings.append(ring)
-    # Unroll both sides around the backbone. Adjacent sections share UVs
-    # through the breast, throat and cheek, even where the normal turns.
-    origin = len(model.points)
-    length = 0.
-    for j, ring in enumerate(rings):
-        points = np.array([p for p, _ in ring])
-        center = points.mean(axis=0)
-        if j:
-            length += np.linalg.norm(center - previous)
-        previous = center
-        half = np.linalg.norm(np.diff(points[:11], axis=0), axis=1).cumsum()
-        arc = np.r_[0, half, half[-2::-1]]
-        for i, offset in enumerate(arc):
-            model.grain[origin+j*20+i] = (.2+length/275, .3+(.5*half[-1]-offset)/275)
-    model.loft(rings, HONEY)
+    # A single oblique cut through the blank, independent of the outline.
+    # Ears, legs, tail, deck and pins are separate pieces with their own axes.
+    model.loft(rings, HONEY, .34)
 
 
 def legs(model, x):
@@ -200,7 +207,9 @@ def mane(model):
         for i in range(12):
             t = i*tau/12
             pt = ((a+b)/2+(b-a)*.5*signed(cos(t)), wide*signed(sin(t)), z)
-            color = mix(PAINT, (.96, .287, .068), max(0, -cos(t))**6*.64)
+            # Local touches on two high points where a hand grips the mane.
+            contact = {8: .14, 9: .07, 23: .09, 24: .19}.get(j, 0)
+            color = mix(PAINT, MAPLE, max(0, -cos(t))**8 * contact)
             ring.append((pt, tint(color, .92+.08*cos(j*.78))))
         rings.append(ring)
     model.loft(rings, RED, 1.24)
@@ -226,7 +235,7 @@ def tail(model, left):
 
 
 def saddle(model, x):
-    # A low curved painted blanket. Twin rubbed lines wrap around the flanks.
+    # The ochre line is trim. Handling is limited to two points along the raised lip.
     rings = []
     for k in range(13):
         r = (k-6)/6
@@ -237,14 +246,16 @@ def saddle(model, x):
                (.92, high-26, PAINT), (.99, high-41, PAINT),
                (1, low+30, PAINT), (1, low+23, PAINT), (1, low+21, GOLD),
                (1, low+17, GOLD), (1, low+15, PAINT), (1, low+8, PAINT),
-               (.97, low+4, PAINT), (.91, low, (.93, .255, .051)),
+               (.97, low+4, PAINT), (.91, low, (.57, .049, .021)),
                (.85, low+2, PAINT), (.69, low+20, PAINT)]
         shape = top + [(0, 321, PAINT)] + [(-y, z, col) for y, z, col in reversed(top[1:])]
         ring = []
         for y, z, col in shape:
             if k in (1, 11):
-                col = mix(col, GOLD, .62)
+                col = mix(col, GOLD, .28)
             if k in (0, 12):
+                if (k == 0 and y == -.42) or (k == 12 and y == .72):
+                    col = mix(col, MAPLE, .29)
                 z = 338 + (z-338)*.91
             ring.append(((x+r*71, y*wide, z), col))
         rings.append(ring)
@@ -257,20 +268,22 @@ def wheel(model, wheel):
     r = (wheel['high'][2]-wheel['low'][2])*500
     # The tyre keeps the source extrema and the original lateral seat.
     rows = [(-20, .82, PAINT), (-19, .94, PAINT),
-            (-15, .989, PAINT), (-11, 1, (.76, .19, .047)),
-            (11, 1, (.76, .19, .047)), (16, .985, PAINT),
+            (-15, .989, PAINT), (-11, 1, PAINT),
+            (11, 1, PAINT), (16, .985, PAINT),
             (20, .91, PAINT), (20, .887, GOLD),
             (20, .85, GOLD), (20, .83, PAINT),
             (17, .75, (.25, .01, .004)), (17, .61, PAINT),
-            (18, .56, PAINT), (20, .53, (.83, .11, .031))]
+            (18, .56, PAINT), (20, .53, (.56, .054, .024))]
     rings = []
+    phase = (.21 if x > 0 else .63) + (.07 if y < 0 else .31)
     for axial, fraction, color in rows:
         ring = []
         for i in range(24):
             t = tau*i/24
             pos = (x+r*fraction*cos(t), y+copysign(1, y)*axial, z+r*fraction*sin(t))
-            c = mix(color, MAPLE, .28 if fraction > .93 and i in (3, 4, 13, 22) else 0)
-            ring.append((pos, c))
+            if fraction == 1:
+                model.tread[len(model.points)+len(rings)*24+i] = (i, axial, phase)
+            ring.append((pos, color))
         rings.append(ring)
     model.loft(rings, RED)
 
@@ -333,7 +346,7 @@ def carve(obj):
         inset(model, surface, side, 312, 487, 6, 8.4, -.6, 'nose')
     model.retain(deck, OAK, (.31, .111, .033))
     for p in hubs:
-        model.retain(p, HONEY, GOLD)
+        model.retain(p, HONEY, GOLD, pi/4)
     for p in wheels:
         wheel(model, p)
     for p in feet:

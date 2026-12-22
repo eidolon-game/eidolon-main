@@ -15,6 +15,9 @@ SEAT = (-1.84, -.32, .522)
 NEAR = ((-1.09, -1.62, 1.03), (-1.845, -.31, .815), 38)
 DETAIL = ((-1.272, -1.126, 1.108), (-1.67, -.32, .994), 51)
 GAME = ((-1.24, -3.70902, 1.45), (-.79, -.32, 1.16), 26)
+# Studio test only. The original actor, mesh origin and matched shots never move.
+SHIFT_Y = -.07
+SIDE = ((-1.823, -.43, 2.185), (-1.823, -.355, .886), 48)
 FRAMES = 48
 
 
@@ -92,7 +95,17 @@ def shoot(sc, pose, path, resolution, samples):
 def render(source, dest, label, mode):
     dest.mkdir(exist_ok=True, parents=True)
     sc = setup(source)
-    assert label in ('before', 'after') and mode in ('test', 'still', 'film')
+    assert label in ('before', 'first', 'after')
+    assert mode in ('test', 'still', 'film', 'seat', 'seat_test')
+    if mode in ('seat', 'seat_test'):
+        assert label == 'after'
+        toy = sc.objects['SM_Descent_Toy']
+        res, n = ((896, 504), 8) if mode == 'seat_test' else ((1440, 810), 48)
+        shoot(sc, SIDE, dest / 'seat_side_ref.png', res, n)
+        toy.location.y += SHIFT_Y
+        shoot(sc, SIDE, dest / 'seat_side.png', res, n)
+        shoot(sc, NEAR, dest / 'seat_near.png', res, n)
+        return
     if mode == 'film':
         for i in range(FRAMES):
             shoot(sc, approach(i), dest / f'{label}_{i:03d}.png', (768, 432), 10)
@@ -106,21 +119,23 @@ def render(source, dest, label, mode):
 
 def encode(frames, output):
     """Compare unretouched panels with labels outside both camera gates."""
-    for name in ('before', 'after'):
+    for name in ('before', 'first', 'after'):
         assert all((frames / f'{name}_{i:03d}.png').is_file() for i in range(FRAMES))
     font = 'fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
     edit = (
-        'hstack,pad=iw:ih+84:0:50:color=0x101923,'
-        f"drawtext={font}:text='MASTER    /    PRIMA':fontcolor=0xEAC393:fontsize=19:x=24:y=16,"
-        f"drawtext={font}:text='REVISIONE 03    /    DOPO':fontcolor=0x99DBC9:fontsize=19:x=w/2+24:y=16,"
+        'hstack=inputs=3,pad=iw:ih+84:0:50:color=0x101923,'
+        f"drawtext={font}:text='MASTER    /    PRIMA DISCESA':fontcolor=0xEAC393:fontsize=19:x=24:y=16,"
+        f"drawtext={font}:text='STUDIO    /    PRIMA PASSATA':fontcolor=0xCAD4D8:fontsize=19:x=w/3+24:y=16,"
+        f"drawtext={font}:text='STUDIO    /    SECONDA PASSATA':fontcolor=0x99DBC9:fontsize=19:x=2*w/3+24:y=16,"
         f"drawtext={font}:text='VEYR    ·    IL CAVALLINO DI NOAH     /     AVVICINAMENTO':"
         'fontcolor=0xCAD4D8:fontsize=13:x=24:y=h-24,'
         f"drawtext={font}:text='BLENDER    ·    24 FPS':fontcolor=0xCAD4D8:fontsize=13:x=w-tw-24:y=h-24"
     )
     subprocess.run(['ffmpeg', '-v', 'error', '-n', '-framerate', '24', '-i',
                     str(frames / 'before_%03d.png'), '-framerate', '24', '-i',
+                    str(frames / 'first_%03d.png'), '-framerate', '24', '-i',
                     str(frames / 'after_%03d.png'), '-filter_complex', edit,
-                    '-frames:v', str(FRAMES), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p',
+                    '-frames:v', str(FRAMES), '-c:v', 'libx264', '-crf', '21', '-pix_fmt', 'yuv420p',
                     '-movflags', '+faststart', str(output / 'approach.mp4')], check=True)
 
 
