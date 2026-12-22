@@ -1,0 +1,415 @@
+{
+  "blender": "4.3.2",
+  "before": {
+    "sha256": "00bd6ccca975963a52802c130f149d57f40661fbe9c0a9f9f6a5a12676995ce5",
+    "bytes": 1199944,
+    "node": "SM_Guild_RegistrationDesk",
+    "size_cm": [
+      240.8,
+      80.8494,
+      134.2795
+    ],
+    "min_cm": [
+      -120.4,
+      -40.8,
+      0.0
+    ],
+    "max_cm": [
+      120.4,
+      40.0494,
+      134.2795
+    ],
+    "vertices": 6558,
+    "triangles": 6216,
+    "primitives": {
+      "M_OakPolished": {
+        "vertices": 3599,
+        "triangles": 3924,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "M_IronForged": {
+        "vertices": 1232,
+        "triangles": 824,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "M_Bronze": {
+        "vertices": 1113,
+        "triangles": 864,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "M_Ceramic": {
+        "vertices": 362,
+        "triangles": 400,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "M_Feather": {
+        "vertices": 188,
+        "triangles": 160,
+        "double_sided": true,
+        "flat_uv_triangles": 8,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "M_Wax": {
+        "vertices": 64,
+        "triangles": 44,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      }
+    },
+    "images_jpeg_512": {
+      "T_OakPolished_N": "32ae637e543ce74d69c98c472bf8e731d7eddf11ab6c97f477710152c9d16b6c",
+      "T_OakPolished_ORM": "5a60451a1b7d4de3afdd3ff1183fe4f712a88e5aa2065329c797240d955fcda0",
+      "T_OakPolished_BC": "8435327db15923b4d7d2906a12aa3b3dddfedb24a9798ae40f8db42c00e3bb2f",
+      "T_IronForged_N": "30d167ec9558f5807b7604d1fe5d7b25022eac6cdd4b4ac74ec0489d4246b6d7",
+      "T_IronForged_ORM": "b164a4a4116d0388ed0b28fc1c640a27fe7402ab9063b4454517379ccf63759e",
+      "T_IronForged_BC": "b9db75bf61639b42514b6d6785e408e00eaa11f7376c4a59cfbaf3c83898e20a",
+      "T_Bronze_N": "18bbcb452cc234df4010b440b286582c95d7a51d03753bae5b6f545a6e8ce250",
+      "T_Bronze_ORM": "3fa10011b546c4e4cbea142f41bd9464fd8244f7781b7c71791e93238bda6163",
+      "T_Bronze_BC": "1e4c2d502b1987e2f2f546f9bd0c5a1ddf86f247248c5fff6a9867a2ae268b59",
+      "T_Ceramic_N": "fbf21edae6e7fd49245ff79ac9918c881992288b994862b9367cc00c29a1076c",
+      "T_Ceramic_ORM": "c8b9e931dea23e43967fcfdcae4ed566c8afe5ab6089ceaf7f68beb12d9f4db3",
+      "T_Ceramic_BC": "858f3d685d538bfcfb16a8a254229ec9979084693fcbbbc5ca11f84ad509b7f5",
+      "T_Feather_N": "ba1c65ed13e3f0a1a1a6f62fc229b9b8eae928547a9fac1d28645f1d15298040",
+      "T_Feather_ORM": "53bd0916e7657080e5384187c6b0a97e9b4874cc59ef8e4f8ee0e0e22f8efeba",
+      "T_Feather_BC": "8449c93efbb9273233ca0fe2460a4d8c6bdff09f8e97e60adf24e8031cf85086",
+      "T_Wax_N": "225b0e5feed7c9ae13fa69fa461722191655e0cec7f7be2b538ba93765cd860d",
+      "T_Wax_ORM": "bdac22fa4a1963b9a8e5a624384e914586b3df4e5859a78c71d95a1de0b644ac",
+      "T_Wax_BC": "479b8fd0e0831818ce199e7e2227215acf6d05925da2dcfaa91f0f9fca093e42"
+    },
+    "sampler": {
+      "magFilter": 9729,
+      "minFilter": 9987
+    },
+    "positions_equal_on_import": true,
+    "bvh": {
+      "center_gap_mm": {
+        "inkwell": -0.9593,
+        "seal": 0.3723,
+        "wax": -0.8024
+      },
+      "side_panel_depth": [
+        {
+          "x_cm": -74,
+          "samples": 331,
+          "depth_mm": 15.0,
+          "inner_mm": 346.0,
+          "outer_mm": 361.0
+        },
+        {
+          "x_cm": 74,
+          "samples": 331,
+          "depth_mm": 15.0,
+          "inner_mm": 346.0,
+          "outer_mm": 361.0
+        }
+      ],
+      "plaque_samples": 9504,
+      "plaque_green_gt_red": 2984,
+      "plaque_green_gt_red_pct": 31.397,
+      "quill_ceramic_intersections": 0
+    },
+    "projection_1280x720": {
+      "approach": {
+        "eye_m": [
+          0.64,
+          -5.41,
+          1.62
+        ],
+        "target_m": [
+          0,
+          0,
+          0.85
+        ],
+        "lens_mm": 42,
+        "distance_m": 5.502,
+        "bounds_px": [
+          284.7,
+          225.8,
+          987.2,
+          624.2
+        ]
+      },
+      "counter": {
+        "eye_m": [
+          -1.36,
+          -3.13,
+          1.47
+        ],
+        "target_m": [
+          -0.09,
+          -0.16,
+          0.59
+        ],
+        "lens_mm": 35,
+        "distance_m": 3.348,
+        "bounds_px": [
+          172.6,
+          68.2,
+          1095.7,
+          668.3
+        ]
+      },
+      "writing": {
+        "eye_m": [
+          0.035,
+          -0.895,
+          1.61
+        ],
+        "target_m": [
+          0.31,
+          -0.06,
+          1.183
+        ],
+        "lens_mm": 45,
+        "distance_m": 0.977,
+        "bounds_px": [
+          -6079.4,
+          64.1,
+          2177.8,
+          3070.8
+        ]
+      },
+      "rake": {
+        "eye_m": [
+          0.83,
+          -1.87,
+          0.96
+        ],
+        "target_m": [
+          -0.1,
+          -0.36,
+          0.57
+        ],
+        "lens_mm": 46,
+        "distance_m": 1.816,
+        "bounds_px": [
+          -60.4,
+          -358.2,
+          2401.7,
+          1234.2
+        ]
+      }
+    }
+  },
+  "after": {
+    "sha256": "43ef6736b2fa5e946c194ff4b76a9c13c72effefa65f875709fac8b99f0c8c46",
+    "bytes": 1281068,
+    "node": "GuildDesk14",
+    "size_cm": [
+      240.8,
+      80.8494,
+      134.2795
+    ],
+    "min_cm": [
+      -120.4,
+      -40.8,
+      0.0
+    ],
+    "max_cm": [
+      120.4,
+      40.0494,
+      134.2795
+    ],
+    "vertices": 11185,
+    "triangles": 11118,
+    "primitives": {
+      "Desk14-M_OakPolished": {
+        "vertices": 5356,
+        "triangles": 5886,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Desk14-M_IronForged": {
+        "vertices": 2276,
+        "triangles": 1720,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Desk14-M_Bronze": {
+        "vertices": 1993,
+        "triangles": 1704,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Desk14-M_Ceramic": {
+        "vertices": 362,
+        "triangles": 400,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Desk14-M_Wax": {
+        "vertices": 64,
+        "triangles": 44,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      },
+      "Desk14-M_Feather": {
+        "vertices": 1134,
+        "triangles": 1364,
+        "double_sided": true,
+        "flat_uv_triangles": 0,
+        "open_edges": 0,
+        "edges_over_two": 0
+      }
+    },
+    "images_jpeg_512": {
+      "Desk14-T_OakPolished_N": "527eab0ee257ab82b7c58311ca7ed929fac8e4123dd3b846b7f3451142474409",
+      "Desk14-T_OakPolished_ORM": "5022d0228c92851f19db07c4fc234ac3b782a5e6f250971b101787b4e9afee80",
+      "Desk14-T_OakPolished_BC": "9b1cb91dfdf955b702d8b981de2e0014f235054e07b61927a8a2bc6174df205a",
+      "Desk14-T_IronForged_N": "30d167ec9558f5807b7604d1fe5d7b25022eac6cdd4b4ac74ec0489d4246b6d7",
+      "Desk14-T_IronForged_ORM": "b164a4a4116d0388ed0b28fc1c640a27fe7402ab9063b4454517379ccf63759e",
+      "Desk14-T_IronForged_BC": "b9db75bf61639b42514b6d6785e408e00eaa11f7376c4a59cfbaf3c83898e20a",
+      "Desk14-T_Bronze_N": "33ae3164f740866dbc0370306fbb72376fcbab3d7b38977b2c304e8f914e3b92",
+      "Desk14-T_Bronze_ORM": "d303570cd3fd371bdbf170ab3f4679a9292d4b165b6d548d5b920c230872284a",
+      "Desk14-T_Bronze_BC": "2a1f79038b803e6bad301dcadb7cfbcbd7aae1182445eeefe8f1fe7e2c1a8b60",
+      "Desk14-T_Ceramic_N": "b4873fb261503bb617acb2c487753e617b455cd29eb577c631060bffb9cc7827",
+      "Desk14-T_Ceramic_ORM": "c8b9e931dea23e43967fcfdcae4ed566c8afe5ab6089ceaf7f68beb12d9f4db3",
+      "Desk14-T_Ceramic_BC": "20510b2ded32dbd83f2689978462f80e6a9f4e16b55d5ba5da4f365b94b65269",
+      "Desk14-T_Wax_N": "225b0e5feed7c9ae13fa69fa461722191655e0cec7f7be2b538ba93765cd860d",
+      "Desk14-T_Wax_ORM": "bdac22fa4a1963b9a8e5a624384e914586b3df4e5859a78c71d95a1de0b644ac",
+      "Desk14-T_Wax_BC": "479b8fd0e0831818ce199e7e2227215acf6d05925da2dcfaa91f0f9fca093e42",
+      "Desk14-T_Feather_N": "8b0f1144b5834d3da38db93293c59cb46d3cfa71946d06fc75d8a86db51dcfa2",
+      "Desk14-T_Feather_ORM": "305fa33f5ac22e381821bdb4b69f77c0c6147f53e63c8422e65def23af5f2808",
+      "Desk14-T_Feather_BC": "6f4c7a52e9ef360d82da9d377cf2032c17eb1ee5300faabe6e73444332b0751c"
+    },
+    "sampler": {
+      "magFilter": 9729,
+      "minFilter": 9987
+    },
+    "positions_equal_on_import": true,
+    "bvh": {
+      "center_gap_mm": {
+        "inkwell": 0.0,
+        "seal": 0.0,
+        "wax": 0.0
+      },
+      "side_panel_depth": [
+        {
+          "x_cm": -74,
+          "samples": 331,
+          "depth_mm": 25.0,
+          "inner_mm": 346.0,
+          "outer_mm": 371.0
+        },
+        {
+          "x_cm": 74,
+          "samples": 331,
+          "depth_mm": 25.0,
+          "inner_mm": 346.0,
+          "outer_mm": 371.0
+        }
+      ],
+      "plaque_samples": 9504,
+      "plaque_green_gt_red": 0,
+      "plaque_green_gt_red_pct": 0.0,
+      "quill_ceramic_intersections": 0
+    },
+    "projection_1280x720": {
+      "approach": {
+        "eye_m": [
+          0.64,
+          -5.41,
+          1.62
+        ],
+        "target_m": [
+          0,
+          0,
+          0.85
+        ],
+        "lens_mm": 42,
+        "distance_m": 5.502,
+        "bounds_px": [
+          284.7,
+          225.9,
+          987.2,
+          624.9
+        ]
+      },
+      "counter": {
+        "eye_m": [
+          -1.36,
+          -3.13,
+          1.47
+        ],
+        "target_m": [
+          -0.09,
+          -0.16,
+          0.59
+        ],
+        "lens_mm": 35,
+        "distance_m": 3.348,
+        "bounds_px": [
+          172.6,
+          68.2,
+          1095.7,
+          669.3
+        ]
+      },
+      "writing": {
+        "eye_m": [
+          0.035,
+          -0.895,
+          1.61
+        ],
+        "target_m": [
+          0.31,
+          -0.06,
+          1.183
+        ],
+        "lens_mm": 45,
+        "distance_m": 0.977,
+        "bounds_px": [
+          -6079.4,
+          63.3,
+          2177.8,
+          3127.0
+        ]
+      },
+      "rake": {
+        "eye_m": [
+          0.83,
+          -1.87,
+          0.96
+        ],
+        "target_m": [
+          -0.1,
+          -0.36,
+          0.57
+        ],
+        "lens_mm": 46,
+        "distance_m": 1.816,
+        "bounds_px": [
+          -60.4,
+          -361.0,
+          2401.7,
+          1237.2
+        ]
+      }
+    }
+  }
+}
