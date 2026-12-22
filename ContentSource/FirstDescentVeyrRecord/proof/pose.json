@@ -1,0 +1,85 @@
+{
+  "unit": "cm",
+  "props": [
+    {
+      "asset": "env_asset_veyr_drawing",
+      "sha256": "6dec1670bb9ad09322be556bf020b0af9cc31b9f6141c1c4b9109e44c69e86bc",
+      "pose_cm": [
+        -40,
+        -8,
+        80
+      ],
+      "yaw": -8,
+      "support_clearance_xy_cm": [
+        20.784,
+        12.382
+      ],
+      "bounds_cm": [
+        [
+          -59.216,
+          -27.618,
+          80.0
+        ],
+        [
+          -23.861,
+          12.979,
+          81.822
+        ]
+      ]
+    },
+    {
+      "asset": "env_asset_veyr_folded_clothes",
+      "sha256": "909e906565154a09f1c623b929662a91aaaa045743927dfb8e124f15765d302d",
+      "pose_cm": [
+        0,
+        -85,
+        45
+      ],
+      "yaw": 0,
+      "support_clearance_xy_cm": [
+        6.305,
+        7.662
+      ],
+      "bounds_cm": [
+        [
+          -16.195,
+          -99.838,
+          45.0
+        ],
+        [
+          15.621,
+          -70.995,
+          56.418
+        ]
+      ]
+    },
+    {
+      "asset": "env_asset_veyr_birth_record",
+      "sha256": "667e1fc1fabbef09f6b380f909d76bded230a0295bead3a141b1dc8990943930",
+      "pose_cm": [
+        40,
+        -8,
+        80
+      ],
+      "yaw": 8,
+      "support_clearance_xy_cm": [
+        15.218,
+        10.471
+      ],
+      "bounds_cm": [
+        [
+          15.218,
+          -29.529,
+          80.006
+        ],
+        [
+          64.782,
+          11.017,
+          83.504
+        ]
+      ]
+    }
+  ],
+  "table_gap_x_cm": 39.079,
+  "note": "Relative study only, support heights proposed."
+}

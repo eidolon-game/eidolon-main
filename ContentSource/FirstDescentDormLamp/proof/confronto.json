@@ -1,0 +1,41 @@
+{
+  "roi_xyxy": {
+    "pillow_left": [
+      177,
+      623,
+      284,
+      661
+    ],
+    "pillow_right": [
+      1432,
+      623,
+      1538,
+      661
+    ],
+    "pillow_upper_right": [
+      1430,
+      410,
+      1531,
+      437
+    ],
+    "lamp": [
+      1232,
+      466,
+      1271,
+      550
+    ]
+  },
+  "without": {
+    "pillow_left": 0.092,
+    "pillow_right": 0.05101,
+    "pillow_upper_right": 0.20514,
+    "lamp": 0.03141
+  },
+  "with": {
+    "pillow_left": 0.09238,
+    "pillow_right": 0.17634,
+    "pillow_upper_right": 0.24012,
+    "lamp": 0.2373
+  },
+  "measurement": "Mean relative luminance from decoded sRGB after AgX. Studio render only."
+}

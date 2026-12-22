@@ -1,0 +1,279 @@
+{
+  "approved": false,
+  "assets": [
+    {
+      "bounds_cm": [
+        [
+          -188.8,
+          -41.88,
+          0.0
+        ],
+        [
+          188.8,
+          41.88,
+          300.0
+        ]
+      ],
+      "close": "proof/Arco_vicino.jpg",
+      "convex_boxes_cm": {
+        "UCX_SM_A01_Arco_00": [
+          [
+            -188.8,
+            -35.0,
+            0.0
+          ],
+          [
+            -115.2,
+            35.0,
+            300.0
+          ]
+        ],
+        "UCX_SM_A01_Arco_01": [
+          [
+            115.2,
+            -35.0,
+            0.0
+          ],
+          [
+            188.8,
+            35.0,
+            300.0
+          ]
+        ],
+        "UCX_SM_A01_Arco_02": [
+          [
+            -115.2,
+            -32.0,
+            240.0
+          ],
+          [
+            115.2,
+            32.0,
+            300.0
+          ]
+        ],
+        "UCX_SM_A01_Arco_03": [
+          [
+            -115.2,
+            -32.0,
+            223.0
+          ],
+          [
+            -100.0,
+            32.0,
+            240.0
+          ]
+        ],
+        "UCX_SM_A01_Arco_04": [
+          [
+            100.0,
+            -32.0,
+            223.0
+          ],
+          [
+            115.2,
+            32.0,
+            240.0
+          ]
+        ]
+      },
+      "dimensions_cm": [
+        377.6,
+        83.76,
+        300.0
+      ],
+      "distance": "proof/Arco_gioco.jpg",
+      "editable_parts": 4,
+      "id": "env_asset_door_frame",
+      "sha256": {
+        "SM_A01_Arco.blend": "a23b0adae401e916d32e7290a2f72e44ac9d6fce37eeaad81b2884fc61ffec5a",
+        "SM_A01_Arco.glb": "b7769998cf7898d6a1c40f80ed78cf5e7d43bdf5a8103a5a148ffdab105d8494",
+        "UCX_SM_A01_Arco.glb": "087fa1b88b21d8f1f8f7f520d5e82c1badaaa946201873ef53672710439d8134"
+      },
+      "texel_density_px_m": [
+        798.3,
+        1024.0
+      ],
+      "triangles": 13732,
+      "variant": "SM_A01_Arco"
+    },
+    {
+      "bounds_cm": [
+        [
+          -200.0,
+          -25.0,
+          0.0
+        ],
+        [
+          200.0,
+          25.0,
+          300.0
+        ]
+      ],
+      "close": "proof/Parete_vicino.jpg",
+      "convex_boxes_cm": {
+        "UCX_SM_A01_Parete_00": [
+          [
+            -200.0,
+            -25.0,
+            0.0
+          ],
+          [
+            200.0,
+            25.0,
+            300.0
+          ]
+        ]
+      },
+      "dimensions_cm": [
+        400.0,
+        50.0,
+        300.0
+      ],
+      "distance": "proof/Parete_gioco.jpg",
+      "editable_parts": 5,
+      "id": "env_asset_wall_stone",
+      "sha256": {
+        "SM_A01_Parete.blend": "1545696280fe8d277a00d4dcf82c9669a208ec993545104ad1c53ae09e2c5d83",
+        "SM_A01_Parete.glb": "cf9fd3777c64db804dac7560faa4f426e8371bb23982de4351ffa540b5e6e110",
+        "UCX_SM_A01_Parete.glb": "547a0b6ccf61c8436ef3b79f766a364e6a52dd14e163f52a9c4837ccb7542f3f"
+      },
+      "texel_density_px_m": [
+        849.2,
+        1024.0
+      ],
+      "triangles": 13164,
+      "variant": "SM_A01_Parete"
+    },
+    {
+      "bounds_cm": [
+        [
+          -40.0,
+          -40.0,
+          0.0
+        ],
+        [
+          40.0,
+          40.0,
+          300.0
+        ]
+      ],
+      "close": "proof/Pilastro_vicino.jpg",
+      "convex_boxes_cm": {
+        "UCX_SM_A01_Pilastro_00": [
+          [
+            -40.0,
+            -40.0,
+            0.0
+          ],
+          [
+            40.0,
+            40.0,
+            300.0
+          ]
+        ]
+      },
+      "dimensions_cm": [
+        80.0,
+        80.0,
+        300.0
+      ],
+      "distance": "proof/Pilastro_gioco.jpg",
+      "editable_parts": 3,
+      "id": "env_asset_catacomb_pier",
+      "sha256": {
+        "SM_A01_Pilastro.blend": "5c6922787c8137411a5b49bca79b651731bb2b56b92aeb698dde1cb20a1991a3",
+        "SM_A01_Pilastro.glb": "6a1b816f7e1f9eb0c4bda1857cfbb2a098fec590c55e47fe23f70bfe495d84b7",
+        "UCX_SM_A01_Pilastro.glb": "c5990970c5667f2309e5f62c12cbed803087727c8b2f6aa38039ce25bb1bf6ad"
+      },
+      "texel_density_px_m": [
+        783.7,
+        1024.0
+      ],
+      "triangles": 8552,
+      "variant": "SM_A01_Pilastro"
+    },
+    {
+      "bounds_cm": [
+        [
+          -100.0,
+          -100.0,
+          -0.0
+        ],
+        [
+          100.0,
+          100.0,
+          18.0
+        ]
+      ],
+      "close": "proof/Lastricato_vicino.jpg",
+      "convex_boxes_cm": {
+        "UCX_SM_A01_Lastricato_00": [
+          [
+            -100.0,
+            -100.0,
+            0.0
+          ],
+          [
+            100.0,
+            100.0,
+            18.0
+          ]
+        ]
+      },
+      "dimensions_cm": [
+        200.0,
+        200.0,
+        18.0
+      ],
+      "distance": "proof/Lastricato_gioco.jpg",
+      "editable_parts": 2,
+      "id": "env_asset_floor_stone",
+      "sha256": {
+        "SM_A01_Lastricato.blend": "cc98712cc7b6a25c3000bb4aad21f592242975ba6c4bd1a646fd276d9da194c3",
+        "SM_A01_Lastricato.glb": "5c783930aa0207dfb66ebc68ac345e005a21aba2791f9d0befbef2df05150015",
+        "UCX_SM_A01_Lastricato.glb": "d4f1709184f6da9e9283a40863e21b63ae03b34676f1aea975a70ca594d90e85"
+      },
+      "texel_density_px_m": [
+        861.0,
+        1024.1
+      ],
+      "triangles": 5064,
+      "variant": "SM_A01_Lastricato"
+    }
+  ],
+  "blender": "PASS",
+  "clear_width_height_cm": [
+    200,
+    240
+  ],
+  "floor_placement_z_cm": -18,
+  "gameplay": "NON ESEGUITO",
+  "layout": "abyss_001",
+  "location": "env_abyss",
+  "owner": "Simone",
+  "pivot": "bottom_center",
+  "rights": "Original Eidolon geometry and procedural textures. All rights reserved.",
+  "route_studies": [
+    "proof/asse_2055.jpg",
+    "proof/asse_2500.jpg",
+    "proof/spalla_parete.jpg"
+  ],
+  "scene": "ch_02_sc_002",
+  "storyboard": "ch_02_sb_002",
+  "units": "cm in report, m in Blender and glTF",
+  "unreal_5_9_0_import": "NON ESEGUITO",
+  "verified_with": "4.3.2",
+  "wall_patch_local_cm": {
+    "sample_count": 49,
+    "x": [
+      4,
+      16
+    ],
+    "y": -18,
+    "z": [
+      130,
+      142
+    ]
+  }
+}
