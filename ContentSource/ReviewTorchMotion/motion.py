@@ -1,6 +1,7 @@
 """Local glTF axes X right, Y up, Z towards the viewer. Only the effect moves."""
 from math import pi
 import numpy as np
+from scipy.ndimage import map_coordinates
 
 FPS, LAST = 24, 75
 T = np.arange(LAST+1)/FPS
@@ -8,148 +9,144 @@ SCALE, LIP = .86, 1.34
 TAU = 2*pi
 
 
-def palette(revised):
-    """RGBA atlas. Rows are sampled from base to tip. Edges repeat along U."""
-    bands = []
-    flat = [[255,179,68],[255,249,198],[255,223,138],[255,179,68]]
-    curves = [
-        [(221,70,4,174),(255,168,8,193),(253,142,3,168),(237,106,0,134),
-         (218,82,0,96),(172,61,0,61),(143,52,0,6)],
-        [(255,126,17,245),(255,230,126,255),(255,220,95,255),(255,197,58,255),
-         (255,179,28,240),(255,144,8,191),(255,109,2,63)],
-        [(244,118,31,255),(255,231,143,255),(255,174,44,255)],
-        [(230,87,10,232),(255,165,30,235),(255,155,13,193),(255,121,3,156),
-         (241,97,0,110),(203,63,0,11)]]
-    v = np.linspace(0,1,128)[:,None]
-    u = np.linspace(0,TAU,32)[None,:]
-    for i, curve in enumerate(curves):
-        if not revised:
-            data = np.broadcast_to([*flat[i],255],(128,32,4))
-        else:
-            q = v + (.111*np.sin(3*u-9*v)+.107*np.sin(2*u+11*v))*np.sin(pi*v)
-            data = np.stack([np.interp(q,np.linspace(0,1,len(curve)),ch)
-                             for ch in zip(*curve)],axis=-1)
-            if i in (0,3):
-                data[:,:,3] *= .80+.16*np.cos(3*u-6*v)+.04*np.sin(5*u+16*v)
-        bands.append(data)
-    return np.concatenate(bands,axis=1).round().astype('uint8')
+def smooth(x):
+    a = np.clip(x,0,1)
+    return a*a*(3-2*a)
 
 
-def ellipse(n):
-    a = TAU*np.arange(n)/n
-    return np.stack([np.cos(a),np.sin(a)],axis=-1)
+def plume(seed):
+    """One 52x128 emissive field, straight alpha. Anchor the root, shred the crown."""
+    rng=np.random.default_rng(seed)
+    v,x=np.mgrid[0:1:128j,-1:1:52j]
+
+    def curl(x,v,m,n):
+        tile=rng.standard_normal((32,32))
+        return map_coordinates(tile,[v*n,x*m],order=3,mode='grid-wrap')
+
+    # Correlated shear across the flow, then successively shorter eddies.
+    bend=.10*np.sin(12*v+seed)+.11*curl(x,v,1.1,4.1)+.06*curl(x,v,3,7)
+    q=x+bend*(.6+v)
+    w=v+.055*curl(q,v,2,4.5)
+    eddy=curl(q,w,4,5)
+    fine=curl(q,w,9,14)+.57*curl(q,w,15,26)
+    stream=q+.108*eddy+.052*fine
+    radius=.52+.10*np.sin(6*v)-.24*v
+    center=1-abs(stream)/radius
+    heat=center*.55+.72-1.12*v+.136*eddy+.066*fine
+    # Intermittent islands of hot gas separated by genuinely transparent gaps.
+    tear=curl(stream,w,7,10)+.62*fine+.52*curl(q,w,11,19)
+    coverage=smooth(.67+1.14*center+.255*eddy+.18*fine)
+    coverage*=smooth(1.05+(.60-1.64*v+tear*.88)*smooth((v-.05)/.40))
+    coverage*=smooth((1.00-v+.08*tear)/.25)*smooth((1-v)/.09)*smooth((.97-abs(x))/.23)
+    coverage*=smooth((v+.018)/.09)
+    # Open up the high strands independently of the larger, slower folds.
+    ash=curl(x+.43*w,v+.055*q,14,25)
+    coverage*=1-smooth((v-.49)/.39)*(.24+.76*smooth(.54+.79*ash))
+    heat+=.08*ash+.055*curl(q,w,13,16)+.09*smooth((.4-v)/.25)
+    palette=[(99,26,1,24),(179,50,2,86),(235,78,1,131),
+             (255,146,6,191),(255,213,46,232),(255,248,151,251)]
+    rgba=np.stack([np.interp(heat,[-.34,.0,.24,.48,.76,1.08],c)
+                   for c in zip(*palette)],axis=-1)
+    rgba[:,:,3]*=coverage
+    return rgba
 
 
-def spark(revised):
-    if not revised:
-        p = np.c_[ellipse(12), np.zeros(12)]
-        tri = [[0,k-1,k] for k in range(2,12)]
-    else:
-        p = np.array([[1,0,0],[0,0,-1],[-1,0,0],[0,0,1],[0,-1,0],[0,1,0]])
-        tri = [[k,(k+1)%4,5] for k in range(4)]+[[k,4,(k+1)%4] for k in range(4)]
-    return p, np.c_[.625+.086*p[:,0],.50+.46*p[:,1]], tri
+def palette():
+    # The rightmost column holds two ember regions, a cool trail and its hot core.
+    v,x=np.mgrid[-1:1:64j,-1:1:24j]
+    bands=[]
+    for hot in (False,True):
+        r=np.hypot((x-.16*v+.088*np.sin(5*v))*(1.55-.51*v),v-.08)
+        band=np.empty((*v.shape,4))
+        band[:,:,:3]=[255,223,91] if hot else [246,81,5]
+        band[:,:,3]=(255 if hot else 157)*smooth((.88-r)/.69)*smooth((1-abs(x))/.36)
+        bands.append(band)
+    return np.hstack([plume(71),plume(182),np.vstack(bands)]).round().astype('uint8')
 
 
-def embers(trace, revised):
-    # Keep six seeds from torch(). A uses the original, discontinuous samples.
-    for i, phase in enumerate(trace['phase']):
-        raw = np.array([f['sparks'][i] for f in trace['frames']])
-        if not revised:
-            p = np.c_[raw[:,:2],np.full(len(T),.008)]
-            scale = np.c_[raw[:,2:],np.full(len(T),.012)]
-        else:
-            f = np.arange(LAST+1)/LAST
-            age = (2*f+phase)%1
-            swirl = i+TAU*f
-            x = .23*np.sin(swirl)*age+.034*np.cos(2*swirl+age*7)
-            depth = .072*np.sin(i+age*4)+.04*np.sin(swirl*3)
-            p = np.c_[x,1.52+age+.036*np.sin(TAU*age),depth]
-            # Sleep through the interpolated return. Avoid singular node scales.
-            t = np.clip(np.minimum((age-.035)/.105,(.965-age)/.29),0,1)
-            size = np.maximum(.0001,t*t*(3-2*t)*(1-.56*age)*(.8+.2*np.sin(i*2+age*19)))
-            scale = size[:,None]*raw[0,2]*np.array([.93,2.08,.93])
-            p[-1], scale[-1] = p[0], scale[0]
-        yield SCALE*p, SCALE*scale
+def spark():
+    # Two crossed veils and a shrinking bright interior. No animated material.
+    p,uv,tri,delta=[],[],[],[]
+    for hot in (0,1):
+        for angle in (.23,1.80):
+            k=len(p)
+            tri.extend([[k,k+1,k+2],[k,k+2,k+3]])
+            for x,y in [(-1,-1),(1,-1),(1,1),(-1,1)]:
+                pos=np.array([x*np.cos(angle),y,-x*np.sin(angle)])
+                if hot:
+                    pos*=.81
+                    pos[2]+=.032
+                p.append(pos)
+                delta.append(-pos*.996 if hot else np.zeros(3))
+                uv.append(((116+x*11.5)/128,(hot*64+32+y*31.5)/128))
+    return p,uv,tri,[delta],np.zeros(1)
 
 
-def flat(trace):
-    """Direct profile from recorded path and ellipse calls, with only a depth bias."""
-    faces, tex, curves = [], [], []
-    data = trace['frames']
-    for i in range(3):
-        p = np.array([f['tips'][i] for f in data]).reshape(len(T),3,2)
-        curves.append(np.concatenate([p*[1,-1],np.full((len(T),3,1),i*.001)],2))
-        tex.extend([(.03,.03),(.12,.97),(.22,.03)])
-        faces.append([i*3,i*3+2,i*3+1])
-    core = np.array([f['core'] for f in data])
-    disk = ellipse(24)
-    p = core[:,None,:2]+core[:,None,2:]*disk
-    curves.append(np.concatenate([p,np.full((len(T),24,1),.005)],2))
-    tex.extend(np.c_[.375+.095*disk[:,0],.50+.46*disk[:,1]])
-    faces.extend([[9,8+k,9+k] for k in range(2,24)])
-    coords = SCALE*np.concatenate(curves,1)
-    h = coords[:,4,1]
-    lo, hi = np.argmin(h), np.argmax(h)
-    weights = ((h-h[lo])/np.ptp(h))[:,None]
-    return coords[lo],np.array(tex),faces,(coords[hi]-coords[lo])[None],weights
+def embers(trace):
+    # Keep the six source phases and two lifts per lap. Decouple cooling from size.
+    f=np.arange(LAST+1)/LAST
+    for i,phase in enumerate(trace['phase']):
+        raw=trace['frames'][0]['sparks'][i]
+        age=(2*f+phase)%1
+        spin=i+TAU*f
+        drift=age*(1.43-.43*age)
+        x=.23*np.sin(spin)*drift+.037*np.cos(2*spin+age*7)+.022*np.sin(16*age+i)
+        z=.072*np.sin(i+age*4)+.04*np.sin(spin*3)
+        y=1.49+drift*(.79+.23*np.sin(i*11.1))+.032*np.sin(11*age+i)
+        p=np.c_[x,y,z]
+        pulse=.5+.32*np.sin(i*2+age*21)+.18*np.cos(i+age*36)
+        rise=smooth((age-.035)/.093)
+        fade=smooth((.962-age)/(.37+.10*np.cos(i*4)))
+        envelope=rise*fade*(1-.4*age)
+        size=envelope*(.58+.57*pulse)*(.96+.22*np.cos(11*i))
+        r=np.maximum(.0001,size)*raw[2]
+        scale=np.c_[2.18*r, (2.51+1.60*np.sin(i*4+age*11)**2)*r,2.06*r]
+        cooling=smooth((age-.14+.11*np.sin(i*4))/.71)
+        shrink=1-rise*(1-cooling)*(.70+.30*(1-pulse))
+        p[-1],scale[-1],shrink[-1]=p[0],scale[0],shrink[0]
+        yield SCALE*p,SCALE*scale,shrink[:,None]
 
 
 def tongues(trace):
-    """A wave rolls up each taper. Drive the central height from the sampled source."""
-    turns = np.arange(LAST)/LAST
-    a = turns[:,None]*TAU
-    lift = np.array([-f['tips'][1][3]-LIP-.58 for f in trace['cycle'][:-1]])[:,None]
-    lines, tex, faces = [], [], []
-    root = 0
-    # Centre, flanks and low hot core. The cross-sections share a common foot.
-    for j,(side,band,n,m,length,width,z0) in enumerate([
-            (0,0,16,9,.58,.116,-.036),(-1,3,12,7,.33,.078,.005),
-            (1,0,12,7,.33,.080,.008),(0,1,13,8,.345,.084,.070)]):
-        u = np.linspace(0,1,n+1)[None,:]
-        phi = [0,2.1,4.25,.55][j]
-        # Slow draft, billow and faster breakup travel up at different speeds.
-        gust = np.sin(2*a-2.7*u+.4)
-        roll = np.sin(4*a-6.8*u+phi)
-        flick = np.sin(6*a-9*u+1.3*phi)
-        trail = np.sin(9*a-13*u+.7*phi)
-        spin = np.cos(3*a-5*u+phi)
-        eddy = np.cos(7*a-11*u+1.2*phi)
-        root_x = side*.076
-        cx = root_x+side*.072*u+.054*u*gust+.040*u*roll+.023*u*flick
-        cx += .013*u*trail+.018*u**2*spin+.029*u**2
-        cz = z0+.037*u*spin+.021*u*eddy+.018*u*gust
+    """Four curved carriers. Advect the folds vertically on a periodic basis."""
+    a=np.arange(LAST)[:,None]*TAU/LAST
+    lift=np.array([-f['tips'][1][3]-LIP-.58 for f in trace['cycle'][:-1]])[:,None]
+    lines,tex,faces=[],[],[]
+    # Side, atlas strip, rows, columns, height, half width, depth and yaw.
+    for j,(side,band,n,m,length,width,z0,angle) in enumerate([
+            (0,0,16,4,.885,.255,.028,.09),(0,1,13,4,.792,.231,-.047,1.01),
+            (-1,1,11,3,.546,.164,-.013,-.84),(1,0,11,3,.589,.177,.033,.65)]):
+        u=np.linspace(0,1,n+1)[None,:]
+        phi=[0,1.6,3.5,4.9][j]
+        gust=np.sin(2*a-2.7*u+.4)
+        roll=np.sin(4*a-8.3*u+phi)
+        flick=np.sin(6*a-11.4*u+1.3*phi)
+        trail=np.sin(9*a-17*u+.7*phi)
+        spin=np.cos(3*a-5*u+phi)
+        eddy=np.cos(7*a-12*u+1.2*phi)
+        cx=side*(.067+.081*u)+.063*u*gust+.057*u*roll+.034*u*flick
+        cx+=.025*u*trail+.035*u**2*spin+.034*u**2
+        cz=z0+.047*u*spin+.037*u*eddy+.029*u*gust
         if not j:
-            height = length+.89*lift+.027*np.cos(3*a)+.022*np.sin(7*a)
-        elif j==3:
-            height = length+.49*lift+.021*np.sin(4*a+phi)
-            cx *= .59
+            height=length+.98*lift+.038*np.cos(3*a)+.037*np.sin(7*a)
         else:
-            height = length+.32*lift+.072*np.sin(4*a+phi)+.054*np.sin(3*a-phi)
-            height += .037*np.sin(7*a+phi)
-        cy = LIP-.037+(height+.037)*u
-        radial = width*(.61+.57*np.sin(pi*u**.66))*(1-u)**.79
-        radial = radial*(1+.145*roll+.12*flick+.084*eddy+.07*trail)
-        levels = []
+            height=length+.42*lift+.085*np.sin(4*a+phi)+.077*np.sin(3*a-phi)
+            height+=.045*np.sin(7*a+phi)
+        cy=LIP-.037+height*u+.036*u*roll+.025*u*eddy
+        span=width*(.76+.31*np.sin(pi*u**.72)-.12*u)
+        span=span*(1+u*(.21*roll+.17*flick+.14*eddy+.11*trail))
+        root=len(lines)
         for k in range(n+1):
-            ids = []
-            for l in range(m if k<n else 1):
-                theta = TAU*l/m + .14*k+.5*j
-                r = radial[:,k]*(1+.135*np.sin(3*theta-.6*k)+.077*np.cos(2*theta+.2*k))
-                x = cx[:,k]+np.cos(theta)*r
-                z = cz[:,k]-.81*np.sin(theta)*r
-                ids.append(root)
-                root += 1
+            for l,t in enumerate(np.linspace(-1,1,m+1)):
+                r=span[:,k]*t
+                fold=width*(.14*t*t+.09*t*np.sin(5*k/n+phi)+.126*u[0,k]*t*spin[:,k])
+                x=cx[:,k]+r*np.cos(angle)+fold*np.sin(angle)
+                z=cz[:,k]-r*np.sin(angle)+fold*np.cos(angle)
                 lines.append(np.stack([x,cy[:,k],z],1))
-                tex.append(((band+.12+.76*l/m)/4,.035+.93*k/n))
-            levels.append(ids)
-        for lo,hi in zip(levels,levels[1:]):
-            for k in range(m):
-                q = (k+1)%m
-                if len(hi)>1:
-                    faces.extend([[lo[k],lo[q],hi[q]],[lo[k],hi[q],hi[k]]])
-                else:
-                    faces.append([lo[k],lo[q],hi[0]])
-        faces.extend([[levels[0][0],levels[0][k],levels[0][k-1]] for k in range(2,m)])
+                tex.append(((band*52+26+25.5*t*(1 if j<2 else -1))/128,(.5+127*k/n)/128))
+                if k<n and l<m:
+                    b=root+k*(m+1)+l
+                    faces.extend([[b,b+1,b+m+2],[b,b+m+2,b+m+1]])
     xyz = np.stack(lines,1)*SCALE
     # Exact harmonic basis, 12 bounded morph weights instead of 75 meshes.
     basis = np.hstack([fn(a*k) for k in (2,3,4,6,7,9) for fn in (np.sin,np.cos)])

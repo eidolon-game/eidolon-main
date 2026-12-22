@@ -9,13 +9,9 @@ import bpy
 from mathutils import Vector
 
 FPS, FRAMES = 24, 75
-# Camera, aim height, horizontal field in mm on a 36 mm sensor, W, H.
-VIEWS = {
-    'passage': ((.48,-3.55,1.58),1.09,31,1440,900),
-    'detail': ((.04,-1.65,1.63),1.50,31,1280,960),
-    'side': ((1.94,-.69,1.64),1.40,32,1280,960),
-    'film': ((0,-1.82,1.58),1.45,34,672,576),
-}
+# Same level optical axis and 30 mm lens. Horizontal sensor, square images.
+VIEWS = {'detail':1.25,'side':2.45,'passage':4.50}
+WIDTH=416
 
 
 def read(path):
@@ -149,7 +145,7 @@ def setup(path):
     rig()
     sc.world=bpy.data.worlds.new('Cool interior')
     sc.world.color=(.025,.038,.056)
-    # Constant bounce and key in A and B. No light keyframes.
+    # Constant bounce and key in B and C. No light keyframes.
     for pos,rgb,energy,size,kind in [
             ((-.04,-.13,1.48),(1,.28,.052),39,.093,'POINT'),
             ((-2.1,-1.9,2.65),(.41,.62,1),86,2.2,'AREA'),
@@ -181,99 +177,104 @@ def setup(path):
     sc.view_settings.exposure=-.42
     sc.render.image_settings.file_format='PNG'
     sc.render.image_settings.color_mode='RGB'
-    sc.use_nodes=True
-    nt=sc.node_tree
-    nt.nodes.clear()
-    view=nt.nodes.new('CompositorNodeRLayers')
-    haze=nt.nodes.new('CompositorNodeGlare')
-    haze.glare_type='FOG_GLOW'
-    haze.quality='HIGH'
-    haze.threshold=.86
-    haze.size=7
-    haze.mix=.0
-    out=nt.nodes.new('CompositorNodeComposite')
-    nt.links.new(view.outputs['Image'],haze.inputs[0])
-    nt.links.new(haze.outputs[0],out.inputs[0])
+    # No glare, denoising, motion blur or grade. Keep the original display transform.
+    sc.use_nodes=False
+    sc.render.use_compositing=False
     return sc
 
 
-def shoot(sc,view,path,frame,mode):
-    xyz,z,lens,w,h=VIEWS[view]
-    sc.camera.location=xyz
-    sc.camera.data.lens=lens
-    aim(sc.camera,z)
-    sc.render.resolution_x,sc.render.resolution_y=w,h
-    sc.render.resolution_percentage=50 if mode=='test' else 100
-    sc.cycles.samples={'test':8,'film':10}.get(mode,36)
+def pose(sc,distance,width,samples):
+    sc.camera.location=(0,-distance,1.58)
+    sc.camera.data.lens=30
+    aim(sc.camera,1.58)
+    sc.render.resolution_x=sc.render.resolution_y=width
+    sc.render.resolution_percentage=100
+    sc.cycles.samples=samples
+
+
+def shoot(sc,path,frame):
     sc.frame_set(frame)
     sc.render.filepath=str(path)
     bpy.ops.render.render(write_still=True)
 
 
-def static_pass(sc, folder, label):
-    """Cache the common static rig for film frames. Retain its depth as a holdout."""
-    xyz,z,lens,w,h=VIEWS['film']
-    sc.camera.location=xyz
-    sc.camera.data.lens=lens
-    aim(sc.camera,z)
-    sc.render.resolution_x,sc.render.resolution_y=w,h
-    sc.render.resolution_percentage=100
-    sc.cycles.samples=48
+def static_pass(sc, folder, label, view):
+    """Store only the immobile rig in linear EXR. Keep occluders as holdouts."""
+    pose(sc,VIEWS[view],WIDTH,40)
     meshes=[o for o in sc.objects if o.type=='MESH']
-    moving=[o for o in meshes if o.name.startswith(('Profile11-','Torch11-'))]
+    moving=[o for o in meshes if o.name.startswith('Torch11-')]
     assert len(moving)==7
     for obj in moving:
         obj.hide_render=True
-    sc.render.use_compositing=False
-    path=folder/(label+'_rig.exr')
+    path=folder/f'{label}_{view}_rig.exr'
     sc.render.image_settings.file_format='OPEN_EXR'
-    sc.render.filepath=str(path)
-    bpy.ops.render.render(write_still=True)
+    shoot(sc,path,0)
     for obj in meshes:
         obj.hide_render=False
         if obj not in moving:
+            # Set and stand cannot occlude the effect except at the lip and coals.
+            obj.hide_render = obj.location.z < .86 or abs(obj.location.y)>.4
             obj.is_holdout=True
     sc.render.film_transparent=True
+    sc.use_nodes=True
     sc.render.use_compositing=True
     sc.render.image_settings.file_format='PNG'
     sc.render.image_settings.color_mode='RGB'
     nt=sc.node_tree
+    nt.nodes.clear()
+    layer=nt.nodes.new('CompositorNodeRLayers')
     image=nt.nodes.new('CompositorNodeImage')
     image.image=bpy.data.images.load(str(path))
     combine=nt.nodes.new('CompositorNodeAlphaOver')
+    out=nt.nodes.new('CompositorNodeComposite')
     nt.links.new(image.outputs[0],combine.inputs[1])
-    nt.links.new(nt.nodes.get('Render Layers').outputs[0],combine.inputs[2])
-    nt.links.new(combine.outputs[0],nt.nodes.get('Glare').inputs[0])
+    nt.links.new(layer.outputs[0],combine.inputs[2])
+    nt.links.new(combine.outputs[0],out.inputs[0])
 
 
 def render(src,out,label,mode):
     assert label in ('before','after')
-    assert mode in ('test','still','film','frame')
+    assert mode in ('test','still','film','frame','preview')
     out.mkdir(parents=True,exist_ok=True)
-    sc=setup(src)
     if mode=='film':
-        static_pass(sc,out,label)
-        for i in range(FRAMES):
-            shoot(sc,'film',out/f'{label}_{i:03d}.png',i,mode)
+        for view in VIEWS:
+            sc=setup(src)
+            static_pass(sc,out,label,view)
+            sc.cycles.samples=14
+            for i in range(FRAMES):
+                shoot(sc,out/f'{label}_{view}_{i:03d}.png',i)
     else:
-        for view in (['detail'] if mode=='frame' else ['detail','passage','side']):
-            shoot(sc,view,out/f'{view}_{label}.png',14,mode)
+        sc=setup(src)
+        if mode=='preview':
+            pose(sc,1.25,512,16)
+            for i in (0,8,14,20,36,55):
+                shoot(sc,out/f'{i}.png',i)
+            return
+        for view in (['detail'] if mode in ('frame','test') else VIEWS):
+            pose(sc,VIEWS[view],512 if mode=='test' else 912,14 if mode=='test' else 36)
+            shoot(sc,out/f'{view}_{label}.png',14)
 
 
-def encode(frames, path):
+def encode(frames,path):
     inputs=[]
     for label in ('before','after'):
-        assert all((frames/f'{label}_{i:03d}.png').exists() for i in range(FRAMES))
-        inputs+=['-framerate','24','-i',str(frames/(label+'_%03d.png'))]
+        for view in VIEWS:
+            assert all((frames/f'{label}_{view}_{i:03d}.png').exists() for i in range(FRAMES))
+            inputs+=['-framerate','24','-i',str(frames/f'{label}_{view}_%03d.png')]
     font='fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-    overlay=(
-        'hstack,pad=iw:ih+92:0:54:color=0x101b22,'
-        f"drawtext={font}:text='A    /    PROFILO 2D IN GLB':fontsize=20:x=25:y=16:fontcolor=0xffdba5,"
-        f"drawtext={font}:text='B    /    FIAMMA 3D':fontsize=20:x=w/2+25:y=16:fontcolor=0xa2ddda,"
-        f"drawtext={font}:text='PRIMA DISCESA     ·     TORCIA     /     STUDIO 11':fontsize=14:x=25:y=h-27:fontcolor=0xe0e8e8,"
-        f"drawtext={font}:text='BLENDER     ·     CAMERA FISSA     ·     24 FPS':fontsize=14:x=w-tw-26:y=h-27:fontcolor=0xe0e8e8")
+    def caption(t,x,y,col):
+        return f"drawtext={font}:text='{t}':fontsize=18:x={x}:y={y}:fontcolor={col}"
+    panels=[]
+    for row in range(2):
+        line=''.join(f'[{row*3+i}:v]' for i in range(3))+'hstack=inputs=3,pad=iw:ih+44:0:44:color=0x101b22,'
+        t,col=('B   /   PRIMA PASSATA','0xffdba5') if row==0 else ('C   /   REVISIONE','0xa2ddda')
+        line+=caption(t,16,12,col)
+        for i,dist in enumerate(('1.25 m','2.45 m','4.50 m')):
+            line+=','+caption(dist,WIDTH*(i+1)-90,12,col)
+        panels.append(line+f'[r{row}]')
+    overlay=';'.join(panels+['[r0][r1]vstack'])
     subprocess.run(['ffmpeg','-v','error','-n',*inputs,'-filter_complex',overlay,'-frames:v',
-                    str(FRAMES),'-c:v','libx264','-pix_fmt','yuv420p','-crf','17',
+                    str(FRAMES),'-c:v','libx264','-pix_fmt','yuv420p','-crf','15',
                     '-movflags','+faststart',str(path)],check=True)
 
 

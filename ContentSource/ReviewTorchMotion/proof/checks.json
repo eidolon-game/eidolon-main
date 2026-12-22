@@ -1,449 +1,233 @@
 {
   "source_sha256": "afb79fecb2e2fe7d13c6c435f83dcca8550fd4e9b9baf81e05d5f61629f65982",
-  "profile_matches_source_samples": true,
+  "previous_commit": "e3d8e358db1bd331599458f4845b0dbbb5770b8c",
   "before": {
-    "sha256": "90e88871a18298488edf72a0466bcc91ed94415bcec6e0a6ba3c64d1b173f18a",
-    "bytes": 12748,
-    "vertices_stored": 45,
-    "vertices_instanced": 105,
-    "triangles_stored": 35,
-    "triangles_instanced": 85,
-    "mesh_nodes": 7,
-    "primitives_stored": 2,
-    "materials": 1,
-    "texture_png_bytes": 317,
-    "texture_rgba": [
-      128,
-      128
-    ],
-    "clip": "Profile11-motion",
-    "channels": 7,
-    "samples_per_channel": 76,
-    "seconds": 3.125,
-    "morph_targets": 1,
-    "position_deltas_bytes": 396,
-    "blender": "4.3.2",
-    "reimport_samples": 151,
-    "max_reimport_error": 1.08e-07,
-    "min_flame_triangle_area_mm2": 86.977,
-    "peak_to_peak_x_mm": [
-      0.0,
-      0.0,
-      0.0
-    ],
-    "height_correlation": [
-      [
-        1.0,
-        1.0,
-        1.0
-      ],
-      [
-        1.0,
-        1.0,
-        1.0
-      ],
-      [
-        1.0,
-        1.0,
-        1.0
-      ]
-    ],
-    "minimum_depth_mm": 4.3,
-    "spark_resets": 12,
-    "max_spark_radius_across_reset_mm": 17.2,
-    "endpoint_difference": 0.026875019,
-    "tip_positions_xyz_mm_left_center_right": {
-      "0": [
-        [
-          -68.8,
-          1399.794,
-          0.0
-        ],
-        [
-          0.0,
-          1614.794,
-          0.86
-        ],
-        [
-          68.8,
-          1399.794,
-          1.72
-        ]
-      ],
-      "14": [
-        [
-          -68.8,
-          1398.414,
-          0.0
-        ],
-        [
-          0.0,
-          1613.414,
-          0.86
-        ],
-        [
-          68.8,
-          1398.414,
-          1.72
-        ]
-      ],
-      "25": [
-        [
-          -68.8,
-          1427.972,
-          0.0
-        ],
-        [
-          0.0,
-          1642.972,
-          0.86
-        ],
-        [
-          68.8,
-          1427.972,
-          1.72
-        ]
-      ],
-      "37": [
-        [
-          -68.8,
-          1381.528,
-          0.0
-        ],
-        [
-          0.0,
-          1596.528,
-          0.86
-        ],
-        [
-          68.8,
-          1381.528,
-          1.72
-        ]
-      ],
-      "50": [
-        [
-          -68.8,
-          1367.12,
-          0.0
-        ],
-        [
-          0.0,
-          1582.12,
-          0.86
-        ],
-        [
-          68.8,
-          1367.12,
-          1.72
-        ]
-      ],
-      "62": [
-        [
-          -68.8,
-          1421.485,
-          0.0
-        ],
-        [
-          0.0,
-          1636.485,
-          0.86
-        ],
-        [
-          68.8,
-          1421.485,
-          1.72
-        ]
-      ],
-      "74": [
-        [
-          -68.8,
-          1369.343,
-          0.0
-        ],
-        [
-          0.0,
-          1584.343,
-          0.86
-        ],
-        [
-          68.8,
-          1369.343,
-          1.72
-        ]
-      ],
-      "75": [
-        [
-          -68.8,
-          1388.727,
-          0.0
-        ],
-        [
-          0.0,
-          1603.727,
-          0.86
-        ],
-        [
-          68.8,
-          1388.727,
-          1.72
-        ]
-      ]
-    },
-    "p95_step_max_flame_mm": 34.718,
-    "final_step_max_flame_mm": 19.384,
-    "flame_height_m": [
-      1.57924,
-      1.73649
-    ]
-  },
-  "after": {
     "sha256": "8b32ceea947deecf66061f3c22d558bd981b8addaf23bc339030a72f1e94e48f",
     "bytes": 117808,
-    "vertices_stored": 426,
+    "vertices_distinct_buffers": 426,
     "vertices_instanced": 456,
-    "triangles_stored": 832,
+    "triangles_distinct_buffers": 832,
     "triangles_instanced": 872,
     "mesh_nodes": 7,
-    "primitives_stored": 2,
+    "meshes": 2,
     "materials": 1,
     "texture_png_bytes": 19163,
     "texture_rgba": [
       128,
       128
     ],
+    "emissive_strength": 6.0,
     "clip": "Torch11-motion",
     "channels": 13,
     "samples_per_channel": 76,
     "seconds": 3.125,
     "morph_targets": 12,
-    "position_deltas_bytes": 60480,
+    "extra_targets_per_spark": 0,
+    "unique_position_deltas_bytes": 60480,
     "blender": "4.3.2",
     "reimport_samples": 151,
     "max_reimport_error": 3.97e-07,
     "min_flame_triangle_area_mm2": 27.394,
-    "peak_to_peak_x_mm": [
-      190.25,
-      156.1,
-      161.85
-    ],
-    "height_correlation": [
-      [
-        1.0,
-        -0.2132,
-        -0.6057
-      ],
-      [
-        -0.2132,
-        1.0,
-        0.1829
-      ],
-      [
-        -0.6057,
-        0.1829,
-        1.0
-      ]
-    ],
-    "minimum_depth_mm": 202.84,
     "spark_resets": 12,
-    "max_spark_radius_across_reset_mm": 0.00215,
+    "max_spark_scale_across_reset_mm": 0.00215,
+    "peak_spark_half_height_mm": [
+      17.95,
+      17.82,
+      19.06,
+      18.73,
+      17.63,
+      18.9
+    ],
     "endpoint_difference": 0.0,
-    "tip_positions_xyz_mm_left_center_right": {
-      "0": [
-        [
-          -107.722,
-          1465.38,
-          -48.721
-        ],
-        [
-          -35.146,
-          1642.019,
-          -33.397
-        ],
-        [
-          122.52,
-          1382.217,
-          35.369
-        ]
-      ],
-      "14": [
-        [
-          -83.42,
-          1476.118,
-          48.337
-        ],
-        [
-          -26.559,
-          1615.394,
-          -44.367
-        ],
-        [
-          166.46,
-          1419.093,
-          -34.212
-        ]
-      ],
-      "25": [
-        [
-          -80.945,
-          1312.553,
-          6.073
-        ],
-        [
-          94.993,
-          1684.918,
-          -22.91
-        ],
-        [
-          205.31,
-          1481.381,
-          30.644
-        ]
-      ],
-      "37": [
-        [
-          -96.412,
-          1483.98,
-          39.627
-        ],
-        [
-          -30.255,
-          1589.049,
-          -59.676
-        ],
-        [
-          97.882,
-          1349.463,
-          -42.127
-        ]
-      ],
-      "50": [
-        [
-          -133.799,
-          1375.455,
-          -37.14
-        ],
-        [
-          -10.401,
-          1599.119,
-          -9.494
-        ],
-        [
-          201.174,
-          1534.742,
-          24.474
-        ]
-      ],
-      "62": [
-        [
-          -65.697,
-          1443.138,
-          34.299
-        ],
-        [
-          102.54,
-          1598.962,
-          -11.081
-        ],
-        [
-          169.052,
-          1389.236,
-          11.956
-        ]
-      ],
-      "74": [
-        [
-          -120.365,
-          1476.261,
-          -54.093
-        ],
-        [
-          -30.819,
-          1609.08,
-          -14.23
-        ],
-        [
-          148.45,
-          1403.026,
-          32.063
-        ]
-      ],
-      "75": [
-        [
-          -107.722,
-          1465.38,
-          -48.721
-        ],
-        [
-          -35.146,
-          1642.019,
-          -33.397
-        ],
-        [
-          122.52,
-          1382.217,
-          35.369
-        ]
-      ]
-    },
     "p95_step_max_flame_mm": 48.621,
-    "final_step_max_flame_mm": 38.355,
-    "flame_height_m": [
-      1.57101,
-      1.75021
+    "final_step_max_flame_mm": 38.355
+  },
+  "after": {
+    "sha256": "b42c0a4daa205e5adb5c1ecbe575e15f5322ae3c60cffcdab1c116498b4e903a",
+    "bytes": 94604,
+    "vertices_distinct_buffers": 267,
+    "vertices_instanced": 347,
+    "triangles_distinct_buffers": 372,
+    "triangles_instanced": 412,
+    "mesh_nodes": 7,
+    "meshes": 7,
+    "materials": 1,
+    "texture_png_bytes": 21719,
+    "texture_rgba": [
+      128,
+      128
+    ],
+    "emissive_strength": 4.0,
+    "clip": "Torch11-motion",
+    "channels": 19,
+    "samples_per_channel": 76,
+    "seconds": 3.125,
+    "morph_targets": 12,
+    "extra_targets_per_spark": 1,
+    "unique_position_deltas_bytes": 36336,
+    "blender": "4.3.2",
+    "reimport_samples": 151,
+    "max_reimport_error": 4.26e-07,
+    "min_flame_triangle_area_mm2": 186.891,
+    "spark_resets": 12,
+    "max_spark_scale_across_reset_mm": 0.00424,
+    "peak_spark_half_height_mm": [
+      44.05,
+      36.77,
+      24.97,
+      32.65,
+      35.65,
+      28.69
+    ],
+    "endpoint_difference": 0.0,
+    "p95_step_max_flame_mm": 79.199,
+    "final_step_max_flame_mm": 71.727,
+    "atlas_plume_strips": {
+      "lower": {
+        "mean_alpha_255": 113.12,
+        "zero_texels": 893,
+        "partial_texels": 2435,
+        "total": 3328
+      },
+      "upper": {
+        "mean_alpha_255": 4.08,
+        "zero_texels": 2761,
+        "partial_texels": 567,
+        "total": 3328
+      }
+    },
+    "spark_core_relative_radius_range": [
+      [
+        0.004,
+        0.9271
+      ],
+      [
+        0.004,
+        0.9053
+      ],
+      [
+        0.004,
+        0.7252
+      ],
+      [
+        0.004,
+        0.9557
+      ],
+      [
+        0.004,
+        0.9981
+      ],
+      [
+        0.004,
+        0.8494
+      ]
     ]
   },
   "delta": {
-    "bytes": 105060,
-    "triangles_instanced": 787,
-    "vertices_instanced": 351,
+    "bytes": -23204,
+    "triangles_instanced": -460,
+    "vertices_instanced": -109,
     "materials": 0,
     "channels": 6,
-    "morph_targets": 11
+    "morph_targets": 0
   },
   "unreal": "NON ESEGUITO",
   "game": "NON ESEGUITO",
   "proof": {
     "passage": {
       "size": [
-        1440,
-        900
+        912,
+        912
       ],
-      "pixels_changed_over_24": 10590
+      "pixels_changed_over_24": 3773,
+      "before": {
+        "distance_m": 4.5,
+        "frame_pairs_including_loop": 75,
+        "changed_pairs": 75,
+        "mean_luma_step_flame": 2.4634,
+        "mean_luma_step_wall": 0.0009,
+        "seam_luma_step_flame": 3.318,
+        "active_upper_rows": 879,
+        "split_upper_rows": 69,
+        "split_percent": 7.85
+      },
+      "after": {
+        "distance_m": 4.5,
+        "frame_pairs_including_loop": 75,
+        "changed_pairs": 75,
+        "mean_luma_step_flame": 3.0023,
+        "mean_luma_step_wall": 0.0,
+        "seam_luma_step_flame": 4.0442,
+        "active_upper_rows": 1266,
+        "split_upper_rows": 384,
+        "split_percent": 30.33
+      }
     },
     "detail": {
       "size": [
-        1280,
-        960
+        912,
+        912
       ],
-      "pixels_changed_over_24": 39741
+      "pixels_changed_over_24": 49658,
+      "before": {
+        "distance_m": 1.25,
+        "frame_pairs_including_loop": 75,
+        "changed_pairs": 75,
+        "mean_luma_step_flame": 2.2022,
+        "mean_luma_step_wall": 0.0003,
+        "seam_luma_step_flame": 2.3828,
+        "active_upper_rows": 4229,
+        "split_upper_rows": 755,
+        "split_percent": 17.85
+      },
+      "after": {
+        "distance_m": 1.25,
+        "frame_pairs_including_loop": 75,
+        "changed_pairs": 75,
+        "mean_luma_step_flame": 3.6454,
+        "mean_luma_step_wall": 0.0001,
+        "seam_luma_step_flame": 4.1076,
+        "active_upper_rows": 7103,
+        "split_upper_rows": 4233,
+        "split_percent": 59.59
+      }
     },
     "side": {
       "size": [
-        1280,
-        960
+        912,
+        912
       ],
-      "pixels_changed_over_24": 22845
+      "pixels_changed_over_24": 12581,
+      "before": {
+        "distance_m": 2.45,
+        "frame_pairs_including_loop": 75,
+        "changed_pairs": 75,
+        "mean_luma_step_flame": 2.2591,
+        "mean_luma_step_wall": 0.0001,
+        "seam_luma_step_flame": 2.6329,
+        "active_upper_rows": 1911,
+        "split_upper_rows": 236,
+        "split_percent": 12.35
+      },
+      "after": {
+        "distance_m": 2.45,
+        "frame_pairs_including_loop": 75,
+        "changed_pairs": 75,
+        "mean_luma_step_flame": 3.3386,
+        "mean_luma_step_wall": 0.0001,
+        "seam_luma_step_flame": 3.9697,
+        "active_upper_rows": 3110,
+        "split_upper_rows": 1356,
+        "split_percent": 43.6
+      }
     },
     "clip": {
       "codec_name": "h264",
-      "width": 1344,
-      "height": 668,
+      "width": 1248,
+      "height": 920,
       "r_frame_rate": "24/1",
       "duration": "3.125000",
       "nb_read_frames": "75"
-    },
-    "before": {
-      "frame_pairs": 74,
-      "changed_pairs": 74,
-      "mean_luma_step_flame": 2.5353,
-      "mean_luma_step_wall": 0.0
-    },
-    "after": {
-      "frame_pairs": 74,
-      "changed_pairs": 74,
-      "mean_luma_step_flame": 3.7864,
-      "mean_luma_step_wall": 0.0
     }
   }
 }

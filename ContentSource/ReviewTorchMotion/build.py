@@ -1,4 +1,4 @@
-"""Generate isolated GLBs from the pinned torch draw calls. No shared scene."""
+"""Generate an isolated GLB from the pinned torch draw calls. No shared scene."""
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -10,7 +10,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-from motion import T, flat, tongues, palette, spark, embers
+from motion import T, tongues, palette, spark, embers
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1]/'Studio/Tools/web/first-descent/src/art.js'
@@ -22,8 +22,8 @@ def trace():
     return json.loads(subprocess.check_output(['node',str(HERE/'trace.mjs')]))
 
 
-def generate(path, sample, revised):
-    name = 'Torch11' if revised else 'Profile11'
+def generate(path, sample):
+    name = 'Torch11'
     data = bytearray()
     doc = dict(asset=dict(version='2.0', generator='Eidolon / ReviewTorchMotion'),
                scene=0, scenes=[dict(nodes=[0])], nodes=[], meshes=[], accessors=[],
@@ -50,7 +50,7 @@ def generate(path, sample, revised):
         return len(doc['accessors'])-1
 
     image = BytesIO()
-    Image.fromarray(palette(revised)).save(image, 'PNG', optimize=True)
+    Image.fromarray(palette()).save(image, 'PNG', optimize=True)
     doc['images'] = [dict(name=name+'-heat',mimeType='image/png',bufferView=view(image.getvalue()))]
     doc['textures'] = [dict(name=name+'-heat',source=0,sampler=0)]
     doc['samplers'] = [dict(wrapS=33071,wrapT=33071,magFilter=9729,minFilter=9987)]
@@ -58,7 +58,7 @@ def generate(path, sample, revised):
         pbrMetallicRoughness=dict(baseColorFactor=[0,0,0,1],baseColorTexture=dict(index=0),
                                   metallicFactor=0,roughnessFactor=1),
         emissiveFactor=[1,1,1],emissiveTexture=dict(index=0),
-        extensions={'KHR_materials_emissive_strength':dict(emissiveStrength=6.0)})]
+        extensions={'KHR_materials_emissive_strength':dict(emissiveStrength=4.0)})]
 
     def mesh(label, positions, uv, faces, targets=None, weights=None):
         attributes = dict(POSITION=accessor(positions,'VEC3',34962,True),
@@ -77,21 +77,23 @@ def generate(path, sample, revised):
         kind = 'SCALAR' if prop=='weights' else 'VEC3'
         output = accessor(values,kind)
         anim['channels'].append(dict(sampler=len(anim['samplers']),target=dict(node=node,path=prop)))
-        # The planar reference must never interpolate a spark backwards on reset.
-        method = 'STEP' if not revised and prop=='translation' else 'LINEAR'
-        anim['samplers'].append(dict(input=times,output=output,interpolation=method))
+        anim['samplers'].append(dict(input=times,output=output,interpolation='LINEAR'))
 
-    v,uv,f,targets,weights = (tongues if revised else flat)(sample)
+    v,uv,f,targets,weights = tongues(sample)
     mesh('flame',v,uv,f,targets,weights[0])
-    mesh('spark',*spark(revised))
+    mesh('spark',*spark())
     doc['nodes']=[dict(name=name,children=list(range(1,8))),dict(name=name+'-flame',mesh=0)]
     track(1,'weights',weights)
-    for i,(p,scale) in enumerate(embers(sample,revised)):
-        doc['nodes'].append(dict(name=name+'-spark-'+str(i+1),mesh=1,
+    for i,(p,scale,shrink) in enumerate(embers(sample)):
+        # Independent shape actions in Blender, shared geometry/UV/delta accessors.
+        if i:
+            doc['meshes'].append(dict(doc['meshes'][1],name=name+'-spark-'+str(i+1)))
+        doc['meshes'][i+1]['weights']=shrink[0].tolist()
+        doc['nodes'].append(dict(name=name+'-spark-'+str(i+1),mesh=i+1,
                                  translation=p[0].tolist(),scale=scale[0].tolist()))
         track(2+i,'translation',p)
-        if revised:
-            track(2+i,'scale',scale)
+        track(2+i,'scale',scale)
+        track(2+i,'weights',shrink)
     doc['animations']=[anim]
     doc['buffers']=[dict(byteLength=len(data))]
     header=json.dumps(doc,separators=(',',':')).encode()
@@ -103,7 +105,4 @@ def generate(path, sample, revised):
 
 
 if __name__=='__main__':
-    sample=trace()
-    for i,p in enumerate(sys.argv[1:]):
-        assert i < 2
-        generate(Path(p),sample,bool(i))
+    generate(Path(sys.argv[1]),trace())
