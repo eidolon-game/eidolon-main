@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-torch-motion-11",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/132",
+  "diagnosis": "https://github.com/eidolon-game/eidolon-main/issues/132#issuecomment-7937518519",
+  "status": "Studio Blender in attesa di revisione",
+  "study": 11,
+  "subject": "Fiamma e scintille di torch()",
+  "origin": "Effetto originale in codice Canvas 2D del prototipo web Eidolon Prima Discesa",
+  "source": {
+    "path": "Studio/Tools/web/first-descent/src/art.js",
+    "git_blob": "1cd5ff7b2c7500a4cbf3486a23a4c14287c39836",
+    "bytes": 13304,
+    "sha256": "afb79fecb2e2fe7d13c6c435f83dcca8550fd4e9b9baf81e05d5f61629f65982"
+  },
+  "reference_files": [
+    {
+      "path": "Studio/Tools/web/first-descent/README.md",
+      "git_blob": "738fc29ff8dfee5a0f8230e3cef94d0417cbb491",
+      "bytes": 5172,
+      "sha256": "efb1ec1b912530b48265d04905f42399215f0693d229a712da7083bbcd11b3bc"
+    },
+    {
+      "path": "Studio/Tools/web/first-descent/dist/index.html",
+      "git_blob": "886e33832ee32bed95cda1ed891fbf452cc20009",
+      "bytes": 1013649,
+      "sha256": "72c18862a7fa5b24ab039decb51623be0a0d0efde28ba30737f36ab5591801de"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    }
+  ],
+  "source_lines": [
+    121,
+    140
+  ],
+  "instance_line": 220,
+  "sampled_instance": {
+    "x": 5.5,
+    "y": -0.3,
+    "k": 0.86
+  },
+  "profile_glb": "Ricostruzione piana temporanea dai campioni",
+  "profile_sha256": "90e88871a18298488edf72a0466bcc91ed94415bcec6e0a6ba3c64d1b173f18a",
+  "source_profile": "proof/source.png",
+  "prior_drafts": "proof/imports.json",
+  "import_sequence": "checkpoint.md",
+  "audit_reference": "https://github.com/eidolon-game/eidolon-main/blob/d43194c101095c17cf4bc419fcb140b884d169c1/ContentSource/ReviewAbyssEntrance/imports.py",
+  "candidate": {
+    "path": "ContentSource/ReviewTorchMotion/Torch.glb",
+    "bytes": 117808,
+    "sha256": "8b32ceea947deecf66061f3c22d558bd981b8addaf23bc339030a72f1e94e48f"
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "blender": "4.3.2 Cycles CPU",
+    "node": "24.22.3",
+    "inkscape": "1.4",
+    "ffmpeg": "7.1.5"
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "profile": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "candidate": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "bytes": 105060,
+    "triangles_instanced": 787,
+    "vertices_instanced": 351,
+    "materials": 0,
+    "channels": 6,
+    "morph_targets": 11
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "README.md": {
+      "bytes": 7806,
+      "sha256": "b756e8358e96a9bb21a2e3c70ada76ec4c4c64ab52d33332ac8d6cbde1485f92"
+    },
+    "Torch.glb": {
+      "bytes": 117808,
+      "sha256": "8b32ceea947deecf66061f3c22d558bd981b8addaf23bc339030a72f1e94e48f"
+    },
+    "acceptance.md": {
+      "bytes": 4239,
+      "sha256": "66a1619f3f739074464f4a449e828a3eaed53335f021899b45dfd1f22307640d"
+    },
+    "build.py": {
+      "bytes": 4835,
+      "sha256": "181df6aa81a434897cb3a463f93264c21c69464f61bd6848545c6ae77e18cdbd"
+    },
+    "checkpoint.md": {
+      "bytes": 12757,
+      "sha256": "35fd5e73840dd1ad60bd2ac39f9e15d66c99ac7f9862d8187d32caa3d82db3af"
+    },
+    "imports.py": {
+      "bytes": 4472,
+      "sha256": "87a88e76f7ffbc1d3738b8cf7499356ed731eb6dc745596fdc09faeb4bc7ff5c"
+    },
+    "motion.py": {
+      "bytes": 6955,
+      "sha256": "79788464c6aa263d2a6fa473e8d2b8200e6aeffaa479e69c011feed4e0ef9853"
+    },
+    "proof/checks.json": {
+      "bytes": 7672,
+      "sha256": "cec48e46af9d234cf2a703848898d3dd6a63d5f44c369157a6a805d1901e356f"
+    },
+    "proof/detail_after.png": {
+      "bytes": 2446572,
+      "sha256": "25bf645378ed310e27df0ee6f67b8834acd83317befb757b5cbf32a66dccd0f2"
+    },
+    "proof/detail_before.png": {
+      "bytes": 2444363,
+      "sha256": "3d9a68f5f805c80f44ff81d46a06070ae711e8cdb61e05bb04fbe3cd8752d5d9"
+    },
+    "proof/imports.json": {
+      "bytes": 9741,
+      "sha256": "1d9eba13744e89bb5e18942677059e4ad35f243c3e259401cdc34ee1f1c12ddb"
+    },
+    "proof/motion.mp4": {
+      "bytes": 566874,
+      "sha256": "4fc24246faf351006d9a47c0cb2163a4307bf8e9a84f9d0a5d3874c8c5576caf"
+    },
+    "proof/passage_after.png": {
+      "bytes": 2514531,
+      "sha256": "39fa3352415b00f228d55c85b4a2af1c7be8c695c70885b72200f7ab1c3f80e9"
+    },
+    "proof/passage_before.png": {
+      "bytes": 2513565,
+      "sha256": "62d9c2a1e375bc6221e18aa69aabfcfd8c30a41f32d949c88876f7dc3a9a8ce4"
+    },
+    "proof/side_after.png": {
+      "bytes": 2405145,
+      "sha256": "325d6b8e1d836eef4c1ef3e46f5708b844360904841bc24fc5c93cfa9815f5fc"
+    },
+    "proof/side_before.png": {
+      "bytes": 2409099,
+      "sha256": "ee8ffe9ba54fd7b5068328f7c340d0aa8d7610f3facd5ae3e46aefa2eb475e1c"
+    },
+    "proof/source.png": {
+      "bytes": 491740,
+      "sha256": "fde3828b940f3ef9d71767c22fae1b473e5aeec3d10af3e89b33185a51ea8532"
+    },
+    "render.py": {
+      "bytes": 10903,
+      "sha256": "7dd838410792f6964560c1adb181ab8aac5de1e2d208dc701c720d2d627a296a"
+    },
+    "trace.mjs": {
+      "bytes": 3743,
+      "sha256": "a754d4b29f53bdbcdee92a598feb797800d21d5a39f350f3f350b95213615735"
+    },
+    "verify.py": {
+      "bytes": 11727,
+      "sha256": "745c8ae061867a0ae1b3bd9721a2a4937f68aedafe7ac8e75006b4f7e52f12e0"
+    }
+  }
+}
