@@ -1,0 +1,426 @@
+{
+  "before": {
+    "sha256": "4766511fa39e8170a96b3adb41e2033f678b9cf0ce060c98964d3f556cfa25e4",
+    "bytes": 5626248,
+    "triangles": 21240,
+    "vertices": 39147,
+    "primitives": 10,
+    "materials": 10,
+    "signs_triangles": 840,
+    "signs_triangles_by_material_index": [
+      672,
+      0,
+      72,
+      24,
+      0,
+      0,
+      0,
+      0,
+      24,
+      48
+    ],
+    "signs_parts": 14,
+    "components": 354,
+    "images": 12,
+    "boards_position_sha256": "1fa27e55a946f066799e91168c81a464622321363b8c21a19766deb3c9011a09",
+    "outside_attributes_sha256": "7fbecdc2df96da6636dfa00acd82a36bbf91fea4d5e0e8ff2788039731a7063a",
+    "bounds_gltf_m": [
+      [
+        -5.81,
+        0.0,
+        -6.18
+      ],
+      [
+        5.81,
+        5.925,
+        0.4
+      ]
+    ],
+    "outside_triangles": 20400,
+    "texels": 3145728,
+    "reimport": {
+      "blender": "4.3.2",
+      "triangles": 21240,
+      "slots": 10,
+      "components": 354,
+      "signs": [
+        {
+          "parts": 7,
+          "hits_on_facade_by_part_center_m": [
+            [
+              0.47,
+              3.48,
+              0.244
+            ]
+          ],
+          "anchors": 0,
+          "anchor_depth_mm": [],
+          "parts_linked_to_anchors": 0,
+          "isolated_parts": [
+            [
+              0.115,
+              2.34,
+              0.267
+            ],
+            [
+              0.825,
+              2.34,
+              0.267
+            ],
+            [
+              0.47,
+              3.48,
+              0.244
+            ]
+          ],
+          "nonadjacent_self_intersections_within_parts": 0
+        },
+        {
+          "parts": 7,
+          "hits_on_facade_by_part_center_m": [
+            [
+              4.62,
+              3.48,
+              0.244
+            ]
+          ],
+          "anchors": 0,
+          "anchor_depth_mm": [],
+          "parts_linked_to_anchors": 0,
+          "isolated_parts": [
+            [
+              4.265,
+              2.34,
+              0.267
+            ],
+            [
+              4.975,
+              2.34,
+              0.267
+            ],
+            [
+              4.62,
+              3.48,
+              0.244
+            ]
+          ],
+          "nonadjacent_self_intersections_within_parts": 0
+        }
+      ]
+    }
+  },
+  "after": {
+    "sha256": "9175b21237a67540925ab87e8cb2d6449f5aec8d2ffd74bcee1c12eca1a9b571",
+    "bytes": 6125736,
+    "triangles": 22624,
+    "vertices": 42748,
+    "primitives": 10,
+    "materials": 10,
+    "signs_triangles": 2224,
+    "signs_triangles_by_material_index": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2224,
+      0
+    ],
+    "signs_parts": 48,
+    "components": 388,
+    "images": 15,
+    "boards_position_sha256": "1fa27e55a946f066799e91168c81a464622321363b8c21a19766deb3c9011a09",
+    "outside_attributes_sha256": "7fbecdc2df96da6636dfa00acd82a36bbf91fea4d5e0e8ff2788039731a7063a",
+    "bounds_gltf_m": [
+      [
+        -5.81,
+        0.0,
+        -6.18
+      ],
+      [
+        5.81,
+        5.925,
+        0.4
+      ]
+    ],
+    "outside_triangles": 20400,
+    "texels": 3538944,
+    "new_images": [
+      {
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 141099,
+        "sha256": "b61113a48fb44900a2c1683a7c269b81faf592d4a84445cb0111b1893790ac9e"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 121653,
+        "sha256": "dbbc7df4ec215d7f181e70af1300648ead03441f20d4e385823b80323b19ec83"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 55092,
+        "sha256": "5e73fc63ae68d243f2c447a99172cb941a6634a546db6b0eeec6754fa1884fc4"
+      }
+    ],
+    "min_base_v_margin_px": 1.891,
+    "min_base_u_strip_margin_px": 5.075,
+    "signs_closed_edges": 3336,
+    "basis_checked": true,
+    "reimport": {
+      "blender": "4.3.2",
+      "triangles": 22624,
+      "slots": 10,
+      "components": 388,
+      "signs": [
+        {
+          "parts": 24,
+          "hits_on_facade_by_part_center_m": [
+            [
+              0.188,
+              3.48,
+              0.1305
+            ],
+            [
+              0.752,
+              3.48,
+              0.1305
+            ]
+          ],
+          "anchors": 2,
+          "anchor_depth_mm": [
+            6.63,
+            8.36
+          ],
+          "parts_linked_to_anchors": 24,
+          "isolated_parts": [],
+          "nonadjacent_self_intersections_within_parts": 0
+        },
+        {
+          "parts": 24,
+          "hits_on_facade_by_part_center_m": [
+            [
+              4.338,
+              3.48,
+              0.1305
+            ],
+            [
+              4.902,
+              3.48,
+              0.1305
+            ]
+          ],
+          "anchors": 2,
+          "anchor_depth_mm": [
+            9.92,
+            9.48
+          ],
+          "parts_linked_to_anchors": 24,
+          "isolated_parts": [],
+          "nonadjacent_self_intersections_within_parts": 0
+        }
+      ]
+    }
+  },
+  "delta": {
+    "bytes": 499488,
+    "triangles": 1384,
+    "vertices": 3601,
+    "materials": 0,
+    "primitives": 0,
+    "images": 3,
+    "texels": 393216,
+    "signs_parts": 34,
+    "outside_triangles": 0
+  },
+  "preserved_original_images": 12,
+  "preserved_other_materials": 9,
+  "same_node_and_scene": true,
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "proof": {
+    "square": {
+      "before": {
+        "pixels": [
+          1600,
+          900
+        ],
+        "panel": {
+          "rect_xyxy": [
+            782,
+            476,
+            815,
+            527
+          ],
+          "rgb_median": [
+            229.0,
+            117.0,
+            93.0
+          ]
+        },
+        "door": {
+          "rect_xyxy": [
+            953,
+            476,
+            966,
+            527
+          ],
+          "rgb_median": [
+            215.0,
+            143.0,
+            102.0
+          ]
+        },
+        "delta_E76": 18.87
+      },
+      "after": {
+        "pixels": [
+          1600,
+          900
+        ],
+        "panel": {
+          "rect_xyxy": [
+            782,
+            476,
+            815,
+            527
+          ],
+          "rgb_median": [
+            200.0,
+            77.0,
+            69.0
+          ]
+        },
+        "door": {
+          "rect_xyxy": [
+            953,
+            476,
+            966,
+            527
+          ],
+          "rgb_median": [
+            215.0,
+            143.0,
+            102.0
+          ]
+        },
+        "delta_E76": 30.4
+      }
+    },
+    "guild": {
+      "before": {
+        "pixels": [
+          1600,
+          900
+        ],
+        "panel": {
+          "rect_xyxy": [
+            109,
+            454,
+            186,
+            600
+          ],
+          "rgb_median": [
+            228.0,
+            121.0,
+            100.0
+          ]
+        },
+        "door": {
+          "rect_xyxy": [
+            574,
+            450,
+            610,
+            603
+          ],
+          "rgb_median": [
+            214.0,
+            142.0,
+            101.0
+          ]
+        },
+        "delta_E76": 16.97
+      },
+      "after": {
+        "pixels": [
+          1600,
+          900
+        ],
+        "panel": {
+          "rect_xyxy": [
+            109,
+            454,
+            186,
+            600
+          ],
+          "rgb_median": [
+            199.0,
+            83.0,
+            79.0
+          ]
+        },
+        "door": {
+          "rect_xyxy": [
+            574,
+            450,
+            610,
+            603
+          ],
+          "rgb_median": [
+            214.0,
+            142.0,
+            101.0
+          ]
+        },
+        "delta_E76": 28.31
+      }
+    },
+    "near": {
+      "before": {
+        "pixels": [
+          1280,
+          720
+        ]
+      },
+      "after": {
+        "pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    "joint": {
+      "before": {
+        "pixels": [
+          1280,
+          720
+        ]
+      },
+      "after": {
+        "pixels": [
+          1280,
+          720
+        ]
+      }
+    },
+    "approach": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 444,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_read_frames": "48"
+    }
+  }
+}
