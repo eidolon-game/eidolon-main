@@ -1,0 +1,145 @@
+{
+  "project": "Eidolon",
+  "chapter": "Prima Discesa",
+  "location": "Valdris / Veyr",
+  "asset": "Toy",
+  "repository": "eidolon-game/eidolon-main",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "branch": "codex/asset-quality-noah-03",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/116",
+  "delivery_commit_record": "CONSEGNATO · seconda passata in #116",
+  "pull_request": "https://github.com/eidolon-game/eidolon-main/pull/117",
+  "first": {
+    "commit": "7470ab3923dfcdfe5ed4f2a15e07e6703c69c23c",
+    "path": "ContentSource/ReviewNoahToy/NoahToy.glb",
+    "sha256": "d303b8360d6e7cc47a8047173c519be073baa8b3c93b29a0bad7b47a777fa036",
+    "bytes": 1631872
+  },
+  "delta_from_first": {
+    "triangles": 0,
+    "vertices_glTF": -5,
+    "bytes": -125160,
+    "image_pixels": 0
+  },
+  "status": "Studio 03 · seconda passata · attesa revisione Simba",
+  "rights": "COPYRIGHT.md",
+  "source": {
+    "path": "ContentSource/FirstDescent/SM_Descent_Toy.glb",
+    "blob": "03ac2744da4d1084c5cdddd9d1b6378ced8020ec",
+    "bytes": 813740,
+    "sha256": "12716ccce9ec088abbdf3fde4059bba214f0359315e0fa031be9c58006aca459"
+  },
+  "set_only": {
+    "path": "ContentSource/FirstDescent/SM_Descent_Veyr.glb",
+    "blob": "c88c2116e07f9653af85f5afcd217b5df9ac20a1",
+    "bytes": 5010228,
+    "sha256": "9adfd48bc9c9d177ce3eb99344ef1c937971c0ea62a3b382fa91abfbef5a7a89"
+  },
+  "candidate": "NoahToy.glb",
+  "generation": [
+    "build.py",
+    "surfaces.py"
+  ],
+  "reproducible_glb_same_host": true,
+  "renderer": "Blender 4.3.2 / Cycles CPU / Linux",
+  "validation": {
+    "validator": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "files": [
+      "source",
+      "first",
+      "candidate"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "triangles": 4972,
+    "vertices_glTF": 278,
+    "bytes": 692972,
+    "image_pixels": 196608
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "placement": "Traversa intersecata nella posa originale. Solo in studio, Y -70 mm libera la variante, perni esterni sporgenti di 10,6 mm. Vedi proof/seat_*.png.",
+  "files": {
+    "NoahToy.glb": {
+      "bytes": 1506712,
+      "sha256": "588216c03777172a5b7f467f324f8fb8ab4f21ab44e0266707ec6714a98cbbb4"
+    },
+    "README.md": {
+      "bytes": 9544,
+      "sha256": "8b7fe905eb5b09491d2a4c095519c30b4c55caf40b02e6159b155afcf7104d6c"
+    },
+    "acceptance.md": {
+      "bytes": 4793,
+      "sha256": "f76553a85ded9bfc7b3f6e5632d7dd1e7e3b44e04ca42a0070735b7f563af229"
+    },
+    "build.py": {
+      "bytes": 15709,
+      "sha256": "911898c62932b0bb6b85b7c2a44d22f487de3fc709562b4379df3a0386996964"
+    },
+    "checkpoint.md": {
+      "bytes": 4974,
+      "sha256": "002e71ef6d189f484405c412af6593687b62611e301d2861b207469bd8a8b210"
+    },
+    "proof/approach.mp4": {
+      "bytes": 7617467,
+      "sha256": "f79be5a7aaa9676f74fe5e0a1e6fd21f65e0d1fe8cfe4dcfe3d6a3522aa59e55"
+    },
+    "proof/checks.json": {
+      "bytes": 14338,
+      "sha256": "372aed5c8bcdf650bbf8ad0e6548cd3345c9e7f92233b98bde00dde03952ecd4"
+    },
+    "proof/detail_after.png": {
+      "bytes": 2210585,
+      "sha256": "aa4b9036455eec27db937f0dbcdf547022fe89d9172d0803aa94a6d29dbf85c4"
+    },
+    "proof/detail_before.png": {
+      "bytes": 2219656,
+      "sha256": "64bc0362b7830691168e4b743c205dfa37115cb4bef0688424e7b1d20ee7d30d"
+    },
+    "proof/game_after.png": {
+      "bytes": 4019158,
+      "sha256": "394f6f022b9c2770b0dce02acccd0cd2f82ef401519b1de2ff805ffc1aa657ad"
+    },
+    "proof/game_before.png": {
+      "bytes": 4017234,
+      "sha256": "23f02bcee8632714f94df0f2a0881dfaa3b7de28a48decdf8079588eb6603360"
+    },
+    "proof/near_after.png": {
+      "bytes": 2272669,
+      "sha256": "f1f57b091a54ff7f7e383461f12145e25248a8f338559f255f3cec2f1bb68fd9"
+    },
+    "proof/near_before.png": {
+      "bytes": 2264449,
+      "sha256": "cea2a791c9b33d922b72e9a9ebb551d3d43821a678ad445835312d25965da23e"
+    },
+    "proof/seat_near.png": {
+      "bytes": 2283185,
+      "sha256": "7e792d8554ca7e46708ee7cde38484ba77bbac48d74562667386b332c66f004c"
+    },
+    "proof/seat_side.png": {
+      "bytes": 2060167,
+      "sha256": "b667d34f56f3d4dd9e31a50c42cb0699258ef012287b373015719ea4b5faa71e"
+    },
+    "proof/seat_side_ref.png": {
+      "bytes": 2042631,
+      "sha256": "25271c9d30a5eebe89553cd5500325c0ab8ccc7b37f9f824be549e79340a2221"
+    },
+    "render.py": {
+      "bytes": 6119,
+      "sha256": "b5415f3648ba3303703a4d696e1e321cb49fa2d41affcbfa2a5441d90728233d"
+    },
+    "surfaces.py": {
+      "bytes": 4707,
+      "sha256": "fd7db2c72cc7b88f4927729f5bc7f6544a8f2615edc305ef029fb3371ae36a84"
+    },
+    "verify.py": {
+      "bytes": 13806,
+      "sha256": "cba45dd62b70689ccff0c859961c7c09bf207e53b1e837082b6a12bee4224488"
+    }
+  }
+}
