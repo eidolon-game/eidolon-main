@@ -1,40 +1,42 @@
-# Mantide d’architrave · Il segnale prima della picchiata
+# Mantide d’architrave · Rifinitura del preavviso
 
-[Filmato A/B](proof/motion.mp4) · [GLB animato](LintelMantis.glb) · [Verifiche](proof/checks.json) · [115 pose](proof/samples.csv) · [Ripetere la prova](acceptance.md) · [Indice della campagna](checkpoint.md) · [#146](https://github.com/eidolon-game/eidolon-main/issues/146)
+[Confronto animato B/C](proof/motion.mp4) · [GLB C](LintelMantis.glb) · [Misure](proof/checks.json) · [Campioni](proof/samples.csv) · [Ripetere la prova](acceptance.md) · [Indice](checkpoint.md) · [#146](https://github.com/eidolon-game/eidolon-main/issues/146) · [Bozza #147](https://github.com/eidolon-game/eidolon-main/pull/147)
+
+**C in attesa della revisione di Simba.** A riproduce il catalogo statico partendo dai [cinque sorgenti Eidolon](manifest.json). La sua impronta differisce da quella del [GLB storico escluso nella migrazione](https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/migration/file.tsv#L1779). B è il [GLB già consegnato a ceb3420](https://github.com/eidolon-game/eidolon-main/blob/ceb34200e0cda4c3415decf9a81ba2b44096ee37/ContentSource/ReviewLintelMantis/LintelMantis.glb). C mantiene il preavviso di B. Tutte le viste provengono da file GLB riaperti in Blender 4.3.2.
+
+## Posa di partenza · primo piano e percorso
+
+Stessa scala, camera, luce ed esposizione per riga. A dispone della sola posa statica. B e C sono al fotogramma 0, con le lame alzate. Aprire ogni immagine per vedere i 1280 × 720 pixel originali.
+
+| A · Ricostruzione storica | B · Prima bozza | C · Rifinitura |
+|---|---|---|
+| [![A, ritratto](proof/portrait_A.png)](proof/portrait_A.png) | [![B, ritratto](proof/portrait_B.png)](proof/portrait_B.png) | [![C, ritratto](proof/portrait_C.png)](proof/portrait_C.png) |
+| [![A, percorso](proof/distance_before.png)](proof/distance_before.png) | [![B, percorso](proof/distance_B0.png)](proof/distance_B0.png) | [![C, percorso](proof/distance_C0.png)](proof/distance_C0.png) |
+
+- **Torace.** In B il cilindro chiaro separava due file di dischi. Quattro placche ventrali seguono il volume esistente e si restringono verso l’addome. Dal percorso, a 4,95 m in pianta, rimangono distinguibili la cresta e i bordi sovrapposti.
+- **Spalle e pieghe.** I bracci diritti finivano in sfere. Le spalle ora si allargano sotto il capo e si assottigliano verso il gomito. Gli scudi dei gomiti e i polsi avvolgono i perni. La variazione di pigmento segue le creste della chitina.
+- **Occhi.** In B l’arancione uniforme prevaleva sulla forma. In C il bordo ambrato circonda una superficie obliqua più scura. La curvatura, un rilievo fine e la rugosità modulano il riflesso delle luci reali del set. Il materiale rimane lucido. Nessun riflesso dipinto e nessuna postproduzione. A distanza si legge il contrasto fra centro e bordo, mentre il rilievo fine si distingue solo da vicino.
+
+## Preavviso · fotogramma 46 su 0–57, circa 0,767 s
+
+| B · Prima bozza | C · Rifinitura |
+|---|---|
+| [![B, percorso](proof/distance_after.png)](proof/distance_after.png) | [![C, percorso](proof/distance_C.png)](proof/distance_C.png) |
+| [![B, mensola](proof/perch_after.png)](proof/perch_after.png) | [![C, mensola](proof/perch_C.png)](proof/perch_C.png) |
+| [![B, tre quarti](proof/close_after.png)](proof/close_after.png) | [![C, tre quarti](proof/close_C.png)](proof/close_C.png) |
 
 Dopo il completamento dell’Ossario, la [Galleria degli Architravi](https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/Content/Eidolon/Data/Dungeons/abyss_003_authored.json#L129-L209) introduce una singola Mantide sulla mensola est. Il giocatore deve riconoscere la minaccia anche senza il colore. Il [bestiario](https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/studio/art/creatures/first-descent-bestiary.md#L24) descrive due lame che si abbassano prima della picchiata. Questo studio copre i [0,95 secondi del preavviso](https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/Source/Eidolon/Dungeons/EidolonLintelMantisRules.h#L8-L15) e si ferma sulla posa raccolta.
 
-## Cosa guardare nel [filmato](proof/motion.mp4)
+Il [filmato B/C](proof/motion.mp4) sincronizza le due esportazioni con camera fissa. Due passaggi a velocità reale e uno a un quarto, con pause agli estremi. Le punte scendono di 107,50 cm fino al fotogramma 46. La sagoma delle antenne si libera nello stesso momento. Le coordinate dei triangoli delle lame coincidono in 115 pose confrontate. La [mensola con A](proof/perch_before.png) e il [dettaglio statico](proof/close_before.png) restano disponibili con il [filmato originale A/B](https://github.com/eidolon-game/eidolon-main/blob/ceb34200e0cda4c3415decf9a81ba2b44096ee37/ContentSource/ReviewLintelMantis/proof/motion.mp4).
 
-**A**, a sinistra, è il modello statico ricostruito dal catalogo PBR. Si mantiene il suo unico fotogramma per tutto il confronto. **B** parte dalla stessa posa del corpo, con la nuova forma delle lame già visibile. Le spalle si aprono, le articolazioni guidano il movimento in avanti, poi le lame ruotano verso il basso e si assestano. La camera resta ferma. Due passaggi a velocità reale e un terzo a un quarto della velocità, con pause agli estremi.
+## Peso dell’esportazione
 
-1. **Dal percorso.** Nella fonte statica le lame rimangono sopra il capo. Nel candidato scendono sotto il torace superiore e liberano la sagoma delle antenne. A 4,95 m in pianta il margine superiore proiettato si abbassa di 31,82 px su 720 fra A e B al fotogramma 46.
-2. **Davanti alla mensola.** Le lame originali sono prismi con tratti spezzati. Una sezione curva a spessore variabile e un filo chiaro continuo conservano il profilo a falce durante la rotazione. Il polso si chiude in una coppa di chitina.
-3. **Da vicino.** Gli otto denti conici di A intersecano già la lama, ma hanno tutti lo stesso taglio. In B si assottigliano con lunghezze diverse e seguono la curvatura. Le estremità dei sei piedi, sospese di 8,62 mm in A, arrivano al piano di appoggio in B. Stinchi e pivot restano in posizione.
+| Versione | Triangoli | Vertici GLB | Primitive | Ossa | Byte |
+|---|---:|---:|---:|---:|---:|
+| A | 56.136 | 39.102 | 84 | 0 | 16.107.132 |
+| B | 56.488 | 36.638 | 7 | 7 | 16.721.104 |
+| C | 53.928 | 33.249 | 7 | 7 | 16.576.388 |
 
-## GLB reimportati · fotogramma 46 di 0–57, circa 0,767 s
+**C risparmia 2.560 triangoli, 3.389 vertici e 144.716 byte su B.** Rispetto ad A mantiene il costo del rig e aggiunge pigmento `COLOR_0` su tre primitive. Gli 8 bit per componente bastano per le variazioni locali. Si riusano le 14 immagini e i sette materiali. Nessuna nuova mappa o estensione glTF.
 
-| A · Catalogo statico | B · Studio 18 |
-|---|---|
-| [![Percorso, prima](proof/distance_before.png)](proof/distance_before.png) | [![Percorso, dopo](proof/distance_after.png)](proof/distance_after.png) |
-| [![Mensola, prima](proof/perch_before.png)](proof/perch_before.png) | [![Mensola, dopo](proof/perch_after.png)](proof/perch_after.png) |
-| [![Dettaglio, prima](proof/close_before.png)](proof/close_before.png) | [![Dettaglio, dopo](proof/close_after.png)](proof/close_after.png) |
-
-Camere, luci, scala e origine identiche per coppia. Le prime due viste ricostruiscono le misure della [mensola](https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/scripts/create_lintel_floor.py#L68-L82), con materiali e luci di studio. Il primo piano e il filmato usano un piano libero. Il set resta esterno al GLB.
-
-## Quanto costa
-
-| Misura | A | B |
-|---|---:|---:|
-| Triangoli | 56.136 | 56.488 |
-| Vertici glTF | 39.102 | 36.638 |
-| Primitive glTF | 84 | 7 |
-| Materiali / immagini incorporate | 7 / 14 | 7 / 14 |
-| Ossa / clip | 0 / 0 | 7 / 1 |
-| Byte | 16.107.132 | 16.721.104 |
-
-**+352 triangoli e +613.972 byte.** Le mappe sono le stesse. I segmenti della corazza sono raggruppati per materiale e assegnati rigidamente alle ossa. Il conteggio delle primitive descrive il file. I costi di skinning, rendering e memoria richiedono una misura in Unreal. Le quattordici immagini pesano già sul controllo, non è stato preparato un LOD.
-
-**Provenienza e limiti.** [Cinque sorgenti originali verificati](manifest.json). L’ordine dei vertici delle sfere risultava variabile nel generatore Blender. La [ricostruzione](build.py) lo stabilizza prima della finitura. Il blob Git di A è diverso dalla [voce storica](https://github.com/eidolon-game/eidolon-main/blob/adb3f4ba07edd885ff24a4c2e19faa42d2294117/docs/migration/file.tsv#L1779). Il confronto usa il controllo rigenerato. Il torace cilindrico, gli occhi e le ali del prototipo restano riconoscibili. La clip riguarda solo le due braccia. Picchiata, ombra sul bersaglio, audio, atterraggio e recupero restano fuori prova.
-
-**In attesa di QA di Simba. Import UE 5.9.0 e prova in gioco NON ESEGUITI.** Verificare con Brendon la scala dell’attore, il momento in cui viene fissata la direzione, le occlusioni e le collisioni prima di considerare l’integrazione.
+**Limiti.** Studio Blender su mensola ricostruita. Import UE 5.9.0, gioco e profilazione da eseguire con Brendon. Verificare soprattutto `COLOR_0`, riflessi, camera effettiva, orientamento, contatti, collisioni, memoria, mipmap e LOD. Il movimento riguarda le due braccia. Ombra sul bersaglio, suono, picchiata, atterraggio e recupero rimangono fuori prova.

@@ -120,8 +120,11 @@ if __name__=='__main__':
         work=Path(sys.argv[1]).resolve()
         reference(work)
         if sys.argv[2:]!=['--reference']:
-            blender(HERE/'rig.py',work/'Reference.glb',work/'LintelMantis.glb')
-        for f in ('Reference.glb','LintelMantis.glb'):
+            assert sha256((work/'Reference.glb').read_bytes()).hexdigest()=='badfda4214d42405495935931c41fcf8303c48b2f6e50a4eec032e238fd676f8'
+            blender(HERE/'rig.py',work/'Reference.glb',work/'Draft.glb')
+            assert sha256((work/'Draft.glb').read_bytes()).hexdigest()=='34a8d910da0e7d03fa31328b1411c1623774cfac2d39871b57e84c8949e370fc'
+            blender(HERE/'rig.py',work/'Reference.glb',work/'LintelMantis.glb','refine')
+        for f in ('Reference.glb','Draft.glb','LintelMantis.glb'):
             if (work/f).exists():
                 raw=(work/f).read_bytes()
                 print(f,len(raw),sha256(raw).hexdigest())

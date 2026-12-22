@@ -245,9 +245,34 @@ def compact(path):
         channels.append(ch)
     assert len(channels)==6
     animation.update(channels=channels,samplers=samplers)
+    # Preserve B's slot order even if the eyes were rebuilt after the membranes.
+    if d['materials'][5]['name']=='Mottled wing membrane':
+        assert d['materials'][6]['name']=='Amber compound eyes'
+        d['materials'][5:]=reversed(d['materials'][5:])
+        parts=d['meshes'][0]['primitives']
+        for p in parts:
+            if p['material'] in (5,6):
+                p['material']=11-p['material']
+        parts.sort(key=lambda p:p['material'])
     refs=[]
+    packed={}
     for prim in d['meshes'][0]['primitives']:
         attrs=prim['attributes']
+        if 'COLOR_0' in attrs:
+            # Drop plain white. Quantize pigment only, never position, UV or weights.
+            import numpy as np
+            a=d['accessors'][attrs['COLOR_0']]
+            v=d['bufferViews'][a['bufferView']]
+            i=v['byteOffset']
+            assert a['componentType']==5123 and a['normalized'] and a['type']=='VEC4'
+            assert v['byteLength']==a['count']*8 and not a.get('byteOffset',0)
+            colors=np.frombuffer(old,'<u2',offset=i,count=a['count']*4)
+            if colors.min()==65535:
+                del attrs['COLOR_0']
+            else:
+                packed[i]=np.rint(colors/257.).astype('u1').tobytes()
+                v['byteLength']=len(packed[i])
+                a['componentType']=5121
         mat=d['materials'][prim['material']]
         if 'normalTexture' not in mat:
             assert mat['name']=='Amber compound eyes' and 'Texture' not in str(mat)
@@ -269,7 +294,7 @@ def compact(path):
         pos=view.get('byteOffset',0)
         data.extend(bytes(-len(data)%4))
         view['byteOffset']=len(data)
-        data.extend(old[pos:pos+view['byteLength']])
+        data.extend(packed.get(pos,old[pos:pos+view['byteLength']]))
     d['buffers'][0]['byteLength']=len(data)
     data.extend(bytes(-len(data)%4))
     js=json.dumps(d,separators=(',',':')).encode()
@@ -278,7 +303,7 @@ def compact(path):
                      js+struct.pack('<I4s',len(data),b'BIN'+bytes(1))+data)
 
 
-def build(path,out):
+def build(path,out,refine=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene
     sc.render.fps=60
@@ -290,13 +315,20 @@ def build(path,out):
     seat_tips(sc)
     for s,_ in SIDES:
         replace_blade(sc,s)
+    if refine:
+        assert str(refine)=='refine'
+        sys.dont_write_bytecode=True
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        from finish import apply
+        apply(sc,shell)
     arm=rig(sc)
     motion(arm)
     sc.frame_set(0)
     bpy.ops.export_scene.gltf(filepath=str(out.resolve()),export_format='GLB',
         export_tangents=True,export_animations=True,export_animation_mode='ACTIONS',
         export_force_sampling=True,export_frame_range=True,export_def_bones=True,
-        export_optimize_animation_size=True,export_skins=True)
+        export_optimize_animation_size=True,export_skins=True,
+        **({'export_vertex_color':'ACTIVE'} if refine else {}))
     compact(out)
     assert out.stat().st_size-path.stat().st_size<=3*1024**2
 

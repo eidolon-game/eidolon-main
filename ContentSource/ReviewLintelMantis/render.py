@@ -5,6 +5,7 @@ from pathlib import Path
 from mathutils import Vector
 
 VIEWS={
+    'portrait':((.43,-2.16,1.47),(0,-.112,1.115),46),
     'close':((2.47,-2.60,1.81),(0,-.348,1.248),46),
     'perch':((-.47,-3.43,.52),(0,-.05,1.02),27),
     'distance':((.4,-4.93,-.15),(0,-.16,.94),26),
@@ -134,27 +135,35 @@ def setup(path,revision,ledge):
 
 def render(path,out,label,mode):
     out.mkdir(parents=True,exist_ok=True)
+    # Static A has one pose. Both animated exports are compared at rest and at f46.
+    plan=[('portrait',0,'portrait_'+label),('distance',0,'distance_'+label+'0')]
+    if label!='A':
+        plan.extend((k,46,k+'_'+label) for k in ('close','perch','distance'))
+    if mode=='motion':
+        assert label in ('B','C')
+        plan=[('motion',f,f'{label}_{f:02d}') for f in range(58)]
+    elif mode in VIEWS:
+        plan=[p for p in plan if p[0]==mode]
+    elif mode=='test':
+        plan=[p for p in plan if p[0] in ('portrait','perch','distance')]
     for ledge in (False,True):
-        views=[k for k in VIEWS if (k in ('distance','perch'))==ledge and
-               (mode==k or (mode in ('test','all') and k!='motion'))]
-        if not views:
+        shots=[p for p in plan if (p[0] in ('distance','perch'))==ledge]
+        if not shots:
             continue
-        sc=setup(path,label=='after',ledge)
-        for key in views:
+        sc=setup(path,label!='A',ledge)
+        for key,frame,filename in shots:
             eye,target,lens=VIEWS[key]
             sc.camera.location=eye
             aim(sc.camera,target)
             sc.camera.data.lens=lens
-            sc.cycles.samples={'motion':5,'test':4}.get(mode,20)
+            sc.cycles.samples={'motion':5,'test':4}.get(mode,26 if key=='portrait' else 20)
             sc.render.resolution_x,sc.render.resolution_y=(640,360) if mode in ('test','motion') else (1280,720)
-            for f in ((range(58) if label=='after' else [0]) if key=='motion' else [46]):
-                sc.frame_set(f)
-                filename=f'{label}_{f:02d}' if key=='motion' else f'{key}_{label}'
-                sc.render.filepath=str((out/(filename+'.png')).resolve())
-                bpy.ops.render.render(write_still=True)
+            sc.frame_set(frame)
+            sc.render.filepath=str((out/(filename+'.png')).resolve())
+            bpy.ops.render.render(write_still=True)
 
 
 if __name__=='__main__':
     path,out,label,mode=sys.argv[sys.argv.index('--')+1:]
-    assert label in ('before','after') and mode in (*VIEWS,'test','all')
+    assert label in ('A','B','C') and mode in (*VIEWS,'test','all')
     render(Path(path),Path(out),label,mode)

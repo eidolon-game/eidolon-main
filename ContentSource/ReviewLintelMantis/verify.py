@@ -30,16 +30,39 @@ def costs(path,revision):
         assert a['componentType']==5126 and not a.get('byteOffset',0)
         return np.frombuffer(view(a['bufferView']),'<f4')
     png=sorted(sha256(view(im['bufferView'])).hexdigest() for im in d['images'])
+    def resolve(node):
+        if isinstance(node,dict):
+            if 'index' in node:
+                texture=d['textures'][node['index']]
+                im=d['images'][texture['source']]
+                item=dict(node,index=sha256(view(im['bufferView'])).hexdigest())
+                item['sampler']=d['samplers'][texture['sampler']] if 'sampler' in texture else None
+                return item
+            return {key:resolve(v) for key,v in node.items()}
+        return node
+    materials_by_name={m['name']:resolve(m) for m in d['materials']}
+    eye=materials_by_name.pop('Amber compound eyes')['pbrMetallicRoughness']
+    shared=sha256(json.dumps(materials_by_name,sort_keys=True).encode()).hexdigest()
     prim=[p for m in d['meshes'] for p in m['primitives']]
     materials=sorted(m['name'] for m in d['materials'])
     for p in prim:
+        if 'COLOR_0' in p['attributes']:
+            color=d['accessors'][p['attributes']['COLOR_0']]
+            assert color['normalized'] and color['componentType']==5121 and color['type']=='VEC4'
+            values=np.frombuffer(view(color['bufferView']),'u1').reshape(color['count'],4)
+            assert np.all(values[:,3]==255) and np.ptp(values[:,:3],axis=0).min()>50
         if 'normalTexture' in d['materials'][p['material']]:
             assert {'TANGENT','NORMAL','TEXCOORD_0'}<=p['attributes'].keys()
+    motion=None
     if revision:
         skin,=d['skins']
         a,=d['animations']
         assert len(skin['joints'])==7 and len(a['channels'])==6
         assert a['name']=='Mantis18_Lower_095'
+        # Include rest transforms, skeleton order, inverse bind matrices, targets,
+        # interpolation, timestamps and every rotation key in this signature.
+        payload=sha256(json.dumps([d['nodes'],skin['joints'],a['name']],sort_keys=True).encode())
+        payload.update(floats(skin['inverseBindMatrices']).tobytes())
         for ch in a['channels']:
             sm=a['samplers'][ch['sampler']]
             assert ch['target']['path']=='rotation' and sm['interpolation']=='LINEAR'
@@ -48,12 +71,18 @@ def costs(path,revision):
             assert np.max(np.abs(times-np.arange(58)/60))<1e-6
             q=floats(sm['output']).reshape(58,4)
             assert np.max(np.abs(np.linalg.norm(q,axis=1)-1))<1e-5
+            payload.update(json.dumps([ch['target'],sm['interpolation']],sort_keys=True).encode())
+            payload.update(times.tobytes())
+            payload.update(q.tobytes())
+        motion=payload.hexdigest()
     else:
         assert not d.get('animations') and not d.get('skins')
     return dict(bytes=len(raw),sha256=sha256(raw).hexdigest(),meshes=len(d['meshes']),primitives=len(prim),
                 triangles=sum(d['accessors'][p['indices']]['count']//3 for p in prim),
                 vertices=sum(d['accessors'][p['attributes']['POSITION']]['count'] for p in prim),
-                materials=materials,image_sha256=png)
+                materials=materials,image_sha256=png,rig_and_motion_sha256=motion,
+                mapped_materials_sha256=shared,eye_pbr=eye,
+                color0=[d['materials'][p['material']]['name'] for p in prim if 'COLOR_0' in p['attributes']])
 
 
 def xyz(o):
@@ -92,7 +121,11 @@ def before(path):
     feet={name:float(x[:,2].min()*1000) for name,x in points.items() if name.startswith('Clinging foot')}
     assert len(feet)==6
     tips=[float(points[o.name][:,2].max()*1000) for o in blades]
-    return body,dict(source_teeth_intersect_blade=tests,blade_tops_mm=tips,feet_lowest_mm=feet,
+    retained={name:x for name,x in points.items() if not name.startswith((
+        'Curved raptorial','Blade tooth','Clinging foot','Compound eye','Beveled ommatidia',
+        'Ventral keel','Laminar Thoracic','Raptorial upper arm','Raptorial elbow'))}
+    assert len([name for name in retained if name.startswith('Antennal')])==4
+    return body,np.vstack(list(retained.values())),sorted(retained),dict(source_teeth_intersect_blade=tests,blade_tops_mm=tips,feet_lowest_mm=feet,
                       highest_pixel_at_distance=pixel_top(np.vstack(list(points.values()))))
 
 
@@ -114,6 +147,7 @@ def inspect(path,original,rows):
         remap=np.full(len(names),-1)
         remap[idx]=np.arange(len(idx))
         local[g]=remap[triangles[g]]
+    track=sha256()
     samples=[]
     hits=[]
     for h in range(115):
@@ -139,10 +173,16 @@ def inspect(path,original,rows):
                     feet[f'Clinging foot {s} {i}']=float(1000*x[tips,2].min())
             assert max(abs(v) for v in feet.values())<.01
             joints={}
+            blade_digest=sha256()
+            for g in ('Blade_L','Blade_R'):
+                blade_digest.update(x[triangles[g]].astype('<f4').tobytes())
+        for g in ('Blade_L','Blade_R'):
+            track.update(x[triangles[g]].astype('<f4').tobytes())
         trees={g:tree(x[ids[g]],local[g]) for g in groups}
         for side in 'LR':
-            for name1,name2 in [('Upper','Fold'),('Fold','Blade')]:
-                if trees[name1+'_'+side].overlap(trees[name2+'_'+side]):
+            for name1,name2 in [('Root','Upper'),('Upper','Fold'),('Fold','Blade')]:
+                start=base if name1=='Root' else trees[name1+'_'+side]
+                if start.overlap(trees[name2+'_'+side]):
                     k=name1+'_'+name2+'_'+side
                     joints[k]=joints.get(k,0)+1
         tests=[('Blade_L','Blade_R'),('Fold_L','Fold_R')]
@@ -165,6 +205,7 @@ def inspect(path,original,rows):
             top=pixel_top(x)
     samples=np.array(samples)
     return dict(sampling_hz=120,poses=len(samples),clip_seconds=.95,animated_rotations=6,
+        blade_triangles_at_rest_sha256=blade_digest.hexdigest(),blade_triangles_all_poses_sha256=track.hexdigest(),
         max_original_retained_vertex_distance_mm=retained,static_body_max_shift_mm=float(samples[:,8].max()),
         feet_lowest_mm=feet,joint_overlap_counts=joints,tip_z_mm_start_frame46_end=samples[[0,92,114],:2].tolist(),
         tip_drop_at_frame46_mm=(samples[0,:2]-samples[92,:2]).tolist(),minimum_distance_between_tips_mm=float(samples[:,2].min()),
@@ -174,26 +215,48 @@ def inspect(path,original,rows):
         non_adjacent_intersections=hits)
 
 
-def check(a,b,out):
+def validate(result):
+    assert result['static_body_max_shift_mm']<.01 and result['max_original_retained_vertex_distance_mm']<.1
+    assert min(result['tip_drop_at_frame46_mm'])>600
+    assert min(result[k] for k in ('min_wall_margin_mm','min_back_margin_mm','min_ceiling_margin_mm','min_front_edge_margin_mm'))>0
+    assert list(result['joint_overlap_counts'].values())==[115]*6
+    assert not result['non_adjacent_intersections']
+
+
+def check(a,b,c,out):
     ref=costs(a,False)
-    new=costs(b,True)
-    assert ref['materials']==new['materials'] and ref['image_sha256']==new['image_sha256']
+    draft=costs(b,True)
+    new=costs(c,True)
+    assert ref['sha256']=='badfda4214d42405495935931c41fcf8303c48b2f6e50a4eec032e238fd676f8'
+    assert draft['sha256']=='34a8d910da0e7d03fa31328b1411c1623774cfac2d39871b57e84c8949e370fc'
+    for k in ('materials','image_sha256','mapped_materials_sha256'):
+        assert ref[k]==draft[k]==new[k]
+    assert len(new['image_sha256'])==14 and len(new['materials'])==7
+    assert new['rig_and_motion_sha256']==draft['rig_and_motion_sha256']
     assert new['triangles']-ref['triangles']<=4000 and new['bytes']-ref['bytes']<=3*1024**2
-    original,source=before(a)
-    rows=[['sample','seconds','left_tip_z_mm','right_tip_z_mm','span_mm','floor_mm',
+    assert all(new[k]<=draft[k] for k in ('vertices','triangles','bytes','primitives','meshes'))
+    assert set(new['color0'])=={'Slate-green thoracic chitin','Calcified rib ridge','Amber compound eyes'}
+    original,conserved,names,source=before(a)
+    rows=[['version','sample','seconds','left_tip_z_mm','right_tip_z_mm','span_mm','floor_mm',
            'side_mm','back_mm','ceiling_mm','front_edge_mm','body_shift_mm']]
-    result=inspect(b,original,rows)
-    report=dict(blender=bpy.app.version_string,reference=ref,candidate=new,A=source,B=result)
+    b_rows,c_rows=[],[]
+    prior=inspect(b,original,b_rows)
+    result=inspect(c,conserved,c_rows)
+    rows.extend([['B',*r] for r in b_rows])
+    rows.extend([['C',*r] for r in c_rows])
+    report=dict(blender=bpy.app.version_string,reference=ref,draft=draft,candidate=new,A=source,B=prior,C=result,
+                C_retained_from_A=names,sample_metrics_identical=b_rows==c_rows)
     out.mkdir(parents=True,exist_ok=True)
     (out/'checks.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     with (out/'samples.csv').open('w',newline='') as f:
         csv.writer(f,lineterminator='\n').writerows(rows)
-    print(str(result)[:1000])
-    assert result['static_body_max_shift_mm']<.01 and result['max_original_retained_vertex_distance_mm']<.1
-    assert min(result['tip_drop_at_frame46_mm'])>600
-    assert min(result[k] for k in ('min_wall_margin_mm','min_back_margin_mm','min_ceiling_margin_mm'))>0
-    assert list(result['joint_overlap_counts'].values())==[115]*4
-    assert not result['non_adjacent_intersections']
+    validate(prior)
+    validate(result)
+    assert prior['blade_triangles_at_rest_sha256']==result['blade_triangles_at_rest_sha256']
+    assert prior['blade_triangles_all_poses_sha256']==result['blade_triangles_all_poses_sha256']
+    assert prior['feet_lowest_mm']==result['feet_lowest_mm']
+    assert b_rows==c_rows
+    print('B/C: identical motion, blade triangles, feet and all sampled metrics.')
 
 
 if __name__=='__main__':

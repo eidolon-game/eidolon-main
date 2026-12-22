@@ -1,11 +1,11 @@
 {
-  "schema": 1,
+  "schema": 2,
   "repository": "eidolon-game/eidolon-main",
   "branch": "codex/asset-quality-lintel-mantis-18",
   "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
   "ticket": "https://github.com/eidolon-game/eidolon-main/issues/146",
   "study": 18,
-  "status": "Studio di movimento Blender in attesa di QA",
+  "status": "Rifinitura C in attesa di QA Blender sulla stessa bozza",
   "subject": "Mantide d’architrave",
   "origin": "EIDOLON project rights holders",
   "license": "All rights reserved",
@@ -160,8 +160,8 @@
   "prior_index": "https://github.com/eidolon-game/eidolon-main/blob/327d9a5a400ebf68b244e2d5b73ca2a13af395a4/ContentSource/ReviewOssuaryTick/checkpoint.md",
   "candidate": {
     "path": "ContentSource/ReviewLintelMantis/LintelMantis.glb",
-    "bytes": 16721104,
-    "sha256": "34a8d910da0e7d03fa31328b1411c1623774cfac2d39871b57e84c8949e370fc"
+    "bytes": 16576388,
+    "sha256": "b79c215a9381a3c0181949a5e2c3550ee2351a6bb596f5ba0278f191cf54d2cf"
   },
   "clip": {
     "name": "Mantis18_Lower_095",
@@ -176,7 +176,9 @@
     "bones": 7,
     "materials": 7,
     "images": 14,
-    "extra_bytes": 3145728
+    "extra_bytes": 3145728,
+    "max_bytes_vs_B": 0,
+    "max_triangles_vs_B": 0
   },
   "tools": {
     "python": "3.12.14",
@@ -194,7 +196,6 @@
       1280,
       720
     ],
-    "frame_at_60hz": 46,
     "compositing": false,
     "denoise": false,
     "lighting_rig": "studio only",
@@ -207,17 +208,55 @@
       452
     ],
     "movie_fps": 60,
-    "movie_frames": 513
+    "movie_frames": 514,
+    "portrait_samples": 26,
+    "poses_c": 58,
+    "movie_pair": [
+      "B",
+      "C"
+    ],
+    "comparisons": {
+      "rest": {
+        "frame": 0,
+        "views": [
+          "portrait",
+          "distance"
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "lowered": {
+        "frame": 46,
+        "views": [
+          "close",
+          "perch",
+          "distance"
+        ],
+        "labels": [
+          "B",
+          "C"
+        ]
+      }
+    }
   },
   "validator": {
     "name": "Khronos glTF Validator 2.0.0-dev.3.10",
-    "before": {
+    "A": {
       "errors": 0,
       "warnings": 0,
       "infos": 8,
       "hints": 0
     },
-    "after": {
+    "B": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0
+    },
+    "C": {
       "errors": 0,
       "warnings": 0,
       "infos": 0,
@@ -231,32 +270,40 @@
   "source_package_modified": false,
   "files": {
     "LintelMantis.glb": {
-      "bytes": 16721104,
-      "sha256": "34a8d910da0e7d03fa31328b1411c1623774cfac2d39871b57e84c8949e370fc"
+      "bytes": 16576388,
+      "sha256": "b79c215a9381a3c0181949a5e2c3550ee2351a6bb596f5ba0278f191cf54d2cf"
     },
     "README.md": {
-      "bytes": 4867,
-      "sha256": "e66474d1a1027bc6d5e8f1ceae99f9193a8a66cd44b0f62f105b535fc15f3e79"
+      "bytes": 5463,
+      "sha256": "ca145bc897964adbeb7e5fa16734ac5e1a7590f4cca76e3d210edd99b95450fc"
     },
     "acceptance.md": {
-      "bytes": 7914,
-      "sha256": "f16a61014b697c9ae47dff03b53d9d1ac887af64e12881cd46fbb9dc5a082cec"
+      "bytes": 9898,
+      "sha256": "8a46e2fab611fc61d2a04c4462b777d1350cd54a4815d9cf991c8df0d3302777"
     },
     "build.py": {
-      "bytes": 5174,
-      "sha256": "7b7fc21a964211d8c7f9abc35f18f17fe5ad5b4945a86776d4c6aa896c2c7cab"
+      "bytes": 5550,
+      "sha256": "6fdd5b41dd0f78e31264b28a593b8b4df0998e648f6f4e43566f85c00a4c0197"
     },
     "checkpoint.md": {
-      "bytes": 5965,
-      "sha256": "658c6ded1564d97e741a7544d7be40f77d8cb084e85199c51ea80756be335ce5"
+      "bytes": 7060,
+      "sha256": "c8b1a3924300ced243ab83de62794a389cb17091884779049c91ae4da757edfe"
+    },
+    "finish.py": {
+      "bytes": 7390,
+      "sha256": "f5a1a42157c44c30619a4858b872130d7a8c4a1cf239ca9af9704fd05c111a1c"
     },
     "movie.sh": {
-      "bytes": 1699,
-      "sha256": "5d5dda6926d76e91eeb511f352872bf3d6606ff135bcf157a852ea6200efc830"
+      "bytes": 1681,
+      "sha256": "41b87389163734b1a5cd4422461f0c88ec3e96f2ca4361a604e43d921ffef11c"
     },
     "proof/checks.json": {
-      "bytes": 5229,
-      "sha256": "a5cda438da339397abeb8b1127960232a6d1407b53d7774e9994b0348c0bb652"
+      "bytes": 11284,
+      "sha256": "c56235d64cdfa873a96e56e91b12563d1b6fab769cd5c97ee640775d8af91feb"
+    },
+    "proof/close_C.png": {
+      "bytes": 1425023,
+      "sha256": "394fd2e33a01131297320d8fc3629434f741b5ba963730f73ee2952f87cd7d08"
     },
     "proof/close_after.png": {
       "bytes": 1438517,
@@ -265,6 +312,18 @@
     "proof/close_before.png": {
       "bytes": 1457465,
       "sha256": "16c0974c28f13363153284c693cb6582a27439cb3545b3eddba99fc1bf4bc972"
+    },
+    "proof/distance_B0.png": {
+      "bytes": 1572833,
+      "sha256": "cf5cda7221c79213baa22692c1a5faa3b0e09816d97449b9b50b2fa94820d888"
+    },
+    "proof/distance_C.png": {
+      "bytes": 1568206,
+      "sha256": "b2b9778cc0ade8b8b558ba845b396cf9e78569eecbe4e155ed96df72626d8dec"
+    },
+    "proof/distance_C0.png": {
+      "bytes": 1570294,
+      "sha256": "d550dee8e0016fcc682acbe123df3917c057e53327aa01490580ec4b37c693b7"
     },
     "proof/distance_after.png": {
       "bytes": 1570679,
@@ -275,8 +334,12 @@
       "sha256": "2ae77814e9d1734c5221f6a0651e7ef16a97aa09555c1d29dcdfbddf4ff532b6"
     },
     "proof/motion.mp4": {
-      "bytes": 1709384,
-      "sha256": "9646f2f71689c23c0d628e62b2b41d9f8481c5c9e2e44f0bad2cf3e2ecf4c029"
+      "bytes": 2709783,
+      "sha256": "d63903022df1202912441ca34e4cd45140e58304889e8212a09ca94d9e570a48"
+    },
+    "proof/perch_C.png": {
+      "bytes": 1748861,
+      "sha256": "d2e3c96678281489546a0417dad74cdd81975f9b679f69b2e870c1483cae3a48"
     },
     "proof/perch_after.png": {
       "bytes": 1755274,
@@ -286,21 +349,51 @@
       "bytes": 1757493,
       "sha256": "f1be1be94510b2563d4fbf540914530a2075bf9ded4a6fe5be8417a555fd3c2c"
     },
+    "proof/portrait_A.png": {
+      "bytes": 1590968,
+      "sha256": "9e03399d7a4e7c201b2725212399534e5486c715eed7e23e3c992b56afd57980"
+    },
+    "proof/portrait_B.png": {
+      "bytes": 1572489,
+      "sha256": "6782d1a252dbe11d893683ddd42c397a194dea7dc03ed3268fa54eee25f1a6ec"
+    },
+    "proof/portrait_C.png": {
+      "bytes": 1554092,
+      "sha256": "a509fa63d2c2b21a83fde0057df25cb5a389abc48280bce97c0b91136faa45aa"
+    },
     "proof/samples.csv": {
-      "bytes": 11678,
-      "sha256": "84d8b7a5f8bda41980b45521fa151b9500cfcc5b447d95cef801ebb2a9c9be2e"
+      "bytes": 23708,
+      "sha256": "611073a57fe533a151bf896a1dfbf73a9703cae304e1e5184709e9a631baff76"
     },
     "render.py": {
-      "bytes": 5702,
-      "sha256": "d2e8aa287095521309d885b82082f2e1a030ea2402bf1ef644f4dcf0b65080c4"
+      "bytes": 6088,
+      "sha256": "612262ceea33d9bfc9a5abb597ee7ced56dce6fb32806f1e7654993447c5afba"
     },
     "rig.py": {
-      "bytes": 11722,
-      "sha256": "8c70c063653aa9b9c673523166ca3ac9ede6a8735bb5b48ae33f8012c3967878"
+      "bytes": 13256,
+      "sha256": "d87bef891a999585b0443aef19ceea1f4df44f7e58c919c9ed3d7bc6d11f668b"
     },
     "verify.py": {
-      "bytes": 9125,
-      "sha256": "86ba8d23daa04048c121263eb63f78b9bb790fd999fc2bfa59459c8dd4257a73"
+      "bytes": 13106,
+      "sha256": "4510e7e896ed37bbd7e6608f569b7b7f5fdfd8088792fd68ba4851cc3458c443"
     }
+  },
+  "pr": "https://github.com/eidolon-game/eidolon-main/pull/147",
+  "draft": {
+    "path": "ContentSource/ReviewLintelMantis/LintelMantis.glb",
+    "bytes": 16721104,
+    "sha256": "34a8d910da0e7d03fa31328b1411c1623774cfac2d39871b57e84c8949e370fc",
+    "commit": "ceb34200e0cda4c3415decf9a81ba2b44096ee37",
+    "regenerated": "Draft.glb"
+  },
+  "rig_and_motion_sha256": "6008191b3bf85fe7b3d4c59a942e345eddc48872df6f020c6a36d50e7077da05",
+  "color0": {
+    "materials": [
+      "Slate-green thoracic chitin",
+      "Calcified rib ridge",
+      "Amber compound eyes"
+    ],
+    "format": "RGBA8_UNORM",
+    "bytes": 101460
   }
 }

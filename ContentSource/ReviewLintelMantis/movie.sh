@@ -7,15 +7,15 @@ out=$3
 font=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
 test -r "$font"
 for i in $(seq -w 0 57); do
-    test -r "$a/before_00.png"
-    test -r "$b/after_$i.png"
+    test -r "$a/B_$i.png"
+    test -r "$b/C_$i.png"
 done
 ffmpeg -v error -nostdin -n -filter_complex_threads 2 \
-    -loop 1 -framerate 60 -i "$a/before_00.png" -framerate 60 -i "$b/after_%02d.png" \
+    -framerate 60 -i "$a/B_%02d.png" -framerate 60 -i "$b/C_%02d.png" \
     -filter_complex "
     [0:v][1:v]hstack=inputs=2:shortest=1,pad=1280:452:0:46:color=0x10151E,
-    drawtext=fontfile=$font:text='A   /   Catalogo PBR     ·     Statico':x=22:y=12:fontsize=21:fontcolor=0xD5DDE6,
-    drawtext=fontfile=$font:text='B   /   Studio 18     ·     Preavviso':x=662:y=12:fontsize=21:fontcolor=0xFFD392,
+    drawtext=fontfile=$font:text='B   /   Bozza ceb3420     ·     Preavviso':x=22:y=12:fontsize=21:fontcolor=0xD5DDE6,
+    drawtext=fontfile=$font:text='C   /   Rifinitura     ·     Stessa clip':x=662:y=12:fontsize=21:fontcolor=0xFFD392,
     drawtext=fontfile=$font:text='Mantide d’architrave     /     GLB in Blender     ·     0,95 s':x=22:y=418:fontsize=19:fontcolor=0xBCCBDC,
     split=3[a][b][c];
     [a]tpad=start_mode=clone:start=24:stop_mode=clone:stop=26[a1];
