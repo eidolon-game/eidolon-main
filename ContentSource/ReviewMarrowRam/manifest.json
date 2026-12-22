@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-marrow-ram-19",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/148",
+  "study": 19,
+  "status": "Studio di movimento Blender in attesa di QA",
+  "subject": "Ariete midollare",
+  "reference_id": "MarrowRam",
+  "origin": "EIDOLON project rights holders",
+  "license": "All rights reserved",
+  "sources": [
+    {
+      "path": "Studio/Tools/scripts/creatures/make_marrow_ram.py",
+      "git_blob": "80ade8c26c9c59358ae9730b31f40caa80182b78",
+      "bytes": 6108,
+      "sha256": "b0626b98d42566cb704c8b71d11d8daafcc55b7079257aecdcfa73eb60da08fe"
+    },
+    {
+      "path": "Studio/Tools/scripts/creatures/make_censer_hagfish.py",
+      "git_blob": "abe5014a672f2863ab545159d759986f13fa3891",
+      "bytes": 7127,
+      "sha256": "72e5d7a1bde7a9ec9af3f5487ff7f5b16c6b3d166554ca479a2b9b25229e7df2"
+    },
+    {
+      "path": "Studio/Tools/scripts/creatures/make_catacomb_crawler.py",
+      "git_blob": "61af0fdcc6e913708c332261b8842a8855c01210",
+      "bytes": 7743,
+      "sha256": "b8e17f6c892464a8a8f52fd4a4c8b602ad2fee02a5e222ce9a9ce1f13d4aa781"
+    },
+    {
+      "path": "Studio/Tools/scripts/assets/refine_catalog_surfaces.py",
+      "git_blob": "30d268effa1ae37e2a316404a1c9cd66e1a5b050",
+      "bytes": 8216,
+      "sha256": "0317b3eb389bddf7d97fcbf596053558e14b266a89135da3383783b4d56e517d"
+    },
+    {
+      "path": "Studio/Tools/scripts/assets/surface_tiles.py",
+      "git_blob": "db937ad2f5773dd64c9db76d4d59b37ffa9d8ea0",
+      "bytes": 5080,
+      "sha256": "dd4c4fb90a628721f29e9771424c8f9afb9efb5d171db01a750313696e819d01"
+    },
+    {
+      "path": "Studio/Tools/scripts/creatures/refine_catacomb_armor.py",
+      "git_blob": "3d26d605d8f8bdcd389d74ba201a53486afe2788",
+      "bytes": 21745,
+      "sha256": "1184050db84ef95ed261d77cbe74fca442878a31f5d00b7a0ed9dd1740398420"
+    }
+  ],
+  "reference_files": [
+    {
+      "path": "Studio/Tools/COPYRIGHT.md",
+      "git_blob": "76a42851d64be25b35e4ee4788b47418d31be064",
+      "bytes": 214,
+      "sha256": "42aec3f7cbefc961316fa8903d809b090e012cd7273353c9f82845b3d4c06902"
+    },
+    {
+      "path": "docs/studio/art/creatures/first-descent-bestiary.md",
+      "git_blob": "c8934afc29794a325ef7ffe7bd4859ea83d87e07",
+      "bytes": 8430,
+      "sha256": "571bae2869a46c31b9eee0468d4c83ff62c71ab368c0ed0024b9c7a9899bc692"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    },
+    {
+      "path": "Content/Eidolon/Data/Dungeons/abyss_004_authored.json",
+      "git_blob": "0657094255a9fbdf18db7404c98400dec9acbaa0",
+      "bytes": 3131,
+      "sha256": "46d914cee55694526c4df47c5b9dee874700f1ea02e1a9a42dc9fcd72b6453a1"
+    },
+    {
+      "path": "Content/Eidolon/Data/Dungeons/abyss_005_authored.json",
+      "git_blob": "4eb212d63bcb5d6d4810f8eb07f5eb37e248e8b0",
+      "bytes": 4161,
+      "sha256": "a9f35e230838c6a1a6f6169eb9355c33235e7d3dddd2a90831c96ca79bc748ea"
+    },
+    {
+      "path": "scripts/create_authored_campaign_maps.py",
+      "git_blob": "3a046c53aacc2f376aff456ab98d02638d5d4939",
+      "bytes": 7320,
+      "sha256": "f4e6f6645a0aa2031834fa92533ac0e40933003e1aa621329d40cbb76eee8778"
+    },
+    {
+      "path": "scripts/create_marrow_ram_floor.py",
+      "git_blob": "b9e6b186237289229e8dc30ed8af405f08fc5e43",
+      "bytes": 7477,
+      "sha256": "da11ca72f6723497a6cd828ce96ceccda127dbb4c6f682b39ce6dd7eb6dfdba5"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonMarrowRam.cpp",
+      "git_blob": "617812b813529262e3771b5d3ce47185ac540768",
+      "bytes": 6085,
+      "sha256": "312bb853719cce17d6da90cd10d5b42b8fd2ff3a039fdd984101eb3e6bf3048d"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonMarrowRamGameMode.cpp",
+      "git_blob": "bbdc762cd7a4616346ae620d452fc407de01adf0",
+      "bytes": 8822,
+      "sha256": "eb51e3b3fd203fc078cb2b544099ccf7ac51da5b6dfb2c07229dee6385d339f1"
+    },
+    {
+      "path": "Source/Eidolon/Dungeons/EidolonMarrowRamRules.h",
+      "git_blob": "0e707e9fce3f649b730bf421ceb30d40a28b42f8",
+      "bytes": 3390,
+      "sha256": "f97cb5dfc7f5599ce17d674c28aeb9e188c261e9c20b734b93c76392aada1da2"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    }
+  ],
+  "migration": {
+    "repository": "eidolon-tools",
+    "evidence": "docs/migration/file.tsv",
+    "lines": [
+      1983,
+      1984,
+      2003,
+      2004,
+      2006,
+      2015
+    ]
+  },
+  "historical_path": "previews/art-fidelity/catacombs/MarrowRam/MarrowRam.glb",
+  "historical_git_blob": "90ee177dd95147b43f1b0f242ecb25f00bc743e5",
+  "historical_blob_matches": false,
+  "ordered_glb_sha256": "2a578589dc211355a7f6a5ea64de3b8688a419106315f93c4ed97aface35a3af",
+  "reference_git_blob": "9bddbce01d67fa382f315a0b036b8949d46f0221",
+  "reference_sha256": "e16c48dacbdb8269de3afd28d0ae8fb5fb76ea6ef29e6cc965222dc010a7b946",
+  "prior_index": "https://github.com/eidolon-game/eidolon-main/blob/96d0979999cc6cc05f08b9b316420f11e2586f2b/ContentSource/ReviewLintelMantis/checkpoint.md",
+  "method_source": "https://github.com/eidolon-game/eidolon-main/blob/96d0979999cc6cc05f08b9b316420f11e2586f2b/ContentSource/ReviewLintelMantis",
+  "route": {
+    "campaign": "abyss_005",
+    "encounter": "abyss_005_marrow_ram_encounter",
+    "creature_id": "abyss_marrow_ram",
+    "requires_completed_floor": 4,
+    "status": "authored_graybox_unintegrated",
+    "marker": "abyss_005_marrow_ram_01",
+    "spawn_cell": [
+      7,
+      3
+    ],
+    "spawn_yaw_deg": 0,
+    "encounter_cell": [
+      9,
+      3
+    ],
+    "collision_beam_cell": [
+      11,
+      3
+    ],
+    "runtime_presence_confirmed": false
+  },
+  "candidate": {
+    "path": "ContentSource/ReviewMarrowRam/MarrowRam.glb",
+    "bytes": 11236020,
+    "sha256": "01a1ca6f3953324bbb46b734e3536bde89835055e2ad3a608a4d8c104ec88a99"
+  },
+  "clip": {
+    "name": "Ram19_TwoScrapes_115",
+    "fps": 60,
+    "keys_per_track": 70,
+    "rotations": 14,
+    "translations": 1,
+    "bones": 15,
+    "seconds": 1.15,
+    "beats_seconds": [
+      0.6,
+      0.55
+    ],
+    "root_motion": false
+  },
+  "budget": {
+    "extra_triangles": 4000,
+    "extra_bytes": 4194304,
+    "max_bones": 16,
+    "extra_images": 0
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "ffmpeg": "7.1.5",
+    "blender": "4.3.2",
+    "build_threads": 1,
+    "render_threads": 4
+  },
+  "render": {
+    "engine": "Cycles CPU",
+    "samples": 16,
+    "seed": 177,
+    "frame": [
+      1280,
+      720
+    ],
+    "pose_A": "static",
+    "frames_B": [
+      0,
+      11,
+      46
+    ],
+    "compositing": false,
+    "denoise": false,
+    "lighting_rig": "studio only",
+    "shared_scene_used": false,
+    "movie_samples": 5,
+    "movie_size": [
+      1280,
+      452
+    ],
+    "movie_fps": 60,
+    "movie_frames": 585
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "A": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 4
+    },
+    "B": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "profiling": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "MarrowRam.glb": {
+      "bytes": 11236020,
+      "sha256": "01a1ca6f3953324bbb46b734e3536bde89835055e2ad3a608a4d8c104ec88a99"
+    },
+    "README.md": {
+      "bytes": 4743,
+      "sha256": "78fa67e6244999b086f86c4471341a65457f65fa1a386c993b24e90c60d0d23f"
+    },
+    "acceptance.md": {
+      "bytes": 8052,
+      "sha256": "fd0fb5e5b5274e62cb104281aef8c654817cafd144e707e9dad74e0c1445e9da"
+    },
+    "build.py": {
+      "bytes": 5382,
+      "sha256": "660fe735e22d0d83541a3411079acbf33dd3f9a4827765f2806046e8c6bbddeb"
+    },
+    "checkpoint.md": {
+      "bytes": 6125,
+      "sha256": "b61e0750745668ef90f30efb376cff67ccb06efbe46b4dd498811493cf17a323"
+    },
+    "movie.sh": {
+      "bytes": 1675,
+      "sha256": "2fd48679af02744734449b24d4e95050c74fd0d2548aa466d5c855bfd1aa4b0e"
+    },
+    "proof/checks.json": {
+      "bytes": 4910,
+      "sha256": "b93c1565830a61e719861ceff646ff32c9b0cf435983e557140b346e135e8ec5"
+    },
+    "proof/close_A.png": {
+      "bytes": 1609324,
+      "sha256": "fff1898694899a7a56ef4219f44c25c31e00ff6ae2e7147923639dd7cbc77760"
+    },
+    "proof/close_B0.png": {
+      "bytes": 1610289,
+      "sha256": "22919c682179c6094c2f5985c6cc97e8c60ec5f730106353087097495bf5fb10"
+    },
+    "proof/close_B1.png": {
+      "bytes": 1611831,
+      "sha256": "29c01c3711a090d6ee2a43b206184abd5845fe4709f7de674ffc648eb91b01d9"
+    },
+    "proof/close_B2.png": {
+      "bytes": 1606504,
+      "sha256": "beda006c7e2f12e589698f576ce3d5d5161680a4abcc599cb59191ac7034309a"
+    },
+    "proof/lane_A.png": {
+      "bytes": 1681796,
+      "sha256": "4c40ee2685f574d750e0bdabf6e553020ed31bfe46d728d8dbc397f07597da8b"
+    },
+    "proof/lane_B0.png": {
+      "bytes": 1681395,
+      "sha256": "b1134ee88444cabdd55f783b7d3a529f2ebf5241d72e99dff80f1ea888c45a9a"
+    },
+    "proof/lane_B1.png": {
+      "bytes": 1686187,
+      "sha256": "20df4e328918ba5f00fd63d87fb32750522725017f9afb78a5d648e1cbcb839f"
+    },
+    "proof/lane_B2.png": {
+      "bytes": 1677062,
+      "sha256": "98f34e2432e4f053157818ceb79375fca82257b1862a3dc94aa6983bfe598d90"
+    },
+    "proof/motion.mp4": {
+      "bytes": 5199996,
+      "sha256": "5bd1666f92d769edefd024b4fd5e452ff5b31b4ffda0c5929ae5d53972eeee08"
+    },
+    "proof/profile_A.png": {
+      "bytes": 1645234,
+      "sha256": "34fe396b490faec53864b32dc8effa8cf4286e4d25ef89eaa99e7169df231f7f"
+    },
+    "proof/profile_B0.png": {
+      "bytes": 1645501,
+      "sha256": "53be3880b3d201186a5c6ed256c8e54950c87871e19a397a8f2a05cdd46a9560"
+    },
+    "proof/profile_B1.png": {
+      "bytes": 1649752,
+      "sha256": "5310eee3509516d01a9ee321267143ef12a0de0f56bfae81574a744a57dfadc6"
+    },
+    "proof/profile_B2.png": {
+      "bytes": 1646551,
+      "sha256": "367b067ea8fae511ac9647bf1578bd78851de35f54eebb7b0420142eb0ae529a"
+    },
+    "proof/samples.csv": {
+      "bytes": 15258,
+      "sha256": "0dae8fce2340eb2cc4289f41957d5c4a897bfb351d9f72c88a2f9af81645639e"
+    },
+    "render.py": {
+      "bytes": 6165,
+      "sha256": "498a4ac9b01933a4e24644e096353dc7ddd97d69349ec7195f9c989687cd3dc9"
+    },
+    "rig.py": {
+      "bytes": 11513,
+      "sha256": "53ee38e5be3fd881b94cd33756a97aff85b2c187d4bc46a799767c09479bdf37"
+    },
+    "verify.py": {
+      "bytes": 10041,
+      "sha256": "bd8c480004a2ce160530d1508a9417846788b24e50fc7bf5566f59254c25e135"
+    }
+  }
+}

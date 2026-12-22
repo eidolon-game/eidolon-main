@@ -1,0 +1,147 @@
+{
+  "blender": "4.3.2",
+  "reference": {
+    "bytes": 9834596,
+    "sha256": "e16c48dacbdb8269de3afd28d0ae8fb5fb76ea6ef29e6cc965222dc010a7b946",
+    "meshes": 85,
+    "primitives": 86,
+    "triangles": 93548,
+    "vertices": 59978,
+    "material_slots": [
+      "Oxidized marrow hide",
+      "Exposed amber fascia",
+      "Burnished hoof",
+      "Calcified shoulder plates",
+      "Weathered cranial shield",
+      "Low-set amber eye",
+      "Pale impact edge"
+    ],
+    "materials_sha256": "9c7cd7dcbcdd808baa77fa00f659d0ac33503141e3298bbc58c381f614c2a864",
+    "image_sha256": [
+      "2a5925d2d244d624d6e0c65909f4fdce6d28ca123b3146133695fe2e436127af",
+      "69882e27885067e8802ba7faa769b8a9a4e5426015bef85b8473847cbd378894",
+      "8ea29b0647ed8a0efbceae3fcb181d67c19b1dc590473c3ca30a9b797916660a",
+      "a34cf6cd3e9f01700b5ac17629c767d274d751cc1497e48c19fba907c5562961",
+      "e34074f1f165eb32f4e3df432c8ea7299bd6bebd5bbf317e9632643a9677aed1",
+      "e91c82839b62e31c334fdec0d6695c1815cd3fc56aa1770f7a89c11e799fb285"
+    ],
+    "tracks": []
+  },
+  "candidate": {
+    "bytes": 11236020,
+    "sha256": "01a1ca6f3953324bbb46b734e3536bde89835055e2ad3a608a4d8c104ec88a99",
+    "meshes": 1,
+    "primitives": 7,
+    "triangles": 93548,
+    "vertices": 60045,
+    "material_slots": [
+      "Oxidized marrow hide",
+      "Exposed amber fascia",
+      "Burnished hoof",
+      "Calcified shoulder plates",
+      "Weathered cranial shield",
+      "Low-set amber eye",
+      "Pale impact edge"
+    ],
+    "materials_sha256": "9c7cd7dcbcdd808baa77fa00f659d0ac33503141e3298bbc58c381f614c2a864",
+    "image_sha256": [
+      "2a5925d2d244d624d6e0c65909f4fdce6d28ca123b3146133695fe2e436127af",
+      "69882e27885067e8802ba7faa769b8a9a4e5426015bef85b8473847cbd378894",
+      "8ea29b0647ed8a0efbceae3fcb181d67c19b1dc590473c3ca30a9b797916660a",
+      "a34cf6cd3e9f01700b5ac17629c767d274d751cc1497e48c19fba907c5562961",
+      "e34074f1f165eb32f4e3df432c8ea7299bd6bebd5bbf317e9632643a9677aed1",
+      "e91c82839b62e31c334fdec0d6695c1815cd3fc56aa1770f7a89c11e799fb285"
+    ],
+    "tracks": [
+      "Barrel.translation",
+      "Barrel.rotation",
+      "Head.rotation",
+      "Upper_Fore_L.rotation",
+      "Shank_Fore_L.rotation",
+      "Hoof_Fore_L.rotation",
+      "Upper_Hind_L.rotation",
+      "Shank_Hind_L.rotation",
+      "Hoof_Hind_L.rotation",
+      "Upper_Fore_R.rotation",
+      "Shank_Fore_R.rotation",
+      "Hoof_Fore_R.rotation",
+      "Upper_Hind_R.rotation",
+      "Shank_Hind_R.rotation",
+      "Hoof_Hind_R.rotation"
+    ]
+  },
+  "source_toe_minima_mm": {
+    "Cloven hoof -1 0 -1": 5.000002682209015,
+    "Cloven hoof -1 0 1": 5.000002682209015,
+    "Cloven hoof -1 1 -1": 5.000002682209015,
+    "Cloven hoof -1 1 1": 5.000002682209015,
+    "Cloven hoof 1 0 -1": 5.000002682209015,
+    "Cloven hoof 1 0 1": 5.000002682209015,
+    "Cloven hoof 1 1 -1": 5.000002682209015,
+    "Cloven hoof 1 1 1": 5.000002682209015
+  },
+  "readback": {
+    "clip_seconds": 1.15,
+    "keys_per_channel": 70,
+    "poses": 139,
+    "sampling_hz": 120,
+    "vertices_except_hooves_and_fibres_max_nearest_mm": 0.00036256091107134125,
+    "strokes": [
+      {
+        "hoof": "Fore_L",
+        "peak_seconds": 0.183333,
+        "clearance_mm": 173.44596982002258,
+        "rake_frames": [
+          21,
+          33
+        ],
+        "rake_mm": 197.93986078268424,
+        "minimum_step_mm": 1.1613574652626109,
+        "toe_lift_projected_px": 56.67003787731812
+      },
+      {
+        "hoof": "Fore_R",
+        "peak_seconds": 0.766667,
+        "clearance_mm": 173.25933277606964,
+        "rake_frames": [
+          56,
+          67
+        ],
+        "rake_mm": 194.49042405564182,
+        "minimum_step_mm": 0.001840583813457062,
+        "toe_lift_projected_px": 56.870011734739364
+      }
+    ],
+    "max_inactive_hoof_drift_mm": 0.21472898635063623,
+    "max_sole_offset_during_rake_mm": 0.25934079894796014,
+    "floor_min_mm": -0.25934079894796014,
+    "peak_half_width_mm": 1001.5749931335449,
+    "height_mm": 1517.9704427719116,
+    "minimum_planted_vertices_per_hoof": 1032,
+    "wedge_tip_z_mm_frames_0_11_36_46_69": [
+      660.8322262763977,
+      801.3439178466797,
+      603.1225323677063,
+      578.5185694694519,
+      288.25652599334717
+    ],
+    "wedge_tip_drop_from_rest_mm": 372.57570028305054,
+    "wedge_tip_drop_projected_px": 148.27260476900733,
+    "joint_overlap_out_of_70": {
+      "Barrel--Head": 70,
+      "Barrel--Upper_Fore_L": 70,
+      "Upper_Fore_L--Shank_Fore_L": 70,
+      "Shank_Fore_L--Hoof_Fore_L": 70,
+      "Barrel--Upper_Fore_R": 70,
+      "Upper_Fore_R--Shank_Fore_R": 70,
+      "Shank_Fore_R--Hoof_Fore_R": 70,
+      "Barrel--Upper_Hind_L": 70,
+      "Upper_Hind_L--Shank_Hind_L": 70,
+      "Shank_Hind_L--Hoof_Hind_L": 70,
+      "Barrel--Upper_Hind_R": 70,
+      "Upper_Hind_R--Shank_Hind_R": 70,
+      "Shank_Hind_R--Hoof_Hind_R": 70
+    },
+    "hoof_clashes_at_keys": []
+  }
+}
