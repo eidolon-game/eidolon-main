@@ -2,6 +2,8 @@
 
 [Distanza di gioco](proof/game.mp4) · [Appoggi dall’alto](proof/close.mp4) · [Misure](proof/checks.json) · [Manifest](manifest.json) · [Riserva #239](https://github.com/eidolon-game/eidolon-main/issues/239)
 
+[Prova aggiuntiva con un aggiornamento di ritardo](proof/lag_close.mp4) · [Vista dalla distanza di gioco](proof/lag_game.mp4) · [Verifiche sul ritardo](proof/lag.json)
+
 Guardare a 1× quando lo Strisciante riparte verso Kael. Poi seguire a ⅓× la zampa centrale tra F33 e F48. **A** porta in avanti il recupero di [#238](https://github.com/eidolon-game/eidolon-main/pull/238) sul nuovo percorso. La zampa scorre sul pavimento. **B** sposta il peso sulle altre tre zampe prima di alzarla. La linea rossa collega la zampa all’impronta. «Deriva ora» misura l’errore maggiore fra gli appoggi attivi, «Deriva massima» conserva il picco dall’inizio. Il diagramma a destra segue B.
 
 ![Quattro momenti dopo la schivata](proof/contact.jpg)
@@ -55,6 +57,50 @@ A riprende esattamente B_Crawler_Turn. B conserva l’orientamento di torace, ca
 
 A 60 Hz il campionamento ai soli tick salta il picco intermedio a F29,125. In caso di ritardo il massimo si presenta già nella rotazione a F19. Dopo il morso la deriva arriva ancora a 43,30 mm. I valori completi sono in `sensitivity_B`.
 
+## Prova aggiuntiva · Quando lo Strisciante legge la posizione precedente di Kael
+
+[Riserva](https://github.com/eidolon-game/eidolon-main/issues/239#issuecomment-7970261251) · [Distanza di gioco](proof/lag_game.mp4) · [Appoggi e ingrandimenti](proof/lag_close.mp4) · [Scena A/B](ContactStudy.blend) · [Misure](proof/lag.json)
+
+**Fermare il dettaglio a F19.** La schivata è iniziata da 16,67 ms. La zampa anteriore in A si è spostata di 67 mm dall’impronta. In B il piede rimane nel cerchio e il ginocchio si piega. Il riquadro 2× segue l’impronta anteriore da F17 a F21 e quella centrale da F29 a F43. In entrambe le prove la creatura avanza e punta la posizione del giocatore di un aggiornamento prima. Kael è mostrato alla posizione corrente. Il tempo del morso resta quello di F33.
+
+Questa seconda coppia di video usa una base diversa dalla prima. A_Lag_Pursuit riapplica B_Crawler_Pursuit di [50c7269](https://github.com/eidolon-game/eidolon-main/tree/50c7269e387f8b1c70a1507e458b56f6cd7289e5/ContentSource/CrawlerPursuit) sotto il ritardo. B_Lag_Plant corregge solo le sei zampe. Il ritardo è un’ipotesi di prova. La preview non è stata eseguita in Unreal.
+
+### Come rimane fermo il piede
+
+1. A ogni campione si misura la quota dei 24 vertici bassi di ciascuna zampa. Quando la quota minima entra nella fascia di 1,5 mm si registrano la posizione orizzontale della caviglia e il suo orientamento sul terreno. Il punto di presa è quello raggiunto dalla zampa in quel momento. La soglia per **misurare** la deriva resta 0,5 mm. La fascia più ampia serve a proteggere gli istanti fra le chiavi.
+2. Mentre il torace avanza e ruota, si riporta il bersaglio nello spazio dell’armatura e si risolvono i due segmenti a lunghezza costante. In volo la correzione si attenua durante l’intervallo fra gli appoggi della clip di partenza. Il limite di estensione lascia fino a 15 mm di riserva senza accorciare il passo originale oltre il necessario. Il vincolo di estensione inizia solo fuori dalla fascia di misura.
+3. La scena di prova contiene già su entrambe le azioni lo spostamento dell’oggetto e la rotazione in quaternioni. Selezionare A o B sul rig CrawlerRig. **Non sommare un altro movimento dell’attore**. Il sorgente principale Pursuit.blend e le clip precedenti sono invariati.
+
+### Verifiche sul caso filmato a 60 Hz
+
+| Controllo | A con ritardo | B con presa |
+|---|---:|---:|
+| Deriva massima sul gesto a 960 Hz | 67,005 mm | 0,107 mm |
+| Deriva dal morso a 960 Hz | 43,553 mm | 0,00734 mm |
+| Minimo di zampe a terra a 960 Hz | 3 | 3 |
+| Velocità massima del centro di una zampa a 480 Hz | 7,13 m/s | 7,30 m/s |
+| Margine minimo del riferimento toracico a 480 Hz | 16,18 mm | 17,12 mm |
+| Quota minima a 480 Hz | −0,178 mm | −0,178 mm |
+| Incroci rilevati fra zampe o con capo e mandibole a 480 Hz | 0 | 0 |
+
+A 480 Hz lo scarto massimo è nullo fra le matrici rilette dalla scena e le due azioni trasferite su un nuovo import S2. Nessuna differenza fra le versioni nelle matrici dell’attore, del torace, della testa e delle mandibole. Gli innesti sul corpo restano esclusi dal test fra triangoli. I personaggi restano separati lungo la mira di almeno 21,01 cm a F20,125 e di 93,65 cm al morso. La scena locale UnTick_R02.blend aggiunge Kael R02 e il suo moto.
+
+La prima versione con rotazione dell’oggetto in angoli di Eulero perdeva il puntamento al trasferimento sul rig in quaternioni. Una prova con chiavi a 240 Hz lasciava 0,455 mm di deriva fra le chiavi dopo la correzione della presa. ContactStudy.blend conserva 480 chiavi al secondo per misurare il caso di riferimento. Il picco di B ai soli istanti delle chiavi è 0,0084 mm. Tra le chiavi arriva a 0,1073 mm a F29,0625. Il video usa la misura più fitta. La densità di questa prova è indipendente dalle impostazioni di export da concordare.
+
+### Sensibilità con un aggiornamento di ritardo
+
+Il test ricalcola in memoria la presa a ogni frequenza. Prima si verificano i soli tick contro la prova originale, con e senza ritardo. Poi si interpolano linearmente il tempo della posa, l’orientamento e la posizione fra i tick del caso in ritardo e si risolve nuovamente a 480 Hz. Il salto alla posa zero dopo il recupero è escluso dall’interpolazione. La tabella riguarda questa seconda misura, prima della scrittura delle chiavi. È distinta dalla verifica a 960 Hz sulla scena salvata.
+
+| Frequenza | A, deriva massima | B, deriva massima | B, estensione ancora disponibile nel punto più teso | B, velocità di punta |
+|---:|---:|---:|---:|---:|
+| 30 Hz | 132,51 mm | 0,0083 mm | 6,33 mm | 7,98 m/s |
+| 60 Hz | 67,00 mm | 0,0084 mm | 9,16 mm | 7,30 m/s |
+| 120 Hz | 33,60 mm | 0,0083 mm | 9,16 mm | 7,07 m/s |
+
+Nel primo tentativo a 30 Hz il rilascio dipendeva solo da quanto si alzava il piede. Fra i tick il bersaglio usciva dal raggio di 10,97 mm a F29,75. Anche limitando la soluzione alla lunghezza fisica, a F29,5 si incrociavano anteriore e centrale. La variante scartata è ripetibile nella voce `height_240`. La variante con rilascio durante il passo non ha mostrato incroci nei tre controlli a 480 Hz. La velocità di punta a 30 Hz resta da giudicare visivamente.
+
+**Limiti** · Solo piano libero, un attacco a vuoto e la fuga di Kael già descritta. Nessuna deduzione sull’ordine reale dei tick, sui costi in gioco o sull’esito con ostacoli, altri terreni, una seconda schivata o una mira che cambia bruscamente. Servono il confronto di Qualità, la decisione con Sviluppo sulla disponibilità delle trasformazioni all’istante della posa e il collaudo di Brendon. Nessuna modifica alla logica di gioco.
+
 ## Prima di esportare
 
 - **Sviluppo** · Confermare moto esterno o root motion, ordine e tempo di lettura del bersaglio, velocità, portata, marcatori, transizioni, interruzioni per ostacolo o cambio bersaglio e soglie dei comandi. Verificare se gli appoggi possono seguire lo spostamento effettivo. Nessuna modifica a capsule, combat, collisioni o movimento di gioco.
@@ -84,3 +130,10 @@ python -B review.py "$WORK"
 ~~~
 
 Linux Cloud, Blender 4.3.2 con NumPy e SciPy, Python 3.12, NumPy 2.3.5, ModernGL 5.13 EGL, Pillow 13, FFmpeg/libx264 e Open Sans. Triangoli originali deformati dalle matrici Blender con illuminazione e materiali di studio. Camera di insieme a distanza nominale di 350 cm con scarto di 45 cm, asse ruotato di 30° e centro di ripresa che segue il 52% dello spostamento di Kael per tenere in campo entrambi i soggetti. Dettaglio fisso dall'alto. H.264 a 1600 × 960, 60 fps, 109 pose seguite dalle stesse ripetute tre volte. Gesto singolo senza loop.
+
+Per verificare la seconda coppia di video usare lo stesso WORK e le dipendenze sopra. L’opzione --verify mantiene la scena distribuita e riesegue le misure. Togliendola si rigenera prima ContactStudy.blend a partire da Pursuit.blend e dalle finestre in proof/checks.json. Le due viste usano lo stesso tempo e le stesse camere per A e B. Il dettaglio segue la posizione del torace filtrata su 17 fotogrammi. Anche qui le 109 pose a 1× sono seguite dalle stesse a ⅓×.
+
+~~~bash
+blender -b -t 4 --factory-startup --python-exit-code 1 -P contact_study.py -- --verify "$WORK"
+python -B contact_review.py "$WORK"
+~~~
