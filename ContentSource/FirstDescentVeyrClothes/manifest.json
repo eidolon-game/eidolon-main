@@ -1,0 +1,44 @@
+{
+  "asset_id": "env_asset_veyr_folded_clothes",
+  "rights": "EIDOLON project rights holders, 2026. All rights reserved.",
+  "author": "Team Simone / Eidolon",
+  "blender": "4.3.2",
+  "editable_parts": 57,
+  "visual_triangles": 17416,
+  "materials": [
+    "Linen",
+    "Madder",
+    "Braid"
+  ],
+  "embedded_png": 9,
+  "uv_channels": 1,
+  "bounds_cm": [
+    [
+      -16.195,
+      -14.838,
+      0.0
+    ],
+    [
+      15.6213,
+      14.0045,
+      11.4181
+    ]
+  ],
+  "size_cm": [
+    31.8163,
+    28.8425,
+    11.4181
+  ],
+  "pivot": "piano della seduta al centro della pila, collo verso +Y",
+  "collision_triangles": {
+    "UCX_SM_Veyr_Abiti_00": 12
+  },
+  "sha256": {
+    "SM_Veyr_Abiti.blend": "8e9c9d276632669015b2e77a05dcdf8dda5edcca4185e137112724962b22989f",
+    "SM_Veyr_Abiti.glb": "909e906565154a09f1c623b929662a91aaaa045743927dfb8e124f15765d302d",
+    "UCX_SM_Veyr_Abiti.glb": "ea44aee802875eed2ab96751ba7de870d25e06d4fc7edf052aff27de1c124dd3"
+  },
+  "checks": "PASS: closed parts, winding, area, UV area, tangent basis, packed PNG bytes, PBR slots, identity transforms, exact positions and triangle count after import, convex proxies",
+  "unreal_5_9_0": "NON ESEGUITO",
+  "game": "NON ESEGUITO"
+}
