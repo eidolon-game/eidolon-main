@@ -1,0 +1,133 @@
+{
+  "id": "abyss_catacomb_crawler",
+  "target": "char.kael",
+  "owner": "Simone",
+  "status": "offline_review_only",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "read_only_preview": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "rights": "Internal Eidolon study. See COPYRIGHT.md and pilot/LICENZE.md in Tools.",
+  "blender": "4.3.2",
+  "source_axes": {
+    "up": "+Z",
+    "forward": "-Y",
+    "unit": "m"
+  },
+  "bones": {
+    "crawler": 22,
+    "kael": 17
+  },
+  "ticket": 237,
+  "branch": "codex/strisciante-rotazione-01",
+  "inputs": {
+    "master": "ContentSource/FirstDescentRig/SK_CrawlerStrike.glb",
+    "master_sha256": "2e2797dae94128322983dc80d521dd7b7c753be0776cc9fa2ddc1b5513e0a64f",
+    "s2": "da77948f4fa35bef9ebcc1fe20c9bd2035e03a39",
+    "s2_full_reference_sha256": "f82567b32ac5a265a068937b80256060a82cea55a47f7a661d439267f85cf693",
+    "stage": "3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/review.py",
+    "stage_sha256": "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e",
+    "target_repo": "eidolon-game/eidolon-tools",
+    "target": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676:pilot/export/Kael.glb",
+    "target_sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+    "previous": "0f18b00005c75f173fc768fc65f87b2b61fba87d:ContentSource/CrawlerWarning/Warning.blend",
+    "previous_sha256": "1bd4462d4675f6bdef019dc2cdb0b61562ee7799dca0a6513ef28f7b47cc0d69",
+    "kael_motion": "3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/Kael.blend",
+    "kael_motion_sha256": "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47",
+    "kael_path": "3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/motion.py",
+    "kael_path_sha256": "58af4c2e9b9c8f023ebab83df5e7518d2ecc1b5f9b620353e65ddcca62f6c15d"
+  },
+  "source": "Turn.blend",
+  "source_sha256": "5b517bce7b9a41ddbd12005f0e03c458359cebc387900665ca15ed096e1872d7",
+  "local_paired_scene": "Turn_R02.blend",
+  "scene_max_errors_skin_object": {
+    "CrawlerRig": [
+      2.6853829204753765e-07,
+      2.384185791015625e-07
+    ],
+    "Kael": [
+      2.094049502687767e-07,
+      1.0991699106455144e-07
+    ]
+  },
+  "action_a": "A_Crawler_Track",
+  "action_b": "B_Crawler_Turn",
+  "target_action": "B_Kael_Continuity",
+  "timeline_hz": 60,
+  "keys_hz": 240,
+  "frames_inclusive": [
+    0,
+    108
+  ],
+  "root_extraction": false,
+  "case": {
+    "scope": "single missed bite, lateral escape to world +X only",
+    "rotation": "external atan2(x,1.40), radians, same in both",
+    "target_track": "#208, starts at frame 84, offset -5.20 m from distance, y=-1.40 m, rotation +90 deg",
+    "crawler_start_on_234": 64,
+    "yaw_final_deg": 60.184724,
+    "q": 18,
+    "q_launch_cm_s": [
+      850,
+      0,
+      100
+    ],
+    "added_step": [
+      29,
+      36
+    ],
+    "bite": 33,
+    "nominal_q_gate": 36,
+    "cooldown_s": 1.25,
+    "withdraw": 42,
+    "identical_from": 78,
+    "feet_home": 78,
+    "return_to_rest": 108,
+    "loop": false,
+    "identical_until": 18,
+    "shared_return_poses": [
+      54,
+      60,
+      66,
+      72,
+      78
+    ],
+    "recovery_xy_correction_until": 78
+  },
+  "evidence": {
+    "views": [
+      "proof/game.mp4",
+      "proof/close.mp4"
+    ],
+    "sheet": "proof/contact.jpg",
+    "checks": "proof/checks.json",
+    "resolution": [
+      1600,
+      960
+    ],
+    "frames_per_view": 436,
+    "fps": 60,
+    "repeat_per_pose": [
+      1,
+      3
+    ],
+    "offline_only": true,
+    "game_distance_camera": "3.5 m nominal, 45 cm offset, 30 deg, follows 52% of Kael displacement",
+    "other_camera": "fixed high angle",
+    "contact_hz": 480,
+    "intersection_hz": 480,
+    "torso_proxy": "Reference point on the root projected onto the convex hull of planted foot centres, not a dynamic COM estimate.",
+    "speed": "Cumulative peak of world-space centre speed per foot using 1/480 s intervals."
+  },
+  "game_export": null,
+  "engine": "UE 5.9.0 pending",
+  "rattoppo_available": false,
+  "pending": [
+    "Qualità A/B",
+    "Sviluppo facing, triggers, transitions and interruptions",
+    "Brendon format and rate before export",
+    "UE reimport, attachment, camera, misses, ground contact and input at 30/60 Hz"
+  ],
+  "revision": 2,
+  "previous_commit": "6f4550f0e7dbe1df2193bab75d69afc363b2078b",
+  "previous_source_sha256": "75fe3c08be4d5a98fc58918251a547827acbad47ce72e081eb8c75d8c7f3e111",
+  "reservation": "https://github.com/eidolon-game/eidolon-main/issues/237#issuecomment-7968991572"
+}
