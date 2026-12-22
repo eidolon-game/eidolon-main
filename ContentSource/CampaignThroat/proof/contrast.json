@@ -1,0 +1,30 @@
+{
+  "sampled_interior": 500,
+  "ring": 425,
+  "comparison": {
+    "soft_A": {
+      "red_minus_gb": 0.10784313725490197,
+      "ring_red_minus_gb": 0.049019607843137254,
+      "separation": 0.05882352941176471,
+      "rgb_distance": 0.26600263344488817
+    },
+    "soft_B": {
+      "red_minus_gb": 0.20588235294117646,
+      "ring_red_minus_gb": 0.058823529411764705,
+      "separation": 0.14705882352941174,
+      "rgb_distance": 0.24405267266669192
+    },
+    "rim_A": {
+      "red_minus_gb": 0.06666666666666667,
+      "ring_red_minus_gb": 0.029411764705882353,
+      "separation": 0.03725490196078431,
+      "rgb_distance": 0.29597453052928385
+    },
+    "rim_B": {
+      "red_minus_gb": 0.1303921568627451,
+      "ring_red_minus_gb": 0.03725490196078431,
+      "separation": 0.09313725490196079,
+      "rgb_distance": 0.2632421403425633
+    }
+  }
+}

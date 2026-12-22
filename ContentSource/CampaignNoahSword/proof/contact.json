@@ -1,0 +1,33 @@
+{
+  "stave_to_crosspiece_max_offset_mm_9_points": 8.33000246558413e-06,
+  "lowest_other_z_mm": 29.391083866357803,
+  "free_above_pivot_radius_15_mm": 42.11776703596115,
+  "min_vertex_surface_distances_mm_stave_crosspiece": {
+    "Lashing -1 / 1": [
+      0.00263,
+      0.0002
+    ],
+    "Lashing -1 / 2": [
+      0.00263,
+      0.0017
+    ],
+    "Lashing -1 / 3": [
+      0.00263,
+      0.00588
+    ],
+    "Lashing +1 / 1": [
+      0.00852,
+      0.00596
+    ],
+    "Lashing +1 / 2": [
+      0.00405,
+      0.00205
+    ],
+    "Lashing +1 / 3": [
+      0.01438,
+      0.0243
+    ]
+  },
+  "components_touching_assembly": 18,
+  "scope": "Static assembly. Intentional overlap of fibres within each turn and at tied ends. No hand, load, or simulation."
+}
