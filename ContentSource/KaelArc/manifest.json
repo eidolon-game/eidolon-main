@@ -1,0 +1,73 @@
+{
+  "id": "char.kael",
+  "ticket": 225,
+  "owner": "Simone",
+  "status": "offline_review_only",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "preview_read_only": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "branch": "codex/kael-svolta-continua-01",
+  "model": {
+    "repo": "eidolon-game/eidolon-tools",
+    "revision": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676",
+    "path": "pilot/export/Kael.glb",
+    "sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+    "bytes": 104633092,
+    "rights": "Eidolon, pilot/LICENZE.md",
+    "bones": 17,
+    "rest_pose_unchanged": true,
+    "blender_axes": {"forward": "-Y", "up": "+Z", "unit": "m"}
+  },
+  "dependencies": [
+    {
+      "revision": "7b843f896cca25a83cd39648a95be9f93de57015",
+      "path": "ContentSource/KaelPivot/motion.py",
+      "sha256": "31f0e24cf4e84f64b2739fb923e6b65aa34e3869c4023148b9ccc713d293233c",
+      "local": "pivot.py"
+    },
+    {
+      "revision": "0c373f7dd3cca067172fe3ba43138d38cf60edf8",
+      "path": "ContentSource/KaelContinuity/review.py",
+      "sha256": "8c0c7716312227f2b11e0199c35dd0fd3ab5535b95a2472cee7c06cef31b5810",
+      "local": "base.py"
+    }
+  ],
+  "action": "B_Kael_WalkingArc",
+  "source": "Arc.blend",
+  "source_sha256": "35ef53dc3ca6c3554e4da6f3a6a383eede4399d117ab3a7b0e56135a640a7973",
+  "local_preview_with_body": "Arc_R02.blend",
+  "blender": "4.3.2",
+  "timeline_fps": 60,
+  "keys_per_second": 120,
+  "duration_s": 15,
+  "root_motion": false,
+  "external_path": "motion.py path(f), sampled every quarter frame",
+  "path_length_m": 7.412,
+  "walk_cm_s": 87.2,
+  "turn_left_degrees": 90,
+  "markers_zero_based": {
+    "prepare": 180,
+    "first_lift_L": 210,
+    "first_heel_L": 240,
+    "straight_cycles": [[300,360],[360,420],[420,480],[480,540]],
+    "arc_cycles": [[540,600],[600,660],[660,720]],
+    "brake_L": 720,
+    "stop_R": 750,
+    "idle": 782,
+    "end": 900,
+    "feet": "proof/checks.json B.contact_windows"
+  },
+  "motion_contract": "Proposed only. Do not gate input on the scripted preparation or recovery. Confirm speed, external yaw, contact events, transitions, interruption windows and format before export.",
+  "videos": ["proof/game.mp4","proof/close.mp4"],
+  "video": {
+    "frames_each": 1800, "fps": 30, "dimensions": [1600,960],
+    "speeds": [1,0.3333333333], "slow_start_s": 15, "engine_capture": false,
+    "camera_tracks_actor_yaw": true,
+    "game": {"eye_m": [-0.45,3.5,1.56], "target_m": [-0.45,0,0.84], "vertical_fov_deg": 58.716},
+    "close": {"eye_m": [-2.97,-1.21,1.13], "target_m": [0,-0.04,0.87], "vertical_fov_deg": 40.104}
+  },
+  "checks": "proof/checks.json",
+  "hashes": "SHA256SUMS",
+  "export": null,
+  "quality_review": "pending",
+  "ue_5_9_0": {"owner": "Brendon", "import": null, "playtest": null}
+}
