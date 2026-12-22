@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/asset-quality-anomaly-motion-12",
+  "base_sha": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/134",
+  "status": "Studio Blender in attesa di revisione",
+  "study": 12,
+  "subject": "Particelle dell’anomalia",
+  "origin": "Ciclo di 26 ovali in codice Canvas 2D del prototipo web Eidolon Prima Discesa",
+  "source": {
+    "path": "Studio/Tools/web/first-descent/src/art.js",
+    "git_blob": "1cd5ff7b2c7500a4cbf3486a23a4c14287c39836",
+    "bytes": 13304,
+    "sha256": "afb79fecb2e2fe7d13c6c435f83dcca8550fd4e9b9baf81e05d5f61629f65982"
+  },
+  "reference_files": [
+    {
+      "path": "Studio/Tools/web/first-descent/README.md",
+      "git_blob": "738fc29ff8dfee5a0f8230e3cef94d0417cbb491",
+      "bytes": 5172,
+      "sha256": "efb1ec1b912530b48265d04905f42399215f0693d229a712da7083bbcd11b3bc"
+    },
+    {
+      "path": "Studio/Tools/web/first-descent/src/world.js",
+      "git_blob": "0bf9d162a9f6772e89dff199d6d56a66a303927a",
+      "bytes": 4997,
+      "sha256": "15f9dada6a0e05ccd43fca0e9285826b9573b26c86185ca04f5be5eb41bbb328"
+    },
+    {
+      "path": "Studio/Tools/web/first-descent/dist/index.html",
+      "git_blob": "886e33832ee32bed95cda1ed891fbf452cc20009",
+      "bytes": 1013649,
+      "sha256": "72c18862a7fa5b24ab039decb51623be0a0d0efde28ba30737f36ab5591801de"
+    },
+    {
+      "path": "docs/migration/file.tsv",
+      "git_blob": "7ef2f662e279d48028871b26a421c7c03fca9375",
+      "bytes": 1099483,
+      "sha256": "1bb852b4bc8328ab460d416cec54de6329364951ce611416c9f5b550edaa35fb"
+    },
+    {
+      "path": "docs/studio/production/asset-register.md",
+      "git_blob": "d9505d5fe816dc63a57bcbd8f5724561800db07b",
+      "bytes": 8976,
+      "sha256": "140939afa88786a996a82d53d1839cc053851b6ddc1f5b7004b744e4235f0b8a"
+    }
+  ],
+  "source_lines": [
+    233,
+    236
+  ],
+  "source_instance_line": 231,
+  "source_time_reference": "Studio/Tools/web/first-descent/src/world.js#L118-L124",
+  "trace_glb_sha256": "7bfceeb6d991ca963512612864f8f6e032a3ba7e425895b3aa4c5207bdabf5b8",
+  "source_samples": 81,
+  "frames": 80,
+  "fps": 25,
+  "prior_drafts": "proof/imports.json",
+  "import_sequence": "checkpoint.md",
+  "direction": {
+    "pr": 111,
+    "commit": "ecc81672d209046dd999cc84a1860a8d53000ad2",
+    "file": "docs/game/prima-discesa-regia-cinque-minuti.md"
+  },
+  "read_only_kit": {
+    "pr": 113,
+    "commit": "86ce85a4c02ac785e16d1876e33fc754188a8fd6",
+    "sha256": {
+      "ContentSource/FirstDescentStone/SM_A01_Arco.glb": "b7769998cf7898d6a1c40f80ed78cf5e7d43bdf5a8103a5a148ffdab105d8494",
+      "ContentSource/FirstDescentStone/SM_A01_Parete.glb": "cf9fd3777c64db804dac7560faa4f426e8371bb23982de4351ffa540b5e6e110",
+      "ContentSource/FirstDescentStone/SM_A01_Pilastro.glb": "6a1b816f7e1f9eb0c4bda1857cfbb2a098fec590c55e47fe23f70bfe495d84b7",
+      "ContentSource/FirstDescentStone/SM_A01_Lastricato.glb": "5c783930aa0207dfb66ebc68ac345e005a21aba2791f9d0befbef2df05150015"
+    }
+  },
+  "audit_reference": "https://github.com/eidolon-game/eidolon-main/blob/7611a0b304c8b943a9ad95e1ad7611c6657ecea0/ContentSource/ReviewTorchMotion/imports.py",
+  "rendering_reference": "https://github.com/eidolon-game/eidolon-main/blob/86ce85a4c02ac785e16d1876e33fc754188a8fd6/ContentSource/FirstDescentStone/render.py#L154-L193",
+  "candidate": {
+    "path": "ContentSource/ReviewAnomalyMotion/Anomaly.glb",
+    "bytes": 125772,
+    "sha256": "a9d3a8729a4481c974ddd677cb11517e5e4510f2d0b174c01aefc04b378b7be9"
+  },
+  "tools": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0",
+    "blender": "4.3.2 Cycles CPU",
+    "node": "24.22.3",
+    "ffmpeg": "7.1.5"
+  },
+  "validator": {
+    "name": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "profile": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "candidate": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "bytes": 88784,
+    "triangles_instanced": 0,
+    "channels": 26,
+    "materials": 0
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "files": {
+    "Anomaly.glb": {
+      "bytes": 125772,
+      "sha256": "a9d3a8729a4481c974ddd677cb11517e5e4510f2d0b174c01aefc04b378b7be9"
+    },
+    "README.md": {
+      "bytes": 6999,
+      "sha256": "76d51bfbf7562c2408f55e02e3445bc976a018dc418c278612be1f33384816e8"
+    },
+    "acceptance.md": {
+      "bytes": 5148,
+      "sha256": "7d49ecdfbc757d091c9264187d289d19dbe2c87172a5af6bf6cb361e1129abbf"
+    },
+    "build.py": {
+      "bytes": 4499,
+      "sha256": "9a4b97545b93886c7617e0d872942bc496dd2a87eb32c89f845d8f1d70ef85f5"
+    },
+    "checkpoint.md": {
+      "bytes": 14237,
+      "sha256": "f1f736f7f8f72cb899937b8f4a521efb44bd2e8142143fb2dd80d45654139371"
+    },
+    "imports.py": {
+      "bytes": 5016,
+      "sha256": "fed04953458146d3fc441513ed0aa05db0cd7ed7ab547b8e5cf4eca2f96a7ee9"
+    },
+    "motion.py": {
+      "bytes": 4878,
+      "sha256": "36505fa753593deecc9946b4f0d31bef01f4e2c18672f56a3c4b5d1fae163d2a"
+    },
+    "proof/approach_after.png": {
+      "bytes": 1461456,
+      "sha256": "7cc5b03f3e99764246832811ea5b6a9994393599dd708a6050784bae8e043a61"
+    },
+    "proof/approach_before.png": {
+      "bytes": 1460672,
+      "sha256": "d45e7b7ed9a063db8418c39635e17e66c0263376d74dbb18f1cc6681b6b7ffbb"
+    },
+    "proof/checks.json": {
+      "bytes": 4938,
+      "sha256": "d3d689493cd8bd452d04a4ad3a97550dae1c49a8b535562c3917aeec2313300d"
+    },
+    "proof/detail_after.png": {
+      "bytes": 1740142,
+      "sha256": "c1917c090347ef1ffdabb5e842c2ecd173815e53ccb32950e9a82ed44a3db4d4"
+    },
+    "proof/detail_before.png": {
+      "bytes": 1731982,
+      "sha256": "42d9bdb58734766460b3f631b3e595c13e94011af4a0053df981d6424e7e9965"
+    },
+    "proof/imports.json": {
+      "bytes": 11013,
+      "sha256": "4b10497667d3412dadf5b94719758cfcc7dca98143843cd5719d00d7e6c0c9df"
+    },
+    "proof/motion.mp4": {
+      "bytes": 1106529,
+      "sha256": "d92d210e2212f5e016fd6bdfd013e16fe0500b7bfe8c88805cfcf7c7cd6810bb"
+    },
+    "proof/shoulder_after.png": {
+      "bytes": 1660151,
+      "sha256": "5dd596b12d489d23c552ecf312fcdb85c2a470b892973c393eaf0483fb1ec79c"
+    },
+    "proof/shoulder_before.png": {
+      "bytes": 1658571,
+      "sha256": "66da713775604dcaa648056d87ea051cc6e01743ce021df4c9d6395d286791a3"
+    },
+    "render.py": {
+      "bytes": 7587,
+      "sha256": "94945447249296d6a0d582415f46aee478627e2cdc61625121aa1d4b1fcb2bdf"
+    },
+    "trace.mjs": {
+      "bytes": 1328,
+      "sha256": "cfdaaee880a81a6d95d59bd0471baddb18597607895043432387421a014064ae"
+    },
+    "verify.py": {
+      "bytes": 11516,
+      "sha256": "1c12ffc73d242765af36147a189b7ecb285b4e6193f43b1b09086f9ddbae60cd"
+    }
+  }
+}
