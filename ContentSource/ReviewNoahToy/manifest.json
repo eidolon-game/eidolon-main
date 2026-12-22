@@ -1,0 +1,119 @@
+{
+  "project": "Eidolon",
+  "chapter": "Prima Discesa",
+  "location": "Valdris / Veyr",
+  "asset": "Toy",
+  "repository": "eidolon-game/eidolon-main",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "branch": "codex/asset-quality-noah-03",
+  "ticket": "https://github.com/eidolon-game/eidolon-main/issues/116",
+  "delivery_commit_record": "CONSEGNATO in #116",
+  "status": "Studio 03 · attesa revisione Simba",
+  "rights": "COPYRIGHT.md",
+  "source": {
+    "path": "ContentSource/FirstDescent/SM_Descent_Toy.glb",
+    "blob": "03ac2744da4d1084c5cdddd9d1b6378ced8020ec",
+    "bytes": 813740,
+    "sha256": "12716ccce9ec088abbdf3fde4059bba214f0359315e0fa031be9c58006aca459"
+  },
+  "set_only": {
+    "path": "ContentSource/FirstDescent/SM_Descent_Veyr.glb",
+    "blob": "c88c2116e07f9653af85f5afcd217b5df9ac20a1",
+    "bytes": 5010228,
+    "sha256": "9adfd48bc9c9d177ce3eb99344ef1c937971c0ea62a3b382fa91abfbef5a7a89"
+  },
+  "candidate": "NoahToy.glb",
+  "generation": [
+    "build.py",
+    "surfaces.py"
+  ],
+  "reproducible_glb_same_host": true,
+  "renderer": "Blender 4.3.2 / Cycles CPU / Linux",
+  "validation": {
+    "validator": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "files": [
+      "source",
+      "candidate"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "comparison": "proof/checks.json",
+  "delta": {
+    "triangles": 4972,
+    "vertices_glTF": 283,
+    "bytes": 818132,
+    "image_pixels": 196608
+  },
+  "unreal": "NON ESEGUITO",
+  "game": "NON ESEGUITO",
+  "source_package_modified": false,
+  "placement": "Intersezione con la traversa in entrambe le pose originali. Test virtuale a -70 mm in Y in checks.json.",
+  "files": {
+    "NoahToy.glb": {
+      "bytes": 1631872,
+      "sha256": "d303b8360d6e7cc47a8047173c519be073baa8b3c93b29a0bad7b47a777fa036"
+    },
+    "README.md": {
+      "bytes": 7373,
+      "sha256": "2a47286dec57923a9b0692613f7fa63e0f511ba7b147f857d9e38d97e27bfb19"
+    },
+    "acceptance.md": {
+      "bytes": 4232,
+      "sha256": "d3d9b0584a4c93a3923a80e65d889e6843d7cf5d6c754f3efd65bff350e07053"
+    },
+    "build.py": {
+      "bytes": 14736,
+      "sha256": "4652ff82cc9cde518708ccb7051a02aa03405361c946bbe861cc7a60f3d0810b"
+    },
+    "checkpoint.md": {
+      "bytes": 3715,
+      "sha256": "535c193d13aaa162c2106cb3bb42b9b4b37e939a990533eda23106ede0497d19"
+    },
+    "proof/approach.mp4": {
+      "bytes": 7237786,
+      "sha256": "4bf890f77e44883834bc90a073f473ffdb009d26879672827c8eccee430fd5ff"
+    },
+    "proof/checks.json": {
+      "bytes": 8753,
+      "sha256": "aee14dabf2b1013e22b80f78d14335723a234cd663fbc6a8389aa8f289dc6790"
+    },
+    "proof/detail_after.png": {
+      "bytes": 2246280,
+      "sha256": "1b761a3c91c9538d2d3c8ba40172a6dfbcc411783a0615b92ecdfde26453bf2b"
+    },
+    "proof/detail_before.png": {
+      "bytes": 2219656,
+      "sha256": "64bc0362b7830691168e4b743c205dfa37115cb4bef0688424e7b1d20ee7d30d"
+    },
+    "proof/game_after.png": {
+      "bytes": 4021436,
+      "sha256": "7116a1cae365951d77a2e7631a95122be6b54826722c3784d7ac2b525f9945c9"
+    },
+    "proof/game_before.png": {
+      "bytes": 4017234,
+      "sha256": "23f02bcee8632714f94df0f2a0881dfaa3b7de28a48decdf8079588eb6603360"
+    },
+    "proof/near_after.png": {
+      "bytes": 2291050,
+      "sha256": "4757883313c5f03496eb4dd9aa0ee710c26a052a359ca5a624b412b6c67369d6"
+    },
+    "proof/near_before.png": {
+      "bytes": 2264449,
+      "sha256": "cea2a791c9b33d922b72e9a9ebb551d3d43821a678ad445835312d25965da23e"
+    },
+    "render.py": {
+      "bytes": 5294,
+      "sha256": "62bc0af39d6fe5c44cfd9537be27b34c9e8aea964ca51d85e8426319c2def9d8"
+    },
+    "surfaces.py": {
+      "bytes": 3642,
+      "sha256": "c6734db735fdb66d3f3ae0fdc1e6ec5aedbd5399324b0c21320b4e2243434d42"
+    },
+    "verify.py": {
+      "bytes": 10546,
+      "sha256": "e14a73220bf4ef080769ad410d7863a7a1bc95518bc860d9263c6b8d2722b2de"
+    }
+  }
+}
