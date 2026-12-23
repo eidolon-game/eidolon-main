@@ -1,0 +1,2175 @@
+{
+  "source": "90588b3151211dd71f07bce8aae378325500966c41d77f0405eddc22a62c3667",
+  "blender": "4.3.2",
+  "origin": "9349a9c48975352c18587f0208434f8e7dc066e8f413465d78c7904a8856d5f4",
+  "hz": 600,
+  "bvh_hz": 60,
+  "impact_hz": 600,
+  "partitions": [
+    "L1",
+    "Low_L1",
+    "L2",
+    "Low_L2",
+    "L3",
+    "Low_L3",
+    "R1",
+    "Low_R1",
+    "R2",
+    "Low_R2",
+    "R3",
+    "Low_R3",
+    "Blade_L",
+    "Blade_R",
+    "Thorax"
+  ],
+  "tests": {
+    "B_Mantis_DiveMiss": {
+      "stop_frame": 73.8,
+      "ready_frame": 124.8,
+      "angle": 0,
+      "travel_cm": 319.9999999999998,
+      "lock_cm": 399.99999999999983,
+      "stop_low_mm": 1179.464340209961,
+      "unresolved_vertical_mm": 914.2857193946838,
+      "ready_error": 1.660719633102417,
+      "foot": {
+        "L1": [
+          [
+            0.0,
+            53.0,
+            0.023561200395128257
+          ],
+          [
+            82.2,
+            212.0,
+            0.10230934135215997
+          ]
+        ],
+        "L2": [
+          [
+            0.0,
+            55.0,
+            0.015050425459492603
+          ],
+          [
+            83.8,
+            212.0,
+            0.04261668601700906
+          ]
+        ],
+        "L3": [
+          [
+            0.0,
+            57.0,
+            0.10865068441005339
+          ],
+          [
+            86.0,
+            212.0,
+            0.004860246212934539
+          ]
+        ],
+        "R1": [
+          [
+            0.0,
+            53.0,
+            0.023561200395128257
+          ],
+          [
+            82.2,
+            212.0,
+            0.10054106197990141
+          ]
+        ],
+        "R2": [
+          [
+            0.0,
+            55.0,
+            0.015050425459492603
+          ],
+          [
+            83.8,
+            212.0,
+            0.03922722759628261
+          ]
+        ],
+        "R3": [
+          [
+            0.0,
+            57.0,
+            0.10865068441005339
+          ],
+          [
+            86.0,
+            212.0,
+            0.005094715510930562
+          ]
+        ]
+      },
+      "nearest": [
+        0.00011920928955078125,
+        75.6,
+        "Kael | Spalle",
+        [
+          -0.2658377963219111,
+          -0.08853600085334934,
+          1.3931987285614014
+        ]
+      ],
+      "intersections": [
+        [
+          75.1,
+          "Kael | Spalle",
+          [
+            "Blade_R"
+          ]
+        ],
+        [
+          75.2,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          75.3,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          75.4,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          75.5,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          75.6,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          75.7,
+          "Kael | Lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          75.7,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          75.8,
+          "Kael | Lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          75.8,
+          "Kael | Ottone",
+          [
+            "Blade_R"
+          ]
+        ],
+        [
+          75.8,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          75.9,
+          "Kael | Lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          75.9,
+          "Kael | Ottone",
+          [
+            "Blade_R"
+          ]
+        ],
+        [
+          75.9,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          76.0,
+          "Kael | Filo di lino",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          76.0,
+          "Kael | Lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          76.0,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          76.1,
+          "Kael | Costa tinta",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          76.1,
+          "Kael | Filo di lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          76.1,
+          "Kael | Spalle",
+          [
+            "Blade_L",
+            "Blade_R"
+          ]
+        ],
+        [
+          76.2,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          76.2,
+          "Kael | Spalle",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.1,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.1,
+          "Kael | Filo di lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.2,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.2,
+          "Kael | Cuoio",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.2,
+          "Kael | Filo di lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.3,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.3,
+          "Kael | Cuoio",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.4,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.4,
+          "Kael | Cuoio",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.4,
+          "Kael | Filo di lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.5,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.5,
+          "Kael | Cuoio",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.5,
+          "Kael | Filo di lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.5,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.6,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.6,
+          "Kael | Cuoio",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.6,
+          "Kael | Filo di lino",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.6,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.7,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.7,
+          "Kael | Cuoio",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.7,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.8,
+          "Kael | Costa tinta",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.8,
+          "Kael | Cuoio",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.8,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          80.9,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.0,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.1,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.2,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.3,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.4,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.5,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.6,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.7,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.8,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          81.9,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          82.0,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          82.1,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          82.2,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          82.3,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          82.4,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          82.5,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          82.6,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          82.7,
+          "Kael | Oliva",
+          [
+            "Blade_L"
+          ]
+        ],
+        [
+          178.0,
+          "Kael | Cuoio",
+          [
+            "Blade_L"
+          ]
+        ]
+      ],
+      "limbs": [],
+      "sole_mm": 0.01171690916501784,
+      "min_floor_mm": -0.06045887494110502,
+      "min_shoe_mm": -0.03929846570827067,
+      "release_bound_mm": -22.06962802750212,
+      "miss_clearance_mm": null,
+      "carriage_error": 0.0,
+      "reopen": 0.0
+    },
+    "B_Centro": {
+      "stop_frame": 73.8,
+      "ready_frame": 124.8,
+      "angle": 0,
+      "travel_cm": 319.9999999999998,
+      "lock_cm": 399.99999999999983,
+      "stop_low_mm": 1179.4641315937042,
+      "unresolved_vertical_mm": 914.2857193946838,
+      "ready_error": 0.0,
+      "foot": {
+        "L1": [
+          [
+            0.0,
+            53.0,
+            0.023445924752945903
+          ],
+          [
+            82.2,
+            212.0,
+            0.000311145380404906
+          ]
+        ],
+        "L2": [
+          [
+            0.0,
+            55.0,
+            0.01499104214671629
+          ],
+          [
+            83.7,
+            212.0,
+            0.17194089023411596
+          ]
+        ],
+        "L3": [
+          [
+            0.0,
+            57.0,
+            0.10859189296212556
+          ],
+          [
+            85.9,
+            212.0,
+            0.10682033737678127
+          ]
+        ],
+        "R1": [
+          [
+            0.0,
+            53.0,
+            0.023445924752945903
+          ],
+          [
+            82.2,
+            212.0,
+            0.000303925246810483
+          ]
+        ],
+        "R2": [
+          [
+            0.0,
+            55.0,
+            0.01499104214671629
+          ],
+          [
+            83.7,
+            212.0,
+            0.1719029427536978
+          ]
+        ],
+        "R3": [
+          [
+            0.0,
+            57.0,
+            0.10859189296212556
+          ],
+          [
+            85.9,
+            212.0,
+            0.1070058932192719
+          ]
+        ]
+      },
+      "nearest": [
+        0.20698389562312514,
+        75.183,
+        "Kael | Spalle",
+        [
+          -0.22973288172337195,
+          -0.12202505249072892,
+          1.4131866693496704
+        ]
+      ],
+      "intersections": [],
+      "limbs": [],
+      "sole_mm": 0.01171690916501784,
+      "min_floor_mm": -0.04796042485399887,
+      "min_shoe_mm": -0.03929846570827067,
+      "release_bound_mm": -22.06962802750212,
+      "miss_clearance_mm": null,
+      "carriage_error": 0.0,
+      "reopen": 0.0,
+      "refine": {
+        "center_6000Hz": 75.2,
+        "center_60000Hz": 75.19
+      }
+    },
+    "B_Vicino": {
+      "stop_frame": 73.2,
+      "ready_frame": 124.2,
+      "angle": -8,
+      "travel_cm": 288.0000000000002,
+      "lock_cm": 368.0000000000002,
+      "stop_low_mm": 1301.8922805786133,
+      "unresolved_vertical_mm": 1017.6678895950317,
+      "ready_error": 0.0,
+      "foot": {
+        "L1": [
+          [
+            0.0,
+            53.0,
+            0.023445924752945903
+          ],
+          [
+            82.2,
+            212.0,
+            0.00038743019104003906
+          ]
+        ],
+        "L2": [
+          [
+            0.0,
+            55.0,
+            0.01499104214671629
+          ],
+          [
+            83.7,
+            212.0,
+            0.17195002600644002
+          ]
+        ],
+        "L3": [
+          [
+            0.0,
+            57.0,
+            0.10859189296212556
+          ],
+          [
+            85.9,
+            212.0,
+            0.10685463829712186
+          ]
+        ],
+        "R1": [
+          [
+            0.0,
+            53.0,
+            0.023445924752945903
+          ],
+          [
+            82.2,
+            212.0,
+            0.000347551816394645
+          ]
+        ],
+        "R2": [
+          [
+            0.0,
+            55.0,
+            0.01499104214671629
+          ],
+          [
+            83.7,
+            212.0,
+            0.17189243844313398
+          ]
+        ],
+        "R3": [
+          [
+            0.0,
+            57.0,
+            0.10859189296212556
+          ],
+          [
+            85.9,
+            212.0,
+            0.10697140831709823
+          ]
+        ]
+      },
+      "nearest": [
+        0.11893122427864,
+        75.736,
+        "Kael | Spalle",
+        [
+          -0.2198885128507131,
+          -0.10796096810280487,
+          1.424081265926361
+        ]
+      ],
+      "intersections": [],
+      "limbs": [],
+      "sole_mm": 0.01173562699293732,
+      "min_floor_mm": -0.04796042485399887,
+      "min_shoe_mm": -0.03922624819097109,
+      "release_bound_mm": -51.950176120368674,
+      "miss_clearance_mm": null,
+      "carriage_error": 0.0,
+      "reopen": 0.0,
+      "refine": {
+        "center_6000Hz": 75.7,
+        "center_60000Hz": 75.74
+      }
+    },
+    "B_Lontano": {
+      "stop_frame": 74.4,
+      "ready_frame": 125.4,
+      "angle": 8,
+      "travel_cm": 356.9230769230773,
+      "lock_cm": 436.9230769230773,
+      "stop_low_mm": 1063.3298754692078,
+      "unresolved_vertical_mm": 818.3606266975403,
+      "ready_error": 0.0,
+      "foot": {
+        "L1": [
+          [
+            0.0,
+            53.0,
+            0.023445924752945903
+          ],
+          [
+            82.2,
+            212.0,
+            0.00032098083538618704
+          ]
+        ],
+        "L2": [
+          [
+            0.0,
+            55.0,
+            0.01499104214671629
+          ],
+          [
+            83.7,
+            212.0,
+            0.17194545801953218
+          ]
+        ],
+        "L3": [
+          [
+            0.0,
+            57.0,
+            0.10859189296212556
+          ],
+          [
+            85.9,
+            212.0,
+            0.10682033737678127
+          ]
+        ],
+        "R1": [
+          [
+            0.0,
+            53.0,
+            0.023445924752945903
+          ],
+          [
+            82.2,
+            212.0,
+            0.00035886748369909214
+          ]
+        ],
+        "R2": [
+          [
+            0.0,
+            55.0,
+            0.01499104214671629
+          ],
+          [
+            83.7,
+            212.0,
+            0.1718970107453763
+          ]
+        ],
+        "R3": [
+          [
+            0.0,
+            57.0,
+            0.10859189296212556
+          ],
+          [
+            85.9,
+            212.0,
+            0.10697140831709823
+          ]
+        ]
+      },
+      "nearest": [
+        0.12014365347567946,
+        74.875,
+        "Kael | Spalle",
+        [
+          -0.24609322138167872,
+          -0.11366440812709211,
+          1.3972305059432983
+        ]
+      ],
+      "intersections": [],
+      "limbs": [],
+      "sole_mm": 0.011692854689590585,
+      "min_floor_mm": -0.04796042485399887,
+      "min_shoe_mm": -0.039206541259773076,
+      "release_bound_mm": -50.00236321473572,
+      "miss_clearance_mm": null,
+      "carriage_error": 0.0,
+      "reopen": 0.0,
+      "refine": {
+        "center_6000Hz": 74.9,
+        "center_60000Hz": 74.88
+      }
+    },
+    "Q_Lato": {
+      "stop_frame": null,
+      "ready_frame": 208.2,
+      "angle": 0,
+      "travel_cm": 479.99999999999983,
+      "lock_cm": 399.99999999999983,
+      "ready_error": 9.632638106378345e-36,
+      "foot": {
+        "L1": [
+          [
+            0.0,
+            53.0,
+            0.023561200395128257
+          ],
+          [
+            82.2,
+            212.0,
+            0.10230934135215997
+          ]
+        ],
+        "L2": [
+          [
+            0.0,
+            55.0,
+            0.015050425459492603
+          ],
+          [
+            83.8,
+            212.0,
+            0.04261668601700906
+          ]
+        ],
+        "L3": [
+          [
+            0.0,
+            57.0,
+            0.10865068441005339
+          ],
+          [
+            86.0,
+            212.0,
+            0.004860246212934539
+          ]
+        ],
+        "R1": [
+          [
+            0.0,
+            53.0,
+            0.023561200395128257
+          ],
+          [
+            82.2,
+            212.0,
+            0.10054106197990141
+          ]
+        ],
+        "R2": [
+          [
+            0.0,
+            55.0,
+            0.015050425459492603
+          ],
+          [
+            83.8,
+            212.0,
+            0.03922722759628261
+          ]
+        ],
+        "R3": [
+          [
+            0.0,
+            57.0,
+            0.10865068441005339
+          ],
+          [
+            86.0,
+            212.0,
+            0.005094715510930562
+          ]
+        ]
+      },
+      "nearest": null,
+      "intersections": [],
+      "limbs": [],
+      "sole_mm": 0.45628233429833087,
+      "min_floor_mm": -0.06045887494110502,
+      "min_shoe_mm": -0.3494676202535629,
+      "release_bound_mm": 1508.6646075973765,
+      "miss_clearance_mm": 643.4445904940991,
+      "carriage_error": 0.0,
+      "reopen": 0.0
+    }
+  },
+  "inputs": {
+    "../Kael.glb": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+    "Mantis.glb": "b79c215a9381a3c0181949a5e2c3550ee2351a6bb596f5ba0278f191cf54d2cf",
+    "continuity.py": "58af4c2e9b9c8f023ebab83df5e7518d2ecc1b5f9b620353e65ddcca62f6c15d",
+    "stage.py": "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e",
+    "rules.h": "53c2611735805fa5227e338641e22af510a6c7eb69c0150585088bca58b65759",
+    "paired.py": "4871c640bbdbf3aa8ca200de65bbc0dc71ccc44369524836c9c715c7af847e7a",
+    "Floor.glb": "5c783930aa0207dfb66ebc68ac345e005a21aba2791f9d0befbef2df05150015",
+    "KaelArms.blend": "200d269df14cc07e642c18e086483f27dcd290518a6d6d13a46eb9ba31d149c4",
+    "Hit.blend": "e7a6abcf3fa35d1219d3d8371b1171619e7f46bdf808d898d99d4cd6293fbb72"
+  },
+  "rules": [
+    {
+      "hz": 30,
+      "case": "free",
+      "launch_tick": 29,
+      "land_tick": 42,
+      "ready_tick": 105,
+      "travel_cm": 480.0,
+      "drop_fraction": 1.0,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 30,
+      "case": "wall_example",
+      "launch_tick": 29,
+      "land_tick": 38,
+      "ready_tick": 101,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 30,
+      "case": "player_example",
+      "launch_tick": 29,
+      "land_tick": 38,
+      "ready_tick": 64,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.0
+    },
+    {
+      "hz": 60,
+      "case": "free",
+      "launch_tick": 57,
+      "land_tick": 83,
+      "ready_tick": 209,
+      "travel_cm": 480.0,
+      "drop_fraction": 1.0,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 60,
+      "case": "wall_example",
+      "launch_tick": 57,
+      "land_tick": 74,
+      "ready_tick": 200,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 60,
+      "case": "player_example",
+      "launch_tick": 57,
+      "land_tick": 74,
+      "ready_tick": 125,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.0
+    },
+    {
+      "hz": 120,
+      "case": "free",
+      "launch_tick": 114,
+      "land_tick": 165,
+      "ready_tick": 417,
+      "travel_cm": 480.0,
+      "drop_fraction": 1.0,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 120,
+      "case": "wall_example",
+      "launch_tick": 114,
+      "land_tick": 148,
+      "ready_tick": 400,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 120,
+      "case": "player_example",
+      "launch_tick": 114,
+      "land_tick": 148,
+      "ready_tick": 250,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.0
+    }
+  ],
+  "rule_variants_only": [
+    {
+      "hz": 30,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 101.7667844523
+    },
+    {
+      "hz": 30,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 101.7667844523
+    },
+    {
+      "hz": 30,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 108.29402774568
+    },
+    {
+      "hz": 30,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 108.29402774568
+    },
+    {
+      "hz": 30,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 180.0
+    },
+    {
+      "hz": 30,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 180.0
+    },
+    {
+      "hz": 30,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 91.428571428571
+    },
+    {
+      "hz": 30,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 91.428571428571
+    },
+    {
+      "hz": 30,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 96.66290019492
+    },
+    {
+      "hz": 30,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 96.66290019492
+    },
+    {
+      "hz": 30,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 160.0
+    },
+    {
+      "hz": 30,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 160.0
+    },
+    {
+      "hz": 30,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 81.83606557377
+    },
+    {
+      "hz": 30,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 81.83606557377
+    },
+    {
+      "hz": 30,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 86.00462291181
+    },
+    {
+      "hz": 30,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 86.00462291181
+    },
+    {
+      "hz": 30,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 38,
+      "ready_tick": 101,
+      "residual_height_cm": 132.76595744681
+    },
+    {
+      "hz": 30,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 38,
+      "ready_tick": 64,
+      "residual_height_cm": 132.76595744681
+    },
+    {
+      "hz": 60,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 74,
+      "ready_tick": 200,
+      "residual_height_cm": 101.7667844523
+    },
+    {
+      "hz": 60,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 74,
+      "ready_tick": 125,
+      "residual_height_cm": 101.7667844523
+    },
+    {
+      "hz": 60,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 74,
+      "ready_tick": 200,
+      "residual_height_cm": 108.29402774568
+    },
+    {
+      "hz": 60,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 74,
+      "ready_tick": 125,
+      "residual_height_cm": 108.29402774568
+    },
+    {
+      "hz": 60,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 74,
+      "ready_tick": 200,
+      "residual_height_cm": 180.0
+    },
+    {
+      "hz": 60,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 74,
+      "ready_tick": 125,
+      "residual_height_cm": 180.0
+    },
+    {
+      "hz": 60,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 74,
+      "ready_tick": 200,
+      "residual_height_cm": 91.428571428571
+    },
+    {
+      "hz": 60,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 74,
+      "ready_tick": 125,
+      "residual_height_cm": 91.428571428571
+    },
+    {
+      "hz": 60,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 74,
+      "ready_tick": 200,
+      "residual_height_cm": 96.66290019492
+    },
+    {
+      "hz": 60,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 74,
+      "ready_tick": 125,
+      "residual_height_cm": 96.66290019492
+    },
+    {
+      "hz": 60,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 74,
+      "ready_tick": 200,
+      "residual_height_cm": 160.0
+    },
+    {
+      "hz": 60,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 74,
+      "ready_tick": 125,
+      "residual_height_cm": 160.0
+    },
+    {
+      "hz": 60,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 75,
+      "ready_tick": 201,
+      "residual_height_cm": 81.83606557377
+    },
+    {
+      "hz": 60,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 75,
+      "ready_tick": 126,
+      "residual_height_cm": 81.83606557377
+    },
+    {
+      "hz": 60,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 75,
+      "ready_tick": 201,
+      "residual_height_cm": 86.00462291181
+    },
+    {
+      "hz": 60,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 75,
+      "ready_tick": 126,
+      "residual_height_cm": 86.00462291181
+    },
+    {
+      "hz": 60,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 75,
+      "ready_tick": 201,
+      "residual_height_cm": 132.76595744681
+    },
+    {
+      "hz": 60,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 75,
+      "ready_tick": 126,
+      "residual_height_cm": 132.76595744681
+    },
+    {
+      "hz": 120,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 147,
+      "ready_tick": 399,
+      "residual_height_cm": 101.7667844523
+    },
+    {
+      "hz": 120,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 147,
+      "ready_tick": 249,
+      "residual_height_cm": 101.7667844523
+    },
+    {
+      "hz": 120,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 147,
+      "ready_tick": 399,
+      "residual_height_cm": 108.29402774568
+    },
+    {
+      "hz": 120,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 147,
+      "ready_tick": 249,
+      "residual_height_cm": 108.29402774568
+    },
+    {
+      "hz": 120,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 147,
+      "ready_tick": 399,
+      "residual_height_cm": 180.0
+    },
+    {
+      "hz": 120,
+      "lock_cm": 368.0,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 147,
+      "ready_tick": 249,
+      "residual_height_cm": 180.0
+    },
+    {
+      "hz": 120,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 148,
+      "ready_tick": 400,
+      "residual_height_cm": 91.428571428571
+    },
+    {
+      "hz": 120,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 148,
+      "ready_tick": 250,
+      "residual_height_cm": 91.428571428571
+    },
+    {
+      "hz": 120,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 148,
+      "ready_tick": 400,
+      "residual_height_cm": 96.66290019492
+    },
+    {
+      "hz": 120,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 148,
+      "ready_tick": 250,
+      "residual_height_cm": 96.66290019492
+    },
+    {
+      "hz": 120,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 148,
+      "ready_tick": 400,
+      "residual_height_cm": 160.0
+    },
+    {
+      "hz": 120,
+      "lock_cm": 400.0,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 148,
+      "ready_tick": 250,
+      "residual_height_cm": 160.0
+    },
+    {
+      "hz": 120,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 0,
+      "player": false,
+      "stop_tick": 149,
+      "ready_tick": 401,
+      "residual_height_cm": 81.83606557377
+    },
+    {
+      "hz": 120,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 0,
+      "player": true,
+      "stop_tick": 149,
+      "ready_tick": 251,
+      "residual_height_cm": 81.83606557377
+    },
+    {
+      "hz": 120,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 25,
+      "player": false,
+      "stop_tick": 149,
+      "ready_tick": 401,
+      "residual_height_cm": 86.00462291181
+    },
+    {
+      "hz": 120,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 25,
+      "player": true,
+      "stop_tick": 149,
+      "ready_tick": 251,
+      "residual_height_cm": 86.00462291181
+    },
+    {
+      "hz": 120,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 60,
+      "player": false,
+      "stop_tick": 149,
+      "ready_tick": 401,
+      "residual_height_cm": 132.76595744681
+    },
+    {
+      "hz": 120,
+      "lock_cm": 436.92307692308,
+      "ledge_angle_deg": 60,
+      "player": true,
+      "stop_tick": 149,
+      "ready_tick": 251,
+      "residual_height_cm": 132.76595744681
+    }
+  ],
+  "extra": {
+    "B_Centro": {
+      "body_cross": {
+        "boots": [],
+        "cuffs_torso": [],
+        "hand_pants": [],
+        "hand_tunic": [],
+        "hand_leather": [],
+        "hand_shoulders": [],
+        "hem_leather": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "hem_cuff": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "final_player_vertex_mm": 171.99155688285828,
+      "wrist_step_240mm": 13.0476061646091,
+      "chest_step_240mm": 24.799995701892282
+    },
+    "B_Vicino": {
+      "body_cross": {
+        "boots": [],
+        "cuffs_torso": [],
+        "hand_pants": [],
+        "hand_tunic": [],
+        "hand_leather": [],
+        "hand_shoulders": [],
+        "hem_leather": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "hem_cuff": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "final_player_vertex_mm": 161.66946291923523,
+      "wrist_step_240mm": 13.053229721259374,
+      "chest_step_240mm": 24.799995701892282
+    },
+    "B_Lontano": {
+      "body_cross": {
+        "boots": [],
+        "cuffs_torso": [],
+        "hand_pants": [],
+        "hand_tunic": [],
+        "hand_leather": [],
+        "hand_shoulders": [],
+        "hem_leather": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "hem_cuff": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "final_player_vertex_mm": 161.67359054088593,
+      "wrist_step_240mm": 13.047670503616876,
+      "chest_step_240mm": 24.799995701892282
+    },
+    "Q_Lato": {
+      "body_cross": {
+        "boots": [],
+        "cuffs_torso": [],
+        "hand_pants": [],
+        "hand_tunic": [],
+        "hand_leather": [],
+        "hand_shoulders": [],
+        "hem_leather": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "hem_cuff": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "final_player_vertex_mm": 1685.2189302444458,
+      "wrist_step_240mm": 23.97959945813774,
+      "chest_step_240mm": 23.21628316209113
+    }
+  }
+}
