@@ -372,6 +372,30 @@
       "sha": "774ef6163f5faff2e5fa911a00f95a7088421371",
       "source": "ContentSource/KaelHit/Defeat/studio.blend",
       "comment": 7997614264
+    },
+    "230F": {
+      "pr": 230,
+      "issue": 229,
+      "branch": "codex/kael-sprint-01",
+      "sha": "5269e09f733bdc02a019801c72d35fa67cd7ca86",
+      "source": "ContentSource/KaelSprint/Block/studio.blend",
+      "comment": 7997920057
+    },
+    "226I": {
+      "pr": 226,
+      "issue": 225,
+      "branch": "codex/kael-svolta-continua-01",
+      "sha": "6cfcd187b91b999c19164667e4782338e40cf5bb",
+      "source": "ContentSource/KaelArc/Reversal/studio.blend",
+      "comment": 7998402080
+    },
+    "236S": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "5288e92b376fa62acc384dff23792a2333f45f08",
+      "source": "ContentSource/KaelHit/StrideGuard/studio.blend",
+      "comment": 7998671381
     }
   },
   "decisions": {

@@ -212,10 +212,16 @@ def followup():
         (C,'fine.morso','impatto letale → distacco → arresto','nessun riarmo con giocatore sconfitto','testa / zampe / gamba di Kael','236D','quattro distanze 117–140 cm. Corretto il secondo contatto a +12°. Rientro visivo proposto, logica arrestata'),
         (C,'risposta','danno non letale → prosecuzione del preavviso','danno letale e rimozione immediata, rifiuto del leggero','lama / Strisciante / mandibole / stivale','234R','4 entrate fra 125 e 140 cm, ±12°, morso a F97. 30 prove C++ isolate. Nessun ritardo della risoluzione')]:
         row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig='R02 47 + 22 + Valdris #115',source=PACKS[code]['blend'],group='sequenza')
-    for key,move,release,test in [
-        ('sprint','corsa → sprint → corsa','rilascio e ingresso in guardia','verificare il passaggio 400–650 e il comando di guardia'),
-        ('inversione','cambio input → frenata → nuova direzione','invertire asse e rilasciare','verificare traiettorie e appoggi fuori dal caso di Q')]:
-        row(K,'locale.'+key,move,release,'Kael / terreno','in lavorazione' if key=='sprint' else TODO,'Animazione · '+test,229 if key=='sprint' else 225,source='#229 · 7997509975' if key=='sprint' else '',group='studio locale')
+    for who,key,move,release,pair,code,rig,limit in [
+        (K,'sprint','corsa → sprint → guardia sul passo → corsa','pressione breve e lunga, rilascio Shift in appoggio','presa / arma / corsa','230F','R02 47 + Valdris #115','quattro frenate. Punta 1.309 → 48,1 mm a 240 Hz. Rampa del centro da misurare'),
+        (K,'inversione','corsa 400 → inversione → nuova direzione','±90°, ±135°, due versi indietro e due rilasci dopo 17 fotogrammi','rotazione / suole / terreno','226I','R02 17','otto percorsi. Deriva entro 0,521 mm a 960 Hz. Yaw dopo il rilascio da misurare'),
+        (K,'passo.guardia','passo laterale armato → F → risposta → ripresa','F anticipata, tardiva e rilasciata prima del morso','spada / polso / ferita / stivali','236S','R02 47 + 22 + Valdris #115','tre contatti a 42–57 cm/s e un mancato. Guardia logica indipendente dalla posizione delle mani'),
+        (C,'passo.morso','preavviso → morso → ritiro sul passo','Kael in movimento a 110–123 cm, uscita da portata e rincorsa breve','testa / zampe / stivale / suolo','236S','22 + R02 47 + Valdris #115','F97 denti a 0,157–0,240 mm, oltre 105 mm nel mancato. A 110 cm il minimo anticipa la decisione di 3,39 ms')]:
+        row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+    for who,key,move,release,pair,code,issue,test in [
+        ('abyss_ossuary_tick','zecca.passo','mira → balzo → presa di contatto','passo ancora in corso, uscita e mancato','mandibola / stivale / Kael','216P',215,'verificare il ritardo visivo dopo lo sweep quando lo stivale continua a spostarsi'),
+        ('abyss_marrow_ram','ariete.ritorno','recupero → rientro verso origine','interruzione del ritorno','spalla / testa / zoccoli / ostacolo','220P',219,'verificare gli incroci sulle spalle e fermare i passi sullo stop del centro')]:
+        row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,issue,source=PACKS[code]['blend'],group='studio locale')
 
 def gameplay():
     runtime=content(RUNTIME,PREVIEW)
@@ -515,6 +521,9 @@ def generate():
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
         'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
         'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224','224P']}
+    for code,links in [('230F',('sprint','guardia')),('226I',('movimento',)),('236S',('impatto','guardia','vicino','rincorsa','ferita'))]:
+        for case in links:
+            relations[case].append(code)
     relations['leggero']=['208A','234R']
     relations['sconfitta']=['236D']
     relations['pesante']=['208P']

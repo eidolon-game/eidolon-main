@@ -72,7 +72,7 @@ class Review(unittest.TestCase):
                          {m.K,'abyss_mine_borer'})
 
     def test_bite_branches(self):
-        for code in ('236E','240B','236D'):
+        for code in ('236E','240B','236D','236S'):
             rows=[r for r in self.rows if r['prova'].split()[:1]==[code]]
             self.assertEqual({r['asset'] for r in rows},{m.K,m.C})
             self.assertEqual(len(rows),2)
@@ -89,7 +89,7 @@ class Review(unittest.TestCase):
             self.assertNotEqual(rows['UE.'+clip]['fonte'],rows['scena.'+clip]['fonte'])
 
     def test_updated_sequences(self):
-        for key,code in [('ripeti','208C'),('devia','208C'),('bersaglio','236M'),('varco.armato','214A'),('salto.corsa','212J'),('passo','226W'),('C','208E'),('DE','208D'),('FG','208B'),('J','208V'),('K','208V'),('L','208V'),('pesante','208P'),('risposta','234R'),('ferita.uscita','236E'),('zampa','236E'),('ferita.Q','240B'),('rincorsa','240B'),('sconfitta','236D'),('fine.morso','236D')]:
+        for key,code in [('ripeti','208C'),('devia','208C'),('bersaglio','236M'),('varco.armato','214A'),('salto.corsa','212J'),('passo','226W'),('C','208E'),('DE','208D'),('FG','208B'),('J','208V'),('K','208V'),('L','208V'),('pesante','208P'),('risposta','234R'),('ferita.uscita','236E'),('zampa','236E'),('ferita.Q','240B'),('rincorsa','240B'),('sconfitta','236D'),('fine.morso','236D'),('sprint','230F'),('inversione','226I'),('passo.guardia','236S'),('passo.morso','236S')]:
             rec,=[r for r in self.rows if r['caso']=='locale.'+key]
             self.assertEqual(rec['esito'],m.BL)
             self.assertEqual(rec['prova'].split()[0],code)
@@ -122,6 +122,23 @@ class Review(unittest.TestCase):
                 self.assertEqual(checks['regression']['Letale']['disappearance_B'],78)
                 self.assertEqual(sum(r['at']==97 for r in checks['contact'].values()),5)
                 self.assertTrue(all(not r['pairs'] for r in checks['contact'].values()))
+    def test_motion(self):
+        def read(code):
+            ref=m.PACKS[code]
+            return json.loads(m.git('show',ref['sha']+':'+ref['source'].replace('studio.blend','proof/checks.json')))
+        turn=read('226I')
+        self.assertEqual(len(turn['tests']),8)
+        self.assertTrue(all(not r['skin']['hits'] and r['B']['sole']['drift_mm']<.55 for r in turn['tests'].values()))
+        self.assertEqual(turn['input']['scenarios'],144)
+        sprint=read('230F')
+        self.assertEqual(sprint['cpp']['cases'],48)
+        self.assertTrue(all(r['B']['peak_tip_mm']<50 for r in sprint['clips'].values()))
+        guard=read('236S')
+        self.assertEqual(len(guard['cpp']),48)
+        self.assertEqual(len(guard['cases']),4)
+        self.assertTrue(all(not r['pairB']['pairs'] and not r['pairB']['self'] for r in guard['cases'].values()))
+        self.assertGreater(guard['at_f97']['Fuori']['mm'],100)
+        self.assertTrue(all(r['esito']==m.BLOCK for r in self.rows if r['tipo']=='runtime'))
     def test_evidence(self):
         used=set()
         for r in self.rows:

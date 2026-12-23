@@ -12,9 +12,9 @@ Filtrare per **asset** e **caso** insieme. La colonna tipo separa la sequenza ve
 | File storici e preview | 147 impronte dell'inventario Tools e 51 percorsi 3D della preview. Le versioni e i duplicati restano tracciabili a parte. |
 | Specifiche | 27 identità o posti a catalogo, 46 archetipi proposti, 81 articoli inclusi i 63 alias RPG riconciliati, 22 contratti di clip. |
 | Regia e ambienti | 84 scene incluse le 19 di storyboard, 30 voci cinematografiche, 200 contesti di piano, 47 elementi di livello, 13 profili NPC. |
-| Prove | 50 pacchetti A/B, 65 casi su 16 riferimenti. Ai 18 iniziali si aggiungono le dita di #208, il rientro di #232, il contatto e la schivata di #236, il passaggio di #214, parete, presa, Q da fermo, Q in frenata, Q contro ostacolo e Q posteriore di #208, la guardia di #236 e le prove della Zecca contro pietra e con Kael di #216, oltre alle coppie Mantide–Kael di #218, Ariete–Kael di #220, Sanguisuga–Kael di #222 e Perforatore–Kael di #224. Il [confronto armato](../Armed/README.md) aggiunge quattro casi di #244. Seguono [Q ripetuta e deviazione](../Chain/README.md), [morso in movimento](https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7993323662) e [passaggio armato](https://github.com/eidolon-game/eidolon-main/issues/213#issuecomment-7993727160). |
+| Prove | 53 pacchetti A/B, 69 casi su 16 riferimenti. Ai 18 iniziali si aggiungono le dita di #208, il rientro di #232, il contatto e la schivata di #236, il passaggio di #214, parete, presa, Q da fermo, Q in frenata, Q contro ostacolo e Q posteriore di #208, la guardia di #236 e le prove della Zecca contro pietra e con Kael di #216, oltre alle coppie Mantide–Kael di #218, Ariete–Kael di #220, Sanguisuga–Kael di #222 e Perforatore–Kael di #224. Il [confronto armato](../Armed/README.md) aggiunge quattro casi di #244. Seguono [Q ripetuta e deviazione](../Chain/README.md), [morso in movimento](https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7993323662) e [passaggio armato](https://github.com/eidolon-game/eidolon-main/issues/213#issuecomment-7993727160). |
 
-Le 1.013 righe comprendono anche suoni, luoghi, obiettivi e varianti. Totali per livello in evidence.json. **65** verifiche limitate a Blender, **1** studio locale da fare, **765** blocchi e **181** esclusioni motivate. Lo sprint in guardia è [in lavorazione](https://github.com/eidolon-game/eidolon-main/issues/229#issuecomment-7997509975). Zero pronti all'import, importati in UE o verificati in gameplay a questa revisione. La verifica del file non sostituisce la revisione artistica. Un caso Blender può avere documentato un limite, ad esempio un impatto a distanza fissa o un ritardo di inseguimento.
+Le 1.017 righe comprendono anche suoni, luoghi, obiettivi e varianti. Totali per livello in evidence.json. **69** verifiche limitate a Blender, **2** studi locali da fare, **765** blocchi e **181** esclusioni motivate. Zero pronti all'import, importati in UE o verificati in gameplay a questa revisione. La verifica del file non sostituisce la revisione artistica. Un caso Blender può avere documentato un limite, ad esempio un impatto a distanza fissa o un ritardo di inseguimento.
 
 ### Decisioni aperte e lavoro indipendente
 
@@ -47,7 +47,13 @@ La sequenza [C](../Arch/README.md) riprende la posa alla parete e arriva all’a
 - [Q e rincorsa](https://github.com/eidolon-game/eidolon-main/issues/239#issuecomment-7997326552). Quattro percorsi in rettilineo. Lo Strisciante riprende la distanza di attacco. In C++ isolato il preavviso successivo comincia uno o due tick dopo l'ultimo passo misurabile.
 - [Sconfitta](https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7997614264). Due guardie e due passi laterali. Il codice arresta il movimento e toglie la guardia. La risposta di peso e il rientro delle mandibole sono proposte da valutare. Nessuna nuova regola di ripresa.
 
-Restano lavorabili in autonomia lo sprint interrotto e l'inversione. Filtrare studio locale per le rispettive righe. Le verifiche di danno in preview devono mantenere la risoluzione immediata. La sala di #244 usa regole di prova diverse. Gli stati bloccati per l'integrazione rimangono separati.
+### Cambi di direzione e guardia
+
+- [F durante lo sprint](https://github.com/eidolon-game/eidolon-main/issues/229#issuecomment-7997920057) mantiene il passo quando la spada sale. Le quattro prove includono il tocco breve e il rilascio di Shift a passo iniziato.
+- [Inversione senza Q](https://github.com/eidolon-game/eidolon-main/issues/225#issuecomment-7998402080) verifica l'appoggio e il rientro nel ciclo per otto percorsi. L'orientamento dopo il rilascio resta da misurare.
+- [Passo in guardia contro il morso](https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7998671381) riusa le gambe di Moving, conserva la presa e corregge il passaggio della testa fra le zampe in movimento. Include la rincorsa dopo l'uscita dalla portata. Separare le verifiche di danno in gioco dalle curve di risposta.
+
+Restano da provare il passo durante il morso della Zecca e il ritorno interrotto dell’Ariete. Filtrare studio locale per le rispettive righe. Le verifiche di danno in preview devono mantenere la risoluzione immediata. La sala di #244 usa regole di prova diverse. Gli stati bloccati per l'integrazione rimangono separati.
 
 ## Riproduzione
 
