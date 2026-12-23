@@ -50,7 +50,7 @@ private:
     void TickSwing();
     void TickBars();
     void Footfalls(bool Walking);
-    void Emit(const EidolonMinuteAudio::Result& Result);
+    void Emit(const EidolonMinuteAudio::Result& Result, const FVector* StepPosition = nullptr);
     void Event(const TCHAR* Kind, const TCHAR* Detail = TEXT("-")) const;
     double Time() const;
 

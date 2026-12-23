@@ -37,6 +37,17 @@ namespace
     constexpr const TCHAR* Names[] = { TEXT("base"), TEXT("Jump"), TEXT("Dodge"), TEXT("Light"), TEXT("Hit") };
     constexpr double Lengths[] = { 0., Rules::JumpEnd, Rules::DodgeEnd, Rules::SwingEnd, Rules::HitEnd };
     const FName Grip(TEXT("RecruitGrip_R"));
+    // Imported skeleton names measured by Windows (#250). GLB names are diagnostic only.
+    const FName GripBone(TEXT("Hand_R"));
+    const FName FootBones[] = { TEXT("Foot_L"), TEXT("Foot_R") };
+
+    void ReportBone(const USkeletalMeshComponent& Body, FName Imported, FName Source)
+    {
+        const int32 Index = Body.GetBoneIndex(Imported);
+        const FName Parent = Index != INDEX_NONE ? Body.GetParentBone(Imported) : NAME_None;
+        UE_LOG(LogTemp, Display, TEXT("EIDOLON_RIG bone=%s index=%d parent=%s source=%s source_index=%d"),
+            *Imported.ToString(), Index, *Parent.ToString(), *Source.ToString(), Body.GetBoneIndex(Source));
+    }
 
     template<class T>
     T* LoadSceneAsset(const FString& Name)
@@ -112,8 +123,17 @@ void UFirstDescentSceneComponent::Setup(AEidolonCharacter& Player)
         Event(Usable ? TEXT("clip_bound") : TEXT("clip_missing_or_incompatible"), Names[I]);
     }
     auto* Model = LoadSceneAsset<UStaticMesh>(TEXT("SM_ValdrisRecruitSword"));
+    if (Mesh && bDiagnose)
+    {
+        ReportBone(*Body, GripBone, TEXT("Hand.R"));
+        ReportBone(*Body, FootBones[0], TEXT("Foot.L"));
+        ReportBone(*Body, FootBones[1], TEXT("Foot.R"));
+        UE_LOG(LogTemp, Display, TEXT("EIDOLON_RIG socket=%s exists=%d bone=%s"),
+            *Grip.ToString(), int32(Body->DoesSocketExist(Grip)), *Body->GetSocketBoneName(Grip).ToString());
+    }
     // The local Windows socket is the grip centre, +Z along the blade. No guessed bone fallback.
-    if (Mesh && Model && Body->DoesSocketExist(Grip) && Body->GetSocketBoneName(Grip) == FName(TEXT("Hand.R"))
+    if (Mesh && Model && Body->GetBoneIndex(GripBone) != INDEX_NONE
+        && Body->DoesSocketExist(Grip) && Body->GetSocketBoneName(Grip) == GripBone
         && FMath::Abs(Model->GetBounds().BoxExtent.Z * 2. - 102.2) < .5)
     {
         auto* Weapon = NewObject<UStaticMeshComponent>(&Player);
@@ -149,7 +169,7 @@ void UFirstDescentSceneComponent::Spawned(AEidolonArenaEnemy& Target)
     if (Audio.Spawn(1, EnemyId)) Event(TEXT("spawn"));
 }
 
-void UFirstDescentSceneComponent::Emit(const Sfx::Result& Result)
+void UFirstDescentSceneComponent::Emit(const Sfx::Result& Result, const FVector* StepPosition)
 {
     if (Result.FadeWindup && Warning.IsValid()) Warning->FadeOut(.04f, 0.f);
     for (unsigned I = 0; I < Result.Count; ++I)
@@ -166,7 +186,13 @@ void UFirstDescentSceneComponent::Emit(const Sfx::Result& Result)
                 if (auto* Crawler = Cast<AEidolonFirstDescentCrawler>(Enemy.Get())) At = Crawler->ThroatReference();
         }
         if (Cue.At == Sfx::Point::LeftFoot || Cue.At == Sfx::Point::RightFoot)
-            At = Hero->GetMesh()->GetSocketLocation(FName(Cue.At == Sfx::Point::LeftFoot ? TEXT("Foot.L") : TEXT("Foot.R")));
+        {
+            if (!StepPosition) continue;
+            At = *StepPosition;
+            if (bDiagnose)
+                UE_LOG(LogTemp, Display, TEXT("EIDOLON_RIG step=%u bone=%s x=%.3f y=%.3f z=%.3f"),
+                    StepId, *FootBones[Cue.At == Sfx::Point::LeftFoot ? 0 : 1].ToString(), At.X, At.Y, At.Z);
+        }
         auto* Playing = UGameplayStatics::SpawnSoundAtLocation(this, Sounds[Index], At, FRotator::ZeroRotator, Cue.Gain);
         if (Cue.Clip == Sfx::Sound::Windup) Warning = Playing;
         Event(Playing ? TEXT("sound_spawned") : TEXT("sound_failed"), UTF8_TO_TCHAR(Sfx::Catalog[Index].Event));
@@ -366,12 +392,16 @@ void UFirstDescentSceneComponent::Footfalls(bool Walking)
     auto* Body = Hero->GetMesh();
     for (int32 I = 0; I < 2; ++I)
     {
-        const FName Bone(I ? TEXT("Foot.R") : TEXT("Foot.L"));
-        if (!Body->DoesSocketExist(Bone)) continue;
-        const double Height = Body->GetSocketLocation(Bone).Z - Body->GetComponentLocation().Z;
+        const FName Bone = FootBones[I];
+        if (Body->GetBoneIndex(Bone) == INDEX_NONE) continue;
+        const FVector Position = Body->GetBoneLocation(Bone, EBoneSpaces::WorldSpace);
+        const double Height = Position.Z - Body->GetComponentLocation().Z;
         const bool Low = Height < (bFootLow[I] ? 15. : 11.);
         if (Walking && Low && !bFootLow[I])
-            Emit(Audio.Step({1, 1, ++StepId}, I ? Sfx::Point::RightFoot : Sfx::Point::LeftFoot, true, false));
+        {
+            const auto Foot = I ? Sfx::Point::RightFoot : Sfx::Point::LeftFoot;
+            Emit(Audio.Step({1, 1, ++StepId}, Foot, true, false), &Position);
+        }
         bFootLow[I] = Low;
     }
 }
