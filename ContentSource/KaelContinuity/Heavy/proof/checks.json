@@ -1,0 +1,627 @@
+{
+  "blender": "4.3.2",
+  "source": "f3987cfe5fa03a0a155002aa2ab32e09130b12d4875b23a35820119caacefbb4",
+  "body": {
+    "ACentro": {
+      "extent": [
+        0.6153879125540151,
+        1.8606619856322861
+      ],
+      "blade": {},
+      "fixed_hand": {
+        "Grip core/Kael | Oliva": [
+          115,
+          0.0,
+          57.0
+        ]
+      },
+      "socket_error": 1.080334186553955e-06,
+      "self_120hz": {
+        "pairs": 103,
+        "overlap": {}
+      }
+    },
+    "BCentro": {
+      "extent": [
+        0.600040144191897,
+        2.2607955427183937
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.087784767150879e-06,
+      "self_120hz": {
+        "pairs": 103,
+        "overlap": {}
+      }
+    },
+    "BStretto": {
+      "extent": [
+        0.5963229619135364,
+        2.260795563439676
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.080334186553955e-06,
+      "self_120hz": {
+        "pairs": 103,
+        "overlap": {}
+      }
+    },
+    "BLato": {
+      "extent": [
+        0.5986688224512998,
+        2.2607956117473167
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.0728836059570312e-06,
+      "self_120hz": {
+        "pairs": 103,
+        "overlap": {}
+      }
+    },
+    "BIncontro": {
+      "extent": [
+        0.5945213324093849,
+        2.2607954356340763
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.0728836059570312e-06,
+      "self_120hz": {
+        "pairs": 103,
+        "overlap": {}
+      }
+    },
+    "BDiagonale": {
+      "extent": [
+        0.5695142241854906,
+        2.2607955032837417
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.087784767150879e-06,
+      "self_120hz": {
+        "pairs": 103,
+        "overlap": {}
+      }
+    },
+    "BVuoto": {
+      "extent": [
+        0.5998367596771573,
+        2.2607955789509315
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.0728836059570312e-06,
+      "self_120hz": {
+        "pairs": 103,
+        "overlap": {}
+      }
+    }
+  },
+  "contact": {
+    "ACentro": {
+      "samples": 1133,
+      "intersections": 49,
+      "first_last": [
+        28.72,
+        28.8
+      ],
+      "lower_bound_mm": 0.0,
+      "gap_mm": 0.0,
+      "at_frame": 28.75,
+      "start_m": 1.3999999710491722,
+      "reach_m": 1.3999999710491722,
+      "yaw": 0,
+      "offset_deg": 0.0
+    },
+    "AStretto": {
+      "samples": 1093,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 0.0,
+      "gap_mm": null,
+      "at_frame": null,
+      "start_m": 1.2600000651251686,
+      "reach_m": null,
+      "yaw": -6,
+      "offset_deg": 0.0
+    },
+    "ALato": {
+      "samples": 1093,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 0.0,
+      "gap_mm": null,
+      "at_frame": null,
+      "start_m": 1.369999968231159,
+      "reach_m": null,
+      "yaw": 7,
+      "offset_deg": 0.0
+    },
+    "AIncontro": {
+      "samples": 1093,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 16.778861784250587,
+      "gap_mm": null,
+      "at_frame": null,
+      "start_m": 2.2758455402945974,
+      "reach_m": null,
+      "yaw": 0,
+      "offset_deg": 0.0
+    },
+    "ADiagonale": {
+      "samples": 1093,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 14.625974982827806,
+      "gap_mm": null,
+      "at_frame": null,
+      "start_m": 2.3358458545658034,
+      "reach_m": null,
+      "yaw": -5,
+      "offset_deg": 0.0
+    },
+    "AVuoto": {
+      "samples": 229,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 608.9210061808818,
+      "gap_mm": null,
+      "at_frame": null,
+      "start_m": 2.700000081238922,
+      "reach_m": null,
+      "yaw": 0,
+      "offset_deg": 0.0
+    },
+    "BCentro": {
+      "samples": 1133,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 0.0,
+      "gap_mm": 0.29554584762081504,
+      "at_frame": 25.987,
+      "start_m": 1.3999999710491722,
+      "reach_m": 1.3999999710491722,
+      "yaw": 0,
+      "offset_deg": 0.14411
+    },
+    "BStretto": {
+      "samples": 1133,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 0.0,
+      "gap_mm": 0.36661577178165317,
+      "at_frame": 25.061,
+      "start_m": 1.2600000651251686,
+      "reach_m": 1.2600000651251686,
+      "yaw": -6,
+      "offset_deg": -2.526
+    },
+    "BLato": {
+      "samples": 1133,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 0.0,
+      "gap_mm": 0.39000771357677877,
+      "at_frame": 27.729,
+      "start_m": 1.369999968231159,
+      "reach_m": 1.369999968231159,
+      "yaw": 7,
+      "offset_deg": -0.83478
+    },
+    "BIncontro": {
+      "samples": 1133,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 0.0,
+      "gap_mm": 0.3689706209115684,
+      "at_frame": 26.032,
+      "start_m": 2.2758455402945974,
+      "reach_m": 1.4948857064079442,
+      "yaw": 0,
+      "offset_deg": -3.70832
+    },
+    "BDiagonale": {
+      "samples": 1133,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 0.0,
+      "gap_mm": 0.3124756913166493,
+      "at_frame": 24.978,
+      "start_m": 2.3358458545658034,
+      "reach_m": 1.5865055632438478,
+      "yaw": -5,
+      "offset_deg": -6.83291
+    },
+    "BVuoto": {
+      "samples": 229,
+      "intersections": 0,
+      "first_last": [],
+      "lower_bound_mm": 612.5060198576286,
+      "gap_mm": null,
+      "at_frame": null,
+      "start_m": 2.700000081238922,
+      "reach_m": null,
+      "yaw": 0,
+      "offset_deg": 0.0
+    }
+  },
+  "gait_240hz": {
+    "ACentro": {
+      "reopen": 0.0,
+      "hero_return": 0.0,
+      "root": 0.0,
+      "sole_mm": 0.000985748722232207,
+      "min_z_mm": -0.0006490024588856613,
+      "foot_mm": 0.0,
+      "min_support": 6,
+      "wrist_step_mm": 18.37226451299406,
+      "tip_step_mm": 52.951840508628656,
+      "grip_drift_mm": 0.00016475347228925093,
+      "grip_max_mm": [
+        1.5437371330335736,
+        0.011659334631985985,
+        1.26484758220613,
+        2.0086204167455435,
+        7.565949112176895,
+        13.44478689134121
+      ],
+      "grip_min_mm": [
+        1.5436693793162704,
+        0.011475526662252378,
+        1.2647777330130339,
+        2.0085216965526342,
+        7.565874140709639,
+        13.444620184600353
+      ]
+    },
+    "BCentro": {
+      "reopen": 0.0,
+      "hero_return": 0.0,
+      "root": 0.0,
+      "sole_mm": 0.000955307843476939,
+      "min_z_mm": -0.0006988721565903688,
+      "foot_mm": 0.0,
+      "min_support": 6,
+      "wrist_step_mm": 33.60424489828445,
+      "tip_step_mm": 86.21526859741614,
+      "grip_drift_mm": 0.00012481577791282678,
+      "grip_max_mm": [
+        1.6205613501369953,
+        0.49058557488024235,
+        0.5645779310725629,
+        0.475911219837144,
+        0.5758608458563685,
+        0.43910223757848144
+      ],
+      "grip_min_mm": [
+        1.6204179264605045,
+        0.4904214874841273,
+        0.5644609918817878,
+        0.4758082504849881,
+        0.5756885511800647,
+        0.4388637316878885
+      ]
+    },
+    "BStretto": {
+      "reopen": 0.0,
+      "hero_return": 0.0,
+      "root": 0.0,
+      "sole_mm": 0.000955307843476939,
+      "min_z_mm": -0.0006988721565903688,
+      "foot_mm": 0.0,
+      "min_support": 6,
+      "wrist_step_mm": 33.60424489828445,
+      "tip_step_mm": 88.91133864027992,
+      "grip_drift_mm": 0.00012481577791282678,
+      "grip_max_mm": [
+        1.6205860301852226,
+        0.49058557488024235,
+        0.5645779310725629,
+        0.475911219837144,
+        0.5758738843724132,
+        0.43910276144742966
+      ],
+      "grip_min_mm": [
+        1.6204420244321227,
+        0.4904228844679892,
+        0.564462854526937,
+        0.47581008402630687,
+        0.5756657337769866,
+        0.4388637316878885
+      ]
+    },
+    "BLato": {
+      "reopen": 0.0,
+      "hero_return": 0.0,
+      "root": 0.0,
+      "sole_mm": 0.000955307843476939,
+      "min_z_mm": -0.0006988721565903688,
+      "foot_mm": 0.0,
+      "min_support": 6,
+      "wrist_step_mm": 33.60424489828445,
+      "tip_step_mm": 87.19097909264926,
+      "grip_drift_mm": 0.00012481577791282678,
+      "grip_max_mm": [
+        1.6205613501369953,
+        0.49058557488024235,
+        0.5645891651511192,
+        0.475911219837144,
+        0.5759828491136432,
+        0.43910223757848144
+      ],
+      "grip_min_mm": [
+        1.6204420244321227,
+        0.4904228844679892,
+        0.564453424885869,
+        0.47578205703757703,
+        0.5756885511800647,
+        0.4388637316878885
+      ]
+    },
+    "BIncontro": {
+      "reopen": 0.0,
+      "hero_return": 0.0,
+      "root": 0.0,
+      "sole_mm": 0.000955307843476939,
+      "min_z_mm": -0.0006988721565903688,
+      "foot_mm": 0.00036019363267002984,
+      "min_support": 3,
+      "wrist_step_mm": 33.60424489828445,
+      "tip_step_mm": 90.29049918709505,
+      "grip_drift_mm": 0.00012481577791282678,
+      "grip_max_mm": [
+        1.6205613501369953,
+        0.49058557488024235,
+        0.5645779310725629,
+        0.475911219837144,
+        0.5759151536040008,
+        0.43910223757848144
+      ],
+      "grip_min_mm": [
+        1.620363094843924,
+        0.4904143279418349,
+        0.5644533666782081,
+        0.47580079990439117,
+        0.5756884929724038,
+        0.4388637316878885
+      ]
+    },
+    "BDiagonale": {
+      "reopen": 0.0,
+      "hero_return": 0.0,
+      "root": 0.0,
+      "sole_mm": 0.000955307843476939,
+      "min_z_mm": -0.0006988721565903688,
+      "foot_mm": 0.0005045562014242813,
+      "min_support": 3,
+      "wrist_step_mm": 33.60424489828445,
+      "tip_step_mm": 93.94727179390051,
+      "grip_drift_mm": 0.00012481577791282678,
+      "grip_max_mm": [
+        1.6205613501369953,
+        0.49058557488024235,
+        0.5645912024192512,
+        0.47592242481186986,
+        0.5758608458563685,
+        0.4391063703224063
+      ],
+      "grip_min_mm": [
+        1.6204278217628598,
+        0.49040839076042175,
+        0.5644572083838284,
+        0.47579134115949273,
+        0.5756885511800647,
+        0.4388637316878885
+      ]
+    },
+    "BVuoto": {
+      "reopen": 0.0,
+      "hero_return": 0.0,
+      "root": 0.0,
+      "sole_mm": 0.000955307843476939,
+      "min_z_mm": -0.0006988721565903688,
+      "foot_mm": 0.0,
+      "min_support": 6,
+      "wrist_step_mm": 33.60424489828445,
+      "tip_step_mm": 86.35858463079043,
+      "grip_drift_mm": 0.0001283906689334451,
+      "grip_max_mm": [
+        1.6205613501369953,
+        0.49058557488024235,
+        0.5645779310725629,
+        0.475911219837144,
+        0.5758650368079543,
+        0.439123366959393
+      ],
+      "grip_min_mm": [
+        1.6204420244321227,
+        0.4904076340608299,
+        0.564462854526937,
+        0.47581008402630687,
+        0.5756780155934393,
+        0.4388637316878885
+      ]
+    }
+  },
+  "motion_240hz": {
+    "ACentro": {
+      "Hand.R": {
+        "step_deg": 2.2974325226101318,
+        "step_change_deg": 0.19237650545878787
+      },
+      "Forearm.R": {
+        "step_deg": 2.797149174716757,
+        "step_change_deg": 1.739419035629404
+      },
+      "Arm.R": {
+        "step_deg": 2.760321064846581,
+        "step_change_deg": 1.519482224933232
+      },
+      "Chest": {
+        "step_deg": 1.0986549672834651,
+        "step_change_deg": 0.07104306743409425
+      },
+      "Hand.L": {
+        "step_deg": 1.0266018611872665,
+        "step_change_deg": 0.09313721574094738
+      }
+    },
+    "BCentro": {
+      "Hand.R": {
+        "step_deg": 3.3485617433601305,
+        "step_change_deg": 0.3440250028381958
+      },
+      "Forearm.R": {
+        "step_deg": 4.278869786709704,
+        "step_change_deg": 0.5825901528559464
+      },
+      "Arm.R": {
+        "step_deg": 3.5251430068670637,
+        "step_change_deg": 0.49845520708250174
+      },
+      "Chest": {
+        "step_deg": 1.8173903007124772,
+        "step_change_deg": 0.11719999636928616
+      },
+      "Hand.L": {
+        "step_deg": 1.8966659415304077,
+        "step_change_deg": 0.1461880445722248
+      }
+    },
+    "BStretto": {
+      "Hand.R": {
+        "step_deg": 3.5731833646320097,
+        "step_change_deg": 0.4018330841157474
+      },
+      "Forearm.R": {
+        "step_deg": 4.278869786709704,
+        "step_change_deg": 0.5825901528559464
+      },
+      "Arm.R": {
+        "step_deg": 3.5251430068670637,
+        "step_change_deg": 0.49845520708250174
+      },
+      "Chest": {
+        "step_deg": 1.8173903007124772,
+        "step_change_deg": 0.11719999636928616
+      },
+      "Hand.L": {
+        "step_deg": 1.8966659415304077,
+        "step_change_deg": 0.1461880445722248
+      }
+    },
+    "BLato": {
+      "Hand.R": {
+        "step_deg": 3.430379930177578,
+        "step_change_deg": 0.3651394704751019
+      },
+      "Forearm.R": {
+        "step_deg": 4.278869786709704,
+        "step_change_deg": 0.5825901528559464
+      },
+      "Arm.R": {
+        "step_deg": 3.5251430068670637,
+        "step_change_deg": 0.49845520708250174
+      },
+      "Chest": {
+        "step_deg": 1.8173903007124772,
+        "step_change_deg": 0.11719999636928616
+      },
+      "Hand.L": {
+        "step_deg": 1.8966659415304077,
+        "step_change_deg": 0.1461880445722248
+      }
+    },
+    "BIncontro": {
+      "Hand.R": {
+        "step_deg": 3.6740629431283574,
+        "step_change_deg": 0.42761763311058826
+      },
+      "Forearm.R": {
+        "step_deg": 4.278869786709704,
+        "step_change_deg": 0.5825901528559464
+      },
+      "Arm.R": {
+        "step_deg": 3.5251430068670637,
+        "step_change_deg": 0.49845520708250174
+      },
+      "Chest": {
+        "step_deg": 1.8173903007124772,
+        "step_change_deg": 0.11719999636928616
+      },
+      "Hand.L": {
+        "step_deg": 1.8966659415304077,
+        "step_change_deg": 0.1461880445722248
+      }
+    },
+    "BDiagonale": {
+      "Hand.R": {
+        "step_deg": 3.9441932707862533,
+        "step_change_deg": 0.4959818438404544
+      },
+      "Forearm.R": {
+        "step_deg": 4.278869786709704,
+        "step_change_deg": 0.5825901528559464
+      },
+      "Arm.R": {
+        "step_deg": 3.5251430068670637,
+        "step_change_deg": 0.49845520708250174
+      },
+      "Chest": {
+        "step_deg": 1.8173903007124772,
+        "step_change_deg": 0.11719999636928616
+      },
+      "Hand.L": {
+        "step_deg": 1.8966659415304077,
+        "step_change_deg": 0.1461880445722248
+      }
+    },
+    "BVuoto": {
+      "Hand.R": {
+        "step_deg": 3.360565800690019,
+        "step_change_deg": 0.3471405024415641
+      },
+      "Forearm.R": {
+        "step_deg": 4.278869786709704,
+        "step_change_deg": 0.5825901528559464
+      },
+      "Arm.R": {
+        "step_deg": 3.5251430068670637,
+        "step_change_deg": 0.49845520708250174
+      },
+      "Chest": {
+        "step_deg": 1.8173903007124772,
+        "step_change_deg": 0.11719999636928616
+      },
+      "Hand.L": {
+        "step_deg": 1.8966659415304077,
+        "step_change_deg": 0.1461880445722248
+      }
+    }
+  },
+  "order": [
+    "palm",
+    "Thumb",
+    "Index",
+    "Middle",
+    "Ring",
+    "Little"
+  ],
+  "isolated_cpp": {
+    "first_command_tests": 23,
+    "first_repeat_tick": {
+      "30": 29,
+      "60": 58,
+      "120": 115
+    },
+    "hashes": {
+      "Reach.h": "fce60a60f66ac7e819cb56359a44bd3f109775b1ab66cc10f533b598f965eb78",
+      "Character.cpp": "2bbfd2a39bb5f17c26049f8ab5263766791d27356f18066f8e7a37bfc7b1f1dc",
+      "Enemy.cpp": "e8c6a206f3ad0c924ee9e6a1702f8c5b533092ed28ef18f97e2ffbb72976387d"
+    }
+  }
+}
