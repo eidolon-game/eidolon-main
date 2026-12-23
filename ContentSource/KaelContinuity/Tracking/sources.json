@@ -420,6 +420,30 @@
       "sha": "76054a8a02dec799885d1a94433567c04a305d5d",
       "source": "ContentSource/CrawlerWarning/Close/studio.blend",
       "comment": 8000189471
+    },
+    "240C": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "5b422f0a19b2193b9764b86be1cd8388545c668d",
+      "source": "ContentSource/CrawlerPursuit/Corner/studio.blend",
+      "comment": 8000638865
+    },
+    "224C": {
+      "pr": 224,
+      "issue": 223,
+      "branch": "codex/perforatore-appoggi-01",
+      "sha": "4f9446f515f14b5647fa0d284abed86a073b9420",
+      "source": "ContentSource/BorerStride/Plate/studio.blend",
+      "comment": 8000953782
+    },
+    "240F": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "34a8771c6916e3100a48a6ab5eca506677c73776",
+      "source": "ContentSource/CrawlerPursuit/Stride/studio.blend",
+      "comment": 8001347546
     }
   },
   "decisions": {

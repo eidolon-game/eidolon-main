@@ -1,8 +1,8 @@
 {
   "summary": {
-    "rows": 1023,
+    "rows": 1028,
     "types": {
-      "sequenza": 75,
+      "sequenza": 80,
       "runtime": 43,
       "contratto": 17,
       "proposta": 53,
@@ -25,7 +25,7 @@
     "levels": {
       "da fare": 2,
       "in lavorazione": 0,
-      "verificato in Blender": 75,
+      "verificato in Blender": 80,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,7 +37,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 56,
+    "packages": 59,
     "by_sequence": {
       "Prima Discesa e movimenti comuni": {
         "packages": [
@@ -83,9 +83,11 @@
           "230F",
           "226I",
           "236S",
-          "234C"
+          "234C",
+          "240C",
+          "240F"
         ],
-        "cases": 55
+        "cases": 58
       },
       "Abisso 2": {
         "packages": [
@@ -121,9 +123,10 @@
       "Abisso 21": {
         "packages": [
           "224",
-          "224P"
+          "224P",
+          "224C"
         ],
-        "cases": 3
+        "cases": 5
       }
     },
     "verified_ids": [
@@ -145,7 +148,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "3df403725a181527fc704aa170331168410772e2b931cd8e7a747ee88b238cc2",
+  "matrix_sha256": "f963f45454bd75616ee58bd6f443585ae4199bcde758ec674ca8ad6c67a84f60",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -1302,6 +1305,66 @@
         "ContentSource/CrawlerWarning/Close/proof/game.mp4": "bf403f31b8ddb43c5f0112f15d64262b37958b3214f44ecc50e8af4a66c3ed12",
         "ContentSource/CrawlerWarning/Close/proof/close.mp4": "c48050523039616729015c87bf1534289936af5d966748864ef87433ef45289e"
       }
+    },
+    "240C": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "5b422f0a19b2193b9764b86be1cd8388545c668d",
+      "source": "ContentSource/CrawlerPursuit/Corner/studio.blend",
+      "comment": 8000638865,
+      "sha256": "28793ddbb3cc7dcde6b8a852814e089a77031e2f137e58903ca8ee7179f41176",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/239#issuecomment-8000638865",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/5b422f0a19b2193b9764b86be1cd8388545c668d/ContentSource/CrawlerPursuit/Corner/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/5b422f0a19b2193b9764b86be1cd8388545c668d/ContentSource/CrawlerPursuit/Corner/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/5b422f0a19b2193b9764b86be1cd8388545c668d/ContentSource/CrawlerPursuit/Corner/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/5b422f0a19b2193b9764b86be1cd8388545c668d/ContentSource/CrawlerPursuit/Corner/proof/close.mp4",
+      "hashes": {
+        "ContentSource/CrawlerPursuit/Corner/studio.blend": "28793ddbb3cc7dcde6b8a852814e089a77031e2f137e58903ca8ee7179f41176",
+        "ContentSource/CrawlerPursuit/Corner/proof/checks.json": "33082849762ccded7612f4e1aa2810cd1f5ab8a3ffb18442c07dac9c1a52ed76",
+        "ContentSource/CrawlerPursuit/Corner/proof/game.mp4": "7368e5d7fb0db65182abe94178cbd54b68ab8d42c16aef927dc6f9d45d3499c9",
+        "ContentSource/CrawlerPursuit/Corner/proof/close.mp4": "5a0fd750562cc7b2fe9210856c8e1182847cb82a4e897a00d966bafabacf3312"
+      }
+    },
+    "224C": {
+      "pr": 224,
+      "issue": 223,
+      "branch": "codex/perforatore-appoggi-01",
+      "sha": "4f9446f515f14b5647fa0d284abed86a073b9420",
+      "source": "ContentSource/BorerStride/Plate/studio.blend",
+      "comment": 8000953782,
+      "sha256": "76e6930dce7328aaa18bbcbf1df3838a7ed7c4716f4f1e1a4e25a4f360c35599",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/223#issuecomment-8000953782",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/4f9446f515f14b5647fa0d284abed86a073b9420/ContentSource/BorerStride/Plate/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/4f9446f515f14b5647fa0d284abed86a073b9420/ContentSource/BorerStride/Plate/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/4f9446f515f14b5647fa0d284abed86a073b9420/ContentSource/BorerStride/Plate/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/4f9446f515f14b5647fa0d284abed86a073b9420/ContentSource/BorerStride/Plate/proof/close.mp4",
+      "hashes": {
+        "ContentSource/BorerStride/Plate/studio.blend": "76e6930dce7328aaa18bbcbf1df3838a7ed7c4716f4f1e1a4e25a4f360c35599",
+        "ContentSource/BorerStride/Plate/proof/checks.json": "478b698f6664a71d0475245d7c6140df7a42c31c64420ba74504d5f413a0a218",
+        "ContentSource/BorerStride/Plate/proof/game.mp4": "4292457d690065f17290b0f053fbadb922207607b13751aec4b00bca0292a2ff",
+        "ContentSource/BorerStride/Plate/proof/close.mp4": "21bdde3af35a4178af80cdfd974e3c174164617fbbe98231be525f1ef8ca016e"
+      }
+    },
+    "240F": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "34a8771c6916e3100a48a6ab5eca506677c73776",
+      "source": "ContentSource/CrawlerPursuit/Stride/studio.blend",
+      "comment": 8001347546,
+      "sha256": "25def452eb83c9103f6778fe1f14ca5ed003177751e1b1db829427b8cd56d610",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/239#issuecomment-8001347546",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/34a8771c6916e3100a48a6ab5eca506677c73776/ContentSource/CrawlerPursuit/Stride/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/34a8771c6916e3100a48a6ab5eca506677c73776/ContentSource/CrawlerPursuit/Stride/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/34a8771c6916e3100a48a6ab5eca506677c73776/ContentSource/CrawlerPursuit/Stride/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/34a8771c6916e3100a48a6ab5eca506677c73776/ContentSource/CrawlerPursuit/Stride/proof/close.mp4",
+      "hashes": {
+        "ContentSource/CrawlerPursuit/Stride/studio.blend": "25def452eb83c9103f6778fe1f14ca5ed003177751e1b1db829427b8cd56d610",
+        "ContentSource/CrawlerPursuit/Stride/proof/checks.json": "a488e14c3c5fb0e6678ac4355940119005df7591292293631da984bb03ec7e56",
+        "ContentSource/CrawlerPursuit/Stride/proof/game.mp4": "d46627f1405d8955259363159c976661ae4d7197cc3854217583995d5f803d44",
+        "ContentSource/CrawlerPursuit/Stride/proof/close.mp4": "6f6d1f2ef17a1936e7a2fc8c79b7906b837c32f4744dc94d88068a4810e1338a"
+      }
     }
   },
   "sources": {
@@ -1396,7 +1459,8 @@
     ],
     "Q.lato": [
       "208Q",
-      "208C"
+      "208C",
+      "240C"
     ],
     "Q.indietro": [
       "208R",
@@ -1420,7 +1484,8 @@
     ],
     "Q.ripetuta": [
       "208",
-      "208C"
+      "208C",
+      "240C"
     ],
     "movimento": [
       "208",
@@ -1479,7 +1544,9 @@
       "240",
       "240L",
       "236S",
-      "240B"
+      "240B",
+      "240C",
+      "240F"
     ],
     "uscita": [
       "214",
@@ -1510,7 +1577,8 @@
     ],
     "Abisso 21 · MineBorer": [
       "224",
-      "224P"
+      "224P",
+      "224C"
     ],
     "leggero": [
       "208A",

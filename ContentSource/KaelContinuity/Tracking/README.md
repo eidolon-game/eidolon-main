@@ -12,9 +12,9 @@ Filtrare per **asset** e **caso** insieme. La colonna tipo separa la sequenza ve
 | File storici e preview | 147 impronte dell'inventario Tools e 51 percorsi 3D della preview. Le versioni e i duplicati restano tracciabili a parte. |
 | Specifiche | 27 identità o posti a catalogo, 46 archetipi proposti, 81 articoli inclusi i 63 alias RPG riconciliati, 22 contratti di clip. |
 | Regia e ambienti | 84 scene incluse le 19 di storyboard, 30 voci cinematografiche, 200 contesti di piano, 47 elementi di livello, 13 profili NPC. |
-| Prove | 56 pacchetti A/B, 75 casi su 16 riferimenti. Ai 18 iniziali si aggiungono le dita di #208, il rientro di #232, il contatto e la schivata di #236, il passaggio di #214, parete, presa, Q da fermo, Q in frenata, Q contro ostacolo e Q posteriore di #208, la guardia di #236 e le prove della Zecca contro pietra e con Kael di #216, oltre alle coppie Mantide–Kael di #218, Ariete–Kael di #220, Sanguisuga–Kael di #222 e Perforatore–Kael di #224. Il [confronto armato](../Armed/README.md) aggiunge quattro casi di #244. Seguono [Q ripetuta e deviazione](../Chain/README.md), [morso in movimento](https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7993323662) e [passaggio armato](https://github.com/eidolon-game/eidolon-main/issues/213#issuecomment-7993727160). |
+| Prove | 59 pacchetti A/B, 80 casi su 16 riferimenti. Ai 18 iniziali si aggiungono le dita di #208, il rientro di #232, il contatto e la schivata di #236, il passaggio di #214, parete, presa, Q da fermo, Q in frenata, Q contro ostacolo e Q posteriore di #208, la guardia di #236 e le prove della Zecca contro pietra e con Kael di #216, oltre alle coppie Mantide–Kael di #218, Ariete–Kael di #220, Sanguisuga–Kael di #222 e Perforatore–Kael di #224. Il [confronto armato](../Armed/README.md) aggiunge quattro casi di #244. Seguono [Q ripetuta e deviazione](../Chain/README.md), [morso in movimento](https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7993323662) e [passaggio armato](https://github.com/eidolon-game/eidolon-main/issues/213#issuecomment-7993727160). |
 
-Le 1.023 righe comprendono anche suoni, luoghi, obiettivi e varianti. Totali per livello in evidence.json. **75** verifiche limitate a Blender, **2** studi locali da fare, **765** blocchi e **181** esclusioni motivate. Zero pronti all'import, importati in UE o verificati in gameplay a questa revisione. La verifica del file non sostituisce la revisione artistica. Un caso Blender può avere documentato un limite, ad esempio un impatto a distanza fissa o un ritardo di inseguimento.
+Le 1.028 righe comprendono anche suoni, luoghi, obiettivi e varianti. Totali per livello in evidence.json. **80** verifiche limitate a Blender, **2** studi locali da fare, **765** blocchi e **181** esclusioni motivate. Zero pronti all'import, importati in UE o verificati in gameplay a questa revisione. La verifica del file non sostituisce la revisione artistica. Un caso Blender può avere documentato un limite, ad esempio un impatto a distanza fissa o un ritardo di inseguimento.
 
 ### Decisioni aperte e lavoro indipendente
 
@@ -57,20 +57,23 @@ La sequenza [C](../Arch/README.md) riprende la posa alla parete e arriva all’a
 
 | Scena o piano di origine | Pacchetti | Righe verificate in Blender |
 |---|---:|---:|
-| Prima Discesa e movimenti comuni | 43 | 55 |
+| Prima Discesa e movimenti comuni | 45 | 58 |
 | Abisso 2 · Zecca | 4 | 6 |
 | Abisso 3 · Mantide | 2 | 3 |
 | Abisso 5 · Ariete | 3 | 5 |
 | Abisso 7 · Sanguisuga | 2 | 3 |
-| Abisso 21 · Perforatore | 2 | 3 |
+| Abisso 21 · Perforatore | 3 | 5 |
 
 Ogni coppia è assegnata una sola volta al piano di origine. Le righe di Kael e dell'avversario distinguono i due lati quando la prova li descrive separatamente. Gli altri piani e le altre scene non hanno un collaudo di animazione attribuito. La tabella riassume i codici di summary.by_sequence in evidence.json.
 
 - [Preavviso ravvicinato](https://github.com/eidolon-game/eidolon-main/issues/233#issuecomment-8000189471). Dal leggero al morso, tre tagli e un rifiuto. La correzione di Exit innestata su Counter elimina i 58 istanti di incrocio fra testa e zampa con la lama e i denti agli stessi tempi.
 - [Zecca sul passo](https://github.com/eidolon-game/eidolon-main/issues/215#issuecomment-7999269715). Alla presa la caviglia si muove a 122–134 cm/s. Con il passo che esce dalla mira resta un margine di almeno 157 mm. Il ritardo dopo il blocco continua a richiedere confronto con lo sweep.
 - [Ritorno dell’Ariete](https://github.com/eidolon-game/eidolon-main/issues/219#issuecomment-8000136903). Tre arresti e un transito libero. Una ripresa anticipata a −5° mostra ancora 65 istanti di incrocio. L’apertura delle spalle riguarda solo il rientro e attende valutazione sul rig.
+- [Rincorsa in curva](https://github.com/eidolon-game/eidolon-main/issues/239#issuecomment-8000638865). Tre sterzate in movimento e un blocco su pietra. Restano 21 casi su 63 simulazioni libere senza nuovo preavviso entro tre secondi alla soglia di 140 cm.
+- [Piastra del Perforatore](https://github.com/eidolon-game/eidolon-main/issues/223#issuecomment-8000953782). Da 1.922 istanti di incrocio a zero nei cinque percorsi di Stop con la deformazione di studio. Il metodo per la mesh di produzione è da concordare.
+- [Rincorsa rettilinea](https://github.com/eidolon-game/eidolon-main/issues/239#issuecomment-8001347546). Su quattro ingressi da 562 istanti di incrocio fra zampe a zero. Per il cambio di mira dopo il mancato passare a Corner a F143,25 sul mostro e a F146 sul giocatore.
 
-Studi locali successivi sul cambio di mira della rincorsa e sulla piastra del Perforatore. Filtrare studio locale per le rispettive righe. Le verifiche di danno in preview devono mantenere la risoluzione immediata. La sala di #244 usa regole di prova diverse. Gli stati bloccati per l'integrazione rimangono separati.
+Prossimi studi locali sulla Mantide contro Kael in movimento e sul contatto fra testa e spalle dell’Ariete durante la carica. Filtrare studio locale per le rispettive righe. Le verifiche di danno in preview devono mantenere la risoluzione immediata. La sala di #244 usa regole di prova diverse. Gli stati bloccati per l'integrazione rimangono separati.
 
 ## Riproduzione
 

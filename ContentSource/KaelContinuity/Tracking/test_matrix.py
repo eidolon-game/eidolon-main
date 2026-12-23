@@ -157,6 +157,36 @@ class Review(unittest.TestCase):
         self.assertIsNone(report['cases']['Rifiuto']['blade']['gap'])
         for case in ('leggero','impatto','vicino'):
             self.assertIn('234C',self.report['related_studies_only'][case])
+    def test_stride(self):
+        ref=m.PACKS['240F']
+        data=json.loads(m.git('show',ref['sha']+':'+ref['source'].replace('studio.blend','proof/checks.json')))
+        self.assertEqual(data['reference'],m.PACKS['240B']['sha256'])
+        cases=list(data['cases'].values())
+        self.assertEqual(sum(r['reference']['n'] for r in cases),562)
+        self.assertEqual(sum(r['corrected']['instants'] for r in cases),3444)
+        self.assertFalse(any(r['corrected']['n'] or r['delta']['kael'] or r['delta']['valdris'] for r in cases))
+        self.assertTrue(all(r['stance_b']['slip_mm']<.125 and r['stance_b']['support']>=3 for r in cases))
+        self.assertEqual(len(data['joins']),4)
+        self.assertTrue(all(max(r['kael_at_146'],r['crawler_at_143'],r['blade_at_146'])<5e-6 for r in data['joins'].values()))
+        self.assertIn('240F',self.report['related_studies_only']['rincorsa'])
+    def test_corner_plate(self):
+        def read(code):
+            ref=m.PACKS[code]
+            return json.loads(m.git('show',ref['sha']+':'+ref['source'].replace('studio.blend','proof/checks.json')))
+        corner=read('240C')
+        self.assertEqual(len(corner['cpp']),66)
+        self.assertEqual(corner['no_warning_after_3s'],{'30':6,'60':13,'120':2})
+        self.assertTrue(all(v['between']['slip_mm']<.028 and not v['pair']['self'] for v in corner['cases'].values()))
+        self.assertGreater(corner['cases']['Pietra']['pair']['wall']['kael_bound_mm'],304)
+        self.assertIn('240C',self.report['related_studies_only']['rincorsa'])
+        plate=read('224C')
+        self.assertEqual(plate['baseline'],m.PACKS['224P']['sha256'])
+        cases=list(plate['cases'].values())
+        self.assertEqual(sum(r['plate']['A'] for r in cases),1922)
+        self.assertEqual(sum(r['plate']['samples'] for r in cases),3412)
+        self.assertFalse(any(r['plate']['B'] or r['plate']['flips'] for r in cases))
+        self.assertEqual(sum(r['touch']['frames'] for r in cases),2727)
+        self.assertIn('224C',self.report['related_studies_only']['Abisso 21 · MineBorer'])
     def test_motion(self):
         def read(code):
             ref=m.PACKS[code]

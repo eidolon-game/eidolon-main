@@ -209,7 +209,7 @@ def followup():
         (K,'ferita.uscita','morso → guardia o leggero → ripresa','comando a F100, F112, F123 e rilascio','Kael / Strisciante / lama','236E','sei casi fra 125 e 140 cm, anche a +12°. 81 comandi isolati. Maschera da concordare'),
         (C,'zampa','raccolta della zampa anteriore → affondo','contatto e rilascio col ginocchio aperto','testa / zampa / stivale','236E','58 incroci campionati fra testa e zampa eliminati sulle sei pose di Reach. A 140 cm nessun cambio'),
         (K,'ferita.Q','morso a vuoto o ferita → Q posteriore → recupero','prima del morso e tre fasi di uscita, due versi del giro','Kael / stivali / arma / Strisciante','240B','125–140 cm. Deriva entro 0,431 mm a 960 Hz. Nel mancato picco polso 78,62 → 81,45 mm a 240 Hz'),
-        (C,'rincorsa','rientro dopo il morso → rincorsa → arresto','dopo il mancato e su tre distacchi tardivi','sei appoggi / Kael / terreno','240B','180 cm/s in rettilineo, arrivo previsto a 140 cm, 12 prove isolate. Nuova sterzata e ostacolo da provare'),
+        (C,'rincorsa','rientro dopo il morso → rincorsa → arresto','dopo il mancato e su tre distacchi tardivi','sei appoggi / Kael / terreno','240B','180 cm/s in rettilineo, arrivo previsto a 140 cm, 12 prove isolate. Svolta e ostacolo in 240C'),
         (K,'sconfitta','salute esaurita → movimento disabilitato','guardia con stamina 12 e 11,99. Passo in due direzioni','Kael / arma / morso / suolo','236D','48 casi isolati con sconfitta, sopravvivenza, copertura e immunità. Cedimento proposto, ripristino in UE da verificare'),
         (C,'fine.morso','impatto letale → distacco → arresto','nessun riarmo con giocatore sconfitto','testa / zampe / gamba di Kael','236D','quattro distanze 117–140 cm. Corretto il secondo contatto a +12°. Rientro visivo proposto, logica arrestata'),
         (C,'risposta','danno non letale → prosecuzione del preavviso','danno letale e rimozione immediata, rifiuto del leggero','lama / Strisciante / mandibole / stivale','234R','4 entrate fra 125 e 140 cm, ±12°, morso a F97. 30 prove C++ isolate. Nessun ritardo della risoluzione')]:
@@ -221,6 +221,11 @@ def followup():
         (C,'passo.morso','preavviso → morso → ritiro sul passo','Kael in movimento a 110–123 cm, uscita da portata e rincorsa breve','testa / zampe / stivale / suolo','236S','22 + R02 47 + Valdris #115','F97 denti a 0,157–0,240 mm, oltre 105 mm nel mancato. A 110 cm il minimo anticipa la decisione di 3,39 ms')]:
         row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
     for who,key,move,release,pair,code,rig,limit in [
+        (C,'rincorsa.piedi','morso → Q → rincorsa diretta → arresto','quattro distacchi, mancato con raccordo ai quattro cambi di mira','piedi e tibie adiacenti / impronte','240F','22 + R02 47 + Valdris #115','562 su 3.444 istanti di incrocio a zero. Deriva entro 0,125 mm a 960 Hz. Cambiare Strisciante a F143,25 e Kael a F146'),
+        (C,'rincorsa.svolta','rincorsa → secondo cambio di mira → arresto','tre percorsi liberi e uno contro la pietra dopo la seconda Q','sei appoggi / Kael / ambiente','240C','22 + R02 47 + Valdris #115','deriva entro 0,028 mm a 960 Hz. In 21 su 63 prove C++ libere nessun nuovo preavviso entro 3 s. Riprodurre il bordo di 140 cm in UE'),
+        (K,'Q.curva','prima ricezione → seconda Q → cambio di lato → riposo','−90° e +90° su due tempi, −45° e schivata oltre la pietra','suole / lama / Strisciante / lastra','240C','R02 47 + 22 + Valdris #115','stacco corretto, 194 punti a 960 Hz e presa entro 0,005 mm. Sul blocco margine di Kael e spada sopra 304 mm. Sweep simulato'),
+        ('abyss_mine_borer','perforatore.piastra','spinta → fine della carica → apertura → chiusura → ritorno','impatto obliquo, parete e corsia libera','piastra posteriore destra / zampa','224C','17 #224 + forma muscolo / R02 17','su 3.412 istanti, 1.922 incroci a zero. Curva locale su 562 vertici. Confermare la deformazione del componente con Asset 3D e Sviluppo'),
+        (K,'perforatore.risposta','impatto → trasferimento di peso → separazione','due angoli, passo al colpo, Q laterale con ostacolo o via libera','ginocchio / muso / parete','224C','R02 17 + 17 #224','2.727 campioni sugli stessi cinque casi. Tempi e distanze di Stop invariati. Nessun test del danno in gioco'),
         (C,'risposta.vicino','preavviso → reazione locale → affondo ravvicinato → distacco','125 cm, 130 cm a ±12°, 130 cm con attacco negato','testa / zampa / arma / stivale','234C','22 + R02 47 + Valdris #115','58 incroci a zero sulle quattro entrate di Counter. Controllare ginocchio e piede dopo compressione'),
         (K,'leggero.vicino','leggero → taglio → morso ricevuto → ripresa','tre finestre e un comando rifiutato a stamina 11,99','presa / lama / capo / mandibole / stivale','234C','R02 47 + 22 + Valdris #115','lama a 0,254–0,484 mm e dente a 0,019–0,285 mm. Tempi conservati rispetto a Counter. Restano i limiti del danno immediato'),
         ('abyss_ossuary_tick','zecca.passo','mira bloccata → balzo → stivale → ritiro → ripresa','254,8 / 274,4 / 294 cm, −7° / 0° / +7°','mandibola sinistra / stivale / otto appoggi','216M','S06 29 + R02 17','277 istanti di incrocio a zero. Minimi 0,144–0,313 mm, 37–43 ms dopo lo stop imposto. Sweep da confrontare'),
@@ -229,8 +234,8 @@ def followup():
         (K,'passo.ariete','cammino → incrocio → uscita dalla corsia','ripresa anticipata e ritardata a −5°, transito libero','equipaggiamento / groppa / stivali / zoccoli','220R','R02 17 + 15 #149','65 incroci a zero ritardando la ripresa del centro. Nessun timer prescritto. Danno e collisione da verificare in UE')]:
         row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
     for who,key,move,release,pair,code,issue,test in [
-        ('abyss_mine_borer','perforatore.piastra','spinta → fine della carica → apertura → chiusura → ritorno','impatto obliquo, parete e corsia libera','piastra posteriore destra / zampa','224P',223,'controllare la sovrapposizione intermittente di Stop senza alterare appoggi, contatto e finestra di vulnerabilità'),
-        (C,'rincorsa.svolta','morso mancato → rincorsa → cambio di mira → arresto','bersaglio che cambia direzione e ostacolo durante la rincorsa','sei appoggi / Kael / ambiente','240B',239,'misurare il cambio della direzione di inseguimento senza trascinare le impronte')]:
+        ('abyss_lintel_mantis','mantide.passo','mira bloccata → picchiata → impatto sul passo → rilascio','ingressi laterali a più distanze e uscita dalla mira','spalla / falce / appoggi','218P',217,'misurare ricezione su Kael ancora in moto, separare blocco e ipotesi di discesa'),
+        ('abyss_marrow_ram','ariete.spalle','raschiata → carica → blocco → rientro','carica a vuoto, arresto su Kael fermo e in movimento','testa / spalle / zoccoli / Kael','220P',219,'verificare la soluzione del rientro su tutta la carica e mantenere il contatto esterno')]:
         row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,issue,source=PACKS[code]['blend'],group='studio locale')
 
 def gameplay():
@@ -550,6 +555,10 @@ def generate():
     for code,links in [('236E',('vicino','guardia','leggero','ferita')),('240B',('Q.indietro','ferita','rincorsa','impatto')),('236D',('guardia','fine','impatto'))]:
         for case in links:
             relations[case].append(code)
+    for case in ('Q.lato','Q.ripetuta','rincorsa'):
+        relations[case].append('240C')
+    relations['rincorsa'].append('240F')
+    relations['Abisso 21 · MineBorer'].append('224C')
     for case,refs in relations.items():
         assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
         assert set(refs)<=PACKS.keys()
