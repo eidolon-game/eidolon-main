@@ -1,0 +1,432 @@
+"""Reconcile the animation index with the pinned Eidolon catalogues."""
+import csv
+import hashlib
+import io
+import json
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+H=Path(__file__).resolve().parent
+ROOT=H.parents[2]
+S=json.loads((H/'sources.json').read_text())
+BASE,PREVIEW,DIRECTION=(S[k] for k in ('base','preview','direction'))
+K='char.kael'
+C='abyss_catacomb_crawler'
+G='abyss_001_grate'
+P='env_asset_wall_stone'
+BL='verificato in Blender'
+NA='non applicabile'
+BLOCK='bloccato'
+TODO='da fare'
+AN='animabile'
+REC='statico interattivo'
+FIX='statico'
+URL='https://github.com/eidolon-game/eidolon-main/'
+REG='docs/game/regia-campagna/Eidolon-Regia/'
+RUNTIME='Source/Eidolon/EidolonCharacter.cpp'
+ART='docs/studio/art/'
+CAT='Content/AnimationContracts/catalog.json'
+EQUIP='Content/Eidolon/Equipment/registry.json'
+STORY='docs/studio/narrative/screenplay/'
+MIGRATION='docs/migration/asset.tsv'
+STATES=[TODO,'in lavorazione',BL,'pronto all’import','importato in UE','verificato in gameplay',BLOCK,NA]
+ROWS=[]
+ASSETS={}
+FILES={}
+PACKS={}
+def git(*args):
+    return subprocess.check_output(['git',*args],cwd=ROOT)
+def content(path,rev=BASE):
+    data=git('show',rev+':'+path)
+    FILES[rev+':'+path]=hashlib.sha256(data).hexdigest()
+    return data.decode('utf-8-sig')
+def data(path,rev=BASE):
+    return json.loads(content(path,rev))
+def put(asset,kind,rig,source):
+    if asset not in ASSETS:
+        ASSETS[asset]=(kind,rig,source)
+    return asset
+def row(asset,case,move,release,pair,status,limit,ticket=207,proof='',rig='',source='',group='asset'):
+    kind,base,src=ASSETS[asset]
+    assert status in STATES and limit
+    if status==BL:
+        assert proof in PACKS
+        p=PACKS[proof]
+        proof=proof+' · '+p['checks']
+        ticket=p['issue']
+        rig+=' · '+p['sha256'][:12]
+    ROWS.append(dict(asset=asset,classe=kind,rig=rig or base,caso=case,stati_movimenti=move,
+                     transizione_interruzione=release,interazione=pair,esito=status,
+                     prova=proof,limite_o_prossimo_test=limit,ticket='#'+str(ticket),fonte=source or src,tipo=group))
+def pack(entry,path,code,comment):
+    rev=entry['sha']
+    folder=Path(path).parent.as_posix()
+    lag='ContactStudy' in path
+    prefix='lag_' if lag else ''
+    files=[path,folder+'/proof/'+('lag.json' if lag else 'checks.json')]
+    files.extend(folder+'/proof/'+prefix+v+'.mp4' for v in ['game','close'])
+    sums=dict()
+    for line in git('show',rev+':'+folder+'/SHA256SUMS').decode().splitlines():
+        digest,name=line.split(None,1)
+        sums[folder+'/'+name.lstrip('*./')]=digest
+    values=[]
+    for f in files:
+        binary=git('show',rev+':'+f)
+        assert hashlib.sha256(binary).hexdigest()==sums[f],f
+        values.append(binary)
+    checks=json.loads(values[1])
+    assert checks.get('study_sha256' if lag else 'source_sha256',checks.get('source',sums[path]))==sums[path],path
+    if lag:
+        assert checks['source_sha256']==sums[folder+'/Pursuit.blend']
+    url=URL+'blob/'+rev+'/'
+    PACKS[code]={**entry,'comment':comment,'source':path,'sha256':sums[path],
+                 'delivery':URL+'issues/'+str(entry['issue'])+'#issuecomment-'+str(comment),
+                 'blend':url+path,'checks':url+files[1],'game':url+files[2],'close':url+files[3],
+                 'hashes':{f:sums[f] for f in files}}
+def proofs():
+    for e in S['reference']:
+        for path in git('ls-tree','-r','--name-only',e['sha'],'ContentSource').decode().splitlines():
+            if path.endswith('.blend'):
+                extra={'KaelArms.blend':('208H',7987143070),'ContactStudy.blend':('240L',7970623199)}
+                code,comment=extra.get(Path(path).name,(str(e['pr']),7970155344 if e['pr']==240 else e['comment']))
+                pack(e,path,code,comment)
+    for code,e in S['updates'].items():
+        pack(e,e['source'],code,e['comment'])
+    for asset,rig in [(K,'Kael R02 · #88'),(C,'22 · S2 #104'),(G,'rigido #119'),(P,'rigido #113')]:
+        put(asset,REC if asset==P else AN,rig,'#207 · #91')
+    for code,asset,rig,move,release,pair,limit in [
+        ('208',K,'R02 17','corsa 400 → frenata → Q avanti → riposo','F72 → F102 → F115 → F162','suole / piano','moto esterno ipotetico'),
+        ('208H',K,'R02 47 + 17','spalle → gomito → polso → apertura dita','atterraggio e distensione','dita / abiti','su 17 dita solidali, orlo R02'),
+        ('232',K,'R02 17','Q → W diritto → corsa','F120 → F128 destro → F146','punta sinistra / piano','accelerazione proposta'),
+        ('232H',K,'R02 47 + 17','riapertura → W → ciclo delle braccia','F120 → F146','dita / corpo / suole','comando simulato, solo diritto'),
+        ('230',K,'R02 17','400 → 650 → 400','Shift e rilascio','suole / piano','rampe da misurare'),
+        ('212',K,'R02 17','passo → svolta sul posto → salto → atterraggio','perno → F210 → F271,25','piano / suole','terreno piano'),
+        ('226',K,'R02 17','partenza → curva in cammino','perno interno → passo destro','suole / cambio direzione','una curva preparata'),
+        ('210',C,'22','marcia → preparazione → morso','F64 → F97 → F172','sei zampe / terreno','portata fissa, cfr. 236R'),
+        ('234',C,'22','avviso della gola e carico','F69–88 → attacco','visibilità dietro Kael','leggere anche senza riquadro'),
+        ('228',C,'22 + R02 17','morso → separazione','F96–98','stivale / mandibola','140 cm, capsula anticipa la pelle'),
+        ('236',K,'R02 17 + 22','risposta al morso non letale','F97 → arretra → riposo','sinistro / mandibola','senza parata, da fermo'),
+        ('236R',C,'22 + R02 17','affondo ridotto → ferita → rilascio','125,130,135,140 cm e ±12° a 130','denti / cuoio / sei appoggi','sei condizioni finite, lato ferito da validare'),
+        ('236R',K,'R02 17 + 22','Q in allontanamento → morso mancato','F82 → separazione → F148','stivale / mandibola','diritto, inseguimento separato'),
+        ('238',C,'22','rotazione su schivata laterale','tenuta → passo aggiuntivo','Kael / impronte','rotazione da fermo'),
+        ('240',C,'22','morso mancato → rincorsa → arresto','F33 → F34 → F81 → F86','Kael mobile / 180 cm/s','ordine Kael prima'),
+        ('240L',C,'22','rincorsa con ritardo di un aggiornamento','presa → distacco','appoggi / bersaglio mobile','tick simulato'),
+        ('214',G,'rigido #119','sgancio → apertura → battuta','F24 → F84 → ritorno','capsula / pietra','39/54 sovrapposizioni'),
+        ('214S',G,'rigido + R02 17','sprint 650 → varco → distacco','battuta breve F64, ripasso simulato','corpo / grata / pietra','29/54 richiedono scomparsa, nessuna predizione UE'),
+        ('208W',P,'rigido + R02 47','dolore → appoggio → rilascio','77–80 cm, ±5° e uscita anticipata','palmo / parete / suole','posa proposta C3, senza traslazione della parete'),
+        ('216','abyss_ossuary_tick','29','preavviso → balzo mancato → appoggi','F39 → F58,2 → F62','otto zampe / terreno','corsa libera'),
+        ('218','abyss_lintel_mantis','26','mensola → picchiata → recupero','uscita libera a 480 cm','lame / piano','a 320 cm resta alta'),
+        ('220','abyss_marrow_ram','15','due raschiate → carica → urto','F67 → traversa → recupero','muso / traversa','616 cm, verificare volume'),
+        ('222','abyss_mortar_leech','12','ancoraggio → stoccata → rientro','F51 → secondo ciclo','punta / otto prese','punta 155,64 cm, lancia distinta'),
+        ('224','abyss_mine_borer','17','avvicinamento → carica → piastre','F84 → F156 → chiusura','testa / volume','scarto 40,24 cm, apertura piena 1,63 s')]:
+        if code not in PACKS:
+            continue
+        put(asset,AN,rig,PACKS[code]['source'])
+        row(asset,code,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+
+def gameplay():
+    runtime=content(RUNTIME,PREVIEW)
+    assert all(t in runtime for t in ['LaunchCharacter','LightAttack','HeavyAttack','StartBlock','InteractAction'])
+    for case,move,out,pair,next_test in [
+        ('Q.fermo','Q da fermo, fallback avanti','lancio → aria → atterraggio','suolo','misurare perdita di appoggio a velocità iniziale zero'),
+        ('Q.lato','Q laterale e diagonale sui due lati','ultimo input normalizzato → cambio input in aria','capsula / mondo','yaw, velocità e AirControl 0,25'),
+        ('Q.freno','Q durante frenata','sostituzione XY/Z senza attesa','suole / piano','misurare interruzione prima dell’arresto'),
+        ('Q.uscita','rilascio e deviazione','uscita dal recupero prima di Idle','W / muro','misurare arresto fisico e sostituire la traiettoria preparata'),
+        ('Q.rifiuto','in aria, parata, stamina <25, invulnerabilità, sconfitta','nessuna coda, nuovo Started','Q / B','tracciare primo impulso valido e spesa, 30 e 60 fps'),
+        ('Q.ripetuta','nuova Q dopo 0,30 s','se a terra e valida, altrimenti scarto','timer / appoggio','F120 e F122 sono casi separati, non garanzie'),
+        ('movimento','assi avanti, indietro, diagonali e laterali','partenza, inversione, rilascio, muro','pavimento / ostacoli','distinguere direzione input e yaw effettivo'),
+        ('sprint','Shift a terra, rilascio e guardia','rientro da 650 al limite ordinario','piede / terreno','misurare rampe e arresto'),
+        ('volo','salto, caduta, atterraggio','rilascio e ricontatto anticipato','terreno / dislivello','misurare velocità Z e impronta al primo frame a terra'),
+        ('guardia','F tenuto → danno → rilascio','Completed, Canceled, sconfitta','corpo / morso','provare soglia 12, 12→3 danni se stamina sufficiente'),
+        ('leggero','attacco leggero, costo 12','riarmo 0,45 s, rifiuto in guardia','mano / spada / nemico','20 danni immediati, visibilità, soglia 260 cm e direzione'),
+        ('pesante','attacco pesante, costo 28','riarmo 0,95 s, rifiuto se esaurito','mano / spada / nemico','40 danni immediati, soglia dot 0,25, mobile, mancato e copertura'),
+        ('ferita','ferita in movimento','attacco, guardia o schivata durante risposta','avversario / corpo','priorità e lato ferito al tick'),
+        ('sconfitta','esaurimento salute → caduta','movimento disabilitato → ripresa','corpo / suolo','posa terminale e ripristino senza evento residuo'),
+        ('comandi','E, M, R, scelta finale 1–4','pressione valida, distanza, rifiuto e ripresa','personaggio / punti narrativi','confermare quali comandi hanno un gesto visibile')]:
+        row(K,case,move,out,pair,BLOCK,'Sviluppo + Brendon · '+next_test,207,source=PREVIEW+':'+RUNTIME,group='runtime')
+    for case,move,out,contact,ticket in [
+        ('impatto','preavviso 550 ms → risoluzione unica','cambio lato, 140→150→140 cm','quota ±180, visibilità, immunità, parata',209),
+        ('vicino','appoggio a meno di 125 cm o yaw continuo','accorciare senza estendere','mandibola'+' / lato colpito',235),
+        ('rincorsa','ripartenza a 180'+' cm/s','bersaglio fuori portata, muro, recupero 1,25 s','appoggi / collisioni',239),
+        ('fine','danno non letale → preparazione mantenuta','sconfitta → Destroy, stop se Kael assente','nessuna morte differita implicita',209)]:
+        row(C,case,move,out,contact,BLOCK,'Sviluppo + Brendon · tempo effettivo, segnali residui e resa a 30/60',ticket,source='#209/7987199707',group='runtime')
+    row(G,'uscita','sgancio → interruzione vicino al perno','cambio direzione, salvataggio e ripasso','Kael / varco',BLOCK,'Sviluppo · confermare scomparsa e ripristino, evitare un secondo segnale',213,group='runtime')
+    for case,move,out,pair,test in [
+        ('Q.direzioni','Q da fermo e con assi laterali','stacco → volo → ricontatto','capsula / piano','conservare il vettore iniziale, separare variazione di yaw e deviazione'),
+        ('presa','avvicinamento → serraggio → rilascio','ingresso incompleto e distacco','mano destra / Valdris 02','fit di studio, nessun socket implicito'),
+        ('difesa','guardia e ricezione','tenuta, rilascio e recupero','Kael / Strisciante','confrontare varianti di sola risposta senza cambiare la regola del danno')]:
+        row(K,case,move,out,pair,TODO,test,207,source=PREVIEW+':'+RUNTIME,group='studio successivo')
+    clips=data(CAT,PREVIEW)
+    for clip in clips['clips']:
+        code=clip['id']
+        spec=code.split('.')[-1]
+        proposed=spec in ('combo','counter','parry','climb','titan_climb')
+        row(K if spec not in ('companion','creature','boss') else put(code,AN,'ruolo',CAT),
+            code,spec,clip['root_motion'],'catalogo → assegnazione',BLOCK,
+            'Sviluppo · confermare regola e ancoraggi prima di animare' if proposed else
+            'Sviluppo + Brendon · asset nullo nel catalogo, associazione, interruzione e rientro UE',
+            source=PREVIEW+':'+CAT,group='proposta' if proposed else 'contratto')
+    contract='Content/Eidolon/Creatures/Data/titan_climb_contract.json'
+    for seg in data(contract)['segments']:
+        asset=put(seg['id'],REC,'riferimento locale proposto',contract)
+        row(asset,'titan_climb',' → '.join(a['id'] for a in seg['anchors']),'presa, trasferimento, perdita e sgancio',
+            'quattro arti / Titano',BLOCK,'Sviluppo + Asset 3D · segmento mobile, trasformazioni, invalidazione e grafo',group='proposta')
+
+def catalogues():
+    path=ART+'characters/catalog.json'
+    for person in data(path)['characters']:
+        a=put(person['id'],AN,person['rig']+' · specifica',path)
+        if a==K:
+            continue
+        row(a,'corpo',person['role']+' · '+', '.join(person['variants']),'entrata → gesto di scena → uscita',
+            'partner nel copione',BLOCK,
+            'Asset 3D · assegnare rig infantile, volto e proporzioni proprie' if a=='char.noah' else
+            'Asset 3D · confermare corpo, espressioni, costume e posizionamento',196 if a=='char.riven' else 207)
+    path=ART+'creatures/bestiary.json'
+    for creature in data(path)['entries']:
+        a=put(creature['id'],AN,'specifica · '+creature['rig'],path)
+        row(a,'bestiario',creature['locomotion']+' · '+', '.join(creature['attacks']),
+            ' → '.join(creature['animations']),creature['vulnerability'],BLOCK,
+            'Sviluppo + Asset 3D · archetipo proposto, convalidare mossa, varianti e rig prima di attribuirla al gioco',
+            source=path,group='proposta')
+    for x in data(EQUIP)['assets']:
+        family=x['family']
+        inert=family in ('herb','ore','potion','key','journal','sigil','heart')
+        worn=family in ('armor','clothing','necklace','ring','relic')
+        a=put(x['asset_id'],REC if inert else AN,'candidato '+str(x.get('socket_candidate') or 'senza socket'),EQUIP)
+        row(a,x['legacy_id'],'inventario / ispezione' if inert else 'posa indossata' if worn else 'presa / uso',
+            'conferma e uscita' if inert else 'movimento, impatto e rimozione' if worn else 'aggancio, azione, rilascio',
+            family+' / '+('interazione' if inert else 'corpo' if worn else 'mano'),BLOCK,
+            'Regia · confermare se esiste un gesto fisico oltre alla transazione' if inert else
+            'Asset 3D + Sviluppo · verificare elemento assegnato, socket, ingombri, occlusioni e deformazione',
+            114 if family=='sword' else 207,group='specifica')
+    kit='Content/Eidolon/Environment/FirstDescent/kit-manifest.json'
+    for item in data(kit)['assets']:
+        a=item['id']
+        role={'env_asset_dorm_bunk':'riposo confermato dopo il rapporto','env_asset_floor_stone':'appoggi di Kael',
+              'env_asset_door_frame':'passaggio dopo conferma','env_asset_wall_stone':'appoggio alla parete',
+              'env_asset_toy_wood':'continuità visiva a casa Veyr'}.get(a)
+        put(a,REC if role else FIX,'rigido',kit)
+        if a==P:
+            row(a,'C3','arrivo → osservazione → conferma','uscita dal raggio e rientro, C3 → C4','E / parete',BLOCK,'Regia + Sviluppo · posizione nel raggio, visibilità e ritorno camera',109,group='runtime')
+        elif role and a!='env_asset_toy_wood':
+            row(a,'contesto',role,'ingresso, uscita e ripresa','Kael',BLOCK,'Brendon · verificare allineamento e ripristino nella stanza',109)
+        else:
+            if role:
+                ASSETS[a]=(FIX,'rigido',kit)
+            row(a,'statico','fermo','—','—',NA,'riferimento di scena senza gesto previsto sul modello',source=kit)
+    for a,case,ticket in [('env_asset_veyr_drawing','J · disegno',155),('env_asset_veyr_folded_clothes','K · abiti',157),('env_asset_veyr_birth_record','L · registro di nascita',158)]:
+        put(a,REC,'rigido #'+str(ticket),'#111 · ch_02_sc_007')
+        row(a,case,'avvicinamento → ispezione','uscita, ripresa e riconoscimento unico','sguardo / reperto fermo',BLOCK,
+            'Regia + Brendon · verificare sguardo, portata e tre reperti distinti, senza presa',ticket)
+    loc=ART+'environment/location-catalog.json'
+    for x in data(loc)['locations']:
+        a=put(x['id'],FIX,'luogo',loc)
+        row(a,'ambiente',x['name'],'—','—',NA,'luogo di ambientazione, gesti ed elementi mobili registrati separatamente')
+
+def encounters():
+    for key,creature,level,owner,check in [
+        ('OssuaryTick','abyss_ossuary_tick',2,215,'Land su Kael e muro a metà balzo, ritorno anticipato'),
+        ('LintelMantis','abyss_lintel_mantis',3,217,'hit a 320 cm, terreno prima del termine, recupero corto e lungo'),
+        ('CenserHagfish','abyss_censer_hagfish',4,207,'verificare corpo ormeggiato e volume attivo'),
+        ('MarrowRam','abyss_marrow_ram',5,219,'frenata libera, urto sul giocatore e sull’ostacolo, vulnerabilità'),
+        ('RattleMillipede','abyss_rattle_millipede',6,207,'pattuglia → portata → uscita su cambio bersaglio'),
+        ('MortarLeech','abyss_mortar_leech',7,221,'raccordare la lancia separata, colpo e copertura a 480 cm'),
+        ('VaultPincer','abyss_vault_pincer',8,207,'guardia → spazzata, interruzione e spazio davanti all’argano'),
+        ('Rootclaw','abyss_rootclaw',10,207,'congelamento della mira, schivata e fine corsia'),
+        ('ForestStalker','abyss_forest_stalker',11,207,'perdita bersaglio e rientro, sweep e balzo'),
+        ('Riftroot','abyss_riftroot_tangle',20,207,'mira, ritiro delle radici e disimpegno'),
+        ('MineBorer','abyss_mine_borer',21,223,'testa contro parete, recupero e piastre durante la finestra')]:
+        path='Source/Eidolon/Dungeons/Eidolon'+key+'Rules.h'
+        rule=content(path,PREVIEW)
+        enums=dict(re.findall(r'enum class (\w+)\s*\{([^}]+)\}',rule))
+        put(creature,AN,'rig di destinazione da confermare',path)
+        phases=' → '.join(e.strip() for e in enums['Phase'].split(','))
+        for move in enums.get('Move',key).split(','):
+            row(creature,f'Abisso {level} · '+move.strip(),phases,'danno, mancato e rientro','Kael / '+key,
+                TODO if owner!=207 else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
+                owner,source=PREVIEW+':'+path,group='runtime')
+    mechanisms={
+        2:'gate',3:'lever gate',4:'sluice_west sluice_east gate water',5:'latch collision_beam side_bridge gate',
+        6:'sarcophagus winch rings counterweight counterweight_seat gate',7:'mirrors gate',8:'winch gate',
+        9:'upper_route lower_route gate',10:'gate',11:'gate',13:'stair_release shortcut gate',
+        14:'drain_upper drain_lower water gate',15:'pin_pickup pin_seat pin walkway gate',
+        16:'counterweight_release counterweight gate',17:'rotating_bridge gate',18:'latch gate',20:'gate',21:'gate'}
+    for level,items in mechanisms.items():
+        path=f'Content/Eidolon/Data/Dungeons/abyss_{level:03}_authored.json'
+        spec=data(path,PREVIEW)
+        for key in items.split():
+            assert key in spec,(path,key)
+            ref=f'abyss_{level:03}.{key}'
+            kind=REC if key in ['pin_pickup','pin_seat','collision_beam','upper_route','lower_route','counterweight_seat'] else AN
+            desc=spec[key]
+            if isinstance(desc,dict):
+                ref=desc.get('id',ref)
+            a=put(ref,kind,'riferimento di livello',path+'#'+key)
+            intent={'gate':'chiusura → condizione → varco','water':'livello prima e dopo scarico',
+                    'collision_beam':'carica → urto → sgancio','counterweight':'raccolta → trasporto → posa',
+                    'rotating_bridge':'rotazione e approdo','pin':'raccolta → sede',
+                    'mirrors':'orientamento e allineamento','rings':'percorso attorno agli anelli'}.get(key,key)
+            row(a,'meccanismo',intent,'validità, uscita, secondo uso, ripresa','Kael / '+key,
+                BLOCK,'Sviluppo + Asset 3D · distinguere segnale logico da pezzo mobile, confermare perno e punto di interazione',
+                source=PREVIEW+':'+path+'#'+key,group='livello')
+
+def narrative():
+    docs={}
+    for fp in git('ls-tree','-r','--name-only',BASE,STORY).decode().splitlines():
+        if not fp.endswith('.md'):
+            continue
+        text=content(fp)
+        for name,part in re.findall(r'^## ((?:ch|ending)_\d+_sc_\d+)[^\n]*\n(.*?)(?=^## |\Z)',text,re.M|re.S):
+            scene=next((x for x in part.splitlines() if x.strip() and not x.startswith('- ')),'')
+            voices=list(dict.fromkeys(re.findall(r'_dl_\d+ — ([^:\n]+):',part)))
+            docs[name]=(fp,scene,voices)
+    shots={x['id']:x for x in data(ART+'animation/first_descent_shots.json')['scenes']}
+    refs=content(REG+'Riferimenti.md',DIRECTION)
+    ordered=re.findall(r'^\| \[((?:ch|ending)_\d+_sc_\d+)\]',refs,re.M)
+    assert set(docs)==set(ordered) and len(ordered)==84
+    for name in ordered:
+        path,scene,voices=docs[name]
+        shot=shots.get(name,{})
+        a=put(name,'scena','attori da assegnare',path+'#'+name)
+        moves=' → '.join(i['action'] for i in shot.get('shots',[])) or scene
+        row(a,shot.get('storyboard_id','copione'),moves,'ingresso, interruzione, ripresa, camera e controllo',
+            ' / '.join(voices) or scene,BLOCK,'Regia + Asset 3D · confermare attori e vincoli di scena prima della prova congiunta',
+            109 if shot else 207,group='scena')
+    for line in content(REG+'Piani.md',DIRECTION).splitlines():
+        if not line.startswith('| `AbyssFloor'):
+            continue
+        items=[re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',x).strip(' `') for x in line.strip('|').split('|')]
+        for name,action in [(items[0],items[2]),(items[3],items[4])]:
+            put(name,'piano','contesto di prova',DIRECTION+':'+REG+'Piani.md')
+            row(name,'percorso',action,'entrata, esito, ripresa e uscita','personaggio / piano',BLOCK,
+                'Regia + Sviluppo · associare le entità reali e distinguere il prototipo dalla campagna',group='piano')
+
+def classify(name):
+    key=name.lower()
+    if name.endswith(('.wav','.mp4')):
+        return FIX,'supporto audio o video, nessun rig da muovere'
+    if 'ucx_' in key or '/proof/' in key:
+        return FIX,'volume di controllo o campione di verifica, nessun gesto autonomo'
+    if any(w in key for w in ('abiti','nascite','disegno','ledger','registrationdesk','recruitbed','banco','exitmarker','brazier','parete','lastricato','arco','catacombs','door_frame','noahwoodensword','fit.glb','blockout.glb','dorm_lume')):
+        return REC,'verificare ispezione o contatto nel contesto di scena'
+    if any(w in key for w in ('sword','weapon','kael','crawler','stalker','hagfish','mantis','ram.','leech','tick','pincer','millipede','rootclaw','riftroot','door_leaf','veyr_open','grate','combatgate','borer','latch','ladder','handwheel','hollow_trunk_pin','canal_gate','bridge','aegisseal')):
+        return AN,'variante da riconciliare con rig o azione effettivamente assegnata'
+    return FIX,'studio statico senza movimento proprio specificato, verificare gli elementi separati'
+
+def inventory():
+    def record(ref,path,digest,source,clip,group):
+        kind,why=classify(path)
+        key=ref+'/'+digest[:16]
+        put(key,kind,digest,source)
+        row(key,Path(path).name,clip or ('statico' if kind==FIX else 'associazione da verificare'),
+            '—' if kind==FIX else 'controllare ingresso, rilascio, ripristino',path,
+            NA if kind==FIX else BLOCK,why if kind==FIX else 'Asset 3D + Brendon · '+why,group=group)
+    for x in csv.DictReader(io.StringIO(content(MIGRATION)),delimiter='\t'):
+        record('tools',x['percorsi_tools'],x['SHA256'],MIGRATION+'#'+x['blob'],x['clip'],'impronta')
+    for line in git('ls-tree','-r',PREVIEW).decode().splitlines():
+        meta,path=line.split('\t',1)
+        if path.lower().endswith(('.glb','.blend','.fbx','.uasset','.gltf')):
+            record('preview',path,meta.split()[-1],PREVIEW+':'+path,'','file')
+    cat='docs/studio/production/prima-discesa-catalogo-3d.md'
+    for name,rev,source in re.findall(r'\[([a-zA-Z0-9_]+\.glb)\]\(https://github.com/eidolon-game/eidolon-main/blob/([a-f0-9]{40})/([^)]*)\)',content(cat,PREVIEW)):
+        if name=='Grate.glb':
+            continue
+        kind,why=classify(name)
+        if name in ('Veyr.glb','Torch.glb','NoahVest.glb','Anomaly.glb'):
+            kind=AN
+        elif name in ('GuildBunk.glb','GuildDesk.glb','GuildLedger.glb','Catacombs.glb'):
+            kind=REC
+        put(name,kind,rev,source)
+        row(name,'A–M',name,'evento e ripristino' if kind!=FIX else '—','scena di riferimento',NA if kind==FIX else BLOCK,
+            'modello fermo nel catalogo A–M' if kind==FIX else 'Asset 3D + Sviluppo · associare modello ed evento nella scena',
+            126 if name=='Veyr.glb' else 114 if 'Sword' in name else 207,source=rev+':'+source,group='studio')
+
+def other_contracts():
+    reg='docs/studio/production/asset-register.md'
+    content(reg)
+    for name,value in [('mostri comuni',225),('giganti',75),('titani',25),('incontri principali',20),
+                       ('armi',60),('set armatura',30),('reliquie',7),('sigilli',2)]:
+        a=put(name,'obiettivo','quantità approvata',reg)
+        row(a,str(value),'assegnazione delle identità','stati e uscite per famiglia','associazione ai partner reali',
+            BLOCK,'Regia + Asset 3D · fornire la corrispondenza tra voci canoniche e rig senza dedurla dal numero di concept',group='obiettivo')
+    for key,move,pair,reason in [
+        ('addetto alla registrazione','ricezione e registrazione','Kael / banco / registro','mani, foglio e punto di vista'),
+        ('kit reclute','abiti durante spostamenti','corpo / equipaggiamento','ingombro, pieghe e differenze fra corpi'),
+        ('fodero','presa ed estrazione da confermare','cintura / spada','associazione, lato, scala e portata'),
+        ('insegna di registrazione','lettura','sguardo / banco','posizione, occlusioni e ripresa del controllo')]:
+        put(key,REC if key=='insegna di registrazione' else AN,'ruolo del lotto 1',reg)
+        row(key,'prima discesa',move,'entrata, eventuale interruzione e rientro',pair,BLOCK,
+            'Regia + Asset 3D · confermare '+reason)
+    info=data('Content/Eidolon/Data/equipment-art/manifest.json')
+    assert set(x['id'] for x in info['assets'])==set(x['legacy_id'] for x in data(EQUIP)['assets'])
+    rpg=data('Content/Eidolon/Data/RPG/catalog_v2.json',PREVIEW)
+    alias={x['asset_id']:x for x in rpg['aliases']}
+    assert len(alias)==63 and {x['id']:x['asset_id'] for x in rpg['items']}=={x['item_id']:x['asset_id'] for x in alias.values()}
+    for r in ROWS:
+        if r['tipo']=='specifica' and r['asset'] in alias:
+            x=alias[r['asset']]
+            assert x['legacy_id']==r['caso']
+            r['caso']+=' → '+x['item_id']
+    assert set(alias)<=set(ASSETS)
+    index=data(ART+'characters/identity-map.json')
+    ids={x['id']:x['legacy_id'] for x in index['entries']}
+    assert len(ids)==27 and set(ids.values())<=set(ASSETS)
+    row(K,'varianti',' / '.join(next(x['variants'] for x in index['entries'] if x['id']=='kael')),
+        'cambio costume o ruolo','corpo / silhouette',BLOCK,'Asset 3D · confrontare le varianti con R02 per ingombri e deformazioni',
+        source=ART+'characters/identity-map.json')
+    profiles='Content/Eidolon/Data/npc_ai_profiles.json'
+    for x in data(profiles,PREVIEW)['profiles']:
+        a=put(ids.get(x['id'],x['id']),AN,'profilo NPC',profiles)
+        row(a,'routine',' → '.join(e['activity'] for e in x['routine']),'cambio fascia, interruzione, ripresa',
+            x['role']+' / ambiente',BLOCK,'Regia + Sviluppo · associare profilo, azioni osservabili e attore prima di animare',
+            196 if a=='char.riven' else 207,source=PREVIEW+':'+profiles,group='profilo')
+    for scope in data(CAT,PREVIEW)['cinematics']:
+        a=put(scope['id'],'regia','nessuna associazione',CAT)
+        row(a,'capitolo '+str(scope['chapter']),'sequenza cinematografica','entrata, uscita e ritorno al controllo',
+            'camera / attori',BLOCK,'Regia · assegnare sequenza e attori alle scene, incluse le uscite anticipate',group='regia')
+    sound=ART+'audio/event-id-map.json'
+    for x in data(sound)['records']:
+        a=put(x['id'],'audio','evento',sound)
+        row(a,x['legacy_id'],'segnale audio','—','—',NA,'nessuna trasformazione geometrica sul suono, sincronismo a carico del gesto',group='audio')
+    assembly='Content/Eidolon/Environment/FirstDescent/assembly-studies.json'
+    for x in data(assembly)['studies']:
+        a=put(x['id'],'set','posizioni proposte',assembly)
+        row(a,x['poi'],'ingresso e percorrenza','uscita e ripresa',', '.join(dict.fromkeys(i['asset_id'] for i in x['placements'])),
+            BLOCK,'Regia + Brendon · confermare posizioni, occlusioni, contatti e continuità al ripristino',109,group='set')
+    world='Content/Eidolon/Data/OpenWorld/world_v2.json'
+    for x in data(world)['nodes']:
+        a=put('world/'+x['id'],'luogo','nodo proposto',world)
+        row(a,'mappa',x['biome'],'—','—',NA,'nodo di navigazione, le varianti di stato hanno righe separate',group='luogo')
+    for x in data(world)['variants']:
+        a=put(x['id'],'set','variante di stato',world)
+        row(a,'continuità',x['node'],'ingresso, uscita, ricaricamento','visibilità degli elementi di scena',BLOCK,
+            'Regia + Sviluppo · controllare presenti, assenti e ripristino nel capitolo interessato',group='set')
+
+def generate():
+    for mapping in (ROWS,ASSETS,FILES,PACKS):
+        mapping.clear()
+    for collect in [proofs,gameplay,catalogues,encounters,narrative,inventory,other_contracts]:
+        collect()
+    buf=io.StringIO()
+    table=csv.DictWriter(buf,fieldnames=ROWS[0],delimiter='\t',lineterminator='\n')
+    table.writeheader()
+    table.writerows(ROWS)
+    body=buf.getvalue()
+    def counts(field):
+        return dict(Counter(r[field] for r in ROWS))
+    ids={r['asset']:r['classe'] for r in ROWS if r['classe'] in [AN,REC,FIX] and r['tipo'] not in ['impronta','file']}
+    summary=dict(rows=len(ROWS),types=counts('tipo'),levels={k:counts('esito').get(k,0) for k in STATES},
+                 catalog=Counter(ids.values()),packages=len(PACKS),
+                 verified_ids=sorted({r['asset'] for r in ROWS if r['esito']==BL}))
+    report=dict(summary=summary,matrix_sha256=hashlib.sha256(body.encode()).hexdigest(),
+                decisions=S.get('decisions',{}),proof=PACKS,sources=FILES)
+    return body,json.dumps(report,indent=2,ensure_ascii=False)+'\n'
+
+if __name__=='__main__':
+    matrix,report=generate()
+    (H/'matrix.tsv').write_text(matrix)
+    (H/'evidence.json').write_text(report)
+    print(json.loads(report)['summary'])
