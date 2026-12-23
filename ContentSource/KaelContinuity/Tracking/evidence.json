@@ -1,8 +1,8 @@
 {
   "summary": {
-    "rows": 975,
+    "rows": 977,
     "types": {
-      "sequenza": 33,
+      "sequenza": 35,
       "runtime": 39,
       "contratto": 17,
       "proposta": 53,
@@ -22,13 +22,13 @@
       "luogo": 22
     },
     "levels": {
-      "da fare": 4,
+      "da fare": 3,
       "in lavorazione": 0,
-      "verificato in Blender": 33,
+      "verificato in Blender": 35,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
-      "bloccato": 757,
+      "bloccato": 758,
       "non applicabile": 181
     },
     "catalog": {
@@ -36,7 +36,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 31,
+    "packages": 32,
     "verified_ids": [
       "ValdrisRecruitSword.glb",
       "abyss_001_grate",
@@ -50,7 +50,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "1897378fa2ba9a88838495288396570906bd72cdd035de36445605fb1ab937be",
+  "matrix_sha256": "7cd7c681477194a67c3cbe5e392364ae0eb57ebed257ce4b3d676c402d06ff24",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -689,6 +689,26 @@
         "ContentSource/KaelContinuity/Rear/proof/game.mp4": "05bcf7f42c8d995fc047ba3cf001786d0a5b3ac31a2905d145a63fa00a744038",
         "ContentSource/KaelContinuity/Rear/proof/close.mp4": "2e14cacca30ee5e1c27f7a6e986b8837cb7eaeba03ed3c0b9853edc93217db71"
       }
+    },
+    "218P": {
+      "pr": 218,
+      "issue": 217,
+      "branch": "codex/mantide-picchiata-01",
+      "sha": "33b8d88ee7fd96e7cde96d2a0304cf5711d42bd9",
+      "source": "ContentSource/MantisDive/Impact/studio.blend",
+      "comment": 7990690521,
+      "sha256": "90588b3151211dd71f07bce8aae378325500966c41d77f0405eddc22a62c3667",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/217#issuecomment-7990690521",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/33b8d88ee7fd96e7cde96d2a0304cf5711d42bd9/ContentSource/MantisDive/Impact/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/33b8d88ee7fd96e7cde96d2a0304cf5711d42bd9/ContentSource/MantisDive/Impact/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/33b8d88ee7fd96e7cde96d2a0304cf5711d42bd9/ContentSource/MantisDive/Impact/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/33b8d88ee7fd96e7cde96d2a0304cf5711d42bd9/ContentSource/MantisDive/Impact/proof/close.mp4",
+      "hashes": {
+        "ContentSource/MantisDive/Impact/studio.blend": "90588b3151211dd71f07bce8aae378325500966c41d77f0405eddc22a62c3667",
+        "ContentSource/MantisDive/Impact/proof/checks.json": "646ff46f2518ffe2a7aed07dce5237a16e8ddb975eeb46e67414b54582804749",
+        "ContentSource/MantisDive/Impact/proof/game.mp4": "1c16c69cee9609b03396fa056ceaa5428f6e7f986f44c098a7a0bace20020d5f",
+        "ContentSource/MantisDive/Impact/proof/close.mp4": "4e4d154d11791bc07d8d5556cbc72d522e14ace7276d2b9824ba74d9d505ea30"
+      }
     }
   },
   "sources": {
@@ -846,7 +866,8 @@
       "216P"
     ],
     "Abisso 3 · LintelMantis": [
-      "218"
+      "218",
+      "218P"
     ],
     "Abisso 5 · MarrowRam": [
       "220"

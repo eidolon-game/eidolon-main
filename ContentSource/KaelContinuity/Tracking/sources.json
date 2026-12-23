@@ -220,6 +220,14 @@
       "sha": "5721e8f575d30f31d43c9a28ee9ee582822eab06",
       "source": "ContentSource/KaelContinuity/Rear/studio.blend",
       "comment": 7989965160
+    },
+    "218P": {
+      "pr": 218,
+      "issue": 217,
+      "branch": "codex/mantide-picchiata-01",
+      "sha": "33b8d88ee7fd96e7cde96d2a0304cf5711d42bd9",
+      "source": "ContentSource/MantisDive/Impact/studio.blend",
+      "comment": 7990690521
     }
   },
   "decisions": {

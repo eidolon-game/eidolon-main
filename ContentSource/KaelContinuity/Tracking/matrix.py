@@ -126,6 +126,8 @@ def proofs():
         ('216P',K,'R02 17 + 29','Q laterale → balzo mancato → recupero 1,35 s','mira iniziale asse comune, Q a F40','Zecca / Kael mobile','mancato geometrico, segnale di danno e stato UE da verificare'),
         ('216W','abyss_ossuary_tick','29 + rigido #113','balzo → arresto su parete → assorbimento → Ready','137,2 cm −2°, 156,8 cm 0°, 196 cm +2°','mandibole / pietra / otto appoggi','parete calibrata, nessun giocatore presente'),
         ('216','abyss_ossuary_tick','29','preavviso → balzo mancato → appoggi','F39 → F58,2 → F62','otto zampe / terreno','corsa libera'),
+        ('218P','abyss_lintel_mantis','26 + R02 17','picchiata → arresto XY → spalla → separazione → recupero 0,85 s','288, 320, 356,92 cm con Kael a −8°, 0°, +8°','lama destra / spallina destra / polsini','discesa verticale dopo il blocco solo ipotizzata, misurare la quota in UE'),
+        ('218P',K,'R02 17 + 26','Q laterale → picchiata mancata → recupero lungo','Q a F57, bersaglio iniziale a 400 cm, arrivo 480 cm','Kael in movimento / traiettoria bloccata alla partenza','ingresso assiale, assenza di danno da verificare in partita'),
         ('218','abyss_lintel_mantis','26','mensola → picchiata → recupero','uscita libera a 480 cm','lame / piano','a 320 cm resta alta'),
         ('220','abyss_marrow_ram','15','due raschiate → carica → urto','F67 → traversa → recupero','muso / traversa','616 cm, verificare volume'),
         ('222','abyss_mortar_leech','12','ancoraggio → stoccata → rientro','F51 → secondo ciclo','punta / otto prese','punta 155,64 cm, lancia distinta'),
@@ -235,7 +237,7 @@ def catalogues():
 def encounters():
     for key,creature,level,owner,check in [
         ('OssuaryTick','abyss_ossuary_tick',2,215,'Sviluppo + Brendon · aggancio, sweep e danno UE su bersaglio ancora in moto, 30 e 60 fps'),
-        ('LintelMantis','abyss_lintel_mantis',3,217,'hit a 320 cm, terreno prima del termine, recupero corto e lungo'),
+        ('LintelMantis','abyss_lintel_mantis',3,217,'Sviluppo + Brendon · decidere la quota dopo lo sweep e collaudare la nicchia angolata, danno e rientro a 30 e 60 fps'),
         ('CenserHagfish','abyss_censer_hagfish',4,207,'verificare corpo ormeggiato e volume attivo'),
         ('MarrowRam','abyss_marrow_ram',5,219,'frenata libera, urto sul giocatore e sull’ostacolo, vulnerabilità'),
         ('RattleMillipede','abyss_rattle_millipede',6,207,'pattuglia → portata → uscita su cambio bersaglio'),
@@ -252,7 +254,7 @@ def encounters():
         phases=' → '.join(e.strip() for e in enums['Phase'].split(','))
         for move in enums.get('Move',key).split(','):
             row(creature,f'Abisso {level} · '+move.strip(),phases,'danno, mancato e rientro','Kael / '+key,
-                TODO if owner not in (207,215) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
+                TODO if owner not in (207,215,217) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
                 owner,source=PREVIEW+':'+path,group='runtime')
     mechanisms={
         2:'gate',3:'lever gate',4:'sluice_west sluice_east gate water',5:'latch collision_beam side_bridge gate',
@@ -431,7 +433,7 @@ def generate():
         'sprint':['230','214S'],'volo':['212'],'guardia':['236G'],'ferita':['236','236R','236G'],
         'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
-        'Abisso 3 · LintelMantis':['218'],'Abisso 5 · MarrowRam':['220'],
+        'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220'],
         'Abisso 7 · MortarLeech':['222'],'Abisso 21 · MineBorer':['224']}
     for case,refs in relations.items():
         assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
