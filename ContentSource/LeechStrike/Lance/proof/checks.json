@@ -1,0 +1,6186 @@
+{
+  "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+  "blender": "4.3.2",
+  "origin": "2b39c71a892facd9a000900b2e2c9cd7ec8bd951b9b97b6a34525e5ea820af58",
+  "nominal_impact": 51,
+  "nominal_recovery": 61.8,
+  "nominal_ready": 133.8,
+  "reference": [
+    {
+      "hz": 30,
+      "strike_tick": 26,
+      "recovery_tick": 32,
+      "ready_tick": 68,
+      "signals": 1
+    },
+    {
+      "hz": 60,
+      "strike_tick": 51,
+      "recovery_tick": 62,
+      "ready_tick": 134,
+      "signals": 1
+    },
+    {
+      "hz": 120,
+      "strike_tick": 102,
+      "recovery_tick": 124,
+      "ready_tick": 268,
+      "signals": 1
+    }
+  ],
+  "lanes": [
+    {
+      "hz": 30,
+      "label": "Vicino",
+      "initial_cm": 235.0,
+      "along_side_z_cm": [
+        235.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "Passo",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        313.353,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "Limite",
+      "initial_cm": 480.0,
+      "along_side_z_cm": [
+        480.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "Q_Lato",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        320.0,
+        -183.637,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "Copertura",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        320.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 240,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 240
+    },
+    {
+      "hz": 30,
+      "label": "edge",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480,
+        30,
+        80
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "edge_minus",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480,
+        -30,
+        -80
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "beyond",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480.1,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "sidestep",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        30.1,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "lost_view",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": false,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "unavailable",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 240,
+      "available": false,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 30,
+      "label": "cover_removed",
+      "initial_cm": 180,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 240,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 26,
+      "ready_tick": 68,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 240
+    },
+    {
+      "hz": 60,
+      "label": "Vicino",
+      "initial_cm": 235.0,
+      "along_side_z_cm": [
+        235.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "Passo",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        314.17,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "Limite",
+      "initial_cm": 480.0,
+      "along_side_z_cm": [
+        480.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "Q_Lato",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        320.0,
+        -170.0,
+        51.4
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "Copertura",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        320.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 240,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 240
+    },
+    {
+      "hz": 60,
+      "label": "edge",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480,
+        30,
+        80
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "edge_minus",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480,
+        -30,
+        -80
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "beyond",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480.1,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "sidestep",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        30.1,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "lost_view",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": false,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "unavailable",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 240,
+      "available": false,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 60,
+      "label": "cover_removed",
+      "initial_cm": 180,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 240,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 51,
+      "ready_tick": 134,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 240
+    },
+    {
+      "hz": 120,
+      "label": "Vicino",
+      "initial_cm": 235.0,
+      "along_side_z_cm": [
+        235.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "Passo",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        314.17,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "Limite",
+      "initial_cm": 480.0,
+      "along_side_z_cm": [
+        480.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "Q_Lato",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        320.0,
+        -170.0,
+        51.4
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "Copertura",
+      "initial_cm": 320.0,
+      "along_side_z_cm": [
+        320.0,
+        0.0,
+        51.0
+      ],
+      "clear_cm": 480,
+      "cover_cm": 240,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 240
+    },
+    {
+      "hz": 120,
+      "label": "edge",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480,
+        30,
+        80
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "edge_minus",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480,
+        -30,
+        -80
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": true,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "beyond",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        480.1,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "sidestep",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        30.1,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "lost_view",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": false,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "unavailable",
+      "initial_cm": 300,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 480,
+      "cover_cm": 240,
+      "available": false,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 480
+    },
+    {
+      "hz": 120,
+      "label": "cover_removed",
+      "initial_cm": 180,
+      "along_side_z_cm": [
+        300,
+        0,
+        51
+      ],
+      "clear_cm": 240,
+      "cover_cm": 480,
+      "available": true,
+      "visibility": true,
+      "strike_tick": 102,
+      "ready_tick": 268,
+      "signals": 1,
+      "accepted": false,
+      "length_cm": 240
+    }
+  ],
+  "evaluated_hz": 600,
+  "near_hz": 6000,
+  "tip_vertex": 71438,
+  "tests": {
+    "Vicino": {
+      "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+      "lock_m": 2.35,
+      "yaw": -8,
+      "axis_error": 1.9073486345888568e-07,
+      "anchor_m": 0.0,
+      "socket_mm": 0.0006078619089317274,
+      "tip": [
+        0.002055554650723934,
+        -1.5564038753509521,
+        1.1796561479568481
+      ],
+      "endpoint": [
+        0.08406899031251669,
+        -2.2492127418518066,
+        0.5426667928695679
+      ],
+      "body_bound_mm": 539.2702027553637,
+      "foot_lift": 0.0,
+      "hit": [
+        0.2229491074103862,
+        51.0,
+        "Kael | Panno"
+      ],
+      "intersections": [],
+      "signal_contacts": [
+        [
+          0,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          34,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          45,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          46,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          47,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          48,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          49,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          50,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          51,
+          [
+            "Kael | Ottone",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          52,
+          [
+            "Kael | Ottone",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          53,
+          [
+            "Kael | Ottone",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          54,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          55,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          56,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          57,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          58,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          59,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          60,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          61,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ]
+      ],
+      "edges": [],
+      "after_53_min_mm": 56.04877908252792,
+      "cover_gap_mm": null,
+      "lateral_clearance_mm": null,
+      "peak_length": 0.9449137692229945,
+      "motion": {
+        "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+        "boot_min_mm": -0.0008972134537543752,
+        "sole_max_mm": 0.0007217840039833622,
+        "wrist_step_600_mm": 5.761262887388164,
+        "player_at_hit_m": [
+          0.0,
+          -2.3499999046325684,
+          0.0
+        ],
+        "player_speed_at_hit_cm_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "point_step_600_mm": 57.88543550396591,
+        "socket_cross": [
+          [
+            46.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.7,
+            [
+              "Filament point"
+            ]
+          ]
+        ]
+      }
+    },
+    "Passo": {
+      "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+      "lock_m": 3.2,
+      "yaw": 0,
+      "axis_error": 1.9073486345888568e-07,
+      "anchor_m": 0.0,
+      "socket_mm": 0.0006078619090188162,
+      "tip": [
+        0.002055554650723934,
+        -1.5564038753509521,
+        1.1796561479568481
+      ],
+      "endpoint": [
+        0.08051811065524817,
+        -2.92913818359375,
+        0.5702459812164307
+      ],
+      "body_bound_mm": 1317.4141261807772,
+      "foot_lift": 0.0,
+      "hit": [
+        0.2747266844380647,
+        51.0,
+        "Kael | Panno"
+      ],
+      "intersections": [],
+      "signal_contacts": [
+        [
+          0,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          34,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          45,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          46,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          47,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          48,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          49,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          50,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          51,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          52,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          53,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          54,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          55,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          56,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          57,
+          [
+            "Kael | Cuoio",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          58,
+          [
+            "Kael | Cuoio",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          59,
+          [
+            "Kael | Cuoio",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          60,
+          [
+            "Kael | Cuoio",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          61,
+          [
+            "Kael | Cuoio",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ]
+      ],
+      "edges": [],
+      "after_53_min_mm": 308.3535943261464,
+      "cover_gap_mm": null,
+      "lateral_clearance_mm": null,
+      "peak_length": 1.5039736051700439,
+      "motion": {
+        "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+        "boot_min_mm": -0.0009118469961322262,
+        "sole_max_mm": 0.0007081549827767,
+        "wrist_step_600_mm": 5.741054911026712,
+        "player_at_hit_m": [
+          0.0,
+          -3.1417016983032227,
+          0.0
+        ],
+        "player_speed_at_hit_cm_s": [
+          0.0,
+          49.41701889038086,
+          0.0
+        ],
+        "point_step_600_mm": 68.08833531991449,
+        "socket_cross": [
+          [
+            46.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.7,
+            [
+              "Filament point"
+            ]
+          ]
+        ]
+      }
+    },
+    "Limite": {
+      "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+      "lock_m": 4.8,
+      "yaw": 9,
+      "axis_error": 1.9073486345888568e-07,
+      "anchor_m": 0.0,
+      "socket_mm": 0.0006078619087575418,
+      "tip": [
+        0.002055554650723934,
+        -1.5564038753509521,
+        1.1796561479568481
+      ],
+      "endpoint": [
+        0.09222631808370352,
+        -4.66970682144165,
+        0.47930973768234253
+      ],
+      "body_bound_mm": 2987.7656635656126,
+      "foot_lift": 0.0,
+      "hit": [
+        0.25003476184792817,
+        51.0,
+        "Kael | Panno"
+      ],
+      "intersections": [],
+      "signal_contacts": [
+        [
+          0,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          34,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          45,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          46,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          47,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          48,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          49,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          50,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          51,
+          [
+            "Kael | Ottone",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          52,
+          [
+            "Kael | Ottone",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          53,
+          [
+            "Kael | Ottone",
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          54,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          55,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          56,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          57,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          58,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          59,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          60,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ],
+        [
+          61,
+          [
+            "Kael | Panno",
+            "Kael | Pelle ingrassata"
+          ]
+        ]
+      ],
+      "edges": [],
+      "after_53_min_mm": 725.0085049150332,
+      "cover_gap_mm": null,
+      "lateral_clearance_mm": null,
+      "peak_length": 3.192377028970653,
+      "motion": {
+        "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+        "boot_min_mm": -0.0008972134537543752,
+        "sole_max_mm": 0.0007217840133645256,
+        "wrist_step_600_mm": 5.761262887388164,
+        "player_at_hit_m": [
+          0.0,
+          -4.800000190734863,
+          0.0
+        ],
+        "player_speed_at_hit_cm_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "point_step_600_mm": 108.41277950646105,
+        "socket_cross": [
+          [
+            46.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.7,
+            [
+              "Filament point"
+            ]
+          ]
+        ]
+      }
+    },
+    "Q_Lato": {
+      "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+      "lock_m": 3.2,
+      "yaw": 90,
+      "axis_error": 1.9073486345888568e-07,
+      "anchor_m": 0.0,
+      "socket_mm": 0.0006078619092365447,
+      "tip": [
+        0.002055554650723934,
+        -1.5564038753509521,
+        1.1796561479568481
+      ],
+      "endpoint": [
+        0.09600001480430365,
+        -4.800000190734863,
+        0.4499998688697815
+      ],
+      "body_bound_mm": 1341.6353987903026,
+      "foot_lift": 0.004000000189989805,
+      "hit": null,
+      "intersections": [],
+      "signal_contacts": [
+        [
+          0,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          34,
+          [
+            "Kael | Panno"
+          ]
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          "Guida_S",
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          34,
+          "Guida_S",
+          [
+            "Kael | Panno"
+          ]
+        ]
+      ],
+      "after_53_min_mm": 1454.0301633634904,
+      "cover_gap_mm": null,
+      "lateral_clearance_mm": 930.1060208839019,
+      "peak_length": 3.3259796909146657,
+      "motion": {
+        "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+        "boot_min_mm": -0.3494676202535629,
+        "sole_max_mm": 0.45628233429833087,
+        "wrist_step_600_mm": 9.597088629603792,
+        "player_at_hit_m": [
+          -1.7000000476837158,
+          -3.200000047683716,
+          0.004000000189989805
+        ],
+        "player_speed_at_hit_cm_s": [
+          -849.999189376831,
+          0.0,
+          -96.00000455975533
+        ],
+        "point_step_600_mm": 112.28602141909812,
+        "socket_cross": [
+          [
+            46.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.7,
+            [
+              "Filament point"
+            ]
+          ]
+        ]
+      }
+    },
+    "Copertura": {
+      "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+      "lock_m": 3.2,
+      "yaw": 0,
+      "axis_error": 1.9073486345888568e-07,
+      "anchor_m": 0.0,
+      "socket_mm": 0.000607861908975273,
+      "tip": [
+        0.002055554650723934,
+        -1.5564038753509521,
+        1.1796561479568481
+      ],
+      "endpoint": [
+        0.09600000735372305,
+        -2.3997498750686646,
+        0.44999992847442627
+      ],
+      "body_bound_mm": 1423.2549765119554,
+      "foot_lift": 0.0,
+      "hit": null,
+      "intersections": [],
+      "signal_contacts": [
+        [
+          0,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          34,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          45,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          46,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          47,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          48,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          49,
+          [
+            "Kael | Panno"
+          ]
+        ],
+        [
+          50,
+          [
+            "Kael | Panno"
+          ]
+        ]
+      ],
+      "edges": [],
+      "after_53_min_mm": 803.5645582685471,
+      "cover_gap_mm": [
+        0.2501249313353604,
+        51
+      ],
+      "lateral_clearance_mm": null,
+      "peak_length": 1.1191319109304827,
+      "motion": {
+        "source": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+        "boot_min_mm": -0.0003515847879498324,
+        "sole_max_mm": 0.0,
+        "wrist_step_600_mm": 0.0,
+        "player_at_hit_m": [
+          0.0,
+          -3.200000047683716,
+          0.0
+        ],
+        "player_speed_at_hit_cm_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "point_step_600_mm": 61.42085664021425,
+        "socket_cross": [
+          [
+            46.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            46.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            47.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            48.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            49.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            50.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            51.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            52.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            53.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            54.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            55.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            56.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            57.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            58.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            59.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.7,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.8,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            60.9,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.0,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.1,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.2,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.3,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.4,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.5,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.6,
+            [
+              "Filament point"
+            ]
+          ],
+          [
+            61.7,
+            [
+              "Filament point"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "anchor_count": 8,
+  "inputs": {
+    "Leech.glb": "cc47fef8d02684e68af86ec51f9a49b3202abcfaaf5311b4df63adfa745d2122",
+    "rules.h": "e5cda53e837d7514cd861015f7bb566b823ffdd3b20eb7f9f4e021520d68d610",
+    "../Kael.glb": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+    "Ram.blend": "a1315fc44950a9795bebaedc5c57dd6e48fd3c38dd385556de8aa1a3de2b80bf",
+    "stage.py": "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e",
+    "paired.py": "4871c640bbdbf3aa8ca200de65bbc0dc71ccc44369524836c9c715c7af847e7a",
+    "Floor.glb": "5c783930aa0207dfb66ebc68ac345e005a21aba2791f9d0befbef2df05150015",
+    "continuity.py": "58af4c2e9b9c8f023ebab83df5e7518d2ecc1b5f9b620353e65ddcca62f6c15d"
+  },
+  "reload": {
+    "Vicino": {
+      "reload_max": 0.0,
+      "original_leech_max": 0.0,
+      "original_kael_max": 7.450580596923828e-08
+    },
+    "Passo": {
+      "reload_max": 0.0,
+      "original_leech_max": 0.0,
+      "original_kael_max": 1.1920928955078125e-07
+    },
+    "Limite": {
+      "reload_max": 0.0,
+      "original_leech_max": 0.0,
+      "original_kael_max": 1.1920928955078125e-07
+    },
+    "Q_Lato": {
+      "reload_max": 0.0,
+      "original_leech_max": 0.0,
+      "original_kael_max": 0.0
+    },
+    "Copertura": {
+      "reload_max": 0.0,
+      "original_leech_max": 0.0,
+      "original_kael_max": 0.0
+    }
+  }
+}
