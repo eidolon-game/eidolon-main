@@ -53,7 +53,7 @@ class Review(unittest.TestCase):
             self.assertEqual(sum(r['caso']==case and r['esito']==m.BL for r in self.rows),1)
 
     def test_interrupted_actions(self):
-        for case,required in [('Q.freno','208F'),('Q.indietro','208R'),('Q.ostacolo','208O'),('Abisso 2 · OssuaryTick','216P'),('Abisso 3 · LintelMantis','218P')]:
+        for case,required in [('Q.freno','208F'),('Q.indietro','208R'),('Q.ostacolo','208O'),('Abisso 2 · OssuaryTick','216P'),('Abisso 3 · LintelMantis','218P'),('Abisso 5 · MarrowRam','220P')]:
             self.assertIn(required,self.report['related_studies_only'][case])
             self.assertTrue(any(r['caso']==case and r['esito']==m.BLOCK for r in self.rows))
         self.assertEqual({r['asset'] for r in self.rows if r['caso']=='216P' and r['esito']==m.BL},
@@ -61,6 +61,9 @@ class Review(unittest.TestCase):
 
         self.assertEqual({r['asset'] for r in self.rows if r['caso']=='218P' and r['esito']==m.BL},
                          {m.K,'abyss_lintel_mantis'})
+
+        self.assertEqual({r['asset'] for r in self.rows if r['caso']=='220P' and r['esito']==m.BL},
+                         {m.K,'abyss_marrow_ram'})
 
     def test_evidence(self):
         used=set()

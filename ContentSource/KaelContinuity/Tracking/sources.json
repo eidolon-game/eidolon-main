@@ -228,6 +228,14 @@
       "sha": "33b8d88ee7fd96e7cde96d2a0304cf5711d42bd9",
       "source": "ContentSource/MantisDive/Impact/studio.blend",
       "comment": 7990690521
+    },
+    "220P": {
+      "pr": 220,
+      "issue": 219,
+      "branch": "codex/ariete-traversa-01",
+      "sha": "74d8ba1b3f3d33ad310aec3f37e5dc6c2237e8a0",
+      "source": "ContentSource/RamBeam/Player/studio.blend",
+      "comment": 7991186593
     }
   },
   "decisions": {

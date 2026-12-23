@@ -129,6 +129,8 @@ def proofs():
         ('218P','abyss_lintel_mantis','26 + R02 17','picchiata → arresto XY → spalla → separazione → recupero 0,85 s','288, 320, 356,92 cm con Kael a −8°, 0°, +8°','lama destra / spallina destra / polsini','discesa verticale dopo il blocco solo ipotizzata, misurare la quota in UE'),
         ('218P',K,'R02 17 + 26','Q laterale → picchiata mancata → recupero lungo','Q a F57, bersaglio iniziale a 400 cm, arrivo 480 cm','Kael in movimento / traiettoria bloccata alla partenza','ingresso assiale, assenza di danno da verificare in partita'),
         ('218','abyss_lintel_mantis','26','mensola → picchiata → recupero','uscita libera a 480 cm','lame / piano','a 320 cm resta alta'),
+        ('220P','abyss_marrow_ram','15 + R02 17','carica → stop anticipato → muso e ginocchio → recupero 1,15 s → ritorno','292, 308 e 328 cm, −9°, passo a 49 cm/s, +9°','testa / ginocchio di Kael / appoggi','stop imposto, testa e spalla destra fino a 131 coppie di triangoli contro 125 in #220'),
+        ('220P',K,'R02 17 + 15','Q laterale → carica mancata → frenata libera → ritorno','Q a F69, corsia libera a 900 cm, recupero 0,85 s e marcia indietro a 210 cm/s','Kael in movimento / asse della carica','nessuna traversa sul percorso, verificare arresto dello sweep di ritorno'),
         ('220','abyss_marrow_ram','15','due raschiate → carica → urto','F67 → traversa → recupero','muso / traversa','616 cm, verificare volume'),
         ('222','abyss_mortar_leech','12','ancoraggio → stoccata → rientro','F51 → secondo ciclo','punta / otto prese','punta 155,64 cm, lancia distinta'),
         ('224','abyss_mine_borer','17','avvicinamento → carica → piastre','F84 → F156 → chiusura','testa / volume','scarto 40,24 cm, apertura piena 1,63 s')]:
@@ -239,7 +241,7 @@ def encounters():
         ('OssuaryTick','abyss_ossuary_tick',2,215,'Sviluppo + Brendon · aggancio, sweep e danno UE su bersaglio ancora in moto, 30 e 60 fps'),
         ('LintelMantis','abyss_lintel_mantis',3,217,'Sviluppo + Brendon · decidere la quota dopo lo sweep e collaudare la nicchia angolata, danno e rientro a 30 e 60 fps'),
         ('CenserHagfish','abyss_censer_hagfish',4,207,'verificare corpo ormeggiato e volume attivo'),
-        ('MarrowRam','abyss_marrow_ram',5,219,'frenata libera, urto sul giocatore e sull’ostacolo, vulnerabilità'),
+        ('MarrowRam','abyss_marrow_ram',5,219,'Sviluppo + Brendon · confermare distanza del volume, ritorno bloccato, avvio successivo e danno a 30 e 60 fps'),
         ('RattleMillipede','abyss_rattle_millipede',6,207,'pattuglia → portata → uscita su cambio bersaglio'),
         ('MortarLeech','abyss_mortar_leech',7,221,'raccordare la lancia separata, colpo e copertura a 480 cm'),
         ('VaultPincer','abyss_vault_pincer',8,207,'guardia → spazzata, interruzione e spazio davanti all’argano'),
@@ -254,7 +256,7 @@ def encounters():
         phases=' → '.join(e.strip() for e in enums['Phase'].split(','))
         for move in enums.get('Move',key).split(','):
             row(creature,f'Abisso {level} · '+move.strip(),phases,'danno, mancato e rientro','Kael / '+key,
-                TODO if owner not in (207,215,217) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
+                TODO if owner not in (207,215,217,219) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
                 owner,source=PREVIEW+':'+path,group='runtime')
     mechanisms={
         2:'gate',3:'lever gate',4:'sluice_west sluice_east gate water',5:'latch collision_beam side_bridge gate',
@@ -433,7 +435,7 @@ def generate():
         'sprint':['230','214S'],'volo':['212'],'guardia':['236G'],'ferita':['236','236R','236G'],
         'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
-        'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220'],
+        'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
         'Abisso 7 · MortarLeech':['222'],'Abisso 21 · MineBorer':['224']}
     for case,refs in relations.items():
         assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
