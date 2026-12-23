@@ -1,0 +1,710 @@
+{
+  "source_sha256": "79092c13558558b3007dc1eef6a1a12162c7282afcbc85d6d875bf7deada94ec",
+  "pilot": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+  "master": 0.0,
+  "match": 0.0,
+  "cases": {
+    "A": {
+      "L": {
+        "stance": [
+          [
+            0,
+            260,
+            36.404114281908264,
+            -0.5651907413266599,
+            -0.00010148227147510624
+          ],
+          [
+            500,
+            760,
+            36.40407330371505,
+            -0.5651907413266599,
+            -0.00010148227147510624
+          ],
+          [
+            1000,
+            1260,
+            36.40401369907038,
+            -0.5651907413266599,
+            -0.00010148227147510624
+          ],
+          [
+            1500,
+            1760,
+            36.40413290835972,
+            -0.5651907413266599,
+            -0.00010148227147510624
+          ]
+        ],
+        "identical_vertex_2mm": 46.60688370179094,
+        "within_2mm": [
+          [
+            0,
+            264,
+            42.11168034832682
+          ],
+          [
+            497,
+            764,
+            46.6073758681591
+          ],
+          [
+            997,
+            1264,
+            46.60755468209065
+          ],
+          [
+            1497,
+            1764,
+            46.60755468209065
+          ]
+        ],
+        "peak_mm": 36.40413290835972,
+        "ankle_tick": 471,
+        "contact_tick": 497,
+        "height_at_signal_mm": 23.056792095303535,
+        "lead_ms": 54.166666666666664
+      },
+      "R": {
+        "stance": [
+          [
+            260,
+            520,
+            36.332830786728124,
+            -0.5651147803291678,
+            3.234589485145989e-06
+          ],
+          [
+            760,
+            1020,
+            36.33292019369529,
+            -0.5651147803291678,
+            3.234589485145989e-06
+          ],
+          [
+            1260,
+            1520,
+            36.332681775116185,
+            -0.5651147803291678,
+            3.234589485145989e-06
+          ]
+        ],
+        "identical_vertex_2mm": 46.60660058817464,
+        "within_2mm": [
+          [
+            0,
+            24,
+            42.11228384534892
+          ],
+          [
+            257,
+            524,
+            46.60730130072512
+          ],
+          [
+            757,
+            1024,
+            46.60718209143727
+          ],
+          [
+            1257,
+            1524,
+            46.60730130072512
+          ],
+          [
+            1757,
+            1920,
+            4.57495694449748
+          ]
+        ],
+        "peak_mm": 36.33292019369529,
+        "ankle_tick": 231,
+        "contact_tick": 257,
+        "height_at_signal_mm": 23.056864738464355,
+        "lead_ms": 54.166666666666664
+      },
+      "seam": 4.4087273823763415e-18,
+      "reopened": 0.0,
+      "peak_step_mm": 5.886266364583896
+    },
+    "B": {
+      "L": {
+        "stance": [
+          [
+            0,
+            240,
+            0.07081524670721034,
+            -0.5651907413266599,
+            -0.00010148227147510624
+          ],
+          [
+            480,
+            720,
+            0.07078734499934211,
+            -0.5651907413266599,
+            -0.00010148227147510624
+          ],
+          [
+            960,
+            1200,
+            0.07072782145608225,
+            -0.5651907413266599,
+            -0.00010148227147510624
+          ],
+          [
+            1440,
+            1680,
+            0.07084686867897323,
+            -0.5651907413266599,
+            -0.00010148227147510624
+          ]
+        ],
+        "identical_vertex_2mm": 10.273383406685019,
+        "within_2mm": [
+          [
+            0,
+            244,
+            5.7783605692804425
+          ],
+          [
+            477,
+            724,
+            10.27405590067226
+          ],
+          [
+            957,
+            1204,
+            10.273996296046517
+          ],
+          [
+            1437,
+            1684,
+            10.273996296046517
+          ],
+          [
+            1917,
+            1920,
+            4.504204515030361
+          ]
+        ],
+        "peak_mm": 0.07084686867897323,
+        "ankle_tick": 451,
+        "contact_tick": 477,
+        "height_at_signal_mm": 23.056792095303535,
+        "lead_ms": 54.166666666666664
+      },
+      "R": {
+        "stance": [
+          [
+            240,
+            480,
+            0.07081691281493074,
+            -0.5651147803291678,
+            3.234589485145989e-06
+          ],
+          [
+            720,
+            960,
+            0.07084667475327137,
+            -0.5651147803291678,
+            3.234589485145989e-06
+          ],
+          [
+            1200,
+            1440,
+            0.07060858020043168,
+            -0.5651147803291678,
+            3.234589485145989e-06
+          ],
+          [
+            1680,
+            1920,
+            0.0710847714782046,
+            -0.5651147803291678,
+            3.234589485145989e-06
+          ]
+        ],
+        "identical_vertex_2mm": 10.273517555427858,
+        "within_2mm": [
+          [
+            0,
+            4,
+            5.778952424450653
+          ],
+          [
+            237,
+            484,
+            10.274010917626748
+          ],
+          [
+            717,
+            964,
+            10.273981115313068
+          ],
+          [
+            1197,
+            1444,
+            10.274219533822526
+          ],
+          [
+            1677,
+            1920,
+            4.57495694449748
+          ]
+        ],
+        "peak_mm": 0.0710847714782046,
+        "ankle_tick": 211,
+        "contact_tick": 237,
+        "height_at_signal_mm": 23.056864738464355,
+        "lead_ms": 54.166666666666664
+      },
+      "seam": 4.4087273823763415e-18,
+      "reopened": 0.0,
+      "peak_step_mm": 5.886504665685489
+    },
+    "C": {
+      "L": {
+        "stance": [
+          [
+            0,
+            240,
+            0.018299360068332014,
+            -0.0014206060541255283,
+            -0.00012027584261886659
+          ],
+          [
+            480,
+            720,
+            0.018299360068332014,
+            -0.0014206060541255283,
+            -0.00012027584261886659
+          ],
+          [
+            960,
+            1200,
+            0.018299360068332014,
+            -0.0014206060541255283,
+            -0.00012027584261886659
+          ],
+          [
+            1440,
+            1680,
+            0.018299360068332014,
+            -0.0014206060541255283,
+            -0.00012027584261886659
+          ]
+        ],
+        "identical_vertex_2mm": 0.2337742163242895,
+        "within_2mm": [
+          [
+            0,
+            244,
+            0.23440226088114927
+          ],
+          [
+            477,
+            724,
+            0.21555206070754873
+          ],
+          [
+            957,
+            1204,
+            0.21561165730342854
+          ],
+          [
+            1437,
+            1684,
+            0.21561165730342854
+          ],
+          [
+            1917,
+            1920,
+            0.01997691707241335
+          ]
+        ],
+        "peak_mm": 0.018299360068332014,
+        "ankle_tick": 451,
+        "contact_tick": 477,
+        "height_at_signal_mm": 23.056665435433388,
+        "lead_ms": 54.166666666666664
+      },
+      "R": {
+        "stance": [
+          [
+            240,
+            480,
+            0.01841087311232179,
+            -0.0012495287364799879,
+            5.434975491880323e-05
+          ],
+          [
+            720,
+            960,
+            0.01841087311232179,
+            -0.0012495287364799879,
+            5.434975491880323e-05
+          ],
+          [
+            1200,
+            1440,
+            0.01841068014307608,
+            -0.0012495287364799879,
+            5.434975491880323e-05
+          ],
+          [
+            1680,
+            1920,
+            0.018414153280102038,
+            -0.0012495287364799879,
+            5.434975491880323e-05
+          ]
+        ],
+        "identical_vertex_2mm": 0.2338353750465202,
+        "within_2mm": [
+          [
+            0,
+            4,
+            0.23446522911691878
+          ],
+          [
+            237,
+            484,
+            0.21550636155906205
+          ],
+          [
+            717,
+            964,
+            0.21553615999326345
+          ],
+          [
+            1197,
+            1444,
+            0.21529777254979027
+          ],
+          [
+            1677,
+            1920,
+            0.03444690188159428
+          ]
+        ],
+        "peak_mm": 0.018414153280102038,
+        "ankle_tick": 211,
+        "contact_tick": 237,
+        "height_at_signal_mm": 23.056795820593834,
+        "lead_ms": 54.166666666666664
+      },
+      "seam": 4.4087273823763415e-18,
+      "reopened": 0.0,
+      "peak_step_mm": 5.886504665685489
+    }
+  },
+  "cpp": [
+    {
+      "action": "A",
+      "ticks": 500,
+      "hz": 30,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "A",
+      "ticks": 500,
+      "hz": 30,
+      "rate": 2,
+      "full_at_stop": 93,
+      "one_missing_at_stop": 7,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "A",
+      "ticks": 500,
+      "hz": 60,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "A",
+      "ticks": 500,
+      "hz": 60,
+      "rate": 2,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "A",
+      "ticks": 500,
+      "hz": 120,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "A",
+      "ticks": 500,
+      "hz": 120,
+      "rate": 2,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "B",
+      "ticks": 480,
+      "hz": 30,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "B",
+      "ticks": 480,
+      "hz": 30,
+      "rate": 2,
+      "full_at_stop": 93,
+      "one_missing_at_stop": 7,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "B",
+      "ticks": 480,
+      "hz": 60,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "B",
+      "ticks": 480,
+      "hz": 60,
+      "rate": 2,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "B",
+      "ticks": 480,
+      "hz": 120,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "B",
+      "ticks": 480,
+      "hz": 120,
+      "rate": 2,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "C",
+      "ticks": 480,
+      "hz": 30,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "C",
+      "ticks": 480,
+      "hz": 30,
+      "rate": 2,
+      "full_at_stop": 93,
+      "one_missing_at_stop": 7,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "C",
+      "ticks": 480,
+      "hz": 60,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "C",
+      "ticks": 480,
+      "hz": 60,
+      "rate": 2,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "C",
+      "ticks": 480,
+      "hz": 120,
+      "rate": 1,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    },
+    {
+      "action": "C",
+      "ticks": 480,
+      "hz": 120,
+      "rate": 2,
+      "full_at_stop": 100,
+      "one_missing_at_stop": 0,
+      "events_with_tail": 1600,
+      "order_errors": 0
+    }
+  ],
+  "max_delta_feet_mm": 15.767783240544318,
+  "fixed_top": [
+    "Root",
+    "Pelvis",
+    "Spine",
+    "Chest",
+    "Head",
+    "Arm.L",
+    "Forearm.L",
+    "Hand.L",
+    "Arm.R",
+    "Forearm.R",
+    "Hand.R"
+  ],
+  "contacts": {
+    "hz": 120,
+    "triangles": {
+      "handL": 13096,
+      "faceL": 71197,
+      "handR": 13096,
+      "faceR": 71197,
+      "LinoL": 1320,
+      "LinoR": 1326,
+      "Lino": 6930,
+      "Costa tintaL": 1512,
+      "Costa tintaR": 1512,
+      "Costa tinta": 19594,
+      "CuoioL": 1434,
+      "CuoioR": 1434,
+      "Cuoio": 6962,
+      "Pelle ingrassataLeft": 3164,
+      "Pelle ingrassataRight": 3164,
+      "Pelle ingrassata": 5360,
+      "PannoLeft": 2592,
+      "PannoRight": 2592,
+      "Panno": 9020,
+      "Ottone": 3924,
+      "Spalle": 156672,
+      "GuardoloLeft": 284,
+      "GuardoloRight": 284
+    },
+    "pairs": [
+      "handL / Panno",
+      "handL / Pelle ingrassata",
+      "handL / Lino",
+      "handL / Cuoio",
+      "handL / Costa tinta",
+      "handL / Ottone",
+      "handL / Spalle",
+      "handL / faceL",
+      "handL / faceR",
+      "LinoL / Panno",
+      "LinoL / Pelle ingrassata",
+      "LinoL / Lino",
+      "LinoL / Cuoio",
+      "LinoL / Costa tinta",
+      "LinoL / Ottone",
+      "LinoL / Spalle",
+      "LinoL / faceL",
+      "LinoL / faceR",
+      "Costa tintaL / Panno",
+      "Costa tintaL / Pelle ingrassata",
+      "Costa tintaL / Lino",
+      "Costa tintaL / Cuoio",
+      "Costa tintaL / Costa tinta",
+      "Costa tintaL / Ottone",
+      "Costa tintaL / Spalle",
+      "Costa tintaL / faceL",
+      "Costa tintaL / faceR",
+      "CuoioL / Panno",
+      "CuoioL / Pelle ingrassata",
+      "CuoioL / Lino",
+      "CuoioL / Cuoio",
+      "CuoioL / Costa tinta",
+      "CuoioL / Ottone",
+      "CuoioL / Spalle",
+      "CuoioL / faceL",
+      "CuoioL / faceR",
+      "handR / Panno",
+      "handR / Pelle ingrassata",
+      "handR / Lino",
+      "handR / Cuoio",
+      "handR / Costa tinta",
+      "handR / Ottone",
+      "handR / Spalle",
+      "handR / faceL",
+      "handR / faceR",
+      "LinoR / Panno",
+      "LinoR / Pelle ingrassata",
+      "LinoR / Lino",
+      "LinoR / Cuoio",
+      "LinoR / Costa tinta",
+      "LinoR / Ottone",
+      "LinoR / Spalle",
+      "LinoR / faceL",
+      "LinoR / faceR",
+      "Costa tintaR / Panno",
+      "Costa tintaR / Pelle ingrassata",
+      "Costa tintaR / Lino",
+      "Costa tintaR / Cuoio",
+      "Costa tintaR / Costa tinta",
+      "Costa tintaR / Ottone",
+      "Costa tintaR / Spalle",
+      "Costa tintaR / faceL",
+      "Costa tintaR / faceR",
+      "CuoioR / Panno",
+      "CuoioR / Pelle ingrassata",
+      "CuoioR / Lino",
+      "CuoioR / Cuoio",
+      "CuoioR / Costa tinta",
+      "CuoioR / Ottone",
+      "CuoioR / Spalle",
+      "CuoioR / faceL",
+      "CuoioR / faceR",
+      "handL / handR",
+      "GuardoloLeft / GuardoloRight",
+      "GuardoloLeft / PannoRight",
+      "GuardoloLeft / Pelle ingrassataRight",
+      "PannoLeft / GuardoloRight",
+      "PannoLeft / PannoRight",
+      "PannoLeft / Pelle ingrassataRight",
+      "Pelle ingrassataLeft / GuardoloRight",
+      "Pelle ingrassataLeft / PannoRight",
+      "Pelle ingrassataLeft / Pelle ingrassataRight"
+    ],
+    "intersections": {}
+  }
+}
