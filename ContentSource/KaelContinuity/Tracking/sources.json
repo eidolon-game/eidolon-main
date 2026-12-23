@@ -172,6 +172,22 @@
       "sha": "71d17abd7e3164a09ea14f8cfae17b560a9498f6",
       "source": "ContentSource/TickLeap/Land/studio.blend",
       "comment": 7988579739
+    },
+    "236G": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "dfa47d449965f08076987fc55a63a5a9bb637571",
+      "source": "ContentSource/KaelHit/Guard/studio.blend",
+      "comment": 7988842630
+    },
+    "208Q": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "392d47b042ce727f6afa9a6adca7a638baa50e55",
+      "source": "ContentSource/KaelContinuity/Direction/studio.blend",
+      "comment": 7988964919
     }
   },
   "decisions": {

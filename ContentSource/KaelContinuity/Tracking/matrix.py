@@ -99,6 +99,7 @@ def proofs():
     for code,asset,rig,move,release,pair,limit in [
         ('208',K,'R02 17','corsa 400 → frenata → Q avanti → riposo','F72 → F102 → F115 → F162','suole / piano','moto esterno ipotetico'),
         ('208H',K,'R02 47 + 17','spalle → gomito → polso → apertura dita','atterraggio e distensione','dita / abiti','su 17 dita solidali, orlo R02'),
+        ('208Q',K,'R02 47','da fermo → Q → ricezione → riposo','0°, ±45°, ±90°, partenza F102 → F114','suole / piano / moto esterno','stessa azione locale su cinque traiettorie, yaw simulato fino a 540°/s'),
         ('232',K,'R02 17','Q → W diritto → corsa','F120 → F128 destro → F146','punta sinistra / piano','accelerazione proposta'),
         ('232H',K,'R02 47 + 17','riapertura → W → ciclo delle braccia','F120 → F146','dita / corpo / suole','comando simulato, solo diritto'),
         ('230',K,'R02 17','400 → 650 → 400','Shift e rilascio','suole / piano','rampe da misurare'),
@@ -110,6 +111,7 @@ def proofs():
         ('236',K,'R02 17 + 22','risposta al morso non letale','F97 → arretra → riposo','sinistro / mandibola','senza parata, da fermo'),
         ('236R',C,'22 + R02 17','affondo ridotto → ferita → rilascio','125,130,135,140 cm e ±12° a 130','denti / cuoio / sei appoggi','sei condizioni finite, lato ferito da validare'),
         ('236R',K,'R02 17 + 22','Q in allontanamento → morso mancato','F82 → separazione → F148','stivale / mandibola','diritto, inseguimento separato'),
+        ('236G',K,'R02 47 + 22','guardia → morso → assorbimento → rilascio','F66 o F95, rilascio F80 o F127, tenuta, 11,99 o 12 stamina','stivale / mandibola / appoggi','sei posizionamenti sulla B centrale, altri stati a 130 cm, danno fornito'),
         ('238',C,'22','rotazione su schivata laterale','tenuta → passo aggiuntivo','Kael / impronte','rotazione da fermo'),
         ('240',C,'22','morso mancato → rincorsa → arresto','F33 → F34 → F81 → F86','Kael mobile / 180 cm/s','ordine Kael prima'),
         ('240L',C,'22','rincorsa con ritardo di un aggiornamento','presa → distacco','appoggi / bersaglio mobile','tick simulato'),
@@ -156,8 +158,9 @@ def gameplay():
         row(C,case,move,out,contact,BLOCK,'Sviluppo + Brendon · tempo effettivo, segnali residui e resa a 30/60',ticket,source='#209/7987199707',group='runtime')
     row(G,'uscita','sgancio → interruzione vicino al perno','cambio direzione, salvataggio e ripasso','Kael / varco',BLOCK,'Sviluppo · confermare scomparsa e ripristino, evitare un secondo segnale',213,group='runtime')
     for case,move,out,pair,test in [
-        ('Q.direzioni','Q da fermo e con assi laterali','stacco → volo → ricontatto','capsula / piano','conservare il vettore iniziale, separare variazione di yaw e deviazione'),
-        ('difesa','guardia e ricezione','tenuta, rilascio e recupero','Kael / Strisciante','confrontare varianti di sola risposta senza cambiare la regola del danno')]:
+        ('Q.interruzione','Q durante frenata','sostituzione durante l’appoggio → volo → ricezione','suole / piano','conservare velocità prima del comando, nessuna attesa fino a F102'),
+        ('Q.indietro','Q obliqua indietro e all’indietro','rotazione in volo → appoggio','corpo / terreno','evitare di ripiegare la traiettoria preparata sulla capsula oltre 90°'),
+        ('Q.ostacolo','Q contro parete','interruzione → recupero raccorciato','corpo / pietra','distanza e angolo variabili, confronto con passaggio libero')]:
         row(K,case,move,out,pair,TODO,test,207,source=PREVIEW+':'+RUNTIME,group='studio successivo')
     clips=data(CAT,PREVIEW)
     for clip in clips['clips']:
@@ -419,11 +422,23 @@ def generate():
     def counts(field):
         return dict(Counter(r[field] for r in ROWS))
     ids={r['asset']:r['classe'] for r in ROWS if r['classe'] in [AN,REC,FIX] and r['tipo'] not in ['impronta','file']}
+    # Related Blender cases are context only. Integration has its own status.
+    relations={
+        'Q.fermo':['208Q'],'Q.lato':['208Q'],'Q.freno':['208'],'Q.uscita':['232','232H'],
+        'Q.rifiuto':['208Q'],'Q.ripetuta':['208'],'movimento':['208','212','226'],
+        'sprint':['230','214S'],'volo':['212'],'guardia':['236G'],'ferita':['236','236R','236G'],
+        'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],
+        'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W'],
+        'Abisso 3 · LintelMantis':['218'],'Abisso 5 · MarrowRam':['220'],
+        'Abisso 7 · MortarLeech':['222'],'Abisso 21 · MineBorer':['224']}
+    for case,refs in relations.items():
+        assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
+        assert set(refs)<=PACKS.keys()
     summary=dict(rows=len(ROWS),types=counts('tipo'),levels={k:counts('esito').get(k,0) for k in STATES},
                  catalog=Counter(ids.values()),packages=len(PACKS),
                  verified_ids=sorted({r['asset'] for r in ROWS if r['esito']==BL}))
     report=dict(summary=summary,matrix_sha256=hashlib.sha256(body.encode()).hexdigest(),
-                decisions=S.get('decisions',{}),proof=PACKS,sources=FILES)
+                decisions=S.get('decisions',{}),proof=PACKS,sources=FILES,related_studies_only=relations)
     return body,json.dumps(report,indent=2,ensure_ascii=False)+'\n'
 
 if __name__=='__main__':

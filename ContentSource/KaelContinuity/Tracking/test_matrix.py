@@ -43,6 +43,15 @@ class Review(unittest.TestCase):
             self.assertEqual(found[0]['esito'],m.BL)
             self.assertTrue(any(r['asset']==subject and r['esito'] in (m.BLOCK,m.TODO) for r in self.rows))
 
+    def test_context_is_not_promotion(self):
+        for case,studies in self.report['related_studies_only'].items():
+            runtime=[r for r in self.rows if r['tipo']=='runtime' and r['caso']==case]
+            self.assertEqual(len(runtime),1,case)
+            self.assertIn(runtime[0]['esito'],[m.BLOCK,m.TODO])
+            self.assertTrue(all(c in m.PACKS for c in studies))
+        for case in ('208Q','236G'):
+            self.assertEqual(sum(r['caso']==case and r['esito']==m.BL for r in self.rows),1)
+
     def test_evidence(self):
         used=set()
         for r in self.rows:

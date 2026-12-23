@@ -1,10 +1,10 @@
 {
   "summary": {
-    "rows": 968,
+    "rows": 971,
     "types": {
-      "sequenza": 26,
+      "sequenza": 28,
       "runtime": 37,
-      "studio successivo": 2,
+      "studio successivo": 3,
       "contratto": 17,
       "proposta": 53,
       "asset": 65,
@@ -23,9 +23,9 @@
       "luogo": 22
     },
     "levels": {
-      "da fare": 7,
+      "da fare": 8,
       "in lavorazione": 0,
-      "verificato in Blender": 26,
+      "verificato in Blender": 28,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,7 +37,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 25,
+    "packages": 27,
     "verified_ids": [
       "ValdrisRecruitSword.glb",
       "abyss_001_grate",
@@ -51,7 +51,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "4dcb8110ed50c70ee3a78552ee883917554fc47e02f985f589ff6b66c2e5504c",
+  "matrix_sha256": "5eb1a933e1577c48daa42e6ed36b76584f5bf62d5b5874e31917432a8f58ae96",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -570,6 +570,46 @@
         "ContentSource/TickLeap/Land/proof/game.mp4": "bf6251ee2be7221db1a3395897855aa0d60d41b75e7999269e0a2dbc3f564d58",
         "ContentSource/TickLeap/Land/proof/close.mp4": "10c07866a1da1fe91cd197334faf8cf2d0e02a9e9c70ce8084b169c2fdd75163"
       }
+    },
+    "236G": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "dfa47d449965f08076987fc55a63a5a9bb637571",
+      "source": "ContentSource/KaelHit/Guard/studio.blend",
+      "comment": 7988842630,
+      "sha256": "f72d611b6b0d0afee661cc434ff1816cda5c414965e27bb248ca6928e803c88c",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7988842630",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/dfa47d449965f08076987fc55a63a5a9bb637571/ContentSource/KaelHit/Guard/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/dfa47d449965f08076987fc55a63a5a9bb637571/ContentSource/KaelHit/Guard/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/dfa47d449965f08076987fc55a63a5a9bb637571/ContentSource/KaelHit/Guard/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/dfa47d449965f08076987fc55a63a5a9bb637571/ContentSource/KaelHit/Guard/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelHit/Guard/studio.blend": "f72d611b6b0d0afee661cc434ff1816cda5c414965e27bb248ca6928e803c88c",
+        "ContentSource/KaelHit/Guard/proof/checks.json": "69d861e23a167504f5b29b053963f3cc61e035b1c2d0b2088756827aa5cf8dc1",
+        "ContentSource/KaelHit/Guard/proof/game.mp4": "cce8ae5b9afe40e3ad32b0a4db09c62f746d0b9152c8e2a57685d6efb669a20f",
+        "ContentSource/KaelHit/Guard/proof/close.mp4": "07f16a50bb71a90f32b8532dc0494a1c244a5947adc537be89e6da7e3ab3c7e3"
+      }
+    },
+    "208Q": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "392d47b042ce727f6afa9a6adca7a638baa50e55",
+      "source": "ContentSource/KaelContinuity/Direction/studio.blend",
+      "comment": 7988964919,
+      "sha256": "3df92cf2f8bf676c922b92afeb5800c1e60e573e37f2113a4577e402930b848f",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7988964919",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/392d47b042ce727f6afa9a6adca7a638baa50e55/ContentSource/KaelContinuity/Direction/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/392d47b042ce727f6afa9a6adca7a638baa50e55/ContentSource/KaelContinuity/Direction/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/392d47b042ce727f6afa9a6adca7a638baa50e55/ContentSource/KaelContinuity/Direction/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/392d47b042ce727f6afa9a6adca7a638baa50e55/ContentSource/KaelContinuity/Direction/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Direction/studio.blend": "3df92cf2f8bf676c922b92afeb5800c1e60e573e37f2113a4577e402930b848f",
+        "ContentSource/KaelContinuity/Direction/proof/checks.json": "485409630be788fcf7ef19d0fb0907766e97a903f6a6a4d50309a1296790395c",
+        "ContentSource/KaelContinuity/Direction/proof/game.mp4": "3ec3ea39c8a62796ce0fc3aedfe1d9b4db55c777d31974178d272fad6e3acf53",
+        "ContentSource/KaelContinuity/Direction/proof/close.mp4": "f15001b3088ba3905260d4a60971556afa6438038ce7958a146c5b16cf288a74"
+      }
     }
   },
   "sources": {
@@ -653,5 +693,82 @@
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:docs/studio/art/audio/event-id-map.json": "f365917ea82e0bdc3bbb3cf55ca401a4e2397b227c3bd292f37335af0f7fbac6",
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:Content/Eidolon/Environment/FirstDescent/assembly-studies.json": "8842a793f80d1ebb55a9bf2ba22e49d42abb81e4d41fdbb8289d35b76b5686a2",
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:Content/Eidolon/Data/OpenWorld/world_v2.json": "85bd6e30b9a4f537240efc4bb57386bee63a7450dad4c652fe967cdf768ecb9f"
+  },
+  "related_studies_only": {
+    "Q.fermo": [
+      "208Q"
+    ],
+    "Q.lato": [
+      "208Q"
+    ],
+    "Q.freno": [
+      "208"
+    ],
+    "Q.uscita": [
+      "232",
+      "232H"
+    ],
+    "Q.rifiuto": [
+      "208Q"
+    ],
+    "Q.ripetuta": [
+      "208"
+    ],
+    "movimento": [
+      "208",
+      "212",
+      "226"
+    ],
+    "sprint": [
+      "230",
+      "214S"
+    ],
+    "volo": [
+      "212"
+    ],
+    "guardia": [
+      "236G"
+    ],
+    "ferita": [
+      "236",
+      "236R",
+      "236G"
+    ],
+    "impatto": [
+      "228",
+      "236R",
+      "236G"
+    ],
+    "vicino": [
+      "236R"
+    ],
+    "rincorsa": [
+      "238",
+      "240",
+      "240L"
+    ],
+    "uscita": [
+      "214",
+      "214S"
+    ],
+    "C3": [
+      "208W"
+    ],
+    "Abisso 2 · OssuaryTick": [
+      "216",
+      "216W"
+    ],
+    "Abisso 3 · LintelMantis": [
+      "218"
+    ],
+    "Abisso 5 · MarrowRam": [
+      "220"
+    ],
+    "Abisso 7 · MortarLeech": [
+      "222"
+    ],
+    "Abisso 21 · MineBorer": [
+      "224"
+    ]
   }
 }
