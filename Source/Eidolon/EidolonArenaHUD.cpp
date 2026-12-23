@@ -130,10 +130,22 @@ void AEidolonArenaHUD::DrawFirstDescent(const AEidolonCharacter& Player, const A
     }
     const float Left = Grid.CardX, TopCard = Grid.CardY;
     DrawRect(Ink, Left, TopCard, Width, 3.7f*Unit);
-    Label(Mode.GetPrompt(), Left+12.f*Scale, TopCard+.42f*Unit, Gold, Width-24.f*Scale);
-    Label(Bearing, Left+12.f*Scale, TopCard+2.10f*Unit, Ivory, Width-350.f*Scale);
     Label(bItalian ? TEXT("P / Menu  Pausa") : TEXT("P / Menu  Pause"),
           Left+Width-326.f*Scale, TopCard+2.10f*Unit, Ivory, 136.f*Scale);
+#if UE_BUILD_DEVELOPMENT
+    const bool bScene = Player.FindComponentByClass<UFirstDescentSceneComponent>() != nullptr;
+    if (bScene && Player.IsDefeated())
+    {
+        // The isolated room restarts from entry without loading a campaign save.
+        Label(bItalian ? TEXT("Sconfitta") : TEXT("Defeated"),
+              Left+12.f*Scale, TopCard+.42f*Unit, Gold, Width-24.f*Scale);
+        Label(bItalian ? TEXT("R / Y  Riparti dall'ingresso") : TEXT("R / Y  Restart at the entrance"),
+              Left+12.f*Scale, TopCard+2.10f*Unit, Ivory, Width-350.f*Scale);
+        return;
+    }
+#endif
+    Label(Mode.GetPrompt(), Left+12.f*Scale, TopCard+.42f*Unit, Gold, Width-24.f*Scale);
+    Label(Bearing, Left+12.f*Scale, TopCard+2.10f*Unit, Ivory, Width-350.f*Scale);
     Label(bItalian ? TEXT("E / X  Interagisci") : TEXT("E / X  Interact"),
           Left+Width-182.f*Scale, TopCard+2.10f*Unit, Ivory, 170.f*Scale);
 
@@ -143,7 +155,7 @@ void AEidolonArenaHUD::DrawFirstDescent(const AEidolonCharacter& Player, const A
         : (bItalian ? TEXT("Mouse SX / RB  Leggero     Mouse DX / RT  Pesante     Q / B  Schiva     F / LB  Para")
                     : TEXT("LMB / RB  Light     RMB / RT  Heavy     Q / B  Dodge     F / LB  Block"));
 #if UE_BUILD_DEVELOPMENT
-    if (Player.FindComponentByClass<UFirstDescentSceneComponent>() && !Player.IsDefeated())
+    if (bScene)
         Help = bItalian ? TEXT("Mouse SX / RB  Spada     Q / B  Schiva     F / LB  Para")
                         : TEXT("LMB / RB  Sword     Q / B  Dodge     F / LB  Block");
 #endif
