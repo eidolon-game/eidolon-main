@@ -1,8 +1,8 @@
 {
   "summary": {
-    "rows": 1003,
+    "rows": 1010,
     "types": {
-      "sequenza": 52,
+      "sequenza": 57,
       "runtime": 43,
       "contratto": 17,
       "proposta": 53,
@@ -20,12 +20,12 @@
       "audio": 62,
       "set": 10,
       "luogo": 22,
-      "studio locale": 5
+      "studio locale": 7
     },
     "levels": {
-      "da fare": 5,
+      "da fare": 7,
       "in lavorazione": 0,
-      "verificato in Blender": 52,
+      "verificato in Blender": 57,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,8 +37,10 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 42,
+    "packages": 45,
     "verified_ids": [
+      "GuildBunk.glb",
+      "GuildDesk.glb",
       "ValdrisRecruitSword.glb",
       "abyss_001_grate",
       "abyss_catacomb_crawler",
@@ -49,10 +51,13 @@
       "abyss_ossuary_tick",
       "char.kael",
       "env_asset_door_frame",
+      "env_asset_veyr_birth_record",
+      "env_asset_veyr_drawing",
+      "env_asset_veyr_folded_clothes",
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "2d86b2902a482757cd9dca8006b0d9ecd3643e87f689c33625e217b25a0df1b7",
+  "matrix_sha256": "9482e0b1643823c678116aab0c97d72b6a6e1f3e712d4259725c3761c6f47295",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -929,6 +934,66 @@
         "ContentSource/KaelArc/WalkClock/proof/game.mp4": "d19aff844016471b7b100fc7f4a293ea6d0c61c507b2872c8f70f9dc388b6316",
         "ContentSource/KaelArc/WalkClock/proof/close.mp4": "3360f69de3ba0bac1057cfdd8bf9083e4f9d4251fec59af891b7110226a92938"
       }
+    },
+    "208D": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "7a751e6766e6eff2c666e4c477c2f64c5f20adb0",
+      "source": "ContentSource/KaelContinuity/Guild/studio.blend",
+      "comment": 7994945783,
+      "sha256": "823786189584ccffedaaa050766ddbdcadbcc473d80473477249a5005b120f51",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7994945783",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/7a751e6766e6eff2c666e4c477c2f64c5f20adb0/ContentSource/KaelContinuity/Guild/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/7a751e6766e6eff2c666e4c477c2f64c5f20adb0/ContentSource/KaelContinuity/Guild/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/7a751e6766e6eff2c666e4c477c2f64c5f20adb0/ContentSource/KaelContinuity/Guild/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/7a751e6766e6eff2c666e4c477c2f64c5f20adb0/ContentSource/KaelContinuity/Guild/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Guild/studio.blend": "823786189584ccffedaaa050766ddbdcadbcc473d80473477249a5005b120f51",
+        "ContentSource/KaelContinuity/Guild/proof/checks.json": "5dddfc23b5fdff04d3eb876045bf617961867aa490d7055a9635aa87ee657f23",
+        "ContentSource/KaelContinuity/Guild/proof/game.mp4": "d150d654bba53b139147a858647d87b5ad41244c50c5897da9bc41265cf1613a",
+        "ContentSource/KaelContinuity/Guild/proof/close.mp4": "4bcacb03f1ab1b491e903ed1e63aa9fdcf7b803b93b06db9608ffb0973203b51"
+      }
+    },
+    "208B": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "ce5422d082639cb1888f8e95037a7eb3449bc17f",
+      "source": "ContentSource/KaelContinuity/Dormitory/studio.blend",
+      "comment": 7995139076,
+      "sha256": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7995139076",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/ce5422d082639cb1888f8e95037a7eb3449bc17f/ContentSource/KaelContinuity/Dormitory/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/ce5422d082639cb1888f8e95037a7eb3449bc17f/ContentSource/KaelContinuity/Dormitory/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/ce5422d082639cb1888f8e95037a7eb3449bc17f/ContentSource/KaelContinuity/Dormitory/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/ce5422d082639cb1888f8e95037a7eb3449bc17f/ContentSource/KaelContinuity/Dormitory/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Dormitory/studio.blend": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+        "ContentSource/KaelContinuity/Dormitory/proof/checks.json": "bdc3f82d4d10ad0ee1e70bac196888c2f2c9ff3e15a8f4f808803b34a371099c",
+        "ContentSource/KaelContinuity/Dormitory/proof/game.mp4": "fc96055ec0416bc05693dcde5351008df0388cd2db8a0fd7d79bc7adbfb30af0",
+        "ContentSource/KaelContinuity/Dormitory/proof/close.mp4": "d4f617bae55b828c2c6243175e9a8d0c0690d8e6f8887b0dff72211345f88c51"
+      }
+    },
+    "208V": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "2a482d79be15f929677e5182542ff2c48dea4374",
+      "source": "ContentSource/KaelContinuity/Evidence/studio.blend",
+      "comment": 7995703536,
+      "sha256": "2fa66bfd5fd26d0a3948d9eef4c8a3c9f4682485c74634f2728b3d1dff00ae33",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7995703536",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/2a482d79be15f929677e5182542ff2c48dea4374/ContentSource/KaelContinuity/Evidence/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/2a482d79be15f929677e5182542ff2c48dea4374/ContentSource/KaelContinuity/Evidence/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/2a482d79be15f929677e5182542ff2c48dea4374/ContentSource/KaelContinuity/Evidence/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/2a482d79be15f929677e5182542ff2c48dea4374/ContentSource/KaelContinuity/Evidence/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Evidence/studio.blend": "2fa66bfd5fd26d0a3948d9eef4c8a3c9f4682485c74634f2728b3d1dff00ae33",
+        "ContentSource/KaelContinuity/Evidence/proof/checks.json": "c6b9f57164e2d4e5e696ddc1953e6a62ef65fd2343053da89365549cee7ac454",
+        "ContentSource/KaelContinuity/Evidence/proof/game.mp4": "ae905b71e92b304525b06101c91bc123a8021c9dc2532772f23b2ea7bb264e7f",
+        "ContentSource/KaelContinuity/Evidence/proof/close.mp4": "859a454f75070f9feeda04417ba7f900dab39a8bbac9cd0239249b06edc93be4"
+      }
     }
   },
   "sources": {
@@ -1116,6 +1181,11 @@
     "Abisso 21 · MineBorer": [
       "224",
       "224P"
+    ],
+    "comandi": [
+      "208D",
+      "208B",
+      "208V"
     ],
     "UE.Dodge": [
       "208A"

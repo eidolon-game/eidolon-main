@@ -308,6 +308,30 @@
       "sha": "72bbd265ca1846de17e7e11df2902ff4f304c766",
       "source": "ContentSource/KaelArc/WalkClock/studio.blend",
       "comment": 7994408843
+    },
+    "208D": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "7a751e6766e6eff2c666e4c477c2f64c5f20adb0",
+      "source": "ContentSource/KaelContinuity/Guild/studio.blend",
+      "comment": 7994945783
+    },
+    "208B": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "ce5422d082639cb1888f8e95037a7eb3449bc17f",
+      "source": "ContentSource/KaelContinuity/Dormitory/studio.blend",
+      "comment": 7995139076
+    },
+    "208V": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "2a482d79be15f929677e5182542ff2c48dea4374",
+      "source": "ContentSource/KaelContinuity/Evidence/studio.blend",
+      "comment": 7995703536
     }
   },
   "decisions": {

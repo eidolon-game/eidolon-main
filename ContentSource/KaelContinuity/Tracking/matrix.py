@@ -195,13 +195,22 @@ def followup():
         (K,'locale.passo','cammino a 87,2 cm/s → ripresa del ciclo','ciclo da 25/24 o 1 s, verifica al confine dello stop','stivali / appoggi / segnale','226W','R02 17 · Walk, #252','0,234 mm nella fascia di 2 mm, anticipo di 54,17 ms della soglia, ascolto da verificare'),
         ('env_asset_door_frame','locale.C','distacco da parete → rotazione → arco','tre corsie e arresto prima del varco','Kael / muro / pietra / uscita','208E','rigido #113 + R02 17','Y 481/500/519, oltre 40 cm di margine nei campioni, nessun viaggio eseguito')]:
         row(who,case,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+    for who,key,move,release,pair,code,rig,limit in [
+        ('GuildDesk.glb','DE','arrivo al banco → risposta → congedo','tre fermate, uscita prima di 003','Kael / banco #139 e registro #141','208D','R02 17 + 14 e 15 rigidi','dal centro delle cornee, uscita prima del corridoio. Documento e scambio col funzionario da verificare'),
+        ('GuildBunk.glb','FG','arrivo in corsia → lume → cuscino → uscita','tre direzioni e rinuncia prima della risposta','Kael / letti #137 e lume #152','208B','R02 17 + letto 13 e lume rigidi','Cuscino inferiore, la camera a 45 cm ne perde il centro a Testata. 15 cm da proporre. Notte e alba da provare in UE'),
+        ('env_asset_veyr_drawing','J','esame del volto disegnato e della spada','uscita anticipata e rilettura','Kael / pigmento sul foglio','208V','R02 17 + #155','tre ingressi. Campo da 50 mm avvicinato per evitare il viso di Kael. Lyra assente'),
+        ('env_asset_veyr_folded_clothes','K','esame della manica sul sedile','interruzione prima della risposta e ripresa','Kael / lino e bordo del polsino','208V','R02 17 + #157','tre ingressi. Supporto provvisorio e polsino immobile. Elara assente'),
+        ('env_asset_veyr_birth_record','L','lettura del registro già aperto','uscita senza conferma e ripresa','Kael / tre punti del campo libero a destra','208V','R02 17 + #158','tre ingressi. Sei ordini di selezione e rilettura per J–L. Testo, Darius e salvataggio assenti')]:
+        row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
     for who,key,move,release,pair,test in [
-        ('GuildDesk.glb','DE','arrivo al banco → rapporto → distacco','fermata, interruzione, ripresa','Kael / banco #139 e registro #141','visuale e ingombro durante il rapporto, nessun funzionario sostitutivo'),
-        ('GuildBunk.glb','FG','arrivo in corsia → individuazione → esame','annulla e torna alla cuccetta assegnata','Kael / letti #137 e lume #152','sguardo e distanza su entrambi i lati, senza inventare una posa distesa'),
-        ('env_asset_veyr_drawing','J','ispezione del disegno','uscita anticipata e rilettura','Kael / figura con spada','verificare orientamento al foglio e visibilità'),
-        ('env_asset_veyr_folded_clothes','K','esame della manica','interruzione prima della risposta','Kael / bordo del capo','ritrovare la manica sulla sedia'),
-        ('env_asset_veyr_birth_record','L','lettura del registro già aperto','uscita senza conferma e ripresa','Kael / pagina destra','allineare il volto al campo di testo libero')]:
-        row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,207,group='studio locale')
+        (K,'pesante','attacco pesante → distensione','variare distanza, angolo e bersaglio mobile, mancato e copertura','Kael / spada / Strisciante','confrontare tempo del danno immediato in preview e possibile contatto senza modificare il timer'),
+        (K,'ferita.uscita','ferita → ritorno al controllo','attacco, F o Q quando consentiti','Kael / Strisciante','cercare scatti di mani e appoggi nella sovrapposizione delle risposte'),
+        (K,'sconfitta','salute esaurita → arresto','danno letale in difesa e durante il passo','Kael / morso / suolo','verificare separazione e appoggi senza ritardare la sconfitta'),
+        (K,'sprint','corsa → sprint → corsa','rilascio e ingresso in guardia','Kael / terreno','verificare il passaggio 400–650 e il comando di guardia'),
+        (K,'inversione','cambio input → frenata → nuova direzione','invertire asse e rilasciare','Kael / terreno','verificare traiettorie e appoggi fuori dal caso di Q'),
+        (C,'risposta','danno non letale → prosecuzione del preavviso','danno letale e rimozione immediata','lama / Strisciante / mandibole','verificare la continuità del segnale e la fine senza ritardi'),
+        (C,'rincorsa','rientro dopo mancato → avvicinamento','inseguimento a 180 cm/s dopo superamento di soglia','Kael / Strisciante / terreno','collegare il caso in movimento alla rincorsa dopo il mancato')]:
+        row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,209 if who==C else 207,group='studio locale')
 
 def gameplay():
     runtime=content(RUNTIME,PREVIEW)
@@ -501,6 +510,7 @@ def generate():
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
         'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
         'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224','224P']}
+    relations['comandi']=['208D','208B','208V']
     for action in ('Dodge','Hit','Light','Jump'):
         relations['UE.'+action]=['208A']
     for code,links in [('208C',('Q.ripetuta','Q.rifiuto','Q.lato','Q.uscita')),('236M',('impatto','vicino','ferita')),('214A',('uscita','sprint'))]:

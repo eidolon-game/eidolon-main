@@ -12,9 +12,9 @@ Filtrare per **asset** e **caso** insieme. La colonna tipo separa la sequenza ve
 | File storici e preview | 147 impronte dell'inventario Tools e 51 percorsi 3D della preview. Le versioni e i duplicati restano tracciabili a parte. |
 | Specifiche | 27 identità o posti a catalogo, 46 archetipi proposti, 81 articoli inclusi i 63 alias RPG riconciliati, 22 contratti di clip. |
 | Regia e ambienti | 84 scene incluse le 19 di storyboard, 30 voci cinematografiche, 200 contesti di piano, 47 elementi di livello, 13 profili NPC. |
-| Prove | 42 pacchetti A/B, 52 casi su 11 riferimenti. Ai 18 iniziali si aggiungono le dita di #208, il rientro di #232, il contatto e la schivata di #236, il passaggio di #214, parete, presa, Q da fermo, Q in frenata, Q contro ostacolo e Q posteriore di #208, la guardia di #236 e le prove della Zecca contro pietra e con Kael di #216, oltre alle coppie Mantide–Kael di #218, Ariete–Kael di #220, Sanguisuga–Kael di #222 e Perforatore–Kael di #224. Il [confronto armato](../Armed/README.md) aggiunge quattro casi di #244. Seguono [Q ripetuta e deviazione](../Chain/README.md), [morso in movimento](https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7993323662) e [passaggio armato](https://github.com/eidolon-game/eidolon-main/issues/213#issuecomment-7993727160). |
+| Prove | 45 pacchetti A/B, 57 casi su 16 riferimenti. Ai 18 iniziali si aggiungono le dita di #208, il rientro di #232, il contatto e la schivata di #236, il passaggio di #214, parete, presa, Q da fermo, Q in frenata, Q contro ostacolo e Q posteriore di #208, la guardia di #236 e le prove della Zecca contro pietra e con Kael di #216, oltre alle coppie Mantide–Kael di #218, Ariete–Kael di #220, Sanguisuga–Kael di #222 e Perforatore–Kael di #224. Il [confronto armato](../Armed/README.md) aggiunge quattro casi di #244. Seguono [Q ripetuta e deviazione](../Chain/README.md), [morso in movimento](https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7993323662) e [passaggio armato](https://github.com/eidolon-game/eidolon-main/issues/213#issuecomment-7993727160). |
 
-Le 1.003 righe comprendono anche suoni, luoghi, obiettivi e varianti. Totali per livello in evidence.json. **52** verifiche limitate a Blender, **5** studi locali da fare, **765** blocchi e **181** esclusioni motivate. Zero in lavorazione, pronti all'import, importati in UE o verificati in gameplay a questa revisione. La verifica del file non sostituisce la revisione artistica. Un caso Blender può avere documentato un limite, ad esempio un impatto a distanza fissa o un ritardo di inseguimento.
+Le 1.010 righe comprendono anche suoni, luoghi, obiettivi e varianti. Totali per livello in evidence.json. **57** verifiche limitate a Blender, **7** studi locali da fare, **765** blocchi e **181** esclusioni motivate. Zero in lavorazione, pronti all'import, importati in UE o verificati in gameplay a questa revisione. La verifica del file non sostituisce la revisione artistica. Un caso Blender può avere documentato un limite, ad esempio un impatto a distanza fissa o un ritardo di inseguimento.
 
 ### Decisioni aperte e lavoro indipendente
 
@@ -31,6 +31,14 @@ Il [salto in corsa](https://github.com/eidolon-game/eidolon-main/issues/211#issu
 ### Dalla parete alla casa
 
 La sequenza [C](../Arch/README.md) riprende la posa alla parete e arriva all’arco per tre corsie. La quarta prova si arresta in anticipo. Il [controllo del passo](https://github.com/eidolon-game/eidolon-main/issues/225#issuecomment-7994408843) distingue la pausa di 1/24 s dalla deriva ai margini dell’appoggio. Non risolve il segnale anticipato. La matrice separa gli studi di posa successivi D–E, F–G e J, K, L dalle verifiche sugli attori, la luce e le conferme. Per H–I e M servono la decisione sul battente e i rig degli interpreti prima di provare l'apertura e l'abbraccio con entrambi i corpi.
+
+### Dalla Gilda ai tre reperti
+
+- [D–E · banco](../Guild/README.md). Tre posizioni e un rilascio anticipato. La mira di Kael parte dal punto medio delle cornee. Il passaggio fisico del rapporto attende l'oggetto e il funzionario. A C5 la regola del cursore non applica la condizione del rapporto.
+- [F–G · dormitorio](../Dormitory/README.md). Distinte la mira al cuscino inferiore e la visibilità dalla camera. Vicino alla testata il legno ne copre il centro. Lo scarto laterale di 15 cm resta una proposta per la prova in UE.
+- [J–L · casa](../Evidence/README.md). Nove ingressi, passaggio dalla figura alla spada, dalla manica al polsino e scorrimento della voce sul registro. Sei ordini di selezione e ripetizione in Blender. La camera avanzata del 15% libera le mire di prova. Regia deve valutarla. Verificare in partita su entrambe le lingue, con i rig e gli arredi definitivi e il ripristino delle letture.
+
+Restano lavorabili in autonomia il pesante, le uscite dalla ferita, la sconfitta, lo sprint, l'inversione e due raccordi dello Strisciante. Filtrare studio locale per le rispettive righe. Le verifiche di danno in preview devono mantenere la risoluzione immediata. La sala di #244 usa regole di prova diverse. Gli stati bloccati per l'integrazione rimangono separati.
 
 ## Riproduzione
 

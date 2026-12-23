@@ -80,13 +80,27 @@ class Review(unittest.TestCase):
             self.assertNotEqual(rows['UE.'+clip]['fonte'],rows['scena.'+clip]['fonte'])
 
     def test_updated_sequences(self):
-        for key,code in [('ripeti','208C'),('devia','208C'),('bersaglio','236M'),('varco.armato','214A'),('salto.corsa','212J'),('passo','226W'),('C','208E')]:
+        for key,code in [('ripeti','208C'),('devia','208C'),('bersaglio','236M'),('varco.armato','214A'),('salto.corsa','212J'),('passo','226W'),('C','208E'),('DE','208D'),('FG','208B'),('J','208V'),('K','208V'),('L','208V')]:
             rec,=[r for r in self.rows if r['caso']=='locale.'+key]
             self.assertEqual(rec['esito'],m.BL)
             self.assertEqual(rec['prova'].split()[0],code)
             self.assertIn(code,sum(self.report['related_studies_only'].values(),[]))
         self.assertIn('489/490',next(r['limite_o_prossimo_test'] for r in self.rows if r['caso']=='uscita' and r['tipo']=='runtime'))
         self.assertIn(m.S['scene']['testComponent'],self.report['sources'].values())
+    def test_casa(self):
+        for key in ('208D','208B','208V'):
+            p = m.PACKS[key]
+            checks = json.loads(m.git('show',p['sha']+':'+p['source'].replace('studio.blend','proof/checks.json')))
+            self.assertEqual(len(checks['mesh']),9 if key=='208V' else 4)
+            self.assertTrue(all(not rec['intersections'] for rec in checks['mesh'].values()))
+            if key=='208B':
+                self.assertEqual(checks['total_camera_rays'],1008)
+                self.assertFalse(checks['camera_rays']['Testata']['93']['offset_cm']['45']['center'])
+            if key=='208V':
+                self.assertEqual(len(checks['replay']),6)
+                self.assertEqual(checks['detail_visible_of_27']['near0.15'],27)
+                self.assertEqual(checks['detail_visible_of_27']['art'],21)
+                self.assertTrue(all(not rec['0.15']['miss'] for rec in checks['reading'].values()))
     def test_evidence(self):
         used=set()
         for r in self.rows:
