@@ -17,8 +17,60 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 . "$PSScriptRoot\Sessione.ps1"
 
+function Get-EidolonCopyPair {
+    param($Action,[string]$Root,[string]$Engine)
+    # UBT rappresenta le sei copie di Game con un comando di shell.
+    # Qui confrontiamo la riga intera e usiamo solo i due percorsi ricostruiti.
+    $files = @{
+        'LaGola-Default.rc2'=@('Build\Windows\Resources\Default.rc2','Intermediate\Build\Win64\x64\LaGola\Development\LaGola-Default.rc2')
+        'D3D12Core.dll'=@('Source\ThirdParty\Windows\AgilitySDK\1.619.3\Binaries\x64\D3D12Core.dll','Binaries\Win64\D3D12\x64\D3D12Core.dll')
+        'd3d12SDKLayers.dll'=@('Source\ThirdParty\Windows\AgilitySDK\1.619.3\Binaries\x64\d3d12SDKLayers.dll','Binaries\Win64\D3D12\x64\d3d12SDKLayers.dll')
+        'DirectML.dll'=@('Source\ThirdParty\DirectML\bin\Win64\DirectML.dll','Binaries\Win64\DML\x64\DirectML.dll')
+        'tbb12.dll'=@('Source\ThirdParty\Intel\TBB\Deploy\oneTBB-2022.3.0\VS2015\x64\bin\tbb12.dll','Binaries\Win64\tbb12.dll')
+        'tbbmalloc.dll'=@('Source\ThirdParty\Intel\TBB\Deploy\oneTBB-2022.3.0\VS2015\x64\bin\tbbmalloc.dll','Binaries\Win64\tbbmalloc.dll')
+    }
+    $name = $Action.StatusDescription
+    if ($Action.Type -cne 'BuildProject' -or $Action.CommandDescription -cne 'Copy' -or
+        $name -cnotin $files.Keys -or $Action.WorkingDirectory -ine "$Engine\Source" -or
+        $Action.CommandPath -ine "$env:SystemRoot\System32\cmd.exe" -or
+        $Action.ProducedItems.Count -ne 1 -or $Action.ResponseFileContents.Count -ne 0) {
+        throw 'Copia Game inattesa'
+    }
+    $src=Resolve-EidolonPath "$Engine\$($files[$name][0])"
+    $dst=Resolve-EidolonPath "$Root\$($files[$name][1])"
+    $command='/C "copy /Y "'+$src+'" "'+$dst+'" 1>nul"'
+    if ($Action.CommandArguments -cne $command -or $Action.ProducedItems[0] -cne $dst -or
+        !(Test-Path -LiteralPath $src -PathType Leaf)) { throw "Copia non conforme per $name" }
+    return @{origine=$src; destinazione=$dst}
+}
+
+function Copy-EidolonGameInput {
+    param($Action,[string]$Root,[string]$Engine,[string]$Out,[string]$Step)
+    $pair = Get-EidolonCopyPair $Action $Root $Engine
+    $src=$pair.origine
+    $dst=$pair.destinazione
+    $hash=Get-EidolonHash $src
+    $start=[DateTimeOffset]::UtcNow
+    if (!(Test-Path -LiteralPath $dst)) {
+        $null=[IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst))
+        $null=Resolve-EidolonPath $dst
+        [IO.File]::Copy($src,$dst,$false)
+    }
+    if ((Get-EidolonHash $dst) -cne $hash -or (Get-EidolonHash $src) -cne $hash) {
+        throw "Copia diversa, nessuna sovrascrittura automatica per $dst"
+    }
+    $receipt=[ordered]@{tipo='copia';inizio=$start.ToString('o');fine=[DateTimeOffset]::UtcNow.ToString('o');origine=$src;destinazione=$dst;sha256=$hash;codice=0}
+    Write-EidolonReceipt "$Out\$Step.copia.json" $receipt
+    return $receipt
+}
+
 function Assert-EidolonAction {
-    param($Action,[string]$Root,[string]$Engine,[string]$Session)
+    param($Action,[string]$Root,[string]$Engine,[string]$Session,[switch]$Game)
+    if ($Action.Type -ceq 'BuildProject') {
+        if (!$Game) { throw 'Copia non prevista per il target Editor' }
+        $null=Get-EidolonCopyPair $Action $Root $Engine
+        return
+    }
     $tool = Resolve-EidolonPath $Action.CommandPath
     $argsText = $Action.CommandArguments
     $folder = Resolve-EidolonPath $Action.WorkingDirectory
@@ -45,9 +97,11 @@ function Assert-EidolonAction {
             }
             $res = Resolve-EidolonPath ([IO.Path]::GetFullPath($Matches[1],$folder))
             $rc = Resolve-EidolonPath ([IO.Path]::GetFullPath($Matches[2],$folder))
+            $expectedRC = if ($Game) { "$Root\Intermediate\Build\Win64\x64\LaGola\Development\LaGola-Default.rc2" }
+                          else { "$Engine\Build\Windows\Resources\Default.rc2" }
             if ($res -ne (Resolve-EidolonPath $Action.ProducedItems[0]) -or
                 !$res.StartsWith("$Root\Intermediate\Build\",[StringComparison]::OrdinalIgnoreCase) -or
-                $rc -ne "$Engine\Build\Windows\Resources\Default.rc2") { throw 'Percorso risorse inatteso' }
+                $rc -ne $expectedRC) { throw 'Percorso risorse inatteso' }
             $rsp = Resolve-EidolonPath ($res+'.rsp')
             if (([IO.File]::ReadAllLines($rsp) -join ' ') -cne $argsText) { throw 'Comando risorse non corrispondente' }
         } else {
@@ -119,7 +173,7 @@ function Invoke-EidolonSerialBuild {
     $planSha = Get-EidolonHash $plan
     $pending = [ordered]@{}
     foreach ($action in $doc.Actions) {
-        Assert-EidolonAction $action $Root $Engine $Session
+        Assert-EidolonAction $action $Root $Engine $Session -Game:($Name -ceq 'LaGola')
         if ([string]$action.Id -notmatch '^[0-9]+$') { throw 'Numero di azione inatteso' }
         $pending.Add([string]$action.Id,$action)
     }
@@ -153,8 +207,16 @@ function Invoke-EidolonSerialBuild {
                 }
             }
         }
+        if ($selected.Type -ceq 'Compile' -and $selected.CommandPath -match 'rc\.exe$' -and $Name -eq 'LaGola') {
+            $rcFile=Resolve-EidolonPath "$Root\Intermediate\Build\Win64\x64\LaGola\Development\LaGola-Default.rc2"
+            if ((Get-EidolonHash $rcFile) -cne (Get-EidolonHash "$Engine\Build\Windows\Resources\Default.rc2")) { throw 'Risorsa Game non conforme' }
+        }
         Write-Host "[$($done.Count+1)/$($doc.Actions.Count)] $($selected.StatusDescription)"
-        $r = Invoke-EidolonProcess -Exe $selected.CommandPath -NativeArguments $argsText -Variables $envBuild -Directory $selected.WorkingDirectory -Logs $Out -Step $step
+        if ($selected.Type -ceq 'BuildProject') {
+            $r=Copy-EidolonGameInput $selected $Root $Engine $Out $step
+        } else {
+            $r = Invoke-EidolonProcess -Exe $selected.CommandPath -NativeArguments $argsText -Variables $envBuild -Directory $selected.WorkingDirectory -Logs $Out -Step $step
+        }
         if ($r.codice -ne 0) { throw "$step fallito. Controllare $Out" }
         foreach ($file in $selected.ProducedItems) {
             if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Prodotto mancante $file" }

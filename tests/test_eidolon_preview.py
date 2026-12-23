@@ -99,6 +99,62 @@ class Contract(unittest.TestCase):
 
 @unittest.skipUnless(PWSH, "Richiede PowerShell")
 class Receipts(unittest.TestCase):
+    @unittest.skipUnless(WINDOWS and BASE and Path(BASE).drive.upper() == "D:", "Occorre EIDOLON_TEST_ROOT su D")
+    def test_game_copy_contract(self):
+        # Configurazione sintetica su D, senza motore, processi di build o copie di librerie reali.
+        with tempfile.TemporaryDirectory(dir=BASE) as folder:
+            ps(r"""
+$errors=$null
+$ast=[Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\Tools\Win64\Compila.ps1).Path,[ref]$null,[ref]$errors)
+if ($errors.Count) { throw 'Sintassi' }
+foreach ($name in 'Get-EidolonCopyPair','Copy-EidolonGameInput','Assert-EidolonAction') {
+    $def=@($ast.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$false))
+    if ($def.Count -ne 1) {throw "Funzione $name"}
+    Set-Item -Path "Function:\$name" -Value $def[0].Body.GetScriptBlock()
+}
+$dir=$env:QA_DIRECTORY
+$root="$dir\Copia"
+$engine="$dir\Motore"
+$cases=@(
+    @('Build\Windows\Resources\Default.rc2','Intermediate\Build\Win64\x64\LaGola\Development\LaGola-Default.rc2'),
+    @('Source\ThirdParty\Windows\AgilitySDK\1.619.3\Binaries\x64\D3D12Core.dll','Binaries\Win64\D3D12\x64\D3D12Core.dll'),
+    @('Source\ThirdParty\Windows\AgilitySDK\1.619.3\Binaries\x64\d3d12SDKLayers.dll','Binaries\Win64\D3D12\x64\d3d12SDKLayers.dll'),
+    @('Source\ThirdParty\DirectML\bin\Win64\DirectML.dll','Binaries\Win64\DML\x64\DirectML.dll'),
+    @('Source\ThirdParty\Intel\TBB\Deploy\oneTBB-2022.3.0\VS2015\x64\bin\tbb12.dll','Binaries\Win64\tbb12.dll'),
+    @('Source\ThirdParty\Intel\TBB\Deploy\oneTBB-2022.3.0\VS2015\x64\bin\tbbmalloc.dll','Binaries\Win64\tbbmalloc.dll')
+)
+$n=0
+foreach ($pair in $cases) {
+    $src="$engine\$($pair[0])"
+    $dst="$root\$($pair[1])"
+    $null=[IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($src))
+    [IO.File]::WriteAllText($src,"Byte di prova $n")
+    $action=@{Type='BuildProject';CommandDescription='Copy';StatusDescription=[IO.Path]::GetFileName($dst);
+        WorkingDirectory="$engine\Source";CommandPath="$env:SystemRoot\System32\cmd.exe";
+        CommandArguments='/C "copy /Y "'+$src+'" "'+$dst+'" 1>nul"';ProducedItems=@($dst);ResponseFileContents=@()}
+    Assert-EidolonAction $action $root $engine 'QA' -Game
+    Require-Rejection { Assert-EidolonAction $action $root $engine 'QA' }
+    foreach ($key in 'CommandPath','WorkingDirectory','StatusDescription','CommandDescription','CommandArguments','ProducedItems','ResponseFileContents','Type') {
+        $bad=$action.Clone()
+        if ($key -in 'ProducedItems','ResponseFileContents') { $bad[$key]=@("$root\altro") }
+        elseif ($key -eq 'CommandArguments') { $bad[$key]+=' & altro' }
+        else { $bad[$key]='altra azione' }
+        Require-Rejection { Assert-EidolonAction $bad $root $engine 'QA' -Game }
+    }
+    if(Test-Path -LiteralPath $dst){throw 'Il controllo non deve scrivere'}
+    $r=Copy-EidolonGameInput $action $root $engine $dir "Passo$n"
+    if($r.codice -ne 0 -or $r.sha256 -cne (Get-EidolonHash $src) -or
+       (Get-EidolonHash $dst) -cne $r.sha256){ throw 'Copia di prova' }
+    $r2=Copy-EidolonGameInput $action $root $engine $dir "Ripresa$n"
+    if($r2.sha256 -cne $r.sha256){throw 'Ripresa diversa'}
+    [IO.File]::WriteAllText($dst,'diverso')
+    Require-Rejection { Copy-EidolonGameInput $action $root $engine $dir "Rifiuta$n" }
+    if([IO.File]::ReadAllText($dst) -cne 'diverso'){ throw 'Sovrascrittura inattesa' }
+    $n++
+}
+if($n -ne 6){throw 'Casi mancanti'}
+""", QA_DIRECTORY=str(folder))
+
     def test_parse_every_script(self):
         ps(r"""
 foreach ($f in Get-ChildItem Tools\Win64\*.ps1) {
