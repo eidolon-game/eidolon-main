@@ -1,0 +1,205 @@
+{
+  "source": "56e617508b3d83b7d9b4289e397a3b8760b2f545ea3bf672634abbce83db7b2c",
+  "cpp": {
+    "cases": 48,
+    "rates": [
+      30,
+      60,
+      120
+    ]
+  },
+  "clips": {
+    "Destro": {
+      "A": {
+        "peak_tip_mm": 1309.1855712337733,
+        "peak_wrist_mm": 425.3643954621965,
+        "max_angle_deg": 90.84929754216594,
+        "first_wrist_step_mm": 27.082443237304688
+      },
+      "B": {
+        "peak_tip_mm": 46.78196270987575,
+        "peak_wrist_mm": 40.60585922409856,
+        "max_angle_deg": 6.289004914793054,
+        "first_wrist_step_mm": 32.02475847790006
+      },
+      "lower_error": 6.105504913866966e-07,
+      "path_error": 4.733174154836206e-07,
+      "return_error": 1.0612873251325539e-06,
+      "grip_error_mm": 0.001979438780705162,
+      "motion": {
+        "top_speed": 6.5,
+        "entry": 6.5,
+        "shift_up": null,
+        "guard": 120,
+        "release": 155,
+        "end_speed": 4.0
+      },
+      "gait": {
+        "min_z_mm": -0.23474871704820544,
+        "drift_mm": 0.5433303939597338,
+        "worst": [
+          120.0,
+          126.625
+        ],
+        "A_guard_mm": 3137.371789974701
+      },
+      "skin": {
+        "extent": [
+          0.6877650213473079,
+          2.1501750915728803
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.9073486328125e-06,
+        "span": [
+          54,
+          226
+        ]
+      }
+    },
+    "Breve": {
+      "A": {
+        "peak_tip_mm": 1286.3672728754566,
+        "peak_wrist_mm": 304.08681966370534,
+        "max_angle_deg": 104.17147792013856,
+        "first_wrist_step_mm": 27.082413435244664
+      },
+      "B": {
+        "peak_tip_mm": 48.08452925911186,
+        "peak_wrist_mm": 38.847995076213664,
+        "max_angle_deg": 6.289099212909065,
+        "first_wrist_step_mm": 26.9340078140946
+      },
+      "lower_error": 6.105504913866966e-07,
+      "path_error": 4.7533248803688366e-07,
+      "return_error": 9.5367431640625e-07,
+      "grip_error_mm": 0.001917485639635955,
+      "motion": {
+        "top_speed": 6.5,
+        "entry": 6.5,
+        "shift_up": null,
+        "guard": 135,
+        "release": 143,
+        "end_speed": 4.0
+      },
+      "gait": {
+        "min_z_mm": -0.23474871704820544,
+        "drift_mm": 0.5430626349905389,
+        "worst": [
+          135.0,
+          141.625
+        ],
+        "A_guard_mm": 823.8644152879715
+      },
+      "skin": {
+        "extent": [
+          0.6893464123532689,
+          2.0526348369945238
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.9073486328125e-06,
+        "span": [
+          119,
+          226
+        ]
+      }
+    },
+    "Rilascio": {
+      "A": {
+        "peak_tip_mm": 1271.7920876116743,
+        "peak_wrist_mm": 309.92412626072144,
+        "max_angle_deg": 107.38266396113421,
+        "first_wrist_step_mm": 21.5787887576535
+      },
+      "B": {
+        "peak_tip_mm": 39.69442430347126,
+        "peak_wrist_mm": 38.847995076213664,
+        "max_angle_deg": 6.289099212909065,
+        "first_wrist_step_mm": 11.20983387539623
+      },
+      "lower_error": 6.105504913866966e-07,
+      "path_error": 4.756597835609e-07,
+      "return_error": 9.5367431640625e-07,
+      "grip_error_mm": 0.002089830020069983,
+      "motion": {
+        "top_speed": 6.5,
+        "entry": 5.193199209728135,
+        "shift_up": 155,
+        "guard": 172,
+        "release": 198,
+        "end_speed": 4.0
+      },
+      "gait": {
+        "min_z_mm": -0.23474871704820544,
+        "drift_mm": 0.5428690798178595,
+        "worst": [
+          150.0,
+          156.6875
+        ],
+        "A_guard_mm": 1943.840794440215
+      },
+      "skin": {
+        "extent": [
+          0.6893482205907987,
+          2.163191421549289
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.9073486328125e-06,
+        "span": [
+          139,
+          226
+        ]
+      }
+    },
+    "Sinistro": {
+      "A": {
+        "peak_tip_mm": 1289.872268331608,
+        "peak_wrist_mm": 271.81819213158445,
+        "max_angle_deg": 104.17147792013856,
+        "first_wrist_step_mm": 27.08333730725507
+      },
+      "B": {
+        "peak_tip_mm": 39.11898180757504,
+        "peak_wrist_mm": 38.84803884695454,
+        "max_angle_deg": 6.289099212909065,
+        "first_wrist_step_mm": 26.93502027958768
+      },
+      "lower_error": 6.105504913866966e-07,
+      "path_error": 4.7533248803688366e-07,
+      "return_error": 9.5367431640625e-07,
+      "grip_error_mm": 0.002089830020069983,
+      "motion": {
+        "top_speed": 6.5,
+        "entry": 6.5,
+        "shift_up": null,
+        "guard": 165,
+        "release": 199,
+        "end_speed": 4.0
+      },
+      "gait": {
+        "min_z_mm": -0.23474871704820544,
+        "drift_mm": 0.5438377772640988,
+        "worst": [
+          165.0,
+          171.625
+        ],
+        "A_guard_mm": 3120.523613152792
+      },
+      "skin": {
+        "extent": [
+          0.6893455397105701,
+          2.1634576075227323
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.9073486328125e-06,
+        "span": [
+          149,
+          226
+        ]
+      }
+    }
+  }
+}
