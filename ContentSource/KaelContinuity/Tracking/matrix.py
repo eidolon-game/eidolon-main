@@ -116,6 +116,8 @@ def proofs():
         ('214',G,'rigido #119','sgancio → apertura → battuta','F24 → F84 → ritorno','capsula / pietra','39/54 sovrapposizioni'),
         ('214S',G,'rigido + R02 17','sprint 650 → varco → distacco','battuta breve F64, ripasso simulato','corpo / grata / pietra','29/54 richiedono scomparsa, nessuna predizione UE'),
         ('208W',P,'rigido + R02 47','dolore → appoggio → rilascio','77–80 cm, ±5° e uscita anticipata','palmo / parete / suole','posa proposta C3, senza traslazione della parete'),
+        ('208G','ValdrisRecruitSword.glb','Valdris 02 #115 + R02 47','avvicinamento → serraggio → sollevamento → posa → rilascio','±24 mm e ±5°, interruzione F22, mancato','dita destre di Kael / cuoio / guardia / pomo','sostegno virtuale, nessun socket o attacco assegnato'),
+        ('216W','abyss_ossuary_tick','29 + rigido #113','balzo → arresto su parete → assorbimento → Ready','137,2 cm −2°, 156,8 cm 0°, 196 cm +2°','mandibole / pietra / otto appoggi','parete calibrata, nessun giocatore presente'),
         ('216','abyss_ossuary_tick','29','preavviso → balzo mancato → appoggi','F39 → F58,2 → F62','otto zampe / terreno','corsa libera'),
         ('218','abyss_lintel_mantis','26','mensola → picchiata → recupero','uscita libera a 480 cm','lame / piano','a 320 cm resta alta'),
         ('220','abyss_marrow_ram','15','due raschiate → carica → urto','F67 → traversa → recupero','muso / traversa','616 cm, verificare volume'),
@@ -155,7 +157,6 @@ def gameplay():
     row(G,'uscita','sgancio → interruzione vicino al perno','cambio direzione, salvataggio e ripasso','Kael / varco',BLOCK,'Sviluppo · confermare scomparsa e ripristino, evitare un secondo segnale',213,group='runtime')
     for case,move,out,pair,test in [
         ('Q.direzioni','Q da fermo e con assi laterali','stacco → volo → ricontatto','capsula / piano','conservare il vettore iniziale, separare variazione di yaw e deviazione'),
-        ('presa','avvicinamento → serraggio → rilascio','ingresso incompleto e distacco','mano destra / Valdris 02','fit di studio, nessun socket implicito'),
         ('difesa','guardia e ricezione','tenuta, rilascio e recupero','Kael / Strisciante','confrontare varianti di sola risposta senza cambiare la regola del danno')]:
         row(K,case,move,out,pair,TODO,test,207,source=PREVIEW+':'+RUNTIME,group='studio successivo')
     clips=data(CAT,PREVIEW)
@@ -228,7 +229,7 @@ def catalogues():
 
 def encounters():
     for key,creature,level,owner,check in [
-        ('OssuaryTick','abyss_ossuary_tick',2,215,'Land su Kael e muro a metà balzo, ritorno anticipato'),
+        ('OssuaryTick','abyss_ossuary_tick',2,215,'Land su Kael mobile, danno e rientro breve, muro trattato in 216W'),
         ('LintelMantis','abyss_lintel_mantis',3,217,'hit a 320 cm, terreno prima del termine, recupero corto e lungo'),
         ('CenserHagfish','abyss_censer_hagfish',4,207,'verificare corpo ormeggiato e volume attivo'),
         ('MarrowRam','abyss_marrow_ram',5,219,'frenata libera, urto sul giocatore e sull’ostacolo, vulnerabilità'),
@@ -342,7 +343,7 @@ def inventory():
         put(name,kind,rev,source)
         row(name,'A–M',name,'evento e ripristino' if kind!=FIX else '—','scena di riferimento',NA if kind==FIX else BLOCK,
             'modello fermo nel catalogo A–M' if kind==FIX else 'Asset 3D + Sviluppo · associare modello ed evento nella scena',
-            126 if name=='Veyr.glb' else 114 if 'Sword' in name else 207,source=rev+':'+source,group='studio')
+            126 if name=='Veyr.glb' else 114 if 'Sword' in name else 207,rig=rev,source=rev+':'+source,group='studio')
 
 def other_contracts():
     reg='docs/studio/production/asset-register.md'

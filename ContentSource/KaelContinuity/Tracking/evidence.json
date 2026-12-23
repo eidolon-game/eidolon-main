@@ -1,10 +1,10 @@
 {
   "summary": {
-    "rows": 967,
+    "rows": 968,
     "types": {
-      "sequenza": 24,
+      "sequenza": 26,
       "runtime": 37,
-      "studio successivo": 3,
+      "studio successivo": 2,
       "contratto": 17,
       "proposta": 53,
       "asset": 65,
@@ -23,9 +23,9 @@
       "luogo": 22
     },
     "levels": {
-      "da fare": 8,
+      "da fare": 7,
       "in lavorazione": 0,
-      "verificato in Blender": 24,
+      "verificato in Blender": 26,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,8 +37,9 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 23,
+    "packages": 25,
     "verified_ids": [
+      "ValdrisRecruitSword.glb",
       "abyss_001_grate",
       "abyss_catacomb_crawler",
       "abyss_lintel_mantis",
@@ -50,7 +51,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "cdbf13f7f79493a4d204756dd7badae497cde99f4c754f7eb829a8cfd71ccb91",
+  "matrix_sha256": "4dcb8110ed50c70ee3a78552ee883917554fc47e02f985f589ff6b66c2e5504c",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -528,6 +529,46 @@
         "ContentSource/KaelContinuity/Wall/proof/checks.json": "21b0ce60dda5408a5ed4281ce79bb33290fbd3e0c7c6f0c6e7073429a6935b13",
         "ContentSource/KaelContinuity/Wall/proof/game.mp4": "a97423d35495c92838dc89ff58d6656ffffa78fa864b45c8e957caa796f83658",
         "ContentSource/KaelContinuity/Wall/proof/close.mp4": "577760ca58ff515aa56c9af73d6b9f5564861e01a56a90d93d687c6bf057b50e"
+      }
+    },
+    "208G": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "24ec85a2254bcd7f85bc2856681aae01ba4c1fd7",
+      "source": "ContentSource/KaelContinuity/Grip/studio.blend",
+      "comment": 7988420852,
+      "sha256": "964b01024cf81c9da2fc7489647f0d6eb3e45ab72b5e1f63cc19f3c4bbcd6bb4",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7988420852",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/24ec85a2254bcd7f85bc2856681aae01ba4c1fd7/ContentSource/KaelContinuity/Grip/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/24ec85a2254bcd7f85bc2856681aae01ba4c1fd7/ContentSource/KaelContinuity/Grip/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/24ec85a2254bcd7f85bc2856681aae01ba4c1fd7/ContentSource/KaelContinuity/Grip/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/24ec85a2254bcd7f85bc2856681aae01ba4c1fd7/ContentSource/KaelContinuity/Grip/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Grip/studio.blend": "964b01024cf81c9da2fc7489647f0d6eb3e45ab72b5e1f63cc19f3c4bbcd6bb4",
+        "ContentSource/KaelContinuity/Grip/proof/checks.json": "b43e88480c5da4c286f97d07c2d19c47275e9b96e0469e4c1935e239192c3481",
+        "ContentSource/KaelContinuity/Grip/proof/game.mp4": "265a4ae4c868258cd22fb26ac024dad6cc7e67a3c23b091ce8551313de23ad83",
+        "ContentSource/KaelContinuity/Grip/proof/close.mp4": "13bae15574f868bf4a182fe01db5b838b9768c9e1dc3d4f0b9914cbf097613b5"
+      }
+    },
+    "216W": {
+      "pr": 216,
+      "issue": 215,
+      "branch": "codex/zecca-balzo-01",
+      "sha": "71d17abd7e3164a09ea14f8cfae17b560a9498f6",
+      "source": "ContentSource/TickLeap/Land/studio.blend",
+      "comment": 7988579739,
+      "sha256": "4673fe4ccb40c08e3a9546a14b1e182203f04c41f74c4eeced51081dfb5b2ced",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/215#issuecomment-7988579739",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/71d17abd7e3164a09ea14f8cfae17b560a9498f6/ContentSource/TickLeap/Land/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/71d17abd7e3164a09ea14f8cfae17b560a9498f6/ContentSource/TickLeap/Land/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/71d17abd7e3164a09ea14f8cfae17b560a9498f6/ContentSource/TickLeap/Land/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/71d17abd7e3164a09ea14f8cfae17b560a9498f6/ContentSource/TickLeap/Land/proof/close.mp4",
+      "hashes": {
+        "ContentSource/TickLeap/Land/studio.blend": "4673fe4ccb40c08e3a9546a14b1e182203f04c41f74c4eeced51081dfb5b2ced",
+        "ContentSource/TickLeap/Land/proof/checks.json": "ec8c11a7f674018df56c32fd0f72e4bfdc1fa7dcf28591bae76bcd907cbd993c",
+        "ContentSource/TickLeap/Land/proof/game.mp4": "bf6251ee2be7221db1a3395897855aa0d60d41b75e7999269e0a2dbc3f564d58",
+        "ContentSource/TickLeap/Land/proof/close.mp4": "10c07866a1da1fe91cd197334faf8cf2d0e02a9e9c70ce8084b169c2fdd75163"
       }
     }
   },

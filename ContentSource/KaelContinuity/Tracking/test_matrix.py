@@ -35,6 +35,14 @@ class Review(unittest.TestCase):
         self.assertEqual(sum(' → ' in r['caso'] for r in self.rows if r['tipo']=='specifica'),63)
         self.assertEqual(len(m.S['reference']),17)
         self.assertEqual(len(m.PACKS),19+len(m.S['updates']))
+    def test_distinct_pairs(self):
+        for code,subject in [('208G','ValdrisRecruitSword.glb'),('216W','abyss_ossuary_tick')]:
+            found=[r for r in self.rows if r['caso']==code]
+            self.assertEqual(len(found),1)
+            self.assertEqual(found[0]['asset'],subject)
+            self.assertEqual(found[0]['esito'],m.BL)
+            self.assertTrue(any(r['asset']==subject and r['esito'] in (m.BLOCK,m.TODO) for r in self.rows))
+
     def test_evidence(self):
         used=set()
         for r in self.rows:
