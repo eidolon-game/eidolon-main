@@ -1,8 +1,8 @@
 {
   "summary": {
-    "rows": 1017,
+    "rows": 1023,
     "types": {
-      "sequenza": 69,
+      "sequenza": 75,
       "runtime": 43,
       "contratto": 17,
       "proposta": 53,
@@ -25,7 +25,7 @@
     "levels": {
       "da fare": 2,
       "in lavorazione": 0,
-      "verificato in Blender": 69,
+      "verificato in Blender": 75,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,7 +37,95 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 53,
+    "packages": 56,
+    "by_sequence": {
+      "Prima Discesa e movimenti comuni": {
+        "packages": [
+          "208",
+          "208H",
+          "210",
+          "212",
+          "214",
+          "226",
+          "228",
+          "230",
+          "232",
+          "234",
+          "236",
+          "238",
+          "240L",
+          "240",
+          "232H",
+          "236R",
+          "214S",
+          "208W",
+          "208G",
+          "236G",
+          "208Q",
+          "208F",
+          "208O",
+          "208R",
+          "208A",
+          "208C",
+          "236M",
+          "214A",
+          "212J",
+          "208E",
+          "226W",
+          "208D",
+          "208B",
+          "208V",
+          "208P",
+          "234R",
+          "236E",
+          "240B",
+          "236D",
+          "230F",
+          "226I",
+          "236S",
+          "234C"
+        ],
+        "cases": 55
+      },
+      "Abisso 2": {
+        "packages": [
+          "216",
+          "216W",
+          "216P",
+          "216M"
+        ],
+        "cases": 6
+      },
+      "Abisso 3": {
+        "packages": [
+          "218",
+          "218P"
+        ],
+        "cases": 3
+      },
+      "Abisso 5": {
+        "packages": [
+          "220",
+          "220P",
+          "220R"
+        ],
+        "cases": 5
+      },
+      "Abisso 7": {
+        "packages": [
+          "222",
+          "222P"
+        ],
+        "cases": 3
+      },
+      "Abisso 21": {
+        "packages": [
+          "224",
+          "224P"
+        ],
+        "cases": 3
+      }
+    },
     "verified_ids": [
       "GuildBunk.glb",
       "GuildDesk.glb",
@@ -57,7 +145,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "1387edc177e5ebd03b1ad289aeeda95a5340d1c17ea77f383e4ed37314289ae5",
+  "matrix_sha256": "3df403725a181527fc704aa170331168410772e2b931cd8e7a747ee88b238cc2",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -1154,6 +1242,66 @@
         "ContentSource/KaelHit/StrideGuard/proof/game.mp4": "dda2679aa291791cc7b9b770529f8915305650a3a12812d172af1bd38310f09d",
         "ContentSource/KaelHit/StrideGuard/proof/close.mp4": "468beae3c6b403d7df75c3eb0554d9c96ee736a26c33e398a03948e9679437f8"
       }
+    },
+    "216M": {
+      "pr": 216,
+      "issue": 215,
+      "branch": "codex/zecca-balzo-01",
+      "sha": "c2759954360d35b57559dfc663d111567dc486ce",
+      "source": "ContentSource/TickLeap/Moving/studio.blend",
+      "comment": 7999269715,
+      "sha256": "3623aec649c92add039a7e2da5a4670e7057c7f88d1d277633fccf2c26701213",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/215#issuecomment-7999269715",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/c2759954360d35b57559dfc663d111567dc486ce/ContentSource/TickLeap/Moving/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/c2759954360d35b57559dfc663d111567dc486ce/ContentSource/TickLeap/Moving/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/c2759954360d35b57559dfc663d111567dc486ce/ContentSource/TickLeap/Moving/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/c2759954360d35b57559dfc663d111567dc486ce/ContentSource/TickLeap/Moving/proof/close.mp4",
+      "hashes": {
+        "ContentSource/TickLeap/Moving/studio.blend": "3623aec649c92add039a7e2da5a4670e7057c7f88d1d277633fccf2c26701213",
+        "ContentSource/TickLeap/Moving/proof/checks.json": "51c781ad4fb19fef96d31e8dc4f09302d5c710f39503545de1dcbef5df19e5a4",
+        "ContentSource/TickLeap/Moving/proof/game.mp4": "7b9abb3c41f1736be25c07dc3fb7b9fc8007809bcd5d52086af856d6368355b8",
+        "ContentSource/TickLeap/Moving/proof/close.mp4": "d8111ee599f29ebc5086022dc7d7052e9302005902d760d698f4ee1d38800338"
+      }
+    },
+    "220R": {
+      "pr": 220,
+      "issue": 219,
+      "branch": "codex/ariete-traversa-01",
+      "sha": "b4c70b4e24cf7b661bcebe9bb96fb7eafff490a6",
+      "source": "ContentSource/RamBeam/Return/studio.blend",
+      "comment": 8000136903,
+      "sha256": "697ca5b4ed21eec4c3376c1f759fbd27b3b867704a3ddd5e73b9fe6af55746db",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/219#issuecomment-8000136903",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/b4c70b4e24cf7b661bcebe9bb96fb7eafff490a6/ContentSource/RamBeam/Return/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/b4c70b4e24cf7b661bcebe9bb96fb7eafff490a6/ContentSource/RamBeam/Return/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/b4c70b4e24cf7b661bcebe9bb96fb7eafff490a6/ContentSource/RamBeam/Return/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/b4c70b4e24cf7b661bcebe9bb96fb7eafff490a6/ContentSource/RamBeam/Return/proof/close.mp4",
+      "hashes": {
+        "ContentSource/RamBeam/Return/studio.blend": "697ca5b4ed21eec4c3376c1f759fbd27b3b867704a3ddd5e73b9fe6af55746db",
+        "ContentSource/RamBeam/Return/proof/checks.json": "1cf2ede3ee199803bc5e9d764a264d8b07b9eec4d25f0d4d6bea5dafa5c0d244",
+        "ContentSource/RamBeam/Return/proof/game.mp4": "e1a76e9f9d277b8c935f9e59504c2d7d82308cfc4eb4bebadfac921d8316b8c1",
+        "ContentSource/RamBeam/Return/proof/close.mp4": "717c92557bebd43963da184fbbc16712849eb708ecc5322397c26e5aa9e2f515"
+      }
+    },
+    "234C": {
+      "pr": 234,
+      "issue": 233,
+      "branch": "codex/strisciante-preavviso-01",
+      "sha": "76054a8a02dec799885d1a94433567c04a305d5d",
+      "source": "ContentSource/CrawlerWarning/Close/studio.blend",
+      "comment": 8000189471,
+      "sha256": "38c8d4665cb446a730ee07a00065cc4a240065f91f19858f906b4b0e3eb0664f",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/233#issuecomment-8000189471",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/76054a8a02dec799885d1a94433567c04a305d5d/ContentSource/CrawlerWarning/Close/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/76054a8a02dec799885d1a94433567c04a305d5d/ContentSource/CrawlerWarning/Close/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/76054a8a02dec799885d1a94433567c04a305d5d/ContentSource/CrawlerWarning/Close/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/76054a8a02dec799885d1a94433567c04a305d5d/ContentSource/CrawlerWarning/Close/proof/close.mp4",
+      "hashes": {
+        "ContentSource/CrawlerWarning/Close/studio.blend": "38c8d4665cb446a730ee07a00065cc4a240065f91f19858f906b4b0e3eb0664f",
+        "ContentSource/CrawlerWarning/Close/proof/checks.json": "118da514d09edbf8c19b8817f55aaa162d11a358d69d1222ac2e15a0ff1ac242",
+        "ContentSource/CrawlerWarning/Close/proof/game.mp4": "bf403f31b8ddb43c5f0112f15d64262b37958b3214f44ecc50e8af4a66c3ed12",
+        "ContentSource/CrawlerWarning/Close/proof/close.mp4": "c48050523039616729015c87bf1534289936af5d966748864ef87433ef45289e"
+      }
     }
   },
   "sources": {
@@ -1313,6 +1461,7 @@
       "236R",
       "236G",
       "236S",
+      "234C",
       "234R",
       "236M",
       "240B",
@@ -1321,6 +1470,7 @@
     "vicino": [
       "236R",
       "236S",
+      "234C",
       "236M",
       "236E"
     ],
@@ -1342,7 +1492,8 @@
     "Abisso 2 · OssuaryTick": [
       "216",
       "216W",
-      "216P"
+      "216P",
+      "216M"
     ],
     "Abisso 3 · LintelMantis": [
       "218",
@@ -1350,7 +1501,8 @@
     ],
     "Abisso 5 · MarrowRam": [
       "220",
-      "220P"
+      "220P",
+      "220R"
     ],
     "Abisso 7 · MortarLeech": [
       "222",
@@ -1363,6 +1515,7 @@
     "leggero": [
       "208A",
       "234R",
+      "234C",
       "236E"
     ],
     "sconfitta": [

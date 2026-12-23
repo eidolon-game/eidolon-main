@@ -122,6 +122,41 @@ class Review(unittest.TestCase):
                 self.assertEqual(checks['regression']['Letale']['disappearance_B'],78)
                 self.assertEqual(sum(r['at']==97 for r in checks['contact'].values()),5)
                 self.assertTrue(all(not r['pairs'] for r in checks['contact'].values()))
+    def test_moving_pairs(self):
+        for key,actor,case in [('216M','abyss_ossuary_tick','Abisso 2 · OssuaryTick'),
+                               ('220R','abyss_marrow_ram','Abisso 5 · MarrowRam')]:
+            pack=m.PACKS[key]
+            rows=[r for r in self.rows if r['prova'].split()[:1]==[key]]
+            self.assertEqual(len(rows),2)
+            self.assertEqual({r['asset'] for r in rows},{m.K,actor})
+            self.assertIn(key,self.report['related_studies_only'][case])
+            report=json.loads(m.git('show',pack['sha']+':'+pack['source'].replace('studio.blend','proof/checks.json')))
+            self.assertEqual(len(report['cases']),4)
+            if key=='216M':
+                self.assertEqual(sum(r['A']['hits'] for r in report['cases'].values()),277)
+                self.assertFalse(any(r['B']['hits'] for r in report['cases'].values()))
+                self.assertGreater(report['cases']['Passaggio']['B']['bound_mm'],157)
+                self.assertTrue(all(v['B']['contact_cm_s'][1]>120 for n,v in report['cases'].items() if n!='Passaggio'))
+            else:
+                self.assertEqual(report['earlier_release']['count'],65)
+                self.assertTrue(all(not r['contact']['hit_frames'] and not r['joints']['shoulder'] for r in report['cases'].values()))
+                self.assertEqual(len(report['contract']['simulated']),33)
+        groups=list(self.report['summary']['by_sequence'].values())
+        self.assertCountEqual([code for g in groups for code in g['packages']],list(m.PACKS))
+        self.assertEqual(sum(g['cases'] for g in groups),sum(r['esito']==m.BL for r in self.rows))
+
+    def test_close(self):
+        pack=m.PACKS['234C']
+        src=pack['source'].replace('studio.blend','proof/checks.json')
+        report=json.loads(m.git('show',pack['sha']+':'+src))
+        self.assertEqual(report['baseline'],m.PACKS['234R']['sha256'])
+        self.assertEqual(set(report['cases']),{'Stretto','Sinistra','Destra','Rifiuto'})
+        self.assertEqual(sum(len(d['A']['head']) for d in report['cases'].values()),58)
+        self.assertFalse(any(d['B']['head'] or d['B']['between'] or d['contact']['pairs'] for d in report['cases'].values()))
+        self.assertTrue(all(d['contact']['at']==97 for d in report['cases'].values()))
+        self.assertIsNone(report['cases']['Rifiuto']['blade']['gap'])
+        for case in ('leggero','impatto','vicino'):
+            self.assertIn('234C',self.report['related_studies_only'][case])
     def test_motion(self):
         def read(code):
             ref=m.PACKS[code]

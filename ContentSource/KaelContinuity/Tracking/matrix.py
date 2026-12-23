@@ -84,6 +84,8 @@ def pack(entry,path,code,comment):
         for name,f in zip(('Dodge','Hit','Light'),files[4:]):
             assert checks['clips'][name]['sha256']==sums[f]
             assert not checks['clips'][name]['constant_root']
+    if code=='216M':
+        assert checks['sha256']==sums[path]
     if code=='214A':
         assert checks['studio']==sums[path] and checks['sweep']['count']['B']=={'bar':0,'room':0}
     if lag:
@@ -218,9 +220,17 @@ def followup():
         (K,'passo.guardia','passo laterale armato → F → risposta → ripresa','F anticipata, tardiva e rilasciata prima del morso','spada / polso / ferita / stivali','236S','R02 47 + 22 + Valdris #115','tre contatti a 42–57 cm/s e un mancato. Guardia logica indipendente dalla posizione delle mani'),
         (C,'passo.morso','preavviso → morso → ritiro sul passo','Kael in movimento a 110–123 cm, uscita da portata e rincorsa breve','testa / zampe / stivale / suolo','236S','22 + R02 47 + Valdris #115','F97 denti a 0,157–0,240 mm, oltre 105 mm nel mancato. A 110 cm il minimo anticipa la decisione di 3,39 ms')]:
         row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+    for who,key,move,release,pair,code,rig,limit in [
+        (C,'risposta.vicino','preavviso → reazione locale → affondo ravvicinato → distacco','125 cm, 130 cm a ±12°, 130 cm con attacco negato','testa / zampa / arma / stivale','234C','22 + R02 47 + Valdris #115','58 incroci a zero sulle quattro entrate di Counter. Controllare ginocchio e piede dopo compressione'),
+        (K,'leggero.vicino','leggero → taglio → morso ricevuto → ripresa','tre finestre e un comando rifiutato a stamina 11,99','presa / lama / capo / mandibole / stivale','234C','R02 47 + 22 + Valdris #115','lama a 0,254–0,484 mm e dente a 0,019–0,285 mm. Tempi conservati rispetto a Counter. Restano i limiti del danno immediato'),
+        ('abyss_ossuary_tick','zecca.passo','mira bloccata → balzo → stivale → ritiro → ripresa','254,8 / 274,4 / 294 cm, −7° / 0° / +7°','mandibola sinistra / stivale / otto appoggi','216M','S06 29 + R02 17','277 istanti di incrocio a zero. Minimi 0,144–0,313 mm, 37–43 ms dopo lo stop imposto. Sweep da confrontare'),
+        (K,'passo.zecca','passo in corso → ferita → ricomposizione','stivale in volo oppure cammino oltre la mira a 87,2 cm/s','caviglia / Zecca / suole','216M','R02 17 + S06 29','caviglia a 122–134 cm/s al contatto. Nel mancato margine >157 mm, nessuna Q. Solo studio'),
+        ('abyss_marrow_ram','ariete.ritorno','recupero → rientro → arresto → ripartenza → base','−5°, 0°, +6°, due o quattro appoggi al blocco. Corsia libera e occupata','testa / spalle / zoccoli / Kael','220R','15 #149 + R02 17','deriva 409,482 → 0,089 mm. Apertura spalle 92 mm per lato proposta per il rientro. Attesa imposta, primo sweep da misurare'),
+        (K,'passo.ariete','cammino → incrocio → uscita dalla corsia','ripresa anticipata e ritardata a −5°, transito libero','equipaggiamento / groppa / stivali / zoccoli','220R','R02 17 + 15 #149','65 incroci a zero ritardando la ripresa del centro. Nessun timer prescritto. Danno e collisione da verificare in UE')]:
+        row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
     for who,key,move,release,pair,code,issue,test in [
-        ('abyss_ossuary_tick','zecca.passo','mira → balzo → presa di contatto','passo ancora in corso, uscita e mancato','mandibola / stivale / Kael','216P',215,'verificare il ritardo visivo dopo lo sweep quando lo stivale continua a spostarsi'),
-        ('abyss_marrow_ram','ariete.ritorno','recupero → rientro verso origine','interruzione del ritorno','spalla / testa / zoccoli / ostacolo','220P',219,'verificare gli incroci sulle spalle e fermare i passi sullo stop del centro')]:
+        ('abyss_mine_borer','perforatore.piastra','spinta → fine della carica → apertura → chiusura → ritorno','impatto obliquo, parete e corsia libera','piastra posteriore destra / zampa','224P',223,'controllare la sovrapposizione intermittente di Stop senza alterare appoggi, contatto e finestra di vulnerabilità'),
+        (C,'rincorsa.svolta','morso mancato → rincorsa → cambio di mira → arresto','bersaglio che cambia direzione e ostacolo durante la rincorsa','sei appoggi / Kael / ambiente','240B',239,'misurare il cambio della direzione di inseguimento senza trascinare le impronte')]:
         row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,issue,source=PACKS[code]['blend'],group='studio locale')
 
 def gameplay():
@@ -518,8 +528,8 @@ def generate():
         'Q.rifiuto':['208Q'],'Q.ripetuta':['208'],'movimento':['208','212','226','226W','208E'],
         'sprint':['230','214S'],'volo':['212','212J'],'guardia':['236G'],'ferita':['236','236R','236G'],
         'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],
-        'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
-        'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
+        'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P','216M'],
+        'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P','220R'],
         'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224','224P']}
     for code,links in [('230F',('sprint','guardia')),('226I',('movimento',)),('236S',('impatto','guardia','vicino','rincorsa','ferita'))]:
         for case in links:
@@ -528,6 +538,8 @@ def generate():
     relations['sconfitta']=['236D']
     relations['pesante']=['208P']
     relations['fine']=['234R']
+    for case in ('leggero','impatto','vicino'):
+        relations[case].append('234C')
     relations['impatto'].append('234R')
     relations['comandi']=['208D','208B','208V']
     for action in ('Dodge','Hit','Light','Jump'):
@@ -541,8 +553,15 @@ def generate():
     for case,refs in relations.items():
         assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
         assert set(refs)<=PACKS.keys()
+    # Attribute a paired study to its source encounter only once.
+    breakdown={}
+    for code,p in PACKS.items():
+        area={215:'Abisso 2',217:'Abisso 3',219:'Abisso 5',221:'Abisso 7',223:'Abisso 21'}.get(p['issue'],'Prima Discesa e movimenti comuni')
+        item=breakdown.setdefault(area,dict(packages=[],cases=0))
+        item['packages'].append(code)
+        item['cases']+=sum(r['esito']==BL and r['prova'].split()[0]==code for r in ROWS)
     summary=dict(rows=len(ROWS),types=counts('tipo'),levels={k:counts('esito').get(k,0) for k in STATES},
-                 catalog=Counter(ids.values()),packages=len(PACKS),
+                 catalog=Counter(ids.values()),packages=len(PACKS),by_sequence=breakdown,
                  verified_ids=sorted({r['asset'] for r in ROWS if r['esito']==BL}))
     report=dict(summary=summary,matrix_sha256=hashlib.sha256(body.encode()).hexdigest(),
                 decisions=S.get('decisions',{}),proof=PACKS,sources=FILES,related_studies_only=relations)

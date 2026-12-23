@@ -396,6 +396,30 @@
       "sha": "5288e92b376fa62acc384dff23792a2333f45f08",
       "source": "ContentSource/KaelHit/StrideGuard/studio.blend",
       "comment": 7998671381
+    },
+    "216M": {
+      "pr": 216,
+      "issue": 215,
+      "branch": "codex/zecca-balzo-01",
+      "sha": "c2759954360d35b57559dfc663d111567dc486ce",
+      "source": "ContentSource/TickLeap/Moving/studio.blend",
+      "comment": 7999269715
+    },
+    "220R": {
+      "pr": 220,
+      "issue": 219,
+      "branch": "codex/ariete-traversa-01",
+      "sha": "b4c70b4e24cf7b661bcebe9bb96fb7eafff490a6",
+      "source": "ContentSource/RamBeam/Return/studio.blend",
+      "comment": 8000136903
+    },
+    "234C": {
+      "pr": 234,
+      "issue": 233,
+      "branch": "codex/strisciante-preavviso-01",
+      "sha": "76054a8a02dec799885d1a94433567c04a305d5d",
+      "source": "ContentSource/CrawlerWarning/Close/studio.blend",
+      "comment": 8000189471
     }
   },
   "decisions": {
