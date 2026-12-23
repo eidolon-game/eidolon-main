@@ -1,4 +1,7 @@
 #include "EidolonCharacter.h"
+#if UE_BUILD_DEVELOPMENT
+#include "Private/FirstDescentScene/FirstDescentSceneComponent.h"
+#endif
 #include "Animation/EidolonAnimationPolicy.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimSingleNodeInstance.h"
@@ -205,6 +208,13 @@ void AEidolonCharacter::UpdateKaelBody()
         }
         KaelPlaying = INDEX_NONE;
         bKaelProbe = false;
+    }
+#endif
+#if UE_BUILD_DEVELOPMENT
+    if (const auto* Scene = UFirstDescentSceneComponent::Find(this); Scene && Scene->OverrideBody())
+    {
+        KaelPlaying = INDEX_NONE;
+        return;
     }
 #endif
     EidolonAnimation::FSnapshot Pose;
@@ -417,7 +427,13 @@ void AEidolonCharacter::MouseYaw(const FInputActionValue& Value) { AddController
 void AEidolonCharacter::MousePitch(const FInputActionValue& Value) { AddControllerPitchInput(Value.Get<float>()); }
 void AEidolonCharacter::StickYaw(const FInputActionValue& Value) { AddControllerYawInput(Value.Get<float>() * StickLookDegreesPerSecond * GetWorld()->GetDeltaSeconds()); }
 void AEidolonCharacter::StickPitch(const FInputActionValue& Value) { AddControllerPitchInput(Value.Get<float>() * StickLookDegreesPerSecond * GetWorld()->GetDeltaSeconds()); }
-void AEidolonCharacter::StartJump() { if (!IsDefeated()) Jump(); }
+void AEidolonCharacter::StartJump()
+{
+#if UE_BUILD_DEVELOPMENT
+    if (auto* Scene = UFirstDescentSceneComponent::Find(this)) Scene->Input(TEXT("Jump"));
+#endif
+    if (!IsDefeated()) Jump();
+}
 void AEidolonCharacter::EndJump() { StopJumping(); }
 void AEidolonCharacter::StartSprint() { if (!IsDefeated() && !bBlocking) GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
 void AEidolonCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
@@ -535,15 +551,35 @@ void AEidolonCharacter::Tick(float DeltaSeconds)
 float AEidolonCharacter::TakeDamage(float Amount, const FDamageEvent& Event, AController* DamageInstigator, AActor* Causer)
 {
     if (IsDefeated() || InvulnerableTime > 0.f || Amount <= 0.f) return 0.f;
-    if (bBlocking && Stamina >= 12.f) { Stamina -= 12.f; Amount *= 0.25f; }
+    const bool bGuardSpent = bBlocking && Stamina >= 12.f;
+    if (bGuardSpent) { Stamina -= 12.f; Amount *= 0.25f; }
     const float Applied = FMath::Min(Health, Amount);
     Health -= Applied;
     if (IsDefeated()) { GetCharacterMovement()->DisableMovement(); bBlocking = false; }
+#if UE_BUILD_DEVELOPMENT
+    if (auto* Scene = UFirstDescentSceneComponent::Find(this))
+        Scene->Hurt(Applied, bGuardSpent, IsDefeated());
+#endif
     return Applied;
 }
 void AEidolonCharacter::Attack(float Damage, float Cost, float Cooldown)
 {
+#if UE_BUILD_DEVELOPMENT
+    auto* Scene = UFirstDescentSceneComponent::Find(this);
+    if (Scene) Scene->Input(TEXT("Light"));
+#endif
     if (IsDefeated() || bBlocking || AttackCooldown > 0.f || Stamina < Cost) return;
+#if UE_BUILD_DEVELOPMENT
+    if (Scene)
+    {
+        if (Scene->Swing(Damage))
+        {
+            Stamina -= Cost;
+            AttackCooldown = Cooldown;
+        }
+        return;
+    }
+#endif
     Stamina -= Cost;
     AttackCooldown = Cooldown;
     AEidolonArenaEnemy* Target = nullptr;
@@ -567,17 +603,39 @@ void AEidolonCharacter::Attack(float Damage, float Cost, float Cooldown)
     if (Target) UGameplayStatics::ApplyDamage(Target, Damage, GetController(), this, nullptr);
 }
 void AEidolonCharacter::LightAttack() { Attack(20.f, 12.f, 0.45f); }
-void AEidolonCharacter::HeavyAttack() { Attack(40.f, 28.f, 0.95f); }
+void AEidolonCharacter::HeavyAttack()
+{
+#if UE_BUILD_DEVELOPMENT
+    // No heavy asset in the one-attack study. Never deal a second, invisible attack.
+    if (auto* Scene = UFirstDescentSceneComponent::Find(this)) { Scene->Input(TEXT("Heavy_unavailable")); return; }
+#endif
+    Attack(40.f, 28.f, 0.95f);
+}
 void AEidolonCharacter::Dodge()
 {
+#if UE_BUILD_DEVELOPMENT
+    auto* Scene = UFirstDescentSceneComponent::Find(this);
+    if (Scene) Scene->Input(TEXT("Dodge"));
+#endif
     if (IsDefeated() || bBlocking || Stamina < 25.f || InvulnerableTime > 0.f || !GetCharacterMovement()->IsMovingOnGround()) return;
     Stamina -= 25.f;
     InvulnerableTime = 0.3f;
     FVector Direction = GetLastMovementInputVector().GetSafeNormal2D();
     if (Direction.IsNearlyZero()) Direction = GetActorForwardVector();
     LaunchCharacter(Direction * 850.f + FVector(0.f,0.f,100.f), true, true);
+#if UE_BUILD_DEVELOPMENT
+    if (Scene) Scene->Dodge();
+#endif
 }
-void AEidolonCharacter::StartBlock() { if (!IsDefeated()) { bBlocking = true; StopSprint(); } }
+void AEidolonCharacter::StartBlock()
+{
+    if (IsDefeated()) return;
+    bBlocking = true;
+    StopSprint();
+#if UE_BUILD_DEVELOPMENT
+    if (auto* Scene = UFirstDescentSceneComponent::Find(this)) Scene->Guard();
+#endif
+}
 void AEidolonCharacter::EndBlock() { bBlocking = false; }
 void AEidolonCharacter::RestartArena() { if (auto* GM = GetWorld()->GetAuthGameMode<AEidolonGameMode>()) GM->ReloadCheckpoint(); }
 void AEidolonCharacter::Interact() { if (!IsDefeated()) if (auto* GM = GetWorld()->GetAuthGameMode<AEidolonGameMode>()) GM->Interact(this); }
@@ -668,6 +726,9 @@ void AEidolonCharacter::UpdateCrawlerView()
 void AEidolonCharacter::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
 {
     Super::CalcCamera(DeltaTime, OutResult);
+#if UE_BUILD_DEVELOPMENT
+    if (auto* Scene = UFirstDescentSceneComponent::Find(this)) Scene->Camera(OutResult);
+#endif
 #if !UE_BUILD_SHIPPING
     if (ReferenceShot > 0 && ReferenceShot <= EidolonVeyrReferences::Count)
     {

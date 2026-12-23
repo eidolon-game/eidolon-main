@@ -1,4 +1,7 @@
 #include "EidolonArenaEnemy.h"
+#if UE_BUILD_DEVELOPMENT
+#include "Private/FirstDescentScene/FirstDescentSceneComponent.h"
+#endif
 #include "EidolonCharacter.h"
 #include "EidolonCampaignSubsystem.h"
 #include "EidolonMeleeReach.h"
@@ -47,14 +50,29 @@ void AEidolonArenaEnemy::Tick(float DeltaSeconds)
         if (Windup > 0.f) return;
         bWindingUp = false;
         AttackCooldown = Recovery;
+#if UE_BUILD_DEVELOPMENT
+        float Applied = 0.f;
+        bool bClear = false;
+#endif
         if (bWithinReach)
         {
             FHitResult Hit;
             FCollisionQueryParams Params;
             Params.AddIgnoredActor(this);
             if (!GetWorld()->LineTraceSingleByChannel(Hit, GetActorLocation(), Player->GetActorLocation(), ECC_Visibility, Params) || Hit.GetActor() == Player)
+            {
+#if UE_BUILD_DEVELOPMENT
+                bClear = true;
+                Applied = UGameplayStatics::ApplyDamage(Player, Damage, nullptr, this, nullptr);
+#else
                 UGameplayStatics::ApplyDamage(Player, Damage, nullptr, this, nullptr);
+#endif
+            }
         }
+#if UE_BUILD_DEVELOPMENT
+        if (auto* Scene = UFirstDescentSceneComponent::Find(Player))
+            Scene->Bite(*this, bWithinReach, bClear, Damage, Applied);
+#endif
         return;
     }
     if (Distance > Reach)
@@ -66,6 +84,9 @@ void AEidolonArenaEnemy::Tick(float DeltaSeconds)
     {
         bWindingUp = true;
         Windup = WindupDuration;
+#if UE_BUILD_DEVELOPMENT
+        if (auto* Scene = UFirstDescentSceneComponent::Find(Player)) Scene->Prepare(*this);
+#endif
     }
 }
 

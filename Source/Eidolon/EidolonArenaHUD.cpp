@@ -1,4 +1,7 @@
 #include "EidolonArenaHUD.h"
+#if UE_BUILD_DEVELOPMENT
+#include "Private/FirstDescentScene/FirstDescentSceneComponent.h"
+#endif
 #include "UI/EidolonDescentLayout.h"
 #include "EidolonCharacter.h"
 #include "EidolonGameMode.h"
@@ -54,7 +57,10 @@ void AEidolonArenaHUD::DrawHUD()
 
 void AEidolonArenaHUD::DrawFirstDescent(const AEidolonCharacter& Player, const AEidolonGameMode& Mode)
 {
-    const bool bItalian = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() == TEXT("it");
+    bool bItalian = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() == TEXT("it");
+#if UE_BUILD_DEVELOPMENT
+    bItalian = UFirstDescentSceneComponent::Italian(bItalian);
+#endif
     if (Player.HasReferenceCamera() && !Player.IsReadingMenu()) return;
     if (Canvas->ClipX <= 0 || Canvas->ClipY <= 0) return;
     const auto Grid = EidolonLayout::Arrange(Canvas->ClipX,Canvas->ClipY);
@@ -132,10 +138,15 @@ void AEidolonArenaHUD::DrawFirstDescent(const AEidolonCharacter& Player, const A
           Left+Width-182.f*Scale, TopCard+2.10f*Unit, Ivory, 170.f*Scale);
 
     const float Bottom = Grid.Bottom;
-    const FString Help = Player.IsDefeated()
+    FString Help = Player.IsDefeated()
         ? (bItalian ? TEXT("Sconfitta   |   R / Y  Riprendi dal salvataggio") : TEXT("Defeated   |   R / Y  Retry checkpoint"))
         : (bItalian ? TEXT("Mouse SX / RB  Leggero     Mouse DX / RT  Pesante     Q / B  Schiva     F / LB  Para")
                     : TEXT("LMB / RB  Light     RMB / RT  Heavy     Q / B  Dodge     F / LB  Block"));
+#if UE_BUILD_DEVELOPMENT
+    if (Player.FindComponentByClass<UFirstDescentSceneComponent>() && !Player.IsDefeated())
+        Help = bItalian ? TEXT("Mouse SX / RB  Spada     Q / B  Schiva     F / LB  Para")
+                        : TEXT("LMB / RB  Sword     Q / B  Dodge     F / LB  Block");
+#endif
     DrawRect(Ink, Middle-Width/2.f, Bottom-1.6f*Unit, Width, 1.6f*Unit);
     Label(Help, Middle-Width/2.f+14.f*Scale, Bottom-1.2f*Unit, Gold, Width-28.f*Scale);
 
