@@ -135,11 +135,38 @@ def proofs():
         ('222P','abyss_mortar_leech','12 + R02 17','preavviso → estensione → panno → distacco → recupero','235, 320, 480 cm, rotazioni −8° e +9°, passo a 49 cm/s, colpo a F51','filamento / indicatore / ginocchio di Kael','raccordo visivo proposto, il segnale non ha collisione e resta separato'),
         ('222P',K,'R02 17 + 12','Q laterale o copertura → mancato → recupero','Q a F39, uscita di 170 cm o piano interposto a 240 cm','Kael in movimento / fascia della lancia / copertura','piano preparato, confermare interposizione imprevista al tick'),
         ('222','abyss_mortar_leech','12','ancoraggio → stoccata → rientro','F51 → secondo ciclo','punta / otto prese','punta 155,64 cm, lancia distinta'),
+        ('224P','abyss_mine_borer','17 + R02 17','carica → muro o ginocchio → esposizione → rientro','207,78 e 488,89 cm, angoli −9° e +9°, passo a 49 cm/s, rientro a 230 cm/s','muso / panno di Kael / muro / piastre','stop preparato, sovrapposizione nota zampa destra e piastra'),
+        ('224P',K,'R02 17 + 17','Q laterale → carica mancata → ritorno al controllo','Q a F84, uscita su muro basso o corsia libera a 770 cm','Kael in movimento / asse di carica / parete','detriti controllati con regola separata, verificare visibilità e danno allo sweep'),
         ('224','abyss_mine_borer','17','avvicinamento → carica → piastre','F84 → F156 → chiusura','testa / volume','scarto 40,24 cm, apertura piena 1,63 s')]:
         if code not in PACKS:
             continue
         put(asset,AN,rig,PACKS[code]['source'])
         row(asset,code,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+
+def pending():
+    scene=S['scene']
+    rule='Source/Eidolon/FirstDescentScene/SceneRules.h'
+    comp='Source/Eidolon/Private/FirstDescentScene/FirstDescentSceneComponent.cpp'
+    for ref,sha in [(comp,scene['component']),('docs/game/first-descent-scene/SHA256SUMS',scene['manifest'])]:
+        content(ref,scene['revision'])
+        assert FILES[scene['revision']+':'+ref]==sha
+    rules=content(rule,scene['revision'])
+    assert 'ContactStart = .20' in rules and 'ContactEnd = .32' in rules and 'SwingEnd = .45' in rules
+    # Keep the new manual scene distinct from both the ordinary code and the Windows baseline.
+    for key,move,release,pair,test in [
+        ('Dodge','Q avanti F102–162','primo appoggio → moto o riposo','mano destra / Valdris 02 / suolo','1 s, ritorno immediato al movimento, 160 e 400 cm/s in ingresso'),
+        ('Hit','morso non parato F97–165','moto, difesa o sconfitta','stivale / mandibola / spada','68/60 s, danno positivo non letale, confermare assenza di doppia risposta'),
+        ('Light','leggero destro da fermo e a vuoto','Q prima della risoluzione, ostacolo, ripresa','mano / Valdris 02 / Strisciante','0,45 s, segmento 13–91 cm fra 0,20 e 0,32 s, distinguere volume, superficie, danno'),
+        ('Jump','salto armato F15–76, assorbimento F81','tetto → caduta → atterraggio','lama / soffitto a 300 cm','ipotesi #247, controllare margine, piede, polso senza modificare il salto originale')]:
+        row(K,'scena.'+key,move,release,pair,TODO,'Animazione · '+test,244,rig='17 · #151 e socket proposto RecruitGrip_R',source=scene['revision']+':'+rule,group='studio locale')
+        row(K,'UE.'+key,move,release,pair,BLOCK,'Brendon + Sviluppo · scheletro, socket Hand.R, import animazione sola e compressione, tracce e video a 30 e 60 fps · '+test,244,rig='R03Fit da misurare',source=scene['revision']+':'+comp,group='runtime')
+    for who,key,move,release,pair,ticket,test in [
+        (K,'ripeti','Q → secondo Started','prima o dopo scadenza, scarto senza coda','suole / suolo / marker',207,'F120 e F122 condizionali, 25 stamina e guardia'),
+        (K,'devia','cambio input in aria','sterzata o rilascio, ripresa del movimento','piede / terreno',207,'conservare impulso e confrontare due profili di volo'),
+        (C,'bersaglio','aggancio mobile in portata','cambio yaw, interruzione, recupero','mandibole / stivale',235,'confrontare distanze sotto 125 cm e bersaglio ancora in movimento al colpo'),
+        (G,'varco.armato','attraversamento armato','perno, centro, deviazione e ripasso','spada / battente della sala #244',213,'distinguere mesh della sala da studio e scarto immediato'),
+        (K,'salto.corsa','stacco in corsa e ricontatto anticipato','rilascio, appoggio, ripartenza','suole / piano',211,'raccordare la traiettoria in movimento ai campioni della traccia Windows')]:
+        row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,ticket,source='#207/7990878312 + #244',group='studio locale')
 
 def gameplay():
     runtime=content(RUNTIME,PREVIEW)
@@ -154,7 +181,7 @@ def gameplay():
         ('Q.rifiuto','in aria, parata, stamina <25, invulnerabilità, sconfitta','nessuna coda, nuovo Started','Q / B','tracciare primo impulso valido e spesa, 30 e 60 fps'),
         ('Q.ripetuta','nuova Q dopo 0,30 s','se a terra e valida, altrimenti scarto','timer / appoggio','F120 e F122 sono casi separati, non garanzie'),
         ('movimento','assi avanti, indietro, diagonali e laterali','partenza, inversione, rilascio, muro','pavimento / ostacoli','distinguere direzione input e yaw effettivo'),
-        ('sprint','Shift a terra, rilascio e guardia','rientro da 650 al limite ordinario','piede / terreno','misurare rampe e arresto'),
+        ('sprint','Shift fuori guardia, rilascio e guardia','rientro da 650 al limite ordinario','piede / terreno','misurare rampe e arresto'),
         ('volo','salto, caduta, atterraggio','rilascio e ricontatto anticipato','terreno / dislivello','misurare velocità Z e impronta al primo frame a terra'),
         ('guardia','F tenuto → danno → rilascio','Completed, Canceled, sconfitta','corpo / morso','provare soglia 12, 12→3 danni se stamina sufficiente'),
         ('leggero','attacco leggero, costo 12','riarmo 0,45 s, rifiuto in guardia','mano / spada / nemico','20 danni immediati, visibilità, soglia 260 cm e direzione'),
@@ -250,7 +277,7 @@ def encounters():
         ('Rootclaw','abyss_rootclaw',10,207,'congelamento della mira, schivata e fine corsia'),
         ('ForestStalker','abyss_forest_stalker',11,207,'perdita bersaglio e rientro, sweep e balzo'),
         ('Riftroot','abyss_riftroot_tangle',20,207,'mira, ritiro delle radici e disimpegno'),
-        ('MineBorer','abyss_mine_borer',21,223,'testa contro parete, recupero e piastre durante la finestra')]:
+        ('MineBorer','abyss_mine_borer',21,223,'Sviluppo + Brendon · stop imprevisto, testa e piastre, detriti senza secondo colpo e rientro a 30 e 60 fps')]:
         path='Source/Eidolon/Dungeons/Eidolon'+key+'Rules.h'
         rule=content(path,PREVIEW)
         enums=dict(re.findall(r'enum class (\w+)\s*\{([^}]+)\}',rule))
@@ -258,7 +285,7 @@ def encounters():
         phases=' → '.join(e.strip() for e in enums['Phase'].split(','))
         for move in enums.get('Move',key).split(','):
             row(creature,f'Abisso {level} · '+move.strip(),phases,'danno, mancato e rientro','Kael / '+key,
-                TODO if owner not in (207,215,217,219,221) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
+                TODO if owner not in (207,215,217,219,221,223) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
                 owner,source=PREVIEW+':'+path,group='runtime')
     mechanisms={
         2:'gate',3:'lever gate',4:'sluice_west sluice_east gate water',5:'latch collision_beam side_bridge gate',
@@ -420,7 +447,7 @@ def other_contracts():
 def generate():
     for mapping in (ROWS,ASSETS,FILES,PACKS):
         mapping.clear()
-    for collect in [proofs,gameplay,catalogues,encounters,narrative,inventory,other_contracts]:
+    for collect in [proofs,gameplay,pending,catalogues,encounters,narrative,inventory,other_contracts]:
         collect()
     buf=io.StringIO()
     table=csv.DictWriter(buf,fieldnames=ROWS[0],delimiter='\t',lineterminator='\n')
@@ -438,7 +465,7 @@ def generate():
         'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
         'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
-        'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224']}
+        'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224','224P']}
     for case,refs in relations.items():
         assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
         assert set(refs)<=PACKS.keys()

@@ -244,6 +244,14 @@
       "sha": "4b22c7cfec83d0aa3a50fd5306fb379c1bb86b83",
       "source": "ContentSource/LeechStrike/Lance/studio.blend",
       "comment": 7991483748
+    },
+    "224P": {
+      "pr": 224,
+      "issue": 223,
+      "branch": "codex/perforatore-appoggi-01",
+      "sha": "a12d9e3442250c599bf0ad3df4c736f34380e48b",
+      "source": "ContentSource/BorerStride/Stop/studio.blend",
+      "comment": 7992161272
     }
   },
   "decisions": {
@@ -262,6 +270,22 @@
     "VFX": [
       "132",
       "134"
-    ]
+    ],
+    "formato": "91#issuecomment-7990550017",
+    "scena": "244#issuecomment-7991134869",
+    "richiesta": "207#issuecomment-7990730854",
+    "traccia": "207#issuecomment-7990878312",
+    "ricevuto": "207#issuecomment-7992050218",
+    "ingombro": "244#issuecomment-7991565196",
+    "socket": "244#issuecomment-7990955781",
+    "collaudo": "244#issuecomment-7992099357"
+  },
+  "scene": {
+    "revision": "85f59d4f70c459d58480673b0439415c10b3e83c",
+    "component": "bedefc855784c34b1262b6a65597e31563f73bc5d22530b9ed7fe10fb7af2977",
+    "manifest": "c364b4dd9fbbe991946fa57c9babf14b3ae5a72a3a9af35ba21f1609b03da21c",
+    "grip": "de6292b2d23bd3d8f2c2708a491673381454f0c5",
+    "jump": "2ad887bb0bdf1381e02682185f36e83bc6752758",
+    "review": "76cd588c883ebfe1f2cfee647e4dc8cb7bd85c38"
   }
 }

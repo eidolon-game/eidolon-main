@@ -1,11 +1,12 @@
 {
   "summary": {
-    "rows": 981,
+    "rows": 996,
     "types": {
-      "sequenza": 39,
-      "runtime": 39,
+      "sequenza": 41,
+      "runtime": 43,
       "contratto": 17,
       "proposta": 53,
+      "studio locale": 9,
       "asset": 65,
       "specifica": 81,
       "livello": 47,
@@ -22,13 +23,13 @@
       "luogo": 22
     },
     "levels": {
-      "da fare": 1,
+      "da fare": 9,
       "in lavorazione": 0,
-      "verificato in Blender": 39,
+      "verificato in Blender": 41,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
-      "bloccato": 760,
+      "bloccato": 765,
       "non applicabile": 181
     },
     "catalog": {
@@ -36,7 +37,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 34,
+    "packages": 35,
     "verified_ids": [
       "ValdrisRecruitSword.glb",
       "abyss_001_grate",
@@ -50,7 +51,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "f532f64f58e99da5261ac195feca4de212e5c9f6dd4dfd5ff17a89a6385ec3d2",
+  "matrix_sha256": "92b042b420bc70db02b31c8916827df4fa49859c84a3013823985d4b81671599",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -67,7 +68,15 @@
     "VFX": [
       "132",
       "134"
-    ]
+    ],
+    "formato": "91#issuecomment-7990550017",
+    "scena": "244#issuecomment-7991134869",
+    "richiesta": "207#issuecomment-7990730854",
+    "traccia": "207#issuecomment-7990878312",
+    "ricevuto": "207#issuecomment-7992050218",
+    "ingombro": "244#issuecomment-7991565196",
+    "socket": "244#issuecomment-7990955781",
+    "collaudo": "244#issuecomment-7992099357"
   },
   "proof": {
     "208": {
@@ -749,12 +758,35 @@
         "ContentSource/LeechStrike/Lance/proof/game.mp4": "32ca780fb56f9ef4416eca8452378a07168f5ef45a9ab88f6c1118a98b0eb9ec",
         "ContentSource/LeechStrike/Lance/proof/close.mp4": "f5fabfe5d5849680a157d8660d35e72586ce783a4272742f5f9cc5e6750ffdb6"
       }
+    },
+    "224P": {
+      "pr": 224,
+      "issue": 223,
+      "branch": "codex/perforatore-appoggi-01",
+      "sha": "a12d9e3442250c599bf0ad3df4c736f34380e48b",
+      "source": "ContentSource/BorerStride/Stop/studio.blend",
+      "comment": 7992161272,
+      "sha256": "692ad64a358fa87eeaac151dfa944dcb27a06d6f1892ece5f75653c2e0658113",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/223#issuecomment-7992161272",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/a12d9e3442250c599bf0ad3df4c736f34380e48b/ContentSource/BorerStride/Stop/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/a12d9e3442250c599bf0ad3df4c736f34380e48b/ContentSource/BorerStride/Stop/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/a12d9e3442250c599bf0ad3df4c736f34380e48b/ContentSource/BorerStride/Stop/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/a12d9e3442250c599bf0ad3df4c736f34380e48b/ContentSource/BorerStride/Stop/proof/close.mp4",
+      "hashes": {
+        "ContentSource/BorerStride/Stop/studio.blend": "692ad64a358fa87eeaac151dfa944dcb27a06d6f1892ece5f75653c2e0658113",
+        "ContentSource/BorerStride/Stop/proof/checks.json": "325d26fd5b472aa6c4a7bdf0c6eb61e8fe14ceb46d05ac9b03e7adc749d4f03d",
+        "ContentSource/BorerStride/Stop/proof/game.mp4": "5c0906cf4e3783a1429f8f294eb6e4a77f04ec3858a070d4a844f694bbcf7c4b",
+        "ContentSource/BorerStride/Stop/proof/close.mp4": "5d29ee3b4571ca91e2a5c9e384ca06a11c15b810191aabf38cfd0bc7b6c09244"
+      }
     }
   },
   "sources": {
     "e99cb82b59bc14a30250f8c1a18ce4c5254b8806:Source/Eidolon/EidolonCharacter.cpp": "2bbfd2a39bb5f17c26049f8ab5263766791d27356f18066f8e7a37bfc7b1f1dc",
     "e99cb82b59bc14a30250f8c1a18ce4c5254b8806:Content/AnimationContracts/catalog.json": "00db2621af2d6d0b393ec7c948e6fbe508aa95b839750f375801ef9e960ed28a",
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:Content/Eidolon/Creatures/Data/titan_climb_contract.json": "5130cdf8391bc34be51f702004952bfc6b94e0ddad82ee74e0914910e05c167d",
+    "85f59d4f70c459d58480673b0439415c10b3e83c:Source/Eidolon/Private/FirstDescentScene/FirstDescentSceneComponent.cpp": "bedefc855784c34b1262b6a65597e31563f73bc5d22530b9ed7fe10fb7af2977",
+    "85f59d4f70c459d58480673b0439415c10b3e83c:docs/game/first-descent-scene/SHA256SUMS": "c364b4dd9fbbe991946fa57c9babf14b3ae5a72a3a9af35ba21f1609b03da21c",
+    "85f59d4f70c459d58480673b0439415c10b3e83c:Source/Eidolon/FirstDescentScene/SceneRules.h": "7300ca82677324fb932e07ea8b2acce4e5ec1049a07804d278f12c8d21f2da69",
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:docs/studio/art/characters/catalog.json": "e57c82924aa9be68473e2310dac60afa8a302478e2f0f61d538e243b0df328d5",
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:docs/studio/art/creatures/bestiary.json": "ec855647eaef1ca66149d1bcb8f4c2eb5cd5799d195547b176224a4dbec5bd79",
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:Content/Eidolon/Equipment/registry.json": "cd0de82aaaf4e1d52b1bdb1132de44fad776716269386ff7c35a2ac5c725189c",
@@ -918,7 +950,8 @@
       "222P"
     ],
     "Abisso 21 · MineBorer": [
-      "224"
+      "224",
+      "224P"
     ]
   }
 }
