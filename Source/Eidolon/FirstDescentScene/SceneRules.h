@@ -87,6 +87,27 @@ namespace FirstDescentScene
         return X * X * (3. - 2. * X);
     }
 
+    // #241. The entry has a second row of open cells to the right (+Y).
+    // Stay inside the rear wall (X=12.5) plus the camera probe (12) and a small margin.
+    // Positions are world cm. Yaw and pitch are additive view angles, never controller input.
+    struct EntryView { double X, Y, Z, Yaw, Pitch; };
+
+    inline EntryView FrameEntry(EntryView Base, double X, double Y, double Z,
+                                double LookYaw, double LookPitch, double Battle)
+    {
+        // Fade out by the near edge of the checkpoint. Avoid steering the view
+        // when the player turns away from the aisle or leaves the starting lane.
+        const double W = Ease((460. - X) / 360.) * Ease((120. - std::abs(Y - 500.)) / 85.)
+            * Ease((115. - std::abs(LookYaw)) / 100.) * Ease((50. - std::abs(LookPitch)) / 45.)
+            * (1. - Ease(Battle));
+        if (W <= 0.) return Base;
+        const double Pan = 51. * (1. - .0016 * (X - 100.));
+        return {Base.X + W * (std::max(28., X - 350.) - Base.X),
+                Base.Y + W * (Y + 240. - Base.Y),
+                Base.Z + W * (Z + 45. - Base.Z),
+                Base.Yaw - W * Pan, Base.Pitch - W * 12.};
+    }
+
     // #214 Crossing, B_Grate_40. Relative to the signal, not to animation frame 0.
     struct GatePose { double LiftCm, AngleDeg; };
     inline GatePose Gate(double Time)
