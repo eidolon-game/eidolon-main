@@ -252,6 +252,14 @@
       "sha": "a12d9e3442250c599bf0ad3df4c736f34380e48b",
       "source": "ContentSource/BorerStride/Stop/studio.blend",
       "comment": 7992161272
+    },
+    "208A": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "a60d0f991c8039e4d8a960cde1314e60955c62fc",
+      "source": "ContentSource/KaelContinuity/Armed/studio.blend",
+      "comment": 7992882542
     }
   },
   "decisions": {

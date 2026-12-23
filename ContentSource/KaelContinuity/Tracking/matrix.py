@@ -67,6 +67,8 @@ def pack(entry,path,code,comment):
     prefix='lag_' if lag else ''
     files=[path,folder+'/proof/'+('lag.json' if lag else 'checks.json')]
     files.extend(folder+'/proof/'+prefix+v+'.mp4' for v in ['game','close'])
+    if code=='208A':
+        files.extend(folder+'/A_Kael_'+n+'.glb' for n in ('Dodge','Hit','Light'))
     sums=dict()
     for line in git('show',rev+':'+folder+'/SHA256SUMS').decode().splitlines():
         digest,name=line.split(None,1)
@@ -78,6 +80,10 @@ def pack(entry,path,code,comment):
         values.append(binary)
     checks=json.loads(values[1])
     assert checks.get('study_sha256' if lag else 'source_sha256',checks.get('source',sums[path]))==sums[path],path
+    if code=='208A':
+        for name,f in zip(('Dodge','Hit','Light'),files[4:]):
+            assert checks['clips'][name]['sha256']==sums[f]
+            assert not checks['clips'][name]['constant_root']
     if lag:
         assert checks['source_sha256']==sums[folder+'/Pursuit.blend']
     url=URL+'blob/'+rev+'/'
@@ -158,7 +164,11 @@ def pending():
         ('Hit','morso non parato F97–165','moto, difesa o sconfitta','stivale / mandibola / spada','68/60 s, danno positivo non letale, confermare assenza di doppia risposta'),
         ('Light','leggero destro da fermo e a vuoto','Q prima della risoluzione, ostacolo, ripresa','mano / Valdris 02 / Strisciante','0,45 s, segmento 13–91 cm fra 0,20 e 0,32 s, distinguere volume, superficie, danno'),
         ('Jump','salto armato F15–76, assorbimento F81','tetto → caduta → atterraggio','lama / soffitto a 300 cm','ipotesi #247, controllare margine, piede, polso senza modificare il salto originale')]:
-        row(K,'scena.'+key,move,release,pair,TODO,'Animazione · '+test,244,rig='17 · #151 e socket proposto RecruitGrip_R',source=scene['revision']+':'+rule,group='studio locale')
+        limit={'Dodge':'F102–162, lama 23 → 0 incroci sulle superfici esterne, dito fisso nel cuoio',
+               'Hit':'risposta al segnale, il rig di #246 a 140 cm rimane a 633 mm dal corpo',
+               'Light':'fendente 0,45 s, sfera e dorso divergono agli angoli, controlli C++ separati dal gioco',
+               'Jump':'solo proposta Blender, a F36,56 con centro 203,273 cm si stima 273,348 cm'}[key]
+        row(K,'scena.'+key,move,release,pair,BL,limit,proof='208A',rig='R02 17 · #151 e presa #247',source=PACKS['208A']['blend'],group='sequenza')
         row(K,'UE.'+key,move,release,pair,BLOCK,'Brendon + Sviluppo · scheletro, socket Hand.R, import animazione sola e compressione, tracce e video a 30 e 60 fps · '+test,244,rig='R03Fit da misurare',source=scene['revision']+':'+comp,group='runtime')
     for who,key,move,release,pair,ticket,test in [
         (K,'ripeti','Q → secondo Started','prima o dopo scadenza, scarto senza coda','suole / suolo / marker',207,'F120 e F122 condizionali, 25 stamina e guardia'),
@@ -466,6 +476,8 @@ def generate():
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
         'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
         'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224','224P']}
+    for action in ('Dodge','Hit','Light','Jump'):
+        relations['UE.'+action]=['208A']
     for case,refs in relations.items():
         assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
         assert set(refs)<=PACKS.keys()

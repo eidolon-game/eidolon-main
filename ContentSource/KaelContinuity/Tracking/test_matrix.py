@@ -75,7 +75,8 @@ class Review(unittest.TestCase):
         for clip in ['Dodge','Hit','Light','Jump']:
             rows={r['caso']:r for r in self.rows if r['caso'].endswith('.'+clip)}
             self.assertEqual(rows['UE.'+clip]['esito'],m.BLOCK)
-            self.assertEqual(rows['scena.'+clip]['esito'],m.TODO)
+            self.assertEqual(rows['scena.'+clip]['esito'],m.BL)
+            self.assertEqual(self.report['related_studies_only']['UE.'+clip],['208A'])
             self.assertNotEqual(rows['UE.'+clip]['fonte'],rows['scena.'+clip]['fonte'])
 
     def test_evidence(self):
@@ -86,12 +87,12 @@ class Review(unittest.TestCase):
             if r['tipo']=='proposta':
                 self.assertEqual(status,m.BLOCK)
             if status==m.BL:
-                code=r['caso']
+                code=r['prova'].split()[0]
                 used.add(code)
                 proof=m.PACKS[code]
                 self.assertIn(proof['checks'],r['prova'])
                 self.assertEqual(proof['blend'],r['fonte'])
-                self.assertEqual(len(proof['hashes']),4)
+                self.assertEqual(len(proof['hashes']),7 if code=='208A' else 4)
                 self.assertIn(proof['sha256'][:12],r['rig'])
             else:
                 self.assertIn(status,[m.BLOCK,m.NA,m.TODO,'in lavorazione'])

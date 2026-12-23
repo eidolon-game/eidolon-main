@@ -2,11 +2,11 @@
   "summary": {
     "rows": 996,
     "types": {
-      "sequenza": 41,
+      "sequenza": 45,
       "runtime": 43,
       "contratto": 17,
       "proposta": 53,
-      "studio locale": 9,
+      "studio locale": 5,
       "asset": 65,
       "specifica": 81,
       "livello": 47,
@@ -23,9 +23,9 @@
       "luogo": 22
     },
     "levels": {
-      "da fare": 9,
+      "da fare": 5,
       "in lavorazione": 0,
-      "verificato in Blender": 41,
+      "verificato in Blender": 45,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,7 +37,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 35,
+    "packages": 36,
     "verified_ids": [
       "ValdrisRecruitSword.glb",
       "abyss_001_grate",
@@ -51,7 +51,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "92b042b420bc70db02b31c8916827df4fa49859c84a3013823985d4b81671599",
+  "matrix_sha256": "591d2568a01d63db338bd26e774ab37f4b25a36c4121ac93e6554b385fa7ccd3",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -778,6 +778,29 @@
         "ContentSource/BorerStride/Stop/proof/game.mp4": "5c0906cf4e3783a1429f8f294eb6e4a77f04ec3858a070d4a844f694bbcf7c4b",
         "ContentSource/BorerStride/Stop/proof/close.mp4": "5d29ee3b4571ca91e2a5c9e384ca06a11c15b810191aabf38cfd0bc7b6c09244"
       }
+    },
+    "208A": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "a60d0f991c8039e4d8a960cde1314e60955c62fc",
+      "source": "ContentSource/KaelContinuity/Armed/studio.blend",
+      "comment": 7992882542,
+      "sha256": "118ce0ecc363124396786c76ac9adb0cb21281765d265e1bb033fa7d51f48119",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7992882542",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/a60d0f991c8039e4d8a960cde1314e60955c62fc/ContentSource/KaelContinuity/Armed/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/a60d0f991c8039e4d8a960cde1314e60955c62fc/ContentSource/KaelContinuity/Armed/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/a60d0f991c8039e4d8a960cde1314e60955c62fc/ContentSource/KaelContinuity/Armed/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/a60d0f991c8039e4d8a960cde1314e60955c62fc/ContentSource/KaelContinuity/Armed/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Armed/studio.blend": "118ce0ecc363124396786c76ac9adb0cb21281765d265e1bb033fa7d51f48119",
+        "ContentSource/KaelContinuity/Armed/proof/checks.json": "017d893756b8a2dfaf5c00b0bc6948dd6af20518738c3e85352fe318a4db1c6e",
+        "ContentSource/KaelContinuity/Armed/proof/game.mp4": "997b94208412ee0ba3050faab75447f76a5d12b8c7829856b7d9368753a1ef99",
+        "ContentSource/KaelContinuity/Armed/proof/close.mp4": "c5bc1850691a7461dc2ab11af051904eb91a6a878a3036af10e811ee09c93e42",
+        "ContentSource/KaelContinuity/Armed/A_Kael_Dodge.glb": "c5b161e2a2dbcbe00b28250a9fb537bb19313081bdaf7c3364f0df6f7812a2f8",
+        "ContentSource/KaelContinuity/Armed/A_Kael_Hit.glb": "f6e4d50b191f96d6b60307e2baf35deb8f0a330d4520d6dd75a257105d64ddb9",
+        "ContentSource/KaelContinuity/Armed/A_Kael_Light.glb": "1e38cfb9e4a3ed9bdc4557d5d772deaf9044dcc517538d6995a27b170af088fe"
+      }
     }
   },
   "sources": {
@@ -952,6 +975,18 @@
     "Abisso 21 · MineBorer": [
       "224",
       "224P"
+    ],
+    "UE.Dodge": [
+      "208A"
+    ],
+    "UE.Hit": [
+      "208A"
+    ],
+    "UE.Light": [
+      "208A"
+    ],
+    "UE.Jump": [
+      "208A"
     ]
   }
 }
