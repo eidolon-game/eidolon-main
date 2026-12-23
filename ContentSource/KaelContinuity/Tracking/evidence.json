@@ -1,8 +1,8 @@
 {
   "summary": {
-    "rows": 1010,
+    "rows": 1013,
     "types": {
-      "sequenza": 59,
+      "sequenza": 65,
       "runtime": 43,
       "contratto": 17,
       "proposta": 53,
@@ -20,12 +20,12 @@
       "audio": 62,
       "set": 10,
       "luogo": 22,
-      "studio locale": 5
+      "studio locale": 2
     },
     "levels": {
-      "da fare": 4,
+      "da fare": 1,
       "in lavorazione": 1,
-      "verificato in Blender": 59,
+      "verificato in Blender": 65,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,7 +37,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 47,
+    "packages": 50,
     "verified_ids": [
       "GuildBunk.glb",
       "GuildDesk.glb",
@@ -57,7 +57,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "9ea7a2ebefa3cbc6830462efa546bb5e42e33b6efb348048bc6e590a15e64c9a",
+  "matrix_sha256": "7fbdde2c5c83bcc9e105f0af9e38966be03dbe3d2780d0b9d97bf4c0b18e2517",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -1034,6 +1034,66 @@
         "ContentSource/CrawlerWarning/Counter/proof/game.mp4": "3577770e1d437f2cdcde79312142f74acc07ddf02fb931be614e44234a879323",
         "ContentSource/CrawlerWarning/Counter/proof/close.mp4": "058f74234bd5d8b9197ecd5176d39eb93bd1ba74fdee2e3ac0dbaa11aa8916e5"
       }
+    },
+    "236E": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "20a3ab57f6436fcb465a6163de771e41c935cd49",
+      "source": "ContentSource/KaelHit/Exit/studio.blend",
+      "comment": 7996975032,
+      "sha256": "8b709059cb9ca2211ca7f7de6d62321b44464ac7549c81f1e839cbdb7e38cc01",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7996975032",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/20a3ab57f6436fcb465a6163de771e41c935cd49/ContentSource/KaelHit/Exit/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/20a3ab57f6436fcb465a6163de771e41c935cd49/ContentSource/KaelHit/Exit/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/20a3ab57f6436fcb465a6163de771e41c935cd49/ContentSource/KaelHit/Exit/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/20a3ab57f6436fcb465a6163de771e41c935cd49/ContentSource/KaelHit/Exit/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelHit/Exit/studio.blend": "8b709059cb9ca2211ca7f7de6d62321b44464ac7549c81f1e839cbdb7e38cc01",
+        "ContentSource/KaelHit/Exit/proof/checks.json": "2bbc73613f370944e9cc528c134f2687f6d50353f4415ccb405717b20be01e73",
+        "ContentSource/KaelHit/Exit/proof/game.mp4": "706d4ef8125e38e3444603d5d1e11637560dc6d99339f27ea31b224d17b9a083",
+        "ContentSource/KaelHit/Exit/proof/close.mp4": "a40e8aae40d14f0f311d48f12ba33807ebff6cf7291e9ce9c65dac8e4ad2a75d"
+      }
+    },
+    "240B": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "ba2485f4987bf9c2f5de3103ac6e60272909c4cb",
+      "source": "ContentSource/CrawlerPursuit/Breakaway/studio.blend",
+      "comment": 7997326552,
+      "sha256": "fec926e6583b9f095269be0893b5ec4fba595244b3ad778380e4f1b758a3f2a8",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/239#issuecomment-7997326552",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/ba2485f4987bf9c2f5de3103ac6e60272909c4cb/ContentSource/CrawlerPursuit/Breakaway/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/ba2485f4987bf9c2f5de3103ac6e60272909c4cb/ContentSource/CrawlerPursuit/Breakaway/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/ba2485f4987bf9c2f5de3103ac6e60272909c4cb/ContentSource/CrawlerPursuit/Breakaway/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/ba2485f4987bf9c2f5de3103ac6e60272909c4cb/ContentSource/CrawlerPursuit/Breakaway/proof/close.mp4",
+      "hashes": {
+        "ContentSource/CrawlerPursuit/Breakaway/studio.blend": "fec926e6583b9f095269be0893b5ec4fba595244b3ad778380e4f1b758a3f2a8",
+        "ContentSource/CrawlerPursuit/Breakaway/proof/checks.json": "7a3f98337c248b6e3cf9ce247169b905375d3115feb69ee098d8b34c4aa10793",
+        "ContentSource/CrawlerPursuit/Breakaway/proof/game.mp4": "946fc6f7f1d4e69364cd3fb3b8dd21dda1a903bdbf656386320bdd04516235f7",
+        "ContentSource/CrawlerPursuit/Breakaway/proof/close.mp4": "873cec55c026b3ff365f2482bf2aa17f34bc8c0e11da35d22fefcfd1ed158bae"
+      }
+    },
+    "236D": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "774ef6163f5faff2e5fa911a00f95a7088421371",
+      "source": "ContentSource/KaelHit/Defeat/studio.blend",
+      "comment": 7997614264,
+      "sha256": "d4b38deb1c16b4238fe035ea4040d43d0e06d4d9634719c647c5033dfb73c2be",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7997614264",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/774ef6163f5faff2e5fa911a00f95a7088421371/ContentSource/KaelHit/Defeat/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/774ef6163f5faff2e5fa911a00f95a7088421371/ContentSource/KaelHit/Defeat/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/774ef6163f5faff2e5fa911a00f95a7088421371/ContentSource/KaelHit/Defeat/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/774ef6163f5faff2e5fa911a00f95a7088421371/ContentSource/KaelHit/Defeat/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelHit/Defeat/studio.blend": "d4b38deb1c16b4238fe035ea4040d43d0e06d4d9634719c647c5033dfb73c2be",
+        "ContentSource/KaelHit/Defeat/proof/checks.json": "370d242f512102715cafe5154c0cc48b79c87fb52e61623a767c113c9c4dd206",
+        "ContentSource/KaelHit/Defeat/proof/game.mp4": "7b89fc8425dc86f4235001d0370415d4fb3609b7eb5f296061b4ff78b8b15aff",
+        "ContentSource/KaelHit/Defeat/proof/close.mp4": "b1db4e4efa267fc1599d2704cdb4d05f0ce3844d3f05ec0bb57e9114e5f77bbb"
+      }
     }
   },
   "sources": {
@@ -1131,7 +1191,8 @@
       "208C"
     ],
     "Q.indietro": [
-      "208R"
+      "208R",
+      "240B"
     ],
     "Q.freno": [
       "208",
@@ -1170,29 +1231,37 @@
       "212J"
     ],
     "guardia": [
-      "236G"
+      "236G",
+      "236E",
+      "236D"
     ],
     "ferita": [
       "236",
       "236R",
       "236G",
-      "236M"
+      "236M",
+      "236E",
+      "240B"
     ],
     "impatto": [
       "228",
       "236R",
       "236G",
       "234R",
-      "236M"
+      "236M",
+      "240B",
+      "236D"
     ],
     "vicino": [
       "236R",
-      "236M"
+      "236M",
+      "236E"
     ],
     "rincorsa": [
       "238",
       "240",
-      "240L"
+      "240L",
+      "240B"
     ],
     "uscita": [
       "214",
@@ -1225,13 +1294,18 @@
     ],
     "leggero": [
       "208A",
-      "234R"
+      "234R",
+      "236E"
+    ],
+    "sconfitta": [
+      "236D"
     ],
     "pesante": [
       "208P"
     ],
     "fine": [
-      "234R"
+      "234R",
+      "236D"
     ],
     "comandi": [
       "208D",

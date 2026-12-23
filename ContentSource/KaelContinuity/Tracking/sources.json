@@ -348,6 +348,30 @@
       "sha": "d00147a54f52bc85f66838d048b7ebc14744c804",
       "source": "ContentSource/CrawlerWarning/Counter/studio.blend",
       "comment": 7996556427
+    },
+    "236E": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "20a3ab57f6436fcb465a6163de771e41c935cd49",
+      "source": "ContentSource/KaelHit/Exit/studio.blend",
+      "comment": 7996975032
+    },
+    "240B": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "ba2485f4987bf9c2f5de3103ac6e60272909c4cb",
+      "source": "ContentSource/CrawlerPursuit/Breakaway/studio.blend",
+      "comment": 7997326552
+    },
+    "236D": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "774ef6163f5faff2e5fa911a00f95a7088421371",
+      "source": "ContentSource/KaelHit/Defeat/studio.blend",
+      "comment": 7997614264
     }
   },
   "decisions": {

@@ -204,15 +204,18 @@ def followup():
         row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
     for who,key,move,release,pair,code,limit in [
         (K,'pesante','pesante → taglio → distensione','bersaglio fermo e in rincorsa, mancato e copertura','Kael / Valdris / Strisciante','208P','5 traiettorie preparate, scarto 0,296–0,390 mm. Danno al comando, taglio 416–462 ms dopo, scelta curva aperta'),
+        (K,'ferita.uscita','morso → guardia o leggero → ripresa','comando a F100, F112, F123 e rilascio','Kael / Strisciante / lama','236E','sei casi fra 125 e 140 cm, anche a +12°. 81 comandi isolati. Maschera da concordare'),
+        (C,'zampa','raccolta della zampa anteriore → affondo','contatto e rilascio col ginocchio aperto','testa / zampa / stivale','236E','58 incroci campionati fra testa e zampa eliminati sulle sei pose di Reach. A 140 cm nessun cambio'),
+        (K,'ferita.Q','morso a vuoto o ferita → Q posteriore → recupero','prima del morso e tre fasi di uscita, due versi del giro','Kael / stivali / arma / Strisciante','240B','125–140 cm. Deriva entro 0,431 mm a 960 Hz. Nel mancato picco polso 78,62 → 81,45 mm a 240 Hz'),
+        (C,'rincorsa','rientro dopo il morso → rincorsa → arresto','dopo il mancato e su tre distacchi tardivi','sei appoggi / Kael / terreno','240B','180 cm/s in rettilineo, arrivo previsto a 140 cm, 12 prove isolate. Nuova sterzata e ostacolo da provare'),
+        (K,'sconfitta','salute esaurita → movimento disabilitato','guardia con stamina 12 e 11,99. Passo in due direzioni','Kael / arma / morso / suolo','236D','48 casi isolati con sconfitta, sopravvivenza, copertura e immunità. Cedimento proposto, ripristino in UE da verificare'),
+        (C,'fine.morso','impatto letale → distacco → arresto','nessun riarmo con giocatore sconfitto','testa / zampe / gamba di Kael','236D','quattro distanze 117–140 cm. Corretto il secondo contatto a +12°. Rientro visivo proposto, logica arrestata'),
         (C,'risposta','danno non letale → prosecuzione del preavviso','danno letale e rimozione immediata, rifiuto del leggero','lama / Strisciante / mandibole / stivale','234R','4 entrate fra 125 e 140 cm, ±12°, morso a F97. 30 prove C++ isolate. Nessun ritardo della risoluzione')]:
         row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig='R02 47 + 22 + Valdris #115',source=PACKS[code]['blend'],group='sequenza')
-    for who,key,move,release,pair,test in [
-        (K,'ferita.uscita','ferita → ritorno al controllo','attacco, F o Q quando consentiti','Kael / Strisciante','cercare scatti di mani e appoggi nella sovrapposizione delle risposte'),
-        (K,'sconfitta','salute esaurita → arresto','danno letale in difesa e durante il passo','Kael / morso / suolo','verificare separazione e appoggi senza ritardare la sconfitta'),
-        (K,'sprint','corsa → sprint → corsa','rilascio e ingresso in guardia','Kael / terreno','verificare il passaggio 400–650 e il comando di guardia'),
-        (K,'inversione','cambio input → frenata → nuova direzione','invertire asse e rilasciare','Kael / terreno','verificare traiettorie e appoggi fuori dal caso di Q'),
-        (C,'rincorsa','rientro dopo mancato → avvicinamento','inseguimento a 180 cm/s dopo superamento di soglia','Kael / Strisciante / terreno','collegare il caso in movimento alla rincorsa dopo il mancato')]:
-        row(who,'locale.'+key,move,release,pair,'in lavorazione' if key=='ferita.uscita' else TODO,'Animazione · '+test,235 if key=='ferita.uscita' else 209 if who==C else 207,source='#235 · 7996449312' if key=='ferita.uscita' else '',group='studio locale')
+    for key,move,release,test in [
+        ('sprint','corsa → sprint → corsa','rilascio e ingresso in guardia','verificare il passaggio 400–650 e il comando di guardia'),
+        ('inversione','cambio input → frenata → nuova direzione','invertire asse e rilasciare','verificare traiettorie e appoggi fuori dal caso di Q')]:
+        row(K,'locale.'+key,move,release,'Kael / terreno','in lavorazione' if key=='sprint' else TODO,'Animazione · '+test,229 if key=='sprint' else 225,source='#229 · 7997509975' if key=='sprint' else '',group='studio locale')
 
 def gameplay():
     runtime=content(RUNTIME,PREVIEW)
@@ -233,7 +236,7 @@ def gameplay():
         ('leggero','attacco leggero, costo 12','riarmo 0,45 s, rifiuto in guardia','mano / spada / nemico','20 danni immediati, visibilità, soglia 260 cm e direzione'),
         ('pesante','attacco pesante, costo 28','riarmo 0,95 s, rifiuto se esaurito','mano / spada / nemico','40 danni immediati, soglia dot 0,25, mobile, mancato e copertura'),
         ('ferita','ferita in movimento','attacco, guardia o schivata durante risposta','avversario / corpo','priorità e lato ferito al tick'),
-        ('sconfitta','esaurimento salute → caduta','movimento disabilitato → ripresa','corpo / suolo','posa terminale e ripristino senza evento residuo'),
+        ('sconfitta','esaurimento salute → movimento disabilitato','guardia azzerata → ripresa da verificare','corpo / suolo','posa terminale e ripristino senza evento residuo'),
         ('comandi','E, M, R, scelta finale 1–4','pressione valida, distanza, rifiuto e ripresa','personaggio / punti narrativi','confermare quali comandi hanno un gesto visibile')]:
         row(K,case,move,out,pair,BLOCK,'Sviluppo + Brendon · '+next_test,207,source=PREVIEW+':'+RUNTIME,group='runtime')
     for case,move,out,contact,ticket in [
@@ -513,6 +516,7 @@ def generate():
         'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
         'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224','224P']}
     relations['leggero']=['208A','234R']
+    relations['sconfitta']=['236D']
     relations['pesante']=['208P']
     relations['fine']=['234R']
     relations['impatto'].append('234R')
@@ -520,6 +524,9 @@ def generate():
     for action in ('Dodge','Hit','Light','Jump'):
         relations['UE.'+action]=['208A']
     for code,links in [('208C',('Q.ripetuta','Q.rifiuto','Q.lato','Q.uscita')),('236M',('impatto','vicino','ferita')),('214A',('uscita','sprint'))]:
+        for case in links:
+            relations[case].append(code)
+    for code,links in [('236E',('vicino','guardia','leggero','ferita')),('240B',('Q.indietro','ferita','rincorsa','impatto')),('236D',('guardia','fine','impatto'))]:
         for case in links:
             relations[case].append(code)
     for case,refs in relations.items():

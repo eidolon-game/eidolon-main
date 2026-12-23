@@ -71,6 +71,15 @@ class Review(unittest.TestCase):
         self.assertEqual({r['asset'] for r in self.rows if r['caso']=='224P' and r['esito']==m.BL},
                          {m.K,'abyss_mine_borer'})
 
+    def test_bite_branches(self):
+        for code in ('236E','240B','236D'):
+            rows=[r for r in self.rows if r['prova'].split()[:1]==[code]]
+            self.assertEqual({r['asset'] for r in rows},{m.K,m.C})
+            self.assertEqual(len(rows),2)
+        for key in ('sconfitta','ferita','rincorsa'):
+            runtime,=[r for r in self.rows if r['tipo']=='runtime' and r['caso']==key]
+            self.assertEqual(runtime['esito'],m.BLOCK)
+
     def test_scene(self):
         for clip in ['Dodge','Hit','Light','Jump']:
             rows={r['caso']:r for r in self.rows if r['caso'].endswith('.'+clip)}
@@ -80,7 +89,7 @@ class Review(unittest.TestCase):
             self.assertNotEqual(rows['UE.'+clip]['fonte'],rows['scena.'+clip]['fonte'])
 
     def test_updated_sequences(self):
-        for key,code in [('ripeti','208C'),('devia','208C'),('bersaglio','236M'),('varco.armato','214A'),('salto.corsa','212J'),('passo','226W'),('C','208E'),('DE','208D'),('FG','208B'),('J','208V'),('K','208V'),('L','208V'),('pesante','208P'),('risposta','234R')]:
+        for key,code in [('ripeti','208C'),('devia','208C'),('bersaglio','236M'),('varco.armato','214A'),('salto.corsa','212J'),('passo','226W'),('C','208E'),('DE','208D'),('FG','208B'),('J','208V'),('K','208V'),('L','208V'),('pesante','208P'),('risposta','234R'),('ferita.uscita','236E'),('zampa','236E'),('ferita.Q','240B'),('rincorsa','240B'),('sconfitta','236D'),('fine.morso','236D')]:
             rec,=[r for r in self.rows if r['caso']=='locale.'+key]
             self.assertEqual(rec['esito'],m.BL)
             self.assertEqual(rec['prova'].split()[0],code)
