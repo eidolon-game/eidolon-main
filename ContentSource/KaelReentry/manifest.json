@@ -1,0 +1,265 @@
+{
+  "ticket": 231,
+  "status": "off_engine_review",
+  "asset": "char.kael",
+  "contract": [
+    "anim.run",
+    "anim.dodge"
+  ],
+  "repository": "eidolon-game/eidolon-main",
+  "branch": "codex/kael-ripartenza-01",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "preview_reference": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "pilot": {
+    "name": "Kael R02",
+    "repository": "eidolon-game/eidolon-tools",
+    "commit": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676",
+    "path": "pilot/export/Kael.glb",
+    "sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f"
+  },
+  "reference": {
+    "pr": 208,
+    "commit": "3a5be88daa39874aa0e137aac2926f11a76a337c",
+    "directory": "ContentSource/KaelContinuity/",
+    "sha256": {
+      "Kael.blend": "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47",
+      "review.py": "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e",
+      "motion.py": "58af4c2e9b9c8f023ebab83df5e7518d2ecc1b5f9b620353e65ddcca62f6c15d"
+    }
+  },
+  "source": {
+    "file": "Reentry.blend",
+    "sha256": "8d4ba4a1c03d5888fee3871570abf78df8ad066fddba43cc5193e3406d794689",
+    "blender": "4.3.2",
+    "payload": "armature_and_actions",
+    "action": [
+      "A_Kael_Crossfade",
+      "B_Kael_Reentry"
+    ],
+    "bones": [
+      "Root",
+      "Pelvis",
+      "Spine",
+      "Chest",
+      "Head",
+      "Arm.L",
+      "Forearm.L",
+      "Hand.L",
+      "Arm.R",
+      "Forearm.R",
+      "Hand.R",
+      "Thigh.L",
+      "Shin.L",
+      "Foot.L",
+      "Thigh.R",
+      "Shin.R",
+      "Foot.R"
+    ],
+    "units": "metre",
+    "forward": "-Y",
+    "up": "+Z",
+    "scale": 1,
+    "root": "in_place",
+    "frame_range": [
+      0,
+      218
+    ],
+    "fps": 60,
+    "keys_hz": 240,
+    "interpolation": "LINEAR",
+    "curves_per_action": 67
+  },
+  "A": "Studio crossfade from #208 recovery to #208 run, smoothstep over 12 frames, target right foot F128, local nlerp",
+  "B": "#208 to F120. Left toe anchor through F124. Right heel at F128. Two #208 cycles from F146.",
+  "external_motion": {
+    "type": "straight_flat_assumption",
+    "before_W": "#208 trajectory to F120 inclusive",
+    "after_W": "cubic smoothstep from 322.88 to 400 cm/s over 6 frames and constant afterwards",
+    "distance_m": 13.971967624034201,
+    "cycles": [
+      [
+        0,
+        36,
+        72
+      ],
+      [
+        146,
+        182,
+        218
+      ]
+    ],
+    "samples": "proof/checks.json#track_f_d_z_v"
+  },
+  "markers_f": {
+    "brake": 72,
+    "stop": 84,
+    "Q": 102,
+    "W": 120,
+    "400_cm_s_return": 126,
+    "load_right": 132,
+    "run": 146,
+    "contacts_LR_plant_lift": [
+      [
+        "L",
+        0,
+        11
+      ],
+      [
+        "R",
+        18,
+        29
+      ],
+      [
+        "L",
+        36,
+        47
+      ],
+      [
+        "R",
+        54,
+        65
+      ],
+      [
+        "L",
+        72,
+        100
+      ],
+      [
+        "R",
+        85,
+        102
+      ],
+      [
+        "L",
+        114.24489795918367,
+        124
+      ],
+      [
+        "R",
+        128,
+        139
+      ],
+      [
+        "L",
+        146,
+        157
+      ],
+      [
+        "R",
+        164,
+        175
+      ],
+      [
+        "L",
+        182,
+        193
+      ],
+      [
+        "R",
+        200,
+        211
+      ]
+    ],
+    "first_sample_in_2mm_band_left": 114.125,
+    "first_sample_on_plane_left": 114.25
+  },
+  "input": {
+    "assumption": "W at F120 during recovery. No second Q. Constant forward direction.",
+    "measured_latency": null,
+    "requested_animation_lock": false,
+    "arbitrary_phase_tested": false
+  },
+  "checks": {
+    "file": "proof/checks.json",
+    "contact_threshold_mm": 2,
+    "rate_hz": 480,
+    "hand_hz": 120,
+    "boots_cuffs_hz": 60,
+    "source_reassigned_to_fresh_glb": true,
+    "resampling": "Blender only",
+    "curve_reduction": [
+      "120",
+      "60",
+      "30",
+      "60_plus_stance"
+    ],
+    "fade_test": "25 combinations over F120..146, target right F126..130, durations 6/9/12/15/18 frames",
+    "protected_stance_margin_frames": 0.5,
+    "hem": "Separate Blender probe. R02 intersects boots at 219/219 frames. Fit 0/219. No mesh edits."
+  },
+  "review": {
+    "videos": [
+      "proof/game.mp4",
+      "proof/close.mp4"
+    ],
+    "sheet": "proof/contact.jpg",
+    "codec": "H.264",
+    "fps": 60,
+    "size": [
+      1600,
+      960
+    ],
+    "normal_frames_inclusive": [
+      0,
+      217
+    ],
+    "third_speed_frames_inclusive": [
+      218,
+      871
+    ],
+    "camera_eye_target_tan_half_fov_y": {
+      "game": [
+        [
+          -0.45,
+          3.5,
+          1.56
+        ],
+        [
+          -0.45,
+          0,
+          0.84
+        ],
+        0.5625
+      ],
+      "close": [
+        [
+          -3.1,
+          -0.94,
+          1
+        ],
+        [
+          0,
+          0,
+          0.86
+        ],
+        0.34
+      ]
+    },
+    "rattoppo_access": false,
+    "detail_frames_inclusive": [
+      112,
+      145
+    ],
+    "toe_peak_frames_inclusive": [
+      120,
+      124
+    ]
+  },
+  "pending": [
+    "Sviluppo: montage, external motion, marker timing, interruptions and first movement on W",
+    "Qualità: A/B",
+    "Brendon: agree format before export after current tests",
+    "Brendon: UE 5.9.0 import, binding, compression and gameplay camera"
+  ],
+  "game_export": null,
+  "unreal_tested": false,
+  "hashes": "SHA256SUMS",
+  "verification_reference": {
+    "pr": 230,
+    "commit": "fb29a62a77e339b7d7ddef56f26a78636e98e965",
+    "path": "ContentSource/KaelSprint/verify.py"
+  },
+  "revision": 2,
+  "previous_commit": "55cc24d00bd050b7b1b4cf3aeb70c07929b23ee8",
+  "reservation": "https://github.com/eidolon-game/eidolon-main/issues/231#issuecomment-7968709765"
+}
