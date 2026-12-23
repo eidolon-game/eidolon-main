@@ -1,0 +1,1277 @@
+{
+  "source": "697ca5b4ed21eec4c3376c1f759fbd27b3b867704a3ddd5e73b9fe6af55746db",
+  "study": "e1c08456c61c6e9931d73de76138987fde4738fea55f79073ffd5d1b7134f24f",
+  "blender": "4.3.2",
+  "cases": {
+    "Sinistra": {
+      "stop": 212.4,
+      "release": 298.4,
+      "home": 507,
+      "gap_cm": 153.946,
+      "yaw": -5,
+      "travelled_cm": 165.9,
+      "stats": {
+        "groundA": [
+          406.3257837741728,
+          265.8,
+          277.5
+        ],
+        "groundB": [
+          0.05533538729422961,
+          201.3,
+          299.0
+        ],
+        "low_mm": -0.00023316400366013568,
+        "support": 2,
+        "halt": 4,
+        "step_angle": 2.03562076722531,
+        "step_frame": 173.6,
+        "trunk": 1.7253374342320644,
+        "second_mm": 3.500223172477049,
+        "sole": [
+          0.23394331132803903,
+          145.0,
+          160.9
+        ],
+        "shoe_z": -0.0038785956348874606,
+        "home": 0.0,
+        "source": 0.0,
+        "player": 7.152557373046875e-07,
+        "actor": 4.730224603122224e-07,
+        "minimum_return_z": 0.7580022811889648,
+        "swing": [],
+        "feet": {
+          "AFore_L": {
+            "plant": [
+              406.32558984548314,
+              276.5,
+              288.2
+            ],
+            "min_mm": -0.0002111217585398681
+          },
+          "BFore_L": {
+            "plant": [
+              0.035947312530525216,
+              212.0,
+              309.7
+            ],
+            "min_mm": -0.00023316400366013568
+          },
+          "AFore_R": {
+            "plant": [
+              406.3257837741728,
+              265.8,
+              277.5
+            ],
+            "min_mm": -0.0002013064383418993
+          },
+          "BFore_R": {
+            "plant": [
+              0.02514194491869486,
+              201.3,
+              299.0
+            ],
+            "min_mm": -0.00023246681736836211
+          },
+          "AHind_L": {
+            "plant": [
+              406.3255717417221,
+              265.8,
+              277.5
+            ],
+            "min_mm": -0.0001092527496509863
+          },
+          "BHind_L": {
+            "plant": [
+              0.05533538729422961,
+              201.3,
+              299.0
+            ],
+            "min_mm": -0.00017708923749637506
+          },
+          "AHind_R": {
+            "plant": [
+              406.32565545053717,
+              276.5,
+              288.2
+            ],
+            "min_mm": -0.0001650746942757518
+          },
+          "BHind_R": {
+            "plant": [
+              0.03965254499300167,
+              212.0,
+              309.7
+            ],
+            "min_mm": -0.0001650746942757518
+          }
+        }
+      },
+      "joints": {
+        "cross": [],
+        "shoulder": {},
+        "samples": 429
+      },
+      "contact": {
+        "hits": [],
+        "hit_frames": 0,
+        "closest": [
+          0.3420568536967039,
+          215.6,
+          "Kael | Ottone",
+          "Kael",
+          [
+            0.16425169296153896,
+            -6.207258767424821,
+            0.9145290851593018
+          ]
+        ],
+        "release_box": [
+          -7.7522674202255,
+          298.4
+        ],
+        "start_box": [
+          -127.06330510366203,
+          212.2
+        ],
+        "last_mm": 4327.217068876333,
+        "count": 779
+      },
+      "rotations600Hz": {
+        "A": {
+          "peak": 2.482358765171892,
+          "step_change": 1.522746149164613,
+          "head": 1.5462129370109605
+        },
+        "B": {
+          "peak": 2.03562076722531,
+          "step_change": 0.47473634203195897,
+          "head": 0.09931132722633862
+        }
+      }
+    },
+    "Diagonale": {
+      "stop": 239.5,
+      "release": 303.5,
+      "home": 485,
+      "gap_cm": 152.425,
+      "yaw": 0,
+      "travelled_cm": 260.75,
+      "stats": {
+        "groundA": [
+          409.48187660623756,
+          265.3,
+          277.0
+        ],
+        "groundB": [
+          0.08832970605287871,
+          245.4,
+          303.5
+        ],
+        "low_mm": -0.00025814777793242987,
+        "support": 2,
+        "halt": 4,
+        "step_angle": 2.03562076722531,
+        "step_frame": 173.6,
+        "trunk": 1.7040690090938784,
+        "second_mm": 3.506780498448585,
+        "sole": [
+          0.23269009932978849,
+          145.0,
+          154.0
+        ],
+        "shoe_z": -0.0026959255592373665,
+        "home": 0.0,
+        "source": 0.0,
+        "player": 4.76837158203125e-07,
+        "actor": 4.730224603122224e-07,
+        "minimum_return_z": 0.7565720081329346,
+        "swing": [
+          [
+            "Fore_R",
+            89.46935787282005,
+            0.0021324050788078617
+          ],
+          [
+            "Hind_L",
+            89.50185904174754,
+            0.0011357043050413788
+          ]
+        ],
+        "feet": {
+          "AFore_L": {
+            "plant": [
+              409.48174587377343,
+              276.0,
+              287.7
+            ],
+            "min_mm": -0.0002012618602328968
+          },
+          "BFore_L": {
+            "plant": [
+              0.02678810469256421,
+              233.3,
+              309.0
+            ],
+            "min_mm": -0.0002403489904313296
+          },
+          "AFore_R": {
+            "plant": [
+              409.48181133314034,
+              265.3,
+              277.0
+            ],
+            "min_mm": -0.0002013064383418993
+          },
+          "BFore_R": {
+            "plant": [
+              0.06243758223240969,
+              245.4,
+              303.5
+            ],
+            "min_mm": -0.00025814777793242987
+          },
+          "AHind_L": {
+            "plant": [
+              409.48187660623756,
+              265.3,
+              277.0
+            ],
+            "min_mm": -0.0001092527496509863
+          },
+          "BHind_L": {
+            "plant": [
+              0.08832970605287871,
+              245.4,
+              303.5
+            ],
+            "min_mm": -0.00017708923749637506
+          },
+          "AHind_R": {
+            "plant": [
+              409.4816789019267,
+              276.0,
+              287.7
+            ],
+            "min_mm": -0.0001650746942757518
+          },
+          "BHind_R": {
+            "plant": [
+              0.05731787536266113,
+              233.3,
+              309.0
+            ],
+            "min_mm": -0.0001650746942757518
+          }
+        }
+      },
+      "joints": {
+        "cross": [],
+        "shoulder": {},
+        "samples": 379
+      },
+      "contact": {
+        "hits": [],
+        "hit_frames": 0,
+        "closest": [
+          0.353682495187968,
+          244.9,
+          "Kael | Ottone",
+          "Kael",
+          [
+            -0.029563828024471717,
+            -5.2383931897045395,
+            0.8599661588668823
+          ]
+        ],
+        "release_box": [
+          -327.00205277892167,
+          309.7
+        ],
+        "start_box": [
+          -97.63643337417793,
+          239.3
+        ],
+        "last_mm": 3023.8783250585498,
+        "count": 756
+      },
+      "rotations600Hz": {
+        "A": {
+          "peak": 2.482358765171892,
+          "step_change": 1.522746149164613,
+          "head": 1.5462129370109605
+        },
+        "B": {
+          "peak": 2.03562076722531,
+          "step_change": 0.4631221701931789,
+          "head": 0.09931132722633862
+        }
+      }
+    },
+    "Destra": {
+      "stop": 276.6,
+      "release": 340.6,
+      "home": 485,
+      "gap_cm": 152.399,
+      "yaw": 6,
+      "travelled_cm": 390.6,
+      "stats": {
+        "groundA": [
+          409.48187800856965,
+          297.3,
+          309.0
+        ],
+        "groundB": [
+          0.05966264765281518,
+          265.3,
+          341.0
+        ],
+        "low_mm": -0.00023246681736836211,
+        "support": 2,
+        "halt": 4,
+        "step_angle": 2.03562076722531,
+        "step_frame": 173.6,
+        "trunk": 1.7270123561568589,
+        "second_mm": 3.5002827675103596,
+        "sole": [
+          0.23729032141042197,
+          145.0,
+          175.1
+        ],
+        "shoe_z": -0.0039477440623159055,
+        "home": 0.0,
+        "source": 0.0,
+        "player": 7.152557373046875e-07,
+        "actor": 4.730224603122224e-07,
+        "minimum_return_z": 0.7580022811889648,
+        "swing": [],
+        "feet": {
+          "AFore_L": {
+            "plant": [
+              409.4818113271638,
+              297.3,
+              309.0
+            ],
+            "min_mm": -0.0002012618602328968
+          },
+          "BFore_L": {
+            "plant": [
+              0.039533030210180155,
+              276.0,
+              351.7
+            ],
+            "min_mm": -0.00020478760717092552
+          },
+          "AFore_R": {
+            "plant": [
+              409.48174582054656,
+              308.0,
+              319.7
+            ],
+            "min_mm": -0.0002013064383418993
+          },
+          "BFore_R": {
+            "plant": [
+              0.028196901532309745,
+              265.3,
+              341.0
+            ],
+            "min_mm": -0.00023246681736836211
+          },
+          "AHind_L": {
+            "plant": [
+              405.99995989719093,
+              308.0,
+              319.6
+            ],
+            "min_mm": -0.0001092527496509863
+          },
+          "BHind_L": {
+            "plant": [
+              0.05966264765281518,
+              265.3,
+              341.0
+            ],
+            "min_mm": -0.00017708923749637506
+          },
+          "AHind_R": {
+            "plant": [
+              409.48187800856965,
+              297.3,
+              309.0
+            ],
+            "min_mm": -0.0001650746942757518
+          },
+          "BHind_R": {
+            "plant": [
+              0.04359722798977125,
+              276.0,
+              351.7
+            ],
+            "min_mm": -0.0001650746942757518
+          }
+        }
+      },
+      "joints": {
+        "cross": [],
+        "shoulder": {},
+        "samples": 407
+      },
+      "contact": {
+        "hits": [],
+        "hit_frames": 0,
+        "closest": [
+          0.3626396064646542,
+          279.9,
+          "Kael | Ottone",
+          "Kael",
+          [
+            0.1247887660199436,
+            -3.9498741953643886,
+            0.8972969651222229
+          ]
+        ],
+        "release_box": [
+          -273.89586065786085,
+          355.6
+        ],
+        "start_box": [
+          -133.47892229045132,
+          276.4
+        ],
+        "last_mm": 1956.549204602447,
+        "count": 757
+      },
+      "rotations600Hz": {
+        "A": {
+          "peak": 2.482358765171892,
+          "step_change": 1.522746149164613,
+          "head": 1.5462129370109605
+        },
+        "B": {
+          "peak": 2.03562076722531,
+          "step_change": 0.493263496790067,
+          "head": 0.09931132722633862
+        }
+      }
+    },
+    "Libera": {
+      "stop": null,
+      "release": null,
+      "home": 421,
+      "gap_cm": 158.0,
+      "yaw": 0,
+      "travelled_cm": null,
+      "stats": {
+        "groundA": [
+          0.01891617773878725,
+          404.0,
+          415.7
+        ],
+        "groundB": [
+          0.018808563623174828,
+          404.0,
+          415.7
+        ],
+        "low_mm": -0.00023246681736836211,
+        "support": 2,
+        "halt": null,
+        "step_angle": 2.03562076722531,
+        "step_frame": 173.6,
+        "trunk": 1.7040690090938784,
+        "second_mm": 3.5000443471562432,
+        "sole": [
+          0.23371435118614478,
+          145.0,
+          161.0
+        ],
+        "shoe_z": -0.0026959255592373665,
+        "home": 0.0,
+        "source": 0.0,
+        "player": 4.76837158203125e-07,
+        "actor": 4.730224603122224e-07,
+        "minimum_return_z": 0.7580022811889648,
+        "swing": [],
+        "feet": {
+          "AFore_L": {
+            "plant": [
+              0.018684462477635954,
+              297.3,
+              309.0
+            ],
+            "min_mm": -0.0002012618602328968
+          },
+          "BFore_L": {
+            "plant": [
+              0.018807139492400832,
+              297.3,
+              309.0
+            ],
+            "min_mm": -0.00020478760717092552
+          },
+          "AFore_R": {
+            "plant": [
+              0.018569812309973486,
+              265.3,
+              277.0
+            ],
+            "min_mm": -0.0002013064383418993
+          },
+          "BFore_R": {
+            "plant": [
+              0.01875573613413184,
+              265.3,
+              277.0
+            ],
+            "min_mm": -0.00023246681736836211
+          },
+          "AHind_L": {
+            "plant": [
+              0.018520606539389247,
+              265.3,
+              277.0
+            ],
+            "min_mm": -0.0001092527496509863
+          },
+          "BHind_L": {
+            "plant": [
+              0.018520606539389247,
+              265.3,
+              277.0
+            ],
+            "min_mm": -0.00017708923749637506
+          },
+          "AHind_R": {
+            "plant": [
+              0.01891617773878725,
+              404.0,
+              415.7
+            ],
+            "min_mm": -0.0001650746942757518
+          },
+          "BHind_R": {
+            "plant": [
+              0.018808563623174828,
+              404.0,
+              415.7
+            ],
+            "min_mm": -0.0001650746942757518
+          }
+        }
+      },
+      "joints": {
+        "cross": [],
+        "shoulder": {},
+        "samples": 300
+      },
+      "contact": {
+        "hits": [],
+        "hit_frames": 0,
+        "closest": null,
+        "release_box": [
+          1355.8524506162098,
+          249
+        ],
+        "start_box": [
+          933.5782985272867,
+          211
+        ],
+        "last_mm": 4080.2684681485584,
+        "count": 285
+      },
+      "rotations600Hz": {
+        "A": {
+          "peak": 2.482358765171892,
+          "step_change": 1.522746149164613,
+          "head": 1.5462129370109605
+        },
+        "B": {
+          "peak": 2.03562076722531,
+          "step_change": 0.27558360250826514,
+          "head": 0.09931132722633862
+        }
+      }
+    }
+  },
+  "baseline": {
+    "cross": [],
+    "shoulder": {
+      "Upper_Fore_L": [
+        87,
+        480
+      ],
+      "Upper_Fore_R": [
+        119,
+        171
+      ]
+    },
+    "samples": 379
+  },
+  "earlier_release": {
+    "count": 65,
+    "first": [
+      283.8,
+      "Kael | Cuoio"
+    ],
+    "last": [
+      290.2,
+      "Kael | Guardolo"
+    ],
+    "study_frames": 251
+  },
+  "player_skin_cycle": {
+    "boots": [],
+    "cuffs_torso": [],
+    "hand_pants": [],
+    "hand_tunic": [],
+    "hand_leather": [],
+    "hand_shoulders": [],
+    "hem_leather": [
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299
+    ],
+    "hem_cuff": [
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299
+    ]
+  },
+  "contract": {
+    "cpp": "312bb853719cce17d6da90cd10d5b42b8fd2ff3a039fdd984101eb3e6bf3048d",
+    "setup": [
+      {
+        "hz": 30,
+        "case": "free",
+        "second_scrape_tick": 18,
+        "launch_tick": 35,
+        "land_tick": 58,
+        "ready_tick": 84,
+        "travel_cm": 900.0,
+        "damage_multiplier": 1.0
+      },
+      {
+        "hz": 30,
+        "case": "visible_beam",
+        "second_scrape_tick": 18,
+        "launch_tick": 35,
+        "land_tick": 51,
+        "ready_tick": 111,
+        "travel_cm": 616.0,
+        "damage_multiplier": 1.5
+      },
+      {
+        "hz": 30,
+        "case": "hypothesis_73cm",
+        "second_scrape_tick": 18,
+        "launch_tick": 35,
+        "land_tick": 53,
+        "ready_tick": 113,
+        "travel_cm": 692.0,
+        "damage_multiplier": 1.5
+      },
+      {
+        "hz": 30,
+        "case": "player_example",
+        "second_scrape_tick": 18,
+        "launch_tick": 35,
+        "land_tick": 45,
+        "ready_tick": 80,
+        "travel_cm": 400.0,
+        "damage_multiplier": 1.0
+      },
+      {
+        "hz": 60,
+        "case": "free",
+        "second_scrape_tick": 36,
+        "launch_tick": 69,
+        "land_tick": 114,
+        "ready_tick": 165,
+        "travel_cm": 900.0,
+        "damage_multiplier": 1.0
+      },
+      {
+        "hz": 60,
+        "case": "visible_beam",
+        "second_scrape_tick": 36,
+        "launch_tick": 69,
+        "land_tick": 100,
+        "ready_tick": 220,
+        "travel_cm": 616.0,
+        "damage_multiplier": 1.5
+      },
+      {
+        "hz": 60,
+        "case": "hypothesis_73cm",
+        "second_scrape_tick": 36,
+        "launch_tick": 69,
+        "land_tick": 104,
+        "ready_tick": 224,
+        "travel_cm": 692.0,
+        "damage_multiplier": 1.5
+      },
+      {
+        "hz": 60,
+        "case": "player_example",
+        "second_scrape_tick": 36,
+        "launch_tick": 69,
+        "land_tick": 89,
+        "ready_tick": 158,
+        "travel_cm": 400.0,
+        "damage_multiplier": 1.0
+      },
+      {
+        "hz": 120,
+        "case": "free",
+        "second_scrape_tick": 72,
+        "launch_tick": 138,
+        "land_tick": 228,
+        "ready_tick": 330,
+        "travel_cm": 900.0,
+        "damage_multiplier": 1.0
+      },
+      {
+        "hz": 120,
+        "case": "visible_beam",
+        "second_scrape_tick": 72,
+        "launch_tick": 138,
+        "land_tick": 200,
+        "ready_tick": 440,
+        "travel_cm": 616.0,
+        "damage_multiplier": 1.5
+      },
+      {
+        "hz": 120,
+        "case": "hypothesis_73cm",
+        "second_scrape_tick": 72,
+        "launch_tick": 138,
+        "land_tick": 208,
+        "ready_tick": 448,
+        "travel_cm": 692.0,
+        "damage_multiplier": 1.5
+      },
+      {
+        "hz": 120,
+        "case": "player_example",
+        "second_scrape_tick": 72,
+        "launch_tick": 138,
+        "land_tick": 178,
+        "ready_tick": 316,
+        "travel_cm": 400.0,
+        "damage_multiplier": 1.0
+      }
+    ],
+    "simulated": [
+      {
+        "key": "Sinistra",
+        "hz": 30,
+        "situation": "visible",
+        "distance_to_stop_cm": 165.9,
+        "first": 24,
+        "stopped_ticks": 43,
+        "resumed": 67,
+        "first_check": 172,
+        "charge_order": 172,
+        "remaining_cm": 0.0
+      },
+      {
+        "key": "Sinistra",
+        "hz": 30,
+        "situation": "persistent",
+        "distance_to_stop_cm": 165.9,
+        "first": 24,
+        "stopped_ticks": 217,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 734.1
+      },
+      {
+        "key": "Sinistra",
+        "hz": 30,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 165.9,
+        "first": 24,
+        "stopped_ticks": 43,
+        "resumed": 67,
+        "first_check": 172,
+        "charge_order": 173,
+        "remaining_cm": 0.0
+      },
+      {
+        "key": "Sinistra",
+        "hz": 60,
+        "situation": "visible",
+        "distance_to_stop_cm": 165.9,
+        "first": 48,
+        "stopped_ticks": 86,
+        "resumed": 134,
+        "first_check": 343,
+        "charge_order": 343,
+        "remaining_cm": 2.599961849
+      },
+      {
+        "key": "Sinistra",
+        "hz": 60,
+        "situation": "persistent",
+        "distance_to_stop_cm": 165.9,
+        "first": 48,
+        "stopped_ticks": 433,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 734.1
+      },
+      {
+        "key": "Sinistra",
+        "hz": 60,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 165.9,
+        "first": 48,
+        "stopped_ticks": 86,
+        "resumed": 134,
+        "first_check": 343,
+        "charge_order": 344,
+        "remaining_cm": 2.599961849
+      },
+      {
+        "key": "Sinistra",
+        "hz": 120,
+        "situation": "visible",
+        "distance_to_stop_cm": 165.9,
+        "first": 95,
+        "stopped_ticks": 172,
+        "resumed": 267,
+        "first_check": 684,
+        "charge_order": 684,
+        "remaining_cm": 4.349961941
+      },
+      {
+        "key": "Sinistra",
+        "hz": 120,
+        "situation": "persistent",
+        "distance_to_stop_cm": 165.9,
+        "first": 95,
+        "stopped_ticks": 866,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 734.1
+      },
+      {
+        "key": "Sinistra",
+        "hz": 120,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 165.9,
+        "first": 95,
+        "stopped_ticks": 172,
+        "resumed": 267,
+        "first_check": 684,
+        "charge_order": 685,
+        "remaining_cm": 4.349961941
+      },
+      {
+        "key": "Diagonale",
+        "hz": 30,
+        "situation": "visible",
+        "distance_to_stop_cm": 260.75,
+        "first": 38,
+        "stopped_ticks": 32,
+        "resumed": 70,
+        "first_check": 161,
+        "charge_order": 161,
+        "remaining_cm": 2.249966778
+      },
+      {
+        "key": "Diagonale",
+        "hz": 30,
+        "situation": "persistent",
+        "distance_to_stop_cm": 260.75,
+        "first": 38,
+        "stopped_ticks": 203,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 639.25
+      },
+      {
+        "key": "Diagonale",
+        "hz": 30,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 260.75,
+        "first": 38,
+        "stopped_ticks": 32,
+        "resumed": 70,
+        "first_check": 161,
+        "charge_order": 162,
+        "remaining_cm": 2.249966778
+      },
+      {
+        "key": "Diagonale",
+        "hz": 60,
+        "situation": "visible",
+        "distance_to_stop_cm": 260.75,
+        "first": 75,
+        "stopped_ticks": 64,
+        "resumed": 139,
+        "first_check": 320,
+        "charge_order": 320,
+        "remaining_cm": 5.74996696
+      },
+      {
+        "key": "Diagonale",
+        "hz": 60,
+        "situation": "persistent",
+        "distance_to_stop_cm": 260.75,
+        "first": 75,
+        "stopped_ticks": 406,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 639.25
+      },
+      {
+        "key": "Diagonale",
+        "hz": 60,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 260.75,
+        "first": 75,
+        "stopped_ticks": 64,
+        "resumed": 139,
+        "first_check": 320,
+        "charge_order": 321,
+        "remaining_cm": 5.74996696
+      },
+      {
+        "key": "Diagonale",
+        "hz": 120,
+        "situation": "visible",
+        "distance_to_stop_cm": 260.75,
+        "first": 149,
+        "stopped_ticks": 128,
+        "resumed": 277,
+        "first_check": 639,
+        "charge_order": 639,
+        "remaining_cm": 5.74996696
+      },
+      {
+        "key": "Diagonale",
+        "hz": 120,
+        "situation": "persistent",
+        "distance_to_stop_cm": 260.75,
+        "first": 149,
+        "stopped_ticks": 812,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 639.25
+      },
+      {
+        "key": "Diagonale",
+        "hz": 120,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 260.75,
+        "first": 149,
+        "stopped_ticks": 128,
+        "resumed": 277,
+        "first_check": 639,
+        "charge_order": 640,
+        "remaining_cm": 5.74996696
+      },
+      {
+        "key": "Destra",
+        "hz": 30,
+        "situation": "visible",
+        "distance_to_stop_cm": 390.6,
+        "first": 56,
+        "stopped_ticks": 32,
+        "resumed": 88,
+        "first_check": 160,
+        "charge_order": 160,
+        "remaining_cm": 5.399973714
+      },
+      {
+        "key": "Destra",
+        "hz": 30,
+        "situation": "persistent",
+        "distance_to_stop_cm": 390.6,
+        "first": 56,
+        "stopped_ticks": 185,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 509.4
+      },
+      {
+        "key": "Destra",
+        "hz": 30,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 390.6,
+        "first": 56,
+        "stopped_ticks": 32,
+        "resumed": 88,
+        "first_check": 160,
+        "charge_order": 161,
+        "remaining_cm": 5.399973714
+      },
+      {
+        "key": "Destra",
+        "hz": 60,
+        "situation": "visible",
+        "distance_to_stop_cm": 390.6,
+        "first": 112,
+        "stopped_ticks": 64,
+        "resumed": 176,
+        "first_check": 320,
+        "charge_order": 320,
+        "remaining_cm": 5.399973714
+      },
+      {
+        "key": "Destra",
+        "hz": 60,
+        "situation": "persistent",
+        "distance_to_stop_cm": 390.6,
+        "first": 112,
+        "stopped_ticks": 369,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 509.4
+      },
+      {
+        "key": "Destra",
+        "hz": 60,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 390.6,
+        "first": 112,
+        "stopped_ticks": 64,
+        "resumed": 176,
+        "first_check": 320,
+        "charge_order": 321,
+        "remaining_cm": 5.399973714
+      },
+      {
+        "key": "Destra",
+        "hz": 120,
+        "situation": "visible",
+        "distance_to_stop_cm": 390.6,
+        "first": 224,
+        "stopped_ticks": 128,
+        "resumed": 352,
+        "first_check": 640,
+        "charge_order": 640,
+        "remaining_cm": 5.399973714
+      },
+      {
+        "key": "Destra",
+        "hz": 120,
+        "situation": "persistent",
+        "distance_to_stop_cm": 390.6,
+        "first": 224,
+        "stopped_ticks": 737,
+        "resumed": 0,
+        "first_check": 0,
+        "charge_order": 0,
+        "remaining_cm": 509.4
+      },
+      {
+        "key": "Destra",
+        "hz": 120,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 390.6,
+        "first": 224,
+        "stopped_ticks": 128,
+        "resumed": 352,
+        "first_check": 640,
+        "charge_order": 641,
+        "remaining_cm": 5.399973714
+      },
+      {
+        "key": "Libera",
+        "hz": 30,
+        "situation": "visible",
+        "distance_to_stop_cm": 0,
+        "first": 0,
+        "stopped_ticks": 0,
+        "resumed": 0,
+        "first_check": 129,
+        "charge_order": 129,
+        "remaining_cm": 3.99995327
+      },
+      {
+        "key": "Libera",
+        "hz": 30,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 0,
+        "first": 0,
+        "stopped_ticks": 0,
+        "resumed": 0,
+        "first_check": 129,
+        "charge_order": 130,
+        "remaining_cm": 3.99995327
+      },
+      {
+        "key": "Libera",
+        "hz": 60,
+        "situation": "visible",
+        "distance_to_stop_cm": 0,
+        "first": 0,
+        "stopped_ticks": 0,
+        "resumed": 0,
+        "first_check": 257,
+        "charge_order": 257,
+        "remaining_cm": 3.99995327
+      },
+      {
+        "key": "Libera",
+        "hz": 60,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 0,
+        "first": 0,
+        "stopped_ticks": 0,
+        "resumed": 0,
+        "first_check": 257,
+        "charge_order": 258,
+        "remaining_cm": 3.99995327
+      },
+      {
+        "key": "Libera",
+        "hz": 120,
+        "situation": "visible",
+        "distance_to_stop_cm": 0,
+        "first": 0,
+        "stopped_ticks": 0,
+        "resumed": 0,
+        "first_check": 512,
+        "charge_order": 512,
+        "remaining_cm": 5.749953361
+      },
+      {
+        "key": "Libera",
+        "hz": 120,
+        "situation": "occluded_first_tick",
+        "distance_to_stop_cm": 0,
+        "first": 0,
+        "stopped_ticks": 0,
+        "resumed": 0,
+        "first_check": 512,
+        "charge_order": 513,
+        "remaining_cm": 5.749953361
+      }
+    ]
+  }
+}
