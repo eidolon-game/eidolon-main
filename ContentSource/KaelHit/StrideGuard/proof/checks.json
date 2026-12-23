@@ -1,0 +1,1698 @@
+{
+  "studio_sha256": "9a9741366e7c692e6e035f85c11babf7e81a4008ac2510ef1a61edf7bcd16eae",
+  "cpp": [
+    {
+      "case": "Passo",
+      "hz": 30,
+      "condition": "12",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 117.00286,
+      "damage": 3.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 30,
+      "condition": "11.99",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 117.00286,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 30,
+      "condition": "cover",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 117.00286,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 30,
+      "condition": "immune",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 117.00286,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 60,
+      "condition": "12",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 117.0,
+      "damage": 3.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 60,
+      "condition": "11.99",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 117.0,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 60,
+      "condition": "cover",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 117.0,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 60,
+      "condition": "immune",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 117.0,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 120,
+      "condition": "12",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 117.00071,
+      "damage": 3.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 120,
+      "condition": "11.99",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 117.00071,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 120,
+      "condition": "cover",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 117.00071,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Passo",
+      "hz": 120,
+      "condition": "immune",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 117.00071,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 4.6557602217944805e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 30,
+      "condition": "12",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 110.00224,
+      "damage": 3.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 30,
+      "condition": "11.99",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 110.00224,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 30,
+      "condition": "cover",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 110.00224,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 30,
+      "condition": "immune",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 110.00224,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 60,
+      "condition": "12",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 110.0,
+      "damage": 3.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 60,
+      "condition": "11.99",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 110.0,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 60,
+      "condition": "cover",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 110.0,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 60,
+      "condition": "immune",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 110.0,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 120,
+      "condition": "12",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 110.00056,
+      "damage": 3.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 120,
+      "condition": "11.99",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 110.00056,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 120,
+      "condition": "cover",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 110.00056,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Tarda",
+      "hz": 120,
+      "condition": "immune",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 110.00056,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 1.85792714546551e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 30,
+      "condition": "12",
+      "resolve_tick": 17,
+      "blocking": false,
+      "reach_cm": 123.00356,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 30,
+      "condition": "11.99",
+      "resolve_tick": 17,
+      "blocking": false,
+      "reach_cm": 123.00356,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 30,
+      "condition": "cover",
+      "resolve_tick": 17,
+      "blocking": false,
+      "reach_cm": 123.00356,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 30,
+      "condition": "immune",
+      "resolve_tick": 17,
+      "blocking": false,
+      "reach_cm": 123.00356,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 60,
+      "condition": "12",
+      "resolve_tick": 33,
+      "blocking": false,
+      "reach_cm": 123.0,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 60,
+      "condition": "11.99",
+      "resolve_tick": 33,
+      "blocking": false,
+      "reach_cm": 123.0,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 60,
+      "condition": "cover",
+      "resolve_tick": 33,
+      "blocking": false,
+      "reach_cm": 123.0,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 60,
+      "condition": "immune",
+      "resolve_tick": 33,
+      "blocking": false,
+      "reach_cm": 123.0,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 120,
+      "condition": "12",
+      "resolve_tick": 67,
+      "blocking": false,
+      "reach_cm": 123.00089,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 120,
+      "condition": "11.99",
+      "resolve_tick": 67,
+      "blocking": false,
+      "reach_cm": 123.00089,
+      "damage": 12.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 120,
+      "condition": "cover",
+      "resolve_tick": 67,
+      "blocking": false,
+      "reach_cm": 123.00089,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Lascia",
+      "hz": 120,
+      "condition": "immune",
+      "resolve_tick": 67,
+      "blocking": false,
+      "reach_cm": 123.00089,
+      "damage": 0.0,
+      "pursuit_steps": 0,
+      "enemy_end_vs_60_mm": 3.4863489872805076e-09
+    },
+    {
+      "case": "Fuori",
+      "hz": 30,
+      "condition": "12",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 153.97082,
+      "damage": 0.0,
+      "pursuit_steps": 3,
+      "enemy_end_vs_60_mm": 0.0012036353896201979
+    },
+    {
+      "case": "Fuori",
+      "hz": 30,
+      "condition": "11.99",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 153.97082,
+      "damage": 0.0,
+      "pursuit_steps": 3,
+      "enemy_end_vs_60_mm": 0.0012036353896201979
+    },
+    {
+      "case": "Fuori",
+      "hz": 30,
+      "condition": "cover",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 153.97082,
+      "damage": 0.0,
+      "pursuit_steps": 3,
+      "enemy_end_vs_60_mm": 0.0012036353896201979
+    },
+    {
+      "case": "Fuori",
+      "hz": 30,
+      "condition": "immune",
+      "resolve_tick": 17,
+      "blocking": true,
+      "reach_cm": 153.97082,
+      "damage": 0.0,
+      "pursuit_steps": 3,
+      "enemy_end_vs_60_mm": 0.0012036353896201979
+    },
+    {
+      "case": "Fuori",
+      "hz": 60,
+      "condition": "12",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 153.8922,
+      "damage": 0.0,
+      "pursuit_steps": 5,
+      "enemy_end_vs_60_mm": 1.9032125513657305e-05
+    },
+    {
+      "case": "Fuori",
+      "hz": 60,
+      "condition": "11.99",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 153.8922,
+      "damage": 0.0,
+      "pursuit_steps": 5,
+      "enemy_end_vs_60_mm": 1.9032125513657305e-05
+    },
+    {
+      "case": "Fuori",
+      "hz": 60,
+      "condition": "cover",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 153.8922,
+      "damage": 0.0,
+      "pursuit_steps": 5,
+      "enemy_end_vs_60_mm": 1.9032125513657305e-05
+    },
+    {
+      "case": "Fuori",
+      "hz": 60,
+      "condition": "immune",
+      "resolve_tick": 33,
+      "blocking": true,
+      "reach_cm": 153.8922,
+      "damage": 0.0,
+      "pursuit_steps": 5,
+      "enemy_end_vs_60_mm": 1.9032125513657305e-05
+    },
+    {
+      "case": "Fuori",
+      "hz": 120,
+      "condition": "12",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 153.93863,
+      "damage": 0.0,
+      "pursuit_steps": 10,
+      "enemy_end_vs_60_mm": 0.00036395222896298926
+    },
+    {
+      "case": "Fuori",
+      "hz": 120,
+      "condition": "11.99",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 153.93863,
+      "damage": 0.0,
+      "pursuit_steps": 10,
+      "enemy_end_vs_60_mm": 0.00036395222896298926
+    },
+    {
+      "case": "Fuori",
+      "hz": 120,
+      "condition": "cover",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 153.93863,
+      "damage": 0.0,
+      "pursuit_steps": 10,
+      "enemy_end_vs_60_mm": 0.00036395222896298926
+    },
+    {
+      "case": "Fuori",
+      "hz": 120,
+      "condition": "immune",
+      "resolve_tick": 67,
+      "blocking": true,
+      "reach_cm": 153.93863,
+      "damage": 0.0,
+      "pursuit_steps": 10,
+      "enemy_end_vs_60_mm": 0.00036395222896298926
+    }
+  ],
+  "lower_body": {
+    "Passo": 4.4748418162599e-07,
+    "Tarda": 4.0349415628138097e-07,
+    "Lascia": 5.264252031789152e-07,
+    "Fuori": 5.491171168880982e-07
+  },
+  "at_f97": {
+    "Passo": {
+      "surface": "Kael | Cuoio",
+      "mm": 0.1865275262389332
+    },
+    "Tarda": {
+      "surface": "Kael | Cuoio",
+      "mm": 0.15695134061388671
+    },
+    "Lascia": {
+      "surface": "Kael | Cuoio",
+      "mm": 0.23992906790226698
+    },
+    "Fuori": {
+      "surface": "Kael | Filo di lino",
+      "mm": 105.64593225717545
+    }
+  },
+  "cases": {
+    "Passo": {
+      "skin": {
+        "extent": [
+          0.8013765516685962,
+          2.2012815082862405
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 9.5367431640625e-07,
+        "span": [
+          64,
+          172
+        ]
+      },
+      "pairB": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.1865275262389332,
+        "at": 97.0,
+        "miss_mm": null,
+        "exit_mm": 289.2619347855423,
+        "stance_mm": 0.000514850195293762,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -276.6094771765758,
+        "reopen": 0.0,
+        "drift_mm": 0.0002014818471041458
+      },
+      "pairA": {
+        "pairs": [],
+        "self": [
+          [
+            91.125,
+            3
+          ],
+          [
+            91.25,
+            3
+          ],
+          [
+            91.375,
+            3
+          ],
+          [
+            91.5,
+            3
+          ],
+          [
+            91.625,
+            3
+          ],
+          [
+            91.75,
+            3
+          ],
+          [
+            91.875,
+            3
+          ],
+          [
+            92.0,
+            0
+          ],
+          [
+            92.0,
+            3
+          ],
+          [
+            92.125,
+            0
+          ],
+          [
+            92.125,
+            3
+          ],
+          [
+            92.25,
+            0
+          ],
+          [
+            92.25,
+            3
+          ],
+          [
+            92.375,
+            0
+          ],
+          [
+            92.375,
+            3
+          ],
+          [
+            92.5,
+            0
+          ],
+          [
+            92.5,
+            3
+          ],
+          [
+            92.625,
+            0
+          ],
+          [
+            92.625,
+            3
+          ],
+          [
+            92.75,
+            0
+          ],
+          [
+            92.75,
+            3
+          ],
+          [
+            92.875,
+            0
+          ],
+          [
+            92.875,
+            3
+          ],
+          [
+            93.0,
+            3
+          ],
+          [
+            93.125,
+            3
+          ],
+          [
+            93.25,
+            3
+          ],
+          [
+            93.375,
+            3
+          ],
+          [
+            93.5,
+            3
+          ],
+          [
+            93.625,
+            3
+          ],
+          [
+            93.75,
+            3
+          ],
+          [
+            93.875,
+            3
+          ],
+          [
+            94.0,
+            3
+          ],
+          [
+            109.75,
+            3
+          ],
+          [
+            110.0,
+            3
+          ],
+          [
+            110.25,
+            3
+          ],
+          [
+            110.5,
+            3
+          ],
+          [
+            110.75,
+            3
+          ],
+          [
+            111.0,
+            3
+          ],
+          [
+            111.25,
+            3
+          ],
+          [
+            111.5,
+            3
+          ],
+          [
+            111.75,
+            3
+          ],
+          [
+            112.0,
+            3
+          ],
+          [
+            112.25,
+            3
+          ],
+          [
+            112.5,
+            3
+          ],
+          [
+            112.75,
+            3
+          ],
+          [
+            113.0,
+            3
+          ]
+        ],
+        "tooth_mm": 0.1865275262389332,
+        "at": 97.0,
+        "miss_mm": null,
+        "exit_mm": 289.2619639366132,
+        "stance_mm": 0.000514850195293762,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -276.3965461709162,
+        "reopen": 0.0,
+        "drift_mm": 0.00016613270263263622
+      },
+      "gait": {
+        "min_z_mm": -0.021287318304530345,
+        "drift_mm": 0.009841726191693408,
+        "worst": [
+          93.125,
+          172.125
+        ]
+      },
+      "A": {
+        "peak_tip_step_mm": 1272.5070533749947,
+        "wrist_mm": 557.2870017185139,
+        "player_deg": 109.14564856748113,
+        "monster_deg": 6.414910299151455,
+        "head_crossings": 38,
+        "arrival_cm_s": 49.21074025332928
+      },
+      "B": {
+        "peak_tip_step_mm": 36.57489435714518,
+        "wrist_mm": 16.731247989223167,
+        "player_deg": 2.9364952141531053,
+        "monster_deg": 6.414910299151455,
+        "head_crossings": 0,
+        "arrival_cm_s": 49.21074025332928
+      }
+    },
+    "Tarda": {
+      "skin": {
+        "extent": [
+          0.7256524846596794,
+          2.201281503257817
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 9.238719940185547e-07,
+        "span": [
+          64,
+          172
+        ]
+      },
+      "pairB": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.12578719179145992,
+        "at": 96.796875,
+        "miss_mm": null,
+        "exit_mm": 252.59643078694816,
+        "stance_mm": 0.0005942039908266111,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -159.24397262181589,
+        "reopen": 0.0,
+        "drift_mm": 0.00021932345769084144
+      },
+      "pairA": {
+        "pairs": [],
+        "self": [
+          [
+            83.875,
+            3
+          ],
+          [
+            84.0,
+            3
+          ],
+          [
+            84.125,
+            3
+          ],
+          [
+            84.25,
+            3
+          ],
+          [
+            84.375,
+            3
+          ],
+          [
+            84.5,
+            3
+          ],
+          [
+            84.625,
+            3
+          ],
+          [
+            84.75,
+            3
+          ],
+          [
+            84.875,
+            3
+          ],
+          [
+            85.0,
+            3
+          ],
+          [
+            85.125,
+            3
+          ],
+          [
+            85.25,
+            3
+          ],
+          [
+            85.375,
+            3
+          ],
+          [
+            85.5,
+            3
+          ],
+          [
+            85.625,
+            3
+          ],
+          [
+            85.75,
+            3
+          ],
+          [
+            85.875,
+            3
+          ],
+          [
+            86.0,
+            3
+          ],
+          [
+            86.125,
+            3
+          ],
+          [
+            86.25,
+            3
+          ],
+          [
+            86.375,
+            3
+          ],
+          [
+            86.5,
+            3
+          ],
+          [
+            86.625,
+            3
+          ],
+          [
+            86.75,
+            3
+          ],
+          [
+            86.875,
+            3
+          ],
+          [
+            87.0,
+            3
+          ],
+          [
+            87.125,
+            3
+          ],
+          [
+            87.25,
+            3
+          ],
+          [
+            87.375,
+            3
+          ],
+          [
+            87.5,
+            3
+          ],
+          [
+            87.625,
+            3
+          ],
+          [
+            87.75,
+            3
+          ],
+          [
+            87.875,
+            3
+          ],
+          [
+            88.0,
+            3
+          ],
+          [
+            88.125,
+            3
+          ],
+          [
+            88.25,
+            3
+          ],
+          [
+            88.375,
+            3
+          ],
+          [
+            88.5,
+            3
+          ],
+          [
+            88.625,
+            3
+          ],
+          [
+            88.75,
+            3
+          ],
+          [
+            88.875,
+            3
+          ],
+          [
+            89.0,
+            3
+          ],
+          [
+            89.125,
+            3
+          ],
+          [
+            89.25,
+            3
+          ],
+          [
+            89.375,
+            3
+          ],
+          [
+            89.5,
+            3
+          ],
+          [
+            89.625,
+            3
+          ],
+          [
+            89.75,
+            3
+          ],
+          [
+            89.875,
+            3
+          ],
+          [
+            90.0,
+            3
+          ],
+          [
+            90.125,
+            3
+          ],
+          [
+            90.25,
+            3
+          ],
+          [
+            90.375,
+            3
+          ],
+          [
+            90.5,
+            3
+          ],
+          [
+            90.625,
+            3
+          ],
+          [
+            90.75,
+            3
+          ],
+          [
+            90.875,
+            3
+          ],
+          [
+            91.0,
+            3
+          ],
+          [
+            91.125,
+            3
+          ],
+          [
+            91.25,
+            0
+          ],
+          [
+            91.25,
+            3
+          ],
+          [
+            91.375,
+            0
+          ],
+          [
+            91.375,
+            3
+          ],
+          [
+            91.5,
+            0
+          ],
+          [
+            91.5,
+            3
+          ],
+          [
+            91.625,
+            0
+          ],
+          [
+            91.625,
+            3
+          ],
+          [
+            91.75,
+            0
+          ],
+          [
+            91.75,
+            3
+          ],
+          [
+            91.875,
+            0
+          ],
+          [
+            91.875,
+            3
+          ],
+          [
+            92.0,
+            0
+          ],
+          [
+            92.0,
+            3
+          ],
+          [
+            92.125,
+            0
+          ],
+          [
+            92.125,
+            3
+          ],
+          [
+            92.25,
+            0
+          ],
+          [
+            92.25,
+            3
+          ],
+          [
+            92.375,
+            0
+          ],
+          [
+            92.375,
+            3
+          ],
+          [
+            92.5,
+            0
+          ],
+          [
+            92.5,
+            3
+          ],
+          [
+            92.625,
+            0
+          ],
+          [
+            92.625,
+            3
+          ],
+          [
+            92.75,
+            0
+          ],
+          [
+            92.75,
+            3
+          ],
+          [
+            92.875,
+            0
+          ],
+          [
+            92.875,
+            3
+          ],
+          [
+            93.0,
+            0
+          ],
+          [
+            93.0,
+            3
+          ],
+          [
+            93.125,
+            0
+          ],
+          [
+            93.125,
+            3
+          ],
+          [
+            93.25,
+            0
+          ],
+          [
+            93.25,
+            3
+          ],
+          [
+            93.375,
+            3
+          ],
+          [
+            93.5,
+            3
+          ],
+          [
+            93.625,
+            3
+          ],
+          [
+            93.75,
+            3
+          ],
+          [
+            93.875,
+            3
+          ],
+          [
+            94.0,
+            3
+          ],
+          [
+            94.125,
+            3
+          ],
+          [
+            94.25,
+            3
+          ],
+          [
+            94.375,
+            3
+          ],
+          [
+            94.5,
+            3
+          ],
+          [
+            94.625,
+            3
+          ],
+          [
+            94.75,
+            3
+          ],
+          [
+            103.75,
+            0
+          ],
+          [
+            104.0,
+            0
+          ],
+          [
+            104.25,
+            0
+          ],
+          [
+            104.5,
+            0
+          ],
+          [
+            104.5,
+            3
+          ],
+          [
+            104.75,
+            0
+          ],
+          [
+            104.75,
+            3
+          ],
+          [
+            105.0,
+            0
+          ],
+          [
+            105.0,
+            3
+          ],
+          [
+            105.25,
+            0
+          ],
+          [
+            105.25,
+            3
+          ],
+          [
+            105.5,
+            0
+          ],
+          [
+            105.5,
+            3
+          ],
+          [
+            105.75,
+            0
+          ],
+          [
+            105.75,
+            3
+          ],
+          [
+            106.0,
+            0
+          ],
+          [
+            106.0,
+            3
+          ],
+          [
+            106.25,
+            0
+          ],
+          [
+            106.25,
+            3
+          ],
+          [
+            106.5,
+            0
+          ],
+          [
+            106.5,
+            3
+          ],
+          [
+            106.75,
+            0
+          ],
+          [
+            106.75,
+            3
+          ],
+          [
+            107.0,
+            0
+          ],
+          [
+            107.0,
+            3
+          ],
+          [
+            107.25,
+            0
+          ],
+          [
+            107.25,
+            3
+          ],
+          [
+            107.5,
+            3
+          ],
+          [
+            107.75,
+            3
+          ],
+          [
+            108.0,
+            3
+          ],
+          [
+            108.25,
+            3
+          ],
+          [
+            108.5,
+            3
+          ],
+          [
+            108.75,
+            3
+          ],
+          [
+            109.0,
+            3
+          ],
+          [
+            109.25,
+            3
+          ],
+          [
+            109.5,
+            3
+          ],
+          [
+            109.75,
+            3
+          ],
+          [
+            110.0,
+            3
+          ],
+          [
+            110.25,
+            3
+          ],
+          [
+            110.5,
+            3
+          ],
+          [
+            110.75,
+            3
+          ],
+          [
+            111.0,
+            3
+          ],
+          [
+            111.25,
+            3
+          ],
+          [
+            111.5,
+            3
+          ],
+          [
+            111.75,
+            3
+          ],
+          [
+            112.0,
+            3
+          ],
+          [
+            112.25,
+            3
+          ],
+          [
+            112.5,
+            3
+          ],
+          [
+            112.75,
+            3
+          ],
+          [
+            113.0,
+            3
+          ],
+          [
+            113.25,
+            3
+          ]
+        ],
+        "tooth_mm": 0.15695134061388671,
+        "at": 97.0,
+        "miss_mm": null,
+        "exit_mm": 252.59643078694816,
+        "stance_mm": 0.000543461961625855,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -263.56922595387186,
+        "reopen": 0.0,
+        "drift_mm": 0.00018181995205860145
+      },
+      "gait": {
+        "min_z_mm": -0.021325895431800745,
+        "drift_mm": 0.009230969254242912,
+        "worst": [
+          93.125,
+          172.125
+        ]
+      },
+      "A": {
+        "peak_tip_step_mm": 1273.3099608023972,
+        "wrist_mm": 547.4976676715936,
+        "player_deg": 105.7641200432353,
+        "monster_deg": 6.5945761752658525,
+        "head_crossings": 127,
+        "arrival_cm_s": 42.18063410371542
+      },
+      "B": {
+        "peak_tip_step_mm": 42.49876494250932,
+        "wrist_mm": 13.648225089868124,
+        "player_deg": 2.7179064510292696,
+        "monster_deg": 6.165490976764795,
+        "head_crossings": 0,
+        "arrival_cm_s": 42.18063410371542
+      }
+    },
+    "Lascia": {
+      "skin": {
+        "extent": [
+          0.7658464158660985,
+          2.1094112323535277
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 9.08970832824707e-07,
+        "span": [
+          64,
+          172
+        ]
+      },
+      "pairB": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.23992906790226698,
+        "at": 97.0,
+        "miss_mm": null,
+        "exit_mm": 389.78881550435165,
+        "stance_mm": 0.00040889178062191394,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -188.7888490183538,
+        "reopen": 0.0,
+        "drift_mm": 0.00020151701050017754
+      },
+      "pairA": {
+        "pairs": [],
+        "self": [
+          [
+            91.75,
+            3
+          ],
+          [
+            91.875,
+            3
+          ],
+          [
+            92.0,
+            3
+          ],
+          [
+            92.125,
+            3
+          ],
+          [
+            92.25,
+            3
+          ],
+          [
+            92.375,
+            3
+          ],
+          [
+            92.5,
+            3
+          ],
+          [
+            92.625,
+            3
+          ],
+          [
+            92.75,
+            3
+          ],
+          [
+            92.875,
+            3
+          ],
+          [
+            93.0,
+            3
+          ],
+          [
+            93.125,
+            3
+          ],
+          [
+            93.25,
+            3
+          ],
+          [
+            93.375,
+            3
+          ],
+          [
+            93.5,
+            3
+          ]
+        ],
+        "tooth_mm": 0.23992906790226698,
+        "at": 97.0,
+        "miss_mm": null,
+        "exit_mm": 389.7888584760978,
+        "stance_mm": 0.00045629885946117313,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -188.78878350805883,
+        "reopen": 0.0,
+        "drift_mm": 0.00014962759542221318
+      },
+      "gait": {
+        "min_z_mm": -0.021287318304530345,
+        "drift_mm": 0.009834983024635317,
+        "worst": [
+          93.125,
+          172.125
+        ]
+      },
+      "A": {
+        "peak_tip_step_mm": 1272.5070995991111,
+        "wrist_mm": 557.2869957585485,
+        "player_deg": 109.14564986598093,
+        "monster_deg": 6.421987067278723,
+        "head_crossings": 15,
+        "arrival_cm_s": 56.24084360897541
+      },
+      "B": {
+        "peak_tip_step_mm": 36.57487439922557,
+        "wrist_mm": 16.73124764278518,
+        "player_deg": 2.9365664391148103,
+        "monster_deg": 6.421987067278723,
+        "head_crossings": 0,
+        "arrival_cm_s": 56.24084360897541
+      }
+    },
+    "Fuori": {
+      "skin": {
+        "extent": [
+          0.7217826793872653,
+          2.1922681652886675
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 8.139759302139282e-07,
+        "span": [
+          64,
+          172
+        ]
+      },
+      "pairB": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": null,
+        "at": null,
+        "miss_mm": 105.64593225717545,
+        "exit_mm": 593.9126508131993,
+        "stance_mm": 0.00044421709653983565,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -147.67303211313853,
+        "reopen": 0.0,
+        "drift_mm": 0.00026260034710325845
+      },
+      "pairA": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": null,
+        "at": null,
+        "miss_mm": 105.64593225717545,
+        "exit_mm": 593.9126508131993,
+        "stance_mm": 140.0637071775305,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -149.35126049143443,
+        "reopen": 0.0,
+        "drift_mm": 0.00020052121484630627
+      },
+      "gait": {
+        "min_z_mm": -0.014761892089154571,
+        "drift_mm": 0.008869189003648614,
+        "worst": [
+          80.125,
+          172.125
+        ]
+      },
+      "A": {
+        "peak_tip_step_mm": 1269.9884549388944,
+        "wrist_mm": 547.7690222757582,
+        "player_deg": 105.79557369915379,
+        "monster_deg": 6.300495173645636,
+        "head_crossings": 0,
+        "arrival_cm_s": 6.6034145526222865
+      },
+      "B": {
+        "peak_tip_step_mm": 38.33041265824073,
+        "wrist_mm": 13.557566191650146,
+        "player_deg": 2.321143258384405,
+        "monster_deg": 6.300495173645636,
+        "head_crossings": 0,
+        "arrival_cm_s": 6.6034145526222865
+      }
+    }
+  }
+}
