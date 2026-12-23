@@ -260,6 +260,30 @@
       "sha": "a60d0f991c8039e4d8a960cde1314e60955c62fc",
       "source": "ContentSource/KaelContinuity/Armed/studio.blend",
       "comment": 7992882542
+    },
+    "208C": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "522e900522e817100abdf1204ab1900d4d617441",
+      "source": "ContentSource/KaelContinuity/Chain/studio.blend",
+      "comment": 7993042490
+    },
+    "236M": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "d1fdcd06a19e7956ff6266f25fc598c1e729b084",
+      "source": "ContentSource/KaelHit/Moving/studio.blend",
+      "comment": 7993323662
+    },
+    "214A": {
+      "pr": 214,
+      "issue": 213,
+      "branch": "codex/grata-apertura-01",
+      "sha": "43eca1b99a7953f45e57b782d70b147ee1c5c8de",
+      "source": "ContentSource/GrateOpening/Armed/studio.blend",
+      "comment": 7993727160
     }
   },
   "decisions": {
@@ -286,7 +310,12 @@
     "ricevuto": "207#issuecomment-7992050218",
     "ingombro": "244#issuecomment-7991565196",
     "socket": "244#issuecomment-7990955781",
-    "collaudo": "244#issuecomment-7992099357"
+    "collaudo": "244#issuecomment-7992099357",
+    "aggancio": "250#issuecomment-7993134537",
+    "passi": "250#issuecomment-7993466778",
+    "varco": "213#issuecomment-7992337352",
+    "radice": "244#issuecomment-7993397719",
+    "salto_corsa": "211#issuecomment-7993699365"
   },
   "scene": {
     "revision": "85f59d4f70c459d58480673b0439415c10b3e83c",
@@ -294,6 +323,8 @@
     "manifest": "c364b4dd9fbbe991946fa57c9babf14b3ae5a72a3a9af35ba21f1609b03da21c",
     "grip": "de6292b2d23bd3d8f2c2708a491673381454f0c5",
     "jump": "2ad887bb0bdf1381e02682185f36e83bc6752758",
-    "review": "76cd588c883ebfe1f2cfee647e4dc8cb7bd85c38"
+    "review": "76cd588c883ebfe1f2cfee647e4dc8cb7bd85c38",
+    "testRig": "1ddc1e81344d52432d4f31948a37ab74cf08a367",
+    "testComponent": "f6718bcd72c0845b73169107455dc0e31da0c992fee38d12f5a5452849c6aa44"
   }
 }

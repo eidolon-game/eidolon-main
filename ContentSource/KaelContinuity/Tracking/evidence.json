@@ -2,11 +2,11 @@
   "summary": {
     "rows": 996,
     "types": {
-      "sequenza": 45,
+      "sequenza": 49,
       "runtime": 43,
       "contratto": 17,
       "proposta": 53,
-      "studio locale": 5,
+      "studio locale": 1,
       "asset": 65,
       "specifica": 81,
       "livello": 47,
@@ -23,9 +23,9 @@
       "luogo": 22
     },
     "levels": {
-      "da fare": 5,
-      "in lavorazione": 0,
-      "verificato in Blender": 45,
+      "da fare": 0,
+      "in lavorazione": 1,
+      "verificato in Blender": 49,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,7 +37,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 36,
+    "packages": 39,
     "verified_ids": [
       "ValdrisRecruitSword.glb",
       "abyss_001_grate",
@@ -51,7 +51,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "591d2568a01d63db338bd26e774ab37f4b25a36c4121ac93e6554b385fa7ccd3",
+  "matrix_sha256": "167b961fe16e1c5bf09e6e823755904fd67649e2e8eb4897ac06439aab217a67",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -76,7 +76,12 @@
     "ricevuto": "207#issuecomment-7992050218",
     "ingombro": "244#issuecomment-7991565196",
     "socket": "244#issuecomment-7990955781",
-    "collaudo": "244#issuecomment-7992099357"
+    "collaudo": "244#issuecomment-7992099357",
+    "aggancio": "250#issuecomment-7993134537",
+    "passi": "250#issuecomment-7993466778",
+    "varco": "213#issuecomment-7992337352",
+    "radice": "244#issuecomment-7993397719",
+    "salto_corsa": "211#issuecomment-7993699365"
   },
   "proof": {
     "208": {
@@ -801,6 +806,66 @@
         "ContentSource/KaelContinuity/Armed/A_Kael_Hit.glb": "f6e4d50b191f96d6b60307e2baf35deb8f0a330d4520d6dd75a257105d64ddb9",
         "ContentSource/KaelContinuity/Armed/A_Kael_Light.glb": "1e38cfb9e4a3ed9bdc4557d5d772deaf9044dcc517538d6995a27b170af088fe"
       }
+    },
+    "208C": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "522e900522e817100abdf1204ab1900d4d617441",
+      "source": "ContentSource/KaelContinuity/Chain/studio.blend",
+      "comment": 7993042490,
+      "sha256": "d17cc2e0cf0dc6c05576cdc8702eb4381dedc3e8195e2902e969f9041c1565b4",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7993042490",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/522e900522e817100abdf1204ab1900d4d617441/ContentSource/KaelContinuity/Chain/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/522e900522e817100abdf1204ab1900d4d617441/ContentSource/KaelContinuity/Chain/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/522e900522e817100abdf1204ab1900d4d617441/ContentSource/KaelContinuity/Chain/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/522e900522e817100abdf1204ab1900d4d617441/ContentSource/KaelContinuity/Chain/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Chain/studio.blend": "d17cc2e0cf0dc6c05576cdc8702eb4381dedc3e8195e2902e969f9041c1565b4",
+        "ContentSource/KaelContinuity/Chain/proof/checks.json": "da9b415848dfe7292d537bae78d262fc16b1b23333845c13a02cfc2c8806a912",
+        "ContentSource/KaelContinuity/Chain/proof/game.mp4": "54727ae85d5fe017d0bda488fbb309428281352138ee6e786344547970a7276a",
+        "ContentSource/KaelContinuity/Chain/proof/close.mp4": "bcf6eedf358167bddfdc6dce3465100f3b977c74a3272868dbf9028f124fba75"
+      }
+    },
+    "236M": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "d1fdcd06a19e7956ff6266f25fc598c1e729b084",
+      "source": "ContentSource/KaelHit/Moving/studio.blend",
+      "comment": 7993323662,
+      "sha256": "4cdddc98f62df61ec639fc477148844d96549333a59bac37ebe57c612f0655dc",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/235#issuecomment-7993323662",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/d1fdcd06a19e7956ff6266f25fc598c1e729b084/ContentSource/KaelHit/Moving/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/d1fdcd06a19e7956ff6266f25fc598c1e729b084/ContentSource/KaelHit/Moving/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/d1fdcd06a19e7956ff6266f25fc598c1e729b084/ContentSource/KaelHit/Moving/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/d1fdcd06a19e7956ff6266f25fc598c1e729b084/ContentSource/KaelHit/Moving/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelHit/Moving/studio.blend": "4cdddc98f62df61ec639fc477148844d96549333a59bac37ebe57c612f0655dc",
+        "ContentSource/KaelHit/Moving/proof/checks.json": "f5884fadf8922f97a520b1cc7111b89cf582caf600b40f06b02b1d268a6e2b9a",
+        "ContentSource/KaelHit/Moving/proof/game.mp4": "b2de98ab2525a555c42aa2de1477676825cf1c9652a5273721c44d951d26d74c",
+        "ContentSource/KaelHit/Moving/proof/close.mp4": "7800096cfec0c0788ee31a5723fa39275a4c617e2d3b36121ce625811314961c"
+      }
+    },
+    "214A": {
+      "pr": 214,
+      "issue": 213,
+      "branch": "codex/grata-apertura-01",
+      "sha": "43eca1b99a7953f45e57b782d70b147ee1c5c8de",
+      "source": "ContentSource/GrateOpening/Armed/studio.blend",
+      "comment": 7993727160,
+      "sha256": "4f7aab3143bb64f1092c449a35590dea54cb85b472f8b0e5a36287a8bef2f826",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/213#issuecomment-7993727160",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/43eca1b99a7953f45e57b782d70b147ee1c5c8de/ContentSource/GrateOpening/Armed/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/43eca1b99a7953f45e57b782d70b147ee1c5c8de/ContentSource/GrateOpening/Armed/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/43eca1b99a7953f45e57b782d70b147ee1c5c8de/ContentSource/GrateOpening/Armed/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/43eca1b99a7953f45e57b782d70b147ee1c5c8de/ContentSource/GrateOpening/Armed/proof/close.mp4",
+      "hashes": {
+        "ContentSource/GrateOpening/Armed/studio.blend": "4f7aab3143bb64f1092c449a35590dea54cb85b472f8b0e5a36287a8bef2f826",
+        "ContentSource/GrateOpening/Armed/proof/checks.json": "957d312aa11b5dcb01517f1b679d0fb5eefc620b451782d0c17e8616d0c222d7",
+        "ContentSource/GrateOpening/Armed/proof/game.mp4": "fe9635ca9b39387f4148fd605104c1aa463ddddbba70088824c3cf38ccda4bf6",
+        "ContentSource/GrateOpening/Armed/proof/close.mp4": "5dcba4de01ebe47f6539da2d0887d43f20bbce51fcc99c5c68af6e0866a26f87"
+      }
     }
   },
   "sources": {
@@ -809,6 +874,7 @@
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:Content/Eidolon/Creatures/Data/titan_climb_contract.json": "5130cdf8391bc34be51f702004952bfc6b94e0ddad82ee74e0914910e05c167d",
     "85f59d4f70c459d58480673b0439415c10b3e83c:Source/Eidolon/Private/FirstDescentScene/FirstDescentSceneComponent.cpp": "bedefc855784c34b1262b6a65597e31563f73bc5d22530b9ed7fe10fb7af2977",
     "85f59d4f70c459d58480673b0439415c10b3e83c:docs/game/first-descent-scene/SHA256SUMS": "c364b4dd9fbbe991946fa57c9babf14b3ae5a72a3a9af35ba21f1609b03da21c",
+    "1ddc1e81344d52432d4f31948a37ab74cf08a367:Source/Eidolon/Private/FirstDescentScene/FirstDescentSceneComponent.cpp": "f6718bcd72c0845b73169107455dc0e31da0c992fee38d12f5a5452849c6aa44",
     "85f59d4f70c459d58480673b0439415c10b3e83c:Source/Eidolon/FirstDescentScene/SceneRules.h": "7300ca82677324fb932e07ea8b2acce4e5ec1049a07804d278f12c8d21f2da69",
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:docs/studio/art/characters/catalog.json": "e57c82924aa9be68473e2310dac60afa8a302478e2f0f61d538e243b0df328d5",
     "adb3f4ba07edd885ff24a4c2e19faa42d2294117:docs/studio/art/creatures/bestiary.json": "ec855647eaef1ca66149d1bcb8f4c2eb5cd5799d195547b176224a4dbec5bd79",
@@ -893,7 +959,8 @@
       "208Q"
     ],
     "Q.lato": [
-      "208Q"
+      "208Q",
+      "208C"
     ],
     "Q.indietro": [
       "208R"
@@ -907,13 +974,16 @@
     ],
     "Q.uscita": [
       "232",
-      "232H"
+      "232H",
+      "208C"
     ],
     "Q.rifiuto": [
-      "208Q"
+      "208Q",
+      "208C"
     ],
     "Q.ripetuta": [
-      "208"
+      "208",
+      "208C"
     ],
     "movimento": [
       "208",
@@ -922,7 +992,8 @@
     ],
     "sprint": [
       "230",
-      "214S"
+      "214S",
+      "214A"
     ],
     "volo": [
       "212"
@@ -933,15 +1004,18 @@
     "ferita": [
       "236",
       "236R",
-      "236G"
+      "236G",
+      "236M"
     ],
     "impatto": [
       "228",
       "236R",
-      "236G"
+      "236G",
+      "236M"
     ],
     "vicino": [
-      "236R"
+      "236R",
+      "236M"
     ],
     "rincorsa": [
       "238",
@@ -950,7 +1024,8 @@
     ],
     "uscita": [
       "214",
-      "214S"
+      "214S",
+      "214A"
     ],
     "C3": [
       "208W"

@@ -84,6 +84,8 @@ def pack(entry,path,code,comment):
         for name,f in zip(('Dodge','Hit','Light'),files[4:]):
             assert checks['clips'][name]['sha256']==sums[f]
             assert not checks['clips'][name]['constant_root']
+    if code=='214A':
+        assert checks['studio']==sums[path] and checks['sweep']['count']['B']=={'bar':0,'room':0}
     if lag:
         assert checks['source_sha256']==sums[folder+'/Pursuit.blend']
     url=URL+'blob/'+rev+'/'
@@ -156,6 +158,9 @@ def pending():
     for ref,sha in [(comp,scene['component']),('docs/game/first-descent-scene/SHA256SUMS',scene['manifest'])]:
         content(ref,scene['revision'])
         assert FILES[scene['revision']+':'+ref]==sha
+    trace=content(comp,scene['testRig'])
+    assert FILES[scene['testRig']+':'+comp]==scene['testComponent']
+    assert all(n in trace for n in ('Hand_R','Foot_L','Foot_R'))
     rules=content(rule,scene['revision'])
     assert 'ContactStart = .20' in rules and 'ContactEnd = .32' in rules and 'SwingEnd = .45' in rules
     # Keep the new manual scene distinct from both the ordinary code and the Windows baseline.
@@ -169,14 +174,23 @@ def pending():
                'Light':'fendente 0,45 s, sfera e dorso divergono agli angoli, controlli C++ separati dal gioco',
                'Jump':'solo proposta Blender, a F36,56 con centro 203,273 cm si stima 273,348 cm'}[key]
         row(K,'scena.'+key,move,release,pair,BL,limit,proof='208A',rig='R02 17 · #151 e presa #247',source=PACKS['208A']['blend'],group='sequenza')
-        row(K,'UE.'+key,move,release,pair,BLOCK,'Brendon + Sviluppo · scheletro, socket Hand.R, import animazione sola e compressione, tracce e video a 30 e 60 fps · '+test,244,rig='R03Fit da misurare',source=scene['revision']+':'+comp,group='runtime')
+        row(K,'UE.'+key,move,release,pair,BLOCK,'Brendon + Sviluppo · scheletro, socket Hand.R sorgente / Hand_R nella riprova #252, import animazione sola e compressione, tracce e video a 30 e 60 fps · '+test,244,rig='R03Fit da misurare',source=scene['revision']+':'+comp,group='runtime')
     for who,key,move,release,pair,ticket,test in [
         (K,'ripeti','Q → secondo Started','prima o dopo scadenza, scarto senza coda','suole / suolo / marker',207,'F120 e F122 condizionali, 25 stamina e guardia'),
         (K,'devia','cambio input in aria','sterzata o rilascio, ripresa del movimento','piede / terreno',207,'conservare impulso e confrontare due profili di volo'),
         (C,'bersaglio','aggancio mobile in portata','cambio yaw, interruzione, recupero','mandibole / stivale',235,'confrontare distanze sotto 125 cm e bersaglio ancora in movimento al colpo'),
-        (G,'varco.armato','attraversamento armato','perno, centro, deviazione e ripasso','spada / battente della sala #244',213,'distinguere mesh della sala da studio e scarto immediato'),
+        (G,'varco.armato','attraversamento armato','perno, centro, corsie parallele e ripasso','spada / battente della sala #244',213,'distinguere mesh della sala da studio e scarto immediato'),
         (K,'salto.corsa','stacco in corsa e ricontatto anticipato','rilascio, appoggio, ripartenza','suole / piano',211,'raccordare la traiettoria in movimento ai campioni della traccia Windows')]:
-        row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,ticket,source='#207/7990878312 + #244',group='studio locale')
+        done={
+            'ripeti':('208C','R02 47','secondo impulso F120, F122 o F126 solo se consentito, timer C++ isolato'),
+            'devia':('208C','R02 47','27 percorsi con quattro accelerazioni simulate e neutro, variazione angolare fino a 5,30°'),
+            'bersaglio':('236M','22 + R02 17','110, 117, 123 cm, passo laterale al morso, uscita da 138 a 154 cm'),
+            'varco.armato':('214A','rigido sala #246 + R02 17 + Valdris #115','spada 41 → 0 percorsi con incrocio, 69 scomparse su 99, corpo intero al centro da 350 cm')}
+        if key in done:
+            code,rig,limit=done[key]
+            row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+        else:
+            row(who,'locale.'+key,move,release,pair,'in lavorazione','Animazione · '+test,ticket,source='#211/7993699365 + #207/7990878312 + #244',group='studio locale')
 
 def gameplay():
     runtime=content(RUNTIME,PREVIEW)
@@ -206,7 +220,7 @@ def gameplay():
         ('rincorsa','ripartenza a 180'+' cm/s','bersaglio fuori portata, muro, recupero 1,25 s','appoggi / collisioni',239),
         ('fine','danno non letale → preparazione mantenuta','sconfitta → Destroy, stop se Kael assente','nessuna morte differita implicita',209)]:
         row(C,case,move,out,contact,BLOCK,'Sviluppo + Brendon · tempo effettivo, segnali residui e resa a 30/60',ticket,source='#209/7987199707',group='runtime')
-    row(G,'uscita','sgancio → interruzione vicino al perno','cambio direzione, salvataggio e ripasso','Kael / varco',BLOCK,'Sviluppo · confermare scomparsa e ripristino, evitare un secondo segnale',213,group='runtime')
+    row(G,'uscita','sgancio → interruzione vicino al perno','cambio direzione, salvataggio e ripasso','Kael / varco',BLOCK,'Brendon · dopo sgancio immediato tracciare gate_fallback, ritorno 489/490 e ripristino C3 già aperto senza secondo segnale',213,group='runtime')
     clips=data(CAT,PREVIEW)
     for clip in clips['clips']:
         code=clip['id']
@@ -478,6 +492,9 @@ def generate():
         'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224','224P']}
     for action in ('Dodge','Hit','Light','Jump'):
         relations['UE.'+action]=['208A']
+    for code,links in [('208C',('Q.ripetuta','Q.rifiuto','Q.lato','Q.uscita')),('236M',('impatto','vicino','ferita')),('214A',('uscita','sprint'))]:
+        for case in links:
+            relations[case].append(code)
     for case,refs in relations.items():
         assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
         assert set(refs)<=PACKS.keys()
