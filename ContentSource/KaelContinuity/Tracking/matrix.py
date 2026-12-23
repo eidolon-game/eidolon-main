@@ -132,6 +132,8 @@ def proofs():
         ('220P','abyss_marrow_ram','15 + R02 17','carica → stop anticipato → muso e ginocchio → recupero 1,15 s → ritorno','292, 308 e 328 cm, −9°, passo a 49 cm/s, +9°','testa / ginocchio di Kael / appoggi','stop imposto, testa e spalla destra fino a 131 coppie di triangoli contro 125 in #220'),
         ('220P',K,'R02 17 + 15','Q laterale → carica mancata → frenata libera → ritorno','Q a F69, corsia libera a 900 cm, recupero 0,85 s e marcia indietro a 210 cm/s','Kael in movimento / asse della carica','nessuna traversa sul percorso, verificare arresto dello sweep di ritorno'),
         ('220','abyss_marrow_ram','15','due raschiate → carica → urto','F67 → traversa → recupero','muso / traversa','616 cm, verificare volume'),
+        ('222P','abyss_mortar_leech','12 + R02 17','preavviso → estensione → panno → distacco → recupero','235, 320, 480 cm, rotazioni −8° e +9°, passo a 49 cm/s, colpo a F51','filamento / indicatore / ginocchio di Kael','raccordo visivo proposto, il segnale non ha collisione e resta separato'),
+        ('222P',K,'R02 17 + 12','Q laterale o copertura → mancato → recupero','Q a F39, uscita di 170 cm o piano interposto a 240 cm','Kael in movimento / fascia della lancia / copertura','piano preparato, confermare interposizione imprevista al tick'),
         ('222','abyss_mortar_leech','12','ancoraggio → stoccata → rientro','F51 → secondo ciclo','punta / otto prese','punta 155,64 cm, lancia distinta'),
         ('224','abyss_mine_borer','17','avvicinamento → carica → piastre','F84 → F156 → chiusura','testa / volume','scarto 40,24 cm, apertura piena 1,63 s')]:
         if code not in PACKS:
@@ -243,7 +245,7 @@ def encounters():
         ('CenserHagfish','abyss_censer_hagfish',4,207,'verificare corpo ormeggiato e volume attivo'),
         ('MarrowRam','abyss_marrow_ram',5,219,'Sviluppo + Brendon · confermare distanza del volume, ritorno bloccato, avvio successivo e danno a 30 e 60 fps'),
         ('RattleMillipede','abyss_rattle_millipede',6,207,'pattuglia → portata → uscita su cambio bersaglio'),
-        ('MortarLeech','abyss_mortar_leech',7,221,'raccordare la lancia separata, colpo e copertura a 480 cm'),
+        ('MortarLeech','abyss_mortar_leech',7,221,'Sviluppo + Brendon · decidere rapporto visivo fra lancia e filamento, copertura variabile al tick, danno a 30 e 60 fps'),
         ('VaultPincer','abyss_vault_pincer',8,207,'guardia → spazzata, interruzione e spazio davanti all’argano'),
         ('Rootclaw','abyss_rootclaw',10,207,'congelamento della mira, schivata e fine corsia'),
         ('ForestStalker','abyss_forest_stalker',11,207,'perdita bersaglio e rientro, sweep e balzo'),
@@ -256,7 +258,7 @@ def encounters():
         phases=' → '.join(e.strip() for e in enums['Phase'].split(','))
         for move in enums.get('Move',key).split(','):
             row(creature,f'Abisso {level} · '+move.strip(),phases,'danno, mancato e rientro','Kael / '+key,
-                TODO if owner not in (207,215,217,219) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
+                TODO if owner not in (207,215,217,219,221) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
                 owner,source=PREVIEW+':'+path,group='runtime')
     mechanisms={
         2:'gate',3:'lever gate',4:'sluice_west sluice_east gate water',5:'latch collision_beam side_bridge gate',
@@ -436,7 +438,7 @@ def generate():
         'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
         'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
-        'Abisso 7 · MortarLeech':['222'],'Abisso 21 · MineBorer':['224']}
+        'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224']}
     for case,refs in relations.items():
         assert any(r['tipo']=='runtime' and r['caso']==case for r in ROWS),case
         assert set(refs)<=PACKS.keys()

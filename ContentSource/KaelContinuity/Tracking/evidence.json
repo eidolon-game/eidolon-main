@@ -1,8 +1,8 @@
 {
   "summary": {
-    "rows": 979,
+    "rows": 981,
     "types": {
-      "sequenza": 37,
+      "sequenza": 39,
       "runtime": 39,
       "contratto": 17,
       "proposta": 53,
@@ -22,13 +22,13 @@
       "luogo": 22
     },
     "levels": {
-      "da fare": 2,
+      "da fare": 1,
       "in lavorazione": 0,
-      "verificato in Blender": 37,
+      "verificato in Blender": 39,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
-      "bloccato": 759,
+      "bloccato": 760,
       "non applicabile": 181
     },
     "catalog": {
@@ -36,7 +36,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 33,
+    "packages": 34,
     "verified_ids": [
       "ValdrisRecruitSword.glb",
       "abyss_001_grate",
@@ -50,7 +50,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "9d50a4181ac7b713206026892f05d2aa6b27343d76cd9f30cb9b98385ea9de45",
+  "matrix_sha256": "f532f64f58e99da5261ac195feca4de212e5c9f6dd4dfd5ff17a89a6385ec3d2",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -729,6 +729,26 @@
         "ContentSource/RamBeam/Player/proof/game.mp4": "56535ec2e96304b9655f387966b8bdd5176d595a9ea7eb46ed8b97cfe6135d33",
         "ContentSource/RamBeam/Player/proof/close.mp4": "06974d91e90f05411e6e9d4c6bf768d2cf1a33f0e084d8e911f7fbf56fa9c3aa"
       }
+    },
+    "222P": {
+      "pr": 222,
+      "issue": 221,
+      "branch": "codex/sanguisuga-stoccata-01",
+      "sha": "4b22c7cfec83d0aa3a50fd5306fb379c1bb86b83",
+      "source": "ContentSource/LeechStrike/Lance/studio.blend",
+      "comment": 7991483748,
+      "sha256": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/221#issuecomment-7991483748",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/4b22c7cfec83d0aa3a50fd5306fb379c1bb86b83/ContentSource/LeechStrike/Lance/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/4b22c7cfec83d0aa3a50fd5306fb379c1bb86b83/ContentSource/LeechStrike/Lance/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/4b22c7cfec83d0aa3a50fd5306fb379c1bb86b83/ContentSource/LeechStrike/Lance/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/4b22c7cfec83d0aa3a50fd5306fb379c1bb86b83/ContentSource/LeechStrike/Lance/proof/close.mp4",
+      "hashes": {
+        "ContentSource/LeechStrike/Lance/studio.blend": "8736c52156d812e51affc4373ac5692df38d968e0e3cedbdc55cfd1412facefe",
+        "ContentSource/LeechStrike/Lance/proof/checks.json": "0431391c0a86537d45ebe941611cd2227d3e20d74587ed35152cd2653eee3349",
+        "ContentSource/LeechStrike/Lance/proof/game.mp4": "32ca780fb56f9ef4416eca8452378a07168f5ef45a9ab88f6c1118a98b0eb9ec",
+        "ContentSource/LeechStrike/Lance/proof/close.mp4": "f5fabfe5d5849680a157d8660d35e72586ce783a4272742f5f9cc5e6750ffdb6"
+      }
     }
   },
   "sources": {
@@ -894,7 +914,8 @@
       "220P"
     ],
     "Abisso 7 · MortarLeech": [
-      "222"
+      "222",
+      "222P"
     ],
     "Abisso 21 · MineBorer": [
       "224"

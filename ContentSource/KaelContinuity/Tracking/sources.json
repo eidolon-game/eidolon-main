@@ -236,6 +236,14 @@
       "sha": "74d8ba1b3f3d33ad310aec3f37e5dc6c2237e8a0",
       "source": "ContentSource/RamBeam/Player/studio.blend",
       "comment": 7991186593
+    },
+    "222P": {
+      "pr": 222,
+      "issue": 221,
+      "branch": "codex/sanguisuga-stoccata-01",
+      "sha": "4b22c7cfec83d0aa3a50fd5306fb379c1bb86b83",
+      "source": "ContentSource/LeechStrike/Lance/studio.blend",
+      "comment": 7991483748
     }
   },
   "decisions": {
