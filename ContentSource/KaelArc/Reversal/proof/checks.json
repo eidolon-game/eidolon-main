@@ -1,0 +1,571 @@
+{
+  "studio_sha256": "b80c3cd623e5d6de14e551b05c2d3869e3a482e0ebb7e4efcd95d4063f5f1874",
+  "tests": {
+    "Sinistra": {
+      "cycle_error": 3.5762786865234375e-07,
+      "path_error_m": 0.0,
+      "yaw_peak_deg_s": 253.10442614262,
+      "input_deg": 90,
+      "skin": {
+        "pairs": 89,
+        "hits": {}
+      },
+      "A": {
+        "sole": {
+          "min_z_mm": -0.12573158892337233,
+          "min_at": 43.875,
+          "drift_mm": 384.7629643652035,
+          "worst": [
+            91.6875,
+            101.25
+          ],
+          "air": [
+            [
+              83.375,
+              89.875
+            ],
+            [
+              101.375,
+              107.875
+            ],
+            [
+              119.375,
+              125.875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.37595448634899,
+        "max_step_mm": 43.79154877838119,
+        "max_rotation_step_deg": 4.119952578152514,
+        "max_second_diff_mm": 8.924062149060664,
+        "trailing_ankle_join_second_diff_mm": [
+          1.0204091043991075,
+          0.9259375109796653
+        ]
+      },
+      "B": {
+        "sole": {
+          "min_z_mm": -0.12573158892337233,
+          "min_at": 43.875,
+          "drift_mm": 0.5201114223757717,
+          "worst": [
+            124.6875,
+            133.375
+          ],
+          "air": [
+            [
+              117.375,
+              122.6875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.37595448634899,
+        "max_step_mm": 43.79154877838119,
+        "max_rotation_step_deg": 4.125426674637664,
+        "max_second_diff_mm": 9.77370742141963,
+        "trailing_ankle_join_second_diff_mm": [
+          1.2819270795361295,
+          0.833056635764217
+        ]
+      }
+    },
+    "Destra": {
+      "cycle_error": 4.76837158203125e-07,
+      "path_error_m": 0.0,
+      "yaw_peak_deg_s": 253.10442614262,
+      "input_deg": -90,
+      "skin": {
+        "pairs": 89,
+        "hits": {}
+      },
+      "A": {
+        "sole": {
+          "min_z_mm": -0.12573340791277587,
+          "min_at": 43.875,
+          "drift_mm": 384.76296079812414,
+          "worst": [
+            91.6875,
+            101.25
+          ],
+          "air": [
+            [
+              83.375,
+              89.875
+            ],
+            [
+              101.375,
+              107.875
+            ],
+            [
+              119.375,
+              125.875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.37598306726793,
+        "max_step_mm": 43.791681893903544,
+        "max_rotation_step_deg": 4.119779900658558,
+        "max_second_diff_mm": 8.924123330261502,
+        "trailing_ankle_join_second_diff_mm": [
+          1.0205227571603745,
+          0.9258812191631015
+        ]
+      },
+      "B": {
+        "sole": {
+          "min_z_mm": -0.12573340791277587,
+          "min_at": 43.875,
+          "drift_mm": 0.5200818775424049,
+          "worst": [
+            142.6875,
+            151.375
+          ],
+          "air": [
+            [
+              117.375,
+              122.6875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.37598306726914,
+        "max_step_mm": 43.791681893903544,
+        "max_rotation_step_deg": 4.125532074752876,
+        "max_second_diff_mm": 9.773775130613686,
+        "trailing_ankle_join_second_diff_mm": [
+          1.2819052192440208,
+          0.8331080394741246
+        ]
+      }
+    },
+    "Obliquo": {
+      "cycle_error": 3.5762786865234375e-07,
+      "path_error_m": 0.0,
+      "yaw_peak_deg_s": 379.6572586624336,
+      "input_deg": 135,
+      "skin": {
+        "pairs": 89,
+        "hits": {}
+      },
+      "A": {
+        "sole": {
+          "min_z_mm": -0.12573158892337233,
+          "min_at": 43.875,
+          "drift_mm": 386.86357575186685,
+          "worst": [
+            73.6875,
+            83.25
+          ],
+          "air": [
+            [
+              83.375,
+              89.875
+            ],
+            [
+              101.375,
+              107.875
+            ],
+            [
+              119.375,
+              125.875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.37597573034718,
+        "max_step_mm": 43.791778522251974,
+        "max_rotation_step_deg": 4.212224509132727,
+        "max_second_diff_mm": 8.924062431654288,
+        "trailing_ankle_join_second_diff_mm": [
+          1.0263893217611453,
+          0.9259760284426823
+        ]
+      },
+      "B": {
+        "sole": {
+          "min_z_mm": -0.12573158892337233,
+          "min_at": 43.875,
+          "drift_mm": 0.5200920817418004,
+          "worst": [
+            124.6875,
+            133.375
+          ],
+          "air": [
+            [
+              117.375,
+              122.6875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.37601514281264,
+        "max_step_mm": 43.79161421758438,
+        "max_rotation_step_deg": 4.368131099864582,
+        "max_second_diff_mm": 9.765369052234654,
+        "trailing_ankle_join_second_diff_mm": [
+          1.2018112215976209,
+          0.8330462726095987
+        ]
+      }
+    },
+    "ObliquoR": {
+      "cycle_error": 4.76837158203125e-07,
+      "path_error_m": 0.0,
+      "yaw_peak_deg_s": 379.6572586624336,
+      "input_deg": -135,
+      "skin": {
+        "pairs": 89,
+        "hits": {}
+      },
+      "A": {
+        "sole": {
+          "min_z_mm": -0.12573340791277587,
+          "min_at": 43.875,
+          "drift_mm": 386.8635537408039,
+          "worst": [
+            73.6875,
+            83.25
+          ],
+          "air": [
+            [
+              83.375,
+              89.875
+            ],
+            [
+              101.375,
+              107.875
+            ],
+            [
+              119.375,
+              125.875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.37600431115329,
+        "max_step_mm": 43.79191163787611,
+        "max_rotation_step_deg": 4.2120556350250755,
+        "max_second_diff_mm": 8.924123612855821,
+        "trailing_ankle_join_second_diff_mm": [
+          1.0265050642184719,
+          0.9259197365506834
+        ]
+      },
+      "B": {
+        "sole": {
+          "min_z_mm": -0.12573340791277587,
+          "min_at": 43.875,
+          "drift_mm": 0.5200912944188809,
+          "worst": [
+            142.6875,
+            151.375
+          ],
+          "air": [
+            [
+              117.375,
+              122.6875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.376043723691275,
+        "max_step_mm": 43.791747333133635,
+        "max_rotation_step_deg": 4.368203442426179,
+        "max_second_diff_mm": 9.765506549029839,
+        "trailing_ankle_join_second_diff_mm": [
+          1.2018036851459513,
+          0.8330577906469802
+        ]
+      }
+    },
+    "Inverso": {
+      "cycle_error": 4.1723251331671207e-07,
+      "path_error_m": 0.0,
+      "yaw_peak_deg_s": 506.20885124696997,
+      "input_deg": 180,
+      "skin": {
+        "pairs": 89,
+        "hits": {}
+      },
+      "A": {
+        "sole": {
+          "min_z_mm": -0.12573158892337233,
+          "min_at": 43.875,
+          "drift_mm": 394.6728053073612,
+          "worst": [
+            73.6875,
+            83.25
+          ],
+          "air": [
+            [
+              83.375,
+              89.875
+            ],
+            [
+              101.375,
+              107.875
+            ],
+            [
+              119.375,
+              125.875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.3759549972977,
+        "max_step_mm": 43.79154877838119,
+        "max_rotation_step_deg": 4.337885159210121,
+        "max_second_diff_mm": 8.924062147378251,
+        "trailing_ankle_join_second_diff_mm": [
+          1.0347307414634042,
+          0.9259375109795381
+        ]
+      },
+      "B": {
+        "sole": {
+          "min_z_mm": -0.12573158892337233,
+          "min_at": 43.875,
+          "drift_mm": 0.520111321556768,
+          "worst": [
+            124.6875,
+            133.375
+          ],
+          "air": [
+            [
+              117.375,
+              122.6875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.375954997300816,
+        "max_step_mm": 43.79154877838119,
+        "max_rotation_step_deg": 5.824921404030094,
+        "max_second_diff_mm": 9.757364603085671,
+        "trailing_ankle_join_second_diff_mm": [
+          1.1170596642215416,
+          0.832922108624299
+        ]
+      }
+    },
+    "InversoR": {
+      "cycle_error": 4.76837158203125e-07,
+      "path_error_m": 0.0,
+      "yaw_peak_deg_s": 506.20885124696997,
+      "input_deg": -180,
+      "skin": {
+        "pairs": 89,
+        "hits": {}
+      },
+      "A": {
+        "sole": {
+          "min_z_mm": -0.12573340791277587,
+          "min_at": 43.875,
+          "drift_mm": 394.67281444930524,
+          "worst": [
+            73.6875,
+            83.25
+          ],
+          "air": [
+            [
+              83.375,
+              89.875
+            ],
+            [
+              101.375,
+              107.875
+            ],
+            [
+              119.375,
+              125.875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.375983578217976,
+        "max_step_mm": 43.791681893903544,
+        "max_rotation_step_deg": 4.33772119869647,
+        "max_second_diff_mm": 8.924123328578887,
+        "trailing_ankle_join_second_diff_mm": [
+          1.0348482803763468,
+          0.9258812191633649
+        ]
+      },
+      "B": {
+        "sole": {
+          "min_z_mm": -0.12573340791277587,
+          "min_at": 43.875,
+          "drift_mm": 0.5200819922297276,
+          "worst": [
+            142.6875,
+            151.375
+          ],
+          "air": [
+            [
+              117.375,
+              122.6875
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.3759835782213,
+        "max_step_mm": 43.791681893903544,
+        "max_rotation_step_deg": 5.824922794951515,
+        "max_second_diff_mm": 9.757443193644113,
+        "trailing_ankle_join_second_diff_mm": [
+          1.1170592785871982,
+          0.8330570837378202
+        ]
+      }
+    },
+    "Lascia": {
+      "cycle_error": 1.862645149230957e-09,
+      "path_error_m": 0.0,
+      "yaw_peak_deg_s": 506.20885124696997,
+      "input_deg": 180,
+      "skin": {
+        "pairs": 89,
+        "hits": {}
+      },
+      "A": {
+        "sole": {
+          "min_z_mm": -48.6244261264801,
+          "min_at": 88.9375,
+          "drift_mm": 394.6728053073612,
+          "worst": [
+            73.6875,
+            83.25
+          ],
+          "air": [
+            [
+              83.375,
+              88.8125
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 506.2610822349225,
+        "max_step_mm": 506.2610822349225,
+        "max_rotation_step_deg": 111.09994460769299,
+        "max_second_diff_mm": 497.2976614243342,
+        "trailing_ankle_join_second_diff_mm": [
+          1.0347307414634042,
+          0.0
+        ]
+      },
+      "B": {
+        "sole": {
+          "min_z_mm": -0.12573158892337233,
+          "min_at": 43.875,
+          "drift_mm": 0.5200221068479871,
+          "worst": [
+            55.6875,
+            64.375
+          ],
+          "air": [],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.3759543160324,
+        "max_step_mm": 43.79154877838119,
+        "max_rotation_step_deg": 6.516969287425414,
+        "max_second_diff_mm": 9.757364603085671,
+        "trailing_ankle_join_second_diff_mm": [
+          1.1170596642215416,
+          9.476727268296428e-05
+        ]
+      }
+    },
+    "LasciaR": {
+      "cycle_error": 1.862645149230957e-09,
+      "path_error_m": 0.0,
+      "yaw_peak_deg_s": 506.20885124696997,
+      "input_deg": -180,
+      "skin": {
+        "pairs": 89,
+        "hits": {}
+      },
+      "A": {
+        "sole": {
+          "min_z_mm": -48.6244335770607,
+          "min_at": 88.9375,
+          "drift_mm": 394.67281444930524,
+          "worst": [
+            73.6875,
+            83.25
+          ],
+          "air": [
+            [
+              83.375,
+              88.8125
+            ]
+          ],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 506.2610425539323,
+        "max_step_mm": 506.2610425539323,
+        "max_rotation_step_deg": 111.09997247070179,
+        "max_second_diff_mm": 497.2976686890646,
+        "trailing_ankle_join_second_diff_mm": [
+          1.0348482803763468,
+          0.0
+        ]
+      },
+      "B": {
+        "sole": {
+          "min_z_mm": -0.12573340791277587,
+          "min_at": 43.875,
+          "drift_mm": 0.520081745916486,
+          "worst": [
+            55.6875,
+            64.375
+          ],
+          "air": [],
+          "reopen": 0,
+          "hz": 960
+        },
+        "wrist_step_mm": 32.375982896951854,
+        "max_step_mm": 43.791681893903544,
+        "max_rotation_step_deg": 6.5170304281586855,
+        "max_second_diff_mm": 9.757443193644113,
+        "trailing_ankle_join_second_diff_mm": [
+          1.1170592785871982,
+          9.511372729141296e-05
+        ]
+      }
+    }
+  },
+  "input": {
+    "sha256": "2bbfd2a39bb5f17c26049f8ab5263766791d27356f18066f8e7a37bfc7b1f1dc",
+    "scenarios": 144,
+    "tick_hz": [
+      30,
+      60,
+      120
+    ],
+    "camera_degrees": [
+      0,
+      37
+    ],
+    "scope": "MoveForward + MoveRight, input only, no CharacterMovement"
+  },
+  "blender": "4.3.2",
+  "units": "m, 60 fps, kinematics 240 Hz, BVH 120 Hz"
+}
