@@ -1,0 +1,211 @@
+{
+  "id": "abyss_catacomb_crawler",
+  "target": "char.kael",
+  "owner": "Simone",
+  "status": "offline_review_only",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "read_only_preview": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "rights": "Internal Eidolon study. See COPYRIGHT.md and pilot/LICENZE.md in Tools.",
+  "blender": "4.3.2",
+  "source_axes": {
+    "up": "+Z",
+    "forward": "-Y",
+    "unit": "m"
+  },
+  "bones": {
+    "crawler": 22,
+    "kael": 17
+  },
+  "ticket": 239,
+  "branch": "codex/strisciante-rincorsa-01",
+  "inputs": {
+    "master": "ContentSource/FirstDescentRig/SK_CrawlerStrike.glb",
+    "master_sha256": "2e2797dae94128322983dc80d521dd7b7c753be0776cc9fa2ddc1b5513e0a64f",
+    "s2": "da77948f4fa35bef9ebcc1fe20c9bd2035e03a39",
+    "s2_full_reference_sha256": "f82567b32ac5a265a068937b80256060a82cea55a47f7a661d439267f85cf693",
+    "stage": "3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/review.py",
+    "stage_sha256": "a7dc30e7dc704f1b9ffea5b8557749d34c45dc43c7d1e4c9c341136070710e3e",
+    "target_repo": "eidolon-game/eidolon-tools",
+    "target": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676:pilot/export/Kael.glb",
+    "target_sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+    "previous": "a33c080090d5eeea793807d50ba2bfbccf8884c8:ContentSource/CrawlerTurn/Turn.blend",
+    "previous_sha256": "5b517bce7b9a41ddbd12005f0e03c458359cebc387900665ca15ed096e1872d7",
+    "kael_motion": "3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/Kael.blend",
+    "kael_motion_sha256": "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47",
+    "kael_path": "3a5be88daa39874aa0e137aac2926f11a76a337c:ContentSource/KaelContinuity/motion.py",
+    "kael_path_sha256": "58af4c2e9b9c8f023ebab83df5e7518d2ecc1b5f9b620353e65ddcca62f6c15d",
+    "previous_motion": "a33c080090d5eeea793807d50ba2bfbccf8884c8:ContentSource/CrawlerTurn/motion.py",
+    "previous_motion_sha256": "60589115dd748bf7d808f36d1edeaebbf75cb6b2115b711ae875bc256d4b0be8",
+    "previous_review": "a33c080090d5eeea793807d50ba2bfbccf8884c8:ContentSource/CrawlerTurn/review.py",
+    "previous_review_sha256": "425787972f1f551ad0959d7373366f2969eb03cc522b2879e96af54909970d23"
+  },
+  "source": "Pursuit.blend",
+  "source_sha256": "91bf1ed37b5623309907e4aadbdb26f3480c7141ac42071f5723ff85413e0edb",
+  "local_paired_scene": "Pursuit_R02.blend",
+  "scene_max_errors_skin_object": {
+    "CrawlerRig": [
+      2.0627224667224553e-07,
+      1.7881393432617188e-07
+    ],
+    "Kael": [
+      2.094049502687767e-07,
+      1.0991699106455144e-07
+    ]
+  },
+  "action_a": "A_Crawler_TurnMoving",
+  "action_b": "B_Crawler_Pursuit",
+  "target_action": "B_Kael_Continuity",
+  "timeline_hz": 60,
+  "keys_hz": 240,
+  "frames_inclusive": [
+    0,
+    108
+  ],
+  "root_extraction": false,
+  "case": {
+    "scope": "One stationary windup and missed bite, chase on a free plane with Kael updated first at 60 Hz. No second Q or attack.",
+    "target_track": "#208, starts at frame 84, offset -5.20 m from distance, y=-1.40 m, rotation +90 deg",
+    "action_a_source": "B_Crawler_Turn",
+    "actor_xy": "one external move per tick after the bite, capped at 180 cm/s and 140 cm minimum horizontal centre distance",
+    "facing": "external atan2(target.x-actor.x, actor.y-target.y)",
+    "q": 18,
+    "q_launch_cm_s": [
+      850,
+      0,
+      100
+    ],
+    "landing": 30.244898,
+    "bite": 33,
+    "nominal_q_gate": 36,
+    "move": [
+      34,
+      81
+    ],
+    "travel_cm": 141.584563,
+    "cooldown_s": 1.25,
+    "tripod_lift_land_f": [
+      [
+        36.5,
+        43.5
+      ],
+      [
+        43.5,
+        54
+      ],
+      [
+        54,
+        62
+      ],
+      [
+        62,
+        70
+      ],
+      [
+        70,
+        78
+      ],
+      [
+        78,
+        86
+      ]
+    ],
+    "brake": 70,
+    "feet_home": 86,
+    "identical_until": 33,
+    "identical_from": 96,
+    "return_to_rest": 108,
+    "loop": false
+  },
+  "evidence": {
+    "views": [
+      "proof/game.mp4",
+      "proof/close.mp4"
+    ],
+    "sheet": "proof/contact.jpg",
+    "checks": "proof/checks.json",
+    "resolution": [
+      1600,
+      960
+    ],
+    "frames_per_view": 436,
+    "fps": 60,
+    "repeat_per_pose": [
+      1,
+      3
+    ],
+    "offline_only": true,
+    "game_distance_camera": "3.5 m nominal, 45 cm offset, 30 deg, follows 52% of Kael displacement",
+    "other_camera": "fixed high angle",
+    "contact_hz": 480,
+    "intersection_hz": 480,
+    "torso_proxy": "Reference point on the root projected onto the convex hull of planted foot centres, not a dynamic COM estimate.",
+    "contact_vertices_per_foot": 24,
+    "contact_below_mm": 0.5,
+    "sensitivity_hz": [
+      30,
+      60,
+      120
+    ],
+    "target_delay_ticks": [
+      0,
+      1
+    ],
+    "sensitivity_reference_hz": 960
+  },
+  "game_export": null,
+  "engine": "UE 5.9.0 pending",
+  "rattoppo_available": false,
+  "pending": [
+    "Qualità A/B",
+    "Sviluppo update order, motion, reach, facing, impact and foot markers, interruptions and input",
+    "Brendon format and rate before export",
+    "UE reimport, attachment, camera, misses, ground contact and input at 30/60 Hz"
+  ],
+  "revision": 2,
+  "reservation": "https://github.com/eidolon-game/eidolon-main/issues/239",
+  "local_scene_sha256": "9676a09c4984e86e2d9ffac859a256b587c5c2d82a588e839249051b3adc72aa",
+  "contact_study": {
+    "reservation": "https://github.com/eidolon-game/eidolon-main/issues/239#issuecomment-7970261251",
+    "base_commit": "50c7269e387f8b1c70a1507e458b56f6cd7289e5",
+    "source_action": "B_Crawler_Pursuit",
+    "source_file_sha256": "91bf1ed37b5623309907e4aadbdb26f3480c7141ac42071f5723ff85413e0edb",
+    "file": "ContactStudy.blend",
+    "sha256": "e5f69f91d6449a5cc3d70243893a87c700dbad3ccf471c5e19ab610d1ab32fd2",
+    "actions": [
+      "A_Lag_Pursuit",
+      "B_Lag_Plant"
+    ],
+    "keys_hz": 480,
+    "timeline_hz": 60,
+    "frames_inclusive": [
+      0,
+      108
+    ],
+    "target_delay_ticks": 1,
+    "root_extraction": false,
+    "actor_track": "Study only. Both actions include matching object motion. Never add the actor track twice.",
+    "correction": "World-space ankle and foot yaw lock below 1.5 mm. Two-bone IK. Fade over airborne interval, guard remaining reach.",
+    "contact_band_mm": 0.5,
+    "reimport_bvh_and_separation_hz": 480,
+    "foot_review_hz": 960,
+    "videos": [
+      "proof/lag_game.mp4",
+      "proof/lag_close.mp4"
+    ],
+    "detail_camera": "Follows smoothed thorax. 2x insert on F17-21 and F29-43.",
+    "video_fps": 60,
+    "frames_per_view": 436,
+    "repeat_per_pose": [
+      1,
+      3
+    ],
+    "checks": "proof/lag.json",
+    "local_paired_scene": "UnTick_R02.blend",
+    "paired_scene_errors_and_sha256": {
+      "K": 2.094049502687767e-07,
+      "A": 5.9604643443122995e-08,
+      "B": 5.960464477539063e-08,
+      "sha256": "e723a9a72b2ac4b503acd4224c099ba40595f1e30c7cd079c4fe2ec9ffd060c2"
+    }
+  }
+}

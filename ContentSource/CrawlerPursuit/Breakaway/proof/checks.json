@@ -1,0 +1,335 @@
+{
+  "source": "fec926e6583b9f095269be0893b5ec4fba595244b3ad778380e4f1b758a3f2a8",
+  "cpp": [
+    {
+      "key": "Mancato",
+      "hz": 30,
+      "windup_ticks": 17,
+      "first_step": 1,
+      "last_step": 40,
+      "next_warning": 42,
+      "advance_cm": 234.30272,
+      "damage_attempts": 0
+    },
+    {
+      "key": "Carico",
+      "hz": 30,
+      "windup_ticks": 17,
+      "first_step": 3,
+      "last_step": 43,
+      "next_warning": 45,
+      "advance_cm": 244.30272,
+      "damage_attempts": 1
+    },
+    {
+      "key": "Sollevato",
+      "hz": 30,
+      "windup_ticks": 17,
+      "first_step": 9,
+      "last_step": 48,
+      "next_warning": 50,
+      "advance_cm": 234.30272,
+      "damage_attempts": 1
+    },
+    {
+      "key": "Ritorno",
+      "hz": 30,
+      "windup_ticks": 17,
+      "first_step": 14,
+      "last_step": 52,
+      "next_warning": 53,
+      "advance_cm": 229.30272,
+      "damage_attempts": 1
+    },
+    {
+      "key": "Mancato",
+      "hz": 60,
+      "windup_ticks": 33,
+      "first_step": 1,
+      "last_step": 79,
+      "next_warning": 81,
+      "advance_cm": 234.30272,
+      "damage_attempts": 0
+    },
+    {
+      "key": "Carico",
+      "hz": 60,
+      "windup_ticks": 33,
+      "first_step": 4,
+      "last_step": 85,
+      "next_warning": 86,
+      "advance_cm": 244.30272,
+      "damage_attempts": 1
+    },
+    {
+      "key": "Sollevato",
+      "hz": 60,
+      "windup_ticks": 33,
+      "first_step": 16,
+      "last_step": 94,
+      "next_warning": 96,
+      "advance_cm": 234.30272,
+      "damage_attempts": 1
+    },
+    {
+      "key": "Ritorno",
+      "hz": 60,
+      "windup_ticks": 33,
+      "first_step": 28,
+      "last_step": 104,
+      "next_warning": 105,
+      "advance_cm": 229.30272,
+      "damage_attempts": 1
+    },
+    {
+      "key": "Mancato",
+      "hz": 120,
+      "windup_ticks": 67,
+      "first_step": 1,
+      "last_step": 157,
+      "next_warning": 159,
+      "advance_cm": 234.30272,
+      "damage_attempts": 0
+    },
+    {
+      "key": "Carico",
+      "hz": 120,
+      "windup_ticks": 67,
+      "first_step": 7,
+      "last_step": 169,
+      "next_warning": 170,
+      "advance_cm": 244.30272,
+      "damage_attempts": 1
+    },
+    {
+      "key": "Sollevato",
+      "hz": 120,
+      "windup_ticks": 67,
+      "first_step": 32,
+      "last_step": 188,
+      "next_warning": 190,
+      "advance_cm": 234.30272,
+      "damage_attempts": 1
+    },
+    {
+      "key": "Ritorno",
+      "hz": 120,
+      "windup_ticks": 67,
+      "first_step": 55,
+      "last_step": 207,
+      "next_warning": 208,
+      "advance_cm": 229.30272,
+      "damage_attempts": 1
+    }
+  ],
+  "pairs": {
+    "Mancato": {
+      "skin": {
+        "extent": [
+          0.4957367651538654,
+          1.9566765879764274
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.0728836059570312e-06,
+        "span": [
+          85,
+          176
+        ]
+      },
+      "pair": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": null,
+        "at": null,
+        "exit_mm": 634.454333075289,
+        "stance_mm": 0.00036019363370626316,
+        "min_support": 3,
+        "raw_stance_mm": 1173.0272050738324,
+        "sword_hits": [],
+        "margin_y_at_97_mm": 1295.0226470720452,
+        "reopen": 0.0,
+        "drift_mm": 0.00036251859023212954
+      },
+      "gait": {
+        "min_z_mm": -0.08234195411205292,
+        "drift_mm": 0.423030466340996,
+        "worst": [
+          99.8125,
+          106.0
+        ]
+      },
+      "first": 98,
+      "end": 176,
+      "turn": 180,
+      "A": {
+        "wrist_step_mm": 78.61773479554729,
+        "tip_step_mm": 627.4386224923604,
+        "prefix_error": 0.0,
+        "suffix_error": 0.0
+      },
+      "B": {
+        "wrist_step_mm": 81.44910811334485,
+        "tip_step_mm": 132.72072963917518,
+        "prefix_error": 0.0,
+        "suffix_error": 0.0
+      }
+    },
+    "Carico": {
+      "skin": {
+        "extent": [
+          0.4799340168641394,
+          1.8113987235846962
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.0952353477478027e-06,
+        "span": [
+          99,
+          182
+        ]
+      },
+      "pair": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.019144554244121537,
+        "at": 97.0,
+        "exit_mm": 634.4543314579578,
+        "stance_mm": 0.00026804223936712293,
+        "min_support": 3,
+        "raw_stance_mm": 1363.0272026896466,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -38.245194988007604,
+        "reopen": 0.0,
+        "drift_mm": 0.00034050399075610745
+      },
+      "gait": {
+        "min_z_mm": -0.08266046643257141,
+        "drift_mm": 0.43085353479631106,
+        "worst": [
+          113.8125,
+          120.0
+        ]
+      },
+      "first": 101,
+      "end": 182,
+      "turn": -180,
+      "A": {
+        "wrist_step_mm": 72.15453438055114,
+        "tip_step_mm": 625.8888340033612,
+        "prefix_error": 0.0,
+        "suffix_error": 0.0
+      },
+      "B": {
+        "wrist_step_mm": 72.15438562115166,
+        "tip_step_mm": 119.6244871243323,
+        "prefix_error": 0.0,
+        "suffix_error": 0.0
+      }
+    },
+    "Sollevato": {
+      "skin": {
+        "extent": [
+          0.49573683076673275,
+          1.960613526489575
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.0132789611816406e-06,
+        "span": [
+          111,
+          191
+        ]
+      },
+      "pair": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.019144554244121537,
+        "at": 97.0,
+        "exit_mm": 634.454333075289,
+        "stance_mm": 0.00030747183563459995,
+        "min_support": 3,
+        "raw_stance_mm": 1623.027193152903,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -38.24508802436832,
+        "reopen": 0.0,
+        "drift_mm": 0.00036251859023212954
+      },
+      "gait": {
+        "min_z_mm": -0.08234195411205292,
+        "drift_mm": 0.423030466340996,
+        "worst": [
+          125.8125,
+          132.0
+        ]
+      },
+      "first": 113,
+      "end": 191,
+      "turn": 180,
+      "A": {
+        "wrist_step_mm": 354.0798254968039,
+        "tip_step_mm": 1363.4416298593153,
+        "prefix_error": 0.0,
+        "suffix_error": 0.0
+      },
+      "B": {
+        "wrist_step_mm": 85.64416225759892,
+        "tip_step_mm": 118.29387930559764,
+        "prefix_error": 0.0,
+        "suffix_error": 0.0
+      }
+    },
+    "Ritorno": {
+      "skin": {
+        "extent": [
+          0.47993403951220653,
+          1.8258160795193104
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.043081283569336e-06,
+        "span": [
+          122,
+          201
+        ]
+      },
+      "pair": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.019132332454319112,
+        "at": 97.0,
+        "exit_mm": 634.4543314579578,
+        "stance_mm": 0.0003686343693468516,
+        "min_support": 3,
+        "raw_stance_mm": 1933.0271955370886,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -38.24508802436832,
+        "reopen": 0.0,
+        "drift_mm": 0.00034050399075610745
+      },
+      "gait": {
+        "min_z_mm": -0.08266046643257141,
+        "drift_mm": 0.43085353479631106,
+        "worst": [
+          136.8125,
+          143.0
+        ]
+      },
+      "first": 125,
+      "end": 201,
+      "turn": -180,
+      "A": {
+        "wrist_step_mm": 187.9036880155454,
+        "tip_step_mm": 1052.6585704856059,
+        "prefix_error": 0.0,
+        "suffix_error": 0.0
+      },
+      "B": {
+        "wrist_step_mm": 72.15438562115159,
+        "tip_step_mm": 109.3971548630641,
+        "prefix_error": 0.0,
+        "suffix_error": 0.0
+      }
+    }
+  }
+}
