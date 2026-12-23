@@ -80,7 +80,7 @@ class Review(unittest.TestCase):
             self.assertNotEqual(rows['UE.'+clip]['fonte'],rows['scena.'+clip]['fonte'])
 
     def test_updated_sequences(self):
-        for key,code in [('ripeti','208C'),('devia','208C'),('bersaglio','236M'),('varco.armato','214A')]:
+        for key,code in [('ripeti','208C'),('devia','208C'),('bersaglio','236M'),('varco.armato','214A'),('salto.corsa','212J'),('passo','226W'),('C','208E')]:
             rec,=[r for r in self.rows if r['caso']=='locale.'+key]
             self.assertEqual(rec['esito'],m.BL)
             self.assertEqual(rec['prova'].split()[0],code)

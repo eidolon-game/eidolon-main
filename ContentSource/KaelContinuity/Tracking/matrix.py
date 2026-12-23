@@ -182,15 +182,26 @@ def pending():
         (G,'varco.armato','attraversamento armato','perno, centro, corsie parallele e ripasso','spada / battente della sala #244',213,'distinguere mesh della sala da studio e scarto immediato'),
         (K,'salto.corsa','stacco in corsa e ricontatto anticipato','rilascio, appoggio, ripartenza','suole / piano',211,'raccordare la traiettoria in movimento ai campioni della traccia Windows')]:
         done={
+            'salto.corsa':('212J','R02 17 · #151','155 cm/s su campioni Windows, 400, 650, arrivo previsto a 600 ms, appoggi sotto 0,53 mm'),
             'ripeti':('208C','R02 47','secondo impulso F120, F122 o F126 solo se consentito, timer C++ isolato'),
             'devia':('208C','R02 47','27 percorsi con quattro accelerazioni simulate e neutro, variazione angolare fino a 5,30°'),
             'bersaglio':('236M','22 + R02 17','110, 117, 123 cm, passo laterale al morso, uscita da 138 a 154 cm'),
             'varco.armato':('214A','rigido sala #246 + R02 17 + Valdris #115','spada 41 → 0 percorsi con incrocio, 69 scomparse su 99, corpo intero al centro da 350 cm')}
-        if key in done:
-            code,rig,limit=done[key]
-            row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
-        else:
-            row(who,'locale.'+key,move,release,pair,'in lavorazione','Animazione · '+test,ticket,source='#211/7993699365 + #207/7990878312 + #244',group='studio locale')
+        code,rig,limit=done[key]
+        row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+
+def followup():
+    for who,case,move,release,pair,code,rig,limit in [
+        (K,'locale.passo','cammino a 87,2 cm/s → ripresa del ciclo','ciclo da 25/24 o 1 s, verifica al confine dello stop','stivali / appoggi / segnale','226W','R02 17 · Walk, #252','0,234 mm nella fascia di 2 mm, anticipo di 54,17 ms della soglia, ascolto da verificare'),
+        ('env_asset_door_frame','locale.C','distacco da parete → rotazione → arco','tre corsie e arresto prima del varco','Kael / muro / pietra / uscita','208E','rigido #113 + R02 17','Y 481/500/519, oltre 40 cm di margine nei campioni, nessun viaggio eseguito')]:
+        row(who,case,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+    for who,key,move,release,pair,test in [
+        ('GuildDesk.glb','DE','arrivo al banco → rapporto → distacco','fermata, interruzione, ripresa','Kael / banco #139 e registro #141','visuale e ingombro durante il rapporto, nessun funzionario sostitutivo'),
+        ('GuildBunk.glb','FG','arrivo in corsia → individuazione → esame','annulla e torna alla cuccetta assegnata','Kael / letti #137 e lume #152','sguardo e distanza su entrambi i lati, senza inventare una posa distesa'),
+        ('env_asset_veyr_drawing','J','ispezione del disegno','uscita anticipata e rilettura','Kael / figura con spada','verificare orientamento al foglio e visibilità'),
+        ('env_asset_veyr_folded_clothes','K','esame della manica','interruzione prima della risposta','Kael / bordo del capo','ritrovare la manica sulla sedia'),
+        ('env_asset_veyr_birth_record','L','lettura del registro già aperto','uscita senza conferma e ripresa','Kael / pagina destra','allineare il volto al campo di testo libero')]:
+        row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,207,group='studio locale')
 
 def gameplay():
     runtime=content(RUNTIME,PREVIEW)
@@ -471,7 +482,7 @@ def other_contracts():
 def generate():
     for mapping in (ROWS,ASSETS,FILES,PACKS):
         mapping.clear()
-    for collect in [proofs,gameplay,pending,catalogues,encounters,narrative,inventory,other_contracts]:
+    for collect in [proofs,gameplay,pending,catalogues,encounters,narrative,inventory,other_contracts,followup]:
         collect()
     buf=io.StringIO()
     table=csv.DictWriter(buf,fieldnames=ROWS[0],delimiter='\t',lineterminator='\n')
@@ -484,8 +495,8 @@ def generate():
     # Related Blender cases are context only. Integration has its own status.
     relations={
         'Q.fermo':['208Q'],'Q.lato':['208Q'],'Q.indietro':['208R'],'Q.freno':['208','208F'],'Q.ostacolo':['208O'],'Q.uscita':['232','232H'],
-        'Q.rifiuto':['208Q'],'Q.ripetuta':['208'],'movimento':['208','212','226'],
-        'sprint':['230','214S'],'volo':['212'],'guardia':['236G'],'ferita':['236','236R','236G'],
+        'Q.rifiuto':['208Q'],'Q.ripetuta':['208'],'movimento':['208','212','226','226W','208E'],
+        'sprint':['230','214S'],'volo':['212','212J'],'guardia':['236G'],'ferita':['236','236R','236G'],
         'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
         'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],

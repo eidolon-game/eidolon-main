@@ -284,6 +284,30 @@
       "sha": "43eca1b99a7953f45e57b782d70b147ee1c5c8de",
       "source": "ContentSource/GrateOpening/Armed/studio.blend",
       "comment": 7993727160
+    },
+    "212J": {
+      "pr": 212,
+      "issue": 211,
+      "branch": "codex/kael-passo-svolta-salto",
+      "sha": "841c8275ad95715ae706184f570e48e4c3a439ea",
+      "source": "ContentSource/KaelPivot/RunningJump/studio.blend",
+      "comment": 7994307099
+    },
+    "208E": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "11070d6917270a417b527ec9cd3dc89afbff1a03",
+      "source": "ContentSource/KaelContinuity/Arch/studio.blend",
+      "comment": 7994357774
+    },
+    "226W": {
+      "pr": 226,
+      "issue": 225,
+      "branch": "codex/kael-svolta-continua-01",
+      "sha": "72bbd265ca1846de17e7e11df2902ff4f304c766",
+      "source": "ContentSource/KaelArc/WalkClock/studio.blend",
+      "comment": 7994408843
     }
   },
   "decisions": {
@@ -315,7 +339,9 @@
     "passi": "250#issuecomment-7993466778",
     "varco": "213#issuecomment-7992337352",
     "radice": "244#issuecomment-7993397719",
-    "salto_corsa": "211#issuecomment-7993699365"
+    "salto_corsa": "211#issuecomment-7993699365",
+    "passo_tecnico": "250#issuecomment-7993597753",
+    "riscontro_passo": "250#issuecomment-7994412713"
   },
   "scene": {
     "revision": "85f59d4f70c459d58480673b0439415c10b3e83c",
