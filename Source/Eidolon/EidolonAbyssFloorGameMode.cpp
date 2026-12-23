@@ -1,4 +1,7 @@
 #include "EidolonAbyssFloorGameMode.h"
+#if UE_BUILD_DEVELOPMENT
+#include "Private/FirstDescentScene/FirstDescentSceneComponent.h"
+#endif
 
 #include "EidolonCampaignSubsystem.h"
 #include "World/EidolonCampaignProbe.h"
@@ -38,8 +41,11 @@ namespace
 
     const TCHAR* FloorText(const TCHAR* English, const TCHAR* Italian)
     {
-        return FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName()
-            == TEXT("it") ? Italian : English;
+        bool bItalian = FInternationalization::Get().GetCurrentLanguage()->GetTwoLetterISOLanguageName() == TEXT("it");
+#if UE_BUILD_DEVELOPMENT
+        bItalian = UFirstDescentSceneComponent::Italian(bItalian);
+#endif
+        return bItalian ? Italian : English;
     }
 
     template <typename ActorType>
@@ -116,6 +122,7 @@ void AEidolonAbyssFloorGameMode::StartPlay()
             return;
         }
         Minute.Emplace();
+        UFirstDescentSceneComponent::Install(Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0)));
         SetActorTickEnabled(true);
     }
 #endif
@@ -155,6 +162,10 @@ void AEidolonAbyssFloorGameMode::StartPlay()
 #if UE_BUILD_DEVELOPMENT
 void AEidolonAbyssFloorGameMode::LogMinute(const TCHAR* Event, const AActor& Actor) const
 {
+    auto* Player = Cast<AEidolonCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+    if (FCString::Strcmp(Event, TEXT("entry")) == 0) UFirstDescentSceneComponent::Install(Player);
+    if (FCString::Strcmp(Event, TEXT("exit")) == 0)
+        if (auto* Scene = UFirstDescentSceneComponent::Find(Player)) Scene->Exited();
     const FVector P = Actor.GetActorLocation();
     UE_LOG(LogTemp, Display, TEXT("EIDOLON_MINUTE event=%s t=%.4f x=%.2f y=%.2f id=%u"),
            Event, Minute->Elapsed(), P.X, P.Y, Actor.GetUniqueID());
@@ -295,6 +306,8 @@ void AEidolonAbyssFloorGameMode::SpawnNextCrawler()
             }
             bCreditObjective = false;
             LogMinute(TEXT("spawn"), *ActiveCrawler);
+            if (auto* Scene = UFirstDescentSceneComponent::Find(UGameplayStatics::GetPlayerCharacter(this, 0)))
+                Scene->Spawned(*ActiveCrawler);
         }
 #endif
         ActiveCrawler->Configure(TEXT("first_descent_crawler"), 1, bCreditObjective);
@@ -318,6 +331,9 @@ void AEidolonAbyssFloorGameMode::ConfirmCrawlerDefeat(AEidolonArenaEnemy& Crawle
             LogMinute(TEXT("defeat"), Crawler);
             ActiveCrawler = nullptr;
             SetGateOpen(true);
+            if (Gate.IsValid())
+                if (auto* Scene = UFirstDescentSceneComponent::Find(UGameplayStatics::GetPlayerCharacter(this, 0)))
+                    Scene->Opened(Grate.Get(), Gate->GetActorLocation(), Crawler.GetUniqueID());
         }
         return;
     }
@@ -505,6 +521,13 @@ FString AEidolonAbyssFloorGameMode::MinutePrompt() const
             return FString::Printf(TEXT("%s (%d s)"), Hint, Remaining);
         }
         return FloorText(TEXT("Step forward and stop."), TEXT("Fai un passo avanti e fermati."));
+    }
+    if (Current == Phase::Ready || Current == Phase::Encounter)
+    {
+        const auto* Scene = UFirstDescentSceneComponent::Find(UGameplayStatics::GetPlayerCharacter(this, 0));
+        if (Scene && !Scene->CanFight())
+            return FloorText(TEXT("Test blocked. Check sword, grip and attack clip."),
+                             TEXT("Prova bloccata. Controlla spada, presa e clip di attacco."));
     }
     if (Current == Phase::Ready)
         return FloorText(TEXT("Wake the Crawler (E / X)."), TEXT("Risveglia lo Strisciante (E / X)."));
