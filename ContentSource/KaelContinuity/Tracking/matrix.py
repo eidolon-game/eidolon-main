@@ -101,6 +101,7 @@ def proofs():
         ('208H',K,'R02 47 + 17','spalle → gomito → polso → apertura dita','atterraggio e distensione','dita / abiti','su 17 dita solidali, orlo R02'),
         ('208Q',K,'R02 47','da fermo → Q → ricezione → riposo','0°, ±45°, ±90°, partenza F102 → F114','suole / piano / moto esterno','stessa azione locale su cinque traiettorie, yaw simulato fino a 540°/s'),
         ('208F',K,'R02 47','corsa → Q durante frenata → volo → riposo','F73, F78 e F83 senza attesa','suole / piano / schivata','tre interruzioni su traiettoria preparata'),
+        ('208R',K,'R02 47','Q nel settore posteriore → rotazione → trasferimento del peso','±135° e mezzo giro in entrambi i versi, primo appoggio F115','stivali / suolo / mano sinistra / pantaloni','vettore e verso imposti, yaw dell’attore simulato'),
         ('208O',K,'R02 47 + rigido #113','Q da fermo → arresto vicino alla parete → ricezione corta','F105 −5°, F108 0°, F111 +5°','capsula / pietra / suole','parete nota a F102, arresto integrale ipotizzato, scorrimento UE da verificare'),
         ('232',K,'R02 17','Q → W diritto → corsa','F120 → F128 destro → F146','punta sinistra / piano','accelerazione proposta'),
         ('232H',K,'R02 47 + 17','riapertura → W → ciclo delle braccia','F120 → F146','dita / corpo / suole','comando simulato, solo diritto'),
@@ -141,6 +142,7 @@ def gameplay():
         ('Q.fermo','Q da fermo, fallback avanti','lancio → aria → atterraggio','suolo','misurare perdita di appoggio a velocità iniziale zero'),
         ('Q.lato','Q laterale e diagonale sui due lati','ultimo input normalizzato → cambio input in aria','capsula / mondo','yaw, velocità e AirControl 0,25'),
         ('Q.freno','Q durante frenata','sostituzione XY/Z senza attesa','suole / piano','misurare interruzione prima dell’arresto'),
+        ('Q.indietro','Q diagonale posteriore e indietro','rotazione in volo → primo e secondo appoggio','corpo / terreno','verificare input memorizzato, verso del mezzo giro, yaw e angolo reale ai contatti'),
         ('Q.ostacolo','Q contro parete','interruzione → recupero raccorciato','corpo / pietra','tracciare primo sweep, componente tangente e ritorno al controllo'),
         ('Q.uscita','rilascio e deviazione','uscita dal recupero prima di Idle','W / muro','misurare arresto fisico e sostituire la traiettoria preparata'),
         ('Q.rifiuto','in aria, parata, stamina <25, invulnerabilità, sconfitta','nessuna coda, nuovo Started','Q / B','tracciare primo impulso valido e spesa, 30 e 60 fps'),
@@ -162,8 +164,6 @@ def gameplay():
         ('fine','danno non letale → preparazione mantenuta','sconfitta → Destroy, stop se Kael assente','nessuna morte differita implicita',209)]:
         row(C,case,move,out,contact,BLOCK,'Sviluppo + Brendon · tempo effettivo, segnali residui e resa a 30/60',ticket,source='#209/7987199707',group='runtime')
     row(G,'uscita','sgancio → interruzione vicino al perno','cambio direzione, salvataggio e ripasso','Kael / varco',BLOCK,'Sviluppo · confermare scomparsa e ripristino, evitare un secondo segnale',213,group='runtime')
-    row(K,'Q.indietro','Q obliqua indietro e all’indietro','rotazione in volo → appoggio','corpo / terreno',TODO,
-        'evitare di ripiegare la traiettoria preparata sulla capsula oltre 90°',207,source=PREVIEW+':'+RUNTIME,group='studio successivo')
     clips=data(CAT,PREVIEW)
     for clip in clips['clips']:
         code=clip['id']
@@ -426,7 +426,7 @@ def generate():
     ids={r['asset']:r['classe'] for r in ROWS if r['classe'] in [AN,REC,FIX] and r['tipo'] not in ['impronta','file']}
     # Related Blender cases are context only. Integration has its own status.
     relations={
-        'Q.fermo':['208Q'],'Q.lato':['208Q'],'Q.freno':['208','208F'],'Q.ostacolo':['208O'],'Q.uscita':['232','232H'],
+        'Q.fermo':['208Q'],'Q.lato':['208Q'],'Q.indietro':['208R'],'Q.freno':['208','208F'],'Q.ostacolo':['208O'],'Q.uscita':['232','232H'],
         'Q.rifiuto':['208Q'],'Q.ripetuta':['208'],'movimento':['208','212','226'],
         'sprint':['230','214S'],'volo':['212'],'guardia':['236G'],'ferita':['236','236R','236G'],
         'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],

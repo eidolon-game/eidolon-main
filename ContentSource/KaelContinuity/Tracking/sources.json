@@ -212,13 +212,21 @@
       "sha": "dc3e0d750e0ec383c47eab4ef78ba00ac92cf6cd",
       "source": "ContentSource/KaelContinuity/Obstacle/studio.blend",
       "comment": 7989747749
+    },
+    "208R": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "5721e8f575d30f31d43c9a28ee9ee582822eab06",
+      "source": "ContentSource/KaelContinuity/Rear/studio.blend",
+      "comment": 7989965160
     }
   },
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
     "Strisciante": "209#issuecomment-7987199707",
-    "integrazione": "91",
+    "integrazione": "91#issuecomment-7988948409",
     "spada": "114",
     "porta": "126",
     "Riven": "196",

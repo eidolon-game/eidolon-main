@@ -1,10 +1,9 @@
 {
   "summary": {
-    "rows": 974,
+    "rows": 975,
     "types": {
-      "sequenza": 32,
-      "runtime": 38,
-      "studio successivo": 1,
+      "sequenza": 33,
+      "runtime": 39,
       "contratto": 17,
       "proposta": 53,
       "asset": 65,
@@ -23,13 +22,13 @@
       "luogo": 22
     },
     "levels": {
-      "da fare": 5,
+      "da fare": 4,
       "in lavorazione": 0,
-      "verificato in Blender": 32,
+      "verificato in Blender": 33,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
-      "bloccato": 756,
+      "bloccato": 757,
       "non applicabile": 181
     },
     "catalog": {
@@ -37,7 +36,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 30,
+    "packages": 31,
     "verified_ids": [
       "ValdrisRecruitSword.glb",
       "abyss_001_grate",
@@ -51,12 +50,12 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "6653df00384ba7f8c0030ef8a3cfb874b148743d142b2d80142e3e38f6c6c757",
+  "matrix_sha256": "1897378fa2ba9a88838495288396570906bd72cdd035de36445605fb1ab937be",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
     "Strisciante": "209#issuecomment-7987199707",
-    "integrazione": "91",
+    "integrazione": "91#issuecomment-7988948409",
     "spada": "114",
     "porta": "126",
     "Riven": "196",
@@ -670,6 +669,26 @@
         "ContentSource/KaelContinuity/Obstacle/proof/game.mp4": "72eaddc37c863c25f4e98fb7f0627772b8e48f8d200db301f0509d358fc28153",
         "ContentSource/KaelContinuity/Obstacle/proof/close.mp4": "15ae58f1933bf87a1904f85f8c9aa664e443befe56895db3e5c1878755d64421"
       }
+    },
+    "208R": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "5721e8f575d30f31d43c9a28ee9ee582822eab06",
+      "source": "ContentSource/KaelContinuity/Rear/studio.blend",
+      "comment": 7989965160,
+      "sha256": "a0510edce93d384c37753b5826227582f52b7a601b9a713a7411a0bc924b70d3",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7989965160",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/5721e8f575d30f31d43c9a28ee9ee582822eab06/ContentSource/KaelContinuity/Rear/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/5721e8f575d30f31d43c9a28ee9ee582822eab06/ContentSource/KaelContinuity/Rear/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/5721e8f575d30f31d43c9a28ee9ee582822eab06/ContentSource/KaelContinuity/Rear/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/5721e8f575d30f31d43c9a28ee9ee582822eab06/ContentSource/KaelContinuity/Rear/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Rear/studio.blend": "a0510edce93d384c37753b5826227582f52b7a601b9a713a7411a0bc924b70d3",
+        "ContentSource/KaelContinuity/Rear/proof/checks.json": "7c939adee019c2c9d798755d4a340b005f90f1a50b98d455cece76838d12bc54",
+        "ContentSource/KaelContinuity/Rear/proof/game.mp4": "05bcf7f42c8d995fc047ba3cf001786d0a5b3ac31a2905d145a63fa00a744038",
+        "ContentSource/KaelContinuity/Rear/proof/close.mp4": "2e14cacca30ee5e1c27f7a6e986b8837cb7eaeba03ed3c0b9853edc93217db71"
+      }
     }
   },
   "sources": {
@@ -760,6 +779,9 @@
     ],
     "Q.lato": [
       "208Q"
+    ],
+    "Q.indietro": [
+      "208R"
     ],
     "Q.freno": [
       "208",

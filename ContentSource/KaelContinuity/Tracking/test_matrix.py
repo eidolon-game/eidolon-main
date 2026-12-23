@@ -49,11 +49,11 @@ class Review(unittest.TestCase):
             self.assertEqual(len(runtime),1,case)
             self.assertIn(runtime[0]['esito'],[m.BLOCK,m.TODO])
             self.assertTrue(all(c in m.PACKS for c in studies))
-        for case in ('208Q','236G','208F','208O'):
+        for case in ('208Q','236G','208F','208O','208R'):
             self.assertEqual(sum(r['caso']==case and r['esito']==m.BL for r in self.rows),1)
 
     def test_interrupted_actions(self):
-        for case,required in [('Q.freno','208F'),('Q.ostacolo','208O'),('Abisso 2 · OssuaryTick','216P')]:
+        for case,required in [('Q.freno','208F'),('Q.indietro','208R'),('Q.ostacolo','208O'),('Abisso 2 · OssuaryTick','216P')]:
             self.assertIn(required,self.report['related_studies_only'][case])
             self.assertTrue(any(r['caso']==case and r['esito']==m.BLOCK for r in self.rows))
         self.assertEqual({r['asset'] for r in self.rows if r['caso']=='216P' and r['esito']==m.BL},
