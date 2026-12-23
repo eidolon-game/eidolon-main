@@ -46,6 +46,12 @@ namespace
             ? LoadObject<T>(nullptr, *(Path + TEXT(".") + Name)) : nullptr;
     }
 
+    bool EntryCameraTrial()
+    {
+        static const bool Enabled = FParse::Param(FCommandLine::Get(), TEXT("EidolonSceneCameraC"));
+        return Enabled;
+    }
+
     bool Requested()
     {
         const auto& Probe = EidolonCampaignProbe::Get();
@@ -92,7 +98,8 @@ void UFirstDescentSceneComponent::Setup(AEidolonCharacter& Player)
     Hero = &Player;
     bDiagnose = FParse::Param(FCommandLine::Get(), TEXT("EidolonMeasure"));
     bOriginalCamera = FParse::Param(FCommandLine::Get(), TEXT("EidolonSceneCameraA"));
-    Event(TEXT("begin"), bOriginalCamera ? TEXT("camera_A") : TEXT("camera_B"));
+    Event(TEXT("begin"), bOriginalCamera ? TEXT("camera_A")
+        : (EntryCameraTrial() ? TEXT("camera_C") : TEXT("camera_B")));
     auto* Body = Player.GetMesh();
     auto* Mesh = Body->GetSkeletalMeshAsset();
     Clips.SetNum(UE_ARRAY_COUNT(Names));
@@ -454,8 +461,15 @@ void UFirstDescentSceneComponent::Camera(FMinimalViewInfo& View)
         const double Side = FVector::DotProduct(View.Location - Centre, Right);
         const FVector Forward = View.Rotation.Vector();
         const double Pull = FMath::Max(0., FVector::DotProduct(Centre - View.Location, Forward) - 190.);
-        const FVector End = View.Location + Right * FMath::Max(0., Aim.Side - Side)
+        FVector End = View.Location + Right * FMath::Max(0., Aim.Side - Side)
             + Forward * FMath::Min(Pull, Aim.Forward);
+        Rules::EntryView Entry{End.X, End.Y, End.Z, 0., 0.};
+        if (EntryCameraTrial())
+        {
+            const FRotator Look = View.Rotation.GetNormalized();
+            Entry = Rules::FrameEntry(Entry, Centre.X, Centre.Y, Centre.Z, Look.Yaw, Look.Pitch, BattleWeight);
+            End = FVector(Entry.X, Entry.Y, Entry.Z);
+        }
         FCollisionQueryParams Query;
         Query.AddIgnoredActor(Hero.Get());
         FHitResult Hit;
@@ -463,7 +477,10 @@ void UFirstDescentSceneComponent::Camera(FMinimalViewInfo& View)
             ECC_Camera, FCollisionShape::MakeSphere(12.f), Query);
         if (!Blocked) View.Location = End;
         else if (!Hit.bStartPenetrating) View.Location = Hit.Location;
-        View.Rotation.Pitch = FMath::Clamp(View.Rotation.Pitch + Aim.Pitch, -89., 89.);
+        // Back off the added angles if the probe could only travel part of the way.
+        const double Travel = !Blocked ? 1. : (Hit.bStartPenetrating ? 0. : double(Hit.Time));
+        View.Rotation.Yaw += Travel * Entry.Yaw;
+        View.Rotation.Pitch = FMath::Clamp(View.Rotation.Pitch + Aim.Pitch + Travel * Entry.Pitch, -89., 89.);
     }
     if (bDiagnose)
         UE_LOG(LogTemp, Display, TEXT("EIDOLON_SCENE t=%.4f event=camera frame=%llu cm=%.2f eye=%s rot=%s fov=%.2f"),

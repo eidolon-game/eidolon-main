@@ -5,8 +5,10 @@ param(
     [Parameter(Mandatory=$true)][string]$Editor,
     [ValidateSet('it','en','default')][string]$Language = 'it',
     [switch]$Measure,
-    [switch]$CameraA
+    [switch]$CameraA,
+    [switch]$CameraC
 )
+if ($CameraA -and $CameraC) { throw 'Scegliere una sola camera. Senza opzioni si usa B.' }
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $head = git -C $root rev-parse HEAD
@@ -31,6 +33,7 @@ $arguments = @(
 )
 if ($Language -ne 'default') { $arguments += "-culture=$Language" }
 if ($CameraA) { $arguments += '-EidolonSceneCameraA' }
+if ($CameraC) { $arguments += '-EidolonSceneCameraC' }
 if ($Measure) { $arguments += '-EidolonMeasure' }
 Write-Output "HEAD $head"
 Write-Output "DLL SHA256 $((Get-FileHash -LiteralPath $module).Hash)"
