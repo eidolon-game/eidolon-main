@@ -202,15 +202,17 @@ def followup():
         ('env_asset_veyr_folded_clothes','K','esame della manica sul sedile','interruzione prima della risposta e ripresa','Kael / lino e bordo del polsino','208V','R02 17 + #157','tre ingressi. Supporto provvisorio e polsino immobile. Elara assente'),
         ('env_asset_veyr_birth_record','L','lettura del registro già aperto','uscita senza conferma e ripresa','Kael / tre punti del campo libero a destra','208V','R02 17 + #158','tre ingressi. Sei ordini di selezione e rilettura per J–L. Testo, Darius e salvataggio assenti')]:
         row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig=rig,source=PACKS[code]['blend'],group='sequenza')
+    for who,key,move,release,pair,code,limit in [
+        (K,'pesante','pesante → taglio → distensione','bersaglio fermo e in rincorsa, mancato e copertura','Kael / Valdris / Strisciante','208P','5 traiettorie preparate, scarto 0,296–0,390 mm. Danno al comando, taglio 416–462 ms dopo, scelta curva aperta'),
+        (C,'risposta','danno non letale → prosecuzione del preavviso','danno letale e rimozione immediata, rifiuto del leggero','lama / Strisciante / mandibole / stivale','234R','4 entrate fra 125 e 140 cm, ±12°, morso a F97. 30 prove C++ isolate. Nessun ritardo della risoluzione')]:
+        row(who,'locale.'+key,move,release,pair,BL,limit,proof=code,rig='R02 47 + 22 + Valdris #115',source=PACKS[code]['blend'],group='sequenza')
     for who,key,move,release,pair,test in [
-        (K,'pesante','attacco pesante → distensione','variare distanza, angolo e bersaglio mobile, mancato e copertura','Kael / spada / Strisciante','confrontare tempo del danno immediato in preview e possibile contatto senza modificare il timer'),
         (K,'ferita.uscita','ferita → ritorno al controllo','attacco, F o Q quando consentiti','Kael / Strisciante','cercare scatti di mani e appoggi nella sovrapposizione delle risposte'),
         (K,'sconfitta','salute esaurita → arresto','danno letale in difesa e durante il passo','Kael / morso / suolo','verificare separazione e appoggi senza ritardare la sconfitta'),
         (K,'sprint','corsa → sprint → corsa','rilascio e ingresso in guardia','Kael / terreno','verificare il passaggio 400–650 e il comando di guardia'),
         (K,'inversione','cambio input → frenata → nuova direzione','invertire asse e rilasciare','Kael / terreno','verificare traiettorie e appoggi fuori dal caso di Q'),
-        (C,'risposta','danno non letale → prosecuzione del preavviso','danno letale e rimozione immediata','lama / Strisciante / mandibole','verificare la continuità del segnale e la fine senza ritardi'),
         (C,'rincorsa','rientro dopo mancato → avvicinamento','inseguimento a 180 cm/s dopo superamento di soglia','Kael / Strisciante / terreno','collegare il caso in movimento alla rincorsa dopo il mancato')]:
-        row(who,'locale.'+key,move,release,pair,TODO,'Animazione · '+test,209 if who==C else 207,group='studio locale')
+        row(who,'locale.'+key,move,release,pair,'in lavorazione' if key=='ferita.uscita' else TODO,'Animazione · '+test,235 if key=='ferita.uscita' else 209 if who==C else 207,source='#235 · 7996449312' if key=='ferita.uscita' else '',group='studio locale')
 
 def gameplay():
     runtime=content(RUNTIME,PREVIEW)
@@ -510,6 +512,10 @@ def generate():
         'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
         'Abisso 3 · LintelMantis':['218','218P'],'Abisso 5 · MarrowRam':['220','220P'],
         'Abisso 7 · MortarLeech':['222','222P'],'Abisso 21 · MineBorer':['224','224P']}
+    relations['leggero']=['208A','234R']
+    relations['pesante']=['208P']
+    relations['fine']=['234R']
+    relations['impatto'].append('234R')
     relations['comandi']=['208D','208B','208V']
     for action in ('Dodge','Hit','Light','Jump'):
         relations['UE.'+action]=['208A']

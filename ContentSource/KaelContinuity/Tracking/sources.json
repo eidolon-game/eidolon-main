@@ -332,6 +332,22 @@
       "sha": "2a482d79be15f929677e5182542ff2c48dea4374",
       "source": "ContentSource/KaelContinuity/Evidence/studio.blend",
       "comment": 7995703536
+    },
+    "208P": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "3d7f705c9d3d2cfd87dd54d02805b5ccd5c76f56",
+      "source": "ContentSource/KaelContinuity/Heavy/studio.blend",
+      "comment": 7996195977
+    },
+    "234R": {
+      "pr": 234,
+      "issue": 233,
+      "branch": "codex/strisciante-preavviso-01",
+      "sha": "d00147a54f52bc85f66838d048b7ebc14744c804",
+      "source": "ContentSource/CrawlerWarning/Counter/studio.blend",
+      "comment": 7996556427
     }
   },
   "decisions": {

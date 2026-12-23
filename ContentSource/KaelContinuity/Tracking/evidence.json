@@ -2,7 +2,7 @@
   "summary": {
     "rows": 1010,
     "types": {
-      "sequenza": 57,
+      "sequenza": 59,
       "runtime": 43,
       "contratto": 17,
       "proposta": 53,
@@ -20,12 +20,12 @@
       "audio": 62,
       "set": 10,
       "luogo": 22,
-      "studio locale": 7
+      "studio locale": 5
     },
     "levels": {
-      "da fare": 7,
-      "in lavorazione": 0,
-      "verificato in Blender": 57,
+      "da fare": 4,
+      "in lavorazione": 1,
+      "verificato in Blender": 59,
       "pronto all’import": 0,
       "importato in UE": 0,
       "verificato in gameplay": 0,
@@ -37,7 +37,7 @@
       "statico interattivo": 38,
       "statico": 32
     },
-    "packages": 45,
+    "packages": 47,
     "verified_ids": [
       "GuildBunk.glb",
       "GuildDesk.glb",
@@ -57,7 +57,7 @@
       "env_asset_wall_stone"
     ]
   },
-  "matrix_sha256": "9482e0b1643823c678116aab0c97d72b6a6e1f3e712d4259725c3761c6f47295",
+  "matrix_sha256": "9ea7a2ebefa3cbc6830462efa546bb5e42e33b6efb348048bc6e590a15e64c9a",
   "decisions": {
     "indice": "207#issuecomment-7970778223",
     "Kael": "207#issuecomment-7987173296",
@@ -994,6 +994,46 @@
         "ContentSource/KaelContinuity/Evidence/proof/game.mp4": "ae905b71e92b304525b06101c91bc123a8021c9dc2532772f23b2ea7bb264e7f",
         "ContentSource/KaelContinuity/Evidence/proof/close.mp4": "859a454f75070f9feeda04417ba7f900dab39a8bbac9cd0239249b06edc93be4"
       }
+    },
+    "208P": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "3d7f705c9d3d2cfd87dd54d02805b5ccd5c76f56",
+      "source": "ContentSource/KaelContinuity/Heavy/studio.blend",
+      "comment": 7996195977,
+      "sha256": "f3987cfe5fa03a0a155002aa2ab32e09130b12d4875b23a35820119caacefbb4",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7996195977",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/3d7f705c9d3d2cfd87dd54d02805b5ccd5c76f56/ContentSource/KaelContinuity/Heavy/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/3d7f705c9d3d2cfd87dd54d02805b5ccd5c76f56/ContentSource/KaelContinuity/Heavy/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/3d7f705c9d3d2cfd87dd54d02805b5ccd5c76f56/ContentSource/KaelContinuity/Heavy/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/3d7f705c9d3d2cfd87dd54d02805b5ccd5c76f56/ContentSource/KaelContinuity/Heavy/proof/close.mp4",
+      "hashes": {
+        "ContentSource/KaelContinuity/Heavy/studio.blend": "f3987cfe5fa03a0a155002aa2ab32e09130b12d4875b23a35820119caacefbb4",
+        "ContentSource/KaelContinuity/Heavy/proof/checks.json": "351b55871c481f27c85c9c5efc5526ac0a6e1a32178badd14fa5deba483b8167",
+        "ContentSource/KaelContinuity/Heavy/proof/game.mp4": "b53624c0162f6d3ff2e1d0ba28fa58377b6d5d049dde205c0724eaa4522bda99",
+        "ContentSource/KaelContinuity/Heavy/proof/close.mp4": "955fb2cf246237280841f451fc4237c53e042dcad2d8e411c84d2cfca9bb20f7"
+      }
+    },
+    "234R": {
+      "pr": 234,
+      "issue": 233,
+      "branch": "codex/strisciante-preavviso-01",
+      "sha": "d00147a54f52bc85f66838d048b7ebc14744c804",
+      "source": "ContentSource/CrawlerWarning/Counter/studio.blend",
+      "comment": 7996556427,
+      "sha256": "f5d867e06a453317cb912503d939976d826b0b28ff98ae9bd418bf1bd7ac3019",
+      "delivery": "https://github.com/eidolon-game/eidolon-main/issues/233#issuecomment-7996556427",
+      "blend": "https://github.com/eidolon-game/eidolon-main/blob/d00147a54f52bc85f66838d048b7ebc14744c804/ContentSource/CrawlerWarning/Counter/studio.blend",
+      "checks": "https://github.com/eidolon-game/eidolon-main/blob/d00147a54f52bc85f66838d048b7ebc14744c804/ContentSource/CrawlerWarning/Counter/proof/checks.json",
+      "game": "https://github.com/eidolon-game/eidolon-main/blob/d00147a54f52bc85f66838d048b7ebc14744c804/ContentSource/CrawlerWarning/Counter/proof/game.mp4",
+      "close": "https://github.com/eidolon-game/eidolon-main/blob/d00147a54f52bc85f66838d048b7ebc14744c804/ContentSource/CrawlerWarning/Counter/proof/close.mp4",
+      "hashes": {
+        "ContentSource/CrawlerWarning/Counter/studio.blend": "f5d867e06a453317cb912503d939976d826b0b28ff98ae9bd418bf1bd7ac3019",
+        "ContentSource/CrawlerWarning/Counter/proof/checks.json": "9e2f08433574bb0b9ba2fc1a3960b6226560d4904a754265a40d3f346822ade8",
+        "ContentSource/CrawlerWarning/Counter/proof/game.mp4": "3577770e1d437f2cdcde79312142f74acc07ddf02fb931be614e44234a879323",
+        "ContentSource/CrawlerWarning/Counter/proof/close.mp4": "058f74234bd5d8b9197ecd5176d39eb93bd1ba74fdee2e3ac0dbaa11aa8916e5"
+      }
     }
   },
   "sources": {
@@ -1142,6 +1182,7 @@
       "228",
       "236R",
       "236G",
+      "234R",
       "236M"
     ],
     "vicino": [
@@ -1181,6 +1222,16 @@
     "Abisso 21 · MineBorer": [
       "224",
       "224P"
+    ],
+    "leggero": [
+      "208A",
+      "234R"
+    ],
+    "pesante": [
+      "208P"
+    ],
+    "fine": [
+      "234R"
     ],
     "comandi": [
       "208D",
