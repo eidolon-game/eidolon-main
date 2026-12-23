@@ -100,6 +100,8 @@ def proofs():
         ('208',K,'R02 17','corsa 400 → frenata → Q avanti → riposo','F72 → F102 → F115 → F162','suole / piano','moto esterno ipotetico'),
         ('208H',K,'R02 47 + 17','spalle → gomito → polso → apertura dita','atterraggio e distensione','dita / abiti','su 17 dita solidali, orlo R02'),
         ('208Q',K,'R02 47','da fermo → Q → ricezione → riposo','0°, ±45°, ±90°, partenza F102 → F114','suole / piano / moto esterno','stessa azione locale su cinque traiettorie, yaw simulato fino a 540°/s'),
+        ('208F',K,'R02 47','corsa → Q durante frenata → volo → riposo','F73, F78 e F83 senza attesa','suole / piano / schivata','tre interruzioni su traiettoria preparata'),
+        ('208O',K,'R02 47 + rigido #113','Q da fermo → arresto vicino alla parete → ricezione corta','F105 −5°, F108 0°, F111 +5°','capsula / pietra / suole','parete nota a F102, arresto integrale ipotizzato, scorrimento UE da verificare'),
         ('232',K,'R02 17','Q → W diritto → corsa','F120 → F128 destro → F146','punta sinistra / piano','accelerazione proposta'),
         ('232H',K,'R02 47 + 17','riapertura → W → ciclo delle braccia','F120 → F146','dita / corpo / suole','comando simulato, solo diritto'),
         ('230',K,'R02 17','400 → 650 → 400','Shift e rilascio','suole / piano','rampe da misurare'),
@@ -119,6 +121,8 @@ def proofs():
         ('214S',G,'rigido + R02 17','sprint 650 → varco → distacco','battuta breve F64, ripasso simulato','corpo / grata / pietra','29/54 richiedono scomparsa, nessuna predizione UE'),
         ('208W',P,'rigido + R02 47','dolore → appoggio → rilascio','77–80 cm, ±5° e uscita anticipata','palmo / parete / suole','posa proposta C3, senza traslazione della parete'),
         ('208G','ValdrisRecruitSword.glb','Valdris 02 #115 + R02 47','avvicinamento → serraggio → sollevamento → posa → rilascio','±24 mm e ±5°, interruzione F22, mancato','dita destre di Kael / cuoio / guardia / pomo','sostegno virtuale, nessun socket o attacco assegnato'),
+        ('216P','abyss_ossuary_tick','29 + R02 17','mira → passo di Kael → balzo → ferita → recupero 0,65 s','254,8 cm −7°, 274,4 cm 0°, 294 cm +7°','mandibola destra / stivale sinistro','passo concluso prima del colpo, mandibola 43–47 ms dopo Land ipotizzato'),
+        ('216P',K,'R02 17 + 29','Q laterale → balzo mancato → recupero 1,35 s','mira iniziale asse comune, Q a F40','Zecca / Kael mobile','mancato geometrico, segnale di danno e stato UE da verificare'),
         ('216W','abyss_ossuary_tick','29 + rigido #113','balzo → arresto su parete → assorbimento → Ready','137,2 cm −2°, 156,8 cm 0°, 196 cm +2°','mandibole / pietra / otto appoggi','parete calibrata, nessun giocatore presente'),
         ('216','abyss_ossuary_tick','29','preavviso → balzo mancato → appoggi','F39 → F58,2 → F62','otto zampe / terreno','corsa libera'),
         ('218','abyss_lintel_mantis','26','mensola → picchiata → recupero','uscita libera a 480 cm','lame / piano','a 320 cm resta alta'),
@@ -137,6 +141,7 @@ def gameplay():
         ('Q.fermo','Q da fermo, fallback avanti','lancio → aria → atterraggio','suolo','misurare perdita di appoggio a velocità iniziale zero'),
         ('Q.lato','Q laterale e diagonale sui due lati','ultimo input normalizzato → cambio input in aria','capsula / mondo','yaw, velocità e AirControl 0,25'),
         ('Q.freno','Q durante frenata','sostituzione XY/Z senza attesa','suole / piano','misurare interruzione prima dell’arresto'),
+        ('Q.ostacolo','Q contro parete','interruzione → recupero raccorciato','corpo / pietra','tracciare primo sweep, componente tangente e ritorno al controllo'),
         ('Q.uscita','rilascio e deviazione','uscita dal recupero prima di Idle','W / muro','misurare arresto fisico e sostituire la traiettoria preparata'),
         ('Q.rifiuto','in aria, parata, stamina <25, invulnerabilità, sconfitta','nessuna coda, nuovo Started','Q / B','tracciare primo impulso valido e spesa, 30 e 60 fps'),
         ('Q.ripetuta','nuova Q dopo 0,30 s','se a terra e valida, altrimenti scarto','timer / appoggio','F120 e F122 sono casi separati, non garanzie'),
@@ -157,11 +162,8 @@ def gameplay():
         ('fine','danno non letale → preparazione mantenuta','sconfitta → Destroy, stop se Kael assente','nessuna morte differita implicita',209)]:
         row(C,case,move,out,contact,BLOCK,'Sviluppo + Brendon · tempo effettivo, segnali residui e resa a 30/60',ticket,source='#209/7987199707',group='runtime')
     row(G,'uscita','sgancio → interruzione vicino al perno','cambio direzione, salvataggio e ripasso','Kael / varco',BLOCK,'Sviluppo · confermare scomparsa e ripristino, evitare un secondo segnale',213,group='runtime')
-    for case,move,out,pair,test in [
-        ('Q.interruzione','Q durante frenata','sostituzione durante l’appoggio → volo → ricezione','suole / piano','conservare velocità prima del comando, nessuna attesa fino a F102'),
-        ('Q.indietro','Q obliqua indietro e all’indietro','rotazione in volo → appoggio','corpo / terreno','evitare di ripiegare la traiettoria preparata sulla capsula oltre 90°'),
-        ('Q.ostacolo','Q contro parete','interruzione → recupero raccorciato','corpo / pietra','distanza e angolo variabili, confronto con passaggio libero')]:
-        row(K,case,move,out,pair,TODO,test,207,source=PREVIEW+':'+RUNTIME,group='studio successivo')
+    row(K,'Q.indietro','Q obliqua indietro e all’indietro','rotazione in volo → appoggio','corpo / terreno',TODO,
+        'evitare di ripiegare la traiettoria preparata sulla capsula oltre 90°',207,source=PREVIEW+':'+RUNTIME,group='studio successivo')
     clips=data(CAT,PREVIEW)
     for clip in clips['clips']:
         code=clip['id']
@@ -232,7 +234,7 @@ def catalogues():
 
 def encounters():
     for key,creature,level,owner,check in [
-        ('OssuaryTick','abyss_ossuary_tick',2,215,'Land su Kael mobile, danno e rientro breve, muro trattato in 216W'),
+        ('OssuaryTick','abyss_ossuary_tick',2,215,'Sviluppo + Brendon · aggancio, sweep e danno UE su bersaglio ancora in moto, 30 e 60 fps'),
         ('LintelMantis','abyss_lintel_mantis',3,217,'hit a 320 cm, terreno prima del termine, recupero corto e lungo'),
         ('CenserHagfish','abyss_censer_hagfish',4,207,'verificare corpo ormeggiato e volume attivo'),
         ('MarrowRam','abyss_marrow_ram',5,219,'frenata libera, urto sul giocatore e sull’ostacolo, vulnerabilità'),
@@ -250,7 +252,7 @@ def encounters():
         phases=' → '.join(e.strip() for e in enums['Phase'].split(','))
         for move in enums.get('Move',key).split(','):
             row(creature,f'Abisso {level} · '+move.strip(),phases,'danno, mancato e rientro','Kael / '+key,
-                TODO if owner!=207 else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
+                TODO if owner not in (207,215) else BLOCK,('Sviluppo + Asset 3D · associare rig e casi, ' if owner==207 else '')+check,
                 owner,source=PREVIEW+':'+path,group='runtime')
     mechanisms={
         2:'gate',3:'lever gate',4:'sluice_west sluice_east gate water',5:'latch collision_beam side_bridge gate',
@@ -424,11 +426,11 @@ def generate():
     ids={r['asset']:r['classe'] for r in ROWS if r['classe'] in [AN,REC,FIX] and r['tipo'] not in ['impronta','file']}
     # Related Blender cases are context only. Integration has its own status.
     relations={
-        'Q.fermo':['208Q'],'Q.lato':['208Q'],'Q.freno':['208'],'Q.uscita':['232','232H'],
+        'Q.fermo':['208Q'],'Q.lato':['208Q'],'Q.freno':['208','208F'],'Q.ostacolo':['208O'],'Q.uscita':['232','232H'],
         'Q.rifiuto':['208Q'],'Q.ripetuta':['208'],'movimento':['208','212','226'],
         'sprint':['230','214S'],'volo':['212'],'guardia':['236G'],'ferita':['236','236R','236G'],
         'impatto':['228','236R','236G'],'vicino':['236R'],'rincorsa':['238','240','240L'],
-        'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W'],
+        'uscita':['214','214S'],'C3':['208W'],'Abisso 2 · OssuaryTick':['216','216W','216P'],
         'Abisso 3 · LintelMantis':['218'],'Abisso 5 · MarrowRam':['220'],
         'Abisso 7 · MortarLeech':['222'],'Abisso 21 · MineBorer':['224']}
     for case,refs in relations.items():
