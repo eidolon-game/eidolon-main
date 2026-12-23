@@ -330,6 +330,74 @@ class Movimento(unittest.TestCase):
             with self.subTest(key=key), patch.dict(self.rows[index], {key: bad}), self.assertRaises(ValueError):
                 self.read()
 
+    def pre_actor(self, route="Minuto"):
+        # Il frame 60 impiega 160 ms, il successivo 40. Il passo lungo
+        # è osservabile solo al campione 61. La velocità resta 87,2 cm/s.
+        self.rows[60]["t"] += .06
+        self.rows[60]["wall"] += .06
+        self.rows[61]["x"] += .06 * 87.2
+        self.rows[61]["cx"] += .06 * 87.2
+        self.rows[61]["pos"] += .06
+        return f"[2026.12.23-10.49.50:539][  0]LogTemp: Display: PD_DRIVER mode=assisted route={route} pad_buttons=0"
+
+    def read_engine(self, driver, rows=None):
+        data = self.rows if rows is None else rows
+        return qa.movement([driver, *("LogTemp: Display: EIDOLON_MOV15 " + json.dumps(r) for r in data)])
+
+    def test_pre_actor_passi_alternati(self):
+        for route in ("Movimento", "Minuto"):
+            with self.subTest(route=route):
+                self.rows = list(sequence())
+                driver = self.pre_actor(route)
+                result = self.read_engine(driver)
+                self.assertAlmostEqual(result["intervallo_max_s"], .16)
+                self.assertEqual(result["campioni"], len(self.rows))
+                self.assertGreaterEqual(result["cicli_walk"], 2)
+
+    def test_pre_actor_non_esteso_a_jsonl_o_altri_registri(self):
+        driver = self.pre_actor()
+        with self.assertRaisesRegex(ValueError, "Salto di posizione"):
+            self.read()
+        for other in ("", driver.replace("Minuto", "Altro"), "nota " + driver):
+            with self.subTest(other=other), self.assertRaisesRegex(ValueError, "Salto di posizione"):
+                self.read_engine(other)
+
+    def test_pre_actor_respinge_teletrasporto_dopo_un_passo_lungo(self):
+        driver = self.pre_actor()
+        self.rows[62]["x"] += 5   # 8,488 cm in 40 ms, il limite è 7,4 cm.
+        with self.assertRaisesRegex(ValueError, "Salto di posizione .*frame=104"):
+            self.read_engine(driver)
+
+    def test_pre_actor_avanzamento_clip_reale(self):
+        driver = self.pre_actor()
+        self.rows[62]["pos"] += .13
+        with self.assertRaisesRegex(ValueError, "Salto nella clip .*frame=104"):
+            self.read_engine(driver)
+
+    def test_pre_actor_ordine_e_fotogrammi_contigui(self):
+        driver = self.pre_actor()
+        with self.assertRaisesRegex(ValueError, "Interruzione MOV15"):
+            self.read_engine(driver, self.rows[:61] + self.rows[62:])
+        with patch.dict(self.rows[61], t=self.rows[61]["t"] + .24):
+            with self.assertRaisesRegex(ValueError, "Interruzione MOV15"):
+                self.read_engine(driver)
+        with self.assertRaisesRegex(ValueError, "PD_DRIVER"):
+            qa.movement([driver, driver, "EIDOLON_MOV15 " + json.dumps(self.rows[0])])
+        with self.assertRaisesRegex(ValueError, "PD_DRIVER"):
+            qa.movement(["EIDOLON_MOV15 " + json.dumps(self.rows[0]), driver])
+
+    def test_pre_actor_pad_e_lettura_dei_soli_campioni(self):
+        driver = self.pre_actor().replace("pad_buttons=0", "pad_buttons=1")
+        self.assertEqual(self.read_engine(driver)["campioni"], len(self.rows))
+        lines = [driver, *("EIDOLON_MOV15 " + json.dumps(r) for r in self.rows)]
+        self.assertEqual(list(qa.samples(lines)), self.rows)
+
+    def test_pre_actor_orologio_reale_resta_indipendente(self):
+        driver = self.pre_actor()
+        self.rows[61]["wall"] += .37
+        with self.assertRaisesRegex(ValueError, "Salto del tempo reale"):
+            self.read_engine(driver)
+
     def test_clip_ferma(self):
         for r in self.rows:
             if r["clip"] == "A_Kael_Walk":

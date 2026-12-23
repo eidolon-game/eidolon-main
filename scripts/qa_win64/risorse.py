@@ -11,6 +11,8 @@ A_Kael_Walk), pos (secondi nella clip), kael/cube/aggro (visibilità dei due
 corpi e aggressione, 0/1). Facoltativi wall (secondi reali relativi), w e h.
 Almeno 10 Hz consigliati. Un solo tratto per file, senza tagli. Il registro
 e i campioni non dimostrano l'aspetto dei fotogrammi o l'ascolto.
+Nel registro di PrimaDiscesaQA il tempo avanza prima del movimento degli
+attori. Il JSONL indipendente conserva il tempo del campione osservato.
 """
 import argparse
 from array import array
@@ -302,9 +304,11 @@ def reference(t, side):
     return x, 500 + side * dy, side * angle, v * (1 - brake)
 
 
-def samples(lines):
+def _timed_samples(lines):
     """Accetta un JSONL puro o i soli campioni marcati di un registro UE."""
     mode = None
+    before_actor_tick = False
+    started = False
     for index, line in enumerate(lines, 1):
         if not line.strip():
             continue
@@ -312,18 +316,31 @@ def samples(lines):
         if mode is None:
             mode = "jsonl" if line.lstrip().startswith("{") else "ue"
         if mode == "ue" and not marker:
+            if re.fullmatch(r"(?:\[[\d.:-]+\]\[\s*\d+\])?LogTemp: Display: "
+                            r"PD_DRIVER mode=assisted route=(?:Movimento|Minuto) pad_buttons=[01]",
+                            line.strip()):
+                require(not started and not before_actor_tick, "PD_DRIVER duplicato o tardivo")
+                before_actor_tick = True
             continue
         try:
             row = json.loads(payload if marker else line, object_pairs_hook=unique_keys)
         except ValueError as exc:
             raise ValueError(f"MOV15 JSON alla riga {index} ({exc})") from exc
         require(isinstance(row, dict), f"MOV15 riga {index} non è un oggetto")
+        started = True
+        yield row, before_actor_tick
+
+
+def samples(lines):
+    for row, _ in _timed_samples(lines):
         yield row
 
 
 def movement(lines):
-    rows = list(samples(lines))
+    timed = list(_timed_samples(lines))
+    rows = [row for row, _ in timed]
     require(rows, "Nessun campione MOV15")
+    before_actor_tick = timed[0][1]
     numeric = "t x y z yaw speed cx cy cz cyaw pitch fov pos".split()
     if "wall" in rows[0]:
         numeric.append("wall")
@@ -383,11 +400,17 @@ def movement(lines):
         if previous is not None:
             dt = t - previous["t"]
             require(0 < dt <= .25 and r["frame"] > previous["frame"], f"Interruzione MOV15 {here}")
+            # PrimaDiscesaQA incrementa Time con il nuovo Dt in OnWorldPreActorTick.
+            # Posizione e clip sono il risultato del tick già concluso. Al primo
+            # passo, ancora in riposo, non abbiamo un intervallo precedente.
+            if before_actor_tick:
+                require(r["frame"] == previous["frame"] + 1, f"Interruzione MOV15 {here}")
+            applied_dt = gaps[-1] if before_actor_tick and gaps else dt
             gaps.append(dt)
             if "wall" in r:
                 require(0 < r["wall"] - previous["wall"] <= .4, f"Salto del tempo reale {here}")
             step = math.hypot(r["x"] - previous["x"], r["y"] - previous["y"])
-            require(step <= 110 * dt + 3, f"Salto di posizione {here}")
+            require(step <= 110 * applied_dt + 3, f"Salto di posizione {here}")
             if clip == previous["clip"]:
                 change = r["pos"] - previous["pos"]
                 phase = 0 if t < 3 else 1 if 5.1 <= t < 9 else 2 if t > 13.2 else None
@@ -397,7 +420,7 @@ def movement(lines):
                             loops += 1
                         # Sulla copia Fit di riferimento la durata comprende un campione a 24 Hz.
                         change += CLIPS[role] + 1 / 24
-                    require(-.06 <= change <= 2 * dt + .08, f"Salto nella clip {here}")
+                    require(-.06 <= change <= 2 * applied_dt + .08, f"Salto nella clip {here}")
                     advances[phase] += change
         previous = r
     require(all(v >= limit for v, limit in zip(advances, (2., 2.75, 1.))),
