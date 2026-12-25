@@ -1,0 +1,237 @@
+{
+  "source": "f72d611b6b0d0afee661cc434ff1816cda5c414965e27bb248ca6928e803c88c",
+  "blender": "4.3.2",
+  "reach": "96c916b2e36606bfbd7666134244eff2a51556b4f52f161e9dab8071f39e14b1",
+  "order": [
+    "A_SenzaGuardia",
+    "B_Guardia",
+    "B_Esaurito",
+    "B_Rilascio",
+    "B_Tenuta",
+    "B_UltimoIstante"
+  ],
+  "face_samples": 1056,
+  "poses": {
+    "A_SenzaGuardia": {
+      "peak_wrist_mm": 11.229128910325565,
+      "peak_at": 103.5,
+      "sole_delta_mm": 217.50411862239815,
+      "floor_min_mm": -0.0006598684194614179,
+      "hand_y_cm": 12.400583922863007,
+      "pelvis_low_cm": 79.12233471870422,
+      "end_error": 3.166496753692627e-08,
+      "contact": [
+        {
+          "cm": 130,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.018751807147054933
+          ]
+        }
+      ]
+    },
+    "B_Guardia": {
+      "peak_wrist_mm": 13.929348679639556,
+      "peak_at": 138.0,
+      "sole_delta_mm": 0.0005709432064001703,
+      "floor_min_mm": -0.0005985287998555577,
+      "hand_y_cm": 41.377684473991394,
+      "pelvis_low_cm": 83.90668630599976,
+      "end_error": 3.166496753692627e-08,
+      "contact": [
+        {
+          "cm": 130,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.018918308342108503
+          ]
+        },
+        {
+          "cm": 135,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.019028395399800502
+          ]
+        },
+        {
+          "cm": 140,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.018900907889474183
+          ]
+        },
+        {
+          "cm": 130,
+          "deg": 12,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.2845225390046835
+          ]
+        },
+        {
+          "cm": 130,
+          "deg": -12,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.28437370201572776
+          ]
+        },
+        {
+          "cm": 125,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.018900907889474183
+          ]
+        }
+      ],
+      "self": {
+        "pairs": 103,
+        "cross": {}
+      }
+    },
+    "B_Esaurito": {
+      "peak_wrist_mm": 18.284163252783216,
+      "peak_at": 107.0,
+      "sole_delta_mm": 217.50411862239815,
+      "floor_min_mm": -0.000655837652629998,
+      "hand_y_cm": 41.377684473991394,
+      "pelvis_low_cm": 79.35463190078735,
+      "end_error": 3.166496753692627e-08,
+      "contact": [
+        {
+          "cm": 130,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.018918308342108503
+          ]
+        }
+      ],
+      "self": {
+        "pairs": 103,
+        "cross": {}
+      }
+    },
+    "B_Rilascio": {
+      "peak_wrist_mm": 17.095054014923523,
+      "peak_at": 88.75,
+      "sole_delta_mm": 217.50411862239815,
+      "floor_min_mm": -0.0006598684194614179,
+      "hand_y_cm": 12.400583922863007,
+      "pelvis_low_cm": 79.12233471870422,
+      "end_error": 3.166496753692627e-08,
+      "contact": [
+        {
+          "cm": 130,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.018751807147054933
+          ]
+        }
+      ],
+      "self": {
+        "pairs": 103,
+        "cross": {}
+      }
+    },
+    "B_Tenuta": {
+      "peak_wrist_mm": 13.878986555653977,
+      "peak_at": 74.75,
+      "sole_delta_mm": 0.0005709432064001703,
+      "floor_min_mm": -0.0005985287998555577,
+      "hand_y_cm": 41.377684473991394,
+      "pelvis_low_cm": 83.90668630599976,
+      "end_error": 1.5636518001556396,
+      "contact": [
+        {
+          "cm": 130,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.018918308342108503
+          ]
+        }
+      ]
+    },
+    "B_UltimoIstante": {
+      "peak_wrist_mm": 13.929348679639556,
+      "peak_at": 138.0,
+      "sole_delta_mm": 0.0005868247898457991,
+      "floor_min_mm": -0.0005040880068918341,
+      "hand_y_cm": 12.97064870595932,
+      "pelvis_low_cm": 85.46555638313293,
+      "end_error": 3.166496753692627e-08,
+      "contact": [
+        {
+          "cm": 130,
+          "deg": 0,
+          "cross": [],
+          "closest": [
+            97.0,
+            0.018619699403643608
+          ]
+        }
+      ],
+      "self": {
+        "pairs": 103,
+        "cross": {}
+      }
+    }
+  },
+  "base_error": 4.172325134277344e-07,
+  "reopen_error": 0.0,
+  "selection": [
+    {
+      "pressed": null,
+      "released": null,
+      "at_hit": 100,
+      "action": "A_SenzaGuardia"
+    },
+    {
+      "pressed": 66,
+      "released": 127,
+      "at_hit": 12,
+      "action": "B_Guardia"
+    },
+    {
+      "pressed": 66,
+      "released": 127,
+      "at_hit": 11.99,
+      "action": "B_Esaurito"
+    },
+    {
+      "pressed": 66,
+      "released": 80,
+      "at_hit": 40,
+      "action": "B_Rilascio"
+    },
+    {
+      "pressed": 66,
+      "released": null,
+      "at_hit": 40,
+      "action": "B_Tenuta"
+    },
+    {
+      "pressed": 95,
+      "released": 127,
+      "at_hit": 12,
+      "action": "B_UltimoIstante"
+    }
+  ]
+}

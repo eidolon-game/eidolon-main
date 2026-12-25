@@ -1,0 +1,1200 @@
+{
+  "source": "d4b38deb1c16b4238fe035ea4040d43d0e06d4d9634719c647c5033dfb73c2be",
+  "cpp": [
+    {
+      "key": "Guardia",
+      "hz": 30,
+      "outcome": "defeat",
+      "windup_ticks": 17,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 30,
+      "outcome": "survive",
+      "windup_ticks": 17,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 30,
+      "outcome": "immune",
+      "windup_ticks": 17,
+      "hp": 3.0,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 30,
+      "outcome": "cover",
+      "windup_ticks": 17,
+      "hp": 3.0,
+      "attempts": 0
+    },
+    {
+      "key": "Esaurita",
+      "hz": 30,
+      "outcome": "defeat",
+      "windup_ticks": 17,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 30,
+      "outcome": "survive",
+      "windup_ticks": 17,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 30,
+      "outcome": "immune",
+      "windup_ticks": 17,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 30,
+      "outcome": "cover",
+      "windup_ticks": 17,
+      "hp": 12.0,
+      "attempts": 0
+    },
+    {
+      "key": "Passo",
+      "hz": 30,
+      "outcome": "defeat",
+      "windup_ticks": 17,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 30,
+      "outcome": "survive",
+      "windup_ticks": 17,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 30,
+      "outcome": "immune",
+      "windup_ticks": 17,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 30,
+      "outcome": "cover",
+      "windup_ticks": 17,
+      "hp": 12.0,
+      "attempts": 0
+    },
+    {
+      "key": "Opposto",
+      "hz": 30,
+      "outcome": "defeat",
+      "windup_ticks": 17,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 30,
+      "outcome": "survive",
+      "windup_ticks": 17,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 30,
+      "outcome": "immune",
+      "windup_ticks": 17,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 30,
+      "outcome": "cover",
+      "windup_ticks": 17,
+      "hp": 12.0,
+      "attempts": 0
+    },
+    {
+      "key": "Guardia",
+      "hz": 60,
+      "outcome": "defeat",
+      "windup_ticks": 33,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 60,
+      "outcome": "survive",
+      "windup_ticks": 33,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 60,
+      "outcome": "immune",
+      "windup_ticks": 33,
+      "hp": 3.0,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 60,
+      "outcome": "cover",
+      "windup_ticks": 33,
+      "hp": 3.0,
+      "attempts": 0
+    },
+    {
+      "key": "Esaurita",
+      "hz": 60,
+      "outcome": "defeat",
+      "windup_ticks": 33,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 60,
+      "outcome": "survive",
+      "windup_ticks": 33,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 60,
+      "outcome": "immune",
+      "windup_ticks": 33,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 60,
+      "outcome": "cover",
+      "windup_ticks": 33,
+      "hp": 12.0,
+      "attempts": 0
+    },
+    {
+      "key": "Passo",
+      "hz": 60,
+      "outcome": "defeat",
+      "windup_ticks": 33,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 60,
+      "outcome": "survive",
+      "windup_ticks": 33,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 60,
+      "outcome": "immune",
+      "windup_ticks": 33,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 60,
+      "outcome": "cover",
+      "windup_ticks": 33,
+      "hp": 12.0,
+      "attempts": 0
+    },
+    {
+      "key": "Opposto",
+      "hz": 60,
+      "outcome": "defeat",
+      "windup_ticks": 33,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 60,
+      "outcome": "survive",
+      "windup_ticks": 33,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 60,
+      "outcome": "immune",
+      "windup_ticks": 33,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 60,
+      "outcome": "cover",
+      "windup_ticks": 33,
+      "hp": 12.0,
+      "attempts": 0
+    },
+    {
+      "key": "Guardia",
+      "hz": 120,
+      "outcome": "defeat",
+      "windup_ticks": 67,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 120,
+      "outcome": "survive",
+      "windup_ticks": 67,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 120,
+      "outcome": "immune",
+      "windup_ticks": 67,
+      "hp": 3.0,
+      "attempts": 1
+    },
+    {
+      "key": "Guardia",
+      "hz": 120,
+      "outcome": "cover",
+      "windup_ticks": 67,
+      "hp": 3.0,
+      "attempts": 0
+    },
+    {
+      "key": "Esaurita",
+      "hz": 120,
+      "outcome": "defeat",
+      "windup_ticks": 67,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 120,
+      "outcome": "survive",
+      "windup_ticks": 67,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 120,
+      "outcome": "immune",
+      "windup_ticks": 67,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Esaurita",
+      "hz": 120,
+      "outcome": "cover",
+      "windup_ticks": 67,
+      "hp": 12.0,
+      "attempts": 0
+    },
+    {
+      "key": "Passo",
+      "hz": 120,
+      "outcome": "defeat",
+      "windup_ticks": 67,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 120,
+      "outcome": "survive",
+      "windup_ticks": 67,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 120,
+      "outcome": "immune",
+      "windup_ticks": 67,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Passo",
+      "hz": 120,
+      "outcome": "cover",
+      "windup_ticks": 67,
+      "hp": 12.0,
+      "attempts": 0
+    },
+    {
+      "key": "Opposto",
+      "hz": 120,
+      "outcome": "defeat",
+      "windup_ticks": 67,
+      "hp": 0.0,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 120,
+      "outcome": "survive",
+      "windup_ticks": 67,
+      "hp": 0.01,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 120,
+      "outcome": "immune",
+      "windup_ticks": 67,
+      "hp": 12.0,
+      "attempts": 1
+    },
+    {
+      "key": "Opposto",
+      "hz": 120,
+      "outcome": "cover",
+      "windup_ticks": 67,
+      "hp": 12.0,
+      "attempts": 0
+    }
+  ],
+  "pairs": {
+    "Guardia": {
+      "skin": {
+        "extent": [
+          0.4623667556901936,
+          2.1824811460323303
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 9.238719940185547e-07,
+        "span": [
+          64,
+          156
+        ]
+      },
+      "pairB": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.01933122257469222,
+        "at": 97.0,
+        "exit_mm": 503.6313011987752,
+        "stance_mm": 0.0002457562461998197,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -258.5133252904368,
+        "reopen": 0.0,
+        "drift_mm": 0.00019879882493770466
+      },
+      "gait": {
+        "min_z_mm": -0.0076085289038019255,
+        "drift_mm": 0.0023990406748650205,
+        "worst": [
+          64.0,
+          172.125
+        ]
+      },
+      "loss": {
+        "hip_drop_mm": 277.00001001358044,
+        "head_drop_mm": 340.34180641174294,
+        "peak_tip_step_mm": 18.212308278313827,
+        "step_deg": 1.172213589183467,
+        "enemy_return_deg": 3.151313572010781,
+        "arrival_cm_s": 0.0
+      }
+    },
+    "Esaurita": {
+      "skin": {
+        "extent": [
+          0.422018797011229,
+          2.18248123150604
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 9.238719940185547e-07,
+        "span": [
+          64,
+          156
+        ]
+      },
+      "pairB": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.01933122257469222,
+        "at": 97.0,
+        "exit_mm": 353.4976020200795,
+        "stance_mm": 0.0003686343693468516,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -258.5132183267975,
+        "reopen": 0.0,
+        "drift_mm": 0.00019601351187571522
+      },
+      "gait": {
+        "min_z_mm": -0.007321749762922991,
+        "drift_mm": 0.002293811011897785,
+        "worst": [
+          64.0,
+          172.125
+        ]
+      },
+      "loss": {
+        "hip_drop_mm": 277.00001001358055,
+        "head_drop_mm": 340.34180641174294,
+        "peak_tip_step_mm": 18.5570408025771,
+        "step_deg": 1.171956541019355,
+        "enemy_return_deg": 3.962176641941135,
+        "arrival_cm_s": 0.0
+      }
+    },
+    "Passo": {
+      "skin": {
+        "extent": [
+          0.3995837687780902,
+          1.402090383925004
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 1.0132789611816406e-06,
+        "span": [
+          64,
+          156
+        ]
+      },
+      "pairB": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.1865275262389332,
+        "at": 97.0,
+        "exit_mm": 192.50775794193166,
+        "stance_mm": 0.000514850195293762,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -188.73408282451598,
+        "reopen": 0.0,
+        "drift_mm": 0.0001678933416655688
+      },
+      "gait": {
+        "min_z_mm": -0.021287318304530345,
+        "drift_mm": 0.00755058094829083,
+        "worst": [
+          64.0,
+          172.125
+        ]
+      },
+      "loss": {
+        "hip_drop_mm": 277.00001001358055,
+        "head_drop_mm": 342.27859973907493,
+        "peak_tip_step_mm": 7.067154421994054,
+        "step_deg": 0.9619686375701535,
+        "enemy_return_deg": 3.423045547080114,
+        "arrival_cm_s": 49.21074025332928
+      }
+    },
+    "Opposto": {
+      "skin": {
+        "extent": [
+          0.43993167526618454,
+          1.4020903294926081
+        ],
+        "blade": {},
+        "fixed_hand": {},
+        "socket_error": 9.350478649139404e-07,
+        "span": [
+          64,
+          156
+        ]
+      },
+      "pairB": {
+        "pairs": [],
+        "self": [],
+        "tooth_mm": 0.23992906790226698,
+        "at": 97.0,
+        "exit_mm": 215.70717964591535,
+        "stance_mm": 0.00040889178062191394,
+        "min_support": 3,
+        "sword_hits": [],
+        "margin_y_at_97_mm": -188.78881215588962,
+        "reopen": 0.0,
+        "drift_mm": 0.00014664181173665896
+      },
+      "gait": {
+        "min_z_mm": -0.021287318304530345,
+        "drift_mm": 0.008277098939909185,
+        "worst": [
+          64.0,
+          172.125
+        ]
+      },
+      "loss": {
+        "hip_drop_mm": 277.00001001358044,
+        "head_drop_mm": 342.2784805297854,
+        "peak_tip_step_mm": 7.037885701628602,
+        "step_deg": 0.9621253505742511,
+        "enemy_return_deg": 3.5461206638785168,
+        "arrival_cm_s": 56.24084360897541
+      }
+    }
+  },
+  "reference": {
+    "pairs": [],
+    "self": [
+      [
+        91.125,
+        3
+      ],
+      [
+        91.25,
+        3
+      ],
+      [
+        91.375,
+        3
+      ],
+      [
+        91.5,
+        3
+      ],
+      [
+        91.625,
+        3
+      ],
+      [
+        91.75,
+        3
+      ],
+      [
+        91.875,
+        3
+      ],
+      [
+        92.0,
+        0
+      ],
+      [
+        92.0,
+        3
+      ],
+      [
+        92.125,
+        0
+      ],
+      [
+        92.125,
+        3
+      ],
+      [
+        92.25,
+        0
+      ],
+      [
+        92.25,
+        3
+      ],
+      [
+        92.375,
+        0
+      ],
+      [
+        92.375,
+        3
+      ],
+      [
+        92.5,
+        0
+      ],
+      [
+        92.5,
+        3
+      ],
+      [
+        92.625,
+        0
+      ],
+      [
+        92.625,
+        3
+      ],
+      [
+        92.75,
+        0
+      ],
+      [
+        92.75,
+        3
+      ],
+      [
+        92.875,
+        0
+      ],
+      [
+        92.875,
+        3
+      ],
+      [
+        93.0,
+        3
+      ],
+      [
+        93.125,
+        3
+      ],
+      [
+        93.25,
+        3
+      ],
+      [
+        93.375,
+        3
+      ],
+      [
+        93.5,
+        3
+      ],
+      [
+        93.625,
+        3
+      ],
+      [
+        93.75,
+        3
+      ],
+      [
+        93.875,
+        3
+      ],
+      [
+        94.0,
+        3
+      ],
+      [
+        109.75,
+        3
+      ],
+      [
+        110.0,
+        3
+      ],
+      [
+        110.25,
+        3
+      ],
+      [
+        110.5,
+        3
+      ],
+      [
+        110.75,
+        3
+      ],
+      [
+        111.0,
+        3
+      ],
+      [
+        111.25,
+        3
+      ],
+      [
+        111.5,
+        3
+      ],
+      [
+        111.75,
+        3
+      ],
+      [
+        112.0,
+        3
+      ],
+      [
+        112.25,
+        3
+      ],
+      [
+        112.5,
+        3
+      ],
+      [
+        112.75,
+        3
+      ],
+      [
+        113.0,
+        3
+      ]
+    ],
+    "tooth_mm": 0.1865275262389332,
+    "at": 97.0,
+    "exit_mm": 209.71097497986446,
+    "stance_mm": 0.000514850195293762,
+    "min_support": 3,
+    "sword_hits": [],
+    "margin_y_at_97_mm": -188.73408282451598,
+    "reopen": 0.0,
+    "drift_mm": 0.00015681951879844866
+  },
+  "interim": {
+    "pairs": [
+      [
+        116.5,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        116.75,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        117.0,
+        "Kael | Cuoio"
+      ],
+      [
+        117.0,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        117.25,
+        "Kael | Cuoio"
+      ],
+      [
+        117.25,
+        "Kael | Panno"
+      ],
+      [
+        117.5,
+        "Kael | Cuoio"
+      ],
+      [
+        117.5,
+        "Kael | Panno"
+      ],
+      [
+        117.5,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        117.75,
+        "Kael | Cuoio"
+      ],
+      [
+        117.75,
+        "Kael | Panno"
+      ],
+      [
+        117.75,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        118.0,
+        "Kael | Cuoio"
+      ],
+      [
+        118.0,
+        "Kael | Panno"
+      ],
+      [
+        118.0,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        118.25,
+        "Kael | Cuoio"
+      ],
+      [
+        118.25,
+        "Kael | Panno"
+      ],
+      [
+        118.25,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        118.5,
+        "Kael | Cuoio"
+      ],
+      [
+        118.5,
+        "Kael | Panno"
+      ],
+      [
+        118.5,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        118.75,
+        "Kael | Cuoio"
+      ],
+      [
+        118.75,
+        "Kael | Panno"
+      ],
+      [
+        118.75,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        119.0,
+        "Kael | Cuoio"
+      ],
+      [
+        119.0,
+        "Kael | Panno"
+      ],
+      [
+        119.0,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        119.25,
+        "Kael | Panno"
+      ],
+      [
+        119.25,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        119.5,
+        "Kael | Panno"
+      ],
+      [
+        119.5,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        119.75,
+        "Kael | Panno"
+      ],
+      [
+        119.75,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        120.0,
+        "Kael | Panno"
+      ],
+      [
+        120.0,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        120.25,
+        "Kael | Panno"
+      ],
+      [
+        120.25,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        120.5,
+        "Kael | Panno"
+      ],
+      [
+        120.5,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        120.75,
+        "Kael | Panno"
+      ],
+      [
+        120.75,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        121.0,
+        "Kael | Panno"
+      ],
+      [
+        121.0,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        121.25,
+        "Kael | Panno"
+      ],
+      [
+        121.25,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        121.5,
+        "Kael | Panno"
+      ],
+      [
+        121.5,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        121.75,
+        "Kael | Panno"
+      ],
+      [
+        121.75,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        122.0,
+        "Kael | Panno"
+      ],
+      [
+        122.0,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        122.25,
+        "Kael | Panno"
+      ],
+      [
+        122.25,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        122.5,
+        "Kael | Panno"
+      ],
+      [
+        122.5,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        122.75,
+        "Kael | Panno"
+      ],
+      [
+        122.75,
+        "Kael | Pelle ingrassata"
+      ],
+      [
+        123.0,
+        "Kael | Panno"
+      ],
+      [
+        123.0,
+        "Kael | Pelle ingrassata"
+      ]
+    ],
+    "self": [
+      [
+        91.125,
+        3
+      ],
+      [
+        91.25,
+        3
+      ],
+      [
+        91.375,
+        3
+      ],
+      [
+        91.5,
+        3
+      ],
+      [
+        91.625,
+        3
+      ],
+      [
+        91.75,
+        3
+      ],
+      [
+        91.875,
+        3
+      ],
+      [
+        92.0,
+        0
+      ],
+      [
+        92.0,
+        3
+      ],
+      [
+        92.125,
+        0
+      ],
+      [
+        92.125,
+        3
+      ],
+      [
+        92.25,
+        0
+      ],
+      [
+        92.25,
+        3
+      ],
+      [
+        92.375,
+        0
+      ],
+      [
+        92.375,
+        3
+      ],
+      [
+        92.5,
+        0
+      ],
+      [
+        92.5,
+        3
+      ],
+      [
+        92.625,
+        0
+      ],
+      [
+        92.625,
+        3
+      ],
+      [
+        92.75,
+        0
+      ],
+      [
+        92.75,
+        3
+      ],
+      [
+        92.875,
+        0
+      ],
+      [
+        92.875,
+        3
+      ],
+      [
+        93.0,
+        3
+      ],
+      [
+        93.125,
+        3
+      ],
+      [
+        93.25,
+        3
+      ],
+      [
+        93.375,
+        3
+      ],
+      [
+        93.5,
+        3
+      ],
+      [
+        93.625,
+        3
+      ],
+      [
+        93.75,
+        3
+      ],
+      [
+        93.875,
+        3
+      ],
+      [
+        94.0,
+        3
+      ],
+      [
+        109.75,
+        3
+      ],
+      [
+        110.0,
+        3
+      ],
+      [
+        110.25,
+        3
+      ],
+      [
+        110.5,
+        3
+      ],
+      [
+        110.75,
+        3
+      ],
+      [
+        111.0,
+        3
+      ],
+      [
+        111.25,
+        3
+      ],
+      [
+        111.5,
+        3
+      ],
+      [
+        111.75,
+        3
+      ],
+      [
+        112.0,
+        3
+      ],
+      [
+        112.25,
+        3
+      ],
+      [
+        112.5,
+        3
+      ],
+      [
+        112.75,
+        3
+      ],
+      [
+        113.0,
+        3
+      ]
+    ],
+    "tooth_mm": 0.1865275262389332,
+    "at": 97.0,
+    "exit_mm": 192.50775794193166,
+    "stance_mm": 0.000514850195293762,
+    "min_support": 3,
+    "sword_hits": [],
+    "margin_y_at_97_mm": -188.73408282451598,
+    "reopen": 0.0,
+    "drift_mm": 0.0001678933416655688
+  }
+}
