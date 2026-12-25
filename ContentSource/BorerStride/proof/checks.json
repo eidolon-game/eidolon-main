@@ -1,0 +1,456 @@
+{
+  "blender": "4.3.2",
+  "source_sha256": "b7683008c71609aa6c1308eb739b13a26c79d0cfb16bbcc3ec327664766ad08d",
+  "bones": [
+    "Root",
+    "MineBorer_Body",
+    "MineBorer_Head",
+    "MineBorer_RearPlateLeft",
+    "MineBorer_RearPlateRight",
+    "MineBorer_ForeLeft",
+    "MineBorer_ForeLeft_Lower",
+    "MineBorer_ForeLeft_Foot",
+    "MineBorer_ForeRight",
+    "MineBorer_ForeRight_Lower",
+    "MineBorer_ForeRight_Foot",
+    "MineBorer_HindLeft",
+    "MineBorer_HindLeft_Lower",
+    "MineBorer_HindLeft_Foot",
+    "MineBorer_HindRight",
+    "MineBorer_HindRight_Lower",
+    "MineBorer_HindRight_Foot"
+  ],
+  "body_vertices": 49108,
+  "vertices": 67117,
+  "surface_hz": 60,
+  "stance_hz": 720,
+  "stop": 140.6590909090909,
+  "opening": 155.6590909090909,
+  "ready": 269.6590909090909,
+  "phase_ticks": [
+    {
+      "hz": 30,
+      "stop_at_cm": 770,
+      "windup": 15,
+      "charge": 42,
+      "impact": 71,
+      "recovery": 79,
+      "ready": 136
+    },
+    {
+      "hz": 30,
+      "stop_at_cm": 435,
+      "windup": 15,
+      "charge": 42,
+      "impact": 57,
+      "recovery": 65,
+      "ready": 122
+    },
+    {
+      "hz": 60,
+      "stop_at_cm": 770,
+      "windup": 30,
+      "charge": 84,
+      "impact": 141,
+      "recovery": 156,
+      "ready": 270
+    },
+    {
+      "hz": 60,
+      "stop_at_cm": 435,
+      "windup": 30,
+      "charge": 84,
+      "impact": 114,
+      "recovery": 129,
+      "ready": 243
+    },
+    {
+      "hz": 120,
+      "stop_at_cm": 770,
+      "windup": 60,
+      "charge": 168,
+      "impact": 282,
+      "recovery": 312,
+      "ready": 540
+    },
+    {
+      "hz": 120,
+      "stop_at_cm": 435,
+      "windup": 60,
+      "charge": 168,
+      "impact": 227,
+      "recovery": 257,
+      "ready": 485
+    }
+  ],
+  "sole_counts": [
+    34,
+    18,
+    9,
+    42
+  ],
+  "rest_clearance_mm": [
+    10.656256675720233,
+    8.011837005615252,
+    16.781945228576678,
+    23.92484664916994
+  ],
+  "A": {
+    "floor_min_mm": 8.011817932128906,
+    "return_mm": 0.0,
+    "head_forward_cm": [
+      263.4849609405803,
+      287.7610206604004
+    ],
+    "head_at_charge_cm": 263.4849609405803,
+    "limb_area_ratio": [
+      0.9999999999998261,
+      1.0000000000000542
+    ],
+    "limb_area_inner_98pct": [
+      0.9999999999999906,
+      1.0000000000000098
+    ],
+    "normal_flips": 0,
+    "contact_frames": {
+      "ForeLeft / ForeLeft digit0": 281,
+      "ForeLeft / ForeLeft digit1": 281,
+      "ForeLeft / ForeLeft digit2": 281,
+      "ForeLeft / ForeLeft tendon0": 281,
+      "ForeLeft / ForeLeft tendon1": 281,
+      "ForeLeft / ForeLeft tendon2": 281,
+      "ForeLeft / ForeLeft tendon3": 281,
+      "ForeLeft / ForeLeft tendon4": 281,
+      "ForeLeft digit0 / ForeLeft digit1": 281,
+      "ForeLeft digit1 / ForeLeft digit2": 281,
+      "ForeRight / ForeRight digit0": 281,
+      "ForeRight / ForeRight digit1": 281,
+      "ForeRight / ForeRight digit2": 281,
+      "ForeRight / ForeRight tendon0": 281,
+      "ForeRight / ForeRight tendon1": 281,
+      "ForeRight / ForeRight tendon2": 281,
+      "ForeRight / ForeRight tendon3": 281,
+      "ForeRight / ForeRight tendon4": 281,
+      "ForeRight digit0 / ForeRight digit1": 281,
+      "ForeRight digit1 / ForeRight digit2": 281,
+      "HindLeft / HindLeft digit0": 281,
+      "HindLeft / HindLeft digit1": 281,
+      "HindLeft digit0 / HindLeft digit1": 281,
+      "HindRight / HindRight digit0": 281,
+      "HindRight / HindRight digit1": 281,
+      "HindRight / RearRight": 167,
+      "HindRight digit0 / HindRight digit1": 281,
+      "shell / ForeLeft": 281,
+      "shell / ForeLeft tendon0": 281,
+      "shell / ForeRight": 281,
+      "shell / ForeRight tendon4": 281,
+      "shell / Head": 281,
+      "shell / HindLeft": 281,
+      "shell / HindRight": 281,
+      "shell / RearLeft": 281,
+      "shell / RearRight": 281
+    }
+  },
+  "B": {
+    "floor_min_mm": -0.02872943878173828,
+    "return_mm": 0.00026656007498500225,
+    "head_forward_cm": [
+      249.6509075164795,
+      293.9513683319092
+    ],
+    "head_at_charge_cm": 278.2372713088989,
+    "limb_area_ratio": [
+      0.3339099282847488,
+      2.044333535344961
+    ],
+    "limb_area_inner_98pct": [
+      0.5800385242329741,
+      1.3918817948370084
+    ],
+    "normal_flips": 0,
+    "contact_frames": {
+      "ForeLeft / ForeLeft digit0": 281,
+      "ForeLeft / ForeLeft digit1": 281,
+      "ForeLeft / ForeLeft digit2": 281,
+      "ForeLeft / ForeLeft tendon0": 281,
+      "ForeLeft / ForeLeft tendon1": 281,
+      "ForeLeft / ForeLeft tendon2": 281,
+      "ForeLeft / ForeLeft tendon3": 281,
+      "ForeLeft / ForeLeft tendon4": 281,
+      "ForeLeft digit0 / ForeLeft digit1": 281,
+      "ForeLeft digit1 / ForeLeft digit2": 281,
+      "ForeRight / ForeRight digit0": 281,
+      "ForeRight / ForeRight digit1": 281,
+      "ForeRight / ForeRight digit2": 281,
+      "ForeRight / ForeRight tendon0": 281,
+      "ForeRight / ForeRight tendon1": 281,
+      "ForeRight / ForeRight tendon2": 281,
+      "ForeRight / ForeRight tendon3": 281,
+      "ForeRight / ForeRight tendon4": 281,
+      "ForeRight digit0 / ForeRight digit1": 281,
+      "ForeRight digit1 / ForeRight digit2": 281,
+      "HindLeft / HindLeft digit0": 281,
+      "HindLeft / HindLeft digit1": 281,
+      "HindLeft digit0 / HindLeft digit1": 281,
+      "HindRight / HindRight digit0": 281,
+      "HindRight / HindRight digit1": 281,
+      "HindRight / RearRight": 173,
+      "HindRight digit0 / HindRight digit1": 281,
+      "shell / ForeLeft": 281,
+      "shell / ForeLeft tendon0": 281,
+      "shell / ForeRight": 281,
+      "shell / ForeRight tendon4": 281,
+      "shell / Head": 281,
+      "shell / HindLeft": 281,
+      "shell / HindRight": 281,
+      "shell / RearLeft": 281,
+      "shell / RearRight": 281
+    },
+    "new_pairs": [],
+    "lost_pairs": [],
+    "torso_local_cm": {
+      "0.0": [
+        0.0,
+        0.0,
+        152.0
+      ],
+      "30.0": [
+        -1.24,
+        -7.14,
+        147.2194
+      ],
+      "75.0": [
+        1.6927,
+        16.1,
+        134.5
+      ],
+      "84.0": [
+        3.7331,
+        -10.5,
+        150.5
+      ],
+      "88.5": [
+        -1.0868,
+        -2.6309,
+        148.3586
+      ],
+      "92.0": [
+        -4.095,
+        -1.621,
+        139.5
+      ],
+      "104.0": [
+        4.6209,
+        -0.1496,
+        140.4593
+      ],
+      "115.0": [
+        -4.0881,
+        0.0,
+        139.5
+      ],
+      "138.0": [
+        -4.0881,
+        -1.2432,
+        139.5
+      ],
+      "140.6591": [
+        -3.9826,
+        -4.1,
+        142.6
+      ],
+      "145.0": [
+        -1.1588,
+        -17.9226,
+        129.7
+      ],
+      "155.6591": [
+        2.5746,
+        8.3429,
+        141.0588
+      ],
+      "164.0": [
+        1.102,
+        -2.1296,
+        144.7991
+      ],
+      "269.6591": [
+        0.0,
+        0.0,
+        152.0
+      ],
+      "280.0": [
+        0.0,
+        0.0,
+        152.0
+      ]
+    },
+    "max_errors": {
+      "reopened_matrix": 0.0,
+      "root": 0.0,
+      "plan_matrix_integer_frames": 6.241396599548921e-07,
+      "skin_mm": 0.0005971555196992995,
+      "hinges_mm": 0.0002407239803617594
+    },
+    "approach_min_support": 2,
+    "settling_min_support": 3,
+    "support": [
+      {
+        "leg": "ForeLeft",
+        "start": 13.5,
+        "end": 29,
+        "drift_mm": 0.0017758185157437576,
+        "height_mm": 0.0020265579223632812
+      },
+      {
+        "leg": "ForeLeft",
+        "start": 41,
+        "end": 76.0,
+        "drift_mm": 0.0007152557373046875,
+        "height_mm": 0.00035762786865234375
+      },
+      {
+        "leg": "ForeLeft",
+        "start": 88.5,
+        "end": 98.5,
+        "drift_mm": 0.017178302870799026,
+        "height_mm": 0.02849102020263672
+      },
+      {
+        "leg": "ForeLeft",
+        "start": 111.5,
+        "end": 121.5,
+        "drift_mm": 0.017526459705068095,
+        "height_mm": 0.02872943878173828
+      },
+      {
+        "leg": "ForeLeft",
+        "start": 134.5,
+        "end": 150,
+        "drift_mm": 0.017541300489748488,
+        "height_mm": 0.0286102294921875
+      },
+      {
+        "leg": "ForeLeft",
+        "start": 161,
+        "end": 280,
+        "drift_mm": 0.0015679534003693945,
+        "height_mm": 0.0010728836059570312
+      },
+      {
+        "leg": "ForeRight",
+        "start": 0,
+        "end": 14,
+        "drift_mm": 0.001916547949072684,
+        "height_mm": 0.0010728836059570312
+      },
+      {
+        "leg": "ForeRight",
+        "start": 28,
+        "end": 77.7,
+        "drift_mm": 0.002246271383432165,
+        "height_mm": 0.002384185791015625
+      },
+      {
+        "leg": "ForeRight",
+        "start": 90.3,
+        "end": 100.3,
+        "drift_mm": 0.01769641713698395,
+        "height_mm": 0.02276897430419922
+      },
+      {
+        "leg": "ForeRight",
+        "start": 113.3,
+        "end": 123.30000000000001,
+        "drift_mm": 0.01804590038709074,
+        "height_mm": 0.022292137145996094
+      },
+      {
+        "leg": "ForeRight",
+        "start": 136.3,
+        "end": 162,
+        "drift_mm": 0.01884633101315375,
+        "height_mm": 0.023365020751953125
+      },
+      {
+        "leg": "ForeRight",
+        "start": 173,
+        "end": 280,
+        "drift_mm": 0.0015679534003693945,
+        "height_mm": 0.0010728836059570312
+      },
+      {
+        "leg": "HindLeft",
+        "start": 0,
+        "end": 14,
+        "drift_mm": 0.0011567503372568982,
+        "height_mm": 0.001430511474609375
+      },
+      {
+        "leg": "HindLeft",
+        "start": 28,
+        "end": 84.6,
+        "drift_mm": 0.007251745021129633,
+        "height_mm": 0.007510185241699219
+      },
+      {
+        "leg": "HindLeft",
+        "start": 99.5,
+        "end": 109.5,
+        "drift_mm": 0.0133348528464752,
+        "height_mm": 0.012874603271484375
+      },
+      {
+        "leg": "HindLeft",
+        "start": 122.5,
+        "end": 132.5,
+        "drift_mm": 0.013610863580106871,
+        "height_mm": 0.013113021850585938
+      },
+      {
+        "leg": "HindLeft",
+        "start": 145.0,
+        "end": 280,
+        "drift_mm": 0.0008678567277527474,
+        "height_mm": 0.0015497207641601562
+      },
+      {
+        "leg": "HindRight",
+        "start": 13.5,
+        "end": 29,
+        "drift_mm": 0.0007509844635978344,
+        "height_mm": 0.00095367431640625
+      },
+      {
+        "leg": "HindRight",
+        "start": 41,
+        "end": 86.19999999999999,
+        "drift_mm": 0.006644907113790273,
+        "height_mm": 0.006794929504394531
+      },
+      {
+        "leg": "HindRight",
+        "start": 101.3,
+        "end": 111.3,
+        "drift_mm": 0.009511023383684182,
+        "height_mm": 0.012516975402832031
+      },
+      {
+        "leg": "HindRight",
+        "start": 124.3,
+        "end": 134.3,
+        "drift_mm": 0.009562987271344772,
+        "height_mm": 0.012636184692382812
+      },
+      {
+        "leg": "HindRight",
+        "start": 146.8,
+        "end": 280,
+        "drift_mm": 0.0007177349673981843,
+        "height_mm": 0.0015497207641601562
+      }
+    ],
+    "max_drift_mm": 0.01884633101315375,
+    "max_stance_height_mm": 0.02872943878173828
+  }
+}
