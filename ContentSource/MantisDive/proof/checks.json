@@ -1,0 +1,477 @@
+{
+  "blender": "4.3.2",
+  "source_sha256": "9349a9c48975352c18587f0208434f8e7dc066e8f413465d78c7904a8856d5f4",
+  "bones": [
+    "Root",
+    "Upper_L",
+    "Fold_L",
+    "Blade_L",
+    "Upper_R",
+    "Fold_R",
+    "Blade_R",
+    "Thorax",
+    "Femur_L1",
+    "Shin_L1",
+    "Toe_L1",
+    "Femur_L2",
+    "Shin_L2",
+    "Toe_L2",
+    "Femur_L3",
+    "Shin_L3",
+    "Toe_L3",
+    "Femur_R1",
+    "Shin_R1",
+    "Toe_R1",
+    "Femur_R2",
+    "Shin_R2",
+    "Toe_R2",
+    "Femur_R3",
+    "Shin_R3",
+    "Toe_R3"
+  ],
+  "old_hierarchy": {
+    "Root": null,
+    "Upper_L": "Root",
+    "Fold_L": "Upper_L",
+    "Blade_L": "Fold_L",
+    "Upper_R": "Root",
+    "Fold_R": "Upper_R",
+    "Blade_R": "Fold_R"
+  },
+  "bind_unchanged": true,
+  "mesh_triangles": 53928,
+  "rigid_triangles": true,
+  "contact_hz": 600,
+  "bvh_hz": 60,
+  "tip_vertices": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "travel_m": 4.8,
+  "land_f": 82.2,
+  "ready_f": 208.2,
+  "rules_fixed_delta": [
+    {
+      "hz": 30,
+      "case": "free",
+      "launch_tick": 29,
+      "land_tick": 42,
+      "ready_tick": 105,
+      "travel_cm": 480.0,
+      "drop_fraction": 1.0,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 30,
+      "case": "wall_example",
+      "launch_tick": 29,
+      "land_tick": 38,
+      "ready_tick": 101,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 30,
+      "case": "player_example",
+      "launch_tick": 29,
+      "land_tick": 38,
+      "ready_tick": 64,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.0
+    },
+    {
+      "hz": 60,
+      "case": "free",
+      "launch_tick": 57,
+      "land_tick": 83,
+      "ready_tick": 209,
+      "travel_cm": 480.0,
+      "drop_fraction": 1.0,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 60,
+      "case": "wall_example",
+      "launch_tick": 57,
+      "land_tick": 74,
+      "ready_tick": 200,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 60,
+      "case": "player_example",
+      "launch_tick": 57,
+      "land_tick": 74,
+      "ready_tick": 125,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.0
+    },
+    {
+      "hz": 120,
+      "case": "free",
+      "launch_tick": 114,
+      "land_tick": 165,
+      "ready_tick": 417,
+      "travel_cm": 480.0,
+      "drop_fraction": 1.0,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 120,
+      "case": "wall_example",
+      "launch_tick": 114,
+      "land_tick": 148,
+      "ready_tick": 400,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.6
+    },
+    {
+      "hz": 120,
+      "case": "player_example",
+      "launch_tick": 114,
+      "land_tick": 148,
+      "ready_tick": 250,
+      "travel_cm": 320.0,
+      "drop_fraction": 0.492063,
+      "damage_multiplier": 1.0
+    }
+  ],
+  "A": {
+    "support_frames_and_xy_drift_mm": {
+      "L1": [
+        [
+          0.0,
+          59.8,
+          533.3333
+        ],
+        [
+          82.2,
+          212.0,
+          0.0
+        ]
+      ],
+      "L2": [
+        [
+          0.0,
+          62.6,
+          1066.6667
+        ],
+        [
+          82.2,
+          212.0,
+          0.0
+        ]
+      ],
+      "L3": [
+        [
+          0.0,
+          65.4,
+          1600.0
+        ],
+        [
+          82.2,
+          212.0,
+          0.0
+        ]
+      ],
+      "R1": [
+        [
+          0.0,
+          59.8,
+          533.3333
+        ],
+        [
+          82.2,
+          212.0,
+          0.0
+        ]
+      ],
+      "R2": [
+        [
+          0.0,
+          62.6,
+          1066.6667
+        ],
+        [
+          82.2,
+          212.0,
+          0.0
+        ]
+      ],
+      "R3": [
+        [
+          0.0,
+          65.4,
+          1600.0
+        ],
+        [
+          82.2,
+          212.0,
+          0.0
+        ]
+      ]
+    },
+    "floor_min_mm": -1.967446294770525e-05,
+    "min_at_frame": 0.0,
+    "max_skin_error_mm": 0.000255058305809186,
+    "niche_side_rear_overhead_mm": [
+      117.08378791809082,
+      125.43827295303345,
+      506.06813430786167
+    ],
+    "min_stable_support_margin_mm": 419.0388321876526,
+    "bvh_pairs_crossings": [],
+    "thorax_local_cm": {
+      "0": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "46": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "52": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "57": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "64": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "76": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "82.2": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "86": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "89": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "105": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "118": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "159": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "206": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "212": [
+        0.0,
+        18.5,
+        67.0
+      ]
+    },
+    "master_max_vertex_error_mm": 0.0
+  },
+  "B": {
+    "support_frames_and_xy_drift_mm": {
+      "L1": [
+        [
+          0.0,
+          53.0,
+          0.0236
+        ],
+        [
+          82.2,
+          212.0,
+          0.1023
+        ]
+      ],
+      "L2": [
+        [
+          0.0,
+          55.0,
+          0.0151
+        ],
+        [
+          83.8,
+          212.0,
+          0.0426
+        ]
+      ],
+      "L3": [
+        [
+          0.0,
+          57.0,
+          0.1087
+        ],
+        [
+          86.0,
+          212.0,
+          0.0049
+        ]
+      ],
+      "R1": [
+        [
+          0.0,
+          53.0,
+          0.0236
+        ],
+        [
+          82.2,
+          212.0,
+          0.1005
+        ]
+      ],
+      "R2": [
+        [
+          0.0,
+          55.0,
+          0.0151
+        ],
+        [
+          83.8,
+          212.0,
+          0.0392
+        ]
+      ],
+      "R3": [
+        [
+          0.0,
+          57.0,
+          0.1087
+        ],
+        [
+          86.0,
+          212.0,
+          0.0051
+        ]
+      ]
+    },
+    "floor_min_mm": -0.06045887494110502,
+    "min_at_frame": 82.3,
+    "max_skin_error_mm": 0.00030097803160877845,
+    "niche_side_rear_overhead_mm": [
+      117.06036329269409,
+      68.31365823745728,
+      506.0682535171512
+    ],
+    "min_stable_support_margin_mm": 354.03889417648315,
+    "bvh_pairs_crossings": [],
+    "thorax_local_cm": {
+      "0": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "46": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "52": [
+        0.0,
+        25.0,
+        54.3
+      ],
+      "57": [
+        0.0,
+        12.557,
+        67.1
+      ],
+      "64": [
+        -0.76,
+        14.0,
+        81.7
+      ],
+      "76": [
+        -0.07,
+        14.335,
+        77.41
+      ],
+      "82.2": [
+        0.0,
+        24.643,
+        65.8
+      ],
+      "86": [
+        1.52,
+        9.7,
+        48.3
+      ],
+      "89": [
+        1.9,
+        9.0,
+        42.8
+      ],
+      "105": [
+        -0.38,
+        14.7,
+        51.7
+      ],
+      "118": [
+        -0.76,
+        13.9,
+        49.5
+      ],
+      "159": [
+        0.76,
+        19.3,
+        57.1
+      ],
+      "206": [
+        0.0,
+        18.5,
+        67.0
+      ],
+      "212": [
+        0.0,
+        18.5,
+        67.0
+      ]
+    },
+    "reload_matrix_max": 0.0,
+    "max_root_delta": 0.0,
+    "windup_0_to_46_matrix_max": 4.76837158203125e-07,
+    "return_matrix_max": 0.0,
+    "air_gap_frames": [
+      [
+        57.1,
+        82.1
+      ]
+    ],
+    "interrupted_at_320cm_lowest_z_cm": 117.94643351009917
+  }
+}
