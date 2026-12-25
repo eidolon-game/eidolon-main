@@ -1,0 +1,492 @@
+{
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "preview": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "direction": "413e4497e22a92be6003ed70b769f86485b9c7db",
+  "pilot": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676",
+  "reference": [
+    {
+      "pr": 208,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "a8f984820c2a9675ed7ae90acf84baf57bdd5d92",
+      "issue": 207,
+      "comment": 7968570164
+    },
+    {
+      "pr": 210,
+      "branch": "codex/strisciante-carico-01",
+      "sha": "5959c8176d0c864ab95a1fdd9f2c2baf9fb4808f",
+      "issue": 209,
+      "comment": 7960887059
+    },
+    {
+      "pr": 212,
+      "branch": "codex/kael-passo-svolta-salto",
+      "sha": "7b843f896cca25a83cd39648a95be9f93de57015",
+      "issue": 211,
+      "comment": 7961349945
+    },
+    {
+      "pr": 214,
+      "branch": "codex/grata-apertura-01",
+      "sha": "8bf5a2c10f960aaf384d491f0ccd7fda6e0d2629",
+      "issue": 213,
+      "comment": 7961778178
+    },
+    {
+      "pr": 216,
+      "branch": "codex/zecca-balzo-01",
+      "sha": "86bae870c3cc7075acc53c7851150300e5a1210a",
+      "issue": 215,
+      "comment": 7962083770
+    },
+    {
+      "pr": 218,
+      "branch": "codex/mantide-picchiata-01",
+      "sha": "cddc971e3ee0ea9bfd649eac7d6936bf15114e5e",
+      "issue": 217,
+      "comment": 7962460463
+    },
+    {
+      "pr": 220,
+      "branch": "codex/ariete-traversa-01",
+      "sha": "9d04fd6675f958f24641feb7873a17aa1c764af9",
+      "issue": 219,
+      "comment": 7962884426
+    },
+    {
+      "pr": 222,
+      "branch": "codex/sanguisuga-stoccata-01",
+      "sha": "4bb65f851418af8d2297a1a1ab0178a3e55c3abb",
+      "issue": 221,
+      "comment": 7963260384
+    },
+    {
+      "pr": 224,
+      "branch": "codex/perforatore-appoggi-01",
+      "sha": "c4f9c833d1562fd09754e8b93744112fbf7e8bf9",
+      "issue": 223,
+      "comment": 7963840581
+    },
+    {
+      "pr": 226,
+      "branch": "codex/kael-svolta-continua-01",
+      "sha": "c62bf4e7b1bcc7b6cc23410ad07387345b1481ef",
+      "issue": 225,
+      "comment": 7964525574
+    },
+    {
+      "pr": 228,
+      "branch": "codex/strisciante-contatto-r02",
+      "sha": "a5cd0e1ea77c77cc64eb5e0bb827cc887fc6ba85",
+      "issue": 227,
+      "comment": 7965095851
+    },
+    {
+      "pr": 230,
+      "branch": "codex/kael-sprint-01",
+      "sha": "6032bc5afb3110bbb481b1d32c3c51f688285a91",
+      "issue": 229,
+      "comment": 7969650212
+    },
+    {
+      "pr": 232,
+      "branch": "codex/kael-ripartenza-01",
+      "sha": "ef1c8c572804b51cea84484bc1538f0f8eab3ad5",
+      "issue": 231,
+      "comment": 7968908314
+    },
+    {
+      "pr": 234,
+      "branch": "codex/strisciante-preavviso-01",
+      "sha": "0f18b00005c75f173fc768fc65f87b2b61fba87d",
+      "issue": 233,
+      "comment": 7966638382
+    },
+    {
+      "pr": 236,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "de0dbe2307d26a31cd4be76a60a7428c58c54b57",
+      "issue": 235,
+      "comment": 7967574460
+    },
+    {
+      "pr": 238,
+      "branch": "codex/strisciante-rotazione-01",
+      "sha": "a33c080090d5eeea793807d50ba2bfbccf8884c8",
+      "issue": 237,
+      "comment": 7969321640
+    },
+    {
+      "pr": 240,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "c946220d285e737f58b69fdbd2c2be9ba55c0e0f",
+      "issue": 239,
+      "comment": 7970623199
+    }
+  ],
+  "updates": {
+    "232H": {
+      "pr": 232,
+      "issue": 231,
+      "branch": "codex/kael-ripartenza-01",
+      "sha": "59d6c56dea349e8a6b715d9c93f03757f3933fd4",
+      "source": "ContentSource/KaelReentry/UpperBody/studio.blend",
+      "comment": 7987485698
+    },
+    "236R": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "28d3706785a8804af66744230894e4f8f6a8044f",
+      "source": "ContentSource/KaelHit/Reach/studio.blend",
+      "comment": 7987565609
+    },
+    "214S": {
+      "pr": 214,
+      "issue": 213,
+      "branch": "codex/grata-apertura-01",
+      "sha": "ae0d975c868b10a4b47e90656c4bb9d254570d40",
+      "source": "ContentSource/GrateOpening/Crossing/studio.blend",
+      "comment": 7987744567
+    },
+    "208W": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "31633319ae93021c4883864f508cbedbb5b16dae",
+      "source": "ContentSource/KaelContinuity/Wall/studio.blend",
+      "comment": 7988080104
+    },
+    "208G": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "24ec85a2254bcd7f85bc2856681aae01ba4c1fd7",
+      "source": "ContentSource/KaelContinuity/Grip/studio.blend",
+      "comment": 7988420852
+    },
+    "216W": {
+      "pr": 216,
+      "issue": 215,
+      "branch": "codex/zecca-balzo-01",
+      "sha": "71d17abd7e3164a09ea14f8cfae17b560a9498f6",
+      "source": "ContentSource/TickLeap/Land/studio.blend",
+      "comment": 7988579739
+    },
+    "236G": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "dfa47d449965f08076987fc55a63a5a9bb637571",
+      "source": "ContentSource/KaelHit/Guard/studio.blend",
+      "comment": 7988842630
+    },
+    "208Q": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "392d47b042ce727f6afa9a6adca7a638baa50e55",
+      "source": "ContentSource/KaelContinuity/Direction/studio.blend",
+      "comment": 7988964919
+    },
+    "208F": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "65ed7231a85eec5967d75859672180408b8e3aca",
+      "source": "ContentSource/KaelContinuity/Brake/studio.blend",
+      "comment": 7989096732
+    },
+    "216P": {
+      "pr": 216,
+      "issue": 215,
+      "branch": "codex/zecca-balzo-01",
+      "sha": "c2446a304a50b367a5a984aa99bd472d21b4a209",
+      "source": "ContentSource/TickLeap/Player/studio.blend",
+      "comment": 7989628851
+    },
+    "208O": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "dc3e0d750e0ec383c47eab4ef78ba00ac92cf6cd",
+      "source": "ContentSource/KaelContinuity/Obstacle/studio.blend",
+      "comment": 7989747749
+    },
+    "208R": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "5721e8f575d30f31d43c9a28ee9ee582822eab06",
+      "source": "ContentSource/KaelContinuity/Rear/studio.blend",
+      "comment": 7989965160
+    },
+    "218P": {
+      "pr": 218,
+      "issue": 217,
+      "branch": "codex/mantide-picchiata-01",
+      "sha": "33b8d88ee7fd96e7cde96d2a0304cf5711d42bd9",
+      "source": "ContentSource/MantisDive/Impact/studio.blend",
+      "comment": 7990690521
+    },
+    "220P": {
+      "pr": 220,
+      "issue": 219,
+      "branch": "codex/ariete-traversa-01",
+      "sha": "74d8ba1b3f3d33ad310aec3f37e5dc6c2237e8a0",
+      "source": "ContentSource/RamBeam/Player/studio.blend",
+      "comment": 7991186593
+    },
+    "222P": {
+      "pr": 222,
+      "issue": 221,
+      "branch": "codex/sanguisuga-stoccata-01",
+      "sha": "4b22c7cfec83d0aa3a50fd5306fb379c1bb86b83",
+      "source": "ContentSource/LeechStrike/Lance/studio.blend",
+      "comment": 7991483748
+    },
+    "224P": {
+      "pr": 224,
+      "issue": 223,
+      "branch": "codex/perforatore-appoggi-01",
+      "sha": "a12d9e3442250c599bf0ad3df4c736f34380e48b",
+      "source": "ContentSource/BorerStride/Stop/studio.blend",
+      "comment": 7992161272
+    },
+    "208A": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "a60d0f991c8039e4d8a960cde1314e60955c62fc",
+      "source": "ContentSource/KaelContinuity/Armed/studio.blend",
+      "comment": 7992882542
+    },
+    "208C": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "522e900522e817100abdf1204ab1900d4d617441",
+      "source": "ContentSource/KaelContinuity/Chain/studio.blend",
+      "comment": 7993042490
+    },
+    "236M": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "d1fdcd06a19e7956ff6266f25fc598c1e729b084",
+      "source": "ContentSource/KaelHit/Moving/studio.blend",
+      "comment": 7993323662
+    },
+    "214A": {
+      "pr": 214,
+      "issue": 213,
+      "branch": "codex/grata-apertura-01",
+      "sha": "43eca1b99a7953f45e57b782d70b147ee1c5c8de",
+      "source": "ContentSource/GrateOpening/Armed/studio.blend",
+      "comment": 7993727160
+    },
+    "212J": {
+      "pr": 212,
+      "issue": 211,
+      "branch": "codex/kael-passo-svolta-salto",
+      "sha": "841c8275ad95715ae706184f570e48e4c3a439ea",
+      "source": "ContentSource/KaelPivot/RunningJump/studio.blend",
+      "comment": 7994307099
+    },
+    "208E": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "11070d6917270a417b527ec9cd3dc89afbff1a03",
+      "source": "ContentSource/KaelContinuity/Arch/studio.blend",
+      "comment": 7994357774
+    },
+    "226W": {
+      "pr": 226,
+      "issue": 225,
+      "branch": "codex/kael-svolta-continua-01",
+      "sha": "72bbd265ca1846de17e7e11df2902ff4f304c766",
+      "source": "ContentSource/KaelArc/WalkClock/studio.blend",
+      "comment": 7994408843
+    },
+    "208D": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "7a751e6766e6eff2c666e4c477c2f64c5f20adb0",
+      "source": "ContentSource/KaelContinuity/Guild/studio.blend",
+      "comment": 7994945783
+    },
+    "208B": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "ce5422d082639cb1888f8e95037a7eb3449bc17f",
+      "source": "ContentSource/KaelContinuity/Dormitory/studio.blend",
+      "comment": 7995139076
+    },
+    "208V": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "2a482d79be15f929677e5182542ff2c48dea4374",
+      "source": "ContentSource/KaelContinuity/Evidence/studio.blend",
+      "comment": 7995703536
+    },
+    "208P": {
+      "pr": 208,
+      "issue": 207,
+      "branch": "codex/kael-appoggi-01",
+      "sha": "3d7f705c9d3d2cfd87dd54d02805b5ccd5c76f56",
+      "source": "ContentSource/KaelContinuity/Heavy/studio.blend",
+      "comment": 7996195977
+    },
+    "234R": {
+      "pr": 234,
+      "issue": 233,
+      "branch": "codex/strisciante-preavviso-01",
+      "sha": "d00147a54f52bc85f66838d048b7ebc14744c804",
+      "source": "ContentSource/CrawlerWarning/Counter/studio.blend",
+      "comment": 7996556427
+    },
+    "236E": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "20a3ab57f6436fcb465a6163de771e41c935cd49",
+      "source": "ContentSource/KaelHit/Exit/studio.blend",
+      "comment": 7996975032
+    },
+    "240B": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "ba2485f4987bf9c2f5de3103ac6e60272909c4cb",
+      "source": "ContentSource/CrawlerPursuit/Breakaway/studio.blend",
+      "comment": 7997326552
+    },
+    "236D": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "774ef6163f5faff2e5fa911a00f95a7088421371",
+      "source": "ContentSource/KaelHit/Defeat/studio.blend",
+      "comment": 7997614264
+    },
+    "230F": {
+      "pr": 230,
+      "issue": 229,
+      "branch": "codex/kael-sprint-01",
+      "sha": "5269e09f733bdc02a019801c72d35fa67cd7ca86",
+      "source": "ContentSource/KaelSprint/Block/studio.blend",
+      "comment": 7997920057
+    },
+    "226I": {
+      "pr": 226,
+      "issue": 225,
+      "branch": "codex/kael-svolta-continua-01",
+      "sha": "6cfcd187b91b999c19164667e4782338e40cf5bb",
+      "source": "ContentSource/KaelArc/Reversal/studio.blend",
+      "comment": 7998402080
+    },
+    "236S": {
+      "pr": 236,
+      "issue": 235,
+      "branch": "codex/kael-risposta-morso-01",
+      "sha": "5288e92b376fa62acc384dff23792a2333f45f08",
+      "source": "ContentSource/KaelHit/StrideGuard/studio.blend",
+      "comment": 7998671381
+    },
+    "216M": {
+      "pr": 216,
+      "issue": 215,
+      "branch": "codex/zecca-balzo-01",
+      "sha": "c2759954360d35b57559dfc663d111567dc486ce",
+      "source": "ContentSource/TickLeap/Moving/studio.blend",
+      "comment": 7999269715
+    },
+    "220R": {
+      "pr": 220,
+      "issue": 219,
+      "branch": "codex/ariete-traversa-01",
+      "sha": "b4c70b4e24cf7b661bcebe9bb96fb7eafff490a6",
+      "source": "ContentSource/RamBeam/Return/studio.blend",
+      "comment": 8000136903
+    },
+    "234C": {
+      "pr": 234,
+      "issue": 233,
+      "branch": "codex/strisciante-preavviso-01",
+      "sha": "76054a8a02dec799885d1a94433567c04a305d5d",
+      "source": "ContentSource/CrawlerWarning/Close/studio.blend",
+      "comment": 8000189471
+    },
+    "240C": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "5b422f0a19b2193b9764b86be1cd8388545c668d",
+      "source": "ContentSource/CrawlerPursuit/Corner/studio.blend",
+      "comment": 8000638865
+    },
+    "224C": {
+      "pr": 224,
+      "issue": 223,
+      "branch": "codex/perforatore-appoggi-01",
+      "sha": "4f9446f515f14b5647fa0d284abed86a073b9420",
+      "source": "ContentSource/BorerStride/Plate/studio.blend",
+      "comment": 8000953782
+    },
+    "240F": {
+      "pr": 240,
+      "issue": 239,
+      "branch": "codex/strisciante-rincorsa-01",
+      "sha": "34a8771c6916e3100a48a6ab5eca506677c73776",
+      "source": "ContentSource/CrawlerPursuit/Stride/studio.blend",
+      "comment": 8001347546
+    }
+  },
+  "decisions": {
+    "indice": "207#issuecomment-7970778223",
+    "Kael": "207#issuecomment-7987173296",
+    "Strisciante": "209#issuecomment-7987199707",
+    "integrazione": "91#issuecomment-7988948409",
+    "spada": "114",
+    "porta": "126",
+    "Riven": "196",
+    "regia": "109",
+    "abbigliamento": [
+      "172",
+      "176"
+    ],
+    "VFX": [
+      "132",
+      "134"
+    ],
+    "formato": "91#issuecomment-7990550017",
+    "scena": "244#issuecomment-7991134869",
+    "richiesta": "207#issuecomment-7990730854",
+    "traccia": "207#issuecomment-7990878312",
+    "ricevuto": "207#issuecomment-7992050218",
+    "ingombro": "244#issuecomment-7991565196",
+    "socket": "244#issuecomment-7990955781",
+    "collaudo": "244#issuecomment-7992099357",
+    "aggancio": "250#issuecomment-7993134537",
+    "passi": "250#issuecomment-7993466778",
+    "varco": "213#issuecomment-7992337352",
+    "radice": "244#issuecomment-7993397719",
+    "salto_corsa": "211#issuecomment-7993699365",
+    "passo_tecnico": "250#issuecomment-7993597753",
+    "riscontro_passo": "250#issuecomment-7994412713"
+  },
+  "scene": {
+    "revision": "85f59d4f70c459d58480673b0439415c10b3e83c",
+    "component": "bedefc855784c34b1262b6a65597e31563f73bc5d22530b9ed7fe10fb7af2977",
+    "manifest": "c364b4dd9fbbe991946fa57c9babf14b3ae5a72a3a9af35ba21f1609b03da21c",
+    "grip": "de6292b2d23bd3d8f2c2708a491673381454f0c5",
+    "jump": "2ad887bb0bdf1381e02682185f36e83bc6752758",
+    "review": "76cd588c883ebfe1f2cfee647e4dc8cb7bd85c38",
+    "testRig": "1ddc1e81344d52432d4f31948a37ab74cf08a367",
+    "testComponent": "f6718bcd72c0845b73169107455dc0e31da0c992fee38d12f5a5452849c6aa44"
+  }
+}

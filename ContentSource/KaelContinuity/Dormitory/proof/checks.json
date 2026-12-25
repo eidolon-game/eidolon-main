@@ -1,0 +1,4890 @@
+{
+  "source": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+  "cases": {
+    "ACentro": {
+      "max_slip_mm": [
+        0.035199341615762,
+        29.75,
+        30.125,
+        0
+      ],
+      "lowest_mm": -0.13813585974276066,
+      "at": 30.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            15.25
+          ],
+          [
+            29.75,
+            194.75
+          ],
+          [
+            205.25,
+            222.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.25
+          ],
+          [
+            14.75,
+            30.25
+          ],
+          [
+            43.25,
+            207.25
+          ],
+          [
+            216.75,
+            222.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "Hand": [
+        4.166502247675277,
+        22.375
+      ],
+      "Foot": [
+        8.8911795338357,
+        7.5
+      ],
+      "orientation_deg": {
+        "60": 5.967072672246821,
+        "76": 17.109401617724128,
+        "93": 34.18064202201014,
+        "103": 34.180641482887616,
+        "123": 52.673831869025975,
+        "130": 52.673831869025975,
+        "158": 34.18064116361299,
+        "176": 34.180641995578476
+      },
+      "max_head_degrees_step": 0.9086456085195758,
+      "head_peak_at": 197.875,
+      "max_diff_outside": 0.0
+    },
+    "BCentro": {
+      "max_slip_mm": [
+        0.035199341615762,
+        29.75,
+        30.125,
+        0
+      ],
+      "lowest_mm": -0.13813585974276066,
+      "at": 30.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            15.25
+          ],
+          [
+            29.75,
+            194.75
+          ],
+          [
+            205.25,
+            222.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.25
+          ],
+          [
+            14.75,
+            30.25
+          ],
+          [
+            43.25,
+            207.25
+          ],
+          [
+            216.75,
+            222.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "Hand": [
+        4.166502247675277,
+        22.375
+      ],
+      "Foot": [
+        8.8911795338357,
+        7.5
+      ],
+      "orientation_deg": {
+        "60": 0.07543823012223763,
+        "76": 0.05622817046916744,
+        "93": 0.6090032077358322,
+        "103": 0.4366688053197152,
+        "123": 0.267104635551187,
+        "130": 0.2493239880412931,
+        "158": 2.5051364055959064,
+        "176": 0.5703069380633012
+      },
+      "max_head_degrees_step": 0.9086545845011144,
+      "head_peak_at": 197.875,
+      "max_diff_outside": 5.364418029785156e-07,
+      "peak_pelvis_shift_mm": 36.38699692191776
+    },
+    "ASinistra": {
+      "max_slip_mm": [
+        0.035192119279483146,
+        29.75,
+        30.125,
+        0
+      ],
+      "lowest_mm": -0.13813585974276066,
+      "at": 30.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            15.25
+          ],
+          [
+            29.75,
+            194.75
+          ],
+          [
+            205.25,
+            222.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.25
+          ],
+          [
+            14.75,
+            30.25
+          ],
+          [
+            43.25,
+            207.25
+          ],
+          [
+            216.75,
+            222.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "Hand": [
+        4.166502247675277,
+        22.375
+      ],
+      "Foot": [
+        8.8911795338357,
+        7.5
+      ],
+      "orientation_deg": {
+        "60": 10.978326858457951,
+        "76": 9.037031148853263,
+        "93": 25.825974458096965,
+        "103": 25.825973789546136,
+        "123": 36.430977685072655,
+        "130": 36.430977685072655,
+        "158": 25.825973221463396,
+        "176": 25.825974446550052
+      },
+      "max_head_degrees_step": 0.908648279453142,
+      "head_peak_at": 197.875,
+      "max_diff_outside": 0.0
+    },
+    "BSinistra": {
+      "max_slip_mm": [
+        0.035192119279483146,
+        29.75,
+        30.125,
+        0
+      ],
+      "lowest_mm": -0.13813585974276066,
+      "at": 30.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            15.25
+          ],
+          [
+            29.75,
+            194.75
+          ],
+          [
+            205.25,
+            222.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.25
+          ],
+          [
+            14.75,
+            30.25
+          ],
+          [
+            43.25,
+            207.25
+          ],
+          [
+            216.75,
+            222.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "Hand": [
+        4.166502247675277,
+        22.375
+      ],
+      "Foot": [
+        8.8911795338357,
+        7.5
+      ],
+      "orientation_deg": {
+        "60": 0.04014984442222306,
+        "76": 0.06881734447347333,
+        "93": 0.21872332215892268,
+        "103": 0.14642217954359021,
+        "123": 0.07878771048354608,
+        "130": 0.0750347637741649,
+        "158": 2.2867622153942997,
+        "176": 0.2074142286836418
+      },
+      "max_head_degrees_step": 0.9086617117702526,
+      "head_peak_at": 197.875,
+      "max_diff_outside": 5.364418029785156e-07,
+      "peak_pelvis_shift_mm": 36.38699692191776
+    },
+    "ATestata": {
+      "max_slip_mm": [
+        0.035099050354155975,
+        29.75,
+        30.125,
+        0
+      ],
+      "lowest_mm": -0.13813585974276066,
+      "at": 30.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            15.25
+          ],
+          [
+            29.75,
+            194.75
+          ],
+          [
+            205.25,
+            222.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.25
+          ],
+          [
+            14.75,
+            30.25
+          ],
+          [
+            43.25,
+            207.25
+          ],
+          [
+            216.75,
+            222.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "Hand": [
+        4.166502247675277,
+        22.375
+      ],
+      "Foot": [
+        8.8911795338357,
+        7.5
+      ],
+      "orientation_deg": {
+        "60": 14.487021727422942,
+        "76": 30.972338349590455,
+        "93": 41.395906667159174,
+        "103": 41.3959061630305,
+        "123": 76.18298478499803,
+        "130": 76.18298478499803,
+        "158": 41.39590598547922,
+        "176": 41.39590662722227
+      },
+      "max_head_degrees_step": 0.9086444596397744,
+      "head_peak_at": 197.875,
+      "max_diff_outside": 0.0
+    },
+    "BTestata": {
+      "max_slip_mm": [
+        0.035099050354155975,
+        29.75,
+        30.125,
+        0
+      ],
+      "lowest_mm": -0.13813585974276066,
+      "at": 30.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            15.25
+          ],
+          [
+            29.75,
+            194.75
+          ],
+          [
+            205.25,
+            222.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.25
+          ],
+          [
+            14.75,
+            30.25
+          ],
+          [
+            43.25,
+            207.25
+          ],
+          [
+            216.75,
+            222.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "Hand": [
+        4.166502247675277,
+        22.375
+      ],
+      "Foot": [
+        8.8911795338357,
+        7.5
+      ],
+      "orientation_deg": {
+        "60": 0.17917803834539753,
+        "76": 0.40586746804795665,
+        "93": 1.0569021648211898,
+        "103": 0.7899414420033525,
+        "123": 0.45447481873104023,
+        "130": 0.438367871790984,
+        "158": 2.7756849963892085,
+        "176": 0.985838304911729
+      },
+      "max_head_degrees_step": 0.9487023330803018,
+      "head_peak_at": 135.375,
+      "max_diff_outside": 5.364418029785156e-07,
+      "peak_pelvis_shift_mm": 36.38699692191776
+    },
+    "ARinuncia": {
+      "max_slip_mm": [
+        0.035199341615762,
+        29.75,
+        30.125,
+        0
+      ],
+      "lowest_mm": -0.13813585974276066,
+      "at": 30.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            15.25
+          ],
+          [
+            29.75,
+            104.75
+          ],
+          [
+            115.25,
+            222.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.25
+          ],
+          [
+            14.75,
+            30.25
+          ],
+          [
+            43.25,
+            117.25
+          ],
+          [
+            126.75,
+            222.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "Hand": [
+        4.166502247675277,
+        22.375
+      ],
+      "Foot": [
+        8.8911795338357,
+        7.5
+      ],
+      "orientation_deg": {
+        "60": 5.967072672246821,
+        "76": 17.109401617724128
+      },
+      "max_head_degrees_step": 0.9086591842543766,
+      "head_peak_at": 107.875,
+      "max_diff_outside": 0.0
+    },
+    "BRinuncia": {
+      "max_slip_mm": [
+        0.035199341615762,
+        29.75,
+        30.125,
+        0
+      ],
+      "lowest_mm": -0.13813585974276066,
+      "at": 30.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            15.25
+          ],
+          [
+            29.75,
+            104.75
+          ],
+          [
+            115.25,
+            222.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.25
+          ],
+          [
+            14.75,
+            30.25
+          ],
+          [
+            43.25,
+            117.25
+          ],
+          [
+            126.75,
+            222.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "Hand": [
+        4.166502247675277,
+        22.375
+      ],
+      "Foot": [
+        8.8911795338357,
+        7.5
+      ],
+      "orientation_deg": {
+        "60": 0.07543823012223763,
+        "76": 0.05622817046916744
+      },
+      "max_head_degrees_step": 0.9086574632402377,
+      "head_peak_at": 107.875,
+      "max_diff_outside": 4.172325134277344e-07,
+      "peak_pelvis_shift_mm": 26.209959986546224
+    }
+  },
+  "rays": {
+    "ACentro": {
+      "60": [
+        {
+          "distance_m": 1.11115524066749,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 4.564025313332139
+        },
+        {
+          "distance_m": 1.1170096479089857,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 7.429614769988846
+        }
+      ],
+      "76": [
+        {
+          "distance_m": 1.565363991466007,
+          "first_m": 1.498438835144043,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8384875059127808,
+            2.8784828186035156,
+            1.2410807609558105
+          ],
+          "axis_error_degrees": 16.506177087888474
+        },
+        {
+          "distance_m": 1.5759154752909006,
+          "first_m": 1.5082004070281982,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.84039306640625,
+            2.8765692710876465,
+            1.241164207458496
+          ],
+          "axis_error_degrees": 17.75491901582575
+        }
+      ],
+      "93": [
+        {
+          "distance_m": 2.092981353983817,
+          "first_m": 1.9741483926773071,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5638656616210938,
+            2.5345332622528076,
+            0.6232128143310547
+          ],
+          "axis_error_degrees": 34.516473850731124
+        },
+        {
+          "distance_m": 2.0766658679732024,
+          "first_m": 1.9590156078338623,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.566774368286133,
+            2.532505512237549,
+            0.6230785846710205
+          ],
+          "axis_error_degrees": 33.85636703362427
+        }
+      ],
+      "103": [
+        {
+          "distance_m": 2.0929812970271264,
+          "first_m": 1.974148154258728,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5638656616210938,
+            2.5345332622528076,
+            0.6232128143310547
+          ],
+          "axis_error_degrees": 34.516477518588076
+        },
+        {
+          "distance_m": 2.0766658679732024,
+          "first_m": 1.9590156078338623,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.566774368286133,
+            2.532505512237549,
+            0.6230785846710205
+          ],
+          "axis_error_degrees": 33.856367010270894
+        }
+      ],
+      "123": [
+        {
+          "distance_m": 1.0191739930415107,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 53.713369872127295
+        },
+        {
+          "distance_m": 0.9706937824441658,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 51.58279396503308
+        }
+      ],
+      "130": [
+        {
+          "distance_m": 1.0191739930415107,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 53.713369872127295
+        },
+        {
+          "distance_m": 0.9706937824441658,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 51.58279396503308
+        }
+      ],
+      "158": [
+        {
+          "distance_m": 2.0929812970271264,
+          "first_m": 1.974148154258728,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5638656616210938,
+            2.5345332622528076,
+            0.6232128143310547
+          ],
+          "axis_error_degrees": 34.51647708454089
+        },
+        {
+          "distance_m": 2.0766658679732024,
+          "first_m": 1.9590156078338623,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.566774368286133,
+            2.532505512237549,
+            0.6230785846710205
+          ],
+          "axis_error_degrees": 33.85636660965998
+        }
+      ],
+      "176": [
+        {
+          "distance_m": 2.092981353983817,
+          "first_m": 1.9741483926773071,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5638656616210938,
+            2.5345332622528076,
+            0.6232128143310547
+          ],
+          "axis_error_degrees": 34.51647385073132
+        },
+        {
+          "distance_m": 2.0766658679732024,
+          "first_m": 1.9590156078338623,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.566774368286133,
+            2.532505512237549,
+            0.6230785846710205
+          ],
+          "axis_error_degrees": 33.85636703362447
+        }
+      ]
+    },
+    "BCentro": {
+      "60": [
+        {
+          "distance_m": 1.1096305820874002,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 1.651721978021259
+        },
+        {
+          "distance_m": 1.109554474035316,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 1.5092732265533901
+        }
+      ],
+      "76": [
+        {
+          "distance_m": 1.5040767176733054,
+          "first_m": 1.437992811203003,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8371649980545044,
+            2.879910469055176,
+            1.2399401664733887
+          ],
+          "axis_error_degrees": 1.1440664769834084
+        },
+        {
+          "distance_m": 1.504101138677712,
+          "first_m": 1.4372531175613403,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8391437530517578,
+            2.8779194355010986,
+            1.2400734424591064
+          ],
+          "axis_error_degrees": 1.1896588858580603
+        }
+      ],
+      "93": [
+        {
+          "distance_m": 1.9438855709622282,
+          "first_m": 1.823917031288147,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5627009868621826,
+            2.532977819442749,
+            0.6223278045654297
+          ],
+          "axis_error_degrees": 1.497051155484052
+        },
+        {
+          "distance_m": 1.943260274689382,
+          "first_m": 1.8243016004562378,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5656096935272217,
+            2.5304114818573,
+            0.6219797134399414
+          ],
+          "axis_error_degrees": 0.3596805699625069
+        }
+      ],
+      "103": [
+        {
+          "distance_m": 1.9322520523603302,
+          "first_m": 1.8127866983413696,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5640974044799805,
+            2.5317583084106445,
+            0.6221656203269958
+          ],
+          "axis_error_degrees": 1.3297016054780526
+        },
+        {
+          "distance_m": 1.9318087420768413,
+          "first_m": 1.8132522106170654,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.566948890686035,
+            2.5291574001312256,
+            0.6217907667160034
+          ],
+          "axis_error_degrees": 0.5113293204929564
+        }
+      ],
+      "123": [
+        {
+          "distance_m": 0.9317475133633806,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 1.61497906212093
+        },
+        {
+          "distance_m": 0.9320326451173623,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 2.1486777774463586
+        }
+      ],
+      "130": [
+        {
+          "distance_m": 0.9390382258236076,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 1.6192576757009431
+        },
+        {
+          "distance_m": 0.9393035966455305,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 2.1156648342005844
+        }
+      ],
+      "158": [
+        {
+          "distance_m": 1.9403019302923208,
+          "first_m": 1.8197914361953735,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5614681243896484,
+            2.5337748527526855,
+            0.6223602294921875
+          ],
+          "axis_error_degrees": 2.9291148779046527
+        },
+        {
+          "distance_m": 1.9394224996156015,
+          "first_m": 1.819990634918213,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5644242763519287,
+            2.5311999320983887,
+            0.6220194697380066
+          ],
+          "axis_error_degrees": 2.3675204715489073
+        }
+      ],
+      "176": [
+        {
+          "distance_m": 1.946592514950659,
+          "first_m": 1.8268173933029175,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.563218593597412,
+            2.532538652420044,
+            0.6222726702690125
+          ],
+          "axis_error_degrees": 1.4581095145708085
+        },
+        {
+          "distance_m": 1.946006160987048,
+          "first_m": 1.8271872997283936,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.566079616546631,
+            2.529956817626953,
+            0.621907651424408
+          ],
+          "axis_error_degrees": 0.3850703245618275
+        }
+      ]
+    },
+    "ASinistra": {
+      "60": [
+        {
+          "distance_m": 2.3209863403215656,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 11.712240626156532
+        },
+        {
+          "distance_m": 2.309461917221225,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 10.241952369823158
+        }
+      ],
+      "76": [
+        {
+          "distance_m": 2.6789269243779232,
+          "first_m": 2.616159439086914,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.821876883506775,
+            2.8958044052124023,
+            1.2333606481552124
+          ],
+          "axis_error_degrees": 9.400540532838576
+        },
+        {
+          "distance_m": 2.67376048223341,
+          "first_m": 2.606642246246338,
+          "surface": "Lamp",
+          "material": "M_Dorm_Brass",
+          "position": [
+            1.819522500038147,
+            2.8919148445129395,
+            1.23402738571167
+          ],
+          "axis_error_degrees": 8.706409050795887
+        }
+      ],
+      "93": [
+        {
+          "distance_m": 3.304386134192921,
+          "first_m": 3.156402826309204,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5230867862701416,
+            2.5305325984954834,
+            0.6104941368103027
+          ],
+          "axis_error_degrees": 26.16802144060168
+        },
+        {
+          "distance_m": 3.2854318945384042,
+          "first_m": 3.1382675170898438,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5249900817871094,
+            2.5285725593566895,
+            0.6105010509490967
+          ],
+          "axis_error_degrees": 25.487059212091587
+        }
+      ],
+      "103": [
+        {
+          "distance_m": 3.304386134192921,
+          "first_m": 3.156402826309204,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5230867862701416,
+            2.5305325984954834,
+            0.6104941368103027
+          ],
+          "axis_error_degrees": 26.16802132568038
+        },
+        {
+          "distance_m": 3.2854318945384042,
+          "first_m": 3.1382675170898438,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5249900817871094,
+            2.5285725593566895,
+            0.6105010509490967
+          ],
+          "axis_error_degrees": 25.487059129798087
+        }
+      ],
+      "123": [
+        {
+          "distance_m": 2.3561318284252812,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 37.0284887257053
+        },
+        {
+          "distance_m": 2.3198659875927783,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 35.824227901888506
+        }
+      ],
+      "130": [
+        {
+          "distance_m": 2.3561318284252812,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 37.0284887257053
+        },
+        {
+          "distance_m": 2.3198659875927783,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 35.824227901888506
+        }
+      ],
+      "158": [
+        {
+          "distance_m": 3.304386134192921,
+          "first_m": 3.156402826309204,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5230867862701416,
+            2.5305325984954834,
+            0.6104941368103027
+          ],
+          "axis_error_degrees": 26.168020693154244
+        },
+        {
+          "distance_m": 3.2854318945384042,
+          "first_m": 3.1382675170898438,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5249900817871094,
+            2.5285725593566895,
+            0.6105010509490967
+          ],
+          "axis_error_degrees": 25.487058514084364
+        }
+      ],
+      "176": [
+        {
+          "distance_m": 3.304386134192921,
+          "first_m": 3.156402826309204,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5230867862701416,
+            2.5305325984954834,
+            0.6104941368103027
+          ],
+          "axis_error_degrees": 26.168021440601954
+        },
+        {
+          "distance_m": 3.2854318945384042,
+          "first_m": 3.1382675170898438,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5249900817871094,
+            2.5285725593566895,
+            0.6105010509490967
+          ],
+          "axis_error_degrees": 25.48705921209187
+        }
+      ]
+    },
+    "BSinistra": {
+      "60": [
+        {
+          "distance_m": 2.3101944441869384,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 0.7995930189107044
+        },
+        {
+          "distance_m": 2.310151625076567,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 0.7191630069717767
+        }
+      ],
+      "76": [
+        {
+          "distance_m": 2.6362744303141534,
+          "first_m": 2.573540449142456,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8215572834014893,
+            2.89616060256958,
+            1.232962965965271
+          ],
+          "axis_error_degrees": 0.7336428365477415
+        },
+        {
+          "distance_m": 2.6362018926336073,
+          "first_m": 2.569417715072632,
+          "surface": "Lamp",
+          "material": "M_Dorm_Brass",
+          "position": [
+            1.8194150924682617,
+            2.892456293106079,
+            1.2335566282272339
+          ],
+          "axis_error_degrees": 0.5976220243881212
+        }
+      ],
+      "93": [
+        {
+          "distance_m": 3.1929910896552083,
+          "first_m": 3.0435874462127686,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5218088626861572,
+            2.5290684700012207,
+            0.6096447110176086
+          ],
+          "axis_error_degrees": 0.7519283396821851
+        },
+        {
+          "distance_m": 3.192781355221408,
+          "first_m": 3.0439329147338867,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5235652923583984,
+            2.526747465133667,
+            0.6095743179321289
+          ],
+          "axis_error_degrees": 0.3667514873948686
+        }
+      ],
+      "103": [
+        {
+          "distance_m": 3.1809749293240284,
+          "first_m": 3.0317189693450928,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.522505760192871,
+            2.5279181003570557,
+            0.6095659732818604
+          ],
+          "axis_error_degrees": 0.6798426502645627
+        },
+        {
+          "distance_m": 3.180842412458106,
+          "first_m": 3.032067060470581,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5242128372192383,
+            2.525567054748535,
+            0.6094765663146973
+          ],
+          "axis_error_degrees": 0.4345892695607957
+        }
+      ],
+      "123": [
+        {
+          "distance_m": 2.297450030783832,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 0.686134673975848
+        },
+        {
+          "distance_m": 2.2975328942764017,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 0.8411598140748208
+        }
+      ],
+      "130": [
+        {
+          "distance_m": 2.303644725970719,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 0.6908032633746679
+        },
+        {
+          "distance_m": 2.3037207845503285,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 0.8328413519180212
+        }
+      ],
+      "158": [
+        {
+          "distance_m": 3.1896682358364927,
+          "first_m": 3.0398364067077637,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5209248065948486,
+            2.5298492908477783,
+            0.609594464302063
+          ],
+          "axis_error_degrees": 2.436774629749969
+        },
+        {
+          "distance_m": 3.189273004532471,
+          "first_m": 3.040060043334961,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5227324962615967,
+            2.5275378227233887,
+            0.6095393300056458
+          ],
+          "axis_error_degrees": 2.263911484239108
+        }
+      ],
+      "176": [
+        {
+          "distance_m": 3.195421091113872,
+          "first_m": 3.0461573600769043,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5221445560455322,
+            2.5287110805511475,
+            0.6096503734588623
+          ],
+          "axis_error_degrees": 0.7387256981007317
+        },
+        {
+          "distance_m": 3.195225180479752,
+          "first_m": 3.046475648880005,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.523865222930908,
+            2.5263783931732178,
+            0.60956871509552
+          ],
+          "axis_error_degrees": 0.3781862877916628
+        }
+      ]
+    },
+    "ATestata": {
+      "60": [
+        {
+          "distance_m": 0.542916083901257,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 11.494132877627077
+        },
+        {
+          "distance_m": 0.5576871617287457,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 17.447888393757335
+        }
+      ],
+      "76": [
+        {
+          "distance_m": 1.0237407089575665,
+          "first_m": 0.9523643851280212,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8388335704803467,
+            2.8771438598632812,
+            1.2518545389175415
+          ],
+          "axis_error_degrees": 29.980912604716785
+        },
+        {
+          "distance_m": 1.0454896115393972,
+          "first_m": 0.9679954648017883,
+          "surface": "Lamp",
+          "material": "M_Dorm_Iron",
+          "position": [
+            1.839824914932251,
+            2.8700528144836426,
+            1.2536088228225708
+          ],
+          "axis_error_degrees": 31.98649939621707
+        }
+      ],
+      "93": [
+        {
+          "distance_m": 1.6927248592059063,
+          "first_m": 1.583642601966858,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5709288120269775,
+            2.5587568283081055,
+            0.6313416361808777
+          ],
+          "axis_error_degrees": 41.68625976672238
+        },
+        {
+          "distance_m": 1.6780843225447069,
+          "first_m": 1.569732427597046,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.573350429534912,
+            2.5557000637054443,
+            0.6314725279808044
+          ],
+          "axis_error_degrees": 41.121799559279616
+        }
+      ],
+      "103": [
+        {
+          "distance_m": 1.6927248592059063,
+          "first_m": 1.583642601966858,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5709288120269775,
+            2.5587568283081055,
+            0.6313416361808777
+          ],
+          "axis_error_degrees": 41.68625971206925
+        },
+        {
+          "distance_m": 1.6780843225447069,
+          "first_m": 1.569732427597046,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.573350429534912,
+            2.5557000637054443,
+            0.6314725279808044
+          ],
+          "axis_error_degrees": 41.12179954985728
+        }
+      ],
+      "123": [
+        {
+          "distance_m": 0.8986400697228956,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 76.64784032066585
+        },
+        {
+          "distance_m": 0.8393676679533565,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 75.68556068924343
+        }
+      ],
+      "130": [
+        {
+          "distance_m": 0.8986400697228956,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 76.64784032066585
+        },
+        {
+          "distance_m": 0.8393676679533565,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 75.68556068924343
+        }
+      ],
+      "158": [
+        {
+          "distance_m": 1.6927248592059063,
+          "first_m": 1.583642601966858,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5709288120269775,
+            2.5587568283081055,
+            0.6313416361808777
+          ],
+          "axis_error_degrees": 41.686259374193064
+        },
+        {
+          "distance_m": 1.6780843225447069,
+          "first_m": 1.569732427597046,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.573350429534912,
+            2.5557000637054443,
+            0.6314725279808044
+          ],
+          "axis_error_degrees": 41.12179925167571
+        }
+      ],
+      "176": [
+        {
+          "distance_m": 1.6927248592059063,
+          "first_m": 1.583642601966858,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5709288120269775,
+            2.5587568283081055,
+            0.6313416361808777
+          ],
+          "axis_error_degrees": 41.68625976672253
+        },
+        {
+          "distance_m": 1.6780843225447069,
+          "first_m": 1.569732427597046,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.573350429534912,
+            2.5557000637054443,
+            0.6314725279808044
+          ],
+          "axis_error_degrees": 41.12179955927977
+        }
+      ]
+    },
+    "BTestata": {
+      "60": [
+        {
+          "distance_m": 0.5454222303525107,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 3.3853475725358795
+        },
+        {
+          "distance_m": 0.5452426826275715,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 3.049524463242829
+        }
+      ],
+      "76": [
+        {
+          "distance_m": 0.9326506004539447,
+          "first_m": 0.8633047342300415,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8360083103179932,
+            2.88018798828125,
+            1.2494767904281616
+          ],
+          "axis_error_degrees": 1.5370472130285813
+        },
+        {
+          "distance_m": 0.9330301698557766,
+          "first_m": 0.8624497056007385,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8393588066101074,
+            2.876821517944336,
+            1.2496514320373535
+          ],
+          "axis_error_degrees": 2.243682914831911
+        }
+      ],
+      "93": [
+        {
+          "distance_m": 1.5162815117372213,
+          "first_m": 1.4062541723251343,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5695295333862305,
+            2.5576703548431396,
+            0.6307148337364197
+          ],
+          "axis_error_degrees": 2.202052611546255
+        },
+        {
+          "distance_m": 1.5151754086048221,
+          "first_m": 1.4056031703948975,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5717551708221436,
+            2.5538108348846436,
+            0.6306325197219849
+          ],
+          "axis_error_degrees": 0.24360154491791308
+        }
+      ],
+      "103": [
+        {
+          "distance_m": 1.5048551860157338,
+          "first_m": 1.3951371908187866,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5707039833068848,
+            2.5558762550354004,
+            0.6307182908058167
+          ],
+          "axis_error_degrees": 1.9443345873446443
+        },
+        {
+          "distance_m": 1.5040310300114201,
+          "first_m": 1.3946374654769897,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5728654861450195,
+            2.5519673824310303,
+            0.6306071877479553
+          ],
+          "axis_error_degrees": 0.4301089933286612
+        }
+      ],
+      "123": [
+        {
+          "distance_m": 0.7554808022527387,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 1.8741772748429806
+        },
+        {
+          "distance_m": 0.7559596318344467,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 2.769424302263621
+        }
+      ],
+      "130": [
+        {
+          "distance_m": 0.7643759489818719,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 1.8675140088588391
+        },
+        {
+          "distance_m": 0.7648340687441033,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 2.7237408810082386
+        }
+      ],
+      "158": [
+        {
+          "distance_m": 1.5127436492861006,
+          "first_m": 1.4023774862289429,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.568540334701538,
+            2.5588936805725098,
+            0.6306564211845398
+          ],
+          "axis_error_degrees": 3.4830064181402802
+        },
+        {
+          "distance_m": 1.5113218264474406,
+          "first_m": 1.401479959487915,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.5707883834838867,
+            2.5550122261047363,
+            0.6305763721466064
+          ],
+          "axis_error_degrees": 2.441911545145388
+        }
+      ],
+      "176": [
+        {
+          "distance_m": 1.519065393265804,
+          "first_m": 1.4091238975524902,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.569913625717163,
+            2.556974172592163,
+            0.6306948065757751
+          ],
+          "axis_error_degrees": 2.130143778903624
+        },
+        {
+          "distance_m": 1.5180320404570224,
+          "first_m": 1.4084795713424683,
+          "surface": "Right",
+          "material": "Bunk13-M_Linen",
+          "position": [
+            2.572080135345459,
+            2.5531005859375,
+            0.6305919289588928
+          ],
+          "axis_error_degrees": 0.26572684508198524
+        }
+      ]
+    },
+    "ARinuncia": {
+      "60": [
+        {
+          "distance_m": 1.11115524066749,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 4.564025313332139
+        },
+        {
+          "distance_m": 1.1170096479089857,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 7.429614769988846
+        }
+      ],
+      "76": [
+        {
+          "distance_m": 1.565363991466007,
+          "first_m": 1.498438835144043,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8384875059127808,
+            2.8784828186035156,
+            1.2410807609558105
+          ],
+          "axis_error_degrees": 16.506177087888474
+        },
+        {
+          "distance_m": 1.5759154752909006,
+          "first_m": 1.5082004070281982,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.84039306640625,
+            2.8765692710876465,
+            1.241164207458496
+          ],
+          "axis_error_degrees": 17.75491901582575
+        }
+      ]
+    },
+    "BRinuncia": {
+      "60": [
+        {
+          "distance_m": 1.1096305820874002,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 1.651721978021259
+        },
+        {
+          "distance_m": 1.109554474035316,
+          "first_m": null,
+          "surface": null,
+          "material": null,
+          "position": null,
+          "axis_error_degrees": 1.5092732265533901
+        }
+      ],
+      "76": [
+        {
+          "distance_m": 1.5040767176733054,
+          "first_m": 1.437992811203003,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8371649980545044,
+            2.879910469055176,
+            1.2399401664733887
+          ],
+          "axis_error_degrees": 1.1440664769834084
+        },
+        {
+          "distance_m": 1.504101138677712,
+          "first_m": 1.4372531175613403,
+          "surface": "Lamp",
+          "material": "M_Dorm_Mica",
+          "position": [
+            1.8391437530517578,
+            2.8779194355010986,
+            1.2400734424591064
+          ],
+          "axis_error_degrees": 1.1896588858580603
+        }
+      ]
+    }
+  },
+  "source_sha256": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+  "mesh": {
+    "Centro": {
+      "study": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+      "hz": 60,
+      "triangles": {
+        "handL": 13096,
+        "faceL": 71197,
+        "handR": 13096,
+        "faceR": 71197,
+        "LinoL": 1320,
+        "LinoR": 1326,
+        "Lino": 6930,
+        "Costa tintaL": 1512,
+        "Costa tintaR": 1512,
+        "Costa tinta": 19594,
+        "CuoioL": 1434,
+        "CuoioR": 1434,
+        "Cuoio": 6962,
+        "Pelle ingrassataLeft": 3164,
+        "Pelle ingrassataRight": 3164,
+        "Pelle ingrassata": 5360,
+        "PannoLeft": 2592,
+        "PannoRight": 2592,
+        "Panno": 9020,
+        "Ottone": 3924,
+        "Spalle": 156672,
+        "GuardoloLeft": 284,
+        "GuardoloRight": 284
+      },
+      "pairs": [
+        "handL / Panno",
+        "handL / Pelle ingrassata",
+        "handL / Lino",
+        "handL / Cuoio",
+        "handL / Costa tinta",
+        "handL / Ottone",
+        "handL / Spalle",
+        "handL / faceL",
+        "handL / faceR",
+        "LinoL / Panno",
+        "LinoL / Pelle ingrassata",
+        "LinoL / Lino",
+        "LinoL / Cuoio",
+        "LinoL / Costa tinta",
+        "LinoL / Ottone",
+        "LinoL / Spalle",
+        "LinoL / faceL",
+        "LinoL / faceR",
+        "Costa tintaL / Panno",
+        "Costa tintaL / Pelle ingrassata",
+        "Costa tintaL / Lino",
+        "Costa tintaL / Cuoio",
+        "Costa tintaL / Costa tinta",
+        "Costa tintaL / Ottone",
+        "Costa tintaL / Spalle",
+        "Costa tintaL / faceL",
+        "Costa tintaL / faceR",
+        "CuoioL / Panno",
+        "CuoioL / Pelle ingrassata",
+        "CuoioL / Lino",
+        "CuoioL / Cuoio",
+        "CuoioL / Costa tinta",
+        "CuoioL / Ottone",
+        "CuoioL / Spalle",
+        "CuoioL / faceL",
+        "CuoioL / faceR",
+        "handR / Panno",
+        "handR / Pelle ingrassata",
+        "handR / Lino",
+        "handR / Cuoio",
+        "handR / Costa tinta",
+        "handR / Ottone",
+        "handR / Spalle",
+        "handR / faceL",
+        "handR / faceR",
+        "LinoR / Panno",
+        "LinoR / Pelle ingrassata",
+        "LinoR / Lino",
+        "LinoR / Cuoio",
+        "LinoR / Costa tinta",
+        "LinoR / Ottone",
+        "LinoR / Spalle",
+        "LinoR / faceL",
+        "LinoR / faceR",
+        "Costa tintaR / Panno",
+        "Costa tintaR / Pelle ingrassata",
+        "Costa tintaR / Lino",
+        "Costa tintaR / Cuoio",
+        "Costa tintaR / Costa tinta",
+        "Costa tintaR / Ottone",
+        "Costa tintaR / Spalle",
+        "Costa tintaR / faceL",
+        "Costa tintaR / faceR",
+        "CuoioR / Panno",
+        "CuoioR / Pelle ingrassata",
+        "CuoioR / Lino",
+        "CuoioR / Cuoio",
+        "CuoioR / Costa tinta",
+        "CuoioR / Ottone",
+        "CuoioR / Spalle",
+        "CuoioR / faceL",
+        "CuoioR / faceR",
+        "handL / handR",
+        "GuardoloLeft / GuardoloRight",
+        "GuardoloLeft / PannoRight",
+        "GuardoloLeft / Pelle ingrassataRight",
+        "PannoLeft / GuardoloRight",
+        "PannoLeft / PannoRight",
+        "PannoLeft / Pelle ingrassataRight",
+        "Pelle ingrassataLeft / GuardoloRight",
+        "Pelle ingrassataLeft / PannoRight",
+        "Pelle ingrassataLeft / Pelle ingrassataRight"
+      ],
+      "intersections": {}
+    },
+    "Sinistra": {
+      "study": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+      "hz": 60,
+      "triangles": {
+        "handL": 13096,
+        "faceL": 71197,
+        "handR": 13096,
+        "faceR": 71197,
+        "LinoL": 1320,
+        "LinoR": 1326,
+        "Lino": 6930,
+        "Costa tintaL": 1512,
+        "Costa tintaR": 1512,
+        "Costa tinta": 19594,
+        "CuoioL": 1434,
+        "CuoioR": 1434,
+        "Cuoio": 6962,
+        "Pelle ingrassataLeft": 3164,
+        "Pelle ingrassataRight": 3164,
+        "Pelle ingrassata": 5360,
+        "PannoLeft": 2592,
+        "PannoRight": 2592,
+        "Panno": 9020,
+        "Ottone": 3924,
+        "Spalle": 156672,
+        "GuardoloLeft": 284,
+        "GuardoloRight": 284
+      },
+      "pairs": [
+        "handL / Panno",
+        "handL / Pelle ingrassata",
+        "handL / Lino",
+        "handL / Cuoio",
+        "handL / Costa tinta",
+        "handL / Ottone",
+        "handL / Spalle",
+        "handL / faceL",
+        "handL / faceR",
+        "LinoL / Panno",
+        "LinoL / Pelle ingrassata",
+        "LinoL / Lino",
+        "LinoL / Cuoio",
+        "LinoL / Costa tinta",
+        "LinoL / Ottone",
+        "LinoL / Spalle",
+        "LinoL / faceL",
+        "LinoL / faceR",
+        "Costa tintaL / Panno",
+        "Costa tintaL / Pelle ingrassata",
+        "Costa tintaL / Lino",
+        "Costa tintaL / Cuoio",
+        "Costa tintaL / Costa tinta",
+        "Costa tintaL / Ottone",
+        "Costa tintaL / Spalle",
+        "Costa tintaL / faceL",
+        "Costa tintaL / faceR",
+        "CuoioL / Panno",
+        "CuoioL / Pelle ingrassata",
+        "CuoioL / Lino",
+        "CuoioL / Cuoio",
+        "CuoioL / Costa tinta",
+        "CuoioL / Ottone",
+        "CuoioL / Spalle",
+        "CuoioL / faceL",
+        "CuoioL / faceR",
+        "handR / Panno",
+        "handR / Pelle ingrassata",
+        "handR / Lino",
+        "handR / Cuoio",
+        "handR / Costa tinta",
+        "handR / Ottone",
+        "handR / Spalle",
+        "handR / faceL",
+        "handR / faceR",
+        "LinoR / Panno",
+        "LinoR / Pelle ingrassata",
+        "LinoR / Lino",
+        "LinoR / Cuoio",
+        "LinoR / Costa tinta",
+        "LinoR / Ottone",
+        "LinoR / Spalle",
+        "LinoR / faceL",
+        "LinoR / faceR",
+        "Costa tintaR / Panno",
+        "Costa tintaR / Pelle ingrassata",
+        "Costa tintaR / Lino",
+        "Costa tintaR / Cuoio",
+        "Costa tintaR / Costa tinta",
+        "Costa tintaR / Ottone",
+        "Costa tintaR / Spalle",
+        "Costa tintaR / faceL",
+        "Costa tintaR / faceR",
+        "CuoioR / Panno",
+        "CuoioR / Pelle ingrassata",
+        "CuoioR / Lino",
+        "CuoioR / Cuoio",
+        "CuoioR / Costa tinta",
+        "CuoioR / Ottone",
+        "CuoioR / Spalle",
+        "CuoioR / faceL",
+        "CuoioR / faceR",
+        "handL / handR",
+        "GuardoloLeft / GuardoloRight",
+        "GuardoloLeft / PannoRight",
+        "GuardoloLeft / Pelle ingrassataRight",
+        "PannoLeft / GuardoloRight",
+        "PannoLeft / PannoRight",
+        "PannoLeft / Pelle ingrassataRight",
+        "Pelle ingrassataLeft / GuardoloRight",
+        "Pelle ingrassataLeft / PannoRight",
+        "Pelle ingrassataLeft / Pelle ingrassataRight"
+      ],
+      "intersections": {}
+    },
+    "Testata": {
+      "study": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+      "hz": 60,
+      "triangles": {
+        "handL": 13096,
+        "faceL": 71197,
+        "handR": 13096,
+        "faceR": 71197,
+        "LinoL": 1320,
+        "LinoR": 1326,
+        "Lino": 6930,
+        "Costa tintaL": 1512,
+        "Costa tintaR": 1512,
+        "Costa tinta": 19594,
+        "CuoioL": 1434,
+        "CuoioR": 1434,
+        "Cuoio": 6962,
+        "Pelle ingrassataLeft": 3164,
+        "Pelle ingrassataRight": 3164,
+        "Pelle ingrassata": 5360,
+        "PannoLeft": 2592,
+        "PannoRight": 2592,
+        "Panno": 9020,
+        "Ottone": 3924,
+        "Spalle": 156672,
+        "GuardoloLeft": 284,
+        "GuardoloRight": 284
+      },
+      "pairs": [
+        "handL / Panno",
+        "handL / Pelle ingrassata",
+        "handL / Lino",
+        "handL / Cuoio",
+        "handL / Costa tinta",
+        "handL / Ottone",
+        "handL / Spalle",
+        "handL / faceL",
+        "handL / faceR",
+        "LinoL / Panno",
+        "LinoL / Pelle ingrassata",
+        "LinoL / Lino",
+        "LinoL / Cuoio",
+        "LinoL / Costa tinta",
+        "LinoL / Ottone",
+        "LinoL / Spalle",
+        "LinoL / faceL",
+        "LinoL / faceR",
+        "Costa tintaL / Panno",
+        "Costa tintaL / Pelle ingrassata",
+        "Costa tintaL / Lino",
+        "Costa tintaL / Cuoio",
+        "Costa tintaL / Costa tinta",
+        "Costa tintaL / Ottone",
+        "Costa tintaL / Spalle",
+        "Costa tintaL / faceL",
+        "Costa tintaL / faceR",
+        "CuoioL / Panno",
+        "CuoioL / Pelle ingrassata",
+        "CuoioL / Lino",
+        "CuoioL / Cuoio",
+        "CuoioL / Costa tinta",
+        "CuoioL / Ottone",
+        "CuoioL / Spalle",
+        "CuoioL / faceL",
+        "CuoioL / faceR",
+        "handR / Panno",
+        "handR / Pelle ingrassata",
+        "handR / Lino",
+        "handR / Cuoio",
+        "handR / Costa tinta",
+        "handR / Ottone",
+        "handR / Spalle",
+        "handR / faceL",
+        "handR / faceR",
+        "LinoR / Panno",
+        "LinoR / Pelle ingrassata",
+        "LinoR / Lino",
+        "LinoR / Cuoio",
+        "LinoR / Costa tinta",
+        "LinoR / Ottone",
+        "LinoR / Spalle",
+        "LinoR / faceL",
+        "LinoR / faceR",
+        "Costa tintaR / Panno",
+        "Costa tintaR / Pelle ingrassata",
+        "Costa tintaR / Lino",
+        "Costa tintaR / Cuoio",
+        "Costa tintaR / Costa tinta",
+        "Costa tintaR / Ottone",
+        "Costa tintaR / Spalle",
+        "Costa tintaR / faceL",
+        "Costa tintaR / faceR",
+        "CuoioR / Panno",
+        "CuoioR / Pelle ingrassata",
+        "CuoioR / Lino",
+        "CuoioR / Cuoio",
+        "CuoioR / Costa tinta",
+        "CuoioR / Ottone",
+        "CuoioR / Spalle",
+        "CuoioR / faceL",
+        "CuoioR / faceR",
+        "handL / handR",
+        "GuardoloLeft / GuardoloRight",
+        "GuardoloLeft / PannoRight",
+        "GuardoloLeft / Pelle ingrassataRight",
+        "PannoLeft / GuardoloRight",
+        "PannoLeft / PannoRight",
+        "PannoLeft / Pelle ingrassataRight",
+        "Pelle ingrassataLeft / GuardoloRight",
+        "Pelle ingrassataLeft / PannoRight",
+        "Pelle ingrassataLeft / Pelle ingrassataRight"
+      ],
+      "intersections": {}
+    },
+    "Rinuncia": {
+      "study": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+      "hz": 60,
+      "triangles": {
+        "handL": 13096,
+        "faceL": 71197,
+        "handR": 13096,
+        "faceR": 71197,
+        "LinoL": 1320,
+        "LinoR": 1326,
+        "Lino": 6930,
+        "Costa tintaL": 1512,
+        "Costa tintaR": 1512,
+        "Costa tinta": 19594,
+        "CuoioL": 1434,
+        "CuoioR": 1434,
+        "Cuoio": 6962,
+        "Pelle ingrassataLeft": 3164,
+        "Pelle ingrassataRight": 3164,
+        "Pelle ingrassata": 5360,
+        "PannoLeft": 2592,
+        "PannoRight": 2592,
+        "Panno": 9020,
+        "Ottone": 3924,
+        "Spalle": 156672,
+        "GuardoloLeft": 284,
+        "GuardoloRight": 284
+      },
+      "pairs": [
+        "handL / Panno",
+        "handL / Pelle ingrassata",
+        "handL / Lino",
+        "handL / Cuoio",
+        "handL / Costa tinta",
+        "handL / Ottone",
+        "handL / Spalle",
+        "handL / faceL",
+        "handL / faceR",
+        "LinoL / Panno",
+        "LinoL / Pelle ingrassata",
+        "LinoL / Lino",
+        "LinoL / Cuoio",
+        "LinoL / Costa tinta",
+        "LinoL / Ottone",
+        "LinoL / Spalle",
+        "LinoL / faceL",
+        "LinoL / faceR",
+        "Costa tintaL / Panno",
+        "Costa tintaL / Pelle ingrassata",
+        "Costa tintaL / Lino",
+        "Costa tintaL / Cuoio",
+        "Costa tintaL / Costa tinta",
+        "Costa tintaL / Ottone",
+        "Costa tintaL / Spalle",
+        "Costa tintaL / faceL",
+        "Costa tintaL / faceR",
+        "CuoioL / Panno",
+        "CuoioL / Pelle ingrassata",
+        "CuoioL / Lino",
+        "CuoioL / Cuoio",
+        "CuoioL / Costa tinta",
+        "CuoioL / Ottone",
+        "CuoioL / Spalle",
+        "CuoioL / faceL",
+        "CuoioL / faceR",
+        "handR / Panno",
+        "handR / Pelle ingrassata",
+        "handR / Lino",
+        "handR / Cuoio",
+        "handR / Costa tinta",
+        "handR / Ottone",
+        "handR / Spalle",
+        "handR / faceL",
+        "handR / faceR",
+        "LinoR / Panno",
+        "LinoR / Pelle ingrassata",
+        "LinoR / Lino",
+        "LinoR / Cuoio",
+        "LinoR / Costa tinta",
+        "LinoR / Ottone",
+        "LinoR / Spalle",
+        "LinoR / faceL",
+        "LinoR / faceR",
+        "Costa tintaR / Panno",
+        "Costa tintaR / Pelle ingrassata",
+        "Costa tintaR / Lino",
+        "Costa tintaR / Cuoio",
+        "Costa tintaR / Costa tinta",
+        "Costa tintaR / Ottone",
+        "Costa tintaR / Spalle",
+        "Costa tintaR / faceL",
+        "Costa tintaR / faceR",
+        "CuoioR / Panno",
+        "CuoioR / Pelle ingrassata",
+        "CuoioR / Lino",
+        "CuoioR / Cuoio",
+        "CuoioR / Costa tinta",
+        "CuoioR / Ottone",
+        "CuoioR / Spalle",
+        "CuoioR / faceL",
+        "CuoioR / faceR",
+        "handL / handR",
+        "GuardoloLeft / GuardoloRight",
+        "GuardoloLeft / PannoRight",
+        "GuardoloLeft / Pelle ingrassataRight",
+        "PannoLeft / GuardoloRight",
+        "PannoLeft / PannoRight",
+        "PannoLeft / Pelle ingrassataRight",
+        "Pelle ingrassataLeft / GuardoloRight",
+        "Pelle ingrassataLeft / PannoRight",
+        "Pelle ingrassataLeft / Pelle ingrassataRight"
+      ],
+      "intersections": {}
+    }
+  },
+  "geometry": {
+    "study": "136937c0a0d65b920e15b809042fd2334402d07717b67faa51c755c38a8f7918",
+    "meshes": 17,
+    "hz": 60,
+    "lower_bound_m": {
+      "Centro": {
+        "Right": [
+          0.6618570322165405,
+          128.0
+        ],
+        "Left": [
+          2.046904986315229,
+          1.0
+        ],
+        "Lamp": [
+          0.9417456490108346,
+          130.5
+        ]
+      },
+      "Sinistra": {
+        "Right": [
+          2.0325595937097427,
+          128.5
+        ],
+        "Left": [
+          0.6397960361102326,
+          1.0
+        ],
+        "Lamp": [
+          2.034076863003275,
+          129.5
+        ]
+      },
+      "Testata": {
+        "Right": [
+          0.37520736047629377,
+          128.5
+        ],
+        "Left": [
+          2.204595833913138,
+          1.0
+        ],
+        "Lamp": [
+          0.37389976113967144,
+          77.0
+        ]
+      },
+      "Rinuncia": {
+        "Right": [
+          0.7445209813814071,
+          108.5
+        ],
+        "Left": [
+          2.046904986315229,
+          1.0
+        ],
+        "Lamp": [
+          0.9719524477017303,
+          76.5
+        ]
+      }
+    }
+  },
+  "cpp_after_each_fixture": [
+    "1",
+    "5",
+    "5",
+    "5",
+    "5",
+    "5",
+    "4",
+    "6",
+    "6",
+    "5",
+    "7",
+    "7"
+  ],
+  "rates_hz": {
+    "curve": 120,
+    "position": 240,
+    "contact": 60
+  },
+  "props": {
+    "Right": [
+      "a3d243859621383736f8fd009e80f9614aaf2383071b4592d25d929c60701bb0",
+      [
+        2.7,
+        1.9,
+        0
+      ],
+      90
+    ],
+    "Left": [
+      "a3d243859621383736f8fd009e80f9614aaf2383071b4592d25d929c60701bb0",
+      [
+        -2.7,
+        1.9,
+        0
+      ],
+      90
+    ],
+    "Lamp": [
+      "b33b096a60ed39508046f06548a16152705168dc5413040b3ee55ea1e2313f27",
+      [
+        1.87,
+        3.1,
+        1.04
+      ],
+      0
+    ]
+  },
+  "cues": [
+    [
+      45,
+      "Ingresso",
+      [
+        1.76,
+        2.53,
+        1.65
+      ],
+      1,
+      -1,
+      0,
+      0
+    ],
+    [
+      60,
+      "Sorvegliante",
+      [
+        1.76,
+        2.53,
+        1.65
+      ],
+      2,
+      1,
+      0,
+      3
+    ],
+    [
+      76,
+      "Lume",
+      [
+        1.87,
+        2.935,
+        1.224
+      ],
+      4,
+      2,
+      0,
+      1
+    ],
+    [
+      93,
+      "Cuscino",
+      [
+        2.65,
+        2.59,
+        0.563
+      ],
+      11,
+      0,
+      0,
+      0
+    ],
+    [
+      103,
+      "Ispezione",
+      [
+        2.65,
+        2.59,
+        0.563
+      ],
+      12,
+      -2,
+      0,
+      0
+    ],
+    [
+      123,
+      "Recluta",
+      [
+        2.15,
+        1.58,
+        1.68
+      ],
+      1,
+      -3,
+      0,
+      6
+    ],
+    [
+      130,
+      "Stivali",
+      [
+        2.15,
+        1.58,
+        1.68
+      ],
+      2,
+      -1,
+      0,
+      2
+    ],
+    [
+      146,
+      "Giusto",
+      [
+        2.65,
+        2.59,
+        0.563
+      ],
+      8,
+      2,
+      8,
+      2
+    ],
+    [
+      158,
+      "Lyra",
+      [
+        2.65,
+        2.59,
+        0.563
+      ],
+      10,
+      2,
+      0,
+      1
+    ],
+    [
+      176,
+      "Attesa",
+      [
+        2.65,
+        2.59,
+        0.563
+      ],
+      8,
+      -1,
+      0,
+      0
+    ]
+  ],
+  "placement": {
+    "Centro": [
+      1.05,
+      1.5,
+      134,
+      192
+    ],
+    "Sinistra": [
+      -0.28,
+      1.16,
+      127,
+      192
+    ],
+    "Testata": [
+      1.32,
+      2.01,
+      123,
+      192
+    ],
+    "Rinuncia": [
+      1.05,
+      1.5,
+      134,
+      102
+    ]
+  },
+  "camera_rays": {
+    "Centro": {
+      "76": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.06976945876293154,
+              0.06665820617594054
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.06981164632195151,
+              0.07635175600447366
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.0698538849310156,
+              0.08605702501255805
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.07482521140349248,
+              0.06665820617594054
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.07487045602883768,
+              0.07635175600447366
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Brass",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.07491575540350173,
+              0.08605702501255805
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.07988096404405343,
+              0.06665820617594054
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.07992926573572386,
+              0.07635175600447366
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.07997762587598786,
+              0.08605702501255805
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 9,
+            "center": true
+          },
+          "35": {
+            "visible": 9,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 9,
+            "center": true
+          },
+          "65": {
+            "visible": 9,
+            "center": true
+          }
+        }
+      },
+      "93": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.22734867215127136,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.22323793940404504,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.21927322037120225,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.25067209871399115,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.24613965084328654,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.24176819605813288,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.27399552527671095,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.269041362282528,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.26426317174506353,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 6,
+            "center": true
+          },
+          "35": {
+            "visible": 7,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 4,
+            "center": false
+          },
+          "65": {
+            "visible": 6,
+            "center": false
+          }
+        }
+      },
+      "103": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.22734867215127136,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.22323793940404504,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.21927322037120225,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.25067209871399115,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.24613965084328654,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.24176819605813288,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.27399552527671095,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.269041362282528,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.26426317174506353,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 6,
+            "center": true
+          },
+          "35": {
+            "visible": 7,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 4,
+            "center": false
+          },
+          "65": {
+            "visible": 6,
+            "center": false
+          }
+        }
+      },
+      "158": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.22734867215127136,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.22323793940404504,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.21927322037120225,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.25067209871399115,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.24613965084328654,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.24176819605813288,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.27399552527671095,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.269041362282528,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.26426317174506353,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 6,
+            "center": true
+          },
+          "35": {
+            "visible": 7,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 4,
+            "center": false
+          },
+          "65": {
+            "visible": 6,
+            "center": false
+          }
+        }
+      },
+      "176": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.22734867215127136,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.22323793940404504,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.21927322037120225,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.25067209871399115,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.24613965084328654,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.24176819605813288,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.27399552527671095,
+              -0.19076711995515425
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.269041362282528,
+              -0.18373827777701524
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.26426317174506353,
+              -0.1769591009060988
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 6,
+            "center": true
+          },
+          "35": {
+            "visible": 7,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 4,
+            "center": false
+          },
+          "65": {
+            "visible": 6,
+            "center": false
+          }
+        }
+      }
+    },
+    "Sinistra": {
+      "76": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.31706857725655785,
+              0.07505758205676254
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.3172480289667567,
+              0.08413548816394567
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Brass",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.31742768392101595,
+              0.09322366571797899
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Brass",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.32180093936606535,
+              0.07505758205676254
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.3219830694573298,
+              0.08413548816394567
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.3221654058261451,
+              0.09322366571797899
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.32653330147557286,
+              0.07505758205676254
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.32671810994790296,
+              0.08413548816394567
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Brass",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.3269031277312743,
+              0.09322366571797899
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 9,
+            "center": true
+          },
+          "35": {
+            "visible": 9,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 9,
+            "center": true
+          },
+          "65": {
+            "visible": 9,
+            "center": true
+          }
+        }
+      },
+      "93": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.48177084644673857,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.4736473862531634,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.46579333358126024,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.5034942079366085,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.49500445562794343,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.4867962586017054,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.5252175694264782,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.5163615250027234,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.5077991836221506,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 9,
+            "center": true
+          },
+          "35": {
+            "visible": 9,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 9,
+            "center": true
+          },
+          "65": {
+            "visible": 9,
+            "center": true
+          }
+        }
+      },
+      "103": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.48177084644673857,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.4736473862531634,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.46579333358126024,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.5034942079366085,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.49500445562794343,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.4867962586017054,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.5252175694264782,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.5163615250027234,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.5077991836221506,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 9,
+            "center": true
+          },
+          "35": {
+            "visible": 9,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 9,
+            "center": true
+          },
+          "65": {
+            "visible": 9,
+            "center": true
+          }
+        }
+      },
+      "158": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.48177084644673857,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.4736473862531634,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.46579333358126024,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.5034942079366085,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.49500445562794343,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.4867962586017054,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.5252175694264782,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.5163615250027234,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.5077991836221506,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 9,
+            "center": true
+          },
+          "35": {
+            "visible": 9,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 9,
+            "center": true
+          },
+          "65": {
+            "visible": 9,
+            "center": true
+          }
+        }
+      },
+      "176": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.48177084644673857,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.4736473862531634,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.46579333358126024,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.5034942079366085,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.49500445562794343,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.4867962586017054,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.5252175694264782,
+              -0.1640983752790744
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.5163615250027234,
+              -0.15799330512845347
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.5077991836221506,
+              -0.15209068354232652
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 9,
+            "center": true
+          },
+          "35": {
+            "visible": 9,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 9,
+            "center": true
+          },
+          "65": {
+            "visible": 9,
+            "center": true
+          }
+        }
+      }
+    },
+    "Testata": {
+      "76": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.016899522418914226,
+              0.051660877855343096
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.016910908934064425,
+              0.06245217674431669
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.01692231080351163,
+              0.07325801534869109
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.022532696558552303,
+              0.051660877855343096
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.02254787857875257,
+              0.06245217674431669
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Brass",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.022563081071348842,
+              0.07325801534869109
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.02816587069819038,
+              0.051660877855343096
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.028184848223440712,
+              0.06245217674431669
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.028203851339186053,
+              0.07325801534869109
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 9,
+            "center": true
+          },
+          "35": {
+            "visible": 9,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 9,
+            "center": true
+          },
+          "65": {
+            "visible": 9,
+            "center": true
+          }
+        }
+      },
+      "93": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.18942362523711687,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.1855818486652251,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.1818927974233911,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.21564400336465817,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.21127044077995813,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.20707074405569456,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.24186438149219944,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.23695903289469114,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.23224869068799806,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 6,
+            "center": false
+          },
+          "35": {
+            "visible": 5,
+            "center": true
+          },
+          "25": {
+            "visible": 6,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 4,
+            "center": false
+          },
+          "65": {
+            "visible": 5,
+            "center": true
+          }
+        }
+      },
+      "103": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.18942362523711687,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.1855818486652251,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.1818927974233911,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.21564400336465817,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.21127044077995813,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.20707074405569456,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.24186438149219944,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.23695903289469114,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.23224869068799806,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 6,
+            "center": false
+          },
+          "35": {
+            "visible": 5,
+            "center": true
+          },
+          "25": {
+            "visible": 6,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 4,
+            "center": false
+          },
+          "65": {
+            "visible": 5,
+            "center": true
+          }
+        }
+      },
+      "158": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.18942362523711687,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.1855818486652251,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.1818927974233911,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.21564400336465817,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.21127044077995813,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.20707074405569456,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.24186438149219944,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.23695903289469114,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.23224869068799806,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 6,
+            "center": false
+          },
+          "35": {
+            "visible": 5,
+            "center": true
+          },
+          "25": {
+            "visible": 6,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 4,
+            "center": false
+          },
+          "65": {
+            "visible": 5,
+            "center": true
+          }
+        }
+      },
+      "176": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.18942362523711687,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.1855818486652251,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.1818927974233911,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.21564400336465817,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.21127044077995813,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.20707074405569456,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_OakWorn",
+            "expected": false
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.24186438149219944,
+              -0.23905140860332746
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.23695903289469114,
+              -0.23018797327665924
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.23224869068799806,
+              -0.22167690455153904
+            ],
+            "first": "Right",
+            "material": "Bunk13-M_Linen",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 6,
+            "center": false
+          },
+          "35": {
+            "visible": 5,
+            "center": true
+          },
+          "25": {
+            "visible": 6,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 4,
+            "center": false
+          },
+          "65": {
+            "visible": 5,
+            "center": true
+          }
+        }
+      }
+    },
+    "Rinuncia": {
+      "76": {
+        "rays": [
+          {
+            "point": [
+              -1,
+              -1
+            ],
+            "ndc": [
+              0.06976945876293154,
+              0.06665820617594054
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              0
+            ],
+            "ndc": [
+              0.06981164632195151,
+              0.07635175600447366
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              -1,
+              1
+            ],
+            "ndc": [
+              0.0698538849310156,
+              0.08605702501255805
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Iron",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              -1
+            ],
+            "ndc": [
+              0.07482521140349248,
+              0.06665820617594054
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              0
+            ],
+            "ndc": [
+              0.07487045602883768,
+              0.07635175600447366
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Brass",
+            "expected": true
+          },
+          {
+            "point": [
+              0,
+              1
+            ],
+            "ndc": [
+              0.07491575540350173,
+              0.08605702501255805
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              -1
+            ],
+            "ndc": [
+              0.07988096404405343,
+              0.06665820617594054
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              0
+            ],
+            "ndc": [
+              0.07992926573572386,
+              0.07635175600447366
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          },
+          {
+            "point": [
+              1,
+              1
+            ],
+            "ndc": [
+              0.07997762587598786,
+              0.08605702501255805
+            ],
+            "first": "Lamp",
+            "material": "M_Dorm_Mica",
+            "expected": true
+          }
+        ],
+        "offset_cm": {
+          "45": {
+            "visible": 9,
+            "center": true
+          },
+          "35": {
+            "visible": 9,
+            "center": true
+          },
+          "25": {
+            "visible": 9,
+            "center": true
+          },
+          "15": {
+            "visible": 9,
+            "center": true
+          },
+          "5": {
+            "visible": 9,
+            "center": true
+          },
+          "55": {
+            "visible": 9,
+            "center": true
+          },
+          "65": {
+            "visible": 9,
+            "center": true
+          }
+        }
+      }
+    }
+  },
+  "total_camera_rays": 1008
+}

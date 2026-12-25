@@ -1,0 +1,195 @@
+{
+  "id": "char.kael",
+  "ticket": 207,
+  "owner": "Simone",
+  "status": "offline_review_only",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "preview_read_only": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "branch": "codex/kael-appoggi-01",
+  "model": {
+    "repo": "eidolon-game/eidolon-tools",
+    "revision": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676",
+    "path": "pilot/export/Kael.glb",
+    "sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f",
+    "rights": "Eidolon, pilot/LICENZE.md",
+    "bones": 17,
+    "rest_pose_unchanged": true,
+    "blender_axes": {
+      "forward": "-Y",
+      "up": "+Z",
+      "unit": "m"
+    }
+  },
+  "blender": "4.3.2",
+  "timeline_fps": 60,
+  "keys_per_second": {
+    "default": 240
+  },
+  "contact_band_mm": 2,
+  "speed_cm_s": {
+    "run": 400,
+    "launch_forward": 850,
+    "launch_up": 100
+  },
+  "duration_s": 2.8,
+  "root_motion": false,
+  "markers_zero_based": {
+    "run_cycles": [
+      [
+        0,
+        36
+      ],
+      [
+        36,
+        72
+      ]
+    ],
+    "brake_left": 72,
+    "stop": 84,
+    "load_right": 85,
+    "dodge_input_and_launch": 102,
+    "ground_left_ideal": 114.244898,
+    "first_full_frame_left": 115,
+    "conditional_dodge_eligibility": 120,
+    "right_support": 125,
+    "left_recovery": 142,
+    "right_recovery": 155,
+    "idle_pose": 162,
+    "end": 168
+  },
+  "input": {
+    "nominal_delay_to_next_dodge_s": 0.3,
+    "isolated_countdown_at_30_hz_frame": 122,
+    "conditions": [
+      "alive",
+      "grounded",
+      "stamina >= 25",
+      "not guarding",
+      "not invulnerable"
+    ],
+    "verified_in_game": false
+  },
+  "motion_contract": "Proposed only. Confirm authorized_montage vs LaunchCharacter, stop traces and interruptions on #207 before export.",
+  "videos": [
+    "proof/game.mp4",
+    "proof/close.mp4"
+  ],
+  "checks": "proof/checks.json",
+  "hashes": "SHA256SUMS",
+  "export": null,
+  "quality_review": "pending",
+  "ue_5_9_0": {
+    "owner": "Brendon",
+    "import": null,
+    "playtest": null
+  },
+  "pr": 208,
+  "revision": "R2-upper-01",
+  "reservation": "https://github.com/eidolon-game/eidolon-main/issues/207#issuecomment-7986593608",
+  "previous_commit": "3a5be88daa39874aa0e137aac2926f11a76a337c",
+  "previous_source": "../Kael.blend",
+  "previous_sha256": "f3c51dffdc98205f18932f67bc2c23d3a7a72a73c2fef62a959e457e21684c47",
+  "source": "KaelArms.blend",
+  "source_sha256": "200d269df14cc07e642c18e086483f27dcd290518a6d6d13a46eb9ba31d149c4",
+  "local_preview_with_body": "KaelArms_R02.blend",
+  "external_path": "../motion.py track()",
+  "actions": {
+    "A": "A_Continuity_R2",
+    "B": "B_Kael_Arms_47",
+    "on_original_17_without_fingers": "Kael_Arms_R02_17",
+    "fingers_only_for_idle": "Kael_Idle_Hands_47"
+  },
+  "study_rig": {
+    "bones": 47,
+    "preserved_pilot_bones": 17,
+    "changed_original_channels": [
+      "Chest",
+      "Head",
+      "Arm.L",
+      "Forearm.L",
+      "Hand.L",
+      "Arm.R",
+      "Forearm.R",
+      "Hand.R"
+    ],
+    "additional_bones": [
+      "Thumb1.L",
+      "Thumb2.L",
+      "Thumb3.L",
+      "Index1.L",
+      "Index2.L",
+      "Index3.L",
+      "Middle1.L",
+      "Middle2.L",
+      "Middle3.L",
+      "Ring1.L",
+      "Ring2.L",
+      "Ring3.L",
+      "Little1.L",
+      "Little2.L",
+      "Little3.L",
+      "Thumb1.R",
+      "Thumb2.R",
+      "Thumb3.R",
+      "Index1.R",
+      "Index2.R",
+      "Index3.R",
+      "Middle1.R",
+      "Middle2.R",
+      "Middle3.R",
+      "Ring1.R",
+      "Ring2.R",
+      "Ring3.R",
+      "Little1.R",
+      "Little2.R",
+      "Little3.R"
+    ],
+    "parents": [
+      "Hand.L",
+      "Hand.R"
+    ],
+    "reweighted_local_mesh": "Kael | Oliva",
+    "compatible_with_pilot_without_new_weights": "Kael_Arms_R02_17",
+    "asset_3d_migration": "pending",
+    "pilot_changed": false
+  },
+  "validation_hz": {
+    "rig": 480,
+    "sole": 480,
+    "bvh_selected_pairs_B": 120,
+    "finger_weights": 60
+  },
+  "video": {
+    "frames": 676,
+    "fps": 60,
+    "close_size": [
+      1600,
+      1080
+    ],
+    "game_size": [
+      1600,
+      960
+    ],
+    "passes": [
+      {
+        "first": 0,
+        "last": 168,
+        "repeat": 1
+      },
+      {
+        "first": 169,
+        "last": 675,
+        "repeat": 3
+      }
+    ],
+    "engine_capture": false
+  },
+  "open_checks": [
+    "Qualità A/B",
+    "Asset 3D and Brendon skeleton and weights agreement",
+    "Sviluppo timing and interruptions",
+    "Unreal import and camera after #92",
+    "R02 hem and boot fit",
+    "other clips remain at pinned revisions"
+  ]
+}

@@ -1,0 +1,1344 @@
+{
+  "source": "1381ee54007d18f33aa2a1f2b0a6c19489a8af8e048e2f6cb2a00cc51f607a68",
+  "cases": {
+    "ACentro": {
+      "max_slip_mm": [
+        489.8241385727588,
+        0.0,
+        42.75,
+        0
+      ],
+      "lowest_mm": -6.314398255199194,
+      "at": 159.0,
+      "contacts": [
+        [
+          [
+            0.0,
+            47.25
+          ],
+          [
+            55.0,
+            63.0
+          ],
+          [
+            71.0,
+            79.0
+          ],
+          [
+            87.0,
+            95.0
+          ],
+          [
+            103.0,
+            111.0
+          ],
+          [
+            119.0,
+            127.0
+          ],
+          [
+            135.0,
+            143.0
+          ],
+          [
+            151.0,
+            180.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            41.125
+          ],
+          [
+            46.75,
+            55.0
+          ],
+          [
+            63.0,
+            71.0
+          ],
+          [
+            79.0,
+            87.0
+          ],
+          [
+            95.0,
+            103.0
+          ],
+          [
+            111.0,
+            119.0
+          ],
+          [
+            127.0,
+            135.0
+          ],
+          [
+            143.0,
+            151.0
+          ],
+          [
+            157.875,
+            180.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "from_wall": 0.0,
+      "Hand": [
+        7.7863796611533775,
+        50.875
+      ],
+      "Foot": [
+        16.640631183292065,
+        51.125
+      ],
+      "end": [
+        3012.009286880493,
+        500.0000047683716
+      ],
+      "distance_exit_cm": 87.99071311950696,
+      "speed_max": 1.5225509334103393,
+      "yaw_peak": 181.96969795196162,
+      "cross": [
+        113.25,
+        500.0000047683716
+      ]
+    },
+    "BCentro": {
+      "max_slip_mm": [
+        0.02918569149937741,
+        102.875,
+        111.125,
+        1
+      ],
+      "lowest_mm": -0.07526775152655318,
+      "at": 103.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            16.125
+          ],
+          [
+            25.875,
+            39.125
+          ],
+          [
+            46.875,
+            55.125
+          ],
+          [
+            62.875,
+            71.125
+          ],
+          [
+            78.875,
+            87.125
+          ],
+          [
+            94.875,
+            103.125
+          ],
+          [
+            110.875,
+            119.125
+          ],
+          [
+            126.875,
+            135.125
+          ],
+          [
+            142.875,
+            151.125
+          ],
+          [
+            158.875,
+            180.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            5.125
+          ],
+          [
+            14.875,
+            27.125
+          ],
+          [
+            36.875,
+            47.125
+          ],
+          [
+            54.875,
+            63.125
+          ],
+          [
+            70.875,
+            79.125
+          ],
+          [
+            86.875,
+            95.125
+          ],
+          [
+            102.875,
+            111.125
+          ],
+          [
+            118.875,
+            127.125
+          ],
+          [
+            134.875,
+            143.125
+          ],
+          [
+            150.875,
+            180.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "from_wall": 1.7173588275909424e-06,
+      "Hand": [
+        8.345620142185092,
+        107.375
+      ],
+      "Foot": [
+        16.370974183153784,
+        98.75
+      ],
+      "end": [
+        3012.009286880493,
+        500.0000047683716
+      ],
+      "distance_exit_cm": 87.99071311950696,
+      "speed_max": 1.5225509334103393,
+      "yaw_peak": 181.96969795196162,
+      "cross": [
+        113.25,
+        500.0000047683716
+      ]
+    },
+    "AInterno": {
+      "max_slip_mm": [
+        484.2895849345126,
+        0.0,
+        43.0,
+        0
+      ],
+      "lowest_mm": -6.314398720860481,
+      "at": 166.5,
+      "contacts": [
+        [
+          [
+            0.0,
+            47.75
+          ],
+          [
+            56.0,
+            64.625
+          ],
+          [
+            73.0,
+            81.625
+          ],
+          [
+            90.0,
+            98.625
+          ],
+          [
+            107.0,
+            115.625
+          ],
+          [
+            124.0,
+            132.625
+          ],
+          [
+            141.0,
+            149.625
+          ],
+          [
+            158.0,
+            180.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            41.25
+          ],
+          [
+            47.25,
+            56.125
+          ],
+          [
+            64.5,
+            73.125
+          ],
+          [
+            81.5,
+            90.125
+          ],
+          [
+            98.5,
+            107.125
+          ],
+          [
+            115.5,
+            124.125
+          ],
+          [
+            132.5,
+            141.125
+          ],
+          [
+            149.5,
+            158.125
+          ],
+          [
+            165.25,
+            180.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "from_wall": 0.0,
+      "Hand": [
+        7.328703517297383,
+        136.625
+      ],
+      "Foot": [
+        15.662978626004787,
+        153.875
+      ],
+      "end": [
+        3022.7965354919434,
+        480.9999990463257
+      ],
+      "distance_exit_cm": 79.50707495742996,
+      "speed_max": 1.4330291748046875,
+      "yaw_peak": 183.0620589675201,
+      "cross": [
+        115.625,
+        480.9999990463257
+      ]
+    },
+    "BInterno": {
+      "max_slip_mm": [
+        0.023869062826107203,
+        106.875,
+        110.625,
+        1
+      ],
+      "lowest_mm": -0.06337602826533839,
+      "at": 107.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            16.125
+          ],
+          [
+            25.875,
+            39.125
+          ],
+          [
+            47.375,
+            56.125
+          ],
+          [
+            64.375,
+            73.125
+          ],
+          [
+            81.375,
+            90.125
+          ],
+          [
+            98.375,
+            107.125
+          ],
+          [
+            115.375,
+            124.125
+          ],
+          [
+            132.375,
+            141.125
+          ],
+          [
+            149.375,
+            158.125
+          ],
+          [
+            166.375,
+            180.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            5.125
+          ],
+          [
+            14.875,
+            27.125
+          ],
+          [
+            36.875,
+            47.625
+          ],
+          [
+            55.875,
+            64.625
+          ],
+          [
+            72.875,
+            81.625
+          ],
+          [
+            89.875,
+            98.625
+          ],
+          [
+            106.875,
+            115.625
+          ],
+          [
+            123.875,
+            132.625
+          ],
+          [
+            140.875,
+            149.625
+          ],
+          [
+            157.875,
+            180.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "from_wall": 1.7173588275909424e-06,
+      "Hand": [
+        7.519858877586391,
+        94.625
+      ],
+      "Foot": [
+        15.32269711089857,
+        102.5
+      ],
+      "end": [
+        3022.7965354919434,
+        480.9999990463257
+      ],
+      "distance_exit_cm": 79.50707495742996,
+      "speed_max": 1.4330291748046875,
+      "yaw_peak": 183.0620589675201,
+      "cross": [
+        115.625,
+        480.9999990463257
+      ]
+    },
+    "AEsterno": {
+      "max_slip_mm": [
+        494.46997759753344,
+        0.0,
+        42.75,
+        0
+      ],
+      "lowest_mm": -6.314398720860481,
+      "at": 155.25,
+      "contacts": [
+        [
+          [
+            0.0,
+            47.0
+          ],
+          [
+            54.5,
+            62.25
+          ],
+          [
+            70.0,
+            77.75
+          ],
+          [
+            85.5,
+            93.25
+          ],
+          [
+            101.0,
+            108.75
+          ],
+          [
+            116.5,
+            124.25
+          ],
+          [
+            132.0,
+            139.75
+          ],
+          [
+            147.5,
+            180.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            41.0
+          ],
+          [
+            46.5,
+            54.5
+          ],
+          [
+            62.25,
+            70.0
+          ],
+          [
+            77.75,
+            85.5
+          ],
+          [
+            93.25,
+            101.0
+          ],
+          [
+            108.75,
+            116.5
+          ],
+          [
+            124.25,
+            132.0
+          ],
+          [
+            139.75,
+            147.5
+          ],
+          [
+            154.125,
+            180.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "from_wall": 0.0,
+      "Hand": [
+        8.027314316187992,
+        96.875
+      ],
+      "Foot": [
+        17.206531649384296,
+        66.125
+      ],
+      "end": [
+        3000.462055206299,
+        518.9999985694885
+      ],
+      "distance_exit_cm": 101.33509954302343,
+      "speed_max": 1.571655572618067,
+      "yaw_peak": 181.15175377946355,
+      "cross": [
+        113.125,
+        518.9999985694885
+      ]
+    },
+    "BEsterno": {
+      "max_slip_mm": [
+        0.03263496595320549,
+        100.875,
+        108.875,
+        1
+      ],
+      "lowest_mm": -0.0816347892396152,
+      "at": 101.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            16.125
+          ],
+          [
+            25.875,
+            39.125
+          ],
+          [
+            46.625,
+            54.625
+          ],
+          [
+            62.125,
+            70.125
+          ],
+          [
+            77.625,
+            85.625
+          ],
+          [
+            93.125,
+            101.125
+          ],
+          [
+            108.625,
+            116.625
+          ],
+          [
+            124.125,
+            132.125
+          ],
+          [
+            139.625,
+            147.625
+          ],
+          [
+            155.125,
+            180.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            5.125
+          ],
+          [
+            14.875,
+            27.125
+          ],
+          [
+            36.875,
+            46.875
+          ],
+          [
+            54.375,
+            62.375
+          ],
+          [
+            69.875,
+            77.875
+          ],
+          [
+            85.375,
+            93.375
+          ],
+          [
+            100.875,
+            108.875
+          ],
+          [
+            116.375,
+            124.375
+          ],
+          [
+            131.875,
+            139.875
+          ],
+          [
+            147.375,
+            180.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "from_wall": 1.7173588275909424e-06,
+      "Hand": [
+        8.731014392706332,
+        105.375
+      ],
+      "Foot": [
+        16.929582003453135,
+        97.125
+      ],
+      "end": [
+        3000.462055206299,
+        518.9999985694885
+      ],
+      "distance_exit_cm": 101.33509954302343,
+      "speed_max": 1.571655572618067,
+      "yaw_peak": 181.15175377946355,
+      "cross": [
+        113.125,
+        518.9999985694885
+      ]
+    },
+    "AArresto": {
+      "max_slip_mm": [
+        489.8241385727588,
+        0.0,
+        42.75,
+        0
+      ],
+      "lowest_mm": -6.314396392554045,
+      "at": 95.0,
+      "contacts": [
+        [
+          [
+            0.0,
+            47.25
+          ],
+          [
+            55.0,
+            63.0
+          ],
+          [
+            71.0,
+            79.0
+          ],
+          [
+            87.0,
+            180.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            41.125
+          ],
+          [
+            46.75,
+            55.0
+          ],
+          [
+            63.0,
+            71.0
+          ],
+          [
+            79.0,
+            87.0
+          ],
+          [
+            93.875,
+            180.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "from_wall": 0.0,
+      "Hand": [
+        7.7863796611533775,
+        50.875
+      ],
+      "Foot": [
+        16.640631183292065,
+        51.125
+      ],
+      "end": [
+        2690.1142716407776,
+        480.4053473472595
+      ],
+      "distance_exit_cm": 410.3538238217743,
+      "speed_max": 1.522529040252536,
+      "yaw_peak": 181.96969795196162
+    },
+    "BArresto": {
+      "max_slip_mm": [
+        0.018331636390233188,
+        70.875,
+        73.125,
+        1
+      ],
+      "lowest_mm": -0.06548658711835742,
+      "at": 87.125,
+      "contacts": [
+        [
+          [
+            0.0,
+            16.125
+          ],
+          [
+            25.875,
+            39.125
+          ],
+          [
+            46.875,
+            55.125
+          ],
+          [
+            62.875,
+            71.125
+          ],
+          [
+            78.875,
+            87.125
+          ],
+          [
+            94.875,
+            180.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            5.125
+          ],
+          [
+            14.875,
+            27.125
+          ],
+          [
+            36.875,
+            47.125
+          ],
+          [
+            54.875,
+            63.125
+          ],
+          [
+            70.875,
+            79.125
+          ],
+          [
+            86.875,
+            180.0
+          ]
+        ]
+      ],
+      "reopen": 0.0,
+      "from_wall": 1.7173588275909424e-06,
+      "Hand": [
+        7.995859316285962,
+        51.375
+      ],
+      "Foot": [
+        16.0682859484672,
+        82.75
+      ],
+      "end": [
+        2690.1142716407776,
+        480.4053473472595
+      ],
+      "distance_exit_cm": 410.3538238217743,
+      "speed_max": 1.522529040252536,
+      "yaw_peak": 181.96969795196162
+    }
+  },
+  "source_sha256": "1381ee54007d18f33aa2a1f2b0a6c19489a8af8e048e2f6cb2a00cc51f607a68",
+  "mesh": {
+    "Centro": {
+      "study": "1381ee54007d18f33aa2a1f2b0a6c19489a8af8e048e2f6cb2a00cc51f607a68",
+      "hz": 60,
+      "triangles": {
+        "handL": 13096,
+        "faceL": 71197,
+        "handR": 13096,
+        "faceR": 71197,
+        "LinoL": 1320,
+        "LinoR": 1326,
+        "Lino": 6930,
+        "Costa tintaL": 1512,
+        "Costa tintaR": 1512,
+        "Costa tinta": 19594,
+        "CuoioL": 1434,
+        "CuoioR": 1434,
+        "Cuoio": 6962,
+        "Pelle ingrassataLeft": 3164,
+        "Pelle ingrassataRight": 3164,
+        "Pelle ingrassata": 5360,
+        "PannoLeft": 2592,
+        "PannoRight": 2592,
+        "Panno": 9020,
+        "Ottone": 3924,
+        "Spalle": 156672,
+        "GuardoloLeft": 284,
+        "GuardoloRight": 284
+      },
+      "pairs": [
+        "handL / Panno",
+        "handL / Pelle ingrassata",
+        "handL / Lino",
+        "handL / Cuoio",
+        "handL / Costa tinta",
+        "handL / Ottone",
+        "handL / Spalle",
+        "handL / faceL",
+        "handL / faceR",
+        "LinoL / Panno",
+        "LinoL / Pelle ingrassata",
+        "LinoL / Lino",
+        "LinoL / Cuoio",
+        "LinoL / Costa tinta",
+        "LinoL / Ottone",
+        "LinoL / Spalle",
+        "LinoL / faceL",
+        "LinoL / faceR",
+        "Costa tintaL / Panno",
+        "Costa tintaL / Pelle ingrassata",
+        "Costa tintaL / Lino",
+        "Costa tintaL / Cuoio",
+        "Costa tintaL / Costa tinta",
+        "Costa tintaL / Ottone",
+        "Costa tintaL / Spalle",
+        "Costa tintaL / faceL",
+        "Costa tintaL / faceR",
+        "CuoioL / Panno",
+        "CuoioL / Pelle ingrassata",
+        "CuoioL / Lino",
+        "CuoioL / Cuoio",
+        "CuoioL / Costa tinta",
+        "CuoioL / Ottone",
+        "CuoioL / Spalle",
+        "CuoioL / faceL",
+        "CuoioL / faceR",
+        "handR / Panno",
+        "handR / Pelle ingrassata",
+        "handR / Lino",
+        "handR / Cuoio",
+        "handR / Costa tinta",
+        "handR / Ottone",
+        "handR / Spalle",
+        "handR / faceL",
+        "handR / faceR",
+        "LinoR / Panno",
+        "LinoR / Pelle ingrassata",
+        "LinoR / Lino",
+        "LinoR / Cuoio",
+        "LinoR / Costa tinta",
+        "LinoR / Ottone",
+        "LinoR / Spalle",
+        "LinoR / faceL",
+        "LinoR / faceR",
+        "Costa tintaR / Panno",
+        "Costa tintaR / Pelle ingrassata",
+        "Costa tintaR / Lino",
+        "Costa tintaR / Cuoio",
+        "Costa tintaR / Costa tinta",
+        "Costa tintaR / Ottone",
+        "Costa tintaR / Spalle",
+        "Costa tintaR / faceL",
+        "Costa tintaR / faceR",
+        "CuoioR / Panno",
+        "CuoioR / Pelle ingrassata",
+        "CuoioR / Lino",
+        "CuoioR / Cuoio",
+        "CuoioR / Costa tinta",
+        "CuoioR / Ottone",
+        "CuoioR / Spalle",
+        "CuoioR / faceL",
+        "CuoioR / faceR",
+        "handL / handR",
+        "GuardoloLeft / GuardoloRight",
+        "GuardoloLeft / PannoRight",
+        "GuardoloLeft / Pelle ingrassataRight",
+        "PannoLeft / GuardoloRight",
+        "PannoLeft / PannoRight",
+        "PannoLeft / Pelle ingrassataRight",
+        "Pelle ingrassataLeft / GuardoloRight",
+        "Pelle ingrassataLeft / PannoRight",
+        "Pelle ingrassataLeft / Pelle ingrassataRight"
+      ],
+      "intersections": {}
+    },
+    "Interno": {
+      "study": "1381ee54007d18f33aa2a1f2b0a6c19489a8af8e048e2f6cb2a00cc51f607a68",
+      "hz": 60,
+      "triangles": {
+        "handL": 13096,
+        "faceL": 71197,
+        "handR": 13096,
+        "faceR": 71197,
+        "LinoL": 1320,
+        "LinoR": 1326,
+        "Lino": 6930,
+        "Costa tintaL": 1512,
+        "Costa tintaR": 1512,
+        "Costa tinta": 19594,
+        "CuoioL": 1434,
+        "CuoioR": 1434,
+        "Cuoio": 6962,
+        "Pelle ingrassataLeft": 3164,
+        "Pelle ingrassataRight": 3164,
+        "Pelle ingrassata": 5360,
+        "PannoLeft": 2592,
+        "PannoRight": 2592,
+        "Panno": 9020,
+        "Ottone": 3924,
+        "Spalle": 156672,
+        "GuardoloLeft": 284,
+        "GuardoloRight": 284
+      },
+      "pairs": [
+        "handL / Panno",
+        "handL / Pelle ingrassata",
+        "handL / Lino",
+        "handL / Cuoio",
+        "handL / Costa tinta",
+        "handL / Ottone",
+        "handL / Spalle",
+        "handL / faceL",
+        "handL / faceR",
+        "LinoL / Panno",
+        "LinoL / Pelle ingrassata",
+        "LinoL / Lino",
+        "LinoL / Cuoio",
+        "LinoL / Costa tinta",
+        "LinoL / Ottone",
+        "LinoL / Spalle",
+        "LinoL / faceL",
+        "LinoL / faceR",
+        "Costa tintaL / Panno",
+        "Costa tintaL / Pelle ingrassata",
+        "Costa tintaL / Lino",
+        "Costa tintaL / Cuoio",
+        "Costa tintaL / Costa tinta",
+        "Costa tintaL / Ottone",
+        "Costa tintaL / Spalle",
+        "Costa tintaL / faceL",
+        "Costa tintaL / faceR",
+        "CuoioL / Panno",
+        "CuoioL / Pelle ingrassata",
+        "CuoioL / Lino",
+        "CuoioL / Cuoio",
+        "CuoioL / Costa tinta",
+        "CuoioL / Ottone",
+        "CuoioL / Spalle",
+        "CuoioL / faceL",
+        "CuoioL / faceR",
+        "handR / Panno",
+        "handR / Pelle ingrassata",
+        "handR / Lino",
+        "handR / Cuoio",
+        "handR / Costa tinta",
+        "handR / Ottone",
+        "handR / Spalle",
+        "handR / faceL",
+        "handR / faceR",
+        "LinoR / Panno",
+        "LinoR / Pelle ingrassata",
+        "LinoR / Lino",
+        "LinoR / Cuoio",
+        "LinoR / Costa tinta",
+        "LinoR / Ottone",
+        "LinoR / Spalle",
+        "LinoR / faceL",
+        "LinoR / faceR",
+        "Costa tintaR / Panno",
+        "Costa tintaR / Pelle ingrassata",
+        "Costa tintaR / Lino",
+        "Costa tintaR / Cuoio",
+        "Costa tintaR / Costa tinta",
+        "Costa tintaR / Ottone",
+        "Costa tintaR / Spalle",
+        "Costa tintaR / faceL",
+        "Costa tintaR / faceR",
+        "CuoioR / Panno",
+        "CuoioR / Pelle ingrassata",
+        "CuoioR / Lino",
+        "CuoioR / Cuoio",
+        "CuoioR / Costa tinta",
+        "CuoioR / Ottone",
+        "CuoioR / Spalle",
+        "CuoioR / faceL",
+        "CuoioR / faceR",
+        "handL / handR",
+        "GuardoloLeft / GuardoloRight",
+        "GuardoloLeft / PannoRight",
+        "GuardoloLeft / Pelle ingrassataRight",
+        "PannoLeft / GuardoloRight",
+        "PannoLeft / PannoRight",
+        "PannoLeft / Pelle ingrassataRight",
+        "Pelle ingrassataLeft / GuardoloRight",
+        "Pelle ingrassataLeft / PannoRight",
+        "Pelle ingrassataLeft / Pelle ingrassataRight"
+      ],
+      "intersections": {}
+    },
+    "Esterno": {
+      "study": "1381ee54007d18f33aa2a1f2b0a6c19489a8af8e048e2f6cb2a00cc51f607a68",
+      "hz": 60,
+      "triangles": {
+        "handL": 13096,
+        "faceL": 71197,
+        "handR": 13096,
+        "faceR": 71197,
+        "LinoL": 1320,
+        "LinoR": 1326,
+        "Lino": 6930,
+        "Costa tintaL": 1512,
+        "Costa tintaR": 1512,
+        "Costa tinta": 19594,
+        "CuoioL": 1434,
+        "CuoioR": 1434,
+        "Cuoio": 6962,
+        "Pelle ingrassataLeft": 3164,
+        "Pelle ingrassataRight": 3164,
+        "Pelle ingrassata": 5360,
+        "PannoLeft": 2592,
+        "PannoRight": 2592,
+        "Panno": 9020,
+        "Ottone": 3924,
+        "Spalle": 156672,
+        "GuardoloLeft": 284,
+        "GuardoloRight": 284
+      },
+      "pairs": [
+        "handL / Panno",
+        "handL / Pelle ingrassata",
+        "handL / Lino",
+        "handL / Cuoio",
+        "handL / Costa tinta",
+        "handL / Ottone",
+        "handL / Spalle",
+        "handL / faceL",
+        "handL / faceR",
+        "LinoL / Panno",
+        "LinoL / Pelle ingrassata",
+        "LinoL / Lino",
+        "LinoL / Cuoio",
+        "LinoL / Costa tinta",
+        "LinoL / Ottone",
+        "LinoL / Spalle",
+        "LinoL / faceL",
+        "LinoL / faceR",
+        "Costa tintaL / Panno",
+        "Costa tintaL / Pelle ingrassata",
+        "Costa tintaL / Lino",
+        "Costa tintaL / Cuoio",
+        "Costa tintaL / Costa tinta",
+        "Costa tintaL / Ottone",
+        "Costa tintaL / Spalle",
+        "Costa tintaL / faceL",
+        "Costa tintaL / faceR",
+        "CuoioL / Panno",
+        "CuoioL / Pelle ingrassata",
+        "CuoioL / Lino",
+        "CuoioL / Cuoio",
+        "CuoioL / Costa tinta",
+        "CuoioL / Ottone",
+        "CuoioL / Spalle",
+        "CuoioL / faceL",
+        "CuoioL / faceR",
+        "handR / Panno",
+        "handR / Pelle ingrassata",
+        "handR / Lino",
+        "handR / Cuoio",
+        "handR / Costa tinta",
+        "handR / Ottone",
+        "handR / Spalle",
+        "handR / faceL",
+        "handR / faceR",
+        "LinoR / Panno",
+        "LinoR / Pelle ingrassata",
+        "LinoR / Lino",
+        "LinoR / Cuoio",
+        "LinoR / Costa tinta",
+        "LinoR / Ottone",
+        "LinoR / Spalle",
+        "LinoR / faceL",
+        "LinoR / faceR",
+        "Costa tintaR / Panno",
+        "Costa tintaR / Pelle ingrassata",
+        "Costa tintaR / Lino",
+        "Costa tintaR / Cuoio",
+        "Costa tintaR / Costa tinta",
+        "Costa tintaR / Ottone",
+        "Costa tintaR / Spalle",
+        "Costa tintaR / faceL",
+        "Costa tintaR / faceR",
+        "CuoioR / Panno",
+        "CuoioR / Pelle ingrassata",
+        "CuoioR / Lino",
+        "CuoioR / Cuoio",
+        "CuoioR / Costa tinta",
+        "CuoioR / Ottone",
+        "CuoioR / Spalle",
+        "CuoioR / faceL",
+        "CuoioR / faceR",
+        "handL / handR",
+        "GuardoloLeft / GuardoloRight",
+        "GuardoloLeft / PannoRight",
+        "GuardoloLeft / Pelle ingrassataRight",
+        "PannoLeft / GuardoloRight",
+        "PannoLeft / PannoRight",
+        "PannoLeft / Pelle ingrassataRight",
+        "Pelle ingrassataLeft / GuardoloRight",
+        "Pelle ingrassataLeft / PannoRight",
+        "Pelle ingrassataLeft / Pelle ingrassataRight"
+      ],
+      "intersections": {}
+    },
+    "Arresto": {
+      "study": "1381ee54007d18f33aa2a1f2b0a6c19489a8af8e048e2f6cb2a00cc51f607a68",
+      "hz": 60,
+      "triangles": {
+        "handL": 13096,
+        "faceL": 71197,
+        "handR": 13096,
+        "faceR": 71197,
+        "LinoL": 1320,
+        "LinoR": 1326,
+        "Lino": 6930,
+        "Costa tintaL": 1512,
+        "Costa tintaR": 1512,
+        "Costa tinta": 19594,
+        "CuoioL": 1434,
+        "CuoioR": 1434,
+        "Cuoio": 6962,
+        "Pelle ingrassataLeft": 3164,
+        "Pelle ingrassataRight": 3164,
+        "Pelle ingrassata": 5360,
+        "PannoLeft": 2592,
+        "PannoRight": 2592,
+        "Panno": 9020,
+        "Ottone": 3924,
+        "Spalle": 156672,
+        "GuardoloLeft": 284,
+        "GuardoloRight": 284
+      },
+      "pairs": [
+        "handL / Panno",
+        "handL / Pelle ingrassata",
+        "handL / Lino",
+        "handL / Cuoio",
+        "handL / Costa tinta",
+        "handL / Ottone",
+        "handL / Spalle",
+        "handL / faceL",
+        "handL / faceR",
+        "LinoL / Panno",
+        "LinoL / Pelle ingrassata",
+        "LinoL / Lino",
+        "LinoL / Cuoio",
+        "LinoL / Costa tinta",
+        "LinoL / Ottone",
+        "LinoL / Spalle",
+        "LinoL / faceL",
+        "LinoL / faceR",
+        "Costa tintaL / Panno",
+        "Costa tintaL / Pelle ingrassata",
+        "Costa tintaL / Lino",
+        "Costa tintaL / Cuoio",
+        "Costa tintaL / Costa tinta",
+        "Costa tintaL / Ottone",
+        "Costa tintaL / Spalle",
+        "Costa tintaL / faceL",
+        "Costa tintaL / faceR",
+        "CuoioL / Panno",
+        "CuoioL / Pelle ingrassata",
+        "CuoioL / Lino",
+        "CuoioL / Cuoio",
+        "CuoioL / Costa tinta",
+        "CuoioL / Ottone",
+        "CuoioL / Spalle",
+        "CuoioL / faceL",
+        "CuoioL / faceR",
+        "handR / Panno",
+        "handR / Pelle ingrassata",
+        "handR / Lino",
+        "handR / Cuoio",
+        "handR / Costa tinta",
+        "handR / Ottone",
+        "handR / Spalle",
+        "handR / faceL",
+        "handR / faceR",
+        "LinoR / Panno",
+        "LinoR / Pelle ingrassata",
+        "LinoR / Lino",
+        "LinoR / Cuoio",
+        "LinoR / Costa tinta",
+        "LinoR / Ottone",
+        "LinoR / Spalle",
+        "LinoR / faceL",
+        "LinoR / faceR",
+        "Costa tintaR / Panno",
+        "Costa tintaR / Pelle ingrassata",
+        "Costa tintaR / Lino",
+        "Costa tintaR / Cuoio",
+        "Costa tintaR / Costa tinta",
+        "Costa tintaR / Ottone",
+        "Costa tintaR / Spalle",
+        "Costa tintaR / faceL",
+        "Costa tintaR / faceR",
+        "CuoioR / Panno",
+        "CuoioR / Pelle ingrassata",
+        "CuoioR / Lino",
+        "CuoioR / Cuoio",
+        "CuoioR / Costa tinta",
+        "CuoioR / Ottone",
+        "CuoioR / Spalle",
+        "CuoioR / faceL",
+        "CuoioR / faceR",
+        "handL / handR",
+        "GuardoloLeft / GuardoloRight",
+        "GuardoloLeft / PannoRight",
+        "GuardoloLeft / Pelle ingrassataRight",
+        "PannoLeft / GuardoloRight",
+        "PannoLeft / PannoRight",
+        "PannoLeft / Pelle ingrassataRight",
+        "Pelle ingrassataLeft / GuardoloRight",
+        "Pelle ingrassataLeft / PannoRight",
+        "Pelle ingrassataLeft / Pelle ingrassataRight"
+      ],
+      "intersections": {}
+    }
+  },
+  "geometry": {
+    "study": "1381ee54007d18f33aa2a1f2b0a6c19489a8af8e048e2f6cb2a00cc51f607a68",
+    "meshes": 17,
+    "hz": 60,
+    "lower_bound_m": {
+      "Centro": {
+        "Arco": [
+          0.539944486754524,
+          94.5
+        ],
+        "Parete": [
+          0.23876722180862053,
+          30.5
+        ]
+      },
+      "Interno": {
+        "Arco": [
+          0.40640126583543923,
+          98.0
+        ],
+        "Parete": [
+          0.23541338258371347,
+          31.0
+        ]
+      },
+      "Esterno": {
+        "Arco": [
+          0.5289679854849321,
+          100.0
+        ],
+        "Parete": [
+          0.2422557383098516,
+          30.5
+        ]
+      },
+      "Arresto": {
+        "Arco": [
+          0.5852773135449164,
+          86.5
+        ],
+        "Parete": [
+          0.23876722180862053,
+          30.5
+        ]
+      }
+    }
+  },
+  "cpp_after_each_fixture": [
+    "4",
+    "4",
+    "4",
+    "3",
+    "5",
+    "5"
+  ],
+  "rates_hz": {
+    "curve": 120,
+    "position": 240,
+    "contact": 60
+  },
+  "stone": {
+    "Wall": "cf9fd3777c64db804dac7560faa4f426e8371bb23982de4351ffa540b5e6e110",
+    "Arch": "b7769998cf7898d6a1c40f80ed78cf5e7d43bdf5a8103a5a148ffdab105d8494"
+  }
+}
