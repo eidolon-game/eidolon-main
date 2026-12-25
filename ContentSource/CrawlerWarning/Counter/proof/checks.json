@@ -1,0 +1,542 @@
+{
+  "blender": "4.3.2",
+  "source": "f5d867e06a453317cb912503d939976d826b0b28ff98ae9bd418bf1bd7ac3019",
+  "contact": {
+    "Avvio": {
+      "pairs": [],
+      "self": [],
+      "tooth_mm": 0.01914031417982187,
+      "at": 97.0,
+      "exit_mm": 594.7182699783391,
+      "stance_mm": 0.0002457562461998197,
+      "min_support": 3,
+      "reopen": 0.0,
+      "drift_mm": 0.00018227073665693242
+    },
+    "Stretto": {
+      "pairs": [],
+      "self": [],
+      "tooth_mm": 0.019128485291730613,
+      "at": 97.0,
+      "exit_mm": 444.718293820197,
+      "stance_mm": 0.00036256089988060905,
+      "min_support": 3,
+      "reopen": 0.0,
+      "drift_mm": 0.00018227073665693242
+    },
+    "Destra": {
+      "pairs": [],
+      "self": [],
+      "tooth_mm": 0.2847027499228716,
+      "at": 97.0,
+      "exit_mm": 461.5247426811848,
+      "stance_mm": 0.00036863437221437494,
+      "min_support": 3,
+      "reopen": 0.0,
+      "drift_mm": 0.00018227073665693242
+    },
+    "Sinistra": {
+      "pairs": [],
+      "self": [],
+      "tooth_mm": 0.2845312119461596,
+      "at": 97.0,
+      "exit_mm": 461.5248271053378,
+      "stance_mm": 0.00036863436442710997,
+      "min_support": 3,
+      "reopen": 0.0,
+      "drift_mm": 0.00018227073665693242
+    },
+    "Letale": {
+      "pairs": [],
+      "self": [],
+      "tooth_mm": null,
+      "at": null,
+      "exit_mm": 0.0,
+      "stance_mm": 0.00019082797284711772,
+      "min_support": 3,
+      "reopen": 0.0,
+      "drift_mm": 0.00018227073665693242
+    },
+    "Rifiuto": {
+      "pairs": [],
+      "self": [],
+      "tooth_mm": 0.01914070890052244,
+      "at": 97.0,
+      "exit_mm": 494.7182461364812,
+      "stance_mm": 0.00029802322387695426,
+      "min_support": 3,
+      "reopen": 0.0,
+      "drift_mm": 0.0001184809715499284
+    }
+  },
+  "blade": {
+    "AAvvio": {
+      "count": 649,
+      "intersections": 0,
+      "window": [],
+      "gap": null,
+      "at": null
+    },
+    "AStretto": {
+      "count": 649,
+      "intersections": 0,
+      "window": [],
+      "gap": null,
+      "at": null
+    },
+    "ADestra": {
+      "count": 649,
+      "intersections": 0,
+      "window": [],
+      "gap": null,
+      "at": null
+    },
+    "ASinistra": {
+      "count": 649,
+      "intersections": 0,
+      "window": [],
+      "gap": null,
+      "at": null
+    },
+    "ALetale": {
+      "count": 56,
+      "intersections": 0,
+      "window": [],
+      "gap": null,
+      "at": null
+    },
+    "ARifiuto": {
+      "count": 217,
+      "intersections": 0,
+      "window": [],
+      "gap": null,
+      "at": null
+    },
+    "BAvvio": {
+      "count": 711,
+      "intersections": 0,
+      "window": [],
+      "gap": 0.3903254691977054,
+      "at": 77.811
+    },
+    "BStretto": {
+      "count": 711,
+      "intersections": 0,
+      "window": [],
+      "gap": 0.3997933235950768,
+      "at": 82.57
+    },
+    "BDestra": {
+      "count": 711,
+      "intersections": 0,
+      "window": [],
+      "gap": 0.25353251839987934,
+      "at": 82.961
+    },
+    "BSinistra": {
+      "count": 711,
+      "intersections": 0,
+      "window": [],
+      "gap": 0.4836720763705671,
+      "at": 82.921
+    },
+    "BLetale": {
+      "count": 28,
+      "intersections": 0,
+      "window": [],
+      "gap": null,
+      "at": null
+    },
+    "BRifiuto": {
+      "count": 217,
+      "intersections": 0,
+      "window": [],
+      "gap": null,
+      "at": null
+    }
+  },
+  "skin": {
+    "Avvio": {
+      "extent": [
+        0.5915781876901213,
+        1.8609277168604461
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.0617077350616455e-06,
+      "span": [
+        64,
+        172
+      ]
+    },
+    "Stretto": {
+      "extent": [
+        0.606344162401831,
+        1.860927614425869
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.0728836059570312e-06,
+      "span": [
+        64,
+        97
+      ]
+    },
+    "Destra": {
+      "extent": [
+        0.5601599656170596,
+        1.8609276439597608
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.0691583156585693e-06,
+      "span": [
+        64,
+        97
+      ]
+    },
+    "Sinistra": {
+      "extent": [
+        0.606336503779137,
+        1.8609276625010716
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.080334186553955e-06,
+      "span": [
+        64,
+        97
+      ]
+    },
+    "Letale": {
+      "extent": [
+        0.6153730976088254,
+        1.86092758635776
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 1.0728836059570312e-06,
+      "span": [
+        64,
+        106
+      ]
+    },
+    "Rifiuto": {
+      "extent": [
+        0.6996560401088878,
+        0.939725754408915
+      ],
+      "blade": {},
+      "fixed_hand": {},
+      "socket_error": 7.748603820800781e-07,
+      "span": [
+        64,
+        97
+      ]
+    }
+  },
+  "regression": {
+    "Avvio": {
+      "segment_deg": 7.5335451164094005,
+      "head_offset_mm": 28.16238659100463,
+      "body_and_legs": 0.0,
+      "restored_mouth": 0.0,
+      "foot_return": 1.0769954039702156e-07,
+      "hand_deg": 5.150076401464029,
+      "wrist_at_bite": 0.015299971028067717,
+      "head_deg": 2.338383344015797,
+      "hero_response": 0.0
+    },
+    "Stretto": {
+      "segment_deg": 7.533545164501117,
+      "head_offset_mm": 28.45201856612578,
+      "body_and_legs": 0.0,
+      "restored_mouth": 0.0,
+      "foot_return": 1.0769954039702156e-07,
+      "hand_deg": 5.095836359914279,
+      "wrist_at_bite": 0.015299971028067717,
+      "head_deg": 2.338383344015797,
+      "hero_response": 0.0
+    },
+    "Destra": {
+      "segment_deg": 7.533544565933939,
+      "head_offset_mm": 28.261886988962154,
+      "body_and_legs": 0.0,
+      "restored_mouth": 0.0,
+      "foot_return": 1.0769954039702156e-07,
+      "hand_deg": 5.255253933050531,
+      "wrist_at_bite": 0.13839988565947964,
+      "head_deg": 2.3383833440157447,
+      "hero_response": 0.0
+    },
+    "Sinistra": {
+      "segment_deg": 7.533544065201568,
+      "head_offset_mm": 28.25554248089471,
+      "body_and_legs": 0.0,
+      "restored_mouth": 0.0,
+      "foot_return": 1.0769954039702156e-07,
+      "hand_deg": 5.096053632144321,
+      "wrist_at_bite": 0.015299971028067717,
+      "head_deg": 2.3383833440159876,
+      "hero_response": 0.0
+    },
+    "Letale": {
+      "disappearance_A": 92.0,
+      "disappearance_B": 78.0,
+      "unchanged_hero": 0.0
+    },
+    "Rifiuto": {
+      "segment_deg": 0.0,
+      "head_offset_mm": 0.0,
+      "body_and_legs": 0.0,
+      "restored_mouth": 0.0,
+      "foot_return": 1.0769954039702156e-07,
+      "hand_deg": 1.6575616344992674,
+      "wrist_at_bite": 0.015299971028067717,
+      "head_deg": 2.338383344015797,
+      "hero_response": 0.0
+    }
+  },
+  "cpp": [
+    {
+      "hz": 30.0,
+      "test": 0.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 17.0,
+      "health": 88.0
+    },
+    {
+      "hz": 30.0,
+      "test": 1.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 17.0,
+      "health": 88.0
+    },
+    {
+      "hz": 30.0,
+      "test": 2.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 17.0,
+      "health": 88.0
+    },
+    {
+      "hz": 30.0,
+      "test": 3.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 17.0,
+      "health": 88.0
+    },
+    {
+      "hz": 30.0,
+      "test": 4.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": -1.0,
+      "health": 100.0
+    },
+    {
+      "hz": 30.0,
+      "test": 5.0,
+      "cuts": 0.0,
+      "bites": 1.0,
+      "resolve": 17.0,
+      "health": 88.0
+    },
+    {
+      "hz": 30.0,
+      "test": 6.0,
+      "cuts": 0.0,
+      "bites": 1.0,
+      "resolve": 17.0,
+      "health": 88.0
+    },
+    {
+      "hz": 30.0,
+      "test": 7.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": 17.0,
+      "health": 100.0
+    },
+    {
+      "hz": 30.0,
+      "test": 8.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": 17.0,
+      "health": 100.0
+    },
+    {
+      "hz": 30.0,
+      "test": 9.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 17.0,
+      "health": 100.0
+    },
+    {
+      "hz": 60.0,
+      "test": 0.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 33.0,
+      "health": 88.0
+    },
+    {
+      "hz": 60.0,
+      "test": 1.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 33.0,
+      "health": 88.0
+    },
+    {
+      "hz": 60.0,
+      "test": 2.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 33.0,
+      "health": 88.0
+    },
+    {
+      "hz": 60.0,
+      "test": 3.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 33.0,
+      "health": 88.0
+    },
+    {
+      "hz": 60.0,
+      "test": 4.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": -1.0,
+      "health": 100.0
+    },
+    {
+      "hz": 60.0,
+      "test": 5.0,
+      "cuts": 0.0,
+      "bites": 1.0,
+      "resolve": 33.0,
+      "health": 88.0
+    },
+    {
+      "hz": 60.0,
+      "test": 6.0,
+      "cuts": 0.0,
+      "bites": 1.0,
+      "resolve": 33.0,
+      "health": 88.0
+    },
+    {
+      "hz": 60.0,
+      "test": 7.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": 33.0,
+      "health": 100.0
+    },
+    {
+      "hz": 60.0,
+      "test": 8.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": 33.0,
+      "health": 100.0
+    },
+    {
+      "hz": 60.0,
+      "test": 9.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 33.0,
+      "health": 100.0
+    },
+    {
+      "hz": 120.0,
+      "test": 0.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 67.0,
+      "health": 88.0
+    },
+    {
+      "hz": 120.0,
+      "test": 1.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 67.0,
+      "health": 88.0
+    },
+    {
+      "hz": 120.0,
+      "test": 2.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 67.0,
+      "health": 88.0
+    },
+    {
+      "hz": 120.0,
+      "test": 3.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 67.0,
+      "health": 88.0
+    },
+    {
+      "hz": 120.0,
+      "test": 4.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": -1.0,
+      "health": 100.0
+    },
+    {
+      "hz": 120.0,
+      "test": 5.0,
+      "cuts": 0.0,
+      "bites": 1.0,
+      "resolve": 67.0,
+      "health": 88.0
+    },
+    {
+      "hz": 120.0,
+      "test": 6.0,
+      "cuts": 0.0,
+      "bites": 1.0,
+      "resolve": 67.0,
+      "health": 88.0
+    },
+    {
+      "hz": 120.0,
+      "test": 7.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": 67.0,
+      "health": 100.0
+    },
+    {
+      "hz": 120.0,
+      "test": 8.0,
+      "cuts": 1.0,
+      "bites": 0.0,
+      "resolve": 67.0,
+      "health": 100.0
+    },
+    {
+      "hz": 120.0,
+      "test": 9.0,
+      "cuts": 1.0,
+      "bites": 1.0,
+      "resolve": 67.0,
+      "health": 100.0
+    }
+  ]
+}

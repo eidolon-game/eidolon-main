@@ -1,0 +1,157 @@
+{
+  "id": "abyss_catacomb_crawler",
+  "target": "char.kael",
+  "ticket": 233,
+  "owner": "Simone",
+  "status": "offline_review_only",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "branch": "codex/strisciante-preavviso-01",
+  "read_only_preview": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "inputs": {
+    "master": "ContentSource/FirstDescentRig/SK_CrawlerStrike.glb",
+    "master_sha256": "2e2797dae94128322983dc80d521dd7b7c753be0776cc9fa2ddc1b5513e0a64f",
+    "s2": "da77948f4fa35bef9ebcc1fe20c9bd2035e03a39",
+    "s2_full_reference_sha256": "f82567b32ac5a265a068937b80256060a82cea55a47f7a661d439267f85cf693",
+    "previous": "a5cd0e1ea77c77cc64eb5e0bb827cc887fc6ba85:ContentSource/CrawlerContact/Contact.blend",
+    "previous_sha256": "94f312e28fe7626c697d5329f5958edeb461498e2aab9373d5b5eac141ed78c7",
+    "stage": "0c373f7dd3cca067172fe3ba43138d38cf60edf8:ContentSource/KaelContinuity/review.py",
+    "stage_sha256": "8c0c7716312227f2b11e0199c35dd0fd3ab5535b95a2472cee7c06cef31b5810",
+    "target_repo": "eidolon-game/eidolon-tools",
+    "target": "4b893e2a3794a4bb720dc89da84a5ed3e80f5676:pilot/export/Kael.glb",
+    "target_sha256": "0e4b21da427bc4f4137c58048199395abbfe6886e5ba7f7bec4befee2c72730f"
+  },
+  "rights": "Internal Eidolon study. See COPYRIGHT.md and pilot/LICENZE.md in Tools.",
+  "blender": "4.3.2",
+  "source": "Warning.blend",
+  "source_sha256": "1bd4462d4675f6bdef019dc2cdb0b61562ee7799dca0a6513ef28f7b47cc0d69",
+  "local_paired_scene": "Warning_R02.blend",
+  "source_axes": {
+    "up": "+Z",
+    "forward": "-Y",
+    "unit": "m"
+  },
+  "bones": {
+    "crawler": 22,
+    "kael": 17
+  },
+  "action_a": "B_Crawler_Boot",
+  "action_b": "B_Crawler_Warning",
+  "target_action": "Idle_Kael",
+  "timeline_hz": 60,
+  "keys_b_hz": 240,
+  "root_extraction": false,
+  "displacement": "External approach along -Y via motion.travel. During strike keep thorax motion on root.",
+  "approach_m": 1.44,
+  "speed_cm_s": 180,
+  "target_position_m": [
+    0,
+    -2.84,
+    0
+  ],
+  "target_yaw_deg": 180,
+  "stationary_separation_cm": 140,
+  "events": {
+    "start": 0,
+    "walk_cycles": [
+      [
+        16,
+        32
+      ],
+      [
+        32,
+        48
+      ]
+    ],
+    "brake": 48,
+    "windup": 64,
+    "push": 73,
+    "extra_yaw_peak": 80,
+    "t_200ms": 85,
+    "yaw_reset": 92,
+    "first_negative_capsule_sample": 92.5,
+    "closest_enamel": 97,
+    "recoil": 98,
+    "withdraw": 106,
+    "feet_home": 142,
+    "rest": 172
+  },
+  "video": {
+    "paths": [
+      "proof/game.mp4",
+      "proof/close.mp4"
+    ],
+    "fps": 60,
+    "frames": 692,
+    "resolution": [
+      1600,
+      960
+    ],
+    "speeds": [
+      1,
+      0.3333333333
+    ],
+    "game_eye_relative_to_kael_m": [
+      0.45,
+      -3.5,
+      1.56
+    ],
+    "game_vertical_fov_deg": 58.716,
+    "close_vertical_fov_deg": 41.814,
+    "camera_function": "review.camera",
+    "engine_capture": false
+  },
+  "checks": "proof/checks.json",
+  "hashes": "SHA256SUMS",
+  "blocker": "Fixed target only. At 130 cm meshes intersect. At 150 cm the bite falls short. Confirm visual reach, target tracking, interruptions, impact sampling and export format before integration. Contact remains hidden from the game camera. Central view hides more throat during anticipation.",
+  "quality_review": "pending",
+  "export": null,
+  "ue_5_9_0": {
+    "owner": "Brendon",
+    "import": null,
+    "playtest": null
+  },
+  "visibility": {
+    "report": "proof/visibility.json",
+    "projection_px": [
+      960,
+      540
+    ],
+    "horizontal_fov_deg": 90,
+    "shoulder_cm": [
+      0,
+      45,
+      60,
+      100
+    ],
+    "video_shoulder_cm": 45,
+    "interval_inclusive": [
+      64,
+      97
+    ],
+    "clear_view": false,
+    "occluder": "R02 Idle",
+    "method": "Depth-tested surface IDs. Pixel count, not perceived brightness or time to react."
+  },
+  "changes": {
+    "intervals_exclusive": [
+      [
+        3,
+        51
+      ],
+      [
+        66,
+        93
+      ],
+      [
+        115,
+        127
+      ]
+    ],
+    "head_compensation_deg": 5.5,
+    "front_pole_compensation_deg": 4,
+    "windup_extra_yaw_deg": 19,
+    "windup_extra_nod_deg": 21,
+    "windup_front_pole_deg": 12.5,
+    "contact_frame": 97
+  }
+}
