@@ -1,0 +1,83 @@
+{
+  "id": "ossuary_tick",
+  "ticket": 215,
+  "owner": "Simone",
+  "branch": "codex/zecca-balzo-01",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "preview_read_only": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+  "status": "offline_review_only_unobstructed_miss",
+  "rights": "Eidolon original and derivative. All rights reserved.",
+  "inputs": {
+    "model": "ContentSource/ReviewOssuaryTick/OssuaryTick.glb",
+    "revision": "327d9a5a400ebf68b244e2d5b73ca2a13af395a4",
+    "sha256": "5fc55a028c0db2d23222fefee3023c76415d709eef8016bbe8f0a3763354a0b2",
+    "clip": "Tick17_Windup_065",
+    "stage": "0c373f7dd3cca067172fe3ba43138d38cf60edf8:ContentSource/KaelContinuity/review.py",
+    "rules": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806:Source/Eidolon/Dungeons/EidolonOssuaryTickRules.h",
+    "rules_sha256": "90006bc2d1d560683fc0416ed1e74db2d282632db437aa31ef7d7c303a8259c5"
+  },
+  "source": "Tick.blend",
+  "source_sha256": "c34a55fb20dbf5b8ebb23c50f2e0bbf0c2b0667309ab4e9ec17b42db83410235",
+  "blender": "4.3.2",
+  "action": "B_Tick_LeapMiss",
+  "rig": "TickRig",
+  "bones": 29,
+  "axes_blender": [
+    "-Y forward",
+    "+Z up",
+    "metres"
+  ],
+  "timeline_fps": 60,
+  "keys_per_second": {
+    "default": 60,
+    "release_and_landing_f35_f70": 300
+  },
+  "duration_s": 2.4,
+  "root_motion": false,
+  "external_path": "motion.py distance(f)",
+  "speed_cm_s": 980,
+  "travel_cm": 313.6,
+  "duration_ms": {
+    "windup": 650,
+    "leap": 320,
+    "miss_recovery": 1350
+  },
+  "markers_zero_based": {
+    "windup": 0,
+    "release": 35,
+    "leap": 39,
+    "front_ground": 58.2,
+    "rear_full_frame": 62,
+    "absorb": 63,
+    "miss_ready": 139.2,
+    "end": 144
+  },
+  "motion_contract": "Proposed. Actor sweeps horizontally. Cosmetic air arc on Shield. Confirm scale, orientation, markers, interruption on Land, camera, contact and separate hit and miss exits before export.",
+  "blocker": "Short sweep or hit may end flight above the ground. This action only covers a full miss on level ground.",
+  "video": {
+    "frames": 580,
+    "fps": 60,
+    "dimensions": [
+      1600,
+      960
+    ],
+    "speeds": [
+      1,
+      0.3333333333
+    ],
+    "engine_capture": false
+  },
+  "videos": [
+    "proof/game.mp4",
+    "proof/close.mp4"
+  ],
+  "checks": "proof/checks.json",
+  "hashes": "SHA256SUMS",
+  "export": null,
+  "quality_review": "pending",
+  "ue_5_9_0": {
+    "owner": "Brendon",
+    "import": null,
+    "playtest": null
+  }
+}

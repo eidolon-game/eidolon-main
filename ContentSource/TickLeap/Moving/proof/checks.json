@@ -1,0 +1,850 @@
+{
+  "sha256": "3623aec649c92add039a7e2da5a4670e7057c7f88d1d277633fccf2c26701213",
+  "study": "1896c1e87cbe6249626d3affe6ff087ceca6646326d957af081b23e0aa22199e",
+  "blender": "4.3.2",
+  "cases": {
+    "Centrale": {
+      "land": 55.8,
+      "yaw_deg": 0,
+      "depth_mm": 647.13,
+      "A": {
+        "impact": null,
+        "hits": 89,
+        "first": 58.16,
+        "last": 59.4,
+        "land_cm_s": [
+          25.285184383392334,
+          90.14060990911216
+        ],
+        "contact_cm_s": null,
+        "release_mm": 87.8942534327507,
+        "bound_mm": 71.30487793811201,
+        "elapsed_ms": null
+      },
+      "B": {
+        "impact": [
+          0.312851247144863,
+          58.08,
+          "FangL",
+          [
+            0.17188246411415536,
+            -0.20739914489399558,
+            0.09803696721792221
+          ]
+        ],
+        "hits": 0,
+        "first": null,
+        "last": null,
+        "land_cm_s": [
+          25.285184383392334,
+          90.14060990911216
+        ],
+        "contact_cm_s": [
+          14.241635799407959,
+          128.6036026689482
+        ],
+        "release_mm": 87.8942534327507,
+        "bound_mm": 71.30487793811201,
+        "elapsed_ms": 38.000000000000014
+      },
+      "gait": {
+        "sole": [
+          0.11018398319496132,
+          81.1,
+          92.7
+        ],
+        "shoe_z_mm": -0.009953998414857779,
+        "ground_mm": -0.06217459304025397,
+        "leg_mm": 0.15044524353274785,
+        "claws": {
+          "L1": [
+            0.05151914808563159,
+            0.0,
+            35.9
+          ],
+          "L2": [
+            0.04313079780440632,
+            57.1,
+            144.0
+          ],
+          "L3": [
+            0.04316926385287755,
+            0.0,
+            37.9
+          ],
+          "L4": [
+            0.1504401928619865,
+            0.0,
+            39.0
+          ],
+          "R1": [
+            0.050638881611183316,
+            0.0,
+            35.9
+          ],
+          "R2": [
+            0.04315512376178449,
+            0.0,
+            36.8
+          ],
+          "R3": [
+            0.032714251604418716,
+            0.0,
+            37.9
+          ],
+          "R4": [
+            0.15044524353274785,
+            0.0,
+            39.0
+          ]
+        },
+        "crossings": [],
+        "limb_frames": 178,
+        "ready": 2.4442181256745243e-07,
+        "source": 0.0,
+        "carriage": 1.1761983254032771e-07,
+        "degrees_player": 0.8451701759672119,
+        "degrees_tick": 2.836446362455439,
+        "player_step_mm": 5.0088022404559345,
+        "recovery_step_mm": 1.6520919709463424
+      },
+      "angular600Hz": {
+        "A": {
+          "peak": 4.469051270246914,
+          "bone": "L3_Shin",
+          "frame": 57.4,
+          "delta": 4.082481569994114
+        },
+        "B": {
+          "peak": 2.836446362455439,
+          "bone": "L2_Coxa",
+          "frame": 57.2,
+          "delta": 0.9753631469682488
+        }
+      },
+      "skin60Hz": {
+        "boots": 0,
+        "cuffs_torso": 0,
+        "hand_pants": 0,
+        "hand_tunic": 0,
+        "hand_leather": 0,
+        "hand_shoulders": 0,
+        "hem_leather": 145,
+        "hem_cuff": 145
+      }
+    },
+    "Obliquo": {
+      "land": 54.6,
+      "yaw_deg": -7,
+      "depth_mm": 652.8700000000001,
+      "A": {
+        "impact": null,
+        "hits": 74,
+        "first": 57.12,
+        "last": 58.3,
+        "land_cm_s": [
+          31.664371490478516,
+          70.79634859551076
+        ],
+        "contact_cm_s": null,
+        "release_mm": 88.13658356666565,
+        "bound_mm": 35.82528176061794,
+        "elapsed_ms": null
+      },
+      "B": {
+        "impact": [
+          0.14398233906831592,
+          57.17,
+          "FangL",
+          [
+            0.19233668014885041,
+            -0.19187654879106208,
+            0.09826090186834335
+          ]
+        ],
+        "hits": 0,
+        "first": null,
+        "last": null,
+        "land_cm_s": [
+          31.664371490478516,
+          70.79634859551076
+        ],
+        "contact_cm_s": [
+          20.86848020553589,
+          133.51607059851645
+        ],
+        "release_mm": 88.13658356666565,
+        "bound_mm": 35.82528176061794,
+        "elapsed_ms": 42.83333333333334
+      },
+      "gait": {
+        "sole": [
+          0.11027381015660867,
+          79.9,
+          91.5
+        ],
+        "shoe_z_mm": -0.00995328082353808,
+        "ground_mm": -0.06217459304025397,
+        "leg_mm": 0.15044524353274785,
+        "claws": {
+          "L1": [
+            0.05151914808563159,
+            0.0,
+            35.9
+          ],
+          "L2": [
+            0.04301860973725218,
+            0.0,
+            36.8
+          ],
+          "L3": [
+            0.04316926385287755,
+            0.0,
+            37.9
+          ],
+          "L4": [
+            0.1504401928619865,
+            0.0,
+            39.0
+          ],
+          "R1": [
+            0.050638881611183316,
+            0.0,
+            35.9
+          ],
+          "R2": [
+            0.04315512376178449,
+            0.0,
+            36.8
+          ],
+          "R3": [
+            0.03406473423376034,
+            56.5,
+            144.0
+          ],
+          "R4": [
+            0.15044524353274785,
+            0.0,
+            39.0
+          ]
+        },
+        "crossings": [],
+        "limb_frames": 178,
+        "ready": 2.4442181256745243e-07,
+        "source": 0.0,
+        "carriage": 1.1761983254032771e-07,
+        "degrees_player": 0.84447862533758,
+        "degrees_tick": 2.979746560558068,
+        "player_step_mm": 4.8866585419010855,
+        "recovery_step_mm": 1.706275037962972
+      },
+      "angular600Hz": {
+        "A": {
+          "peak": 5.763403290238891,
+          "bone": "L3_Shin",
+          "frame": 56.5,
+          "delta": 4.855283360626766
+        },
+        "B": {
+          "peak": 2.979746560558068,
+          "bone": "L2_Coxa",
+          "frame": 56.1,
+          "delta": 1.1558983763943524
+        }
+      },
+      "skin60Hz": {
+        "boots": 0,
+        "cuffs_torso": 0,
+        "hand_pants": 0,
+        "hand_tunic": 0,
+        "hand_leather": 0,
+        "hand_shoulders": 0,
+        "hem_leather": 145,
+        "hem_cuff": 145
+      }
+    },
+    "Uscita": {
+      "land": 57,
+      "yaw_deg": 7,
+      "depth_mm": 635.87,
+      "A": {
+        "impact": null,
+        "hits": 114,
+        "first": 59.09,
+        "last": 60.4,
+        "land_cm_s": [
+          18.28014850616455,
+          96.96285503621925
+        ],
+        "contact_cm_s": null,
+        "release_mm": 89.7732600569725,
+        "bound_mm": 7.93784929674235,
+        "elapsed_ms": null
+      },
+      "B": {
+        "impact": [
+          0.16952442820183933,
+          59.2,
+          "FangL",
+          [
+            0.14997647098962474,
+            -0.21446408130611871,
+            0.09860414266586304
+          ]
+        ],
+        "hits": 0,
+        "first": null,
+        "last": null,
+        "land_cm_s": [
+          18.28014850616455,
+          96.96285503621925
+        ],
+        "contact_cm_s": [
+          6.198585033416748,
+          122.05404517376871
+        ],
+        "release_mm": 89.7732600569725,
+        "bound_mm": 7.93784929674235,
+        "elapsed_ms": 36.666666666666714
+      },
+      "gait": {
+        "sole": [
+          0.11027381245956074,
+          82.3,
+          93.9
+        ],
+        "shoe_z_mm": -0.009953279914043378,
+        "ground_mm": -0.06217459304025397,
+        "leg_mm": 0.15044524353274785,
+        "claws": {
+          "L1": [
+            0.05151914808563159,
+            0.0,
+            35.9
+          ],
+          "L2": [
+            0.04301860973725218,
+            0.0,
+            36.8
+          ],
+          "L3": [
+            0.06423658825211476,
+            58.7,
+            144.0
+          ],
+          "L4": [
+            0.1504401928619865,
+            0.0,
+            39.0
+          ],
+          "R1": [
+            0.050638881611183316,
+            0.0,
+            35.9
+          ],
+          "R2": [
+            0.04315512376178449,
+            0.0,
+            36.8
+          ],
+          "R3": [
+            0.0624350972230765,
+            58.7,
+            144.0
+          ],
+          "R4": [
+            0.15044524353274785,
+            0.0,
+            39.0
+          ]
+        },
+        "crossings": [],
+        "limb_frames": 177,
+        "ready": 2.4442181256745243e-07,
+        "source": 0.0,
+        "carriage": 1.1761983254032771e-07,
+        "degrees_player": 0.8462950828219008,
+        "degrees_tick": 2.1707441112745696,
+        "player_step_mm": 5.097204628850496,
+        "recovery_step_mm": 1.6151473747644356
+      },
+      "angular600Hz": {
+        "A": {
+          "peak": 3.023321748565338,
+          "bone": "L3_Shin",
+          "frame": 58.1,
+          "delta": 0.5890474836110684
+        },
+        "B": {
+          "peak": 2.1707441112745696,
+          "bone": "R3_Coxa",
+          "frame": 38.8,
+          "delta": 0.5890474836110684
+        }
+      },
+      "skin60Hz": {
+        "boots": 0,
+        "cuffs_torso": 0,
+        "hand_pants": 0,
+        "hand_tunic": 0,
+        "hand_leather": 0,
+        "hand_shoulders": 0,
+        "hem_leather": 145,
+        "hem_cuff": 145
+      }
+    },
+    "Passaggio": {
+      "land": 58.2,
+      "yaw_deg": 90,
+      "depth_mm": 213.99999999999997,
+      "A": {
+        "impact": null,
+        "hits": 0,
+        "first": null,
+        "last": null,
+        "land_cm_s": [
+          87.19682693481445,
+          83.46667847084457
+        ],
+        "contact_cm_s": null,
+        "release_mm": 1459.3866871661965,
+        "bound_mm": 157.35540222203724,
+        "elapsed_ms": null
+      },
+      "B": {
+        "impact": null,
+        "hits": 0,
+        "first": null,
+        "last": null,
+        "land_cm_s": [
+          87.19682693481445,
+          83.46667847084457
+        ],
+        "contact_cm_s": null,
+        "release_mm": 1459.3866871661965,
+        "bound_mm": 157.35540222203724,
+        "elapsed_ms": null
+      },
+      "gait": {
+        "sole": [
+          0.23384976944379227,
+          0.0,
+          0.5
+        ],
+        "shoe_z_mm": -0.0027477133244246943,
+        "ground_mm": -0.07670937338843942,
+        "leg_mm": 0.15044524353274785,
+        "claws": {
+          "L1": [
+            0.14705083161066151,
+            58.2,
+            144.0
+          ],
+          "L2": [
+            0.07570317861962639,
+            59.0,
+            144.0
+          ],
+          "L3": [
+            0.07926431892381426,
+            60.2,
+            144.0
+          ],
+          "L4": [
+            0.1504401928619865,
+            0.0,
+            39.0
+          ],
+          "R1": [
+            0.14679416680126733,
+            58.2,
+            144.0
+          ],
+          "R2": [
+            0.07355455274979132,
+            59.0,
+            144.0
+          ],
+          "R3": [
+            0.05858052729136515,
+            60.2,
+            144.0
+          ],
+          "R4": [
+            0.15044524353274785,
+            0.0,
+            39.0
+          ]
+        },
+        "crossings": [],
+        "limb_frames": 178,
+        "ready": 2.4442181256745243e-07,
+        "source": 0.0,
+        "carriage": 1.1761983254032771e-07,
+        "degrees_player": 0.4078859808153771,
+        "degrees_tick": 2.1893209809684673,
+        "player_step_mm": 4.606218349313403,
+        "recovery_step_mm": 1.2125587204396338
+      },
+      "angular600Hz": {
+        "A": {
+          "peak": 2.1893209809684673,
+          "bone": "L3_Shin",
+          "frame": 58.2,
+          "delta": 0.6432520226483409
+        },
+        "B": {
+          "peak": 2.1893209809684673,
+          "bone": "L3_Shin",
+          "frame": 58.2,
+          "delta": 0.6432520226483409
+        }
+      },
+      "skin60Hz": {
+        "boots": 0,
+        "cuffs_torso": 0,
+        "hand_pants": 0,
+        "hand_tunic": 0,
+        "hand_leather": 0,
+        "hand_shoulders": 0,
+        "hem_leather": 145,
+        "hem_cuff": 145
+      }
+    }
+  },
+  "cpp": {
+    "header": "90006bc2d1d560683fc0416ed1e74db2d282632db437aa31ef7d7c303a8259c5",
+    "simulated": [
+      {
+        "case": "Centrale",
+        "hz": 30,
+        "start_cm": 339.1129970550537,
+        "stop": "player",
+        "leap": 20,
+        "land": 29,
+        "ready": 49,
+        "player_events": 1,
+        "cm": 274.4
+      },
+      {
+        "case": "Centrale",
+        "hz": 30,
+        "start_cm": 339.1129970550537,
+        "stop": "block",
+        "leap": 20,
+        "land": 29,
+        "ready": 70,
+        "player_events": 0,
+        "cm": 274.4
+      },
+      {
+        "case": "Centrale",
+        "hz": 30,
+        "start_cm": 339.1129970550537,
+        "stop": "free",
+        "leap": 20,
+        "land": 30,
+        "ready": 71,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Centrale",
+        "hz": 60,
+        "start_cm": 339.1129970550537,
+        "stop": "player",
+        "leap": 39,
+        "land": 56,
+        "ready": 95,
+        "player_events": 1,
+        "cm": 274.4
+      },
+      {
+        "case": "Centrale",
+        "hz": 60,
+        "start_cm": 339.1129970550537,
+        "stop": "block",
+        "leap": 39,
+        "land": 56,
+        "ready": 137,
+        "player_events": 0,
+        "cm": 274.4
+      },
+      {
+        "case": "Centrale",
+        "hz": 60,
+        "start_cm": 339.1129970550537,
+        "stop": "free",
+        "leap": 39,
+        "land": 59,
+        "ready": 140,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Centrale",
+        "hz": 120,
+        "start_cm": 339.1129970550537,
+        "stop": "player",
+        "leap": 78,
+        "land": 112,
+        "ready": 190,
+        "player_events": 1,
+        "cm": 274.4
+      },
+      {
+        "case": "Centrale",
+        "hz": 120,
+        "start_cm": 339.1129970550537,
+        "stop": "block",
+        "leap": 78,
+        "land": 112,
+        "ready": 274,
+        "player_events": 0,
+        "cm": 274.4
+      },
+      {
+        "case": "Centrale",
+        "hz": 120,
+        "start_cm": 339.1129970550537,
+        "stop": "free",
+        "leap": 78,
+        "land": 117,
+        "ready": 279,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Obliquo",
+        "hz": 30,
+        "start_cm": 320.08700370788574,
+        "stop": "player",
+        "leap": 20,
+        "land": 28,
+        "ready": 48,
+        "player_events": 1,
+        "cm": 254.8
+      },
+      {
+        "case": "Obliquo",
+        "hz": 30,
+        "start_cm": 320.08700370788574,
+        "stop": "block",
+        "leap": 20,
+        "land": 28,
+        "ready": 69,
+        "player_events": 0,
+        "cm": 254.8
+      },
+      {
+        "case": "Obliquo",
+        "hz": 30,
+        "start_cm": 320.08700370788574,
+        "stop": "free",
+        "leap": 20,
+        "land": 30,
+        "ready": 71,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Obliquo",
+        "hz": 60,
+        "start_cm": 320.08700370788574,
+        "stop": "player",
+        "leap": 39,
+        "land": 55,
+        "ready": 94,
+        "player_events": 1,
+        "cm": 254.8
+      },
+      {
+        "case": "Obliquo",
+        "hz": 60,
+        "start_cm": 320.08700370788574,
+        "stop": "block",
+        "leap": 39,
+        "land": 55,
+        "ready": 136,
+        "player_events": 0,
+        "cm": 254.8
+      },
+      {
+        "case": "Obliquo",
+        "hz": 60,
+        "start_cm": 320.08700370788574,
+        "stop": "free",
+        "leap": 39,
+        "land": 59,
+        "ready": 140,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Obliquo",
+        "hz": 120,
+        "start_cm": 320.08700370788574,
+        "stop": "player",
+        "leap": 78,
+        "land": 110,
+        "ready": 188,
+        "player_events": 1,
+        "cm": 254.8
+      },
+      {
+        "case": "Obliquo",
+        "hz": 120,
+        "start_cm": 320.08700370788574,
+        "stop": "block",
+        "leap": 78,
+        "land": 110,
+        "ready": 272,
+        "player_events": 0,
+        "cm": 254.8
+      },
+      {
+        "case": "Obliquo",
+        "hz": 120,
+        "start_cm": 320.08700370788574,
+        "stop": "free",
+        "leap": 78,
+        "land": 117,
+        "ready": 279,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Uscita",
+        "hz": 30,
+        "start_cm": 357.58700370788574,
+        "stop": "player",
+        "leap": 20,
+        "land": 29,
+        "ready": 49,
+        "player_events": 1,
+        "cm": 294.0
+      },
+      {
+        "case": "Uscita",
+        "hz": 30,
+        "start_cm": 357.58700370788574,
+        "stop": "block",
+        "leap": 20,
+        "land": 29,
+        "ready": 70,
+        "player_events": 0,
+        "cm": 294.0
+      },
+      {
+        "case": "Uscita",
+        "hz": 30,
+        "start_cm": 357.58700370788574,
+        "stop": "free",
+        "leap": 20,
+        "land": 30,
+        "ready": 71,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Uscita",
+        "hz": 60,
+        "start_cm": 357.58700370788574,
+        "stop": "player",
+        "leap": 39,
+        "land": 57,
+        "ready": 96,
+        "player_events": 1,
+        "cm": 294.0
+      },
+      {
+        "case": "Uscita",
+        "hz": 60,
+        "start_cm": 357.58700370788574,
+        "stop": "block",
+        "leap": 39,
+        "land": 57,
+        "ready": 138,
+        "player_events": 0,
+        "cm": 294.0
+      },
+      {
+        "case": "Uscita",
+        "hz": 60,
+        "start_cm": 357.58700370788574,
+        "stop": "free",
+        "leap": 39,
+        "land": 59,
+        "ready": 140,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Uscita",
+        "hz": 120,
+        "start_cm": 357.58700370788574,
+        "stop": "player",
+        "leap": 78,
+        "land": 114,
+        "ready": 192,
+        "player_events": 1,
+        "cm": 294.0
+      },
+      {
+        "case": "Uscita",
+        "hz": 120,
+        "start_cm": 357.58700370788574,
+        "stop": "block",
+        "leap": 78,
+        "land": 114,
+        "ready": 276,
+        "player_events": 0,
+        "cm": 294.0
+      },
+      {
+        "case": "Uscita",
+        "hz": 120,
+        "start_cm": 357.58700370788574,
+        "stop": "free",
+        "leap": 78,
+        "land": 117,
+        "ready": 279,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Passaggio",
+        "hz": 30,
+        "start_cm": 334.99999046325684,
+        "stop": "free",
+        "leap": 20,
+        "land": 30,
+        "ready": 71,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Passaggio",
+        "hz": 60,
+        "start_cm": 334.99999046325684,
+        "stop": "free",
+        "leap": 39,
+        "land": 59,
+        "ready": 140,
+        "player_events": 0,
+        "cm": 313.6
+      },
+      {
+        "case": "Passaggio",
+        "hz": 120,
+        "start_cm": 334.99999046325684,
+        "stop": "free",
+        "leap": 78,
+        "land": 117,
+        "ready": 279,
+        "player_events": 0,
+        "cm": 313.6
+      }
+    ]
+  }
+}
