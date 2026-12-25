@@ -2,7 +2,7 @@
 
 La storia e lo storyboard di **Prima Discesa** sono quelli di Eidolon, con **Valdris e Noah**. La Gola fornisce contributi compatibili e conserva il proprio percorso con Soglia e Abel. Il progetto tecnico `LaGola.uproject` avvia La Gola per impostazione predefinita. I nomi tecnici dei moduli e i dati separati delle due campagne preservano la compatibilità con mappe e salvataggi. Vale l’[accordo sul canone](docs/migration/mappa.md#canone-narrativo-e-stato-tecnico).
 
-Agenti e sotto-agenti iniziano da [AGENTS.md](AGENTS.md).
+Agenti e sotto-agenti iniziano da [AGENTS.md](AGENTS.md). Per il prossimo collaudo consultare la [scheda operativa di Prima Discesa](docs/coordinamento/prima-discesa-operativa.md).
 
 ## Come provare l’ultima versione verificata
 
