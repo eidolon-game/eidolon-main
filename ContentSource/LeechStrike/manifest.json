@@ -1,0 +1,60 @@
+{
+  "ticket": 221,
+  "repository": "eidolon-game/eidolon-main",
+  "base": "adb3f4ba07edd885ff24a4c2e19faa42d2294117",
+  "branch": "codex/sanguisuga-stoccata-01",
+  "directory": "ContentSource/LeechStrike",
+  "review": "off_engine_only",
+  "input": {
+    "study_pr": 112,
+    "sha": "b8f17657defaa3d8dd79486719dd4ef9c1c064a3",
+    "file": "ContentSource/ReviewMortarLeech/MortarLeech.glb",
+    "sha256": "cc47fef8d02684e68af86ec51f9a49b3202abcfaaf5311b4df63adfa745d2122",
+    "selection_for_game": null,
+    "rules_at": "e99cb82b59bc14a30250f8c1a18ce4c5254b8806",
+    "rules": "Source/Eidolon/Dungeons/EidolonMortarLeechRules.h",
+    "rules_sha256": "e5cda53e837d7514cd861015f7bb566b823ffdd3b20eb7f9f4e021520d68d610",
+    "stage_at": "0c373f7dd3cca067172fe3ba43138d38cf60edf8",
+    "stage": "ContentSource/KaelContinuity/review.py"
+  },
+  "source": "Leech.blend",
+  "blender": "4.3.2",
+  "rig": "MortarLeech_Rig",
+  "rest": {"bones":12, "unchanged":true, "unit":"m", "up":"+Z", "forward":"-Y", "scale":1},
+  "A": {"action":"A_MortarLeech_AnchoredStudy", "original_seconds":6, "uniform_review_seconds":2.23},
+  "B": {
+    "action":"B_Leech_DirectedStrike",
+    "root":"fixed",
+    "curve_hz":300,
+    "fps":60,
+    "repeat_frames":133.8,
+    "nominal_frames":{"start":0, "draw":34, "strike":51, "recovery":61.8, "recoil":81, "ready":133.8},
+    "strike_tip_forward_cm":155.6404,
+    "strike_tip_z_cm":117.9656,
+    "max_rule_reach_cm":480,
+    "unrepresented_cm":324.3596
+  },
+  "proof": {
+    "videos":["proof/game.mp4","proof/close.mp4"],
+    "sheet":"proof/contact.jpg",
+    "checks":"proof/checks.json",
+    "frame_size":[1600,960],
+    "fps":60,
+    "cycles_per_pass":2,
+    "one_x_frames_inclusive":[0,267],
+    "one_third_x_frames_inclusive":[268,1071],
+    "stage":"studio_grid_without_runtime_lance",
+    "checksums":"SHA256SUMS"
+  },
+  "status": {
+    "blender_reopen_and_rebind":"passed",
+    "glb_reimport":"original_study",
+    "sweep_or_los_in_engine":"not_tested",
+    "qa_comparison":"pending",
+    "studio_to_game_contract":"pending",
+    "engine_export":null,
+    "ue_5_9_0_import":null,
+    "ue_5_9_0_gameplay":null,
+    "rattoppo_reference":null
+  }
+}
